@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenmuffel im Schrottreif
+2026-11-29
+
+![Morgenmuffel im Schrottreif](20261129-000201.svg)
+
 ### Frostschnecken-Schrottmorgen
 2026-11-28
 
