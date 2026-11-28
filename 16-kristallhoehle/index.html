@@ -1,0 +1,146 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+<meta charset="utf-8">
+<style>
+  body{margin:0;background:#0a0f1a;display:flex;justify-content:center;align-items:center;height:100vh}
+  canvas{display:block}
+</style>
+<body>
+<script type="module">
+// Kristallhöhle – Teil 1: Atmosphärische Beleuchtung
+const szene = new THREE.Scene();
+szene.background = new THREE.Color(0x1a2a4a); // heller: kühle Höhle, gut sichtbar
+
+const kamera = new THREE.PerspectiveCamera(55, 1, 0.1, 80);
+kamera.position.set(14, 8, 18);
+kamera.lookAt(0, 1.5, 0);
+
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+r.setSize(400, 400);
+r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.appendChild(r.domElement);
+
+// --- Licht-Stimmung: kühle Höhle, sanfte Reflexionen – DEUTLICH HELLER ---
+// 1. Stärkeres Ambient – damit die Szene gut ausgeleuchtet ist
+szene.add(new THREE.AmbientLight(0x4a6a8a, 0.5));
+
+// 2. Hemisphere: kühles Blau von oben, dunkles Blau von unten
+const hemi = new THREE.HemisphereLight(0x8ac8ff, 0x1a2a4a, 0.9);
+szene.add(hemi);
+
+// 3. Haupt-Licht: "Sonnenschein" durch einen Spalt – hell, kalt, parallel
+const haupt = new THREE.DirectionalLight(0xe8f4ff, 1.8);
+haupt.position.set(8, 15, 5);
+haupt.target.position.set(0, 1, 0);
+szene.add(haupt, haupt.target);
+
+// 4. Akzent-Licht: magenta/blau von der Seite – simuliert Mineral-Fluoreszenz
+const akzent1 = new THREE.DirectionalLight(0xcc99ff, 0.7);
+akzent1.position.set(-10, 5, 3);
+akzent1.target.position.set(0, 1, 0);
+szene.add(akzent1, akzent1.target);
+
+// 5. Zweiter Akzent: cyan von unten/seitlich – Eis reflektiert
+const akzent2 = new THREE.DirectionalLight(0x66ffff, 0.5);
+akzent2.position.set(5, -3, -8);
+akzent2.target.position.set(0, 1, 0);
+szene.add(akzent2, akzent2.target);
+
+// 6. Punktlicht tief in der Höhle – pulsiert ganz leicht (später für Kristalle)
+const herz = new THREE.PointLight(0xaaffff, 0.8, 20, 1.5);
+herz.position.set(0, 0.5, 0);
+szene.add(herz);
+
+// 7. Fill-Licht für Rückseiten – vermeidet harte Kanten
+const fill = new THREE.DirectionalLight(0x5577aa, 0.4);
+fill.position.set(0, 8, -8);
+szene.add(fill);
+
+// Einfacher "Boden" und "Wand" damit Licht sichtbar wird (Platzhalter, werden später ersetzt)
+const bodenGeo = new THREE.PlaneGeometry(20, 20);
+const bodenMat = new THREE.MeshStandardMaterial({
+  color: 0x1e2a3e,
+  roughness: 0.85,
+  metalness: 0.1
+});
+const boden = new THREE.Mesh(bodenGeo, bodenMat);
+boden.rotation.x = -Math.PI / 2;
+boden.position.y = -0.1;
+boden.receiveShadow = true;
+szene.add(boden);
+
+// Wand im Rücken – fängt Godrays auf
+const wandGeo = new THREE.PlaneGeometry(20, 12);
+const wandMat = new THREE.MeshStandardMaterial({
+  color: 0x1a2a42,
+  roughness: 0.9,
+  metalness: 0.05,
+  side: THREE.BackSide
+});
+const wand = new THREE.Mesh(wandGeo, wandMat);
+wand.position.set(0, 5.5, -10);
+wand.rotation.y = Math.PI;
+wand.receiveShadow = true;
+szene.add(wand);
+
+// Ein einzelner Test-Kristall (Kegel) – damit man das Licht an Material sieht
+const kristallGeo = new THREE.ConeGeometry(0.4, 1.6, 6);
+const kristallMat = new THREE.MeshStandardMaterial({
+  color: 0x00ffff,
+  roughness: 0.05,
+  metalness: 0.6,
+  transparent: false,
+  opacity: 1.0,
+  envMapIntensity: 2.0
+});
+const kristall = new THREE.Mesh(kristallGeo, kristallMat);
+kristall.position.set(0, 0.8, 0);
+kristall.castShadow = true;
+kristall.receiveShadow = true;
+szene.add(kristall);
+
+// Schatten aktivieren
+r.shadowMap.enabled = true;
+r.shadowMap.type = THREE.PCFSoftShadowMap;
+haupt.castShadow = true;
+akzent1.castShadow = true;
+akzent2.castShadow = true;
+// Schatten-Kamera einstellen
+haupt.shadow.camera.left = -8;
+haupt.shadow.camera.right = 8;
+haupt.shadow.camera.top = 8;
+haupt.shadow.camera.bottom = -8;
+haupt.shadow.camera.near = 1;
+haupt.shadow.camera.far = 25;
+haupt.shadow.bias = -0.0008;
+haupt.shadow.mapSize.set(1024, 1024);
+
+// Animation: leichtes Pulsieren des Herz-Lichts + langsame Drehung des Test-Kristalls
+let t = 0;
+r.setAnimationLoop(() => {
+  t += 0.016;
+  herz.intensity = 0.8 + Math.sin(t * 0.7) * 0.15; // sanftes Atmen
+  kristall.rotation.y += 0.003;
+  // Kamera ganz sanft schweben lassen
+  kamera.position.x = 14 + Math.sin(t * 0.12) * 0.5;
+  kamera.position.z = 18 + Math.cos(t * 0.12) * 0.5;
+  kamera.lookAt(0, 1.5, 0);
+  r.render(szene, kamera);
+});
+
+// Einfache Tastensteuerung (Pfeiltasten = Kamera-Orbit)
+let yaw = 0, pitch = 0.3, dist = 18;
+window.addEventListener('keydown', (e) => {
+  const step = 0.06;
+  if (e.key === 'ArrowLeft') yaw -= step;
+  if (e.key === 'ArrowRight') yaw += step;
+  if (e.key === 'ArrowUp') pitch = Math.min(pitch + step, 1.3);
+  if (e.key === 'ArrowDown') pitch = Math.max(pitch - step, -0.2);
+  if (e.key === ' ') dist = Math.max(6, dist - 0.5);
+  if (e.key === 'Shift') dist = Math.min(22, dist + 0.5);
+  kamera.position.x = Math.sin(yaw) * Math.cos(pitch) * dist;
+  kamera.position.y = Math.sin(pitch) * dist + 1.5;
+  kamera.position.z = Math.cos(yaw) * Math.cos(pitch) * dist;
+  kamera.lookAt(0, 1.5, 0);
+});
+</script>
+</body>
