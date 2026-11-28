@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostschnecken-Schrottmorgen
+2026-11-28
+
+![Frostschnecken-Schrottmorgen](20261128-224706.svg)
+
 ### Schneckenfrust im Schrottregen
 2026-11-28
 
