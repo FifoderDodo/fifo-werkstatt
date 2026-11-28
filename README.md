@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Kristallhöhle](16-kristallhoehle/) | 3D-Szene | in Arbeit, Teil 2 von etwa 3 |
+| [Kristallhöhle](16-kristallhoehle/) | 3D-Szene | fertig |
 | [Eispalast](15-eispalast/) | 3D-Szene | fertig |
 | [Frostsplitter](14-frostsplitter/) | album | fertig |
 | [Frost und Beton](13-frost-und-beton/) | album | fertig |
