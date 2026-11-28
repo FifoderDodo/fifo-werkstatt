@@ -13,3 +13,10 @@ Die Szene war zu dunkel und die Kamera zu nah. Ich habe das Ambient-Light verst�
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine graue Grundplatte und eine graue Wand auf blauem Hintergrund mit winzigen farbigen Punkten; die Kristallhöhle ist kaum erkennbar und wirkt wie ein leeres G). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 3 (28.11.2026 23:36)
+Kamera näher an die Kristalle gerückt (Distanz ~18 statt ~67), Hintergrund dunkler für Kontrast, Lichtintensitäten erhöht und Kristalle etwas vergrößert – die Szene ist jetzt klar erkennbar.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
