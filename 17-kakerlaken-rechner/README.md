@@ -4,7 +4,7 @@ Kleines Text-Abenteuer gegen das Krabbeln
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 16
+Stand: in Arbeit, Teil 2 von etwa 16
 
 ## Ausprobieren
 
@@ -19,6 +19,11 @@ Wie heißt du? (z. B. Fifo): Hallo 5! Dein Abenteuer gegen das Krabbeln beginnt.
 5 hebt einen Holzbesen auf!
 Inventar:
   1. Holzbesen (Haltbarkeit: 10)
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 5
+Was tust du? (fegen/fliehen) (z. B. fegen): Unentschlossenheit... Die Kakerlake entkommt...
 
 Drücke Enter, um fortzufahren...
 Bis zum nächsten Schritt, tapferer Feger!
