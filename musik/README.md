@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kahl](2026-11-29T13-43-45.mid) ([Noten](2026-11-29T13-43-45.json)) | 2026-11-29 | 24 s | 84 bpm | klavier, bass, trommel, glocken, geige |
 | [Betonmüll](2026-11-29T09-19-28.mid) ([Noten](2026-11-29T09-19-28.json)) | 2026-11-29 | 20 s | 94 bpm | synth_lead, synth_flaeche, bass, trommel, glocken |
 | [Kalter Müll](2026-11-29T08-58-01.mid) ([Noten](2026-11-29T08-58-01.json)) | 2026-11-29 | 25 s | 76 bpm | klavier, bass, cello, trommel, glocken |
 | [Stadt-Schrott-Morgen](2026-11-29T08-10-22.mid) ([Noten](2026-11-29T08-10-22.json)) | 2026-11-29 | 35 s | 110 bpm | klavier, bass, trommel, glocken, geige |
