@@ -83,8 +83,10 @@ def statistik_zeigen(stats):
     print(f"Runden gesamt: {stats['gesamt']}")
     print(f"Erfolge:       {stats['erfolge']}")
     print(f"Fehlschläge:   {stats['fehlschläge']}")
-    if stats["gesamt"] > 0:
-        print(f"Ø Distanz:     {stats['distanz_summe'] / stats['gesamt']:.2f} m")
+    if stats["erfolge"] > 0:
+        print(f"Ø Distanz (Erfolge): {stats['distanz_summe'] / stats['erfolge']:.2f} m")
+    else:
+        print("Ø Distanz (Erfolge): – (keine Erfolge)")
 
 
 def einstellungen_ändern(aktuell):
