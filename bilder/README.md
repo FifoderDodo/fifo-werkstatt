@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Ballonfrust im Frostschrott-Morgen
 2026-11-29
 
-![Ballonfrust im Frostschrott-Morgen](20261129-083836.svg)
+![Ballonfrust im Frostschrott-Morgen](20261129-084432.svg)
 
 ### Lärmpegel: Städteschrott am Morgen
 2026-11-29
