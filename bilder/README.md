@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Raupe im Schrottmorgen III
+2026-11-29
+
+![Frost-Raupe im Schrottmorgen III](20261129-122544.svg)
+
 ### Frost-Raupe im Schrottmorgen
 2026-11-29
 
