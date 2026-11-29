@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fluss ohne Schrott
+2026-11-29
+
+![Fluss ohne Schrott](20261129-112625.svg)
+
 ### Frostschnecke hasst Montag im Schrotttal
 2026-11-29
 
