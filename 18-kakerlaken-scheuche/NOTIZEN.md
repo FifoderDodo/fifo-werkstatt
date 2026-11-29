@@ -185,3 +185,65 @@ Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
 Wähle Option (z. B. 1): 
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 4 (29.11.2026 12:40)
+Die Statistik-Funktionalität ist bereits vollständig implementiert: Hauptschleife ermöglicht mehrere Durchläufe, aktualisiert Statistik (gesamt, Erfolge, Fehlschläge, Distanzsumme) und zeigt diese über Menüpunkt 3 an. Ich verbessere die Durchschnittsdistanz so, dass nur erfolgreiche Runden zählen (sinnvoller für „Abschreckdistanz“), und hake den Planpunkt ab.
+
+```
+he ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+Tschüss! Barriere wird deaktiviert. 👋
+```
