@@ -61,3 +61,65 @@ Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
 Wähle Option (z. B. 1): 
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 2 (29.11.2026 11:09)
+Ich füge am Anfang von main() eine Abfrage der Barriere-Parameter mit Standardwerten ein, damit der Nutzer beim Start direkt Frequenz, Reichweite und Intervall setzen kann (oder per Enter die Defaults behält).
+
+```
+he ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+Tschüss! Barriere wird deaktiviert. 👋
+```
