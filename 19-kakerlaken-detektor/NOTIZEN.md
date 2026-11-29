@@ -68,3 +68,26 @@ Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
+
+## Teil 4 (29.11.2026 16:41)
+ANSI-Farben und dreistufige Befallserkennung (gering/mittel/hoch) eingebaut; Schwellenwerte auf 30/50/70 % gesetzt, Ausgabe während Scan und in Zusammenfassung farbig.
+
+```
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Tschüss – halt die Fühler steif!
+```
