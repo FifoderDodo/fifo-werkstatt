@@ -292,3 +292,58 @@ Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 Deine Wahl: 
 Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 7 (29.11.2026 23:56)
+Füge Count-Inkrementierung bei 'N' (Spruch anzeigen) und rufe zeige_statistik beim Beenden ('B') auf. Hake den Plan-Punkt in PLAN.md ab.
+
+```
+h  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+💬 [Motivation] Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+Tschüss, Fifo – bleib stark gegen die Plage!
+```
