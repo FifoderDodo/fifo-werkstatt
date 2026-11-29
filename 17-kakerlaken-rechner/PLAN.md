@@ -6,5 +6,5 @@ Ziel: Ein kleines Text-Abenteuer, bei dem man mit einem virtuellen Besen Kakerla
 - [x] Kakerlake erscheint – zufällige Begegnung mit einer Kakerlake, die man vertreiben kann
 - [x] Besen schwingen – Aktion „fegen“ reduziert Kakerlaken-Zähler und kostet Ausdauer
 - [x] Münzen sammeln – für jede vertriebene Kakerlake gibt es eine Münze, Ziel: 3 Münzen
-- [ ] Spielende – bei 3 Münzen Gewinnmeldung, bei 0 Ausdauer Game Over
+- [x] Spielende – bei 3 Münzen Gewinnmeldung, bei 0 Ausdauer Game Over
 - [ ] Highscore speichern – bester Durchlauf (wenigste Feger) wird in Datei gespeichert
