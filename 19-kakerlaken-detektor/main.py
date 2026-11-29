@@ -105,6 +105,22 @@ def main():
                     else:
                         farbe = BRAUN
                     print(f"  {farbe}{raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}{RESET}")
+
+            # Optional in Datei speichern
+            if alle_funde:
+                speichern = frage("Zusammenfassung in Datei speichern? (j/n)", "n")
+                if speichern.lower().startswith("j"):
+                    dateiname = frage("Dateiname", "kakerlaken_protokoll.txt")
+                    try:
+                        with open(dateiname, "w", encoding="utf-8") as f:
+                            f.write("=== KAKERLAKEN-DETEKTOR PROTOKOLL ===\n")
+                            f.write(f"Empfindlichkeit: {empfindlichkeit}\n")
+                            f.write(f"Räume gescannt: {len(RAEUME)}\n\n")
+                            for raum, versteck, wert, stufe, fund_art in alle_funde:
+                                f.write(f"{raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}\n")
+                        print(f"{GRUEN}Gespeichert unter: {dateiname}{RESET}")
+                    except OSError as e:
+                        print(f"{ROT}Fehler beim Speichern: {e}{RESET}")
         elif wahl == "2":
             neu = frage("Empfindlichkeit (1–3)", str(empfindlichkeit))
             if neu.isdigit() and 1 <= int(neu) <= 3:
