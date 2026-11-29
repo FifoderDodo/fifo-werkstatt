@@ -24,6 +24,8 @@ RAEUME = [
     {"name": "Keller", "verstecke": ["Waschmaschine", "Heizungsrohr", "Kartonstapel", "Lüftung"]},
 ]
 
+FUND_ARTEN = ["Kotspuren", "Häutungen", "lebende Tiere", "Eipakete", "Fraßspuren"]
+
 def generiere_aktivitaet():
     """Erzeugt zufällige Aktivität pro Versteck (0–100)."""
     return {v: random.randint(0, 100) for r in RAEUME for v in r["verstecke"]}
@@ -47,8 +49,9 @@ def scanne_raum(raum_name, verstecke, empfindlichkeit):
         clear_line()
         if wert >= 40:
             stufe = "hoch" if wert >= 70 else "mittel"
-            funde.append((v, wert, stufe))
-            print(f"  🪳 {v}: {wert}% – Befall {stufe}!")
+            fund_art = random.choice(FUND_ARTEN)
+            funde.append((v, wert, stufe, fund_art))
+            print(f"  🪳 {v}: {wert}% – Befall {stufe}! ({fund_art})")
         else:
             print(f"  ✅ {v}: {wert}% – sauber")
         time.sleep(0.08)
@@ -79,8 +82,8 @@ def main():
             if not alle_funde:
                 print("Kein Befall entdeckt. Die Dodos atmen auf.")
             else:
-                for raum, versteck, wert, stufe in alle_funde:
-                    print(f"  {raum:12s} | {versteck:20s} | {wert:3d}% | {stufe}")
+                for raum, versteck, wert, stufe, fund_art in alle_funde:
+                    print(f"  {raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}")
         elif wahl == "2":
             neu = frage("Empfindlichkeit (1–3)", str(empfindlichkeit))
             if neu.isdigit() and 1 <= int(neu) <= 3:
