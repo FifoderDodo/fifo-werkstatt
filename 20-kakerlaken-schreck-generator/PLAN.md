@@ -4,4 +4,4 @@
 - [x] Sprüche werden in sprueche.json persistiert – überleben Neustart
 - [x] Menü: (N)ächster Spruch, (H)inzufügen, (L)isten, (B)eenden – klare Steuerung per Buchstabe
 - [x] Kategorien (Motivation, Sarkasmus, Trost) – Spruch wird mit Kategorie angezeigt
-- [ ] Statistik: meistgenutzter Spruch, Anzahl Aufrufe – kleine Auswertung am Ende
+- [x] Statistik: meistgenutzter Spruch, Anzahl Aufrufe – kleine Auswertung am Ende
