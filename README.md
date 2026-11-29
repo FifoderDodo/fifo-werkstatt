@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Kakerlaken-Scheuche](18-kakerlaken-scheuche/) | Programm | in Arbeit, Teil 2 von etwa 13 |
+| [Kakerlaken-Scheuche](18-kakerlaken-scheuche/) | Programm | in Arbeit, Teil 3 von etwa 13 |
 | [Kakerlaken_Rechner](17-kakerlaken-rechner/) | Programm | fertig |
 | [Kristallhöhle](16-kristallhoehle/) | 3D-Szene | fertig |
 | [Eispalast](15-eispalast/) | 3D-Szene | fertig |
