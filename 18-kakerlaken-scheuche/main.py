@@ -165,8 +165,11 @@ def main():
         print("Ungültige Eingabe – nutze Standardwerte.")
 
     while True:
-        menü_zeigen()
-        wahl = menü_auswahl()
+        try:
+            menü_zeigen()
+            wahl = menü_auswahl()
+        except EOFError:
+            wahl = "4"
 
         if wahl == "1":
             ergebnis = simuliere_runde(einstellungen["freq"], einstellungen["reich"], einstellungen["intervall"])
@@ -184,7 +187,9 @@ def main():
             statistik_zeigen(stats)
 
         elif wahl == "4":
-            print("\nTschüss! Barriere wird deaktiviert. 👋")
+            print("\n=== Zusammenfassung ===")
+            statistik_zeigen(stats)
+            print("Tschüss! Barriere wird deaktiviert. 👋")
             break
 
         else:
