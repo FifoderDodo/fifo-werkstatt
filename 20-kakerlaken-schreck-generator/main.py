@@ -38,27 +38,56 @@ def speichere_sprueche(sprueche: list[str]) -> None:
         pass  # still fehlschlagen, Programm läuft weiter
 
 
+def zeige_menu():
+    print("\n🪳 Kakerlaken-Schreck-Generator 🪳")
+    print("(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden")
+    print("Deine Wahl: ", end="")
+
+
 def main():
     sprueche = lade_sprueche()
     print("🪳 Kakerlaken-Schreck-Generator 🪳")
-    print("Drück Enter für einen Spruch, 'q' zum Beenden.")
-    print("Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.\n")
+    print("Steuerung per Buchstabe: N/H/L/B\n")
     while True:
+        zeige_menu()
         try:
-            eingabe = input("> ").strip()
+            eingabe = input().strip().lower()
         except EOFError:
             print("\nTschüss, Fifo – bleib stark gegen die Plage!")
             break
-        if not eingabe:
-            spruch = random.choice(sprueche)
-            print(f"💬 {spruch}\n")
-        elif eingabe.lower() == "q":
+
+        if eingabe == "n":
+            if sprueche:
+                spruch = random.choice(sprueche)
+                print(f"\n💬 {spruch}\n")
+            else:
+                print("\n📭 Noch keine Sprüche da.\n")
+        elif eingabe == "h":
+            print("Neuer Spruch (leer = abbrechen): ", end="")
+            try:
+                neuer = input().strip()
+            except EOFError:
+                print("\nTschüss, Fifo – bleib stark gegen die Plage!")
+                break
+            if neuer:
+                sprueche.append(neuer)
+                speichere_sprueche(sprueche)
+                print(f"✅ Hinzugefügt: „{neuer}“\n")
+            else:
+                print("↩️  Abgebrochen.\n")
+        elif eingabe == "l":
+            if sprueche:
+                print("\n📋 Alle Sprüche:")
+                for i, s in enumerate(sprueche, 1):
+                    print(f"  {i}. {s}")
+                print()
+            else:
+                print("\n📭 Noch keine Sprüche da.\n")
+        elif eingabe == "b":
             print("Tschüss, Fifo – bleib stark gegen die Plage!")
             break
         else:
-            sprueche.append(eingabe)
-            speichere_sprueche(sprueche)
-            print(f"✅ Hinzugefügt: „{eingabe}“\n")
+            print("❓ Unbekannt. Bitte N, H, L oder B drücken.\n")
 
 
 if __name__ == "__main__":
