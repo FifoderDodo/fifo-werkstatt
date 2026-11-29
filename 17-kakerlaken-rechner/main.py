@@ -37,6 +37,7 @@ class Spieler:
         self.inventar = []
         self.muenzen = 0
         self.ausdauer = 5
+        self.kakerlaken_vertrieben = 0
 
     def besen_aufheben(self, besen):
         self.inventar.append(besen)
@@ -58,19 +59,19 @@ class Spieler:
 
 
 def kakerlake_begegnen(spieler):
-    """Zufällige Begegnung mit einer Kakerlake."""
+    """Zufällige Begegnung mit einer Kakerlake. Gibt True zurück, wenn vertrieben."""
     print("\n🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!")
     kakerlake = Kakerlake()
     print(f"Eine {kakerlake}.")
 
     if spieler.ausdauer <= 0:
         print("Du bist zu erschöpft, um zu handeln. Die Kakerlake entkommt...")
-        return
+        return False
 
     besen = spieler.hat_besen()
     if not besen:
         print("Du hast keinen Besen! Die Kakerlake entkommt...")
-        return
+        return False
 
     print(f"Dein {besen.name} liegt bereit. Ausdauer: {spieler.ausdauer}")
     aktion = frage("Was tust du? (fegen/fliehen)", "fegen").lower()
@@ -80,12 +81,16 @@ def kakerlake_begegnen(spieler):
             spieler.ausdauer -= 1
             kakerlake.vertrieben = True
             print(f"Schwupp! Du fegst die {kakerlake.name} weg. Besen: {besen}, Ausdauer: {spieler.ausdauer}")
+            return True
         else:
             print("Dein Besen ist kaputt! Die Kakerlake entkommt...")
+            return False
     elif aktion == "fliehen":
         print("Du rennst weg. Die Kakerlake entkommt...")
+        return False
     else:
         print("Unentschlossenheit... Die Kakerlake entkommt...")
+        return False
 
 
 def main():
@@ -98,8 +103,17 @@ def main():
     spieler.besen_aufheben(besen)
     spieler.inventar_zeigen()
 
-    # Zufällige Kakerlaken-Begegnung
-    kakerlake_begegnen(spieler)
+    # Schleife: Kakerlaken erscheinen, bis 3 vertrieben oder Ausdauer 0
+    while spieler.kakerlaken_vertrieben < 3 and spieler.ausdauer > 0:
+        vertrieben = kakerlake_begegnen(spieler)
+        if vertrieben:
+            spieler.kakerlaken_vertrieben += 1
+            print(f"Kakerlaken vertrieben: {spieler.kakerlaken_vertrieben}/3")
+
+    if spieler.kakerlaken_vertrieben >= 3:
+        print("\n🎉 Du hast 3 Kakerlaken vertrieben! Nächster Schritt: Münzen sammeln.")
+    else:
+        print("\n💤 Ausdauer aufgebraucht. Game Over.")
 
     print("\nDrücke Enter, um fortzufahren...")
     try:
