@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Kakerlaken im Regen – Schrottstadt-Morgen
 2026-11-29
 
-![Kakerlaken im Regen – Schrottstadt-Morgen](20261129-192242.svg)
+![Kakerlaken im Regen – Schrottstadt-Morgen](20261129-193410.svg)
 
 ### Frost-Dodo im Schrottpark bei Dämmerung
 2026-11-29
