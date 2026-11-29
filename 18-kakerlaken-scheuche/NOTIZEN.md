@@ -309,3 +309,67 @@ Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
 Wähle Option (z. B. 1): 
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 6 (29.11.2026 13:18)
+Ich ergänze die Hauptschleife so, dass beim Beenden (Option 4 oder EOFError) eine Zusammenfassung der Statistik ausgegeben wird. Zudem fange ich EOFError direkt in der main-Schleife ab, falls input() dort doch mal ungefiltert aufgerufen wird.
+
+```
+=======
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+=== Zusammenfassung ===
+
+=== Statistik ===
+Runden gesamt: 1
+Erfolge:       1
+Fehlschläge:   0
+Ø Distanz (Erfolge): 2.83 m
+Tschüss! Barriere wird deaktiviert. 👋
+```
