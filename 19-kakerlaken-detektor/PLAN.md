@@ -4,4 +4,4 @@ Ziel: Terminal-Kakerlaken-Detektor – Räume scannen, Verstecke prüfen, Befall
 - [x] Scan-Animation: Fortschrittsbalken pro Raum, zufällige Fundmeldungen (Kotspuren, Häutungen, lebende Tiere)
 - [x] Befallserkennung: Schwellenwert-Logik (gering/mittel/hoch), farbige Terminal-Ausgabe via ANSI
 - [x] Protokoll: Funde in Liste sammeln, am Ende Zusammenfassung drucken, optional in Datei speichern
-- [ ] Einstellungen: Empfindlichkeit (1–3), Scan-Modus (schnell/tief), Speichern der letzten Config
+- [x] Einstellungen: Empfindlichkeit (1–3), Scan-Modus (schnell/tief), Speichern der letzten Config
