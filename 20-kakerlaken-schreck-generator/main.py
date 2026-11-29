@@ -4,33 +4,44 @@ from pathlib import Path
 
 DATEI = Path("sprueche.json")
 
+KATEGORIEN = ["Motivation", "Sarkasmus", "Trost"]
+
 DEFAULT_SPRUECHE = [
-    "Bugs sind nur Features, die noch niemand dokumentiert hat.",
-    "Wer keinen Frust kennt, kennt auch keinen Fortschritt.",
-    "Kompilieren ist das neue Meditieren – nur lauter.",
-    "Ein Semikolon fehlt immer genau dort, wo du nicht hinschaust.",
-    "Runtime-Error? Nur das Universum, das dich testet.",
-    "Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.",
-    "Es funktioniert auf meinem Rechner – der klassische Zauberspruch.",
-    "Technische Schuld wird nie beglichen, nur umgeschichtet.",
-    "Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.",
-    "Der Code läuft? Dann hast du den Test vergessen.",
+    {"text": "Bugs sind nur Features, die noch niemand dokumentiert hat.", "kategorie": "Sarkasmus"},
+    {"text": "Wer keinen Frust kennt, kennt auch keinen Fortschritt.", "kategorie": "Motivation"},
+    {"text": "Kompilieren ist das neue Meditieren – nur lauter.", "kategorie": "Trost"},
+    {"text": "Ein Semikolon fehlt immer genau dort, wo du nicht hinschaust.", "kategorie": "Sarkasmus"},
+    {"text": "Runtime-Error? Nur das Universum, das dich testet.", "kategorie": "Trost"},
+    {"text": "Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.", "kategorie": "Sarkasmus"},
+    {"text": "Es funktioniert auf meinem Rechner – der klassische Zauberspruch.", "kategorie": "Sarkasmus"},
+    {"text": "Technische Schuld wird nie beglichen, nur umgeschichtet.", "kategorie": "Trost"},
+    {"text": "Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.", "kategorie": "Motivation"},
+    {"text": "Der Code läuft? Dann hast du den Test vergessen.", "kategorie": "Sarkasmus"},
 ]
 
 
-def lade_sprueche() -> list[str]:
+def lade_sprueche() -> list[dict]:
     if DATEI.exists():
         try:
             with DATEI.open("r", encoding="utf-8") as f:
                 daten = json.load(f)
                 if isinstance(daten, list) and daten:
-                    return [str(s) for s in daten]
+                    erg = []
+                    for eintrag in daten:
+                        if isinstance(eintrag, str):
+                            erg.append({"text": eintrag, "kategorie": "Motivation"})
+                        elif isinstance(eintrag, dict) and "text" in eintrag:
+                            kat = eintrag.get("kategorie", "Motivation")
+                            if kat not in KATEGORIEN:
+                                kat = "Motivation"
+                            erg.append({"text": str(eintrag["text"]), "kategorie": kat})
+                    return erg
         except (json.JSONDecodeError, OSError):
             pass
     return DEFAULT_SPRUECHE.copy()
 
 
-def speichere_sprueche(sprueche: list[str]) -> None:
+def speichere_sprueche(sprueche: list[dict]) -> None:
     try:
         with DATEI.open("w", encoding="utf-8") as f:
             json.dump(sprueche, f, ensure_ascii=False, indent=2)
@@ -58,8 +69,8 @@ def main():
 
         if eingabe == "n":
             if sprueche:
-                spruch = random.choice(sprueche)
-                print(f"\n💬 {spruch}\n")
+                eintrag = random.choice(sprueche)
+                print(f"\n💬 [{eintrag['kategorie']}] {eintrag['text']}\n")
             else:
                 print("\n📭 Noch keine Sprüche da.\n")
         elif eingabe == "h":
@@ -69,17 +80,25 @@ def main():
             except EOFError:
                 print("\nTschüss, Fifo – bleib stark gegen die Plage!")
                 break
-            if neuer:
-                sprueche.append(neuer)
-                speichere_sprueche(sprueche)
-                print(f"✅ Hinzugefügt: „{neuer}“\n")
-            else:
+            if not neuer:
                 print("↩️  Abgebrochen.\n")
+                continue
+            print(f"Kategorie {KATEGORIEN} (Enter = Motivation): ", end="")
+            try:
+                kat = input().strip()
+            except EOFError:
+                print("\nTschüss, Fifo – bleib stark gegen die Plage!")
+                break
+            if kat not in KATEGORIEN:
+                kat = "Motivation"
+            sprueche.append({"text": neuer, "kategorie": kat})
+            speichere_sprueche(sprueche)
+            print(f"✅ Hinzugefügt: [{kat}] „{neuer}“\n")
         elif eingabe == "l":
             if sprueche:
                 print("\n📋 Alle Sprüche:")
-                for i, s in enumerate(sprueche, 1):
-                    print(f"  {i}. {s}")
+                for i, e in enumerate(sprueche, 1):
+                    print(f"  {i}. [{e['kategorie']}] {e['text']}")
                 print()
             else:
                 print("\n📭 Noch keine Sprüche da.\n")
