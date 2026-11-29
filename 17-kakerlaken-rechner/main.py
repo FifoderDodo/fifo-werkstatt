@@ -108,10 +108,11 @@ def main():
         vertrieben = kakerlake_begegnen(spieler)
         if vertrieben:
             spieler.kakerlaken_vertrieben += 1
-            print(f"Kakerlaken vertrieben: {spieler.kakerlaken_vertrieben}/3")
+            spieler.muenzen += 1
+            print(f"Kakerlaken vertrieben: {spieler.kakerlaken_vertrieben}/3 | Münzen: {spieler.muenzen}/3")
 
     if spieler.kakerlaken_vertrieben >= 3:
-        print("\n🎉 Du hast 3 Kakerlaken vertrieben! Nächster Schritt: Münzen sammeln.")
+        print(f"\n🎉 Du hast 3 Kakerlaken vertrieben und {spieler.muenzen} Münzen gesammelt! Ziel erreicht.")
     else:
         print("\n💤 Ausdauer aufgebraucht. Game Over.")
 
