@@ -4,5 +4,5 @@
 - [x] Barriere-Parameter einlesen (Frequenz, Reichweite, Intervall) – Standardwerte funktionieren ohne Eingabe
 - [x] Simulationsschritt: Kakerlake nähert sich, Barriere wirkt, Ergebnis wird angezeigt
 - [x] Mehrere Durchläufe mit Statistik (Erfolge, Fehlschläge, durchschnittliche Distanz)
-- [ ] Einfache ASCII-Visualisierung der Barriere und Kakerlaken-Position
+- [x] Einfache ASCII-Visualisierung der Barriere und Kakerlaken-Position
 - [ ] Sauberes Beenden mit Zusammenfassung und EOFError-Schutz
