@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Nasser Müll im Morgenlicht](2026-11-29T22-47-22.mid) ([Noten](2026-11-29T22-47-22.json)) | 2026-11-29 | 24 s | 84 bpm | klavier, bass, trommel, glocken, cello |
 | [Nasse Federn im Muell](2026-11-29T22-22-25.mid) ([Noten](2026-11-29T22-22-25.json)) | 2026-11-29 | 16 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Schrottstadt von morgen](2026-11-29T22-11-24.mid) ([Noten](2026-11-29T22-11-24.json)) | 2026-11-29 | 23 s | 82 bpm | klavier, bass, trommel, glocken, gitarre |
 | [Der Regen frisst die stadt aus schrott von morgen](2026-11-29T21-40-39.mid) ([Noten](2026-11-29T21-40-39.json)) | 2026-11-29 | 22 s | 88 bpm | klavier, bass, cello, trommel, glocken |
