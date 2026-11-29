@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fifo hasst Neon-Morgen
+2026-11-29
+
+![Fifo hasst Neon-Morgen](20261129-195809.svg)
+
 ### Kakerlaken im Regen – Schrottstadt-Morgen
 2026-11-29
 
