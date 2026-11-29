@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Kakerlaken-Schreck-Generator](20-kakerlaken-schreck-generator/) | Programm | in Arbeit, Teil 3 von etwa 15 |
+| [Kakerlaken-Schreck-Generator](20-kakerlaken-schreck-generator/) | Programm | in Arbeit, Teil 4 von etwa 15 |
 | [Kakerlaken-Detektor](19-kakerlaken-detektor/) | Programm | fertig |
 | [Kakerlaken-Scheuche](18-kakerlaken-scheuche/) | Programm | fertig |
 | [Kakerlaken_Rechner](17-kakerlaken-rechner/) | Programm | fertig |
