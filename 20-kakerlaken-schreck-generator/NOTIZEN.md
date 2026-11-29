@@ -41,3 +41,46 @@ Drück Enter für einen Spruch, 'q' zum Beenden.
 
 > Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 2 (29.11.2026 18:57)
+Ich habe die Eingabe-Verarbeitung erweitert: Leere Eingabe (Enter) gibt einen zufälligen Spruch aus, 'q' beendet das Programm, jede andere Eingabe wird als neuer Spruch zur Liste hinzugefügt und ist sofort im nächsten Durchlauf verfügbar.
+
+```
+🪳 Kakerlaken-Schreck-Generator 🪳
+Drück Enter für einen Spruch, 'q' zum Beenden.
+Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
+
+> ✅ Hinzugefügt: „5“
+
+> ✅ Hinzugefügt: „ja“
+
+> ✅ Hinzugefügt: „3“
+
+> ✅ Hinzugefügt: „Fifo“
+
+> ✅ Hinzugefügt: „7“
+
+> ✅ Hinzugefügt: „nein“
+
+> ✅ Hinzugefügt: „1“
+
+> ✅ Hinzugefügt: „Dodo“
+
+> ✅ Hinzugefügt: „10“
+
+> ✅ Hinzugefügt: „2“
+
+> ✅ Hinzugefügt: „j“
+
+> ✅ Hinzugefügt: „4“
+
+> ✅ Hinzugefügt: „n“
+
+> ✅ Hinzugefügt: „8“
+
+> ✅ Hinzugefügt: „hallo“
+
+> ✅ Hinzugefügt: „6“
+
+> Tschüss, Fifo – bleib stark gegen die Plage!
+```
