@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenmuffel im Schrott
+2026-11-29
+
+![Morgenmuffel im Schrott](20261129-174122.svg)
+
 ### Wütende Käfer verteidigen die Wiese vor dem Morgen
 2026-11-29
 
