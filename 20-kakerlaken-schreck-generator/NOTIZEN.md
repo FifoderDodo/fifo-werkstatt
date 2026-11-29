@@ -182,3 +182,58 @@ Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 Deine Wahl: 
 Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 5 (29.11.2026 22:56)
+Datenstruktur auf Dicts mit Text und Kategorie umgestellt; Menü-Optionen (N/H/L) zeigen/fordern nun Kategorie; JSON-Persistierung kompatibel zu altem Format (Strings werden zu Motivation gemappt)
+
+```
+ch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+💬 [Motivation] Wer keinen Frust kennt, kennt auch keinen Fortschritt.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+Tschüss, Fifo – bleib stark gegen die Plage!
+```
