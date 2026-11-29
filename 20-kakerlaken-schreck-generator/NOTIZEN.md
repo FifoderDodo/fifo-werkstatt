@@ -237,3 +237,58 @@ Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 Deine Wahl: 
 Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 6 (29.11.2026 23:03)
+Füge Statistik-Tracking für Spruch-Aufrufe hinzu: Jeder Spruch bekommt ein 'count'-Feld, das bei 'N' inkrementiert und in JSON persistiert wird. Beim Beenden wird eine kleine Auswertung (meistgenutzter Spruch, Gesamtaufrufe) angezeigt.
+
+```
+er Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+💬 [Sarkasmus] Der Code läuft? Dann hast du den Test vergessen.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+Tschüss, Fifo – bleib stark gegen die Plage!
+```
