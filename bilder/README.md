@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostschnecke hasst Montag im Schrotttal
 2026-11-29
 
-![Frostschnecke hasst Montag im Schrotttal](20261129-103242.svg)
+![Frostschnecke hasst Montag im Schrotttal](20261129-104203.svg)
 
 ### Genervte Frostschnecke mit Schrottstadt
 2026-11-29
