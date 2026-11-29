@@ -67,6 +67,20 @@ def main():
 
     print("Willkommen bei der Kakerlaken-Scheuche! 🪳🚫")
 
+    # Barriere-Parameter beim Start einlesen (Defaults gelten bei leerer Eingabe)
+    print("\n--- Barriere-Parameter ---")
+    neu_freq = frage("Frequenz (Hz)", str(einstellungen["freq"]))
+    neu_reich = frage("Reichweite (m)", str(einstellungen["reich"]))
+    neu_intervall = frage("Intervall (s)", str(einstellungen["intervall"]))
+    try:
+        einstellungen = {
+            "freq": int(neu_freq),
+            "reich": float(neu_reich),
+            "intervall": float(neu_intervall)
+        }
+    except ValueError:
+        print("Ungültige Eingabe – nutze Standardwerte.")
+
     while True:
         menü_zeigen()
         wahl = menü_auswahl()
