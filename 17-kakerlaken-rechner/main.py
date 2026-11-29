@@ -1,3 +1,35 @@
+import os
+
+
+HIGHSCORE_DATEI = "highscore.txt"
+
+
+def lade_highscore():
+    """Lädt den Highscore aus der Datei. Gibt (min_feger, name) oder (None, None) zurück."""
+    if not os.path.exists(HIGHSCORE_DATEI):
+        return None, None
+    try:
+        with open(HIGHSCORE_DATEI, "r", encoding="utf-8") as f:
+            inhalt = f.read().strip()
+        if not inhalt:
+            return None, None
+        teile = inhalt.split("|")
+        if len(teile) == 2:
+            return int(teile[0]), teile[1]
+    except (ValueError, OSError):
+        pass
+    return None, None
+
+
+def speichere_highscore(feger, name):
+    """Speichert den neuen Highscore in die Datei."""
+    try:
+        with open(HIGHSCORE_DATEI, "w", encoding="utf-8") as f:
+            f.write(f"{feger}|{name}")
+    except OSError:
+        print("⚠️ Highscore konnte nicht gespeichert werden.")
+
+
 def frage(text, standard):
     try:
         return input(f"{text} (z. B. {standard}): ").strip() or standard
@@ -38,6 +70,7 @@ class Spieler:
         self.muenzen = 0
         self.ausdauer = 5
         self.kakerlaken_vertrieben = 0
+        self.feger_zaehler = 0
 
     def besen_aufheben(self, besen):
         self.inventar.append(besen)
@@ -79,6 +112,7 @@ def kakerlake_begegnen(spieler):
     if aktion == "fegen":
         if besen.fegen():
             spieler.ausdauer -= 1
+            spieler.feger_zaehler += 1
             kakerlake.vertrieben = True
             print(f"Schwupp! Du fegst die {kakerlake.name} weg. Besen: {besen}, Ausdauer: {spieler.ausdauer}")
             return True
@@ -111,8 +145,25 @@ def main():
             spieler.muenzen += 1
             print(f"Kakerlaken vertrieben: {spieler.kakerlaken_vertrieben}/3 | Münzen: {spieler.muenzen}/3")
 
+    # Highscore laden und anzeigen
+    highscore_feger, highscore_name = lade_highscore()
+    if highscore_feger is not None:
+        print(f"\n🏆 Aktueller Highscore: {highscore_feger} Feger von {highscore_name}")
+    else:
+        print("\n🏆 Noch kein Highscore vorhanden.")
+
     if spieler.kakerlaken_vertrieben >= 3:
         print(f"\n🎉 Du hast 3 Kakerlaken vertrieben und {spieler.muenzen} Münzen gesammelt! Ziel erreicht.")
+        print(f"Du hast dafür {spieler.feger_zaehler} Feger gebraucht.")
+
+        # Highscore prüfen und speichern
+        if highscore_feger is None or spieler.feger_zaehler < highscore_feger:
+            print(f"🎊 Neuer Highscore! {spieler.feger_zaehler} Feger (bisher: {highscore_feger if highscore_feger else 'keiner'})")
+            speichere_highscore(spieler.feger_zaehler, spieler.name)
+        elif spieler.feger_zaehler == highscore_feger:
+            print(f"🤝 Gleichstand mit dem Highscore ({highscore_feger} Feger).")
+        else:
+            print(f"Highscore nicht geschlagen (Bestwert: {highscore_feger} Feger).")
     else:
         print("\n💤 Ausdauer aufgebraucht. Game Over.")
 
