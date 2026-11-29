@@ -1,6 +1,8 @@
 import sys
 import time
 import random
+import json
+import os
 
 # ANSI-Farben
 GRUEN = "\033[92m"
@@ -8,6 +10,8 @@ GELB = "\033[93m"
 ROT = "\033[91m"
 BRAUN = "\033[33m"
 RESET = "\033[0m"
+
+CONFIG_DATEI = "detektor_config.json"
 
 # ---------- kleine Helfer ----------
 def frage(text, standard):
@@ -21,6 +25,33 @@ def frage(text, standard):
 def clear_line():
     """Löscht die aktuelle Zeile (für Animation)."""
     print("\r\033[K", end="", flush=True)
+
+def lade_config():
+    """Lädt Config aus JSON, gibt Defaults zurück falls fehlgeschlagen."""
+    default = {"empfindlichkeit": 1, "scan_modus": "schnell"}
+    if not os.path.exists(CONFIG_DATEI):
+        return default
+    try:
+        with open(CONFIG_DATEI, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        # Validierung
+        emp = data.get("empfindlichkeit", 1)
+        mod = data.get("scan_modus", "schnell")
+        if not (isinstance(emp, int) and 1 <= emp <= 3):
+            emp = 1
+        if mod not in ("schnell", "tief"):
+            mod = "schnell"
+        return {"empfindlichkeit": emp, "scan_modus": mod}
+    except (json.JSONDecodeError, OSError):
+        return default
+
+def speichere_config(empfindlichkeit, scan_modus):
+    """Speichert Config als JSON."""
+    try:
+        with open(CONFIG_DATEI, "w", encoding="utf-8") as f:
+            json.dump({"empfindlichkeit": empfindlichkeit, "scan_modus": scan_modus}, f)
+    except OSError as e:
+        print(f"{ROT}Config speichern fehlgeschlagen: {e}{RESET}")
 
 # ---------- simulierte Welt ----------
 RAEUME = [
@@ -40,21 +71,31 @@ def generiere_aktivitaet():
 AKTIVITAET = generiere_aktivitaet()
 
 # ---------- Scan-Logik ----------
-def scanne_raum(raum_name, verstecke, empfindlichkeit):
-    """Scannt einen Raum, gibt Fundliste zurück."""
+def scanne_raum(raum_name, verstecke, empfindlichkeit, scan_modus):
+    """Scannt einen Raum, gibt Fundliste zurück. Modus beeinflusst Animation & Schwellen."""
     print(f"\n🔎 Scanne: {raum_name}")
     funde = []
+    # Modus-Parameter
+    if scan_modus == "tief":
+        schritte = 20
+        schlaf = 0.03
+        schwelle_basis = 25  # tiefer scannt empfindlicher
+    else:  # schnell
+        schritte = 10
+        schlaf = 0.04
+        schwelle_basis = 30
+
     for v in verstecke:
         klar = AKTIVITAET[v]
-        # Empfindlichkeit hebt den Wert an
         wert = min(100, klar + (empfindlichkeit - 1) * 15)
         # Animierter Balken
-        for i in range(1, 11):
+        for i in range(1, schritte + 1):
             clear_line()
-            print(f"  {v:20s} [{'#'*i}{'.'*(10-i)}] {wert}%", end="", flush=True)
-            time.sleep(0.04)
+            balken = '#' * i + '.' * (schritte - i)
+            print(f"  {v:20s} [{balken}] {wert}%", end="", flush=True)
+            time.sleep(schlaf)
         clear_line()
-        if wert >= 30:  # Schwelle für jeglichen Befall
+        if wert >= schwelle_basis:
             if wert >= 70:
                 stufe = "hoch"
                 farbe = ROT
@@ -72,25 +113,54 @@ def scanne_raum(raum_name, verstecke, empfindlichkeit):
         time.sleep(0.08)
     return funde
 
-def menue():
-    """Zeigt Menü, liest Wahl."""
+def menue(empfindlichkeit, scan_modus):
+    """Zeigt Menü mit aktuellen Einstellungen, liest Wahl."""
     print("\n=== KAKERLAKEN-DETEKTOR ===")
-    print("1 – Scan starten")
-    print("2 – Einstellungen (Empfindlichkeit)")
-    print("3 – Beenden")
+    print(f"1 – Scan starten")
+    print(f"2 – Einstellungen (Empfindlichkeit: {empfindlichkeit}, Modus: {scan_modus})")
+    print(f"3 – Beenden")
     return frage("Wahl", "1")
 
+def einstellungen_menue(empfindlichkeit, scan_modus):
+    """Untermenü für Einstellungen."""
+    print("\n--- EINSTELLUNGEN ---")
+    print(f"1 – Empfindlichkeit (aktuell: {empfindlichkeit})")
+    print(f"2 – Scan-Modus (aktuell: {scan_modus})")
+    print("3 – Zurück")
+    wahl = frage("Wahl", "3")
+    if wahl == "1":
+        neu = frage("Empfindlichkeit (1–3)", str(empfindlichkeit))
+        if neu.isdigit() and 1 <= int(neu) <= 3:
+            empfindlichkeit = int(neu)
+            print(f"Empfindlichkeit auf {empfindlichkeit} gesetzt.")
+        else:
+            print("Ungültig – bleibt bei", empfindlichkeit)
+    elif wahl == "2":
+        neu = frage("Scan-Modus (schnell/tief)", scan_modus).lower()
+        if neu in ("schnell", "tief"):
+            scan_modus = neu
+            print(f"Scan-Modus auf {scan_modus} gesetzt.")
+        else:
+            print("Ungültig – bleibt bei", scan_modus)
+    elif wahl == "3":
+        pass
+    else:
+        print("Unbekannt.")
+    return empfindlichkeit, scan_modus
+
 def main():
-    empfindlichkeit = 1  # 1=normal, 2=erhöht, 3=hoch
+    config = lade_config()
+    empfindlichkeit = config["empfindlichkeit"]
+    scan_modus = config["scan_modus"]
     alle_funde = []
 
     while True:
-        wahl = menue()
+        wahl = menue(empfindlichkeit, scan_modus)
         if wahl == "1":
             alle_funde.clear()
-            print(f"\n🚀 Starte Suchlauf (Empfindlichkeit {empfindlichkeit})...")
+            print(f"\n🚀 Starte Suchlauf (Empfindlichkeit {empfindlichkeit}, Modus: {scan_modus})...")
             for r in RAEUME:
-                funde = scanne_raum(r["name"], r["verstecke"], empfindlichkeit)
+                funde = scanne_raum(r["name"], r["verstecke"], empfindlichkeit, scan_modus)
                 alle_funde.extend((r["name"], *f) for f in funde)
             # Zusammenfassung
             print("\n=== ZUSAMMENFASSUNG ===")
@@ -115,6 +185,7 @@ def main():
                         with open(dateiname, "w", encoding="utf-8") as f:
                             f.write("=== KAKERLAKEN-DETEKTOR PROTOKOLL ===\n")
                             f.write(f"Empfindlichkeit: {empfindlichkeit}\n")
+                            f.write(f"Scan-Modus: {scan_modus}\n")
                             f.write(f"Räume gescannt: {len(RAEUME)}\n\n")
                             for raum, versteck, wert, stufe, fund_art in alle_funde:
                                 f.write(f"{raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}\n")
@@ -122,12 +193,8 @@ def main():
                     except OSError as e:
                         print(f"{ROT}Fehler beim Speichern: {e}{RESET}")
         elif wahl == "2":
-            neu = frage("Empfindlichkeit (1–3)", str(empfindlichkeit))
-            if neu.isdigit() and 1 <= int(neu) <= 3:
-                empfindlichkeit = int(neu)
-                print(f"Empfindlichkeit auf {empfindlichkeit} gesetzt.")
-            else:
-                print("Ungültig – bleibt bei", empfindlichkeit)
+            empfindlichkeit, scan_modus = einstellungen_menue(empfindlichkeit, scan_modus)
+            speichere_config(empfindlichkeit, scan_modus)
         elif wahl == "3":
             print("Tschüss – halt die Fühler steif!")
             break
