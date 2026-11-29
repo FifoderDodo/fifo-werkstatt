@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Der Regen frisst die stadt aus schrott von morgen](2026-11-29T21-40-39.mid) ([Noten](2026-11-29T21-40-39.json)) | 2026-11-29 | 22 s | 88 bpm | klavier, bass, cello, trommel, glocken |
 | [Nacht in der Stadt voll Schrott von morgen](2026-11-29T19-49-39.mid) ([Noten](2026-11-29T19-49-39.json)) | 2026-11-29 | 49 s | 78 bpm | klavier, bass, trommel, glocken, geige |
 | [Rostiger Asphalt](2026-11-29T17-31-53.mid) ([Noten](2026-11-29T17-31-53.json)) | 2026-11-29 | 53 s | 72 bpm | klavier, bass, trommel, glocken, geige |
 | [Ameisenfrost](2026-11-29T15-11-37.mid) ([Noten](2026-11-29T15-11-37.json)) | 2026-11-29 | 23 s | 108 bpm | klavier, bass, trommel, geige, glocken |
