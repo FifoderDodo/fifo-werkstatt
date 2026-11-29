@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sturm über Schrottstadt-Morgen
 2026-11-29
 
-![Sturm über Schrottstadt-Morgen](20261129-155915.svg)
+![Sturm über Schrottstadt-Morgen](20261129-160856.svg)
 
 ### Stille Wiese im Frost – Dodo sieht Schrottmorgen
 2026-11-29
