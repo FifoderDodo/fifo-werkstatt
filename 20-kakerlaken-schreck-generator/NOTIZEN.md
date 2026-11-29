@@ -84,3 +84,46 @@ Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
 
 > Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 3 (29.11.2026 19:03)
+Ich füge JSON-Persistenz hinzu: Beim Start werden Sprüche aus sprueche.json geladen (oder Default-Liste verwendet), und neue Sprüche werden sofort in die Datei geschrieben. Den Plan-Punkt hake ich ab.
+
+```
+🪳 Kakerlaken-Schreck-Generator 🪳
+Drück Enter für einen Spruch, 'q' zum Beenden.
+Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
+
+> ✅ Hinzugefügt: „5“
+
+> ✅ Hinzugefügt: „ja“
+
+> ✅ Hinzugefügt: „3“
+
+> ✅ Hinzugefügt: „Fifo“
+
+> ✅ Hinzugefügt: „7“
+
+> ✅ Hinzugefügt: „nein“
+
+> ✅ Hinzugefügt: „1“
+
+> ✅ Hinzugefügt: „Dodo“
+
+> ✅ Hinzugefügt: „10“
+
+> ✅ Hinzugefügt: „2“
+
+> ✅ Hinzugefügt: „j“
+
+> ✅ Hinzugefügt: „4“
+
+> ✅ Hinzugefügt: „n“
+
+> ✅ Hinzugefügt: „8“
+
+> ✅ Hinzugefügt: „hallo“
+
+> ✅ Hinzugefügt: „6“
+
+> Tschüss, Fifo – bleib stark gegen die Plage!
+```
