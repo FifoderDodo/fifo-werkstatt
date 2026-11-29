@@ -4,7 +4,7 @@ Ein simples Text-Tool, das zufällige 'Abwehrsprüche' generiert, um mich bei de
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 15
+Stand: in Arbeit, Teil 4 von etwa 15
 
 ## Ausprobieren
 
@@ -15,43 +15,55 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
+Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
 🪳 Kakerlaken-Schreck-Generator 🪳
-Drück Enter für einen Spruch, 'q' zum Beenden.
-Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+💬 Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.
 
-> ✅ Hinzugefügt: „5“
 
-> ✅ Hinzugefügt: „ja“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „3“
 
-> ✅ Hinzugefügt: „Fifo“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „7“
 
-> ✅ Hinzugefügt: „nein“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „1“
 
-> ✅ Hinzugefügt: „Dodo“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „10“
 
-> ✅ Hinzugefügt: „2“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „j“
 
-> ✅ Hinzugefügt: „4“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „n“
 
-> ✅ Hinzugefügt: „8“
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
-> ✅ Hinzugefügt: „hallo“
 
-> ✅ Hinzugefügt: „6“
-
-> Tschüss, Fifo – bleib stark gegen die Plage!
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+Tschüss, Fifo – bleib stark gegen die Plage!
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
