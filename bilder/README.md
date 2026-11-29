@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Raupe im Schrottmorgen
+2026-11-29
+
+![Frost-Raupe im Schrottmorgen](20261129-115518.svg)
+
 ### Fluss ohne Schrott
 2026-11-29
 
