@@ -21,6 +21,16 @@ class Besen:
         return False
 
 
+class Kakerlake:
+    """Eine virtuelle Kakerlake, die gefegt werden kann."""
+    def __init__(self, name="Kakerlake"):
+        self.name = name
+        self.vertrieben = False
+
+    def __str__(self):
+        return f"{self.name}"
+
+
 class Spieler:
     def __init__(self, name):
         self.name = name
@@ -40,6 +50,43 @@ class Spieler:
             for i, gegenstand in enumerate(self.inventar, 1):
                 print(f"  {i}. {gegenstand}")
 
+    def hat_besen(self):
+        for gegenstand in self.inventar:
+            if isinstance(gegenstand, Besen):
+                return gegenstand
+        return None
+
+
+def kakerlake_begegnen(spieler):
+    """Zufällige Begegnung mit einer Kakerlake."""
+    print("\n🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!")
+    kakerlake = Kakerlake()
+    print(f"Eine {kakerlake}.")
+
+    if spieler.ausdauer <= 0:
+        print("Du bist zu erschöpft, um zu handeln. Die Kakerlake entkommt...")
+        return
+
+    besen = spieler.hat_besen()
+    if not besen:
+        print("Du hast keinen Besen! Die Kakerlake entkommt...")
+        return
+
+    print(f"Dein {besen.name} liegt bereit. Ausdauer: {spieler.ausdauer}")
+    aktion = frage("Was tust du? (fegen/fliehen)", "fegen").lower()
+
+    if aktion == "fegen":
+        if besen.fegen():
+            spieler.ausdauer -= 1
+            kakerlake.vertrieben = True
+            print(f"Schwupp! Du fegst die {kakerlake.name} weg. Besen: {besen}, Ausdauer: {spieler.ausdauer}")
+        else:
+            print("Dein Besen ist kaputt! Die Kakerlake entkommt...")
+    elif aktion == "fliehen":
+        print("Du rennst weg. Die Kakerlake entkommt...")
+    else:
+        print("Unentschlossenheit... Die Kakerlake entkommt...")
+
 
 def main():
     name = frage("Wie heißt du?", "Fifo")
@@ -50,6 +97,9 @@ def main():
     besen = Besen("Holzbesen")
     spieler.besen_aufheben(besen)
     spieler.inventar_zeigen()
+
+    # Zufällige Kakerlaken-Begegnung
+    kakerlake_begegnen(spieler)
 
     print("\nDrücke Enter, um fortzufahren...")
     try:
