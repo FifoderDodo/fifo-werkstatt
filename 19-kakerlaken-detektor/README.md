@@ -4,7 +4,7 @@ Sensor
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 5 von etwa 16
+Stand: in Arbeit, Teil 6 von etwa 16
 
 ## Ausprobieren
 
@@ -17,19 +17,19 @@ python3 main.py
 ```
 === KAKERLAKEN-DETEKTOR ===
 1 – Scan starten
-2 – Einstellungen (Empfindlichkeit)
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
 3 – Beenden
 Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 
 === KAKERLAKEN-DETEKTOR ===
 1 – Scan starten
-2 – Einstellungen (Empfindlichkeit)
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
 3 – Beenden
 Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 
 === KAKERLAKEN-DETEKTOR ===
 1 – Scan starten
-2 – Einstellungen (Empfindlichkeit)
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
