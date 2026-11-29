@@ -87,6 +87,8 @@ def main():
         if eingabe == "n":
             if sprueche:
                 eintrag = random.choice(sprueche)
+                eintrag["count"] = eintrag.get("count", 0) + 1
+                speichere_sprueche(sprueche)
                 print(f"\n💬 [{eintrag['kategorie']}] {eintrag['text']}\n")
             else:
                 print("\n📭 Noch keine Sprüche da.\n")
@@ -120,6 +122,7 @@ def main():
             else:
                 print("\n📭 Noch keine Sprüche da.\n")
         elif eingabe == "b":
+            zeige_statistik(sprueche)
             print("Tschüss, Fifo – bleib stark gegen die Plage!")
             break
         else:
