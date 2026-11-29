@@ -22,12 +22,56 @@ def menü_auswahl():
 
 
 def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
-    """Platzhalter für eine Simulationsrunde – gibt Dummy-Ergebnis zurück."""
+    """Simuliert eine Runde: Kakerlake nähert sich, Barriere pulsiert, Ergebnis wird ermittelt."""
+    import random
+    import time
+
+    # Startdistanz zufällig außerhalb der Reichweite (4-10 m)
+    start_distanz = random.uniform(barriere_reichweite + 1.0, 10.0)
+    distanz = start_distanz
+    geschwindigkeit = 0.5  # m/s Annäherung
+    zeit_schritt = 0.1     # Simulationsschritt in Sekunden
+    barriere_aktiv = False
+    zeit_seit_puls = 0.0
+
     print(f"\n[Simulation] Frequenz={barriere_freq} Hz, Reichweite={barriere_reichweite} m, Intervall={barriere_intervall} s")
-    print("Kakerlake nähert sich... 🪳")
-    print("Barriere aktiv! 🔊")
-    print("→ Kakerlake abgeschreckt (Demo-Ergebnis)")
-    return {"erfolg": True, "distanz": 0.5}
+    print(f"Kakerlake startet bei {distanz:.1f} m Entfernung. 🪳")
+
+    while distanz > 0:
+        # Zeit fortschreiten
+        zeit_seit_puls += zeit_schritt
+
+        # Barriere pulsiert im Intervall
+        if zeit_seit_puls >= barriere_intervall:
+            barriere_aktiv = True
+            zeit_seit_puls = 0.0
+            print(f"  Barriere pulsiert! 🔊 (Distanz: {distanz:.1f} m)")
+        else:
+            barriere_aktiv = False
+
+        # Kakerlake nähert sich
+        distanz -= geschwindigkeit * zeit_schritt
+        if distanz < 0:
+            distanz = 0
+
+        # Prüfen ob Barriere wirkt (nur wenn aktiv und in Reichweite)
+        if barriere_aktiv and distanz <= barriere_reichweite:
+            # Wirkungswahrscheinlichkeit: höher bei höherer Frequenz, niedrigerer Distanz
+            basis_wahrscheinlichkeit = 0.3
+            freq_bonus = min(barriere_freq / 50000, 0.4)  # max +40% bei 50k Hz
+            distanz_faktor = 1.0 - (distanz / barriere_reichweite)  # 0 bis 1
+            wahrscheinlichkeit = basis_wahrscheinlichkeit + freq_bonus + distanz_faktor * 0.3
+            wahrscheinlichkeit = min(wahrscheinlichkeit, 0.95)
+
+            if random.random() < wahrscheinlichkeit:
+                print(f"→ Kakerlake abgeschreckt bei {distanz:.2f} m! ✅")
+                return {"erfolg": True, "distanz": round(distanz, 2)}
+
+        # Kurze Pause für Lesbarkeit (nur in Demo, nicht im Test)
+        # time.sleep(0.05)  # Auskommentiert für schnelle Tests
+
+    print(f"→ Kakerlake durchgebrochen bei 0.00 m! ❌")
+    return {"erfolg": False, "distanz": 0.0}
 
 
 def statistik_zeigen(stats):
