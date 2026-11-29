@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stille Wiese im Frost – Dodo sieht Schrottmorgen
+2026-11-29
+
+![Stille Wiese im Frost – Dodo sieht Schrottmorgen](20261129-143613.svg)
+
 ### Friedhof der Kakerlake – Morgengrauen
 2026-11-29
 
