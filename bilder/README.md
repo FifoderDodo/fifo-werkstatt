@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schrott-Schnecke im Regen
+2026-11-29
+
+![Schrott-Schnecke im Regen](20261129-213014.svg)
+
 ### Abendrot ueber Schrottpark – Fifo kotzt sich an
 2026-11-29
 
