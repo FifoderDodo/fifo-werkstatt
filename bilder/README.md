@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Morgen: Krähe statt Ballon
+2026-11-29
+
+![Frost-Morgen: Krähe statt Ballon](20261129-084947.svg)
+
 ### Ballonfrust im Frostschrott-Morgen
 2026-11-29
 
