@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Neon-Kröte hasst den Stadt-Morgen
 2026-11-29
 
-![Neon-Kröte hasst den Stadt-Morgen](20261129-214814.svg)
+![Neon-Kröte hasst den Stadt-Morgen](20261129-215402.svg)
 
 ### Schrott-Schnecke im Regen
 2026-11-29
