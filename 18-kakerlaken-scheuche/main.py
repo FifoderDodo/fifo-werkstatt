@@ -21,6 +21,38 @@ def menü_auswahl():
     return frage("Wähle Option", "1")
 
 
+def _zeichne_ascii(barriere_reichweite, distanz, barriere_aktiv):
+    """Erzeugt eine einfache ASCII-Darstellung: Barriere bei Reichweite, Kakerlake bei Distanz."""
+    # Skalierung: 1 Meter = 4 Zeichen, max 60 Zeichen Breite
+    skala = 4
+    max_breite = 60
+    barriere_pos = int(barriere_reichweite * skala)
+    kakerlake_pos = int(max(0, distanz) * skala)
+    # Begrenzen auf Anzeigebereich
+    barriere_pos = min(barriere_pos, max_breite - 1)
+    kakerlake_pos = min(kakerlake_pos, max_breite - 1)
+
+    linie = [" "] * max_breite
+    # Barriere markieren
+    if barriere_aktiv:
+        linie[barriere_pos] = "█"  # aktiv: voller Block
+    else:
+        linie[barriere_pos] = "░"  # inaktiv: halber Block
+    # Kakerlake markieren
+    if kakerlake_pos != barriere_pos:
+        linie[kakerlake_pos] = "🪳"
+    else:
+        linie[kakerlake_pos] = "💥"  # Kollision
+
+    # Distanz-Marker alle 5 m
+    for m in range(0, int(max_breite / skala) + 1, 5):
+        pos = m * skala
+        if pos < max_breite and linie[pos] == " ":
+            linie[pos] = "·"
+
+    return "".join(linie)
+
+
 def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
     """Simuliert eine Runde: Kakerlake nähert sich, Barriere pulsiert, Ergebnis wird ermittelt."""
     import random
@@ -36,6 +68,8 @@ def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
 
     print(f"\n[Simulation] Frequenz={barriere_freq} Hz, Reichweite={barriere_reichweite} m, Intervall={barriere_intervall} s")
     print(f"Kakerlake startet bei {distanz:.1f} m Entfernung. 🪳")
+    print(f"Legende: █ Barriere aktiv, ░ Barriere inaktiv, 🪳 Kakerlake, 💥 Kollision, · 5m-Marker")
+    print(_zeichne_ascii(barriere_reichweite, distanz, barriere_aktiv))
 
     while distanz > 0:
         # Zeit fortschreiten
@@ -53,6 +87,9 @@ def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
         distanz -= geschwindigkeit * zeit_schritt
         if distanz < 0:
             distanz = 0
+
+        # ASCII-Visualisierung jedes Schritt (kann bei Bedarf gedrosselt werden)
+        print(_zeichne_ascii(barriere_reichweite, distanz, barriere_aktiv))
 
         # Prüfen ob Barriere wirkt (nur wenn aktiv und in Reichweite)
         if barriere_aktiv and distanz <= barriere_reichweite:
