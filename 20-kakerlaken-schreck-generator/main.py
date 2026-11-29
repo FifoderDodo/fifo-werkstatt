@@ -29,16 +29,20 @@ def lade_sprueche() -> list[dict]:
                     erg = []
                     for eintrag in daten:
                         if isinstance(eintrag, str):
-                            erg.append({"text": eintrag, "kategorie": "Motivation"})
+                            erg.append({"text": eintrag, "kategorie": "Motivation", "count": 0})
                         elif isinstance(eintrag, dict) and "text" in eintrag:
                             kat = eintrag.get("kategorie", "Motivation")
                             if kat not in KATEGORIEN:
                                 kat = "Motivation"
-                            erg.append({"text": str(eintrag["text"]), "kategorie": kat})
+                            count = eintrag.get("count", 0)
+                            if not isinstance(count, int):
+                                count = 0
+                            erg.append({"text": str(eintrag["text"]), "kategorie": kat, "count": count})
                     return erg
         except (json.JSONDecodeError, OSError):
             pass
-    return DEFAULT_SPRUECHE.copy()
+    # Default-Sprüche mit count=0
+    return [{"text": s["text"], "kategorie": s["kategorie"], "count": 0} for s in DEFAULT_SPRUECHE]
 
 
 def speichere_sprueche(sprueche: list[dict]) -> None:
@@ -47,6 +51,19 @@ def speichere_sprueche(sprueche: list[dict]) -> None:
             json.dump(sprueche, f, ensure_ascii=False, indent=2)
     except OSError:
         pass  # still fehlschlagen, Programm läuft weiter
+
+
+def zeige_statistik(sprueche: list[dict]) -> None:
+    if not sprueche:
+        return
+    gesamt = sum(s.get("count", 0) for s in sprueche)
+    if gesamt == 0:
+        return
+    meist = max(sprueche, key=lambda s: s.get("count", 0))
+    print("\n📊 Statistik:")
+    print(f"   Gesamtaufrufe: {gesamt}")
+    print(f"   Meistgenutzt: [{meist['kategorie']}] {meist['text']} ({meist.get('count', 0)}×)")
+    print()
 
 
 def zeige_menu():
