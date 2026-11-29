@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dicke Brummhummel im Frostgras
+2026-11-29
+
+![Dicke Brummhummel im Frostgras](20261129-135632.svg)
+
 ### Frost-Raupe im Schrottmorgen III
 2026-11-29
 
