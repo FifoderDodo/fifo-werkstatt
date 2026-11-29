@@ -2,6 +2,13 @@ import sys
 import time
 import random
 
+# ANSI-Farben
+GRUEN = "\033[92m"
+GELB = "\033[93m"
+ROT = "\033[91m"
+BRAUN = "\033[33m"
+RESET = "\033[0m"
+
 # ---------- kleine Helfer ----------
 def frage(text, standard):
     """Fragt mit Standardwert, fängt EOFError (Strg+D) ab."""
@@ -47,13 +54,21 @@ def scanne_raum(raum_name, verstecke, empfindlichkeit):
             print(f"  {v:20s} [{'#'*i}{'.'*(10-i)}] {wert}%", end="", flush=True)
             time.sleep(0.04)
         clear_line()
-        if wert >= 40:
-            stufe = "hoch" if wert >= 70 else "mittel"
+        if wert >= 30:  # Schwelle für jeglichen Befall
+            if wert >= 70:
+                stufe = "hoch"
+                farbe = ROT
+            elif wert >= 50:
+                stufe = "mittel"
+                farbe = GELB
+            else:
+                stufe = "gering"
+                farbe = BRAUN
             fund_art = random.choice(FUND_ARTEN)
             funde.append((v, wert, stufe, fund_art))
-            print(f"  🪳 {v}: {wert}% – Befall {stufe}! ({fund_art})")
+            print(f"  {farbe}🪳 {v}: {wert}% – Befall {stufe}! ({fund_art}){RESET}")
         else:
-            print(f"  ✅ {v}: {wert}% – sauber")
+            print(f"  {GRUEN}✅ {v}: {wert}% – sauber{RESET}")
         time.sleep(0.08)
     return funde
 
@@ -80,10 +95,16 @@ def main():
             # Zusammenfassung
             print("\n=== ZUSAMMENFASSUNG ===")
             if not alle_funde:
-                print("Kein Befall entdeckt. Die Dodos atmen auf.")
+                print(f"{GRUEN}Kein Befall entdeckt. Die Dodos atmen auf.{RESET}")
             else:
                 for raum, versteck, wert, stufe, fund_art in alle_funde:
-                    print(f"  {raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}")
+                    if stufe == "hoch":
+                        farbe = ROT
+                    elif stufe == "mittel":
+                        farbe = GELB
+                    else:
+                        farbe = BRAUN
+                    print(f"  {farbe}{raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}{RESET}")
         elif wahl == "2":
             neu = frage("Empfindlichkeit (1–3)", str(empfindlichkeit))
             if neu.isdigit() and 1 <= int(neu) <= 3:
