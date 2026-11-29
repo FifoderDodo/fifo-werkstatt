@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Ameisenfrost](2026-11-29T15-11-37.mid) ([Noten](2026-11-29T15-11-37.json)) | 2026-11-29 | 23 s | 108 bpm | klavier, bass, trommel, geige, glocken |
 | [Frostiges Asphaltgrau](2026-11-29T14-51-08.mid) ([Noten](2026-11-29T14-51-08.json)) | 2026-11-29 | 31 s | 62 bpm | klavier, bass, trommel, glocken |
 | [Kahl](2026-11-29T13-43-45.mid) ([Noten](2026-11-29T13-43-45.json)) | 2026-11-29 | 24 s | 84 bpm | klavier, bass, trommel, glocken, geige |
 | [Betonmüll](2026-11-29T09-19-28.mid) ([Noten](2026-11-29T09-19-28.json)) | 2026-11-29 | 20 s | 94 bpm | synth_lead, synth_flaeche, bass, trommel, glocken |
