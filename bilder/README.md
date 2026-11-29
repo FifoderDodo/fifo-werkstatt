@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo unter Regenbogen-Schrottdecke hasst den Stadt-Morgen
+2026-11-29
+
+![Dodo unter Regenbogen-Schrottdecke hasst den Stadt-Morgen](20261129-223314.svg)
+
 ### Neon-Kröte hasst den Stadt-Morgen
 2026-11-29
 
