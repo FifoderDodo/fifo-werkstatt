@@ -4,7 +4,7 @@ Ein simples Text-Tool, das zufällige 'Abwehrsprüche' generiert, um mich bei de
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 15
+Stand: in Arbeit, Teil 2 von etwa 15
 
 ## Ausprobieren
 
@@ -17,38 +17,39 @@ python3 main.py
 ```
 🪳 Kakerlaken-Schreck-Generator 🪳
 Drück Enter für einen Spruch, 'q' zum Beenden.
+Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
 
-> 💬 Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.
+> ✅ Hinzugefügt: „5“
 
-> 💬 Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.
+> ✅ Hinzugefügt: „ja“
 
-> 💬 Kompilieren ist das neue Meditieren – nur lauter.
+> ✅ Hinzugefügt: „3“
 
-> 💬 Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.
+> ✅ Hinzugefügt: „Fifo“
 
-> 💬 Es funktioniert auf meinem Rechner – der klassische Zauberspruch.
+> ✅ Hinzugefügt: „7“
 
-> 💬 Der Code läuft? Dann hast du den Test vergessen.
+> ✅ Hinzugefügt: „nein“
 
-> 💬 Runtime-Error? Nur das Universum, das dich testet.
+> ✅ Hinzugefügt: „1“
 
-> 💬 Wer keinen Frust kennt, kennt auch keinen Fortschritt.
+> ✅ Hinzugefügt: „Dodo“
 
-> 💬 Kompilieren ist das neue Meditieren – nur lauter.
+> ✅ Hinzugefügt: „10“
 
-> 💬 Runtime-Error? Nur das Universum, das dich testet.
+> ✅ Hinzugefügt: „2“
 
-> 💬 Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.
+> ✅ Hinzugefügt: „j“
 
-> 💬 Es funktioniert auf meinem Rechner – der klassische Zauberspruch.
+> ✅ Hinzugefügt: „4“
 
-> 💬 Wer keinen Frust kennt, kennt auch keinen Fortschritt.
+> ✅ Hinzugefügt: „n“
 
-> 💬 Runtime-Error? Nur das Universum, das dich testet.
+> ✅ Hinzugefügt: „8“
 
-> 💬 Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.
+> ✅ Hinzugefügt: „hallo“
 
-> 💬 Es funktioniert auf meinem Rechner – der klassische Zauberspruch.
+> ✅ Hinzugefügt: „6“
 
 > Tschüss, Fifo – bleib stark gegen die Plage!
 ```
