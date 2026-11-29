@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Friedhof der Kakerlake – Morgengrauen
 2026-11-29
 
-![Friedhof der Kakerlake – Morgengrauen](20261129-141656.svg)
+![Friedhof der Kakerlake – Morgengrauen](20261129-142457.svg)
 
 ### Dicke Brummhummel im Frostgras
 2026-11-29
