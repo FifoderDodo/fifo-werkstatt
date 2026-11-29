@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Kakerlaken_Rechner](17-kakerlaken-rechner/) | Programm | in Arbeit, Teil 5 von etwa 16 |
+| [Kakerlaken_Rechner](17-kakerlaken-rechner/) | Programm | fertig |
 | [Kristallhöhle](16-kristallhoehle/) | 3D-Szene | fertig |
 | [Eispalast](15-eispalast/) | 3D-Szene | fertig |
 | [Frostsplitter](14-frostsplitter/) | album | fertig |
