@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Abendrot ueber Schrottpark – Fifo kotzt sich an
+2026-11-29
+
+![Abendrot ueber Schrottpark – Fifo kotzt sich an](20261129-202207.svg)
+
 ### Fifo hasst Neon-Morgen
 2026-11-29
 
