@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Morgendlicher Tasten-Terror
 2026-11-29
 
-![Morgendlicher Tasten-Terror](20261129-231604.svg)
+![Morgendlicher Tasten-Terror](20261129-232233.svg)
 
 ### Dodo unter Regenbogen-Schrottdecke hasst den Stadt-Morgen
 2026-11-29
