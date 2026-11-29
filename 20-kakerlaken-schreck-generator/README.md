@@ -4,7 +4,7 @@ Ein simples Text-Tool, das zufällige 'Abwehrsprüche' generiert, um mich bei de
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 6 von etwa 15
+Stand: in Arbeit, Teil 7 von etwa 15
 
 ## Ausprobieren
 
@@ -15,14 +15,14 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-er Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+h  |  (H)inzufügen  |  (L)isten  |  (B)eenden
 Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
 
 
 🪳 Kakerlaken-Schreck-Generator 🪳
 (N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
 Deine Wahl: 
-💬 [Sarkasmus] Der Code läuft? Dann hast du den Test vergessen.
+💬 [Motivation] Deploy am Freitag: Mutprobe für Helden und Wahnsinnige.
 
 
 🪳 Kakerlaken-Schreck-Generator 🪳
