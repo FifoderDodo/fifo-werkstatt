@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stacheliger Stampfer: Stadt-Schrott-Dämmerung
+2026-11-29
+
+![Stacheliger Stampfer: Stadt-Schrott-Dämmerung](20261129-233839.svg)
+
 ### Morgendlicher Tasten-Terror
 2026-11-29
 
