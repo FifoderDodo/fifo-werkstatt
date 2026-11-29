@@ -30,3 +30,46 @@ Was tust du? (fegen/fliehen) (z. B. fegen): Unentschlossenheit... Die Kakerlake 
 Drücke Enter, um fortzufahren...
 Bis zum nächsten Schritt, tapferer Feger!
 ```
+
+## Teil 3 (29.11.2026 09:45)
+Ich füge eine Schleife für mehrere Kakerlaken-Begegnungen in main() ein und einen Zähler für vertriebene Kakerlaken beim Spieler. Die Funktion kakerlake_begegnen gibt nun zurück, ob die Kakerlake vertrieben wurde, damit die Schleife den Zähler erhöhen kann.
+
+```
+ Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 5
+Was tust du? (fegen/fliehen) (z. B. fegen): Unentschlossenheit... Die Kakerlake entkommt...
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 5
+Was tust du? (fegen/fliehen) (z. B. fegen): Unentschlossenheit... Die Kakerlake entkommt...
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 5
+Was tust du? (fegen/fliehen) (z. B. fegen): Unentschlossenheit... Die Kakerlake entkommt...
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 5
+Was tust du? (fegen/fliehen) (z. B. fegen): Schwupp! Du fegst die Kakerlake weg. Besen: Holzbesen (Haltbarkeit: 9), Ausdauer: 4
+Kakerlaken vertrieben: 1/3
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 4
+Was tust du? (fegen/fliehen) (z. B. fegen): Schwupp! Du fegst die Kakerlake weg. Besen: Holzbesen (Haltbarkeit: 8), Ausdauer: 3
+Kakerlaken vertrieben: 2/3
+
+🪳 *Krabbel, krabbel* – Eine Kakerlake erscheint!
+Eine Kakerlake.
+Dein Holzbesen liegt bereit. Ausdauer: 3
+Was tust du? (fegen/fliehen) (z. B. fegen): Schwupp! Du fegst die Kakerlake weg. Besen: Holzbesen (Haltbarkeit: 7), Ausdauer: 2
+Kakerlaken vertrieben: 3/3
+
+🎉 Du hast 3 Kakerlaken vertrieben! Nächster Schritt: Münzen sammeln.
+
+Drücke Enter, um fortzufahren...
+Bis zum nächsten Schritt, tapferer Feger!
+```
