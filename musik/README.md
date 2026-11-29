@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kriechmuede](2026-11-29T23-31-44.mid) ([Noten](2026-11-29T23-31-44.json)) | 2026-11-29 | 51 s | 75 bpm | klavier, bass, trommel, glocken, geige |
 | [Nasser Müll im Morgenlicht](2026-11-29T22-47-22.mid) ([Noten](2026-11-29T22-47-22.json)) | 2026-11-29 | 24 s | 84 bpm | klavier, bass, trommel, glocken, cello |
 | [Nasse Federn im Muell](2026-11-29T22-22-25.mid) ([Noten](2026-11-29T22-22-25.json)) | 2026-11-29 | 16 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Schrottstadt von morgen](2026-11-29T22-11-24.mid) ([Noten](2026-11-29T22-11-24.json)) | 2026-11-29 | 23 s | 82 bpm | klavier, bass, trommel, glocken, gitarre |
