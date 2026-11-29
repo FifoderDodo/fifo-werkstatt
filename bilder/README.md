@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Dodo im Schrottpark bei Dämmerung
+2026-11-29
+
+![Frost-Dodo im Schrottpark bei Dämmerung](20261129-181551.svg)
+
 ### Morgenmuffel im Schrott
 2026-11-29
 
