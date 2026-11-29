@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Lärmpegel: Städteschrott am Morgen
 2026-11-29
 
-![Lärmpegel: Städteschrott am Morgen](20261129-081853.svg)
+![Lärmpegel: Städteschrott am Morgen](20261129-082539.svg)
 
 ### Morgenmuffel im Schrottreif
 2026-11-29
