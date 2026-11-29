@@ -45,3 +45,26 @@ Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
+
+## Teil 3 (29.11.2026 16:35)
+Ich habe die Scan-Animation um zufällige Fundmeldungen (Kotspuren, Häutungen, lebende Tiere) erweitert und den dritten Planpunkt in PLAN.md als erledigt markiert.
+
+```
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Tschüss – halt die Fühler steif!
+```
