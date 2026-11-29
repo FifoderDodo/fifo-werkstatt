@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Genervte Frostschnecke mit Schrottstadt
 2026-11-29
 
-![Genervte Frostschnecke mit Schrottstadt](20261129-100145.svg)
+![Genervte Frostschnecke mit Schrottstadt](20261129-100941.svg)
 
 ### Frost-Morgen: Krähe statt Ballon
 2026-11-29
