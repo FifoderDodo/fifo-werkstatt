@@ -16,18 +16,23 @@ SPRUECHE = [
 
 def main():
     print("🪳 Kakerlaken-Schreck-Generator 🪳")
-    print("Drück Enter für einen Spruch, 'q' zum Beenden.\n")
+    print("Drück Enter für einen Spruch, 'q' zum Beenden.")
+    print("Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.\n")
     while True:
         try:
-            eingabe = input("> ").strip().lower()
+            eingabe = input("> ").strip()
         except EOFError:
             print("\nTschüss, Fifo – bleib stark gegen die Plage!")
             break
-        if eingabe == "q":
+        if not eingabe:
+            spruch = random.choice(SPRUECHE)
+            print(f"💬 {spruch}\n")
+        elif eingabe.lower() == "q":
             print("Tschüss, Fifo – bleib stark gegen die Plage!")
             break
-        spruch = random.choice(SPRUECHE)
-        print(f"💬 {spruch}\n")
+        else:
+            SPRUECHE.append(eingabe)
+            print(f"✅ Hinzugefügt: „{eingabe}“\n")
 
 
 if __name__ == "__main__":
