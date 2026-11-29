@@ -91,3 +91,26 @@ Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
+
+## Teil 5 (29.11.2026 17:09)
+Füge nach der Zusammenfassung eine optionale Speicherfunktion hinzu, die Funde in eine Textdatei schreibt; hakden Plan-Punkt in PLAN.md ab.
+
+```
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit)
+3 – Beenden
+Wahl (z. B. 1): Tschüss – halt die Fühler steif!
+```
