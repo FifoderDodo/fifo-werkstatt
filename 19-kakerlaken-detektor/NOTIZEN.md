@@ -114,3 +114,26 @@ Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
+
+## Teil 6 (29.11.2026 17:19)
+Füge Scan-Modus (schnell/tief) und Config-Speicherung (JSON) hinzu. Lade Config beim Start, speichere bei Änderung. Menu um Scan-Modus erweitert, Scan-Logik nutzt Modus für Animationsgeschwindigkeit und Schwellenwerte.
+
+```
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Tschüss – halt die Fühler steif!
+```
