@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wütende Käfer verteidigen die Wiese vor dem Morgen
+2026-11-29
+
+![Wütende Käfer verteidigen die Wiese vor dem Morgen](20261129-165347.svg)
+
 ### Sturm über Schrottstadt-Morgen
 2026-11-29
 
