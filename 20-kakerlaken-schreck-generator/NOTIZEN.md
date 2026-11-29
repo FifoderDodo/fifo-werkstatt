@@ -127,3 +127,58 @@ Tipp einfach einen eigenen Spruch ein, um ihn hinzuzufügen.
 
 > Tschüss, Fifo – bleib stark gegen die Plage!
 ```
+
+## Teil 4 (29.11.2026 19:10)
+Hauptschleife auf Menü mit Buchstaben-Steuerung (N/H/L/B) umgebaut; Eingabe-Logik angepasst und PLAN.md abgehakt
+
+```
+Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+💬 Copy-Paste-Programmieren: Die Kunst, fremde Bugs zu adoptieren.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: ❓ Unbekannt. Bitte N, H, L oder B drücken.
+
+
+🪳 Kakerlaken-Schreck-Generator 🪳
+(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden
+Deine Wahl: 
+Tschüss, Fifo – bleib stark gegen die Plage!
+```
