@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Kalte Flügel über Roststadt
 2026-11-30
 
-![Kalte Flügel über Roststadt](20261130-161655.svg)
+![Kalte Flügel über Roststadt](20261130-162621.svg)
 
 ### Nebel ueber Rost und Stadt
 2026-11-30
