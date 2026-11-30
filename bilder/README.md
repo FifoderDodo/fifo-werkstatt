@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rote Ameise: Stadt-Schrott-Morgen-Groll
+2026-11-30
+
+![Rote Ameise: Stadt-Schrott-Morgen-Groll](20261130-132405.svg)
+
 ### Schrottstadt-Morgen: Der letzte Lichtblick
 2026-11-30
 
