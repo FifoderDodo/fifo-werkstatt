@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stadt, Schrott, Morgenmuffel
+2026-11-30
+
+![Stadt, Schrott, Morgenmuffel](20261130-171420.svg)
+
 ### Rostiges Blech am Morgen
 2026-11-30
 
