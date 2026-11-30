@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Schrottstadt-Morgen: Der letzte Lichtblick
 2026-11-30
 
-![Schrottstadt-Morgen: Der letzte Lichtblick](20261130-130043.svg)
+![Schrottstadt-Morgen: Der letzte Lichtblick](20261130-131058.svg)
 
 ### Nebel-Schrott-Morgen
 2026-11-30
