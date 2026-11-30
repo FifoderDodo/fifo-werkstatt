@@ -104,21 +104,29 @@ def grid_zu_strings(grid: list, breite: int) -> list:
 # Zeichnet das Feld mit Rahmen und Zählern
 def zeichne_feld(grid: list, runde: int, energie: int, breite: int, highscore: int) -> None:
     print("\033[2J\033[H", end="")
-    print("╔" + "═" * 42 + "╗")
-    print(f"║  Schild-Simulator  •  Runde {runde:3d}  •  Energie {energie:3d}  ║")
-    print(f"║  Highscore: {highscore:3d} Runden{' ' * 26}║")
-    print("╠" + "═" * 42 + "╣")
+    # Innere Breite = Grid-Breite + 2 (für die Leerzeichen links/rechts in ║ {line} ║)
+    inner_breite = breite + 2
+    rahmen_oben = "╔" + "═" * inner_breite + "╗"
+    rahmen_mitte = "╠" + "═" * inner_breite + "╣"
+    rahmen_unten = "╚" + "═" * inner_breite + "╝"
+    print(rahmen_oben)
+    # Titelzeile linksbündig, aufgefüllt auf inner_breite
+    titel = f"  Schild-Simulator  •  Runde {runde:3d}  •  Energie {energie:3d}"
+    print(f"║{titel:<{inner_breite}}║")
+    highscore_zeile = f"  Highscore: {highscore:3d} Runden"
+    print(f"║{highscore_zeile:<{inner_breite}}║")
+    print(rahmen_mitte)
     for line in grid_zu_strings(grid, breite):
         print(f"║ {line} ║")
-    print("╠" + "═" * 42 + "╣")
+    print(rahmen_mitte)
     # Zähler pro Typ anzeigen
     counts = zaehle_typen(grid)
     zaehler_zeile = "  ".join(f"{sym}:{cnt:2d}" for sym, cnt in counts.items() if cnt > 0)
     if zaehler_zeile:
-        print(f"║  {zaehler_zeile:<40} ║")
+        print(f"║  {zaehler_zeile:<{inner_breite - 4}}║")
     else:
-        print(f"║  {'Feld sauber!':<40} ║")
-    print("╚" + "═" * 42 + "╝")
+        print(f"║  {'Feld sauber!':<{inner_breite - 4}}║")
+    print(rahmen_unten)
     print("Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)")
 
 def frage(text: str, standard: str) -> str:
