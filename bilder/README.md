@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebelschrecke am Schrottholzbaum im Morgenbleich
+2026-11-30
+
+![Nebelschrecke am Schrottholzbaum im Morgenbleich](20261130-191112.svg)
+
 ### Blaupfeil im Nebel
 2026-11-30
 
