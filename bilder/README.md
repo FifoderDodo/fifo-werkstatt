@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Morgennebel über Stadt-Schrott-Schnecke
 2026-11-30
 
-![Morgennebel über Stadt-Schrott-Schnecke](20261130-090226.svg)
+![Morgennebel über Stadt-Schrott-Schnecke](20261130-091303.svg)
 
 ### Kreuzrücken-Morgen an der Rinden-Stadt
 2026-11-30
