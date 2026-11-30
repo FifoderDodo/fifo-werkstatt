@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Betonfrust](2026-11-30T18-07-21.mid) ([Noten](2026-11-30T18-07-21.json)) | 2026-11-30 | 29 s | 66 bpm | klavier, bass, trommel, glocken |
 | [Nebelkrach](2026-11-30T17-05-22.mid) ([Noten](2026-11-30T17-05-22.json)) | 2026-11-30 | 10 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Rostmorgen](2026-11-30T16-40-23.mid) ([Noten](2026-11-30T16-40-23.json)) | 2026-11-30 | 22 s | 88 bpm | klavier, bass, trommel, glocken, cello |
 | [Grauer Morgen im Schrott](2026-11-30T16-05-03.mid) ([Noten](2026-11-30T16-05-03.json)) | 2026-11-30 | 23 s | 84 bpm | klavier, bass, trommel, glocken, cello |
