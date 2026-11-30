@@ -3,6 +3,6 @@
 - [x] Simulationsgerüst: Parameter abfragen, Rundenzähler, einfache Anzeige der Köderpositionen
 - [x] Kakerlaken-Bewegung: zufällige Pfade, Anlockung durch Köderduft (Entfernung)
 - [x] Köderlogik: Platzierung, Wirkradius, Verbrauch, Nachfüll-Entscheidung
-- [ ] Schild-Status: Unsichtbarkeit, Energie, Effektivität pro Runde anzeigen
+- [x] Schild-Status: Unsichtbarkeit, Energie, Effektivität pro Runde anzeigen
 - [ ] Rundenzusammenfassung: gefangene Kakerlaken, Köderstand, Schildzustand
 - [ ] Speichern/Laden: Spielstand in JSON, sauberer Neustart
