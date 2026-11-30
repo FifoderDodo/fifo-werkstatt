@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Grauer Dunst im Schrott](2026-11-30T12-20-32.mid) ([Noten](2026-11-30T12-20-32.json)) | 2026-11-30 | 38 s | 76 bpm | klavier, bass, trommel, glocken, floete |
 | [Stadt im Schrott von morgen](2026-11-30T09-25-36.mid) ([Noten](2026-11-30T09-25-36.json)) | 2026-11-30 | 32 s | 60 bpm | klavier, bass, trommel, glocken |
 | [Verrosteter Beton und Graupel](2026-11-30T03-57-47.mid) ([Noten](2026-11-30T03-57-47.json)) | 2026-11-30 | 35 s | 68 bpm | klavier, bass, trommel, glocken, cello |
 | [Kakerlakenblues der stadt aus schrott von morgen](2026-11-30T00-03-21.mid) ([Noten](2026-11-30T00-03-21.json)) | 2026-11-30 | 27 s | 72 bpm | klavier, bass, trommel, glocken |
