@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenmuffel im Schrottgeäst
+2026-11-30
+
+![Morgenmuffel im Schrottgeäst](20261130-134443.svg)
+
 ### Rote Ameise: Stadt-Schrott-Morgen-Groll
 2026-11-30
 
