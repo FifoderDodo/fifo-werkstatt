@@ -198,3 +198,44 @@ Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
 
 Tschüss! Der Zaun bleibt stehen.
 ```
+
+## Teil 6 (30.11.2026 11:00)
+Der Rahmen in zeichne_feld() war fest auf 42 Zeichen Breite kodiert, aber die Grid-Breite ist einstellbar (Standard 40). Jetzt wird der Rahmen dynamisch an die tatsächliche Grid-Breite angepasst, damit er immer sauber abschließt.
+
+```
+        ║
+╠══════════════════════════════════════════╣
+║ ····· ·ð·····ð·············¤··¤··ð······ ║
+║ þ·····þ········þþ········ ············ø· ║
+║ ·············¤· ·····¤······ ··········· ║
+╠══════════════════════════════════════════╣
+║  ¤: 4  ð: 3  ø: 1  þ: 4                ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  15  •  Energie  87║
+║  Highscore:   0 Runden                   ║
+╠══════════════════════════════════════════╣
+║ ····· · ····· ············· ·· ·· ······ ║
+║ þ·····þ········þþ········ ············ø· ║
+║ ············· · ····· ······ ··········· ║
+╠══════════════════════════════════════════╣
+║  ø: 1  þ: 4                            ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Alle Kakerlaken verjagt! Neues Feld entsteht...
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  16  •  Energie 100║
+║  Highscore:   0 Runden                   ║
+╠══════════════════════════════════════════╣
+║ ···ð·§ß····ððø·········ø····þ········ß·· ║
+║ ··ø········¤··ß······þ·········ß··¤·Þ··· ║
+║ ·§··þ¤···¤þþ·········¶···Þ·ø············ ║
+╠══════════════════════════════════════════╣
+║  §: 2  ¶: 1  Þ: 2  ß: 4  ¤: 4  ð: 3  ø: 4  þ: 5║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Tschüss! Der Zaun bleibt stehen.
+```
