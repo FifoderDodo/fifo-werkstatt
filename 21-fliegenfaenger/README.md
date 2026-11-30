@@ -4,7 +4,7 @@ Automatischer Köder
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 14
+Stand: in Arbeit, Teil 5 von etwa 14
 
 ## Ausprobieren
 
@@ -33,26 +33,26 @@ Köder bei (4,2) Reichweite 1 Ladungen 10/10
 Gefangen insgesamt: 0
 Schild: Unsichtbarkeit ✓ | Energie 3/4 (75%) | Effektivität 8%
 +-----+
-|🪳    |
-|🪳 🪳  |
-|🪳  🪳🪳|
+|  🪳  |
+|🪳 🪳🪳 |
+| 🪳🪳 ●|
 +-----+
 
 === Runde 2 / 2 ===
-Köder bei (4,2) Reichweite 1 Ladungen 7/10
-Gefangen insgesamt: 3
+Köder bei (4,2) Reichweite 1 Ladungen 9/10
+Gefangen insgesamt: 1
 Schild: Unsichtbarkeit ✓ | Energie 2/4 (50%) | Effektivität 8%
 +-----+
-|  🪳  |
 | 🪳   |
-|🪳   ●|
+| 🪳🪳🪳 |
+|  🪳 ●|
 +-----+
 
 🏁 Simulation beendet nach 2 Runden.
-Insgesamt gefangen: 3 von 7 Kakerlaken.
+Insgesamt gefangen: 2 von 7 Kakerlaken.
 Köder-Nachfüllungen: 0
 Schild Ende: Energie 2/4 | Effektivität 8%
-Noch frei: 4
+Noch frei: 5
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
