@@ -4,7 +4,7 @@ Automatischer Köder
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 14
+Stand: in Arbeit, Teil 2 von etwa 14
 
 ## Ausprobieren
 
@@ -23,44 +23,44 @@ Maximale Runden (z. B. 15):
 Köder bei (2,1) Reichweite 1
 Gefangen insgesamt: 0
 +-----+
-|🪳   🪳|
-|🪳 🪳  |
-|   🪳🪳|
+|🪳🪳   |
+| 🪳● 🪳|
+|🪳🪳   |
 +-----+
 
 === Runde 2 / 10 ===
 Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 2
+Gefangen insgesamt: 6
 +-----+
-| 🪳   |
-|🪳 ● 🪳|
-|    🪳|
+|     |
+|🪳 ●  |
+|     |
 +-----+
 
 === Runde 3 / 10 ===
 Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 5
+Gefangen insgesamt: 7
 +-----+
-| 🪳   |
+|     |
 |  ●  |
-|    🪳|
+|     |
 +-----+
 
 === Runde 4 / 10 ===
 Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 6
+Gefangen insgesamt: 7
 +-----+
-|🪳    |
+|     |
 |  ●  |
 |     |
 +-----+
 
 === Runde 5 / 10 ===
 Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 6
+Gefangen insgesamt: 7
 +-----+
 |     |
-|🪳 ●  |
+|  ●  |
 |     |
 +-----+
 
