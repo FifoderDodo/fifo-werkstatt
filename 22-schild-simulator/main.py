@@ -1,6 +1,7 @@
 import random
 import time
 import sys
+import select
 
 # Kakerlaken-Typen: Symbol -> Härte (wie oft treffen bis weg)
 KAKERLAKEN_TYPEN = {
@@ -37,6 +38,16 @@ def filter_kaekelaken(grid: list) -> None:
                 if zelle[1] <= 0:
                     zelle[0] = " "
                     zelle[1] = 0
+
+# Spawnt neue Kakerlaken an zufälligen leeren Positionen
+def spawn_kaekelaken(grid: list, anzahl: int = 3) -> None:
+    hoehe = len(grid)
+    breite = len(grid[0]) if hoehe > 0 else 0
+    leer = [(y, x) for y in range(hoehe) for x in range(breite) if grid[y][x] is None]
+    random.shuffle(leer)
+    for y, x in leer[:anzahl]:
+        symbol = random.choice(list(KAKERLAKEN_TYPEN.keys()))
+        grid[y][x] = [symbol, KAKERLAKEN_TYPEN[symbol]]
 
 # Zählt verbleibende Kakerlaken pro Typ
 def zaehle_typen(grid: list) -> dict:
@@ -117,31 +128,52 @@ def main() -> None:
     runde = 0
     energie = 100
     grid = erzeuge_feld(breite, hoehe, dichte)
+    letzter_spawn = time.time()
+    spawn_intervall = 3.0  # Sekunden
 
     while True:
         zeichne_feld(grid, runde, energie, breite)
-        try:
-            eingabe = input()
-        except EOFError:
-            print("\nTschüss! Der Zaun bleibt stehen.")
-            break
+        
+        # Auf Eingabe warten mit Timeout (1 Sekunde) für automatischen Spawn
+        ready, _, _ = select.select([sys.stdin], [], [], 1.0)
+        
+        jetzt = time.time()
+        # Automatischer Spawn im Zeitintervall
+        if jetzt - letzter_spawn >= spawn_intervall:
+            spawn_kaekelaken(grid, anzahl=random.randint(2, 4))
+            letzter_spawn = jetzt
+            # Neu zeichnen nach Spawn
+            zeichne_feld(grid, runde, energie, breite)
+            # Kurz warten damit man den Spawn sieht
+            time.sleep(0.3)
+            continue  # Erneut auf Eingabe warten
 
-        # Filter anwenden
-        filter_kaekelaken(grid)
-        runde += 1
-        energie = max(0, energie - 5)  # Filter kostet Energie
+        if ready:
+            try:
+                eingabe = sys.stdin.readline()
+                if not eingabe:  # EOF
+                    raise EOFError
+            except EOFError:
+                print("\nTschüss! Der Zaun bleibt stehen.")
+                break
 
-        # Wenn alles sauber: neues Feld spawnen
-        if ist_sauber(grid):
-            print("\nAlle Kakerlaken verjagt! Neues Feld entsteht...")
-            time.sleep(0.8)
-            grid = erzeuge_feld(breite, hoehe, dichte)
-            energie = min(100, energie + 20)  # Erholung
+            # Filter anwenden
+            filter_kaekelaken(grid)
+            runde += 1
+            energie = max(0, energie - 5)  # Filter kostet Energie
 
-        if energie <= 0:
-            print("\nEnergie leer! Der Schild fällt zusammen.")
-            print(f"Du hast {runde} Runden durchgehalten.")
-            break
+            # Wenn alles sauber: neues Feld spawnen
+            if ist_sauber(grid):
+                print("\nAlle Kakerlaken verjagt! Neues Feld entsteht...")
+                time.sleep(0.8)
+                grid = erzeuge_feld(breite, hoehe, dichte)
+                energie = min(100, energie + 20)  # Erholung
+                letzter_spawn = time.time()
+
+            if energie <= 0:
+                print("\nEnergie leer! Der Schild fällt zusammen.")
+                print(f"Du hast {runde} Runden durchgehalten.")
+                break
 
 if __name__ == "__main__":
     main()
