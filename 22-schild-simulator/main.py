@@ -137,6 +137,9 @@ def main() -> None:
         # Auf Eingabe warten mit Timeout (1 Sekunde) für automatischen Spawn
         ready, _, _ = select.select([sys.stdin], [], [], 1.0)
         
+        # Passive Energie-Regeneration: 1 Punkt pro Sekunde Warten
+        energie = min(100, energie + 1)
+        
         jetzt = time.time()
         # Automatischer Spawn im Zeitintervall
         if jetzt - letzter_spawn >= spawn_intervall:
