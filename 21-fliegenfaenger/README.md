@@ -4,7 +4,7 @@ Automatischer Köder
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 2 von etwa 14
+Stand: in Arbeit, Teil 3 von etwa 14
 
 ## Ausprobieren
 
@@ -15,103 +15,39 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-he (z. B. 10): Anzahl Kakerlaken (z. B. 5): Bitte eine Zahl eingeben.
+🪰 Fliegenfänger – Unsichtbarer Schild gegen Kakerlaken
+==================================================
+Spielfeldbreite (z. B. 20): Spielfeldhöhe (z. B. 10): Bitte eine Zahl eingeben.
+Spielfeldhöhe (z. B. 10): Anzahl Kakerlaken (z. B. 5): Bitte eine Zahl eingeben.
 Anzahl Kakerlaken (z. B. 5): Köderreichweite (Felder) (z. B. 3): Bitte eine Zahl eingeben.
-Köderreichweite (Felder) (z. B. 3): Maximale Runden (z. B. 15): Bitte eine Zahl eingeben.
-Maximale Runden (z. B. 15): 
-=== Runde 1 / 10 ===
-Köder bei (2,1) Reichweite 1
+Köderreichweite (Felder) (z. B. 3): Köderkapazität (Ladungen) (z. B. 5): Bitte eine Zahl eingeben.
+Köderkapazität (Ladungen) (z. B. 5): Maximale Runden (z. B. 15): 
+--- Köder platzieren ---
+Köder X (0-4) (z. B. 2): Bitte eine Zahl eingeben.
+Köder X (0-4) (z. B. 2): Köder Y (0-2) (z. B. 1): Bitte eine Zahl eingeben.
+Köder Y (0-2) (z. B. 1): 
+=== Runde 1 / 2 ===
+Köder bei (4,2) Reichweite 1 Ladungen 10/10
 Gefangen insgesamt: 0
 +-----+
-|🪳🪳   |
-| 🪳● 🪳|
-|🪳🪳   |
+|  🪳🪳 |
+|   🪳🪳|
+|🪳  🪳●|
 +-----+
 
-=== Runde 2 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 6
+=== Runde 2 / 2 ===
+Köder bei (4,2) Reichweite 1 Ladungen 6/10
+Gefangen insgesamt: 4
 +-----+
+| 🪳  🪳|
 |     |
-|🪳 ●  |
-|     |
-+-----+
-
-=== Runde 3 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
+| 🪳  ●|
 +-----+
 
-=== Runde 4 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 5 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 6 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 7 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 8 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 9 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-=== Runde 10 / 10 ===
-Köder bei (2,1) Reichweite 1
-Gefangen insgesamt: 7
-+-----+
-|     |
-|  ●  |
-|     |
-+-----+
-
-🏁 Simulation beendet nach 10 Runden.
-Insgesamt gefangen: 7 von 7 Kakerlaken.
-Noch frei: 0
+🏁 Simulation beendet nach 2 Runden.
+Insgesamt gefangen: 4 von 7 Kakerlaken.
+Köder-Nachfüllungen: 0
+Noch frei: 3
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
