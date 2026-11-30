@@ -27,6 +27,10 @@ def initialisiere_welt():
     koeder_kapazitaet = frage_int("Köderkapazität (Ladungen)", 5)
     max_runden = frage_int("Maximale Runden", 15)
 
+    # Schild-Parameter
+    schild_energie = frage_int("Schild-Energie (Start)", 100)
+    schild_effektivitaet = frage_int("Schild-Effektivität % (0-100)", 80)
+
     # Kakerlaken zufällig platzieren
     kaefler = []
     for _ in range(anzahl_kaefer):
@@ -49,6 +53,14 @@ def initialisiere_welt():
         "kapazitaet": koeder_kapazitaet,
     }
 
+    schild = {
+        "aktiv": True,
+        "unsichtbar": True,
+        "energie": schild_energie,
+        "max_energie": schild_energie,
+        "effektivitaet": max(0, min(100, schild_effektivitaet)),
+    }
+
     return {
         "breite": breite,
         "hoehe": hoehe,
@@ -59,6 +71,7 @@ def initialisiere_welt():
         "runde": 0,
         "gefangen_gesamt": 0,
         "koeder_nachfuellungen": 0,
+        "schild": schild,
     }
 
 
@@ -66,12 +79,17 @@ def zeichne_welt(welt):
     """Zeichnet das Spielfeld als Text."""
     b, h = welt["breite"], welt["hoehe"]
     koeder = welt["koeder"]
+    schild = welt["schild"]
     print(f"\n=== Runde {welt['runde']} / {welt['max_runden']} ===")
     if koeder["aktiv"]:
         print(f"Köder bei ({koeder['x']},{koeder['y']}) Reichweite {welt['koeder_reichweite']} Ladungen {koeder['ladungen']}/{koeder['kapazitaet']}")
     else:
         print(f"Köder: LEER (Nachfüllungen: {welt['koeder_nachfuellungen']})")
     print(f"Gefangen insgesamt: {welt['gefangen_gesamt']}")
+    # Schild-Status
+    unsichtbar = "✓" if schild["unsichtbar"] else "✗"
+    energie_pct = int(schild["energie"] / schild["max_energie"] * 100) if schild["max_energie"] > 0 else 0
+    print(f"Schild: Unsichtbarkeit {unsichtbar} | Energie {schild['energie']}/{schild['max_energie']} ({energie_pct}%) | Effektivität {schild['effektivitaet']}%")
     print("+" + "-" * b + "+")
     for y in range(h):
         zeile = "|"
@@ -175,6 +193,13 @@ def main():
 
     while welt["runde"] < welt["max_runden"]:
         welt["runde"] += 1
+        # Schild-Energie pro Runde verbrauchen
+        if welt["schild"]["aktiv"]:
+            welt["schild"]["energie"] = max(0, welt["schild"]["energie"] - 1)
+            if welt["schild"]["energie"] == 0:
+                welt["schild"]["aktiv"] = False
+                welt["schild"]["unsichtbar"] = False
+                print("  ⚠ Schild-Energie erschöpft! Schild deaktiviert.")
         zeichne_welt(welt)
         bewege_kaefler(welt)
         pruefe_fänge(welt)
@@ -192,6 +217,8 @@ def main():
     print(f"\n🏁 Simulation beendet nach {welt['runde']} Runden.")
     print(f"Insgesamt gefangen: {welt['gefangen_gesamt']} von {len(welt['kaefler'])} Kakerlaken.")
     print(f"Köder-Nachfüllungen: {welt['koeder_nachfuellungen']}")
+    schild = welt["schild"]
+    print(f"Schild Ende: Energie {schild['energie']}/{schild['max_energie']} | Effektivität {schild['effektivitaet']}%")
     uebrig = sum(1 for k in welt["kaefler"] if not k["gefangen"])
     print(f"Noch frei: {uebrig}")
 
