@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rostiges Blech am Morgen
+2026-11-30
+
+![Rostiges Blech am Morgen](20261130-164935.svg)
+
 ### Kalte Flügel über Roststadt
 2026-11-30
 
