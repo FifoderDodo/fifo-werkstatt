@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Grauer Morgen: Stadt, Schrott, Schnauze voll
+2026-11-30
+
+![Grauer Morgen: Stadt, Schrott, Schnauze voll](20261130-193941.svg)
+
 ### Nebelschrecke am Schrottholzbaum im Morgenbleich
 2026-11-30
 
