@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Pflastersteinblume im Morgengrauen
 2026-11-30
 
-![Pflastersteinblume im Morgengrauen](20261130-232401.svg)
+![Pflastersteinblume im Morgengrauen](20261130-233056.svg)
 
 ### Pflastersteinblume im kalten Regen
 2026-11-30
