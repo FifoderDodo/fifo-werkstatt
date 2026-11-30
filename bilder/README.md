@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebelbank: Stadt-Schrott-MorgenGrübeln
+2026-11-30
+
+![Nebelbank: Stadt-Schrott-MorgenGrübeln](20261130-114912.svg)
+
 ### Nebelkrämer: Stadt-Schrott-Morgen
 2026-11-30
 
