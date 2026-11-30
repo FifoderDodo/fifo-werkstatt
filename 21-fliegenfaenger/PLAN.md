@@ -5,4 +5,4 @@
 - [x] Köderlogik: Platzierung, Wirkradius, Verbrauch, Nachfüll-Entscheidung
 - [x] Schild-Status: Unsichtbarkeit, Energie, Effektivität pro Runde anzeigen
 - [x] Rundenzusammenfassung: gefangene Kakerlaken, Köderstand, Schildzustand
-- [ ] Speichern/Laden: Spielstand in JSON, sauberer Neustart
+- [x] Speichern/Laden: Spielstand in JSON, sauberer Neustart
