@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost, Spinne, Stadtqualm
+2026-11-30
+
+![Frost, Spinne, Stadtqualm](20261130-173820.svg)
+
 ### Stadt, Schrott, Morgenmuffel
 2026-11-30
 
