@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Einzelhaft im Stadtnebel
 2026-11-30
 
-![Einzelhaft im Stadtnebel](20261130-203742.svg)
+![Einzelhaft im Stadtnebel](20261130-204610.svg)
 
 ### Grauer Morgen: Stadt, Schrott, Schnauze voll
 2026-11-30
