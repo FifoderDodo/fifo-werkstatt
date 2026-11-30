@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blaupfeil im Nebel
+2026-11-30
+
+![Blaupfeil im Nebel](20261130-183533.svg)
+
 ### Brummhummel im Schrottmorgen
 2026-11-30
 
