@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Betonblüte im Widerstand
+2026-11-30
+
+![Betonblüte im Widerstand](20261130-233652.svg)
+
 ### Pflastersteinblume im Morgengrauen
 2026-11-30
 
