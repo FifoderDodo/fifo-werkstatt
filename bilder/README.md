@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebel ueber Rost und Stadt
+2026-11-30
+
+![Nebel ueber Rost und Stadt](20261130-155343.svg)
+
 ### Morgenröte sprengt Betongrau
 2026-11-30
 
