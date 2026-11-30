@@ -2,6 +2,28 @@ import random
 import time
 import sys
 import select
+import os
+
+HIGHSCORE_DATEI = "highscore.txt"
+
+def lade_highscore() -> int:
+    """Lädt den Highscore aus der Datei, 0 falls nicht vorhanden/fehlerhaft."""
+    try:
+        with open(HIGHSCORE_DATEI, "r", encoding="utf-8") as f:
+            inhalt = f.read().strip()
+            if inhalt.isdigit():
+                return int(inhalt)
+    except Exception:
+        pass
+    return 0
+
+def speichere_highscore(wert: int) -> None:
+    """Speichert den Highscore in die Datei."""
+    try:
+        with open(HIGHSCORE_DATEI, "w", encoding="utf-8") as f:
+            f.write(str(wert))
+    except Exception:
+        pass  # Still fehlschlagen, Spiel läuft weiter
 
 # Kakerlaken-Typen: Symbol -> Härte (wie oft treffen bis weg)
 KAKERLAKEN_TYPEN = {
@@ -80,10 +102,11 @@ def grid_zu_strings(grid: list, breite: int) -> list:
     return lines
 
 # Zeichnet das Feld mit Rahmen und Zählern
-def zeichne_feld(grid: list, runde: int, energie: int, breite: int) -> None:
+def zeichne_feld(grid: list, runde: int, energie: int, breite: int, highscore: int) -> None:
     print("\033[2J\033[H", end="")
     print("╔" + "═" * 42 + "╗")
     print(f"║  Schild-Simulator  •  Runde {runde:3d}  •  Energie {energie:3d}  ║")
+    print(f"║  Highscore: {highscore:3d} Runden{' ' * 26}║")
     print("╠" + "═" * 42 + "╣")
     for line in grid_zu_strings(grid, breite):
         print(f"║ {line} ║")
@@ -122,7 +145,8 @@ def main() -> None:
     except ValueError:
         dichte = 0.15
 
-    print(f"\nHallo {name}! Der Schild wird aktiviert...")
+    highscore = lade_highscore()
+    print(f"\nHallo {name}! Der Schild wird aktiviert... (Highscore: {highscore} Runden)")
     time.sleep(0.5)
 
     runde = 0
@@ -132,7 +156,7 @@ def main() -> None:
     spawn_intervall = 3.0  # Sekunden
 
     while True:
-        zeichne_feld(grid, runde, energie, breite)
+        zeichne_feld(grid, runde, energie, breite, highscore)
         
         # Auf Eingabe warten mit Timeout (1 Sekunde) für automatischen Spawn
         ready, _, _ = select.select([sys.stdin], [], [], 1.0)
@@ -146,7 +170,7 @@ def main() -> None:
             spawn_kaekelaken(grid, anzahl=random.randint(2, 4))
             letzter_spawn = jetzt
             # Neu zeichnen nach Spawn
-            zeichne_feld(grid, runde, energie, breite)
+            zeichne_feld(grid, runde, energie, breite, highscore)
             # Kurz warten damit man den Spawn sieht
             time.sleep(0.3)
             continue  # Erneut auf Eingabe warten
@@ -176,6 +200,12 @@ def main() -> None:
             if energie <= 0:
                 print("\nEnergie leer! Der Schild fällt zusammen.")
                 print(f"Du hast {runde} Runden durchgehalten.")
+                if runde > highscore:
+                    highscore = runde
+                    speichere_highscore(highscore)
+                    print(f"🎉 NEUER HIGHSCORE: {highscore} Runden!")
+                else:
+                    print(f"Highscore: {highscore} Runden")
                 break
 
 if __name__ == "__main__":
