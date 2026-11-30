@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Niesel-Schrott-Schnecke: Stadt-Morgen-Grübeln
+2026-11-30
+
+![Niesel-Schrott-Schnecke: Stadt-Morgen-Grübeln](20261130-100329.svg)
+
 ### Morgennebel über Stadt-Schrott-Schnecke
 2026-11-30
 
