@@ -1,5 +1,7 @@
 import random
 import time
+import json
+import os
 
 
 def frage(text, standard):
@@ -145,18 +147,21 @@ def pruefe_fänge(welt):
     """Prüft ob Kakerlaken in Köderreichweite sind und verbraucht Ladungen."""
     koeder = welt["koeder"]
     if not koeder["aktiv"]:
-        return
+        return 0
+    gefangen = 0
     for k in welt["kaefler"]:
         if k["gefangen"]:
             continue
         if entfernung(k["x"], k["y"], koeder["x"], koeder["y"]) <= welt["koeder_reichweite"]:
             k["gefangen"] = True
             welt["gefangen_gesamt"] += 1
+            gefangen += 1
             # Köderladung verbrauchen
             koeder["ladungen"] -= 1
             if koeder["ladungen"] <= 0:
                 koeder["aktiv"] = False
                 print(f"  ⚠ Köder leer! ({koeder['x']},{koeder['y']})")
+    return gefangen
 
 
 def frage_ja_nein(text, standard=True):
@@ -186,51 +191,144 @@ def platziere_koeder(welt):
     print(f"  ✓ Neuer Köder bei ({x},{y}) mit {welt['koeder']['kapazitaet']} Ladungen")
 
 
+def speichern(welt, dateiname="spielstand.json"):
+    """Speichert den Spielstand als JSON."""
+    daten = {
+        "breite": welt["breite"],
+        "hoehe": welt["hoehe"],
+        "kaefler": welt["kaefler"],
+        "koeder": welt["koeder"],
+        "koeder_reichweite": welt["koeder_reichweite"],
+        "max_runden": welt["max_runden"],
+        "runde": welt["runde"],
+        "gefangen_gesamt": welt["gefangen_gesamt"],
+        "koeder_nachfuellungen": welt["koeder_nachfuellungen"],
+        "schild": welt["schild"],
+    }
+    try:
+        with open(dateiname, "w", encoding="utf-8") as f:
+            json.dump(daten, f, ensure_ascii=False, indent=2)
+        print(f"  ✓ Spielstand gespeichert: {dateiname}")
+    except Exception as e:
+        print(f"  ⚠ Fehler beim Speichern: {e}")
+
+
+def laden(dateiname="spielstand.json"):
+    """Lädt den Spielstand aus JSON. Gibt None bei Fehler."""
+    if not os.path.exists(dateiname):
+        print(f"  ⚠ Datei nicht gefunden: {dateiname}")
+        return None
+    try:
+        with open(dateiname, "r", encoding="utf-8") as f:
+            daten = json.load(f)
+        print(f"  ✓ Spielstand geladen: {dateiname}")
+        return daten
+    except Exception as e:
+        print(f"  ⚠ Fehler beim Laden: {e}")
+        return None
+
+
+def menue(welt):
+    """Zeigt Menü nach jeder Runde und behandelt Auswahl."""
+    print("\n--- Menü ---")
+    print("1) Weiter")
+    print("2) Köder neu platzieren")
+    print("3) Speichern")
+    print("4) Laden")
+    print("5) Neustart (neue Parameter)")
+    print("6) Beenden")
+    while True:
+        try:
+            wahl = input("Wahl (1-6, z. B. 1): ").strip()
+        except EOFError:
+            return "beenden"
+        if wahl == "1":
+            return "weiter"
+        elif wahl == "2":
+            platziere_koeder(welt)
+            return "weiter"
+        elif wahl == "3":
+            name = frage("Dateiname", "spielstand.json")
+            speichern(welt, name)
+        elif wahl == "4":
+            name = frage("Dateiname", "spielstand.json")
+            geladen = laden(name)
+            if geladen:
+                return ("laden", geladen)
+        elif wahl == "5":
+            return "neustart"
+        elif wahl == "6":
+            return "beenden"
+        else:
+            print("Ungültige Eingabe.")
+
+
 def main():
     print("🪰 Fliegenfänger – Unsichtbarer Schild gegen Kakerlaken")
     print("=" * 50)
-    welt = initialisiere_welt()
 
-    while welt["runde"] < welt["max_runden"]:
-        welt["runde"] += 1
-        # Schild-Energie pro Runde verbrauchen
-        if welt["schild"]["aktiv"]:
-            welt["schild"]["energie"] = max(0, welt["schild"]["energie"] - 1)
-            if welt["schild"]["energie"] == 0:
-                welt["schild"]["aktiv"] = False
-                welt["schild"]["unsichtbar"] = False
-                print("  ⚠ Schild-Energie erschöpft! Schild deaktiviert.")
-        zeichne_welt(welt)
-        bewege_kaefler(welt)
-        pruefe_fänge(welt)
+    while True:  # äußere Schleife für Neustart
+        welt = initialisiere_welt()
 
-        # Rundenzusammenfassung
-        gefangen_diese_runde = sum(1 for k in welt["kaefler"] if k["gefangen"] and k.get("gefangen_runde") == welt["runde"])
-        # Alternative: Zählen über Differenz zum Vorrunden-Stand
-        # Einfacher: wir merken uns den Stand vor der Runde
-        # Aber wir haben keine Variable dafür. Stattdessen: Zählen der neu Gefangenen seit letzter Runde.
-        # Wir nutzen einen Trick: vor der Runde war gefangen_gesamt - gefangen_diese_runde
-        # Da wir keine Vorrunden-Variable haben, zählen wir direkt die, die in dieser Runde gefangen wurden.
-        # Dazu markieren wir sie in pruefe_fänge mit der Rundennummer.
-        # Aber um pruefe_fänge nicht zu ändern, berechnen wir es hier über Differenz.
-        # Wir speichern den Stand vor der Runde in einer temporären Variable.
-        # Einfacher: wir führen eine Variable "gefangen_vorher" ein.
-        # Doch der Code ist schon gelaufen. Wir machen es pragmatisch:
-        # Zählen der Kakerlaken, die genau in dieser Runde gefangen wurden (durch Setzen von "gefangen_runde" in pruefe_fänge).
-        # Da wir pruefe_fänge nicht ändern wollen (Plan sagt nur Zusammenfassung), machen wir es über Differenz:
-        # Wir merken uns gefangen_gesamt VOR der Runde.
-        # Dazu verschieben wir die Logik: vor bewege_kaefler/prüfe_fänge speichern wir den Stand.
-        # Aber der Code ist bereits so strukturiert. Wir ändern minimal:
-        pass
+        while welt["runde"] < welt["max_runden"]:
+            welt["runde"] += 1
+            # Schild-Energie pro Runde verbrauchen
+            if welt["schild"]["aktiv"]:
+                welt["schild"]["energie"] = max(0, welt["schild"]["energie"] - 1)
+                if welt["schild"]["energie"] == 0:
+                    welt["schild"]["aktiv"] = False
+                    welt["schild"]["unsichtbar"] = False
+                    print("  ⚠ Schild-Energie erschöpft! Schild deaktiviert.")
 
-    # Ende
-    print(f"\n🏁 Simulation beendet nach {welt['runde']} Runden.")
-    print(f"Insgesamt gefangen: {welt['gefangen_gesamt']} von {len(welt['kaefler'])} Kakerlaken.")
-    print(f"Köder-Nachfüllungen: {welt['koeder_nachfuellungen']}")
-    schild = welt["schild"]
-    print(f"Schild Ende: Energie {schild['energie']}/{schild['max_energie']} | Effektivität {schild['effektivitaet']}%")
-    uebrig = sum(1 for k in welt["kaefler"] if not k["gefangen"])
-    print(f"Noch frei: {uebrig}")
+            zeichne_welt(welt)
+            bewege_kaefler(welt)
+            gefangen_diese_runde = pruefe_fänge(welt)
+
+            # Rundenzusammenfassung
+            print(f"\n--- Rundenzusammenfassung ---")
+            print(f"Gefangen diese Runde: {gefangen_diese_runde}")
+            koeder = welt["koeder"]
+            if koeder["aktiv"]:
+                print(f"Köderladungen: {koeder['ladungen']}/{koeder['kapazitaet']}")
+            else:
+                print(f"Köder: LEER")
+            schild = welt["schild"]
+            energie_pct = int(schild["energie"] / schild["max_energie"] * 100) if schild["max_energie"] > 0 else 0
+            print(f"Schild: Energie {schild['energie']}/{schild['max_energie']} ({energie_pct}%)")
+
+            # Menü
+            ergebnis = menue(welt)
+            if ergebnis == "beenden":
+                print("\n👋 Auf Wiedersehen!")
+                return
+            elif ergebnis == "neustart":
+                break  # bricht innere Schleife ab, äußere startet neu
+            elif isinstance(ergebnis, tuple) and ergebnis[0] == "laden":
+                welt = ergebnis[1]
+                # Sicherstellen, dass alle Keys existieren
+                if "runde" not in welt:
+                    welt["runde"] = 0
+                if "gefangen_gesamt" not in welt:
+                    welt["gefangen_gesamt"] = 0
+                if "koeder_nachfuellungen" not in welt:
+                    welt["koeder_nachfuellungen"] = 0
+                continue  # springt an den Anfang der while-Schleife mit geladener Welt
+            # "weiter" -> einfach weitermachen
+
+        else:
+            # Nur wenn max_runden erreicht (kein break durch Neustart)
+            print(f"\n🏁 Simulation beendet nach {welt['runde']} Runden.")
+            print(f"Insgesamt gefangen: {welt['gefangen_gesamt']} von {len(welt['kaefler'])} Kakerlaken.")
+            print(f"Köder-Nachfüllungen: {welt['koeder_nachfuellungen']}")
+            schild = welt["schild"]
+            print(f"Schild Ende: Energie {schild['energie']}/{schild['max_energie']} | Effektivität {schild['effektivitaet']}%")
+            uebrig = sum(1 for k in welt["kaefler"] if not k["gefangen"])
+            print(f"Noch frei: {uebrig}")
+
+            if not frage_ja_nein("\nNeue Simulation starten?", True):
+                print("\n👋 Auf Wiedersehen!")
+                return
+            # sonst: äußere Schleife läuft weiter -> Neustart
 
 
 if __name__ == "__main__":
