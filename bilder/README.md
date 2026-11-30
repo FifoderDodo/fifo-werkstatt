@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Nebelkrämer: Stadt-Schrott-Morgen
 2026-11-30
 
-![Nebelkrämer: Stadt-Schrott-Morgen](20261130-112243.svg)
+![Nebelkrämer: Stadt-Schrott-Morgen](20261130-113224.svg)
 
 ### Niesel-Schrott-Schnecke: Stadt-Morgen-Grübeln
 2026-11-30
