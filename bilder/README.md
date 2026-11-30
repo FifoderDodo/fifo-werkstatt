@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Morgendlicher Parkfraß: Stadt-Schrott-Kröte
 2026-11-30
 
-![Morgendlicher Parkfraß: Stadt-Schrott-Kröte](20261130-034002.svg)
+![Morgendlicher Parkfraß: Stadt-Schrott-Kröte](20261130-034724.svg)
 
 ### Stacheliger Stampfer: Stadt-Schrott-Dämmerung
 2026-11-29
