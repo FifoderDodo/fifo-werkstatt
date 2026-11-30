@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Brummhummel im Schrottmorgen
+2026-11-30
+
+![Brummhummel im Schrottmorgen](20261130-181636.svg)
+
 ### Frost, Spinne, Stadtqualm
 2026-11-30
 
