@@ -2,37 +2,88 @@ import random
 import time
 import sys
 
-# Kakerlaken-Symbole – verschiedene „Störzeichen“
-KAKERLAKEN = ["§", "¶", "Þ", "ß", "¤", "ð", "ø", "þ"]
+# Kakerlaken-Typen: Symbol -> Härte (wie oft treffen bis weg)
+KAKERLAKEN_TYPEN = {
+    "§": 1,  # weich
+    "¶": 1,
+    "Þ": 2,  # mittel
+    "ß": 2,
+    "¤": 3,  # hart
+    "ð": 3,
+    "ø": 4,  # sehr hart
+    "þ": 4,
+}
 
-# Einfacher Filter: ersetzt alle Kakerlaken-Symbole durch Leerzeichen
-def filter_kaekelaken(text: str) -> str:
-    for k in KAKERLAKEN:
-        text = text.replace(k, " ")
-    return text
-
-# Erzeugt ein „verkaekeltes“ Feld als String
-def erzeuge_feld(breite: int = 40, hoehe: int = 10, dichte: float = 0.15) -> str:
-    zeilen = []
+# Erzeugt ein Grid: Liste von Listen mit (symbol, remaining_hits) oder None für Hintergrund
+def erzeuge_feld(breite: int = 40, hoehe: int = 10, dichte: float = 0.15) -> list:
+    grid = []
     for _ in range(hoehe):
         zeile = []
         for _ in range(breite):
             if random.random() < dichte:
-                zeile.append(random.choice(KAKERLAKEN))
+                symbol = random.choice(list(KAKERLAKEN_TYPEN.keys()))
+                zeile.append([symbol, KAKERLAKEN_TYPEN[symbol]])
             else:
-                zeile.append("·")  # Hintergrund
-        zeilen.append("".join(zeile))
-    return "\n".join(zeilen)
+                zeile.append(None)  # Hintergrund
+        grid.append(zeile)
+    return grid
 
-# Zeichnet das Feld mit Rahmen
-def zeichne_feld(feld: str, runde: int, energie: int) -> None:
-    # Terminal löschen (ANSI) – funktioniert in den meisten Terminals
+# Filter: reduziert Trefferpunkte aller Kakerlaken um 1, entfernt bei 0
+def filter_kaekelaken(grid: list) -> None:
+    for zeile in grid:
+        for zelle in zeile:
+            if zelle is not None:
+                zelle[1] -= 1
+                if zelle[1] <= 0:
+                    zelle[0] = " "
+                    zelle[1] = 0
+
+# Zählt verbleibende Kakerlaken pro Typ
+def zaehle_typen(grid: list) -> dict:
+    counts = {sym: 0 for sym in KAKERLAKEN_TYPEN}
+    for zeile in grid:
+        for zelle in zeile:
+            if zelle is not None and zelle[1] > 0:
+                counts[zelle[0]] += 1
+    return counts
+
+# Prüft ob Feld sauber (nur Leerzeichen/Hintergrund)
+def ist_sauber(grid: list) -> bool:
+    for zeile in grid:
+        for zelle in zeile:
+            if zelle is not None and zelle[1] > 0:
+                return False
+    return True
+
+# Grid in Anzeige-Strings umwandeln
+def grid_zu_strings(grid: list, breite: int) -> list:
+    lines = []
+    for zeile in grid:
+        s = ""
+        for zelle in zeile:
+            if zelle is None:
+                s += "·"
+            else:
+                s += zelle[0] if zelle[1] > 0 else " "
+        lines.append(s)
+    return lines
+
+# Zeichnet das Feld mit Rahmen und Zählern
+def zeichne_feld(grid: list, runde: int, energie: int, breite: int) -> None:
     print("\033[2J\033[H", end="")
     print("╔" + "═" * 42 + "╗")
     print(f"║  Schild-Simulator  •  Runde {runde:3d}  •  Energie {energie:3d}  ║")
     print("╠" + "═" * 42 + "╣")
-    for zeile in feld.split("\n"):
-        print(f"║ {zeile} ║")
+    for line in grid_zu_strings(grid, breite):
+        print(f"║ {line} ║")
+    print("╠" + "═" * 42 + "╣")
+    # Zähler pro Typ anzeigen
+    counts = zaehle_typen(grid)
+    zaehler_zeile = "  ".join(f"{sym}:{cnt:2d}" for sym, cnt in counts.items() if cnt > 0)
+    if zaehler_zeile:
+        print(f"║  {zaehler_zeile:<40} ║")
+    else:
+        print(f"║  {'Feld sauber!':<40} ║")
     print("╚" + "═" * 42 + "╝")
     print("Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)")
 
@@ -65,10 +116,10 @@ def main() -> None:
 
     runde = 0
     energie = 100
-    feld = erzeuge_feld(breite, hoehe, dichte)
+    grid = erzeuge_feld(breite, hoehe, dichte)
 
     while True:
-        zeichne_feld(feld, runde, energie)
+        zeichne_feld(grid, runde, energie, breite)
         try:
             eingabe = input()
         except EOFError:
@@ -76,15 +127,15 @@ def main() -> None:
             break
 
         # Filter anwenden
-        feld = filter_kaekelaken(feld)
+        filter_kaekelaken(grid)
         runde += 1
         energie = max(0, energie - 5)  # Filter kostet Energie
 
         # Wenn alles sauber: neues Feld spawnen
-        if all(c in " ·" for c in feld):
+        if ist_sauber(grid):
             print("\nAlle Kakerlaken verjagt! Neues Feld entsteht...")
             time.sleep(0.8)
-            feld = erzeuge_feld(breite, hoehe, dichte)
+            grid = erzeuge_feld(breite, hoehe, dichte)
             energie = min(100, energie + 20)  # Erholung
 
         if energie <= 0:
