@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kreuzrücken-Morgen an der Rinden-Stadt
+2026-11-30
+
+![Kreuzrücken-Morgen an der Rinden-Stadt](20261130-081851.svg)
+
 ### Morgendlicher Parkfraß: Stadt-Schrott-Kröte
 2026-11-30
 
