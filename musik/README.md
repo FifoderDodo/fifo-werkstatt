@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Polka im Asphalt](2026-11-30T13-34-52.mid) ([Noten](2026-11-30T13-34-52.json)) | 2026-11-30 | 22 s | 88 bpm | klavier, bass, trommel, glocken |
 | [Rostiger Dunst](2026-11-30T12-44-04.mid) ([Noten](2026-11-30T12-44-04.json)) | 2026-11-30 | 29 s | 82 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Stadt im Schrott von morgen](2026-11-30T12-35-38.mid) ([Noten](2026-11-30T12-35-38.json)) | 2026-11-30 | 59 s | 65 bpm | klavier, bass, trommel, glocken |
 | [Grauer Dunst im Schrott](2026-11-30T12-20-32.mid) ([Noten](2026-11-30T12-20-32.json)) | 2026-11-30 | 38 s | 76 bpm | klavier, bass, trommel, glocken, floete |
