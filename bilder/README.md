@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Pflastersteinblume im kalten Regen
 2026-11-30
 
-![Pflastersteinblume im kalten Regen](20261130-224429.svg)
+![Pflastersteinblume im kalten Regen](20261130-225243.svg)
 
 ### Einzelhaft im Stadtnebel
 2026-11-30
