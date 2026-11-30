@@ -158,3 +158,43 @@ Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
 
 Tschüss! Der Zaun bleibt stehen.
 ```
+
+## Teil 5 (30.11.2026 10:50)
+Highscore-Datei (highscore.txt) zum Speichern der längsten Überlebenszeit (Runden) hinzugefügt; wird beim Start geladen, im UI angezeigt und beim Game Over aktualisiert, falls neuer Rekord.
+
+```
+══════════════════════════════════╣
+║ ········ ···ø···· ·· ··················· ║
+║ ··················þ ···· · ············  ║
+║ · ······ ······ ·········· ······ ·þ···· ║
+╠══════════════════════════════════════════╣
+║  ø: 1  þ: 2                               ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Alle Kakerlaken verjagt! Neues Feld entsteht...
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  15  •  Energie 100  ║
+║  Highscore:   0 Runden                          ║
+╠══════════════════════════════════════════╣
+║ ·¤························ð····ð§······· ║
+║ ····ø··············§·······ø··þ···ø···ð· ║
+║ §···········¤·········ð···ð···¤········· ║
+╠══════════════════════════════════════════╣
+║  §: 3  ¤: 3  ð: 5  ø: 3  þ: 1             ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  16  •  Energie  95  ║
+║  Highscore:   0 Runden                          ║
+╠══════════════════════════════════════════╣
+║ ·¤························ð····ð ······· ║
+║ ····ø·············· ·······ø··þ···ø···ð· ║
+║  ···········¤·········ð···ð···¤········· ║
+╠══════════════════════════════════════════╣
+║  ¤: 3  ð: 5  ø: 3  þ: 1                   ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Tschüss! Der Zaun bleibt stehen.
+```
