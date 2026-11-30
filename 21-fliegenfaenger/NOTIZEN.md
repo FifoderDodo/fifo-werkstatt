@@ -332,3 +332,48 @@ Köder-Nachfüllungen: 0
 Schild Ende: Energie 2/4 | Effektivität 8%
 Noch frei: 5
 ```
+
+## Teil 6 (30.11.2026 09:56)
+Ich vervollständige die Rundenzusammenfassung in main(), füge Save/Load-Funktionen (JSON) hinzu, baue ein Menü nach jeder Runde ein (Speichern, Laden, Neustart, Weiter, Köder platzieren) und hak den Plan-Punkt 6 ab. Die ungenutzten Funktionen frage_ja_nein und platziere_koeder werden nun aufgerufen.
+
+```
+🪰 Fliegenfänger – Unsichtbarer Schild gegen Kakerlaken
+==================================================
+Spielfeldbreite (z. B. 20): Spielfeldhöhe (z. B. 10): Bitte eine Zahl eingeben.
+Spielfeldhöhe (z. B. 10): Anzahl Kakerlaken (z. B. 5): Bitte eine Zahl eingeben.
+Anzahl Kakerlaken (z. B. 5): Köderreichweite (Felder) (z. B. 3): Bitte eine Zahl eingeben.
+Köderreichweite (Felder) (z. B. 3): Köderkapazität (Ladungen) (z. B. 5): Bitte eine Zahl eingeben.
+Köderkapazität (Ladungen) (z. B. 5): Maximale Runden (z. B. 15): Schild-Energie (Start) (z. B. 100): Bitte eine Zahl eingeben.
+Schild-Energie (Start) (z. B. 100): Schild-Effektivität % (0-100) (z. B. 80): Bitte eine Zahl eingeben.
+Schild-Effektivität % (0-100) (z. B. 80): 
+--- Köder platzieren ---
+Köder X (0-4) (z. B. 2): Bitte eine Zahl eingeben.
+Köder X (0-4) (z. B. 2): Köder Y (0-2) (z. B. 1): Bitte eine Zahl eingeben.
+Köder Y (0-2) (z. B. 1): 
+=== Runde 1 / 2 ===
+Köder bei (4,2) Reichweite 1 Ladungen 10/10
+Gefangen insgesamt: 0
+Schild: Unsichtbarkeit ✓ | Energie 3/4 (75%) | Effektivität 8%
++-----+
+|🪳🪳🪳 🪳|
+|     |
+|🪳 🪳🪳●|
++-----+
+
+--- Rundenzusammenfassung ---
+Gefangen diese Runde: 1
+Köderladungen: 9/10
+Schild: Energie 3/4 (75%)
+
+--- Menü ---
+1) Weiter
+2) Köder neu platzieren
+3) Speichern
+4) Laden
+5) Neustart (neue Parameter)
+6) Beenden
+Wahl (1-6, z. B. 1): Ungültige Eingabe.
+Wahl (1-6, z. B. 1): Ungültige Eingabe.
+Wahl (1-6, z. B. 1): 
+👋 Auf Wiedersehen!
+```
