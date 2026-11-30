@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verrosteter Beton und Graupel](2026-11-30T03-57-47.mid) ([Noten](2026-11-30T03-57-47.json)) | 2026-11-30 | 35 s | 68 bpm | klavier, bass, trommel, glocken, cello |
 | [Kakerlakenblues der stadt aus schrott von morgen](2026-11-30T00-03-21.mid) ([Noten](2026-11-30T00-03-21.json)) | 2026-11-30 | 27 s | 72 bpm | klavier, bass, trommel, glocken |
 | [Kriechmuede](2026-11-29T23-31-44.mid) ([Noten](2026-11-29T23-31-44.json)) | 2026-11-29 | 51 s | 75 bpm | klavier, bass, trommel, glocken, geige |
 | [Nasser Müll im Morgenlicht](2026-11-29T22-47-22.mid) ([Noten](2026-11-29T22-47-22.json)) | 2026-11-29 | 24 s | 84 bpm | klavier, bass, trommel, glocken, cello |
