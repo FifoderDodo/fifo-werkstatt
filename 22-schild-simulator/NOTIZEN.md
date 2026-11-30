@@ -78,3 +78,43 @@ Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
 
 Tschüss! Der Zaun bleibt stehen.
 ```
+
+## Teil 3 (30.11.2026 10:30)
+Implementiere automatischen Spawn von Kakerlaken im Zeitintervall mittels select.select() mit Timeout, damit die Hauptschleife auch ohne Benutzereingabe periodisch läuft und neue Kakerlaken erscheinen. PLAN.md Punkt 3 als erledigt markiert.
+
+```
+════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  14  •  Energie  85  ║
+╠══════════════════════════════════════════╣
+║ ················ ··········· ···· ······ ║
+║ ········ø··· ······················· ··· ║
+║ ·   ···· · ··· ·øø······················ ║
+╠══════════════════════════════════════════╣
+║  ø: 3                                     ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Alle Kakerlaken verjagt! Neues Feld entsteht...
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  15  •  Energie 100  ║
+╠══════════════════════════════════════════╣
+║ ···ø······················ß······Þ······ ║
+║ ········§¶·¶·········¶·················· ║
+║ ··ð·ß··þ·ð··ø··ð···øð··················· ║
+╠══════════════════════════════════════════╣
+║  §: 1  ¶: 3  Þ: 1  ß: 2  ð: 4  ø: 3  þ: 1 ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║  Schild-Simulator  •  Runde  16  •  Energie  95  ║
+╠══════════════════════════════════════════╣
+║ ···ø······················ß······Þ······ ║
+║ ········  · ········· ·················· ║
+║ ··ð·ß··þ·ð··ø··ð···øð··················· ║
+╠══════════════════════════════════════════╣
+║  Þ: 1  ß: 2  ð: 4  ø: 3  þ: 1             ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Tschüss! Der Zaun bleibt stehen.
+```
