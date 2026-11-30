@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenröte sprengt Betongrau
+2026-11-30
+
+![Morgenröte sprengt Betongrau](20261130-151634.svg)
+
 ### Farbexplosion gegen Betonmief
 2026-11-30
 
