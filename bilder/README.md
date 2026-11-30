@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Farbexplosion gegen Betonmief
+2026-11-30
+
+![Farbexplosion gegen Betonmief](20261130-150056.svg)
+
 ### Kreuzspinne: Stadt-Schrott-Morgen-Frust
 2026-11-30
 
