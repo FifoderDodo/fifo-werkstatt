@@ -205,3 +205,42 @@ Gefangen insgesamt: 7
 Insgesamt gefangen: 7 von 7 Kakerlaken.
 Noch frei: 0
 ```
+
+## Teil 3 (30.11.2026 08:39)
+Ich erweitere die Köderlogik um Verbrauch (Ladungen), Nachfüll-Entscheidung bei leeren Köder und freie Platzierung statt fester Mitte. Der Köder hat jetzt eine Kapazität, wird pro Fang um 1 verbraucht und der Spieler kann ihn neu platzieren, wenn er leer ist.
+
+```
+🪰 Fliegenfänger – Unsichtbarer Schild gegen Kakerlaken
+==================================================
+Spielfeldbreite (z. B. 20): Spielfeldhöhe (z. B. 10): Bitte eine Zahl eingeben.
+Spielfeldhöhe (z. B. 10): Anzahl Kakerlaken (z. B. 5): Bitte eine Zahl eingeben.
+Anzahl Kakerlaken (z. B. 5): Köderreichweite (Felder) (z. B. 3): Bitte eine Zahl eingeben.
+Köderreichweite (Felder) (z. B. 3): Köderkapazität (Ladungen) (z. B. 5): Bitte eine Zahl eingeben.
+Köderkapazität (Ladungen) (z. B. 5): Maximale Runden (z. B. 15): 
+--- Köder platzieren ---
+Köder X (0-4) (z. B. 2): Bitte eine Zahl eingeben.
+Köder X (0-4) (z. B. 2): Köder Y (0-2) (z. B. 1): Bitte eine Zahl eingeben.
+Köder Y (0-2) (z. B. 1): 
+=== Runde 1 / 2 ===
+Köder bei (4,2) Reichweite 1 Ladungen 10/10
+Gefangen insgesamt: 0
++-----+
+|  🪳🪳 |
+|   🪳🪳|
+|🪳  🪳●|
++-----+
+
+=== Runde 2 / 2 ===
+Köder bei (4,2) Reichweite 1 Ladungen 6/10
+Gefangen insgesamt: 4
++-----+
+| 🪳  🪳|
+|     |
+| 🪳  ●|
++-----+
+
+🏁 Simulation beendet nach 2 Runden.
+Insgesamt gefangen: 4 von 7 Kakerlaken.
+Köder-Nachfüllungen: 0
+Noch frei: 3
+```
