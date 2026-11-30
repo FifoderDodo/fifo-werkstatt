@@ -24,6 +24,7 @@ def initialisiere_welt():
     hoehe = frage_int("Spielfeldhöhe", 10)
     anzahl_kaefer = frage_int("Anzahl Kakerlaken", 5)
     koeder_reichweite = frage_int("Köderreichweite (Felder)", 3)
+    koeder_kapazitaet = frage_int("Köderkapazität (Ladungen)", 5)
     max_runden = frage_int("Maximale Runden", 15)
 
     # Kakerlaken zufällig platzieren
@@ -33,8 +34,20 @@ def initialisiere_welt():
         y = random.randint(0, hoehe - 1)
         kaefler.append({"x": x, "y": y, "gefangen": False})
 
-    # Ein Köder in der Mitte
-    koeder = {"x": breite // 2, "y": hoehe // 2, "aktiv": True}
+    # Köder frei platzieren
+    print("\n--- Köder platzieren ---")
+    koeder_x = frage_int(f"Köder X (0-{breite-1})", breite // 2)
+    koeder_y = frage_int(f"Köder Y (0-{hoehe-1})", hoehe // 2)
+    koeder_x = max(0, min(breite - 1, koeder_x))
+    koeder_y = max(0, min(hoehe - 1, koeder_y))
+
+    koeder = {
+        "x": koeder_x,
+        "y": koeder_y,
+        "aktiv": True,
+        "ladungen": koeder_kapazitaet,
+        "kapazitaet": koeder_kapazitaet,
+    }
 
     return {
         "breite": breite,
@@ -45,6 +58,7 @@ def initialisiere_welt():
         "max_runden": max_runden,
         "runde": 0,
         "gefangen_gesamt": 0,
+        "koeder_nachfuellungen": 0,
     }
 
 
@@ -53,7 +67,10 @@ def zeichne_welt(welt):
     b, h = welt["breite"], welt["hoehe"]
     koeder = welt["koeder"]
     print(f"\n=== Runde {welt['runde']} / {welt['max_runden']} ===")
-    print(f"Köder bei ({koeder['x']},{koeder['y']}) Reichweite {welt['koeder_reichweite']}")
+    if koeder["aktiv"]:
+        print(f"Köder bei ({koeder['x']},{koeder['y']}) Reichweite {welt['koeder_reichweite']} Ladungen {koeder['ladungen']}/{koeder['kapazitaet']}")
+    else:
+        print(f"Köder: LEER (Nachfüllungen: {welt['koeder_nachfuellungen']})")
     print(f"Gefangen insgesamt: {welt['gefangen_gesamt']}")
     print("+" + "-" * b + "+")
     for y in range(h):
@@ -107,7 +124,7 @@ def bewege_kaefler(welt):
 
 
 def pruefe_fänge(welt):
-    """Prüft ob Kakerlaken in Köderreichweite sind."""
+    """Prüft ob Kakerlaken in Köderreichweite sind und verbraucht Ladungen."""
     koeder = welt["koeder"]
     if not koeder["aktiv"]:
         return
@@ -117,6 +134,38 @@ def pruefe_fänge(welt):
         if entfernung(k["x"], k["y"], koeder["x"], koeder["y"]) <= welt["koeder_reichweite"]:
             k["gefangen"] = True
             welt["gefangen_gesamt"] += 1
+            # Köderladung verbrauchen
+            koeder["ladungen"] -= 1
+            if koeder["ladungen"] <= 0:
+                koeder["aktiv"] = False
+                print(f"  ⚠ Köder leer! ({koeder['x']},{koeder['y']})")
+
+
+def frage_ja_nein(text, standard=True):
+    """Fragt ja/nein mit Standardwert."""
+    while True:
+        val = frage(text, "j" if standard else "n").lower()
+        if val in ("j", "ja", "y", "yes"):
+            return True
+        if val in ("n", "nein", "no"):
+            return False
+        print("Bitte 'j' oder 'n' eingeben.")
+
+
+def platziere_koeder(welt):
+    """Fragt neue Köderposition und setzt Ladungen zurück."""
+    b, h = welt["breite"], welt["hoehe"]
+    print("\n--- Neuen Köder platzieren ---")
+    x = frage_int(f"Köder X (0-{b-1})", welt["koeder"]["x"])
+    y = frage_int(f"Köder Y (0-{h-1})", welt["koeder"]["y"])
+    x = max(0, min(b - 1, x))
+    y = max(0, min(h - 1, y))
+    welt["koeder"]["x"] = x
+    welt["koeder"]["y"] = y
+    welt["koeder"]["ladungen"] = welt["koeder"]["kapazitaet"]
+    welt["koeder"]["aktiv"] = True
+    welt["koeder_nachfuellungen"] += 1
+    print(f"  ✓ Neuer Köder bei ({x},{y}) mit {welt['koeder']['kapazitaet']} Ladungen")
 
 
 def main():
@@ -129,11 +178,20 @@ def main():
         zeichne_welt(welt)
         bewege_kaefler(welt)
         pruefe_fänge(welt)
+
+        # Nachfüll-Entscheidung wenn Köder leer
+        if not welt["koeder"]["aktiv"]:
+            if frage_ja_nein("Köder nachfüllen/versetzen?", True):
+                platziere_koeder(welt)
+            else:
+                print("  → Simulation läuft ohne Köder weiter.")
+
         time.sleep(0.6)  # kurze Pause für Lesbarkeit
 
     # Ende
     print(f"\n🏁 Simulation beendet nach {welt['runde']} Runden.")
     print(f"Insgesamt gefangen: {welt['gefangen_gesamt']} von {len(welt['kaefler'])} Kakerlaken.")
+    print(f"Köder-Nachfüllungen: {welt['koeder_nachfuellungen']}")
     uebrig = sum(1 for k in welt["kaefler"] if not k["gefangen"])
     print(f"Noch frei: {uebrig}")
 
