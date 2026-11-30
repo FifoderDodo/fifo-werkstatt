@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Grauer Dunst](23-grauer-dunst/) | album | in Arbeit, Teil 1 von etwa 0 |
+| [Grauer Dunst](23-grauer-dunst/) | album | in Arbeit, Teil 2 von etwa 0 |
 | [Schild-Simulator](22-schild-simulator/) | Programm | fertig |
 | [Fliegenfänger](21-fliegenfaenger/) | Programm | fertig |
 | [Kakerlaken-Schreck-Generator](20-kakerlaken-schreck-generator/) | Programm | fertig |
