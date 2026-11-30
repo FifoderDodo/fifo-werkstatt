@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Rostmorgen](2026-11-30T22-21-35.mid) ([Noten](2026-11-30T22-21-35.json)) | 2026-11-30 | 24 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Schrott-Stadtmorgen](2026-11-30T22-12-42.mid) ([Noten](2026-11-30T22-12-42.json)) | 2026-11-30 | 25 s | 76 bpm | klavier, bass, cello, trommel, glocken |
 | [Schrott-Stadtmorgen](2026-11-30T20-28-38.mid) ([Noten](2026-11-30T20-28-38.json)) | 2026-11-30 | 56 s | 68 bpm | klavier, bass, trommel, glocken |
 | [Grauer Beton](2026-11-30T20-11-21.mid) ([Noten](2026-11-30T20-11-21.json)) | 2026-11-30 | 47 s | 82 bpm | klavier, bass, trommel, glocken, synth_flaeche |
