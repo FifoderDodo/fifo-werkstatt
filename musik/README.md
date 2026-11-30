@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Betonmief und Dodo-Frust](2026-11-30T14-51-42.mid) ([Noten](2026-11-30T14-51-42.json)) | 2026-11-30 | 20 s | 96 bpm | klavier, bass, trommel, glocken, gitarre |
 | [Bruchblech-Elegie](2026-11-30T14-13-10.mid) ([Noten](2026-11-30T14-13-10.json)) | 2026-11-30 | 27 s | 70 bpm | synth_flaeche, cello, harfe, floete |
 | [Verrostete Metropole](2026-11-30T13-59-50.mid) ([Noten](2026-11-30T13-59-50.json)) | 2026-11-30 | 27 s | 72 bpm | klavier, bass, cello, trommel, glocken |
 | [Kakerlaken-Polka im Asphalt](2026-11-30T13-34-52.mid) ([Noten](2026-11-30T13-34-52.json)) | 2026-11-30 | 22 s | 88 bpm | klavier, bass, trommel, glocken |
