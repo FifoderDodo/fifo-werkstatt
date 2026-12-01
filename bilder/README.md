@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frühsport für Schaben: Stadt, Schrott & Morgengrauen
+2026-12-01
+
+![Frühsport für Schaben: Stadt, Schrott & Morgengrauen](20261201-100906.svg)
+
 ### Morgenmuffel im Schrottgrau
 2026-12-01
 
