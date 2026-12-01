@@ -1,0 +1,18 @@
+:root{--papier:#f3ead7;--tinte:#3a2e22;--braun:#7a5230;--orange:#d9742b;--karte:#fffaf0;--rand:#dccdb0;--leise:#8a7a66}
+*{box-sizing:border-box}body{margin:0;background:var(--papier);color:var(--tinte);font:17px/1.55 Georgia,'Times New Roman',serif}
+a{color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}a:hover{color:var(--braun)}
+header{padding:18px 16px 8px;max-width:980px;margin:0 auto;display:flex;gap:14px;align-items:center}header svg{flex:none}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.3px}header p{margin:0;color:var(--leise);font-style:italic}
+nav{max-width:980px;margin:0 auto;padding:6px 16px 14px;display:flex;flex-wrap:wrap;gap:6px}
+nav a{padding:5px 12px;border:2px solid var(--rand);border-radius:20px;text-decoration:none;color:var(--braun);background:var(--karte);font:600 .9rem 'Trebuchet MS',sans-serif}
+nav a.jetzt{background:var(--orange);border-color:var(--orange);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 40px}h2{font-size:1.35rem;margin:28px 0 8px;border-bottom:3px dotted var(--rand);padding-bottom:4px}
+.intro{font-size:1.12rem;margin:6px 0 18px}.status{background:var(--karte);border:2px solid var(--rand);border-left:8px solid var(--orange);border-radius:10px;padding:10px 16px;margin:12px 0}
+.status b{font-family:'Trebuchet MS',sans-serif}.zahlen{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.zahlen div{background:var(--karte);border:2px solid var(--rand);border-radius:10px;padding:6px 14px;text-align:center}
+.zahlen strong{display:block;font-size:1.5rem;color:var(--orange)}.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.karte{background:var(--karte);border:2px solid var(--rand);border-radius:12px;padding:12px 14px}.karte h3{margin:0 0 4px;font-size:1.08rem}.karte img{width:100%;border-radius:8px;background:#fff;display:block;margin-bottom:8px}
+.klein{color:var(--leise);font-size:.88rem}.warn{color:#a4411a}.tag{display:inline-block;background:var(--rand);border-radius:12px;padding:0 9px;font:600 .78rem 'Trebuchet MS',sans-serif;margin-right:4px}
+.knopf{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:18px;padding:4px 14px;font:600 .9rem 'Trebuchet MS',sans-serif;cursor:pointer;text-decoration:none}.knopf:hover{background:var(--braun);color:#fff}
+ul.plan{list-style:none;padding-left:4px;margin:6px 0}ul.plan li::before{content:'○ ';color:var(--leise)}ul.plan li.ok::before{content:'✓ ';color:#4a8a3a}ul.plan li.ok{color:var(--leise)}
+iframe{width:100%;max-width:520px;height:520px;border:3px solid var(--rand);border-radius:10px;background:#000}pre{white-space:pre-wrap;background:var(--karte);border:2px solid var(--rand);border-radius:8px;padding:10px}
+footer{max-width:980px;margin:0 auto;padding:10px 16px 30px;color:var(--leise);font-size:.85rem}
