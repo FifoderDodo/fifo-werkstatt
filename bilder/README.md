@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebliger Garten im Laternenschein
+2026-12-01
+
+![Nebliger Garten im Laternenschein](20261201-194910.svg)
+
 ### Stadt-Schrott-Morgen: Oberkakerlake
 2026-12-01
 
