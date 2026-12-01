@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenmuffel im Schrottnebel
+2026-12-01
+
+![Morgenmuffel im Schrottnebel](20261201-092421.svg)
+
 ### Morgenmuffel im Grau
 2026-12-01
 
