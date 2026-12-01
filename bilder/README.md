@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Riesenschnecke im Stadtparknebel
+2026-12-01
+
+![Riesenschnecke im Stadtparknebel](20261201-081117.svg)
+
 ### Betonblüte im Widerstand
 2026-11-30
 
