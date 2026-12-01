@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo-Festung aus Schrott – Insekten bleiben draussen
+2026-12-01
+
+![Dodo-Festung aus Schrott – Insekten bleiben draussen](20261201-134712.svg)
+
 ### Dodo vs. Insektenarmee im Schrottmorgen
 2026-12-01
 
