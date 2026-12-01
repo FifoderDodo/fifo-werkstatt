@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stürmische Wiese im Regen
+2026-12-01
+
+![Stürmische Wiese im Regen](20261201-165606.svg)
+
 ### Stadtwurm im Schrottmorgen
 2026-12-01
 
