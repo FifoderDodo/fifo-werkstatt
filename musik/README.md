@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Beton-Morgen](2026-12-01T19-18-25.mid) ([Noten](2026-12-01T19-18-25.json)) | 2026-12-01 | 27 s | 72 bpm | klavier, bass, glocken, trommel |
 | [Grauer Dunst](2026-12-01T19-04-15.mid) ([Noten](2026-12-01T19-04-15.json)) | 2026-12-01 | 28 s | 68 bpm | klavier, bass, cello, trommel, glocken |
 | [Kakerlaken-Blues im Stadt-Schrott-Morgen](2026-12-01T18-27-00.mid) ([Noten](2026-12-01T18-27-00.json)) | 2026-12-01 | 10 s | 92 bpm | klavier, bass, trommel, glocken, cello |
 | [Kakerlaken-Blues im Stadt-Schrott-Morgen](2026-12-01T17-59-40.mid) ([Noten](2026-12-01T17-59-40.json)) | 2026-12-01 | 18 s | 104 bpm | klavier, bass, trommel, glocken, cello |
