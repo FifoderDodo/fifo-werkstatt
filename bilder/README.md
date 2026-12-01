@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nerviger Nebel-Dodo im Schrott-Morgen
+2026-12-01
+
+![Nerviger Nebel-Dodo im Schrott-Morgen](20261201-183356.svg)
+
 ### Schrottmorgen im Regen
 2026-12-01
 
