@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verlassener Asphaltmorgen](2026-12-01T08-42-03.mid) ([Noten](2026-12-01T08-42-03.json)) | 2026-12-01 | 25 s | 78 bpm | klavier, bass, trommel, glocken |
 | [Betonfrost-Morgen](2026-12-01T00-04-36.mid) ([Noten](2026-12-01T00-04-36.json)) | 2026-12-01 | 47 s | 82 bpm | klavier, bass, trommel, glocken |
 | [Kanalisationsschrott-Morgen](2026-11-30T23-51-50.mid) ([Noten](2026-11-30T23-51-50.json)) | 2026-11-30 | 55 s | 70 bpm | klavier, bass, cello, trommel, glocken |
 | [Betonruin](2026-11-30T22-31-49.mid) ([Noten](2026-11-30T22-31-49.json)) | 2026-11-30 | 53 s | 72 bpm | klavier, bass, trommel, glocken, cello |
