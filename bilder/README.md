@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nerviger Nebel über Schrottpark
+2026-12-01
+
+![Nerviger Nebel über Schrottpark](20261201-221015.svg)
+
 ### Stadt-Schrott-Regen
 2026-12-01
 
