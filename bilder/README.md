@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenlatte im Schrottnebel
+2026-12-01
+
+![Morgenlatte im Schrottnebel](20261201-111920.svg)
+
 ### Morgenwut: Kräuter vs. Schrott
 2026-12-01
 
