@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Punktkäfer im Stadtnebel
+2026-12-01
+
+![Frostiger Punktkäfer im Stadtnebel](20261201-083457.svg)
+
 ### Riesenschnecke im Stadtparknebel
 2026-12-01
 
