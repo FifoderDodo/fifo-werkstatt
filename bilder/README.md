@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Nasser Schrottmorgen
 2026-12-01
 
-![Nasser Schrottmorgen](20261201-152900.svg)
+![Nasser Schrottmorgen](20261201-153734.svg)
 
 ### Dodo-Festung aus Schrott – Insekten bleiben draussen (Detailstudie)
 2026-12-01
