@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Betonpest-Marsch](2026-12-01T16-41-51.mid) ([Noten](2026-12-01T16-41-51.json)) | 2026-12-01 | 17 s | 116 bpm | klavier, bass, trommel, glocken, cello |
 | [Stadt-Schrott-Morgen](2026-12-01T16-31-59.mid) ([Noten](2026-12-01T16-31-59.json)) | 2026-12-01 | 62 s | 58 bpm | klavier, bass, glocken, cello, trommel |
 | [Betonmüll-Morgen](2026-12-01T15-53-49.mid) ([Noten](2026-12-01T15-53-49.json)) | 2026-12-01 | 31 s | 62 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Verworfene Betonmorgen](2026-12-01T15-02-41.mid) ([Noten](2026-12-01T15-02-41.json)) | 2026-12-01 | 56 s | 68 bpm | klavier, bass, cello, trommel, glocken |
