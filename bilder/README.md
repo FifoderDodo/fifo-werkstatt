@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stadtwurm im Schrottmorgen
+2026-12-01
+
+![Stadtwurm im Schrottmorgen](20261201-160520.svg)
+
 ### Nasser Schrottmorgen
 2026-12-01
 
