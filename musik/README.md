@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Blues im Stadt-Schrott-Morgen](2026-12-01T17-59-40.mid) ([Noten](2026-12-01T17-59-40.json)) | 2026-12-01 | 18 s | 104 bpm | klavier, bass, trommel, glocken, cello |
 | [Rostiges Grau im Neonlicht](2026-12-01T17-49-31.mid) ([Noten](2026-12-01T17-49-31.json)) | 2026-12-01 | 23 s | 84 bpm | klavier, bass, cello, trommel, glocken |
 | [Rinnender Schrott der grauen Stadt von morgen](2026-12-01T17-16-32.mid) ([Noten](2026-12-01T17-16-32.json)) | 2026-12-01 | 25 s | 76 bpm | klavier, cello, glocken, trommel |
 | [Betonpest-Marsch](2026-12-01T16-41-51.mid) ([Noten](2026-12-01T16-41-51.json)) | 2026-12-01 | 17 s | 116 bpm | klavier, bass, trommel, glocken, cello |
