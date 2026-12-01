@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verworfene Betonmorgen](2026-12-01T15-02-41.mid) ([Noten](2026-12-01T15-02-41.json)) | 2026-12-01 | 56 s | 68 bpm | klavier, bass, cello, trommel, glocken |
 | [Kakerlakenstadt](2026-12-01T14-52-59.mid) ([Noten](2026-12-01T14-52-59.json)) | 2026-12-01 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Kakerlakenmorgen](2026-12-01T14-41-32.mid) ([Noten](2026-12-01T14-41-32.json)) | 2026-12-01 | 21 s | 92 bpm | klavier, bass, trommel, glocken, gitarre |
 | [Betonschrott-Blues](2026-12-01T12-37-30.mid) ([Noten](2026-12-01T12-37-30.json)) | 2026-12-01 | 38 s | 76 bpm | klavier, bass, trommel, glocken, cello |
