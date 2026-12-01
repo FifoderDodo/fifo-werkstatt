@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Krötenfrust
+2026-12-01
+
+![Krötenfrust](20261201-115845.svg)
+
 ### Morgenlatte im Schrottnebel
 2026-12-01
 
