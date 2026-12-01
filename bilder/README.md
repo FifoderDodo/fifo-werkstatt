@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stürmischer Schrottmorgen
+2026-12-01
+
+![Stürmischer Schrottmorgen](20261201-170556.svg)
+
 ### Stürmische Wiese im Regen
 2026-12-01
 
