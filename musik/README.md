@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Rinnender Schrott der grauen Stadt von morgen](2026-12-01T17-16-32.mid) ([Noten](2026-12-01T17-16-32.json)) | 2026-12-01 | 25 s | 76 bpm | klavier, cello, glocken, trommel |
 | [Betonpest-Marsch](2026-12-01T16-41-51.mid) ([Noten](2026-12-01T16-41-51.json)) | 2026-12-01 | 17 s | 116 bpm | klavier, bass, trommel, glocken, cello |
 | [Stadt-Schrott-Morgen](2026-12-01T16-31-59.mid) ([Noten](2026-12-01T16-31-59.json)) | 2026-12-01 | 62 s | 58 bpm | klavier, bass, glocken, cello, trommel |
 | [Betonmüll-Morgen](2026-12-01T15-53-49.mid) ([Noten](2026-12-01T15-53-49.json)) | 2026-12-01 | 31 s | 62 bpm | klavier, bass, trommel, glocken, synth_flaeche |
