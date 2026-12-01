@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Krötenfrust
 2026-12-01
 
-![Krötenfrust](20261201-115845.svg)
+![Krötenfrust](20261201-121119.svg)
 
 ### Morgenlatte im Schrottnebel
 2026-12-01
