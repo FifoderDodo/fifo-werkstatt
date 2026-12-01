@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Stadt-Schrott-Morgen: Oberkakerlake
 2026-12-01
 
-![Stadt-Schrott-Morgen: Oberkakerlake](20261201-184041.svg)
+![Stadt-Schrott-Morgen: Oberkakerlake](20261201-184547.svg)
 
 ### Nerviger Nebel-Dodo im Schrott-Morgen
 2026-12-01
