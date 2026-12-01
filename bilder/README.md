@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Einsame Laterne im Schrott-Nebel
+2026-12-01
+
+![Einsame Laterne im Schrott-Nebel](20261201-233541.svg)
+
 ### Nerviger Nebel über Schrottpark
 2026-12-01
 
