@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stadt-Schrott-Regen
+2026-12-01
+
+![Stadt-Schrott-Regen](20261201-212909.svg)
+
 ### Nebliger Garten im Laternenschein
 2026-12-01
 
