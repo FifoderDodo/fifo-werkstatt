@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stadt-Schrott-Morgen](2026-12-01T20-14-13.mid) ([Noten](2026-12-01T20-14-13.json)) | 2026-12-01 | 24 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Vergessener Schrott im Morgen](2026-12-01T19-37-56.mid) ([Noten](2026-12-01T19-37-56.json)) | 2026-12-01 | 25 s | 76 bpm | klavier, bass, trommel, glocken |
 | [Beton-Morgen](2026-12-01T19-18-25.mid) ([Noten](2026-12-01T19-18-25.json)) | 2026-12-01 | 27 s | 72 bpm | klavier, bass, glocken, trommel |
 | [Grauer Dunst](2026-12-01T19-04-15.mid) ([Noten](2026-12-01T19-04-15.json)) | 2026-12-01 | 28 s | 68 bpm | klavier, bass, cello, trommel, glocken |
