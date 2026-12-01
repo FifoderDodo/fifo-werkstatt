@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenwut: Kräuter vs. Schrott
+2026-12-01
+
+![Morgenwut: Kräuter vs. Schrott](20261201-105644.svg)
+
 ### Betonschnecke im Schrottmorgen
 2026-12-01
 
