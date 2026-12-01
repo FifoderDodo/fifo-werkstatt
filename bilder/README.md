@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Betonschnecke im Morgenmüll
+2026-12-01
+
+![Betonschnecke im Morgenmüll](20261201-124526.svg)
+
 ### Krötenfrust
 2026-12-01
 
