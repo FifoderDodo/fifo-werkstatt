@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stadt ohne Schrottmorgen](2026-12-01T12-23-15.mid) ([Noten](2026-12-01T12-23-15.json)) | 2026-12-01 | 22 s | 88 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Schrottstadt-Morgen](2026-12-01T10-32-48.mid) ([Noten](2026-12-01T10-32-48.json)) | 2026-12-01 | 26 s | 74 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Schrottmorgen-Beat](2026-12-01T10-19-46.mid) ([Noten](2026-12-01T10-19-46.json)) | 2026-12-01 | 38 s | 100 bpm | klavier, gitarre, synth_lead, glocken, trommel |
 | [Betonmorgen](2026-12-01T09-09-16.mid) ([Noten](2026-12-01T09-09-16.json)) | 2026-12-01 | 24 s | 84 bpm | klavier, bass, trommel, glocken, cello |
