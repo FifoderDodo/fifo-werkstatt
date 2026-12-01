@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo vs. Insektenarmee im Schrottmorgen
+2026-12-01
+
+![Dodo vs. Insektenarmee im Schrottmorgen](20261201-131341.svg)
+
 ### Betonschnecke im Morgenmüll
 2026-12-01
 
