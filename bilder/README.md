@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenmuffel im Grau
+2026-12-01
+
+![Morgenmuffel im Grau](20261201-090111.svg)
+
 ### Frostiger Punktkäfer im Stadtnebel
 2026-12-01
 
