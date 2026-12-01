@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Nacht-Schrott im Brunnen](2026-12-01T22-01-05.mid) ([Noten](2026-12-01T22-01-05.json)) | 2026-12-01 | 56 s | 68 bpm | klavier, bass, glocken, floete |
 | [Beton-Morgen-Frust](2026-12-01T21-48-09.mid) ([Noten](2026-12-01T21-48-09.json)) | 2026-12-01 | 21 s | 92 bpm | klavier, bass, trommel, glocken, cello |
 | [Rost-Brunnen](2026-12-01T21-11-37.mid) ([Noten](2026-12-01T21-11-37.json)) | 2026-12-01 | 17 s | 116 bpm | klavier, bass, trommel, glocken, cello |
 | [Stadt-Schrott-Morgen](2026-12-01T20-14-13.mid) ([Noten](2026-12-01T20-14-13.json)) | 2026-12-01 | 24 s | 84 bpm | klavier, bass, trommel, glocken |
