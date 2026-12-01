@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Betonschnecke im Schrottmorgen
+2026-12-01
+
+![Betonschnecke im Schrottmorgen](20261201-105050.svg)
+
 ### Frühsport für Schaben: Stadt, Schrott & Morgengrauen
 2026-12-01
 
