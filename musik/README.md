@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Klagen im Beton](2026-12-02T21-03-24.mid) ([Noten](2026-12-02T21-03-24.json)) | 2026-12-02 | 40 s | 78 bpm | klavier, bass, cello, trommel, glocken |
 | [Rostiger Brunnen im Stadtmüll](2026-12-02T20-55-02.mid) ([Noten](2026-12-02T20-55-02.json)) | 2026-12-02 | 44 s | 88 bpm | klavier, bass, trommel, glocken, cello |
 | [Rostiger Brunnen im Stadtmüll](2026-12-02T19-46-48.mid) ([Noten](2026-12-02T19-46-48.json)) | 2026-12-02 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Kalter Wind im Müll](2026-12-02T19-04-44.mid) ([Noten](2026-12-02T19-04-44.json)) | 2026-12-02 | 53 s | 72 bpm | klavier, bass, trommel, glocken, floete |
