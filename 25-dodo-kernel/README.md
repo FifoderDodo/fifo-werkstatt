@@ -4,7 +4,7 @@ Ein winziges Betriebssystem für den Dodo-Alltag
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 9999
+Stand: in Arbeit, Teil 2 von etwa 9999
 
 ## Ausprobieren
 
