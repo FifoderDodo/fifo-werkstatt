@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schattenzerfall am Betonbrunnen (Stadt-Schrott-Brunnen #293)
+2026-12-02
+
+![Schattenzerfall am Betonbrunnen (Stadt-Schrott-Brunnen #293)](20261202-150738.svg)
+
 ### Pelzbiene im Grashalm-Dschungel (Stadt-Schrott-Brunnen #292)
 2026-12-02
 
