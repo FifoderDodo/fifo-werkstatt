@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Genervter Winternebel über dem Schrott-Brunnen (Stadt Edition #282) - Endlich er
+2026-12-02
+
+![Genervter Winternebel über dem Schrott-Brunnen (Stadt Edition #282) - Endlich er](20261202-090159.svg)
+
 ### Genervter Dodo am verlassenen Brunnen
 2026-12-02
 
