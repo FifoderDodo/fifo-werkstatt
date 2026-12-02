@@ -373,3 +373,67 @@ Fehlschläge:   0
 Ø Distanz (Erfolge): 2.83 m
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 7 (02.12.2026 16:25)
+Alle 6 Plan-Punkte sind erledigt und das Programm läuft fehlerfrei. Einziger toter Code war das auskommentierte `time.sleep(0.05)` in der Simulationsschleife – entfernt. Kein neuer Plan-Punkt nötig, das Projekt ist fertig.
+
+```
+=======
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+=== Zusammenfassung ===
+
+=== Statistik ===
+Runden gesamt: 1
+Erfolge:       1
+Fehlschläge:   0
+Ø Distanz (Erfolge): 2.76 m
+Tschüss! Barriere wird deaktiviert. 👋
+```
