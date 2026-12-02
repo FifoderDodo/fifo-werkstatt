@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stahlwiese Stadt-Schrott
+2026-12-02
+
+![Stahlwiese Stadt-Schrott](20261202-102404.svg)
+
 ### Wildwiese morquent: Stadt-Schrott-Brunnen im Nebel
 2026-12-02
 
