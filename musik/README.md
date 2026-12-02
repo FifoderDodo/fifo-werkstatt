@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Stadtschrott](2026-12-02T17-41-05.mid) ([Noten](2026-12-02T17-41-05.json)) | 2026-12-02 | 31 s | 122 bpm | klavier, bass, trommel, glocken, cello |
 | [Stahlrauschen](2026-12-02T17-04-23.mid) ([Noten](2026-12-02T17-04-23.json)) | 2026-12-02 | 21 s | 90 bpm | klavier, bass, trommel, glocken, synth_lead |
 | [Rostiger Asphalt](2026-12-02T16-38-31.mid) ([Noten](2026-12-02T16-38-31.json)) | 2026-12-02 | 9 s | 112 bpm | klavier, bass, trommel, glocken, gitarre |
 | [Rostiger Brunnen](2026-12-02T16-15-24.mid) ([Noten](2026-12-02T16-15-24.json)) | 2026-12-02 | 27 s | 72 bpm | klavier, bass, cello, trommel, glocken |
