@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-freie Zone (Stadt-Schrott-Brunnen #291)
+2026-12-02
+
+![Kakerlaken-freie Zone (Stadt-Schrott-Brunnen #291)](20261202-134658.svg)
+
 ### Kakerlaken-Chaos
 2026-12-02
 
