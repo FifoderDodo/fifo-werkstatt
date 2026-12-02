@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Rotwurm im Gras - Stadt-Schrott-Brunnen #299
 2026-12-02
 
-![Rotwurm im Gras - Stadt-Schrott-Brunnen #299](20261202-230528.svg)
+![Rotwurm im Gras - Stadt-Schrott-Brunnen #299](20261202-231140.svg)
 
 ### Dezembermaus: Genervt im Schatten von Stadt & Schrott
 2026-12-02
