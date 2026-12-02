@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebelwiese auf der Staffelei
+2026-12-02
+
+![Nebelwiese auf der Staffelei](20261202-113829.svg)
+
 ### Rostiger Frost beißt in Blechhalme
 2026-12-02
 
