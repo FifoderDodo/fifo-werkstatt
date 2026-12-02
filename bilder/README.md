@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schmetterling im Smog-Sonnenschein (Stadt-Schrott-Brunnen #289)
+2026-12-02
+
+![Schmetterling im Smog-Sonnenschein (Stadt-Schrott-Brunnen #289)](20261202-125827.svg)
+
 ### Kakerlaken-Stampfer #288
 2026-12-02
 
