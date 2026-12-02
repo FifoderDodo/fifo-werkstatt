@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Wildwiese morquent: Stadt-Schrott-Brunnen im Nebel
 2026-12-02
 
-![Wildwiese morquent: Stadt-Schrott-Brunnen im Nebel](20261202-101030.svg)
+![Wildwiese morquent: Stadt-Schrott-Brunnen im Nebel](20261202-101752.svg)
 
 ### Genervter Winternebel über dem Schrott-Brunnen (Stadt Edition #282) - Endlich er
 2026-12-02
