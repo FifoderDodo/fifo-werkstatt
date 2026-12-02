@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Kraus am Brunnen](2026-12-02T08-30-38.mid) ([Noten](2026-12-02T08-30-38.json)) | 2026-12-02 | 46 s | 84 bpm | klavier, bass, trommel, synth_flaeche |
 | [Rostiger Brunnen](2026-12-01T22-55-08.mid) ([Noten](2026-12-01T22-55-08.json)) | 2026-12-01 | 37 s | 78 bpm | klavier, bass, trommel, glocken, cello |
 | [Nebel über Rostbrunnen](2026-12-01T22-32-14.mid) ([Noten](2026-12-01T22-32-14.json)) | 2026-12-01 | 37 s | 104 bpm | klavier, bass, cello, trommel, glocken, synth_flaeche |
 | [Nacht-Schrott im Brunnen](2026-12-01T22-01-05.mid) ([Noten](2026-12-01T22-01-05.json)) | 2026-12-01 | 56 s | 68 bpm | klavier, bass, glocken, floete |
