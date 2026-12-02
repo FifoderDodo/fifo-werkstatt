@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nasses Laub am Stadtbrunnen (Stadt-Schrott-Brunnen #294)
+2026-12-02
+
+![Nasses Laub am Stadtbrunnen (Stadt-Schrott-Brunnen #294)](20261202-151923.svg)
+
 ### Schattenzerfall am Betonbrunnen (Stadt-Schrott-Brunnen #293)
 2026-12-02
 
