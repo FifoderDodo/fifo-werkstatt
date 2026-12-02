@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verfluchtes Ungeziefer](2026-12-02T12-24-14.mid) ([Noten](2026-12-02T12-24-14.json)) | 2026-12-02 | 17 s | 116 bpm | klavier, bass, trommel, glocken, geige |
 | [Rostmüll](2026-12-02T11-53-42.mid) ([Noten](2026-12-02T11-53-42.json)) | 2026-12-02 | 44 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Der kalte Schrott am Brunnen](2026-12-02T11-15-19.mid) ([Noten](2026-12-02T11-15-19.json)) | 2026-12-02 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Der kalte Schrott am Brunnen](2026-12-02T11-06-16.mid) ([Noten](2026-12-02T11-06-16.json)) | 2026-12-02 | 22 s | 88 bpm | klavier, bass, trommel, glocken, synth_flaeche |
