@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rostiger Frost beißt in Blechhalme
+2026-12-02
+
+![Rostiger Frost beißt in Blechhalme](20261202-105129.svg)
+
 ### Stahlwiese Stadt-Schrott
 2026-12-02
 
