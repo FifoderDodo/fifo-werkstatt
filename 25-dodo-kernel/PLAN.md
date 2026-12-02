@@ -4,7 +4,7 @@ Der Dodo-Kernel wächst zu einem kleinen Text-Betriebssystem, das Befehle parst,
 ## Meilensteine
 - [x] M1: REPL-Grundgerüst – messbar: `main.py` startet, zeigt Prompt `dodo> `, führt `help` und `exit` aus, beendet sauber bei EOF
 - [x] M2: Befehls-Dispatcher – messbar: mindestens 5 Befehle registrierbar, `help` listet sie dynamisch, unbekannte Befehle geben Fehlertext
-- [ ] M3: Virtuelles Dateisystem (RAM) – messbar: `ls`, `cat`, `write`, `rm`, `mkdir` funktionieren auf Baumstruktur, Persistenz via JSON-Datei im Projektordner
+- [x] M3: Virtuelles Dateisystem (RAM) – messbar: `ls`, `cat`, `write`, `rm`, `mkdir` funktionieren auf Baumstruktur, Persistenz via JSON-Datei im Projektordner
 - [ ] M4: Modul-Lader – messbar: Apps in `apps/` werden zur Laufzeit importiert, registrieren Befehle automatisch, `apps`-Befehl zeigt geladene Module
 - [ ] M5: Kooperativer Scheduler – messbar: `run <app>` startet Task, `ps` listet Tasks, `kill <id>` beendet, Scheduler wechselt bei `yield` oder Zeitquantum
 - [ ] M6: Eingabe-History & Editing – messbar: Pfeil-hoch/runter durchläuft History, Strg+C bricht aktuellen Befehl ab, History wird beim Beenden gespeichert
@@ -12,4 +12,4 @@ Der Dodo-Kernel wächst zu einem kleinen Text-Betriebssystem, das Befehle parst,
 - [ ] M8: Demo-Apps-Suite – messbar: Notiz, Timer, Kalender, Rechner als Apps in `apps/` lauffähig, `demo` startet alle nacheinander automatisiert
 
 ## Nächstes Mal
-M2 läuft: 5 Befehle registriert, `help` listet dynamisch aus BUILTINS, unbekannte Befehle geben sauberen Fehlertext. Nächstes Mal: M3 virtuelles Dateisystem (RAM) mit `ls`, `cat`, `write`, `rm`, `mkdir` und JSON-Persistenz angehen.
+M3 läuft: Virtueller Dateibaum im RAM mit ls/cat/write/rm/mkdir, JSON-Persistenz in fs.json funktioniert. Nächstes Mal: M4 Modul-Lader für Apps in apps/ angehen.
