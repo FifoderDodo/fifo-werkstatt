@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stahlrauschen](2026-12-02T17-04-23.mid) ([Noten](2026-12-02T17-04-23.json)) | 2026-12-02 | 21 s | 90 bpm | klavier, bass, trommel, glocken, synth_lead |
 | [Rostiger Asphalt](2026-12-02T16-38-31.mid) ([Noten](2026-12-02T16-38-31.json)) | 2026-12-02 | 9 s | 112 bpm | klavier, bass, trommel, glocken, gitarre |
 | [Rostiger Brunnen](2026-12-02T16-15-24.mid) ([Noten](2026-12-02T16-15-24.json)) | 2026-12-02 | 27 s | 72 bpm | klavier, bass, cello, trommel, glocken |
 | [Betonwuesten-Geklapper](2026-12-02T12-46-36.mid) ([Noten](2026-12-02T12-46-36.json)) | 2026-12-02 | 18 s | 104 bpm | klavier, bass, trommel, glocken, synth_flaeche |
