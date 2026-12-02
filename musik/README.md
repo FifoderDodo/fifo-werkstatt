@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kalter Wind im Müll](2026-12-02T18-57-01.mid) ([Noten](2026-12-02T18-57-01.json)) | 2026-12-02 | 37 s | 104 bpm | klavier, bass, trommel, glocken, floete |
 | [Rostiges Pflaster](2026-12-02T18-24-05.mid) ([Noten](2026-12-02T18-24-05.json)) | 2026-12-02 | 46 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Stadtschrott](2026-12-02T17-50-24.mid) ([Noten](2026-12-02T17-50-24.json)) | 2026-12-02 | 33 s | 118 bpm | klavier, bass, trommel, glocken, cello |
 | [Kakerlaken-Stadtschrott](2026-12-02T17-41-05.mid) ([Noten](2026-12-02T17-41-05.json)) | 2026-12-02 | 31 s | 122 bpm | klavier, bass, trommel, glocken, cello |
