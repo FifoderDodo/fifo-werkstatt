@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Letzter Wächter am trockenen Brunnen
+2026-12-02
+
+![Letzter Wächter am trockenen Brunnen](20261202-164633.svg)
+
 ### Dodo vs. Mega-Kakerlake: PC-Ecken-Kampf (Stadt-Schrott-Brunnen #295)
 2026-12-02
 
