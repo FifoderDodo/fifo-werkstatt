@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Rostmüll](2026-12-02T11-53-42.mid) ([Noten](2026-12-02T11-53-42.json)) | 2026-12-02 | 44 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Der kalte Schrott am Brunnen](2026-12-02T11-15-19.mid) ([Noten](2026-12-02T11-15-19.json)) | 2026-12-02 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Der kalte Schrott am Brunnen](2026-12-02T11-06-16.mid) ([Noten](2026-12-02T11-06-16.json)) | 2026-12-02 | 22 s | 88 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Der letzte Schrott am Brunnen in der grauen Stadt](2026-12-02T10-35-46.mid) ([Noten](2026-12-02T10-35-46.json)) | 2026-12-02 | 53 s | 72 bpm | klavier, bass, trommel, glocken, synth_flaeche, synth_lead |
