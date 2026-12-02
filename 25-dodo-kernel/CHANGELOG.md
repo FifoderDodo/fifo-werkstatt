@@ -15,3 +15,7 @@
 ## Version 4 – 02.12.2026
 - Meilenstein: M4: Modul-Lader – messbar: Apps in `apps/` werden zur Laufzeit importiert, registrieren Befehle automatisch, `apps`-Befehl zeigt geladene Module
 - M4 Modul-Lader implementiert: apps/-Verzeichnis erstellt, Modul-Lader in main.py integriert, apps-Befehl hinzugefügt, Beispiel-App notiz.py angelegt. Alles läuft und zeigt geladene Module an.
+
+## Version 5 – 02.12.2026
+- Meilenstein: M5: Kooperativer Scheduler – messbar: `run <app>` startet Task, `ps` listet Tasks, `kill <id>` beendet, Scheduler wechselt bei `yield` oder Zeitquantum
+- Implementiere kooperativen Scheduler (M5) mit Task-Klasse, Scheduler, Befehlen run/ps/kill/yield und Demo-Task. Der Scheduler läuft kooperativ im REPL-Loop zwischen Befehlen.
