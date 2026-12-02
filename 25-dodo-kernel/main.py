@@ -1,12 +1,14 @@
-"""Dodo-Kernel v0 – REPL mit virtuellem Dateisystem (RAM)."""
+"""Dodo-Kernel v0 – REPL mit virtuellem Dateisystem (RAM) und Modul-Lader."""
 import sys
 import json
 import os
+import importlib.util
 from pathlib import Path
 
 
 PROMPT = "dodo> "
 FS_PATH = Path(__file__).with_name("fs.json")
+APPS_DIR = Path(__file__).with_name("apps")
 
 
 class FSNode:
@@ -190,7 +192,20 @@ def cmd_version(_args: list[str]) -> int:
 def cmd_status(_args: list[str]) -> int:
     """Zeigt Kernel-Status (Uptime, Befehle)."""
     cmd_count = len(BUILTINS)
-    print(f"Status: läuft, {cmd_count} Befehle geladen, Speicher: OK")
+    app_count = len(LOADED_APPS)
+    print(f"Status: läuft, {cmd_count} Befehle geladen, {app_count} Apps geladen, Speicher: OK")
+    return 0
+
+
+def cmd_apps(_args: list[str]) -> int:
+    """Zeigt geladene App-Module: apps."""
+    if not LOADED_APPS:
+        print("Keine Apps geladen.")
+        return 0
+    print("Geladene Apps:")
+    for name, module in sorted(LOADED_APPS.items()):
+        doc = module.__doc__.strip() if module.__doc__ else "–"
+        print(f"  {name:<12} – {doc}")
     return 0
 
 
@@ -261,11 +276,41 @@ def cmd_rm(args: list[str]) -> int:
     return 0
 
 
+# Geladene App-Module: name -> Modulobjekt
+LOADED_APPS: dict[str, object] = {}
+
+
+def load_apps() -> None:
+    """Importiert alle .py-Dateien aus apps/ und lässt sie Befehle registrieren."""
+    if not APPS_DIR.exists():
+        APPS_DIR.mkdir(parents=True, exist_ok=True)
+        return
+    for py_file in APPS_DIR.glob("*.py"):
+        if py_file.name.startswith("_"):
+            continue
+        mod_name = f"apps.{py_file.stem}"
+        try:
+            spec = importlib.util.spec_from_file_location(mod_name, py_file)
+            if spec and spec.loader:
+                module = importlib.util.module_from_spec(spec)
+                sys.modules[mod_name] = module
+                spec.loader.exec_module(module)
+                LOADED_APPS[py_file.stem] = module
+        except Exception as e:
+            print(f"Warnung: App '{py_file.stem}' konnte nicht geladen werden: {e}")
+
+
+def register_command(name: str, func: callable) -> None:
+    """Registriert einen Befehl global (für Apps)."""
+    BUILTINS[name] = func
+
+
 BUILTINS: dict[str, callable] = {
     "help": cmd_help,
     "exit": cmd_exit,
     "version": cmd_version,
     "status": cmd_status,
+    "apps": cmd_apps,
     "echo": cmd_echo,
     "ls": cmd_ls,
     "mkdir": cmd_mkdir,
@@ -290,6 +335,7 @@ def dispatch(line: str) -> int:
 
 def repl() -> None:
     """Haupt-REPL-Schleife."""
+    load_apps()
     print("Dodo-Kernel 0.0.1 – tippe 'help' für Befehle.")
     while True:
         line = read_line(PROMPT)
