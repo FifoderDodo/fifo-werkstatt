@@ -11,3 +11,7 @@
 ## Version 3 – 02.12.2026
 - Meilenstein: M3: Virtuelles Dateisystem (RAM) – messbar: `ls`, `cat`, `write`, `rm`, `mkdir` funktionieren auf Baumstruktur, Persistenz via JSON-Datei im Projektordner
 - M2 in PLAN.md abgehakt und Rückblick ergänzt. Virtuelles Dateisystem (M3) mit Baumstruktur, JSON-Persistenz und Befehlen ls, cat, write, rm, mkdir in main.py implementiert.
+
+## Version 4 – 02.12.2026
+- Meilenstein: M4: Modul-Lader – messbar: Apps in `apps/` werden zur Laufzeit importiert, registrieren Befehle automatisch, `apps`-Befehl zeigt geladene Module
+- M4 Modul-Lader implementiert: apps/-Verzeichnis erstellt, Modul-Lader in main.py integriert, apps-Befehl hinzugefügt, Beispiel-App notiz.py angelegt. Alles läuft und zeigt geladene Module an.
