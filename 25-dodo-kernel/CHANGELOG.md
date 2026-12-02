@@ -7,3 +7,7 @@
 ## Version 2 – 02.12.2026
 - Meilenstein: M2: Befehls-Dispatcher – messbar: mindestens 5 Befehle registrierbar, `help` listet sie dynamisch, unbekannte Befehle geben Fehlertext
 - M2 ist im Code bereits vollständig umgesetzt (5 Befehle in BUILTINS, dynamische Hilfe, Fehlertext bei unbekannten Befehlen). Ich hake M2 in PLAN.md ab und füge einen kurzen Rückblick hinzu.
+
+## Version 3 – 02.12.2026
+- Meilenstein: M3: Virtuelles Dateisystem (RAM) – messbar: `ls`, `cat`, `write`, `rm`, `mkdir` funktionieren auf Baumstruktur, Persistenz via JSON-Datei im Projektordner
+- M2 in PLAN.md abgehakt und Rückblick ergänzt. Virtuelles Dateisystem (M3) mit Baumstruktur, JSON-Persistenz und Befehlen ls, cat, write, rm, mkdir in main.py implementiert.
