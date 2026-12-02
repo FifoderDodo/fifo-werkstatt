@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schrott-Stadt-Brunnen-Blues](2026-12-02T09-11-25.mid) ([Noten](2026-12-02T09-11-25.json)) | 2026-12-02 | 17 s | 112 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Kakerlaken-Kraus am Brunnen](2026-12-02T08-37-51.mid) ([Noten](2026-12-02T08-37-51.json)) | 2026-12-02 | 40 s | 96 bpm | klavier, bass, trommel, synth_flaeche, geige |
 | [Kakerlaken-Kraus am Brunnen](2026-12-02T08-30-38.mid) ([Noten](2026-12-02T08-30-38.json)) | 2026-12-02 | 46 s | 84 bpm | klavier, bass, trommel, synth_flaeche |
 | [Rostiger Brunnen](2026-12-01T22-55-08.mid) ([Noten](2026-12-01T22-55-08.json)) | 2026-12-01 | 37 s | 78 bpm | klavier, bass, trommel, glocken, cello |
