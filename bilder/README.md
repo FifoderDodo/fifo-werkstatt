@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Stampfer #288
+2026-12-02
+
+![Kakerlaken-Stampfer #288](20261202-123536.svg)
+
 ### Wiese? Eher Schrotthalde mit Brunnen-Anschluss (Stadt-Edition #287) - Nebel friß
 2026-12-02
 
