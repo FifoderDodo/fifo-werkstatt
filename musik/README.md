@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Betonbrunnen-Schrott](2026-12-02T22-11-13.mid) ([Noten](2026-12-02T22-11-13.json)) | 2026-12-02 | 26 s | 82 bpm | klavier, bass, trommel, glocken |
 | [Betonbrunnen-Schrott](2026-12-02T22-04-11.mid) ([Noten](2026-12-02T22-04-11.json)) | 2026-12-02 | 37 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Dodos Rache](2026-12-02T21-32-21.mid) ([Noten](2026-12-02T21-32-21.json)) | 2026-12-02 | 46 s | 84 bpm | klavier, bass, trommel, glocken, floete |
 | [Kakerlaken-Klagen im Beton](2026-12-02T21-03-24.mid) ([Noten](2026-12-02T21-03-24.json)) | 2026-12-02 | 40 s | 78 bpm | klavier, bass, cello, trommel, glocken |
