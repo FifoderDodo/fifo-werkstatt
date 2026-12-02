@@ -1,4 +1,4 @@
-"""Dodo-Kernel v0 – REPL mit virtuellem Dateisystem (RAM) und Modul-Lader."""
+"""Dodo-Kernel v0 – REPL mit virtuellem Dateisystem (RAM), Modul-Lader und kooperativem Scheduler."""
 import sys
 import json
 import os
@@ -9,6 +9,125 @@ from pathlib import Path
 PROMPT = "dodo> "
 FS_PATH = Path(__file__).with_name("fs.json")
 APPS_DIR = Path(__file__).with_name("apps")
+
+# ─── Scheduler ──────────────────────────────────────────────────────────────
+
+class Task:
+    """Kooperativer Task (Generator-basiert)."""
+
+    def __init__(self, tid: int, name: str, coro):
+        self.tid = tid
+        self.name = name
+        self.coro = coro
+        self.state = "ready"  # ready, running, dead
+        self.result = None
+
+    def __repr__(self):
+        return f"Task({self.tid}, {self.name}, {self.state})"
+
+
+class Scheduler:
+    """Einfacher Round-Robin-Scheduler mit Zeitquantum."""
+
+    def __init__(self, quantum: int = 5):
+        self.tasks: dict[int, Task] = {}
+        self.next_tid = 1
+        self.current: Task | None = None
+        self.quantum = quantum
+        self.tick_count = 0
+
+    def add(self, name: str, coro) -> int:
+        """Registriert neuen Task, gibt Task-ID zurück."""
+        tid = self.next_tid
+        self.next_tid += 1
+        task = Task(tid, name, coro)
+        self.tasks[tid] = task
+        return tid
+
+    def kill(self, tid: int) -> bool:
+        """Beendet Task."""
+        if tid in self.tasks:
+            self.tasks[tid].state = "dead"
+            return True
+        return False
+
+    def yield_control(self) -> None:
+        """Aktueller Task gibt CPU ab."""
+        if self.current and self.current.state == "running":
+            self.current.state = "ready"
+
+    def ps(self) -> list[Task]:
+        """Liefert Liste aller Tasks."""
+        return list(self.tasks.values())
+
+    def run_tick(self) -> bool:
+        """Führt einen Scheduling-Tick aus (ein Quantum). Gibt True wenn Tasks laufen."""
+        # Aufräumen: tote Tasks entfernen
+        dead = [tid for tid, t in self.tasks.items() if t.state == "dead"]
+        for tid in dead:
+            del self.tasks[tid]
+            if self.current and self.current.tid == tid:
+                self.current = None
+
+        # Bereite Tasks suchen
+        ready = [t for t in self.tasks.values() if t.state == "ready"]
+        if not ready:
+            self.current = None
+            return False
+
+        # Round-Robin: nächster bereiter Task
+        if self.current and self.current.state == "running":
+            self.current.state = "ready"
+            # Aktuellen Task ans Ende der ready-Liste schieben (einfache RR)
+            ready = [t for t in ready if t.tid != self.current.tid] + [self.current]
+
+        self.current = ready[0]
+        self.current.state = "running"
+
+        # Quantum ausführen
+        for _ in range(self.quantum):
+            try:
+                next(self.current.coro)
+            except StopIteration:
+                self.current.state = "dead"
+                break
+            except Exception as e:
+                print(f"  [Scheduler] Task {self.current.name} Fehler: {e}")
+                self.current.state = "dead"
+                break
+        else:
+            # Quantum abgelaufen, Task yieldet nicht freiwillig → erzwungener Wechsel
+            self.current.state = "ready"
+
+        self.tick_count += 1
+        return len(self.tasks) > 0
+
+
+# Globaler Scheduler
+SCHEDULER = Scheduler(quantum=3)
+
+
+def yield_() -> None:
+    """Aufrufpunkt für Tasks: gibt Kontrolle an Scheduler ab."""
+    SCHEDULER.yield_control()
+
+
+# ─── Demo-Task ──────────────────────────────────────────────────────────────
+
+def demo_task() -> None:
+    """Einfacher Demo-Task: zählt und yielded."""
+    for i in range(5):
+        print(f"  [demo] Tick {i+1}/5")
+        yield_()
+    print("  [demo] Fertig.")
+
+
+def long_task() -> None:
+    """Länger laufender Task für Demo."""
+    for i in range(10):
+        print(f"  [long] Schritt {i+1}/10")
+        yield_()
+    print("  [long] Fertig.")
 
 
 class FSNode:
@@ -305,6 +424,80 @@ def register_command(name: str, func: callable) -> None:
     BUILTINS[name] = func
 
 
+# ─── Scheduler-Befehle ──────────────────────────────────────────────────────
+
+def cmd_run(args: list[str]) -> int:
+    """Startet Task: run <demo|long|app>."""
+    if not args:
+        print("Usage: run <demo|long|app>")
+        return 0
+    name = args[0]
+    if name == "demo":
+        tid = SCHEDULER.add("demo", demo_task())
+        print(f"Task {tid} gestartet: demo")
+    elif name == "long":
+        tid = SCHEDULER.add("long", long_task())
+        print(f"Task {tid} gestartet: long")
+    else:
+        # Versuch, App-Task zu starten (Konvention: task_<name> im Modul)
+        module = LOADED_APPS.get(name)
+        if module and hasattr(module, f"task_{name}"):
+            task_func = getattr(module, f"task_{name}")
+            tid = SCHEDULER.add(name, task_func())
+            print(f"Task {tid} gestartet: {name}")
+        else:
+            print(f"Unbekannter Task: {name} (verfügbar: demo, long, oder App mit task_<name>)")
+    return 0
+
+
+def cmd_ps(args: list[str]) -> int:
+    """Listet alle Tasks: ps."""
+    tasks = SCHEDULER.ps()
+    if not tasks:
+        print("Keine Tasks aktiv.")
+        return 0
+    print(f"{'ID':>3}  {'Name':<12}  {'State'}")
+    print("-" * 30)
+    for t in tasks:
+        cur = " *" if t is SCHEDULER.current else ""
+        print(f"{t.tid:>3}  {t.name:<12}  {t.state}{cur}")
+    return 0
+
+
+def cmd_kill(args: list[str]) -> int:
+    """Beendet Task: kill <id>."""
+    if not args:
+        print("Usage: kill <id>")
+        return 0
+    try:
+        tid = int(args[0])
+    except ValueError:
+        print("Fehler: ID muss Zahl sein.")
+        return 0
+    if SCHEDULER.kill(tid):
+        print(f"Task {tid} beendet.")
+    else:
+        print(f"Task {tid} nicht gefunden.")
+    return 0
+
+
+def cmd_yield(args: list[str]) -> int:
+    """Gibt CPU freiwillig ab (für Tasks): yield."""
+    yield_()
+    print("  [yield] Kontrolle abgegeben.")
+    return 0
+
+
+def cmd_sched(args: list[str]) -> int:
+    """Führt Scheduler-Ticks aus: sched [n=5]."""
+    n = int(args[0]) if args else 5
+    for _ in range(n):
+        if not SCHEDULER.run_tick():
+            break
+    print(f"  [sched] {n} Ticks ausgeführt, {len(SCHEDULER.tasks)} Tasks übrig.")
+    return 0
+
+
 BUILTINS: dict[str, callable] = {
     "help": cmd_help,
     "exit": cmd_exit,
@@ -317,6 +510,11 @@ BUILTINS: dict[str, callable] = {
     "write": cmd_write,
     "cat": cmd_cat,
     "rm": cmd_rm,
+    "run": cmd_run,
+    "ps": cmd_ps,
+    "kill": cmd_kill,
+    "yield": cmd_yield,
+    "sched": cmd_sched,
 }
 
 
@@ -334,10 +532,14 @@ def dispatch(line: str) -> int:
 
 
 def repl() -> None:
-    """Haupt-REPL-Schleife."""
+    """Haupt-REPL-Schleife mit Scheduler-Ticks zwischen Befehlen."""
     load_apps()
     print("Dodo-Kernel 0.0.1 – tippe 'help' für Befehle.")
     while True:
+        # Ein paar Scheduler-Ticks vor Prompt (nicht-blockierend)
+        for _ in range(2):
+            if not SCHEDULER.run_tick():
+                break
         line = read_line(PROMPT)
         if line is None:
             print()  # neue Zeile nach EOF
@@ -346,7 +548,22 @@ def repl() -> None:
             break
 
 
+def run_demo() -> None:
+    """Führt kurze Demo des Schedulers aus (ohne REPL)."""
+    print("=== Scheduler-Demo ===")
+    SCHEDULER.add("demo", demo_task())
+    SCHEDULER.add("long", long_task())
+    print("Tasks gestartet. Führe 15 Ticks aus...")
+    for i in range(15):
+        if not SCHEDULER.run_tick():
+            print("  Keine Tasks mehr.")
+            break
+    print(f"=== Demo Ende (Ticks: {SCHEDULER.tick_count}) ===")
+
+
 def main() -> None:
+    # Kurz Demo laufen lassen, dann REPL
+    run_demo()
     repl()
 
 
