@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Dezembermaus: Genervt im Schatten von Stadt & Schrott
 2026-12-02
 
-![Dezembermaus: Genervt im Schatten von Stadt & Schrott](20261202-211528.svg)
+![Dezembermaus: Genervt im Schatten von Stadt & Schrott](20261202-212136.svg)
 
 ### Nebel nervt: Licht versagt zwischen Bäumen
 2026-12-02
