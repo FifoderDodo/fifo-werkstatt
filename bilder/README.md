@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgengrasen mit Schaumzikade
+2026-12-02
+
+![Morgengrasen mit Schaumzikade](20261202-082227.svg)
+
 ### Einsame Laterne im Schrott-Nebel
 2026-12-01
 
