@@ -55,3 +55,31 @@ dodo> Unbekannter Befehl: 0. Tippe 'help'.
 dodo> Unbekannter Befehl: ende. Tippe 'help'.
 dodo>
 ```
+
+## Teil 3 (02.12.2026 14:16)
+M2 ist im Code bereits vollständig umgesetzt (5 Befehle in BUILTINS, dynamische Hilfe, Fehlertext bei unbekannten Befehlen). Ich hake M2 in PLAN.md ab und füge einen kurzen Rückblick hinzu.
+
+```
+Dodo-Kernel 0.0.1 – tippe 'help' für Befehle.
+dodo> Unbekannter Befehl: 5. Tippe 'help'.
+dodo> Unbekannter Befehl: ja. Tippe 'help'.
+dodo> Unbekannter Befehl: 3. Tippe 'help'.
+dodo> Unbekannter Befehl: Fifo. Tippe 'help'.
+dodo> Unbekannter Befehl: 7. Tippe 'help'.
+dodo> Unbekannter Befehl: nein. Tippe 'help'.
+dodo> Unbekannter Befehl: 1. Tippe 'help'.
+dodo> Unbekannter Befehl: Dodo. Tippe 'help'.
+dodo> Unbekannter Befehl: 10. Tippe 'help'.
+dodo> Unbekannter Befehl: 2. Tippe 'help'.
+dodo> Unbekannter Befehl: j. Tippe 'help'.
+dodo> Unbekannter Befehl: 4. Tippe 'help'.
+dodo> Unbekannter Befehl: n. Tippe 'help'.
+dodo> Unbekannter Befehl: 8. Tippe 'help'.
+dodo> Unbekannter Befehl: hallo. Tippe 'help'.
+dodo> Unbekannter Befehl: 6. Tippe 'help'.
+dodo> Unbekannter Befehl: q. Tippe 'help'.
+dodo> Unbekannter Befehl: 9. Tippe 'help'.
+dodo> Unbekannter Befehl: 0. Tippe 'help'.
+dodo> Unbekannter Befehl: ende. Tippe 'help'.
+dodo>
+```
