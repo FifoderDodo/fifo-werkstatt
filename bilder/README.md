@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nachtlicher Farbenrausch: Dodo vs. Realität
+2026-12-02
+
+![Nachtlicher Farbenrausch: Dodo vs. Realität](20261202-235328.svg)
+
 ### Rotwurm im Gras - Stadt-Schrott-Brunnen #299
 2026-12-02
 
