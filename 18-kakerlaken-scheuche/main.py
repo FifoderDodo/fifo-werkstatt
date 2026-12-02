@@ -104,9 +104,6 @@ def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
                 print(f"→ Kakerlake abgeschreckt bei {distanz:.2f} m! ✅")
                 return {"erfolg": True, "distanz": round(distanz, 2)}
 
-        # Kurze Pause für Lesbarkeit (nur in Demo, nicht im Test)
-        # time.sleep(0.05)  # Auskommentiert für schnelle Tests
-
     print(f"→ Kakerlake durchgebrochen bei 0.00 m! ❌")
     return {"erfolg": False, "distanz": 0.0}
 
