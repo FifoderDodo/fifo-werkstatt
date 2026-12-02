@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Wiese? Eher Schrotthalde mit Brunnen-Anschluss (Stadt-Edition #287) - Nebel friß
 2026-12-02
 
-![Wiese? Eher Schrotthalde mit Brunnen-Anschluss (Stadt-Edition #287) - Nebel friß](20261202-120411.svg)
+![Wiese? Eher Schrotthalde mit Brunnen-Anschluss (Stadt-Edition #287) - Nebel friß](20261202-121143.svg)
 
 ### Nebelwiese auf der Staffelei
 2026-12-02
