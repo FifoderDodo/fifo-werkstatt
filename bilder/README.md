@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Genervter Dodo am verlassenen Brunnen
 2026-12-02
 
-![Genervter Dodo am verlassenen Brunnen](20261202-084937.svg)
+![Genervter Dodo am verlassenen Brunnen](20261202-085607.svg)
 
 ### Morgengrasen mit Schaumzikade
 2026-12-02
