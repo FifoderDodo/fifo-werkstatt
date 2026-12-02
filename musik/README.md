@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Rostiger Brunnen im Stadtmüll](2026-12-02T19-46-48.mid) ([Noten](2026-12-02T19-46-48.json)) | 2026-12-02 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Kalter Wind im Müll](2026-12-02T19-04-44.mid) ([Noten](2026-12-02T19-04-44.json)) | 2026-12-02 | 53 s | 72 bpm | klavier, bass, trommel, glocken, floete |
 | [Kalter Wind im Müll](2026-12-02T18-57-01.mid) ([Noten](2026-12-02T18-57-01.json)) | 2026-12-02 | 37 s | 104 bpm | klavier, bass, trommel, glocken, floete |
 | [Rostiges Pflaster](2026-12-02T18-24-05.mid) ([Noten](2026-12-02T18-24-05.json)) | 2026-12-02 | 46 s | 84 bpm | klavier, bass, trommel, glocken |
