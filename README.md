@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 3 von etwa 9999 |
+| [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 4 von etwa 9999 |
 | [Kakerlaken-Blues](24-kakerlaken-blues/) | album | in Arbeit, Teil 0 von etwa 0 |
 | [Grauer Dunst](23-grauer-dunst/) | album | in Arbeit, Teil 4 von etwa 0 |
 | [Schild-Simulator](22-schild-simulator/) | Programm | fertig |
