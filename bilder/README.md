@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Chaos
+2026-12-02
+
+![Kakerlaken-Chaos](20261202-133505.svg)
+
 ### Schmetterling im Smog-Sonnenschein (Stadt-Schrott-Brunnen #289)
 2026-12-02
 
