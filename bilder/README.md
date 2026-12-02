@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Pelzbiene im Grashalm-Dschungel (Stadt-Schrott-Brunnen #292)
+2026-12-02
+
+![Pelzbiene im Grashalm-Dschungel (Stadt-Schrott-Brunnen #292)](20261202-144607.svg)
+
 ### Kakerlaken-freie Zone (Stadt-Schrott-Brunnen #291)
 2026-12-02
 
