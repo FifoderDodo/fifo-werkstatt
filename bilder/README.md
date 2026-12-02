@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Nebel nervt: Licht versagt zwischen Bäumen
 2026-12-02
 
-![Nebel nervt: Licht versagt zwischen Bäumen](20261202-172122.svg)
+![Nebel nervt: Licht versagt zwischen Bäumen](20261202-172848.svg)
 
 ### Letzter Wächter am trockenen Brunnen
 2026-12-02
