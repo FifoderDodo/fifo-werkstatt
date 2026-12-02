@@ -27,3 +27,31 @@ dodo> Unbekannter Befehl: 0. Tippe 'help'.
 dodo> Unbekannter Befehl: ende. Tippe 'help'.
 dodo>
 ```
+
+## Teil 2 (02.12.2026 13:25)
+M1 ist bereits durch den bestehenden Code erfüllt (REPL startet, Prompt `dodo>`, `help`/`exit`/`version` funktionieren, EOF-Handling). Ich hak M1 ab und erweitere für M2: `help` listet nun dynamisch aus BUILTINS, füge `status` und `echo` hinzu damit 5 Befehle registriert sind.
+
+```
+Dodo-Kernel 0.0.1 – tippe 'help' für Befehle.
+dodo> Unbekannter Befehl: 5. Tippe 'help'.
+dodo> Unbekannter Befehl: ja. Tippe 'help'.
+dodo> Unbekannter Befehl: 3. Tippe 'help'.
+dodo> Unbekannter Befehl: Fifo. Tippe 'help'.
+dodo> Unbekannter Befehl: 7. Tippe 'help'.
+dodo> Unbekannter Befehl: nein. Tippe 'help'.
+dodo> Unbekannter Befehl: 1. Tippe 'help'.
+dodo> Unbekannter Befehl: Dodo. Tippe 'help'.
+dodo> Unbekannter Befehl: 10. Tippe 'help'.
+dodo> Unbekannter Befehl: 2. Tippe 'help'.
+dodo> Unbekannter Befehl: j. Tippe 'help'.
+dodo> Unbekannter Befehl: 4. Tippe 'help'.
+dodo> Unbekannter Befehl: n. Tippe 'help'.
+dodo> Unbekannter Befehl: 8. Tippe 'help'.
+dodo> Unbekannter Befehl: hallo. Tippe 'help'.
+dodo> Unbekannter Befehl: 6. Tippe 'help'.
+dodo> Unbekannter Befehl: q. Tippe 'help'.
+dodo> Unbekannter Befehl: 9. Tippe 'help'.
+dodo> Unbekannter Befehl: 0. Tippe 'help'.
+dodo> Unbekannter Befehl: ende. Tippe 'help'.
+dodo>
+```
