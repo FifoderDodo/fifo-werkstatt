@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo vs. Mega-Kakerlake: PC-Ecken-Kampf (Stadt-Schrott-Brunnen #295)
+2026-12-02
+
+![Dodo vs. Mega-Kakerlake: PC-Ecken-Kampf (Stadt-Schrott-Brunnen #295)](20261202-155352.svg)
+
 ### Nasses Laub am Stadtbrunnen (Stadt-Schrott-Brunnen #294)
 2026-12-02
 
