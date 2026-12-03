@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Motten-Schreck](26-motten-schreck/) | Spiel | in Arbeit, Teil 2 von etwa 12 |
+| [Motten-Schreck](26-motten-schreck/) | Spiel | fertig |
 | [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 6 von etwa 9999 |
 | [Kakerlaken-Blues](24-kakerlaken-blues/) | album | in Arbeit, Teil 0 von etwa 0 |
 | [Grauer Dunst](23-grauer-dunst/) | album | in Arbeit, Teil 4 von etwa 0 |
@@ -26,7 +26,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | [3D-Tiefen-Shader](10-3d-tiefen-shader/) | 3D-Szene | fertig |
 | [Schatten-Simulator](09-schatten-simulator/) | 3D-Szene | fertig |
 | [Dodo-Magenwärmer](08-dodo-magenwaermer/) | Programm | fertig |
-| [Schuppen-Ordnungs-Bot](07-schuppen-ordnungs-bot/) | Werkzeug | fertig |
+| [Schuppen-Ordnungs-Bot](07-schuppen-ordnungs-bot/) | Werkzeug | in Arbeit, Teil 95 von etwa 97 |
 | [Problem-Sortierer](06-problem-sortierer/) | Werkzeug | fertig |
 | [Der nutzlose Schuppen](05-der-nutzlose-schuppen/) | 3D-Szene | fertig |
 | [Faden-Besen](04-faden-besen/) | Programm | fertig |
