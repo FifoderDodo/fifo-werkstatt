@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glasflügel im Nieselgrau
+2026-12-03
+
+![Glasflügel im Nieselgrau](20261203-154043.svg)
+
 ### Rostbrunnen im leuchtenden Regenschauer
 2026-12-03
 
