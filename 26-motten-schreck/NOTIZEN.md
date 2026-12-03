@@ -8,3 +8,10 @@ Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Ein dunkelblauer Bildschi
 ```
 OK: 10.0 s gespielt, 3000 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 2 (03.12.2026 10:47)
+Ich füge dem Spielzustand ein Array für mehrere KI-Motten hinzu, initialisiere sie mit zufälligen Positionen und lasse sie in update() zufällig umherschwirren mit Kollisionsprüfung gegen Hindernisse. In zeichnen() werden sie als kleine gelbe Quadrate gerendert.
+
+```
+OK: 10.0 s gespielt, 7800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
