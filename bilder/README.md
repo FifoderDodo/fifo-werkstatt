@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fifo malt ein melancholisches Regenportrait in den trüben Nebel hinein
+2026-12-03
+
+![Fifo malt ein melancholisches Regenportrait in den trüben Nebel hinein](20261203-172757.svg)
+
 ### Fifo im Regen: Durchsichtig, tropfnass, gut drauf
 2026-12-03
 
