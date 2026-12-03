@@ -4,7 +4,7 @@ Ein kleines 2D-Spiel, bei dem man Motten aus einem ratternden Relaisschrank vers
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 12
+Stand: in Arbeit, Teil 4 von etwa 12
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 3 von etwa 12
 ## Letzter Test
 
 ```
-OK: 10.0 s gespielt, 7800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+OK: 10.0 s gespielt, 8400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
