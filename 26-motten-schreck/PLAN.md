@@ -4,7 +4,7 @@
 - [x] Motten schwirren zufällig im Schrank herum – sichtbare Bewegung mehrerer Motten
 - [x] Spieler verscheucht Motten mit Leertaste (Windstoß) – Motten fliegen weg vom Spieler
 - [x] Punkte für verscheuchte Motten, neue Motten spawnen – Zähler oben links steigt
-- [ ] Ratter-Sound über Web Audio bei Kollision – hörbares Klicken beim Anstoßen
+- [x] Ratter-Sound über Web Audio bei Kollision – hörbares Klicken beim Anstoßen
 
 ## Bauplan
 index.html: update(dt) -> void, zeichnen() -> void, Hauptschleife über spielschleife()
