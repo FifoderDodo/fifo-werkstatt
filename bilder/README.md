@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nasser Regenwurm im schlammigen Gras – expressionistisch genervt
+2026-12-03
+
+![Nasser Regenwurm im schlammigen Gras – expressionistisch genervt](20261203-082045.svg)
+
 ### Nachtlicher Farbenrausch: Dodo vs. Realität
 2026-12-02
 
