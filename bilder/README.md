@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rostbrunnen im leuchtenden Regenschauer
+2026-12-03
+
+![Rostbrunnen im leuchtenden Regenschauer](20261203-152902.svg)
+
 ### Grauer Regenschauer über Schrottbrunnen und kahlen Bäumen
 2026-12-03
 
