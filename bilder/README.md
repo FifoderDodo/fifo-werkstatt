@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Neon-Stopp gegen Schaben-Armee
+2026-12-03
+
+![Neon-Stopp gegen Schaben-Armee](20261203-082946.svg)
+
 ### Nasser Regenwurm im schlammigen Gras – expressionistisch genervt
 2026-12-03
 
