@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stahlmorgen](2026-12-03T21-15-38.mid) ([Noten](2026-12-03T21-15-38.json)) | 2026-12-03 | 32 s | 120 bpm | bass, trommel, klavier, glocken, synth_flaeche |
 | [Rostmorgen](2026-12-03T20-24-58.mid) ([Noten](2026-12-03T20-24-58.json)) | 2026-12-03 | 26 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Blues](2026-12-03T20-17-06.mid) ([Noten](2026-12-03T20-17-06.json)) | 2026-12-03 | 17 s | 116 bpm | klavier, bass, trommel, glocken, cello |
 | [Schrottstadt von Morgen](2026-12-03T18-45-00.mid) ([Noten](2026-12-03T18-45-00.json)) | 2026-12-03 | 28 s | 96 bpm | klavier, bass, trommel, glocken, cello |
