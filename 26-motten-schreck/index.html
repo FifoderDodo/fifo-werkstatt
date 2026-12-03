@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style><canvas width="400" height="400"></canvas>
+<script src="baukasten.js"></script>
+<script>
+const c = document.querySelector('canvas'), g = c.getContext('2d');
+const z = {                                         // ganzer Spielzustand
+  spieler: { x: 200, y: 200, b: 16, h: 16 },        // x/y = Mitte, b/h = Größe
+  hindernisse: [                                    // feste Kästen im Schrank
+    { x: 100, y: 100, b: 60, h: 40 },
+    { x: 280, y: 180, b: 40, h: 60 },
+    { x: 150, y: 300, b: 80, h: 30 }
+  ]
+};
+const geschw = 120;                                 // Pixel pro Sekunde
+
+function update(dt) {
+  // gewünschte neue Position berechnen
+  let nx = z.spieler.x, ny = z.spieler.y;
+  if (tastatur.links)  nx -= geschw * dt;
+  if (tastatur.rechts) nx += geschw * dt;
+  if (tastatur.oben)   ny -= geschw * dt;
+  if (tastatur.unten)  ny += geschw * dt;
+
+  // Test-Kasten an neuer Position
+  const test = { x: nx - z.spieler.b/2, y: ny - z.spieler.h/2, b: z.spieler.b, h: z.spieler.h };
+
+  // Kollision mit jedem Hindernis prüfen
+  let blockiert = false;
+  for (const h of z.hindernisse) {
+    if (kollision(test, h)) { blockiert = true; break; }
+  }
+
+  // nur bewegen, wenn frei
+  if (!blockiert) { z.spieler.x = nx; z.spieler.y = ny; }
+}
+
+function zeichnen() {
+  g.fillStyle = '#223'; g.fillRect(0, 0, 400, 400); // Hintergrund
+
+  // Hindernisse zeichnen (Relaisschrank-Teile)
+  g.fillStyle = '#543';
+  for (const h of z.hindernisse) g.fillRect(h.x, h.y, h.b, h.h);
+
+  // Spieler zeichnen (Motte)
+  g.fillStyle = '#fc6';
+  g.fillRect(z.spieler.x - 8, z.spieler.y - 8, 16, 16);
+}
+
+spielschleife(update, zeichnen);
+</script>
