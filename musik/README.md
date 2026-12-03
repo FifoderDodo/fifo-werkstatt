@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Blues im Stadt-Brunnen Schrott](2026-12-03T12-44-42.mid) ([Noten](2026-12-03T12-44-42.json)) | 2026-12-03 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Rostiger Müll](2026-12-03T12-20-43.mid) ([Noten](2026-12-03T12-20-43.json)) | 2026-12-03 | 17 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Blues im Stadt-Brunnen Schrott](2026-12-03T12-08-53.mid) ([Noten](2026-12-03T12-08-53.json)) | 2026-12-03 | 17 s | 116 bpm | klavier, bass, trommel, glocken |
 | [Verlassener Asphalt](2026-12-03T10-26-27.mid) ([Noten](2026-12-03T10-26-27.json)) | 2026-12-03 | 38 s | 100 bpm | klavier, bass, trommel, glocken, trompete |
