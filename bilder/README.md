@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blaufrack im Nieselregen: Schrottbrunnen-Idylle
+2026-12-03
+
+![Blaufrack im Nieselregen: Schrottbrunnen-Idylle](20261203-132107.svg)
+
 ### Dodo putzt Stadt auf: Pinsel gegen Schaben
 2026-12-03
 
