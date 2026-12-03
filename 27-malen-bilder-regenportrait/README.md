@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 9 von etwa 11
+Stand: in Arbeit, Teil 10 von etwa 11
 
 ## 1.
 
@@ -41,3 +41,7 @@ Malen|Bilder: Regenportrait
 ## 9.
 
 Eine neue Zeile melancholischer Tinte rinnt über das virtuelle Blatt, getragen von der Kälte des Abends.
+
+## 10.
+
+Eine zähe Zeile taucht in die Nacht ab, getrieben vom unbändigen Willen, dem Schmutz zu trotzen.
