@@ -1,7 +1,7 @@
 # Ziel: Schuppen-Ordnungs-Bot funktionsfähig machen – Tests laufen, toter Code entfernt/integriert, JSON-Ausgabe robust
 
 - [x] Tests reparieren: tests.py vollständig,_asserts für neuer_tag + MetallSortierer laufen durch
-- [ ] validiere_dateipfad in neuer_tag einbauen (Konfig-Pfad prüfen) oder als toten Code kennzeichnen
+- [x] validiere_dateipfad in neuer_tag einbauen (Konfig-Pfad prüfen) oder als toten Code kennzeichnen
 - [ ] MetallSortierer.sortieren aus neuer_tag aufrufbar machen (neue Aktion "schrott_sortieren")
 - [ ] JSON-Sicherheit: _json_sicher bei aller Rückgabe nutzen, abgeschnittene Strings vermeiden
 - [ ] Edge-Cases: leere Eingaben, Limits, Kakerlaken-Level 0/10, fehlende Keys abfangen
