@@ -33,3 +33,10 @@ Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Dunkler Spielbildschirm m
 ```
 OK: 10.0 s gespielt, 8400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 5 (03.12.2026 11:09)
+Ich füge ein Web Audio-basiertes Klick-Geräusch hinzu, das ertönt, wenn der Spieler gegen ein Hindernis stößt. Der AudioContext wird bei erster Interaktion (Tastendruck) initialisiert. Den Fehler gleich repariert.
+
+```
+OK: 10.0 s gespielt, 8400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
