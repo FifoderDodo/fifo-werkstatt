@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schrottstadt von Morgen](2026-12-03T18-45-00.mid) ([Noten](2026-12-03T18-45-00.json)) | 2026-12-03 | 28 s | 96 bpm | klavier, bass, trommel, glocken, cello |
 | [Stahlfeder-Boulevard](2026-12-03T16-03-35.mid) ([Noten](2026-12-03T16-03-35.json)) | 2026-12-03 | 8 s | 124 bpm | klavier, bass, gitarre, trommel, glocken |
 | [Rostschrott im Brunnen](2026-12-03T15-50-21.mid) ([Noten](2026-12-03T15-50-21.json)) | 2026-12-03 | 39 s | 92 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Kakerlaken-Blues im Stadt-Brunnen Schrott](2026-12-03T12-44-42.mid) ([Noten](2026-12-03T12-44-42.json)) | 2026-12-03 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
