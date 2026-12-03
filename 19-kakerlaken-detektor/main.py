@@ -154,7 +154,8 @@ def main():
     scan_modus = config["scan_modus"]
     alle_funde = []
 
-    while True:
+    running = True
+    while running:
         wahl = menue(empfindlichkeit, scan_modus)
         if wahl == "1":
             alle_funde.clear()
@@ -162,21 +163,15 @@ def main():
             for r in RAEUME:
                 funde = scanne_raum(r["name"], r["verstecke"], empfindlichkeit, scan_modus)
                 alle_funde.extend((r["name"], *f) for f in funde)
-            # Zusammenfassung
+            
             print("\n=== ZUSAMMENFASSUNG ===")
             if not alle_funde:
                 print(f"{GRUEN}Kein Befall entdeckt. Die Dodos atmen auf.{RESET}")
             else:
                 for raum, versteck, wert, stufe, fund_art in alle_funde:
-                    if stufe == "hoch":
-                        farbe = ROT
-                    elif stufe == "mittel":
-                        farbe = GELB
-                    else:
-                        farbe = BRAUN
+                    farbe = ROT if stufe == "hoch" else (GELB if stufe == "mittel" else BRAUN)
                     print(f"  {farbe}{raum:12s} | {versteck:20s} | {wert:3d}% | {stufe:6s} | {fund_art}{RESET}")
 
-            # Optional in Datei speichern
             if alle_funde:
                 speichern = frage("Zusammenfassung in Datei speichern? (j/n)", "n")
                 if speichern.lower().startswith("j"):
@@ -197,7 +192,7 @@ def main():
             speichere_config(empfindlichkeit, scan_modus)
         elif wahl == "3":
             print("Tschüss – halt die Fühler steif!")
-            break
+            running = False
         else:
             print("Unbekannt. 1, 2 oder 3 eingeben.")
 
