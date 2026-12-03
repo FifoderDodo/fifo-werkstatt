@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 7 von etwa 11
+Stand: in Arbeit, Teil 8 von etwa 11
 
 ## 1.
 
@@ -31,5 +31,9 @@ Malen|Bilder: Regenportrait
 Malen|Bilder: Regenportrait
 
 ## 7.
+
+Malen|Bilder: Regenportrait
+
+## 8.
 
 Malen|Bilder: Regenportrait
