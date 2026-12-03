@@ -8,29 +8,88 @@ const z = {                                         // ganzer Spielzustand
     { x: 100, y: 100, b: 60, h: 40 },
     { x: 280, y: 180, b: 40, h: 60 },
     { x: 150, y: 300, b: 80, h: 30 }
-  ]
+  ],
+  motten: []                                        // KI-Motten, schwirren zufällig
 };
 const geschw = 120;                                 // Pixel pro Sekunde
+const mottenGeschw = 60;                            // Motten langsamer als Spieler
+const mottenAnzahl = 8;                             // wie viele Motten schwirren
+
+// Motten initialisieren: zufällige Startpositionen, die nicht in Hindernissen stecken
+for (let i = 0; i < mottenAnzahl; i++) {
+  let m;
+  do {
+    m = {
+      x: zufall(20, 380),
+      y: zufall(20, 380),
+      b: 12,
+      h: 12,
+      richtung: { x: 0, y: 0 },
+      richtungTimer: 0
+    };
+  } while (hindernisKollision(m));
+  z.motten.push(m);
+}
+
+function hindernisKollision(kasten) {
+  for (const h of z.hindernisse) {
+    if (kollision(kasten, h)) return true;
+  }
+  return false;
+}
 
 function update(dt) {
-  // gewünschte neue Position berechnen
+  // Spieler bewegen
   let nx = z.spieler.x, ny = z.spieler.y;
   if (tastatur.links)  nx -= geschw * dt;
   if (tastatur.rechts) nx += geschw * dt;
   if (tastatur.oben)   ny -= geschw * dt;
   if (tastatur.unten)  ny += geschw * dt;
 
-  // Test-Kasten an neuer Position
   const test = { x: nx - z.spieler.b/2, y: ny - z.spieler.h/2, b: z.spieler.b, h: z.spieler.h };
-
-  // Kollision mit jedem Hindernis prüfen
   let blockiert = false;
   for (const h of z.hindernisse) {
     if (kollision(test, h)) { blockiert = true; break; }
   }
-
-  // nur bewegen, wenn frei
   if (!blockiert) { z.spieler.x = nx; z.spieler.y = ny; }
+
+  // KI-Motten bewegen: zufällige Richtungswechsel, Hindernisse vermeiden
+  for (const m of z.motten) {
+    m.richtungTimer -= dt;
+    if (m.richtungTimer <= 0) {
+      // neue zufällige Richtung
+      const winkel = Math.random() * Math.PI * 2;
+      m.richtung.x = Math.cos(winkel);
+      m.richtung.y = Math.sin(winkel);
+      m.richtungTimer = 0.5 + Math.random() * 1.5; // 0.5 bis 2 Sekunden
+    }
+
+    // gewünschte neue Position
+    const mx = m.x + m.richtung.x * mottenGeschw * dt;
+    const my = m.y + m.richtung.y * mottenGeschw * dt;
+
+    // Test-Kasten für Motte (Mitte wie Spieler)
+    const mTest = { x: mx - m.b/2, y: my - m.h/2, b: m.b, h: m.h };
+
+    // Kollision mit Hindernissen prüfen
+    let mBlockiert = false;
+    for (const h of z.hindernisse) {
+      if (kollision(mTest, h)) { mBlockiert = true; break; }
+    }
+
+    // Canvas-Rand prüfen
+    if (mx - m.b/2 < 0 || mx + m.b/2 > 400 || my - m.h/2 < 0 || my + m.h/2 > 400) {
+      mBlockiert = true;
+    }
+
+    if (!mBlockiert) {
+      m.x = mx;
+      m.y = my;
+    } else {
+      // bei Kollision sofort neue Richtung wählen
+      m.richtungTimer = 0;
+    }
+  }
 }
 
 function zeichnen() {
@@ -40,8 +99,14 @@ function zeichnen() {
   g.fillStyle = '#543';
   for (const h of z.hindernisse) g.fillRect(h.x, h.y, h.b, h.h);
 
-  // Spieler zeichnen (Motte)
+  // KI-Motten zeichnen
   g.fillStyle = '#fc6';
+  for (const m of z.motten) {
+    g.fillRect(m.x - m.b/2, m.y - m.h/2, m.b, m.h);
+  }
+
+  // Spieler zeichnen (Motte)
+  g.fillStyle = '#ff0';
   g.fillRect(z.spieler.x - 8, z.spieler.y - 8, 16, 16);
 }
 
