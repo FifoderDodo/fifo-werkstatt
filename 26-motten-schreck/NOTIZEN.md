@@ -24,3 +24,12 @@ Auf dem Bild: Das Bild ist überstrahlt (Man erkennt ein dunkles Spielbrett mit 
 ```
 OK: 10.0 s gespielt, 7800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 4 (03.12.2026 10:59)
+Ich füge ein Punktesystem hinzu: Motten, die durch Windstoß an den Bildschirmrand gedrückt werden, gelten als verscheucht. Sie werden entfernt, der Punktestand steigt, und neue Motten spawnen an zufälligen Positionen. Der Zähler wird oben links per textMittig angezeigt.
+
+Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Dunkler Spielbildschirm mit Punktestand 'Punkte: 0', verstreuten kleinen Quadraten, braunen Rechtecken und einem gelben Quadrat in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+
+```
+OK: 10.0 s gespielt, 8400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
