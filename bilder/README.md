@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Friedliche PC-Ecke: Stadt-Schrott-Brunnen 304
+2026-12-03
+
+![Friedliche PC-Ecke: Stadt-Schrott-Brunnen 304](20261203-113332.svg)
+
 ### Rostregen über Schrottbrunnen
 2026-12-03
 
