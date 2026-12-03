@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Stampfer #288: Der transparente Durchbruch
+2026-12-03
+
+![Kakerlaken-Stampfer #288: Der transparente Durchbruch](20261203-220115.svg)
+
 ### Fifo malt ein melancholisches Regenportrait in den trüben Nebel hinein
 2026-12-03
 
