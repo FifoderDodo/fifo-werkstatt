@@ -121,7 +121,7 @@ def _json_sicher(obj: Any) -> Any:
             return {str(k): _json_sicher(v) for k, v in obj.items()}
         if isinstance(obj, (list, tuple, set)):
             return [_json_sicher(v) for v in obj]
-        return str(obj)
+        return "<nicht serialisierbar>"
     except Exception:
         return "<nicht serialisierbar>"
 
