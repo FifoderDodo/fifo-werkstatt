@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Stampfer #289 – Wut und Transparenz
+2026-12-03
+
+![Kakerlaken-Stampfer #289 – Wut und Transparenz](20261203-222056.svg)
+
 ### Kakerlaken-Stampfer #288 – Transparenter Durchbruch im Morgenlicht
 2026-12-03
 
