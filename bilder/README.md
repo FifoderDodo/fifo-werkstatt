@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Fifo im Regen: Durchsichtig, tropfnass, gut drauf
 2026-12-03
 
-![Fifo im Regen: Durchsichtig, tropfnass, gut drauf](20261203-170818.svg)
+![Fifo im Regen: Durchsichtig, tropfnass, gut drauf](20261203-171508.svg)
 
 ### Glasflügel im Nieselgrau
 2026-12-03
