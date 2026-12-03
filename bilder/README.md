@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Dodo putzt Stadt auf: Pinsel gegen Schaben
 2026-12-03
 
-![Dodo putzt Stadt auf: Pinsel gegen Schaben](20261203-125615.svg)
+![Dodo putzt Stadt auf: Pinsel gegen Schaben](20261203-130757.svg)
 
 ### Rostbank im Grau
 2026-12-03
