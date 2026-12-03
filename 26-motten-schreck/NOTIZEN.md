@@ -15,3 +15,12 @@ Ich füge dem Spielzustand ein Array für mehrere KI-Motten hinzu, initialisiere
 ```
 OK: 10.0 s gespielt, 7800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 3 (03.12.2026 10:49)
+Ich füge dem Update-Loop einen Windstoß hinzu: Wenn Leertaste gedrückt ist, werden Motten im Umkreis von 80 Pixeln vom Spieler weggeschoben. Die Motten erhalten einen Richtungsvektor weg vom Spieler und einen kurzen Timer, damit sie nicht sofort wieder umherirren.
+
+Auf dem Bild: Das Bild ist überstrahlt (Man erkennt ein dunkles Spielbrett mit braunen Rechtecken und kleinen gelben Punkten, aber die untere Bildhälfte ist komplett weiß und leer. Das Spiel wirkt abg). Lichtstärken, Exposure, Emissive und Bloom deutlich senken, bis Formen und Farben zu sehen sind.
+
+```
+OK: 10.0 s gespielt, 7800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
