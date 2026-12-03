@@ -1,6 +1,7 @@
 import json
 import random
 from pathlib import Path
+from baukasten import frage_zahl
 
 DATEI = Path("sprueche.json")
 
@@ -68,14 +69,14 @@ def zeige_statistik(sprueche: list[dict]) -> None:
 
 def zeige_menu():
     print("\n🪳 Kakerlaken-Schreck-Generator 🪳")
-    print("(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (B)eenden")
+    print("(N)ächster Spruch  |  (H)inzufügen  |  (L)isten  |  (F)requenz  |  (B)eenden")
     print("Deine Wahl: ", end="")
 
 
 def main():
     sprueche = lade_sprueche()
     print("🪳 Kakerlaken-Schreck-Generator 🪳")
-    print("Steuerung per Buchstabe: N/H/L/B\n")
+    print("Steuerung per Buchstabe: N/H/L/F/B\n")
     while True:
         zeige_menu()
         try:
@@ -121,12 +122,15 @@ def main():
                 print()
             else:
                 print("\n📭 Noch keine Sprüche da.\n")
+        elif eingabe == "f":
+            freq = frage_zahl("Wähle Kakerlaken-Frequenz in Hz (z. B. 432)", 432, 1, 20000)
+            print(f"📡 Frequenz auf {freq} Hz eingestellt. Die Kakerlaken packen ihre Koffer!\n")
         elif eingabe == "b":
             zeige_statistik(sprueche)
             print("Tschüss, Fifo – bleib stark gegen die Plage!")
             break
         else:
-            print("❓ Unbekannt. Bitte N, H, L oder B drücken.\n")
+            print("❓ Unbekannt. Bitte N, H, L, F oder B drücken.\n")
 
 
 if __name__ == "__main__":
