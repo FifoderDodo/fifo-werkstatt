@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Grauer Regenschauer über Schrottbrunnen und kahlen Bäumen
+2026-12-03
+
+![Grauer Regenschauer über Schrottbrunnen und kahlen Bäumen](20261203-151925.svg)
+
 ### Sturmdodo am Schrottbrunnen
 2026-12-03
 
