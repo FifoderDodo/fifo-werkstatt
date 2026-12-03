@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 11
+Stand: in Arbeit, Teil 4 von etwa 11
 
 ## 1.
 
@@ -15,5 +15,9 @@ Ich sehe die Regentropfen als Inspiration – ein melancholischer Moment, in dem
 Den letzten Schliff an meinem Projekt 'Malen|Bilder: Regenportrait' anpassen.
 
 ## 3.
+
+Malen|Bilder: Regenportrait
+
+## 4.
 
 Malen|Bilder: Regenportrait
