@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rostbank im Grau
+2026-12-03
+
+![Rostbank im Grau](20261203-115604.svg)
+
 ### Friedliche PC-Ecke: Stadt-Schrott-Brunnen 304
 2026-12-03
 
