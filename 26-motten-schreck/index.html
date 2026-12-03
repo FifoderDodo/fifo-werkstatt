@@ -16,6 +16,25 @@ const geschw = 120;                                 // Pixel pro Sekunde
 const mottenGeschw = 60;                            // Motten langsamer als Spieler
 const mottenAnzahl = 8;                             // wie viele Motten schwirren
 
+// Web Audio für Ratter-Sound
+let audioCtx = null;
+function audioInit() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+function spieleKlick() {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  o.type = 'square';
+  o.frequency.value = 800;
+  gainNode.gain.value = 0.1;
+  o.connect(gainNode).connect(audioCtx.destination);
+  o.start();
+  o.stop(audioCtx.currentTime + 0.05);
+}
+
 // Motten initialisieren: zufällige Startpositionen, die nicht in Hindernissen stecken
 for (let i = 0; i < mottenAnzahl; i++) {
   let m;
@@ -52,7 +71,14 @@ function update(dt) {
   for (const h of z.hindernisse) {
     if (kollision(test, h)) { blockiert = true; break; }
   }
-  if (!blockiert) { z.spieler.x = nx; z.spieler.y = ny; }
+  if (!blockiert) {
+    z.spieler.x = nx;
+    z.spieler.y = ny;
+  } else {
+    // Ratter-Sound bei Kollision
+    audioInit();
+    spieleKlick();
+  }
 
   // Windstoß mit Leertaste: Motten in der Nähe wegschieben
   const windRadius = 80;
