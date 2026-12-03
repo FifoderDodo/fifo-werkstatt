@@ -4,7 +4,7 @@ Ein kleines 2D-Spiel, bei dem man Motten aus einem ratternden Relaisschrank vers
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 12
+Stand: in Arbeit, Teil 5 von etwa 12
 
 ## Ausprobieren
 
