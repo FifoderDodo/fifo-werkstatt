@@ -9,7 +9,8 @@ const z = {                                         // ganzer Spielzustand
     { x: 280, y: 180, b: 40, h: 60 },
     { x: 150, y: 300, b: 80, h: 30 }
   ],
-  motten: []                                        // KI-Motten, schwirren zufällig
+  motten: [],                                       // KI-Motten, schwirren zufällig
+  punkte: 0                                         // verscheuchte Motten
 };
 const geschw = 120;                                 // Pixel pro Sekunde
 const mottenGeschw = 60;                            // Motten langsamer als Spieler
@@ -71,6 +72,31 @@ function update(dt) {
     }
   }
 
+  // Verscheuchte Motten entfernen, Punkte geben, neue spawnen
+  let verscheucht = 0;
+  z.motten = z.motten.filter(m => {
+    if (m.verscheucht) {
+      verscheucht++;
+      return false;
+    }
+    return true;
+  });
+  z.punkte += verscheucht;
+  for (let i = 0; i < verscheucht; i++) {
+    let m;
+    do {
+      m = {
+        x: zufall(20, 380),
+        y: zufall(20, 380),
+        b: 12,
+        h: 12,
+        richtung: { x: 0, y: 0 },
+        richtungTimer: 0
+      };
+    } while (hindernisKollision(m));
+    z.motten.push(m);
+  }
+
   // KI-Motten bewegen: zufällige Richtungswechsel, Hindernisse vermeiden, Windstoß
   for (const m of z.motten) {
     // Wind-Impuls verarbeiten
@@ -84,14 +110,20 @@ function update(dt) {
       for (const h of z.hindernisse) {
         if (kollision(mTest, h)) { mBlockiert = true; break; }
       }
+      let amRand = false;
       if (mx - m.b/2 < 0 || mx + m.b/2 > 400 || my - m.h/2 < 0 || my + m.h/2 > 400) {
         mBlockiert = true;
+        amRand = true;
       }
       if (!mBlockiert) {
         m.x = mx;
         m.y = my;
       } else {
-        m.windTimer = 0; // Wind stoppt bei Kollision
+        if (amRand) {
+          m.verscheucht = true; // Motte am Rand -> weg
+        } else {
+          m.windTimer = 0; // Wind stoppt bei Hindernis
+        }
       }
       continue; // normale KI überspringen während Wind
     }
@@ -144,6 +176,9 @@ function zeichnen() {
   // Spieler zeichnen (Motte)
   g.fillStyle = '#ff0';
   g.fillRect(z.spieler.x - 8, z.spieler.y - 8, 16, 16);
+
+  // Punkte oben links
+  textMittig(g, 'Punkte: ' + z.punkte, 60, 20, 18, '#fc6');
 }
 
 spielschleife(update, zeichnen);
