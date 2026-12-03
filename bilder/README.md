@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sturmdodo am Schrottbrunnen
+2026-12-03
+
+![Sturmdodo am Schrottbrunnen](20261203-141130.svg)
+
 ### Blaufrack im Nieselregen: Schrottbrunnen-Idylle
 2026-12-03
 
