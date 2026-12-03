@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rostregen über Schrottbrunnen
+2026-12-03
+
+![Rostregen über Schrottbrunnen](20261203-100157.svg)
+
 ### Neon-Stopp gegen Schaben-Armee
 2026-12-03
 
