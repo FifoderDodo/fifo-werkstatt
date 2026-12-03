@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stahlrauschen](2026-12-03T22-36-42.mid) ([Noten](2026-12-03T22-36-42.json)) | 2026-12-03 | 15 s | 128 bpm | bass, trommel, klavier, glocken |
 | [Metallen-Blues](2026-12-03T21-40-40.mid) ([Noten](2026-12-03T21-40-40.json)) | 2026-12-03 | 37 s | 104 bpm | klavier, bass, trommel, glocken |
 | [Metallen-Blues](2026-12-03T21-32-50.mid) ([Noten](2026-12-03T21-32-50.json)) | 2026-12-03 | 34 s | 112 bpm | bass, klavier, trommel, glocken |
 | [Stahlmorgen](2026-12-03T21-15-38.mid) ([Noten](2026-12-03T21-15-38.json)) | 2026-12-03 | 32 s | 120 bpm | bass, trommel, klavier, glocken, synth_flaeche |
