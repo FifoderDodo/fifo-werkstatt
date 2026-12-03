@@ -4,7 +4,7 @@ Kleines Text-Abenteuer gegen das Krabbeln
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 6 von etwa 16
+Stand: in Arbeit, Teil 7 von etwa 11
 
 ## Ausprobieren
 
@@ -53,6 +53,7 @@ Du hast dafür 3 Feger gebraucht.
 
 Drücke Enter, um fortzufahren...
 Bis zum nächsten Schritt, tapferer Feger!
+tests.py: alle asserts bestanden.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
