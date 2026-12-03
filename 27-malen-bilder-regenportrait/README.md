@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 10 von etwa 11
+Stand: fertig
 
 ## 1.
 
@@ -45,3 +45,7 @@ Eine neue Zeile melancholischer Tinte rinnt über das virtuelle Blatt, getragen 
 ## 10.
 
 Eine zähe Zeile taucht in die Nacht ab, getrieben vom unbändigen Willen, dem Schmutz zu trotzen.
+
+## 11.
+
+Und noch ein Strich, stur gegen den Krabben-Terror in der Ecke.
