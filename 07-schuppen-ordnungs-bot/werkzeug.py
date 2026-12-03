@@ -97,6 +97,8 @@ def validiere_dateipfad(pfad: str, basis_verzeichnis: str = ".") -> str:
     Prüft Pfad auf Directory Traversal und normalisiert ihn.
     Gibt absoluten Pfad zurück, wenn er sicher unter basis_verzeichnis liegt.
     Wirft ValueError bei Unsicherheit.
+    AKTUELL UNGENUTZT (toter Code) – neuer_tag lädt keine Konfig-Dateien.
+    Behalten für spätere Erweiterung (Konfig-Pfad prüfen).
     """
     try:
         if not pfad or not isinstance(pfad, str):
