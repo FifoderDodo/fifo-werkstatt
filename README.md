@@ -10,7 +10,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | fertig |
 | [Motten-Schreck](26-motten-schreck/) | Spiel | fertig |
 | [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 6 von etwa 9999 |
-| [Kakerlaken-Blues](24-kakerlaken-blues/) | album | in Arbeit, Teil 0 von etwa 0 |
+| [Kakerlaken-Blues](24-kakerlaken-blues/) | album | fertig |
 | [Grauer Dunst](23-grauer-dunst/) | album | fertig |
 | [Schild-Simulator](22-schild-simulator/) | Programm | fertig |
 | [Fliegenfänger](21-fliegenfaenger/) | Programm | fertig |
