@@ -1,7 +1,7 @@
 # Motten-Schreck – Kollisionsabfrage
 
 - [x] Hindernisse im Spielzustand, Spieler kann nicht durchlaufen – Motte bleibt an Kästen hängen
-- [ ] Motten schwirren zufällig im Schrank herum – sichtbare Bewegung mehrerer Motten
+- [x] Motten schwirren zufällig im Schrank herum – sichtbare Bewegung mehrerer Motten
 - [ ] Spieler verscheucht Motten mit Leertaste (Windstoß) – Motten fliegen weg vom Spieler
 - [ ] Punkte für verscheuchte Motten, neue Motten spawnen – Zähler oben links steigt
 - [ ] Ratter-Sound über Web Audio bei Kollision – hörbares Klicken beim Anstoßen
