@@ -290,43 +290,7 @@ class MetallSortierer:
         }
 
 
+# Selbsttest-Block entfernt – Tests laufen jetzt über tests.py
+# Beim direkten Aufruf nur Hinweis
 if __name__ == "__main__":
-    # Selbsttest für neuer_tag
-    print("=== Test neuer_tag ===")
-    test_faelle = [
-        {"gestern": {"think": 12, "eat": 3}, "fehlschlaege": {"schrott_suchen": 2}, "stimmung": 10, "wetter": "sonnig"},
-        {"gestern": {}, "fehlschlaege": {}, "stimmung": -60, "wetter": "regen", "kakerlaken_level": 2},
-        {"gestern": {"spazieren": 1}, "fehlschlaege": {}, "stimmung": 50, "wetter": "bewoelkt", "kakerlaken_level": 7},
-        {"gestern": {"think": 5}, "fehlschlaege": {"verkaufen": 1}, "stimmung": 0, "wetter": "heiter", "ki_antwort": "think: MetallSortierer testen | schrott_suchen: Alu-Haufen prüfen | einlagern: Kupferkiste füllen"}
-    ]
-    for i, fall in enumerate(test_faelle):
-        print(f"\nFall {i+1}: {fall}")
-        ergebnis = neuer_tag(fall)
-        print(f"  -> {json.dumps(ergebnis, ensure_ascii=False, indent=2)}")
-        # Simuliere 2. Runde falls Frage gestellt wurde
-        if "frage_an_ki" in ergebnis:
-            print(f"     [Frage an KI: {ergebnis['frage_an_ki'][:80]}...]")
-            # Dummy-Antwort für Demo
-            fall["ki_antwort"] = "think: Plan machen | eat: Brot | spazieren: Kurz raus"
-            ergebnis2 = neuer_tag(fall)
-            print(f"  -> 2. Runde: {json.dumps(ergebnis2, ensure_ascii=False, indent=2)}")
-
-    # Selbsttest für MetallSortierer
-    print("\n=== Test MetallSortierer ===")
-    sorter = MetallSortierer()
-    test_teile = [
-        {"name": "Alu-Profil 1m", "gewicht_g": 810, "volumen_cm3": 300, "farbe": "silber", "magnetisch": False},
-        {"name": "Kupferrohr Bogen", "gewicht_g": 450, "volumen_cm3": 50, "farbe": "rotbraun", "magnetisch": False},
-        {"name": "Messing-Ventil", "gewicht_g": 320, "volumen_cm3": 38, "farbe": "gelb", "magnetisch": False},
-        {"name": "Stahl-Schraube M10", "gewicht_g": 45, "volumen_cm3": 5.7, "farbe": "grau", "magnetisch": True},
-        {"name": "Edelstahl-Becher", "gewicht_g": 220, "volumen_cm3": 28, "farbe": "spiegel", "magnetisch": False},
-        {"name": "Schweres Teil", "gewicht_g": 1134, "volumen_cm3": 100, "farbe": "grau", "magnetisch": False},  # Blei?
-        {"name": "Goldkette?", "gewicht_g": 20, "volumen_cm3": 1.0, "farbe": "gold", "magnetisch": False},
-        {"name": "Magnetischer Klumpen", "gewicht_g": 500, "volumen_cm3": 64, "farbe": "rost", "magnetisch": True},
-        {"name": "Weißes Leichtmetall", "gewicht_g": 100, "volumen_cm3": 57, "farbe": "weiß", "magnetisch": False},  # Mg?
-        {"name": "Unbekannter Brocken", "gewicht_g": 200, "volumen_cm3": 30, "farbe": "grün", "magnetisch": False}
-    ]
-    ergebnis = sorter.sortieren(test_teile)
-    print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
-    print(f"\nStatistik: {ergebnis['statistik']}")
-    print("\nFertig. Werkzeug scharf.")
+    print("Werkzeug-Modul. Tests laufen mit: python tests.py")
