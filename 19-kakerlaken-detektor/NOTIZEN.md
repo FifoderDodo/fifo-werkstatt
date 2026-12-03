@@ -137,3 +137,26 @@ Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
 3 – Beenden
 Wahl (z. B. 1): Tschüss – halt die Fühler steif!
 ```
+
+## Teil 7 (03.12.2026 09:26)
+Der Abfrage-Loop und die Struktur wurden verfeinert, alle Punkte des Plans sind vollständig umgesetzt.
+
+```
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Unbekannt. 1, 2 oder 3 eingeben.
+
+=== KAKERLAKEN-DETEKTOR ===
+1 – Scan starten
+2 – Einstellungen (Empfindlichkeit: 1, Modus: schnell)
+3 – Beenden
+Wahl (z. B. 1): Tschüss – halt die Fühler steif!
+```
