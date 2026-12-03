@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verlassener Asphalt](2026-12-03T10-09-44.mid) ([Noten](2026-12-03T10-09-44.json)) | 2026-12-03 | 51 s | 76 bpm | klavier, bass, cello, trommel, glocken |
 | [Rostiger Brunnen](2026-12-03T00-00-36.mid) ([Noten](2026-12-03T00-00-36.json)) | 2026-12-03 | 34 s | 112 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Rost im Beton](2026-12-02T23-20-07.mid) ([Noten](2026-12-02T23-20-07.json)) | 2026-12-02 | 43 s | 90 bpm | klavier, bass, trommel, glocken |
 | [Betonbrunnen-Schrott](2026-12-02T22-11-13.mid) ([Noten](2026-12-02T22-11-13.json)) | 2026-12-02 | 26 s | 82 bpm | klavier, bass, trommel, glocken |
