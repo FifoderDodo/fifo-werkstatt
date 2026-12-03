@@ -7,6 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
+| [Motten-Schreck](26-motten-schreck/) | Spiel | in Arbeit, Teil 1 von etwa 12 |
 | [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 6 von etwa 9999 |
 | [Kakerlaken-Blues](24-kakerlaken-blues/) | album | in Arbeit, Teil 0 von etwa 0 |
 | [Grauer Dunst](23-grauer-dunst/) | album | in Arbeit, Teil 4 von etwa 0 |
