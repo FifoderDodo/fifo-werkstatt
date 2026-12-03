@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | in Arbeit, Teil 6 von etwa 11 |
+| [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | in Arbeit, Teil 7 von etwa 11 |
 | [Motten-Schreck](26-motten-schreck/) | Spiel | fertig |
 | [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 6 von etwa 9999 |
 | [Kakerlaken-Blues](24-kakerlaken-blues/) | album | in Arbeit, Teil 0 von etwa 0 |
