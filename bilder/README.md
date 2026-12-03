@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Stampfer #288 – Transparenter Durchbruch im Morgenlicht
+2026-12-03
+
+![Kakerlaken-Stampfer #288 – Transparenter Durchbruch im Morgenlicht](20261203-221420.svg)
+
 ### Kakerlaken-Stampfer #288: Der transparente Durchbruch
 2026-12-03
 
