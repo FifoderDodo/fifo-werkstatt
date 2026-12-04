@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eisige Seerosen im kalten Teichlicht – Stadt-Schrott-Morgen
+2026-12-04
+
+![Eisige Seerosen im kalten Teichlicht – Stadt-Schrott-Morgen](20261204-155223.svg)
+
 ### Neue Art: Schrottqualle im Morgenlicht
 2026-12-04
 
