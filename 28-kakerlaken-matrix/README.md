@@ -4,7 +4,7 @@ Eine winzige Simulation von flüchtenden Krabblern auf dem Terminal
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 9
+Stand: in Arbeit, Teil 5 von etwa 9
 
 ## Ausprobieren
 
@@ -16,18 +16,30 @@ python3 main.py
 
 ```
 Start:
-K . . . K
-. K . . .
-. K . . .
-. . . . .
-. . . . .
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
 
 Nach einem Schritt:
-. K . . .
-K . . . K
-. . K . .
-. . . . .
-. . . . .
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
 
