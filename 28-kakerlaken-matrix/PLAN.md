@@ -11,4 +11,4 @@ matrix: bewege_kakerlaken(matrix) -> neue_matrix, gerufen von main
 matrix: darstellung(matrix) -> string, gerufen von main
 
 ## Status
-✅ Alle Tests bestanden, Demo läuft, Projekt komplett.
+✅ Alle Tests bestanden, Demo läuft, Projekt komplett. Keine morsen-Funktionen mehr im Scope.
