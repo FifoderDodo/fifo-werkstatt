@@ -22,6 +22,9 @@ def test_modulieren():
     abw = [abs(res_sweep[i] - eingabe[i]) for i in range(len(eingabe))]
     assert max(abw) > 0
     assert modulieren([], "jitter") == []
+    res_jitter = modulieren(eingabe, "jitter")
+    assert len(res_jitter) == 10
+    assert modulieren([22000], "unbekannt") == [22000]
     print("test_modulieren ok")
 
 
