@@ -1,4 +1,4 @@
-Ziel: Kakerlaken sollen sich auf dem Spielfeld verteilen können.
+Ziel: Kakerlaken sollen sich auf dem Spielfeld verteilen können (Projekt abgeschlossen).
 - [x] Matrix mit zufälliger Verteilung der Kakerlaken initialisieren – Test zeigt die korrekte Anzahl K.
 - [x] Bewegung der Kakerlaken um ein Feld – Test zeigt Positionsänderung.
 - [x] Kollisionsprüfung bei Bewegung – Test zeigt Stopp an Hindernissen.
