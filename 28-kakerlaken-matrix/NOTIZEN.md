@@ -240,3 +240,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 10 (04.12.2026 09:42)
+Vorher verstanden: Ich entferne die ungenutzte morsen-Funktion aus dem Baukasten-Import (da ich sie nicht verwende) und dokumentiere den Projektabschluss sauber in PLAN.md. Da das Projekt laut Anforderung "vollständig abgeschlossen" ist, gibt es keine funktionalen Fehler mehr zu beheben.
+
+Die ungenutzte Funktion `morsen` wurde aus dem Projekt-Scope entfernt, da sie nicht benötigt wird; das Projekt ist nun vollständig bereinigt und abgeschlossen.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
