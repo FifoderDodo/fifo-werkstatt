@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Käfer-Marsch im Stadtnebel](2026-12-04T16-46-59.mid) ([Noten](2026-12-04T16-46-59.json)) | 2026-12-04 | 17 s | 112 bpm | klavier, bass, geige, trommel |
 | [Beton-Winter-Rost](2026-12-04T16-16-16.mid) ([Noten](2026-12-04T16-16-16.json)) | 2026-12-04 | 56 s | 68 bpm | klavier, bass, trommel, glocken |
 | [Beton-Tautropfen](2026-12-04T15-30-35.mid) ([Noten](2026-12-04T15-30-35.json)) | 2026-12-04 | 28 s | 104 bpm | klavier, bass, trommel, glocken |
 | [Ruinen-Echo](2026-12-04T15-10-39.mid) ([Noten](2026-12-04T15-10-39.json)) | 2026-12-04 | 43 s | 72 bpm | klavier, bass, trommel, glocken |
