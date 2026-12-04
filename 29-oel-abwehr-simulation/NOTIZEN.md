@@ -32,3 +32,14 @@ Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Das Bild ist fast vollst�
 ```
 OK: 10.0 s gespielt, 1200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 4 (04.12.2026 10:09)
+Vorher verstanden: Implementiere die Insekten-Verhaltens-Funktion in simulation.py, die Kakerlaken basierend auf Öl-Konzentrationen im Gitter wegbewegt; dabei kann schiefgehen, dass Randfälle (Gittergrenzen, keine Öle) nicht sauber behandelt werden oder die Funktion nie aufgerufen wird.
+
+Funktion `aktualisiere_insekten(gitter, insekten)` in simulation.py hinzugefügt, die Insekten von hohen Öl-Werten wegsteuert; PLAN.md Punkt 4 als erledigt markiert.
+
+Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Ein fast leerer, dunkelblauer Bereich mit einem winzigen orangenem Quadrat; der Rest ist weiß und leer, wie ein nicht geladenes oder defektes Spiel.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+
+```
+OK: 10.0 s gespielt, 1200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
