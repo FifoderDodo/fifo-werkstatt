@@ -4,7 +4,7 @@ Algorithmus zur Frequenz-Modulation von Ultraschall
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 2 von etwa 15
+Stand: in Arbeit, Teil 3 von etwa 15
 
 ## Ausprobieren
 
