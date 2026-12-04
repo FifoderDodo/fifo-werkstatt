@@ -7,6 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
+| [Oel-Abwehr-Simulation](29-oel-abwehr-simulation/) | Spiel | in Arbeit, Teil 1 von etwa 8 |
 | [Kakerlaken-Matrix](28-kakerlaken-matrix/) | Programm | fertig |
 | [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | fertig |
 | [Motten-Schreck](26-motten-schreck/) | Spiel | fertig |
