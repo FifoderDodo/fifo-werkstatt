@@ -33,12 +33,13 @@ def bewege_kakerlaken(matrix):
         bewegt = False
         for dr, dc in richtungen:
             nr, nc = r + dr, c + dc
+            # Kollisionsprüfung: Zielfeld muss im Gitter sein und genau '.' sein (keine Wände 'W' oder andere Kakerlaken 'K')
             if 0 <= nr < groesse and 0 <= nc < groesse and neu[nr][nc] == '.':
                 neu[r][c] = '.'
                 neu[nr][nc] = 'K'
                 bewegt = True
                 break
-        # Wenn nicht bewegt möglich, bleibt sie stehen
+        # Wenn nicht bewegt möglich, bleibt sie stehen und kollidiert nicht
     return neu
 
 def darstellung(matrix):
