@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Gelber Kafer bricht durch grauen Nebel uber Schrottstadt
+2026-12-04
+
+![Gelber Kafer bricht durch grauen Nebel uber Schrottstadt](20261204-170545.svg)
+
 ### Eisige Seerosen im kalten Teichlicht – Stadt-Schrott-Morgen
 2026-12-04
 
