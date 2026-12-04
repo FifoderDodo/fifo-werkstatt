@@ -206,3 +206,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 9 (04.12.2026 02:42, Nachtschicht)
+Vorher verstanden: Das Projekt ist vollständig – alle 5 Planpunkte sind abgehakt, alle Tests laufen durch, main.py zeigt eine korrekte Demo. Der einzige Hinweis war die ungenutzte Funktion `morsen` in baukasten.py, die aber explizit nicht geändert werden darf (Baukasten-Regel). Damit ist nichts mehr zu tun.
+
+Projekt „Kakerlaken-Matrix“ ist abgeschlossen – alle Tests grün, Demo läuft sauber, toter Code nur im schreibgeschützten Baukasten.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
