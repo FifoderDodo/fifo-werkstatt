@@ -70,3 +70,37 @@ K . . . K
 . . . . .
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 5 (04.12.2026 01:31, Nachtschicht)
+Vorher verstanden: Die `darstellung`-Funktion soll das Spielfeld mit einem sichtbaren Rand (Wänden) ausgeben, statt nur die nackten Zellen. Dazu wird ein Test hinzugefügt, der prüft, dass die Ausgabe Strings für Ecken, horizontale und vertikale Balken enthält.
+
+`darstellung` in matrix.py um einen ASCII-Rahmen erweitert; Test `test_darstellung` in tests.py hinzugefügt; PLAN.md Punkt 4 abgehakt. Den Fehler gleich repariert.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
