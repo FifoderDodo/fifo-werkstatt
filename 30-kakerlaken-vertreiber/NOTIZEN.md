@@ -149,3 +149,52 @@ Zyklus 3/3 – Ultraschall 22000 Hz moduliert:
 Demo fertig – Kakerlaken sollten jetzt weg sein.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 4 (04.12.2026 14:25)
+Vorher verstanden: In diesem Schritt implementieren wir die Demo-Schleife für genau 3 Zyklen mit 0,5 Sekunden Pause und korrigieren gleichzeitig eventuelle Fehler, wobei schiefgehen kann, dass Pausen blockieren oder Zyklen nicht richtig zählen.
+
+Ich habe die Demo-Schleife in main.py vervollständigt, sodass sie exakt 3 Zyklen ausführt und danach endet, und den Plan abgehakt.
+
+```
+Wie heißt du? (z. B. Fifo): Hallo 5
+Starte Kakerlaken-Vertreiber Demo …
+
+Zyklus 1/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Zyklus 2/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Zyklus 3/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Demo fertig – Kakerlaken sollten jetzt weg sein.
+tests.py: alle asserts bestanden.
+```
