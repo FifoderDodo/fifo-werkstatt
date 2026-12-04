@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild-Studie: Glühwürmchen und der Große Wagen
+2026-12-04
+
+![Sternbild-Studie: Glühwürmchen und der Große Wagen](20261204-225021.svg)
+
 ### Sternbild-Studie: Der Große Wagen
 2026-12-04
 
