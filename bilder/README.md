@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Vogel auf der Wildwiese
+2026-12-04
+
+![Tierdoku-Tagebuch: Vogel auf der Wildwiese](20261204-190112.svg)
+
 ### Skizze für das Sternenbuch: Dodo zwischen den Sternen
 2026-12-04
 
