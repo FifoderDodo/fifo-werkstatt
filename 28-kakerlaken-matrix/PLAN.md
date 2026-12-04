@@ -1,6 +1,6 @@
 Ziel: Kakerlaken sollen sich auf dem Spielfeld verteilen können.
 - [x] Matrix mit zufälliger Verteilung der Kakerlaken initialisieren – Test zeigt die korrekte Anzahl K.
-- [ ] Bewegung der Kakerlaken um ein Feld – Test zeigt Positionsänderung.
+- [x] Bewegung der Kakerlaken um ein Feld – Test zeigt Positionsänderung.
 - [ ] Kollisionsprüfung bei Bewegung – Test zeigt Stopp an Hindernissen.
 - [ ] Darstellung des Spielfelds mit Wänden – Test zeigt grafische Ausgabe.
 
