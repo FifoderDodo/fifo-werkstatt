@@ -28,9 +28,37 @@ def berechne_fluss(gitter):
                         neues_gitter[ny][nx] += wert * 0.125
     return neues_gitter
 
+def aktualisiere_insekten(gitter, insekten):
+    """Bewegt Insekten weg von hohen Öl-Konzentrationen.
+    insekten: Liste von Dicts mit Keys 'x', 'y' (Gitterkoordinaten).
+    Gibt neue Liste mit aktualisierten Positionen zurück.
+    """
+    h = len(gitter)
+    w = len(gitter[0]) if h > 0 else 0
+    neue_insekten = []
+    for ins in insekten:
+        x, y = ins['x'], ins['y']
+        # Prüfe 4 Nachbarn + aktuelle Position auf geringsten Öl-Wert
+        best_x, best_y = x, y
+        best_wert = gitter[y][x] if 0 <= y < h and 0 <= x < w else float('inf')
+        for dy, dx in [(0,0), (-1,0), (1,0), (0,-1), (0,1)]:
+            nx, ny = x + dx, y + dy
+            if 0 <= ny < h and 0 <= nx < w:
+                wert = gitter[ny][nx]
+                if wert < best_wert:
+                    best_wert = wert
+                    best_x, best_y = nx, ny
+        neue_insekten.append({'x': best_x, 'y': best_y})
+    return neue_insekten
+
 if __name__ == "__main__":
     g = erstelle_gitter(10, 10)
     print("Gitter erfolgreich erstellt mit", len(g), "Zeilen.")
     g = setze_quelle(g, 5, 5, 1.0)
     print("Quelle gesetzt bei (5,5): Wert =", g[5][5])
     print("Nachbar (4,5):", g[5][4], "| Nachbar (6,5):", g[5][6])
+    # Test Insekten-Verhalten
+    insekten = [{'x': 5, 'y': 4}, {'x': 6, 'y': 5}, {'x': 0, 'y': 0}]
+    print("Insekten vor Update:", insekten)
+    insekten = aktualisiere_insekten(g, insekten)
+    print("Insekten nach Update:", insekten)
