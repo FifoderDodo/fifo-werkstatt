@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Verrosteter Tau](2026-12-04T14-12-39.mid) ([Noten](2026-12-04T14-12-39.json)) | 2026-12-04 | 34 s | 92 bpm | klavier, bass, marimba, trommel |
 | [Ampelflimmern](2026-12-04T13-27-45.mid) ([Noten](2026-12-04T13-27-45.json)) | 2026-12-04 | 33 s | 88 bpm | klavier, bass, cello, trommel, glocken |
 | [Ampelflimmern](2026-12-04T13-10-16.mid) ([Noten](2026-12-04T13-10-16.json)) | 2026-12-04 | 24 s | 80 bpm | glocken, floete, gitarre, cello |
 | [Betonfluegel](2026-12-04T11-37-53.mid) ([Noten](2026-12-04T11-37-53.json)) | 2026-12-04 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
