@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Sortierender Dodo
+2026-12-04
+
+![Tierdoku-Tagebuch: Sortierender Dodo](20261204-173019.svg)
+
 ### Gelber Kafer bricht durch grauen Nebel uber Schrottstadt
 2026-12-04
 
