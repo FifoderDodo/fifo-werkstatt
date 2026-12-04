@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenbuch: Traumbild
+2026-12-04
+
+![Sternenbuch: Traumbild](20261204-201043.svg)
+
 ### Dodo bei der Vogelbeobachtung
 2026-12-04
 
