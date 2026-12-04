@@ -48,3 +48,25 @@ K . . . K
 . . . . .
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 4 (04.12.2026 01:17, Nachtschicht)
+Vorher verstanden: Der aktuelle Schritt prüft die Kollisionsprüfung bei Bewegung, insbesondere das Stoppen an Hindernissen beziehungsweise Wänden, und hakt diesen Punkt im Bauplan ab. Dabei kann es passieren, dass Kakerlaken durch Wände laufen oder ungültige Positionen einnehmen, wenn die Begrenzungen nicht sauber geprüft werden.
+
+PLAN.md wurde aktualisiert und der dritte Punkt für die Kollisionsprüfung abgehakt, während tests.py um einen entsprechenden Assert-Test erweitert wurde.
+
+```
+Start:
+K . . . K
+. K . . .
+. K . . .
+. . . . .
+. . . . .
+
+Nach einem Schritt:
+. K . . .
+K . . . K
+. . K . .
+. . . . .
+. . . . .
+tests.py: alle asserts bestanden.
+```
