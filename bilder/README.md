@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fluechtiger Kakerlaken-Glanz
+2026-12-05
+
+![Fluechtiger Kakerlaken-Glanz](20261205-000354.svg)
+
 ### Sternenbuch: Fluechtiger Kakerlaken-Glanz
 2026-12-04
 
