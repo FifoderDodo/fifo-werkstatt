@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Dodo bei der Vogelbeobachtung
 2026-12-04
 
-![Dodo bei der Vogelbeobachtung](20261204-194050.svg)
+![Dodo bei der Vogelbeobachtung](20261204-194637.svg)
 
 ### Tierdoku-Tagebuch: Vogel auf der Wildwiese
 2026-12-04
