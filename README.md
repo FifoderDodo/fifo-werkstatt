@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | in Arbeit, Teil 1 von etwa 19 |
+| [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | in Arbeit, Teil 2 von etwa 19 |
 | [Tierdoku-Tagebuch](31-tierdoku-tagebuch/) | Bildserie | in Arbeit, Teil 1 von etwa 12 |
 | [Kakerlaken-Vertreiber](30-kakerlaken-vertreiber/) | Programm | fertig |
 | [Oel-Abwehr-Simulation](29-oel-abwehr-simulation/) | Spiel | fertig |
