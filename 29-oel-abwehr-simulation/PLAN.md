@@ -3,7 +3,7 @@ Am Ende kann man damit: Den Fluss von ätherischen Ölen im Park in einer kleine
 - [x] Initialisierung der Öl-Konzentrationen im Gitter – woran man sieht, dass Startwerte korrekt gesetzt werden.
 - [x] Ausbreitungs-Logik für die Öle implementiert – woran man sieht, dass sich Werte über die Zeit verteilen.
 - [x] Insekten-Verhalten auf Basis der Öle – woran man sieht, dass Kreaturen auf das Gitter reagieren.
-- [ ] Integration in die Browser-Ansicht via Canvas – woran man sieht, dass die Simulation lebendig wird.
+- [x] Integration in die Browser-Ansicht via Canvas – woran man sieht, dass die Simulation lebendig wird.
 
 ## Bauplan
 simulation.py: erelle_gitter(breite, höhe) -> gitter, gerufen von haupteinstieg
