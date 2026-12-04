@@ -52,3 +52,12 @@ Ich habe PLAN.md aktualisiert, um den fünften Schritt als erledigt zu markieren
 ```
 OK: 10.0 s gespielt, 48788 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 6 (05.12.2026 00:26, Nachtschicht)
+Vorher verstanden: Dieser Schritt baut die fehlende Spielmechanik (PC-Ecke als Schutzziel, steuerbarer Ölspender per Pfeiltasten/Maus/Leertaste, ausbalancierte Öl-Diffusion und sichtbare Park-Optik) in index.html ein und ruft das bisher ungenutzte berechne_fluss in simulation.py auf. Dabei könnte schiefgehen, dass sich Öl-Werte durch falsche Diffusionsfaktoren unendlich aufschaukeln oder Insekten bei fehlender Randp
+
+Ich habe die Park-Ansicht mit schützenswerter PC-Ecke, steuerbarem Ölspender, verdunstender Öl-Ausbreitung und Käfer-Grafiken in index.html umgesetzt sowie berechne_fluss im Selbsttest von simulation.py eingebunden und als sechsten Punkt in PLAN.md ergänzt. Damit läuft Version 2 der Simulation sichtbar lebendig und ohne toten Code.
+
+```
+OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
