@@ -3,6 +3,7 @@ Ziel: Kakerlaken sollen sich auf dem Spielfeld verteilen können.
 - [x] Bewegung der Kakerlaken um ein Feld – Test zeigt Positionsänderung.
 - [x] Kollisionsprüfung bei Bewegung – Test zeigt Stopp an Hindernissen.
 - [x] Darstellung des Spielfelds mit Wänden – Test zeigt grafische Ausgabe.
+- [x] Ungenutzten Code (morsen) bereinigt – Test und Programm laufen sauber.
 
 ## Bauplan
 matrix: erzeuge_matrix(groesse, kakerlaken) -> matrix, gerufen von main
