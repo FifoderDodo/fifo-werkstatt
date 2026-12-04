@@ -11,3 +11,6 @@ index.html: z = {…} – Zustand mit Gitter, Insekten, Spieler, PC-Ecke
 index.html: update(dt) – Steuerung, Öl sprühen, Diffusion, Insekten-KI, Treffer
 index.html: zeichnen() – Raster, Duftwolken, PC-Ecke, Käfer, Spender-Ring, HUD
 index.html: schleife(t) – requestAnimationFrame-Loop mit fixem Zeitschritt
+
+## Status
+✅ FERTIG – Alle Punkte erledigt, Test (10 s) ohne Absturz durchgelaufen.
