@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Tropfen auf Zink](2026-12-04T09-26-55.mid) ([Noten](2026-12-04T09-26-55.json)) | 2026-12-04 | 42 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Tropfen auf Zink](2026-12-04T09-16-02.mid) ([Noten](2026-12-04T09-16-02.json)) | 2026-12-04 | 27 s | 72 bpm | glocken, floete, harfe, cello |
 | [Stadtrost](2026-12-04T08-55-26.mid) ([Noten](2026-12-04T08-55-26.json)) | 2026-12-04 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Schrottmorgen in der Stadt](2026-12-03T22-51-38.mid) ([Noten](2026-12-03T22-51-38.json)) | 2026-12-03 | 28 s | 138 bpm | klavier, bass, trommel, glocken, geige |
