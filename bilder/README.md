@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glasflügel im Graugras – Stadt-Schrott-Morgen (Okay)
+2026-12-04
+
+![Glasflügel im Graugras – Stadt-Schrott-Morgen (Okay)](20261204-115250.svg)
+
 ### Dodo im Federwind – Nass-in-Nass
 2026-12-04
 
