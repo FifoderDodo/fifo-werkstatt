@@ -7,7 +7,7 @@ Am Ende kann man damit: Den Fluss von ätherischen Ölen im Park in einer kleine
 - [x] Park-Ansicht mit PC-Ecke, steuerbarem Ölspender und ausbalanciertem Öl-Fluss – woran man sieht, dass man Insekten aktiv abwehren kann.
 
 ## Bauplan
-simulation.py: erelle_gitter(breite, höhe) -> gitter, gerufen von haupteinstieg
-simulation.py: setze_quelle(gitter, x, y, wert) -> gitter, gerufen von update_simulation
-simulation.py: berechne_fluss(gitter) -> gitter, gerufen von update_simulation
-simulation.py: aktualisiere_insekten(gitter, insekten) -> insekten, gerufen von update_simulation
+index.html: z = {…} – Zustand mit Gitter, Insekten, Spieler, PC-Ecke
+index.html: update(dt) – Steuerung, Öl sprühen, Diffusion, Insekten-KI, Treffer
+index.html: zeichnen() – Raster, Duftwolken, PC-Ecke, Käfer, Spender-Ring, HUD
+index.html: schleife(t) – requestAnimationFrame-Loop mit fixem Zeitschritt
