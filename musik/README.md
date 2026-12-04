@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Beton-Winter-Rost](2026-12-04T16-16-16.mid) ([Noten](2026-12-04T16-16-16.json)) | 2026-12-04 | 56 s | 68 bpm | klavier, bass, trommel, glocken |
 | [Beton-Tautropfen](2026-12-04T15-30-35.mid) ([Noten](2026-12-04T15-30-35.json)) | 2026-12-04 | 28 s | 104 bpm | klavier, bass, trommel, glocken |
 | [Ruinen-Echo](2026-12-04T15-10-39.mid) ([Noten](2026-12-04T15-10-39.json)) | 2026-12-04 | 43 s | 72 bpm | klavier, bass, trommel, glocken |
 | [Stadt im Schrott von morgen](2026-12-04T14-57-01.mid) ([Noten](2026-12-04T14-57-01.json)) | 2026-12-04 | 51 s | 76 bpm | klavier, bass, glocken, trommel |
