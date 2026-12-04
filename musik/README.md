@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schrott-Glanz am Morgen-Himmel](2026-12-04T18-47-58.mid) ([Noten](2026-12-04T18-47-58.json)) | 2026-12-04 | 42 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Schrott-Glanz am Morgen-Himmel](2026-12-04T18-41-40.mid) ([Noten](2026-12-04T18-41-40.json)) | 2026-12-04 | 25 s | 76 bpm | klavier, geige, synth_flaeche, bass |
 | [Träger Raupenmarsch auf Altmetall](2026-12-04T18-11-42.mid) ([Noten](2026-12-04T18-11-42.json)) | 2026-12-04 | 46 s | 84 bpm | bass, floete, klavier, trommel |
 | [Käfer-Marsch im Stadtnebel](2026-12-04T16-46-59.mid) ([Noten](2026-12-04T16-46-59.json)) | 2026-12-04 | 17 s | 112 bpm | klavier, bass, geige, trommel |
