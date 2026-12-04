@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenschrott am Morgen](2026-12-04T21-50-56.mid) ([Noten](2026-12-04T21-50-56.json)) | 2026-12-04 | 18 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Sternenschrott am Morgen](2026-12-04T21-44-59.mid) ([Noten](2026-12-04T21-44-59.json)) | 2026-12-04 | 46 s | 84 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Gefiederte Dämmerung](2026-12-04T20-02-02.mid) ([Noten](2026-12-04T20-02-02.json)) | 2026-12-04 | 34 s | 112 bpm | bass, trommel, klavier, glocken |
 | [Gefiederte Dämmerung](2026-12-04T19-54-34.mid) ([Noten](2026-12-04T19-54-34.json)) | 2026-12-04 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
