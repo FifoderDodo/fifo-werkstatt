@@ -4,6 +4,7 @@ Ziel: Am Ende kann man damit: Ein moduliertes Ultraschall-Frequenzmuster als Tex
 - [x] Frequenz modulieren (Sweep/Jitter) – nimmt Basis, gibt modulierte Liste zurück
 - [x] Muster als Text-Balkengrafik darstellen – nimmt Frequenzliste, gibt mehrzeiligen String zurück
 - [x] Demo-Schleife: alle 0,5 s neues Muster zeigen – läuft 3 Zyklen und endet
+- [x] Demo nutzt darstellen() und zeigt abwechselnd Sweep- und Jitter-Muster
 
 ## Bauplan
 main.py: main() -> None, Einstieg, ruft demo()
