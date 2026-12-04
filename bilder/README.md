@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgenröte über Schrottstadt – Erste Schicht
+2026-12-04
+
+![Morgenröte über Schrottstadt – Erste Schicht](20261204-122351.svg)
+
 ### Glasflügel im Graugras – Stadt-Schrott-Morgen (Okay)
 2026-12-04
 
