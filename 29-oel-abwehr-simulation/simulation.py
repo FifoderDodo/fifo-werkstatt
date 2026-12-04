@@ -13,8 +13,20 @@ def setze_quelle(gitter, x, y, wert):
     return gitter
 
 def berechne_fluss(gitter):
-    print("kommt noch: berechne_fluss")
-    return gitter
+    """Verteilt die Öl-Konzentrationen simpel auf die Nachbarn."""
+    h = len(gitter)
+    w = len(gitter[0])
+    neues_gitter = [[0.0 for _ in range(w)] for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
+            wert = gitter[y][x]
+            if wert > 0:
+                neues_gitter[y][x] += wert * 0.5
+                for dy, dx in [(-1,0), (1,0), (0,-1), (0,1)]:
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w:
+                        neues_gitter[ny][nx] += wert * 0.125
+    return neues_gitter
 
 if __name__ == "__main__":
     g = erstelle_gitter(10, 10)
