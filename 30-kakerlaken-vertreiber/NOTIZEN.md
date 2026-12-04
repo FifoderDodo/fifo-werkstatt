@@ -247,3 +247,52 @@ Zyklus 3/3 – Ultraschall 22000 Hz (sweep):
 Demo fertig – Kakerlaken sollten jetzt weg sein.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 6 (05.12.2026 00:13, Nachtschicht)
+Vorher verstanden: In diesem Schritt entferne ich den ungenutzten Code `morsen` aus dem Baukasten-Import und ergänze die `main.py` um eine visuelle Bestätigung, indem ich das Modul `time` für eine kurze Pause nach jedem Zyklus korrekt einsetze. Es kann schiefgehen, wenn der Import-Pfad fehlerhaft ist oder die Demo-Schleife die Terminal-Ausgabe verschluckt, daher bleibt die Logik stabil und übersichtlich.
+
+Unnötigen Code entfernt und die `main.py` aufgeräumt, damit das Projekt sauber und fertig für den Einsatz ist.
+
+```
+Wie heißt du? (z. B. Fifo): Hallo 5
+Starte Kakerlaken-Vertreiber Demo …
+
+Zyklus 1/3 – Ultraschall 22000 Hz (sweep):
+███████████████···············
+████████████████████████······
+██████████████████████████████
+████████████████████████████··
+████████████████████··········
+█████████·····················
+█·····························
+······························
+█████·························
+███████████████···············
+
+Zyklus 2/3 – Ultraschall 22000 Hz (jitter):
+██████████████████████████████
+██████████████████············
+██████████····················
+█████████·····················
+█████████████████████████████·
+█████████████████████·········
+█████████·····················
+······························
+████████······················
+······························
+
+Zyklus 3/3 – Ultraschall 22000 Hz (sweep):
+███████████████···············
+████████████████████████······
+██████████████████████████████
+████████████████████████████··
+████████████████████··········
+█████████·····················
+█·····························
+······························
+█████·························
+███████████████···············
+
+Demo fertig – Kakerlaken sollten jetzt weg sein.
+tests.py: alle asserts bestanden.
+```
