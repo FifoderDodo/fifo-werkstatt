@@ -19,7 +19,22 @@ def test_bewegung():
     assert vorher != nachher, "Keine Kakerlake hat sich bewegt"
     print("test_bewegung ok")
 
+def test_kollision():
+    # Testet Kollisionsprüfung: Kakerlake direkt an Wand/Hindernis bewegt sich nicht über Rand
+    m = [['.', '.', '.'],
+         ['.', 'K', '.'],
+         ['.', '.', '.']]
+    # Setze Hindernisse drumherum außer oben
+    m[0][1] = 'W'
+    m[2][1] = 'W'
+    m[1][0] = 'W'
+    m[1][2] = 'W'
+    m2 = bewege_kakerlaken(m)
+    assert m2[1][1] == 'K', "Kakerlake durfte nicht in Wand laufen oder verschwinden"
+    print("test_kollision ok")
+
 if __name__ == "__main__":
     test_erzeuge()
     test_bewegung()
+    test_kollision()
     print("tests ok")
