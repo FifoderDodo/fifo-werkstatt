@@ -100,3 +100,52 @@ Zyklus 3/3 – Ultraschall 22000 Hz moduliert:
 Demo fertig – Kakerlaken sollten jetzt weg sein.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 3 (04.12.2026 12:58)
+Vorher verstanden: Die Funktion `darstellen` ist in main.py bereits vollständig implementiert und wird in tests.py getestet. Dieser Schritt prüft nur, ob sie korrekt funktioniert, und hakt sie im Plan ab.
+
+PLAN.md aktualisiert – der dritte Punkt (Text-Balkengrafik) ist erledigt, da `darstellen` Frequenzlisten in mehrzeilige Balkenstrings wandelt und die Tests bestehen.
+
+```
+Wie heißt du? (z. B. Fifo): Hallo 5
+Starte Kakerlaken-Vertreiber Demo …
+
+Zyklus 1/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Zyklus 2/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Zyklus 3/3 – Ultraschall 22000 Hz moduliert:
+······························
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓····················
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓····
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓···········
+······························
+
+Demo fertig – Kakerlaken sollten jetzt weg sein.
+tests.py: alle asserts bestanden.
+```
