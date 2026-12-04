@@ -4,7 +4,7 @@ Eine winzige Simulation von flüchtenden Krabblern auf dem Terminal
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 9
+Stand: in Arbeit, Teil 4 von etwa 9
 
 ## Ausprobieren
 
