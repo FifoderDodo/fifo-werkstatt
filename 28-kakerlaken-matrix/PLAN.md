@@ -9,3 +9,6 @@ Ziel: Kakerlaken sollen sich auf dem Spielfeld verteilen können (Projekt vollst
 matrix: erzeuge_matrix(groesse, kakerlaken) -> matrix, gerufen von main
 matrix: bewege_kakerlaken(matrix) -> neue_matrix, gerufen von main
 matrix: darstellung(matrix) -> string, gerufen von main
+
+## Status
+✅ Alle Tests bestanden, Demo läuft, Projekt komplett.
