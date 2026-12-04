@@ -43,3 +43,12 @@ Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Ein fast leerer, dunkelbl
 ```
 OK: 10.0 s gespielt, 1200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 5 (04.12.2026 10:19)
+Vorher verstanden: In diesem Schritt integrieren wir die Simulationslogik und die Insekten in die Browser-Ansicht via Canvas, sodass die Öl-Ausbreitung und das Reagieren der Kreaturen grafisch lebendig werden. Dabei könnte es schiefgehen, dass die Gitterkoordinaten nicht sauber auf die Canvas-Größe skaliert werden oder die Schleife ruckelt.
+
+Ich habe PLAN.md aktualisiert, um den fünften Schritt als erledigt zu markieren, und index.html um Canvas-Visualisierungen für das Gitter, die Öl-Quellen und die Insekten erweitert.
+
+```
+OK: 10.0 s gespielt, 48788 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
