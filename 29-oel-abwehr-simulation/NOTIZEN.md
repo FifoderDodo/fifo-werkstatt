@@ -21,3 +21,14 @@ Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Ein fast schwarzer Bildsc
 ```
 OK: 10.0 s gespielt, 1200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 3 (04.12.2026 09:59)
+Vorher verstanden: In diesem Schritt implementiere ich die Diffusionslogik für die ätherischen Öle, indem ich die Werte auf die benachbarten Zellen verteile; dabei könnte eine unsaubere Index-Berechnung zu "Index out of range"-Fehlern führen.
+
+Ich habe die Funktion berechne_fluss in simulation.py implementiert, die den Mittelwert der Nachbarzellen nutzt, um die Ausbreitung über das Gitter zu simulieren.
+
+Auf dem Bild: Auf dem Bild ist kaum etwas zu erkennen (Das Bild ist fast vollständig dunkelblau bis schwarz. In der Mitte ist nur ein einzelner kleiner gelber Punkt zu sehen, keine spielbare Oberfläche ist erkennbar). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+
+```
+OK: 10.0 s gespielt, 1200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
