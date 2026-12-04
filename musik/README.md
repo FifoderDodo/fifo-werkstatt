@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Betonfluegel](2026-12-04T11-28-05.mid) ([Noten](2026-12-04T11-28-05.json)) | 2026-12-04 | 18 s | 112 bpm | klavier, bass, trommel, glocken |
 | [Stadtschrott-Morgen](2026-12-04T10-29-21.mid) ([Noten](2026-12-04T10-29-21.json)) | 2026-12-04 | 28 s | 104 bpm | klavier, bass, trommel, glocken |
 | [Tropfen auf Zink](2026-12-04T09-26-55.mid) ([Noten](2026-12-04T09-26-55.json)) | 2026-12-04 | 42 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Tropfen auf Zink](2026-12-04T09-16-02.mid) ([Noten](2026-12-04T09-16-02.json)) | 2026-12-04 | 27 s | 72 bpm | glocken, floete, harfe, cello |
