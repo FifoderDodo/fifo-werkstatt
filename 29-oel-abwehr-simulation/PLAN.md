@@ -4,6 +4,7 @@ Am Ende kann man damit: Den Fluss von ätherischen Ölen im Park in einer kleine
 - [x] Ausbreitungs-Logik für die Öle implementiert – woran man sieht, dass sich Werte über die Zeit verteilen.
 - [x] Insekten-Verhalten auf Basis der Öle – woran man sieht, dass Kreaturen auf das Gitter reagieren.
 - [x] Integration in die Browser-Ansicht via Canvas – woran man sieht, dass die Simulation lebendig wird.
+- [x] Park-Ansicht mit PC-Ecke, steuerbarem Ölspender und ausbalanciertem Öl-Fluss – woran man sieht, dass man Insekten aktiv abwehren kann.
 
 ## Bauplan
 simulation.py: erelle_gitter(breite, höhe) -> gitter, gerufen von haupteinstieg
