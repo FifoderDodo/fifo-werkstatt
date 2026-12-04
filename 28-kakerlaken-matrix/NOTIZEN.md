@@ -12,3 +12,39 @@ K K K K .
 . . . . .
 . . . . .
 ```
+
+## Teil 2 (04.12.2026 00:48, Nachtschicht)
+Vorher verstanden: In diesem Schritt verteile ich die Kakerlaken zufällig im Gitter, anstatt sie starr in die Ecken zu setzen, damit die Simulation realistischer wirkt. Dabei kann es zu Fehlern bei der Indexberechnung oder der Verwendung des Zufallsmoduls kommen, wenn die Grenzen des Gitters nicht beachtet werden.
+
+`erzeuge_matrix` nutzt jetzt `zufall_mit_seed` aus dem Baukasten, um die Kakerlaken zufällig zu platzieren. `tests.py` wurde neu angelegt, um die korrekte Anzahl an Kakerlaken zu verifizieren.
+
+```
+K . . . K
+. K . . .
+. K . . .
+. . . . .
+. . . . .
+tests.py: alle asserts bestanden.
+```
+
+## Teil 3 (04.12.2026 01:02, Nachtschicht)
+Vorher verstanden: Implementiere die Funktion `bewege_kakerlaken(matrix)` in matrix.py, die jede Kakerlake zufällig um ein Feld (oben/unten/links/rechts) bewegt, sofern das Zielfeld im Gitter liegt und frei ist; main.py soll Vorher/Nachher anzeigen, tests.py prüft, dass sich Positionen ändern.
+
+Neue Funktion `bewege_kakerlaken` in matrix.py hinzugefügt, main.py zeigt Bewegung an, tests.py prüft Positionsänderung, PLAN.md zweiter Punkt abgehakt.
+
+```
+Start:
+K . . . K
+. K . . .
+. K . . .
+. . . . .
+. . . . .
+
+Nach einem Schritt:
+. K . . .
+K . . . K
+. . K . .
+. . . . .
+. . . . .
+tests.py: alle asserts bestanden.
+```
