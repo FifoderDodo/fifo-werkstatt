@@ -43,5 +43,16 @@ def bewege_kakerlaken(matrix):
     return neu
 
 def darstellung(matrix):
-    # Wandelt die Matrix in eine lesbare String-Form um
-    return "\n".join([" ".join(zeile) for zeile in matrix])
+    # Wandelt die Matrix in eine lesbare String-Form mit Wand-Rand um
+    groesse = len(matrix)
+    # Obere Wand
+    oben = "+" + "---+" * groesse
+    zeilen = [oben]
+    for r in range(groesse):
+        zellen = "|"
+        for c in range(groesse):
+            zellen += f" {matrix[r][c]} |"
+        zeilen.append(zellen)
+        # Horizontale Trennlinie nach jeder Zeile
+        zeilen.append("+" + "---+" * groesse)
+    return "\n".join(zeilen)
