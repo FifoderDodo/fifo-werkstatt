@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nieselregen auf Pflaster: Stadt, Schrott, Morgen, Okay
+2026-12-04
+
+![Nieselregen auf Pflaster: Stadt, Schrott, Morgen, Okay](20261204-080919.svg)
+
 ### Kakerlaken-Stampfer #289 – Wut und Transparenz
 2026-12-03
 
