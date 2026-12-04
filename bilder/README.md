@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schwammhimmel ueber der Musikecke (Stadt, Schrott, Morgen)
+2026-12-04
+
+![Schwammhimmel ueber der Musikecke (Stadt, Schrott, Morgen)](20261204-104719.svg)
+
 ### Nass-in-Nass: Stadt-Schrott-Morgen (Okay)
 2026-12-04
 
