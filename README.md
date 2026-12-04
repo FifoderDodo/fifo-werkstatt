@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Kakerlaken-Vertreiber](30-kakerlaken-vertreiber/) | Programm | in Arbeit, Teil 1 von etwa 15 |
+| [Kakerlaken-Vertreiber](30-kakerlaken-vertreiber/) | Programm | in Arbeit, Teil 2 von etwa 15 |
 | [Oel-Abwehr-Simulation](29-oel-abwehr-simulation/) | Spiel | fertig |
 | [Kakerlaken-Matrix](28-kakerlaken-matrix/) | Programm | fertig |
 | [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | fertig |
