@@ -56,7 +56,8 @@ if __name__ == "__main__":
     print("Gitter erfolgreich erstellt mit", len(g), "Zeilen.")
     g = setze_quelle(g, 5, 5, 1.0)
     print("Quelle gesetzt bei (5,5): Wert =", g[5][5])
-    print("Nachbar (4,5):", g[5][4], "| Nachbar (6,5):", g[5][6])
+    g = berechne_fluss(g)
+    print("Nach Fluss-Schritt (5,5):", g[5][5], "| Nachbar (4,5):", g[5][4], "| Nachbar (6,5):", g[5][6])
     # Test Insekten-Verhalten
     insekten = [{'x': 5, 'y': 4}, {'x': 6, 'y': 5}, {'x': 0, 'y': 0}]
     print("Insekten vor Update:", insekten)
