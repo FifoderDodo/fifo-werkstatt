@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Skizze für das Sternenbuch: Dodo zwischen den Sternen
+2026-12-04
+
+![Skizze für das Sternenbuch: Dodo zwischen den Sternen](20261204-182910.svg)
+
 ### Tierdoku-Tagebuch: Sortierender Dodo
 2026-12-04
 
