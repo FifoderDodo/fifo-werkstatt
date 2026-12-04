@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Grashalm im Morgenwind über Schrottstadt
+2026-12-04
+
+![Frostiger Grashalm im Morgenwind über Schrottstadt](20261204-135542.svg)
+
 ### Morgenröte über Schrottstadt – Erste Schicht
 2026-12-04
 
