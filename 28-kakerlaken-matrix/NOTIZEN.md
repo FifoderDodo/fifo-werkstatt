@@ -138,3 +138,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 7 (04.12.2026 02:13, Nachtschicht)
+Vorher verstanden: In diesem Schritt erweitern wir den Plan nicht, da alle 5 Punkte bereits erledigt sind und das Programm reibungslos läuft. Daher wird kein neuer Punkt eingetragen, sondern toter Code geprüft und die Simulation als vollendet markiert.
+
+Alle geplanten Bausteine und Tests der Kakerlaken-Matrix wurden erfolgreich umgesetzt. Das Programm ist vollständig und läuft sauber.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
