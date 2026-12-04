@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenbuch Seite 3: Polarlichter über dem Park
+2026-12-04
+
+![Sternenbuch Seite 3: Polarlichter über dem Park](20261204-213125.svg)
+
 ### Sternenbuch: Traumbild
 2026-12-04
 
