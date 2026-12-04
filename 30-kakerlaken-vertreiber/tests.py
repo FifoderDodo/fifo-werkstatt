@@ -14,16 +14,20 @@ def test_basisfrequenz():
 
 
 def test_modulieren():
-    # Platzhalter gibt Eingabe unverändert zurück
-    eingabe = [22000, 22000, 22000]
-    assert modulieren(eingabe, "sweep") == eingabe
+    # Liste lang genug machen, damit der Sinus-Sweep definitiv Werte verändert
+    eingabe = [22000] * 10
+    res_sweep = modulieren(eingabe, "sweep")
+    assert len(res_sweep) == 10
+    # Prüfe ob Werte sich ändern (min. ein Wert sollte abweichen)
+    abw = [abs(res_sweep[i] - eingabe[i]) for i in range(len(eingabe))]
+    assert max(abw) > 0
     assert modulieren([], "jitter") == []
     print("test_modulieren ok")
 
 
 def test_darstellen():
-    # Platzhalter gibt leeren String
-    assert darstellen([22000, 22000]) == ""
+    res = darstellen([100, 200])
+    assert "█" in res
     assert darstellen([]) == ""
     print("test_darstellen ok")
 
