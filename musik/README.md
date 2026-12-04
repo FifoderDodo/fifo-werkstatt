@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Ampelflimmern](2026-12-04T13-10-16.mid) ([Noten](2026-12-04T13-10-16.json)) | 2026-12-04 | 24 s | 80 bpm | glocken, floete, gitarre, cello |
 | [Betonfluegel](2026-12-04T11-37-53.mid) ([Noten](2026-12-04T11-37-53.json)) | 2026-12-04 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Betonfluegel](2026-12-04T11-28-05.mid) ([Noten](2026-12-04T11-28-05.json)) | 2026-12-04 | 18 s | 112 bpm | klavier, bass, trommel, glocken |
 | [Stadtschrott-Morgen](2026-12-04T10-29-21.mid) ([Noten](2026-12-04T10-29-21.json)) | 2026-12-04 | 28 s | 104 bpm | klavier, bass, trommel, glocken |
