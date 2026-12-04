@@ -47,24 +47,17 @@ def darstellen(frequenzen: list[int], breite: int = 40) -> str:
 def demo() -> None:
     """Demo: zeigt 3 Zyklen moduliertes Ultraschall-Muster."""
     from time import sleep
-    from baukasten import balken
 
     basis_hz = 22000  # Ultraschall, kaum hörbar
     dauer_ms = 200
     abtastung_hz = 50
+    arten = ["sweep", "jitter", "sweep"]
 
-    for zyklus in range(3):
+    for zyklus, art in enumerate(arten):
         roh = basisfrequenz(dauer_ms, abtastung_hz, basis_hz)
-        mod = modulieren(roh, "sweep")
-        # einfache Visualisierung: Frequenzabweichung als Balken
-        mitte = basis_hz
-        max_abw = 2000
-        linien = []
-        for f in mod[::max(1, len(mod) // 10)]:
-            abw = min(max_abw, abs(f - mitte))
-            linien.append(balken(abw, max_abw, breite=30, zeichen='▓'))
-        print(f"\nZyklus {zyklus + 1}/3 – Ultraschall {basis_hz} Hz moduliert:")
-        print("\n".join(linien))
+        mod = modulieren(roh, art)
+        print(f"\nZyklus {zyklus + 1}/3 – Ultraschall {basis_hz} Hz ({art}):")
+        print(darstellen(mod, breite=30))
         sleep(0.5)
     print("\nDemo fertig – Kakerlaken sollten jetzt weg sein.")
 
