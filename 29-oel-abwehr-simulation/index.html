@@ -1,35 +1,72 @@
-<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}canvas{display:block;margin:20px auto;background:#223;box-shadow:0 0 10px #000}</style>
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}canvas{display:block;margin:20px auto;background:#18261e;box-shadow:0 0 12px #000;cursor:crosshair}</style>
 <canvas width="400" height="400"></canvas>
 <script>
 const c = document.querySelector('canvas'), g = c.getContext('2d'), tasten = new Set();
-addEventListener('keydown', e => tasten.add(e.key)); addEventListener('keyup', e => tasten.delete(e.key));
+addEventListener('keydown', e => tasten.add(e.key));
+addEventListener('keyup', e => tasten.delete(e.key));
 
-// Einfaches Simulationsgitter im Browser darstellen und steuern
+// Fifo modelliert den Park mit der PC-Ecke und dem Ölspender
+const N = 20, ZELLE = 20;
 const z = {
-    gitterGroesse: 20,
-    gitter: Array(20).fill(0).map(() => Array(20).fill(0.0)),
-    insekten: [{x: 5, y: 5}, {x: 15, y: 15}, {x: 10, y: 2}],
-    timer: 0
+    gitter: Array(N).fill(0).map(() => Array(N).fill(0.0)),
+    insekten: [
+        {x: 2, y: 3}, {x: 14, y: 1}, {x: 1, y: 15},
+        {x: 7, y: 2}, {x: 2, y: 10}, {x: 11, y: 4}
+    ],
+    spieler: {x: 10, y: 10},
+    pc: {x: 16, y: 16},
+    mausUnten: false,
+    timer: 0,
+    steuerTimer: 0,
+    treffer: 0
 };
 
-// Startquelle setzen
-z.gitter[10][10] = 1.0;
+// Zwei kleine Start-Duftwolken im Park
+z.gitter[10][10] = 1.5;
+z.gitter[14][14] = 1.2;
+
+function setzeMausZelle(e) {
+    const r = c.getBoundingClientRect();
+    const gx = Math.floor((e.clientX - r.left) / ZELLE);
+    const gy = Math.floor((e.clientY - r.top) / ZELLE);
+    if (gx >= 0 && gx < N && gy >= 0 && gy < N) {
+        z.spieler.x = gx;
+        z.spieler.y = gy;
+    }
+}
+c.addEventListener('mousemove', setzeMausZelle);
+c.addEventListener('mousedown', e => { setzeMausZelle(e); z.mausUnten = true; });
+addEventListener('mouseup', () => { z.mausUnten = false; });
 
 function update(dt) {
+    z.steuerTimer += dt;
+    if (z.steuerTimer > 0.09) {
+        z.steuerTimer = 0;
+        if (tasten.has('ArrowLeft') || tasten.has('a')) z.spieler.x = Math.max(0, z.spieler.x - 1);
+        if (tasten.has('ArrowRight') || tasten.has('d')) z.spieler.x = Math.min(N - 1, z.spieler.x + 1);
+        if (tasten.has('ArrowUp') || tasten.has('w')) z.spieler.y = Math.max(0, z.spieler.y - 1);
+        if (tasten.has('ArrowDown') || tasten.has('s')) z.spieler.y = Math.min(N - 1, z.spieler.y + 1);
+    }
+
+    // Ätherisches Öl versprühen mit Leertaste oder Mausklick
+    if (tasten.has(' ') || z.mausUnten) {
+        z.gitter[z.spieler.y][z.spieler.x] = Math.min(3.0, z.gitter[z.spieler.y][z.spieler.x] + 0.35);
+    }
+
     z.timer += dt;
-    if (z.timer > 0.5) {
+    if (z.timer > 0.25) {
         z.timer = 0;
-        // Simulierter Fluss-Schritt im Browser (vereinfachte Diffusion)
-        let neu = z.gitter.map(zeile => [...zeile]);
-        for (let y = 0; y < 20; y++) {
-            for (let x = 0; x < 20; x++) {
+        // Öl-Diffusion mit leichter Verdunstung (Summe = 0.93)
+        let neu = Array(N).fill(0).map(() => Array(N).fill(0.0));
+        for (let y = 0; y < N; y++) {
+            for (let x = 0; x < N; x++) {
                 let w = z.gitter[y][x];
                 if (w > 0.01) {
-                    neu[y][x] += w * 0.2;
+                    neu[y][x] += w * 0.45;
                     [[0,1],[0,-1],[1,0],[-1,0]].forEach(([dy, dx]) => {
                         let ny = y + dy, nx = x + dx;
-                        if (ny >= 0 && ny < 20 && nx >= 0 && nx < 20) {
-                            neu[ny][nx] += w * 0.1;
+                        if (ny >= 0 && ny < N && nx >= 0 && nx < N) {
+                            neu[ny][nx] += w * 0.12;
                         }
                     });
                 }
@@ -37,56 +74,105 @@ function update(dt) {
         }
         z.gitter = neu;
 
-        // Insekten bewegen sich weg von Öl
+        // Insekten meiden Öl und krabbeln sonst Richtung PC-Ecke
         z.insekten.forEach(ins => {
-            let bestX = ins.x, bestY = ins.y;
-            let bestWert = z.gitter[ins.y][ins.x];
+            let bestX = ins.x, bestY = ins.y, bestWert = Infinity;
             [[0,0],[0,1],[0,-1],[1,0],[-1,0]].forEach(([dy, dx]) => {
                 let nx = ins.x + dx, ny = ins.y + dy;
-                if (nx >= 0 && nx < 20 && ny >= 0 && ny < 20) {
-                    if (z.gitter[ny][nx] < bestWert) {
-                        bestWert = z.gitter[ny][nx];
+                if (nx >= 0 && nx < N && ny >= 0 && ny < N) {
+                    let zielAbstand = Math.abs(nx - 17.5) + Math.abs(ny - 17.5);
+                    let wert = z.gitter[ny][nx] * 10 + zielAbstand * 0.05;
+                    if (wert < bestWert) {
+                        bestWert = wert;
                         bestX = nx; bestY = ny;
                     }
                 }
             });
             ins.x = bestX; ins.y = bestY;
-        });
-    }
 
-    if (tasten.has(' ')) {
-        z.gitter[10][10] = 2.0; // Öl nachlegen mit Leertaste
+            // Falls ein Insekt die PC-Ecke erreicht, neu am Parkrand starten
+            if (ins.x >= z.pc.x && ins.y >= z.pc.y) {
+                z.treffer++;
+                if (Math.random() < 0.5) {
+                    ins.x = 0; ins.y = Math.floor(Math.random() * 14);
+                } else {
+                    ins.x = Math.floor(Math.random() * 14); ins.y = 0;
+                }
+            }
+        });
     }
 }
 
 function zeichnen() {
-    g.fillStyle = '#223';
+    g.fillStyle = '#18261e';
     g.fillRect(0, 0, 400, 400);
 
-    let zGroesse = 20;
-    for (let y = 0; y < 20; y++) {
-        for (let x = 0; x < 20; x++) {
+    // Park-Rasen und Öl-Duftwolken zeichnen
+    for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+            g.fillStyle = (x + y) % 2 === 0 ? '#1d2f24' : '#19291f';
+            g.fillRect(x * ZELLE, y * ZELLE, ZELLE - 1, ZELLE - 1);
             let val = z.gitter[y][x];
-            if (val > 0) {
-                g.fillStyle = `rgba(100, 255, 100, ${Math.min(1, val)})`;
-                g.fillRect(x * zGroesse, y * zGroesse, zGroesse - 1, zGroesse - 1);
+            if (val > 0.02) {
+                g.fillStyle = `rgba(90, 240, 145, ${Math.min(0.85, val * 0.65)})`;
+                g.fillRect(x * ZELLE, y * ZELLE, ZELLE - 1, ZELLE - 1);
             }
         }
     }
 
-    // Insekten zeichnen (Kakerlaken als kleine braune Kästchen)
-    g.fillStyle = '#c44';
+    // PC-Ecke unten rechts hervorheben
+    const px = z.pc.x * ZELLE, py = z.pc.y * ZELLE;
+    g.fillStyle = 'rgba(70, 140, 230, 0.28)';
+    g.fillRect(px, py, 4 * ZELLE, 4 * ZELLE);
+    g.strokeStyle = '#6af';
+    g.lineWidth = 2;
+    g.strokeRect(px + 1, py + 1, 4 * ZELLE - 2, 4 * ZELLE - 2);
+    g.fillStyle = '#9cf';
+    g.fillRect(px + 22, py + 18, 36, 26);
+    g.fillStyle = '#142438';
+    g.fillRect(px + 25, py + 21, 30, 18);
+    g.fillStyle = '#fff';
+    g.font = 'bold 11px sans-serif';
+    g.textAlign = 'center';
+    g.fillText('PC-ECKE', px + 40, py + 62);
+
+    // Insekten als kleine Käfer zeichnen
     z.insekten.forEach(ins => {
-        g.fillRect(ins.x * zGroesse + 4, ins.y * zGroesse + 4, 12, 12);
+        const cx = ins.x * ZELLE + 10, cy = ins.y * ZELLE + 10;
+        g.strokeStyle = '#e77';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(cx - 7, cy - 4); g.lineTo(cx + 7, cy + 4);
+        g.moveTo(cx - 7, cy + 4); g.lineTo(cx + 7, cy - 4);
+        g.stroke();
+        g.fillStyle = '#c33';
+        g.beginPath();
+        g.arc(cx, cy, 5, 0, Math.PI * 2);
+        g.fill();
     });
+
+    // Steuerbaren Ölspender-Ring zeichnen
+    g.strokeStyle = '#fff';
+    g.lineWidth = 2;
+    g.strokeRect(z.spieler.x * ZELLE + 2, z.spieler.y * ZELLE + 2, ZELLE - 4, ZELLE - 4);
+
+    // Kurze Anzeige oben
+    g.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    g.fillRect(0, 0, 400, 22);
+    g.fillStyle = '#eee';
+    g.font = '12px sans-serif';
+    g.textAlign = 'left';
+    g.fillText('Pfeile/Maus: Zielen | Leertaste: Öl sprühen', 8, 15);
+    g.textAlign = 'right';
+    g.fillText('PC-Treffer: ' + z.treffer, 392, 15);
 }
 
-let alt = 0; 
-function schleife(t) { 
-    update(Math.min(0.05, (t - alt) / 1000)); 
-    alt = t; 
-    zeichnen(); 
-    requestAnimationFrame(schleife); 
+let alt = 0;
+function schleife(t) {
+    update(Math.min(0.05, (t - alt) / 1000));
+    alt = t;
+    zeichnen();
+    requestAnimationFrame(schleife);
 }
 requestAnimationFrame(schleife);
 </script>
