@@ -70,3 +70,12 @@ simulation.py gelöscht, da die Logik komplett in index.html lebt und die Datei 
 ```
 OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 8 (05.12.2026 00:40, Nachtschicht)
+Vorher verstanden: Alle 6 Plan-Punkte sind abgehakt, der Test lief 10 Sekunden fehlerfrei durch – das Projekt ist funktional komplett. Ich prüfe nur noch, ob toter Code entfernt werden muss, und schließe dann ab.
+
+Kein toter Code vorhanden, alle Funktionen werden aufgerufen, Simulation läuft stabil. Projekt ist fertig.
+
+```
+OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
