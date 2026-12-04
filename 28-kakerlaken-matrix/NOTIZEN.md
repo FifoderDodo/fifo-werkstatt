@@ -172,3 +172,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 8 (04.12.2026 02:28, Nachtschicht)
+Vorher verstanden: Da alle geplanten Punkte des Projekts bereits erfolgreich abgeschlossen wurden und das Programm stabil läuft, markiere ich das Projekt offiziell als vollendet und halte den Code sauber. Dabei kann es zu keinen nennenswerten Fehlern kommen, da keine neuen Features hinzukommen.
+
+Das Projekt „Kakerlaken-Matrix“ ist vollständig abgeschlossen und alle Tests laufen erfolgreich.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
