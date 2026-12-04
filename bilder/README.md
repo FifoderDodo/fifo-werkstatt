@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Nass-in-Nass: Stadt-Schrott-Morgen (Okay)
 2026-12-04
 
-![Nass-in-Nass: Stadt-Schrott-Morgen (Okay)](20261204-083125.svg)
+![Nass-in-Nass: Stadt-Schrott-Morgen (Okay)](20261204-083950.svg)
 
 ### Nieselregen auf Pflaster: Stadt, Schrott, Morgen, Okay
 2026-12-04
