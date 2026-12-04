@@ -63,8 +63,6 @@ def demo() -> None:
 
 
 def main():
-    name = frage("Wie heißt du?", "Fifo")
-    print("Hallo", name)
     print("Starte Kakerlaken-Vertreiber Demo …")
     demo()
 
