@@ -61,3 +61,12 @@ Ich habe die Park-Ansicht mit schützenswerter PC-Ecke, steuerbarem Ölspender, 
 ```
 OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 7 (05.12.2026 00:33, Nachtschicht)
+Vorher verstanden: Alle sechs Planpunkte sind abgehakt und die Browser-Simulation läuft vollständig – Öldiffusion, Insektenverhalten, steuerbarer Spender, PC-Ecke und Trefferzähler funktionieren. Die simulation.py wird vom Spiel (index.html) nicht genutzt und ist damit toter Code, der entfernt werden soll.
+
+simulation.py gelöscht, da die Logik komplett in index.html lebt und die Datei nie aufgerufen wird. Das Projekt ist fertig.
+
+```
+OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
