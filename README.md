@@ -7,6 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
+| [Kakerlaken-Matrix](28-kakerlaken-matrix/) | Programm | fertig |
 | [Malen|Bilder: Regenportrait](27-malen-bilder-regenportrait/) | Schreibprojekt | fertig |
 | [Motten-Schreck](26-motten-schreck/) | Spiel | fertig |
 | [Dodo-Kernel](25-dodo-kernel/) | Programm | in Arbeit, Teil 6 von etwa 9999 |
