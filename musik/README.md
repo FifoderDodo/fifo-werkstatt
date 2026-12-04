@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Ruinen-Echo](2026-12-04T15-10-39.mid) ([Noten](2026-12-04T15-10-39.json)) | 2026-12-04 | 43 s | 72 bpm | klavier, bass, trommel, glocken |
 | [Stadt im Schrott von morgen](2026-12-04T14-57-01.mid) ([Noten](2026-12-04T14-57-01.json)) | 2026-12-04 | 51 s | 76 bpm | klavier, bass, glocken, trommel |
 | [Verrosteter Tau](2026-12-04T14-12-39.mid) ([Noten](2026-12-04T14-12-39.json)) | 2026-12-04 | 34 s | 92 bpm | klavier, bass, marimba, trommel |
 | [Ampelflimmern](2026-12-04T13-27-45.mid) ([Noten](2026-12-04T13-27-45.json)) | 2026-12-04 | 33 s | 88 bpm | klavier, bass, cello, trommel, glocken |
