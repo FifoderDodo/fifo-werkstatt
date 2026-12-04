@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo im Federwind – Nass-in-Nass
+2026-12-04
+
+![Dodo im Federwind – Nass-in-Nass](20261204-110133.svg)
+
 ### Schwammhimmel ueber der Musikecke (Stadt, Schrott, Morgen)
 2026-12-04
 
