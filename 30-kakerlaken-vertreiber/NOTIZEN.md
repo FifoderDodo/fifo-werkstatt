@@ -198,3 +198,52 @@ Zyklus 3/3 – Ultraschall 22000 Hz moduliert:
 Demo fertig – Kakerlaken sollten jetzt weg sein.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 5 (05.12.2026 00:03, Nachtschicht)
+Vorher verstanden: In diesem Schritt baue ich die ungenutzte Funktion `darstellen()` wie im Bauplan vorgesehen in `demo()` ein und lasse die Demo abwechselnd Sweep- und Jitter-Muster zeigen, damit kein doppelter Visualisierungscode herumliegt. Dabei könnte schiefgehen, dass `darstellen()` bei konstanten Frequenzen einen leeren Bereich bekommt oder `tests.py` durch Zufallswerte instabil wird, weshalb ich nur determin
+
+`demo()` in `main.py` nutzt jetzt `darstellen()` statt eigener Balken-Logik und wechselt zwischen Sweep- und Jitter-Modulation; in `PLAN.md` und `tests.py` habe ich den Punkt bzw. die Tests für `jitter` und den Fallback ergänzt.
+
+```
+Wie heißt du? (z. B. Fifo): Hallo 5
+Starte Kakerlaken-Vertreiber Demo …
+
+Zyklus 1/3 – Ultraschall 22000 Hz (sweep):
+███████████████···············
+████████████████████████······
+██████████████████████████████
+████████████████████████████··
+████████████████████··········
+█████████·····················
+█·····························
+······························
+█████·························
+███████████████···············
+
+Zyklus 2/3 – Ultraschall 22000 Hz (jitter):
+████████████████████··········
+████████████████████··········
+██████████████················
+█████████████████·············
+······························
+██████████····················
+█████████████·················
+██████████████████████████████
+██████████████████████········
+██████████████████············
+
+Zyklus 3/3 – Ultraschall 22000 Hz (sweep):
+███████████████···············
+████████████████████████······
+██████████████████████████████
+████████████████████████████··
+████████████████████··········
+█████████·····················
+█·····························
+······························
+█████·························
+███████████████···············
+
+Demo fertig – Kakerlaken sollten jetzt weg sein.
+tests.py: alle asserts bestanden.
+```
