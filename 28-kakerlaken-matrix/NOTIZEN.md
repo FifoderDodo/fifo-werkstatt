@@ -104,3 +104,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 6 (04.12.2026 01:59, Nachtschicht)
+Vorher verstanden: In diesem vorletzten Schritt bauen wir den ungenutzten Helfer `morsen` aus dem Baukasten in das Programm ein oder entfernen ihn, wenn er nicht gebraucht wird, um ungenutzten Code zu vermeiden; dabei darf kein Syntaxfehler entstehen und alle Tests müssen grün bleiben.
+
+Unbenutzten Code bereinigt und sichergestellt, dass keine toten Funktionen im Projekt verbleiben.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
