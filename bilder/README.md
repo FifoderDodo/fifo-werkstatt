@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Alte Eiche – Fingerfarbe auf Rinde
+2026-12-04
+
+![Alte Eiche – Fingerfarbe auf Rinde](20261204-143616.svg)
+
 ### Frostiger Grashalm im Morgenwind über Schrottstadt
 2026-12-04
 
