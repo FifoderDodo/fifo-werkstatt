@@ -4,7 +4,7 @@ Eine Simulation, die den Fluss von ätherischen Ölen im Park modelliert, um lä
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 5 von etwa 8
+Stand: in Arbeit, Teil 6 von etwa 8
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 5 von etwa 8
 ## Letzter Test
 
 ```
-OK: 10.0 s gespielt, 48788 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+OK: 10.0 s gespielt, 282004 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
