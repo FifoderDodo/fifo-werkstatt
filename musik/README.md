@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gefiederte Dämmerung](2026-12-04T19-54-34.mid) ([Noten](2026-12-04T19-54-34.json)) | 2026-12-04 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Eichenrauschen im Stadt-Schrott](2026-12-04T19-32-40.mid) ([Noten](2026-12-04T19-32-40.json)) | 2026-12-04 | 37 s | 104 bpm | klavier, bass, floete, trommel |
 | [Schrott-Glanz am Morgen-Himmel](2026-12-04T18-47-58.mid) ([Noten](2026-12-04T18-47-58.json)) | 2026-12-04 | 42 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Schrott-Glanz am Morgen-Himmel](2026-12-04T18-41-40.mid) ([Noten](2026-12-04T18-41-40.json)) | 2026-12-04 | 25 s | 76 bpm | klavier, geige, synth_flaeche, bass |
