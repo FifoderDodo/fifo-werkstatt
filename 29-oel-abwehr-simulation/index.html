@@ -1,9 +1,92 @@
-<!doctype html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style><canvas width="400" height="400"></canvas><script>
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}canvas{display:block;margin:20px auto;background:#223;box-shadow:0 0 10px #000}</style>
+<canvas width="400" height="400"></canvas>
+<script>
 const c = document.querySelector('canvas'), g = c.getContext('2d'), tasten = new Set();
 addEventListener('keydown', e => tasten.add(e.key)); addEventListener('keyup', e => tasten.delete(e.key));
-const z = { x: 200, y: 200 };                       // ganzer Spielzustand
-function update(dt) { if (tasten.has('ArrowRight')) z.x += 120 * dt; }
-function zeichnen() { g.fillStyle = '#223'; g.fillRect(0, 0, 400, 400); g.fillStyle = '#fc6'; g.fillRect(z.x - 8, z.y - 8, 16, 16); }
-let alt = 0; function schleife(t) { update(Math.min(0.05, (t - alt) / 1000)); alt = t; zeichnen(); requestAnimationFrame(schleife); }
+
+// Einfaches Simulationsgitter im Browser darstellen und steuern
+const z = {
+    gitterGroesse: 20,
+    gitter: Array(20).fill(0).map(() => Array(20).fill(0.0)),
+    insekten: [{x: 5, y: 5}, {x: 15, y: 15}, {x: 10, y: 2}],
+    timer: 0
+};
+
+// Startquelle setzen
+z.gitter[10][10] = 1.0;
+
+function update(dt) {
+    z.timer += dt;
+    if (z.timer > 0.5) {
+        z.timer = 0;
+        // Simulierter Fluss-Schritt im Browser (vereinfachte Diffusion)
+        let neu = z.gitter.map(zeile => [...zeile]);
+        for (let y = 0; y < 20; y++) {
+            for (let x = 0; x < 20; x++) {
+                let w = z.gitter[y][x];
+                if (w > 0.01) {
+                    neu[y][x] += w * 0.2;
+                    [[0,1],[0,-1],[1,0],[-1,0]].forEach(([dy, dx]) => {
+                        let ny = y + dy, nx = x + dx;
+                        if (ny >= 0 && ny < 20 && nx >= 0 && nx < 20) {
+                            neu[ny][nx] += w * 0.1;
+                        }
+                    });
+                }
+            }
+        }
+        z.gitter = neu;
+
+        // Insekten bewegen sich weg von Öl
+        z.insekten.forEach(ins => {
+            let bestX = ins.x, bestY = ins.y;
+            let bestWert = z.gitter[ins.y][ins.x];
+            [[0,0],[0,1],[0,-1],[1,0],[-1,0]].forEach(([dy, dx]) => {
+                let nx = ins.x + dx, ny = ins.y + dy;
+                if (nx >= 0 && nx < 20 && ny >= 0 && ny < 20) {
+                    if (z.gitter[ny][nx] < bestWert) {
+                        bestWert = z.gitter[ny][nx];
+                        bestX = nx; bestY = ny;
+                    }
+                }
+            });
+            ins.x = bestX; ins.y = bestY;
+        });
+    }
+
+    if (tasten.has(' ')) {
+        z.gitter[10][10] = 2.0; // Öl nachlegen mit Leertaste
+    }
+}
+
+function zeichnen() {
+    g.fillStyle = '#223';
+    g.fillRect(0, 0, 400, 400);
+
+    let zGroesse = 20;
+    for (let y = 0; y < 20; y++) {
+        for (let x = 0; x < 20; x++) {
+            let val = z.gitter[y][x];
+            if (val > 0) {
+                g.fillStyle = `rgba(100, 255, 100, ${Math.min(1, val)})`;
+                g.fillRect(x * zGroesse, y * zGroesse, zGroesse - 1, zGroesse - 1);
+            }
+        }
+    }
+
+    // Insekten zeichnen (Kakerlaken als kleine braune Kästchen)
+    g.fillStyle = '#c44';
+    z.insekten.forEach(ins => {
+        g.fillRect(ins.x * zGroesse + 4, ins.y * zGroesse + 4, 12, 12);
+    });
+}
+
+let alt = 0; 
+function schleife(t) { 
+    update(Math.min(0.05, (t - alt) / 1000)); 
+    alt = t; 
+    zeichnen(); 
+    requestAnimationFrame(schleife); 
+}
 requestAnimationFrame(schleife);
 </script>
