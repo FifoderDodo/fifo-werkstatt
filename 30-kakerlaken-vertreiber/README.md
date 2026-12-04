@@ -4,7 +4,7 @@ Algorithmus zur Frequenz-Modulation von Ultraschall
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 6 von etwa 7
+Stand: in Arbeit, Teil 7 von etwa 7
 
 ## Ausprobieren
 
@@ -15,7 +15,6 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-Wie heißt du? (z. B. Fifo): Hallo 5
 Starte Kakerlaken-Vertreiber Demo …
 
 Zyklus 1/3 – Ultraschall 22000 Hz (sweep):
@@ -31,16 +30,16 @@ Zyklus 1/3 – Ultraschall 22000 Hz (sweep):
 ███████████████···············
 
 Zyklus 2/3 – Ultraschall 22000 Hz (jitter):
-██████████████████████████████
-██████████████████············
-██████████····················
-█████████·····················
-█████████████████████████████·
+······························
+█████████████·················
+█·····························
+████··························
+███···························
 █████████████████████·········
-█████████·····················
-······························
-████████······················
-······························
+██████████████████████████████
+███···························
+████████████··················
+█████████████████████████·····
 
 Zyklus 3/3 – Ultraschall 22000 Hz (sweep):
 ███████████████···············
