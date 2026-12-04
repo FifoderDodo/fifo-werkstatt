@@ -1,4 +1,4 @@
-from matrix import erzeuge_matrix, bewege_kakerlaken
+from matrix import erzeuge_matrix, bewege_kakerlaken, darstellung
 
 def test_erzeuge():
     m = erzeuge_matrix(5, 4)
@@ -33,8 +33,19 @@ def test_kollision():
     assert m2[1][1] == 'K', "Kakerlake durfte nicht in Wand laufen oder verschwinden"
     print("test_kollision ok")
 
+def test_darstellung():
+    # Prüft, dass die Darstellung Wände (Rahmen) enthält
+    m = [['.', 'K'], ['K', '.']]
+    out = darstellung(m)
+    assert '+' in out, "Ecken fehlen"
+    assert '|' in out, "Senkrechte Wände fehlen"
+    assert '-' in out, "Waagerechte Wände fehlen"
+    assert 'K' in out, "Kakerlaken fehlen in Ausgabe"
+    print("test_darstellung ok")
+
 if __name__ == "__main__":
     test_erzeuge()
     test_bewegung()
     test_kollision()
+    test_darstellung()
     print("tests ok")
