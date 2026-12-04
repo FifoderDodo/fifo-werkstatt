@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenbuch: Fluechtiger Kakerlaken-Glanz
+2026-12-04
+
+![Sternenbuch: Fluechtiger Kakerlaken-Glanz](20261204-235857.svg)
+
 ### Sternbild-Studie: Glühwürmchen und der Große Wagen
 2026-12-04
 
