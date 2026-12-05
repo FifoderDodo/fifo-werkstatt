@@ -1,7 +1,7 @@
 Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Sterne durch Linien verbunden sehen.
 - [x] Weltraum-Umgebung mit dunklem Hintergrund und Kamera-Steuerung aufsetzen.
 - [x] Sterne an festen Koordinaten als leuchtende Kugeln im Raum verteilen.
-- [ ] Linien zwischen den Sternen ziehen, um die Dodo-Form zu bilden.
+- [x] Linien zwischen den Sternen ziehen, um die Dodo-Form zu bilden.
 - [ ] Ein sanftes Funkeln der Sterne durch Animation hinzufügen.
 
 ## Bauplan
