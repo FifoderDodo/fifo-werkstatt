@@ -76,7 +76,44 @@ export function streueSterne(gruppe, anzahl) {
 }
 
 export function zeichneSternbilder(gruppe) {
-  console.log("kommt noch: zeichneSternbilder", Boolean(gruppe));
+  const radius = 1.55;
+  const sternGeo = new THREE.SphereGeometry(0.035, 8, 8);
+  const sternMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff });
+  const linienMat = new THREE.LineBasicMaterial({ color: 0x55aaff, transparent: true, opacity: 0.7 });
+
+  function erstelleSternbild(punkteDaten, verbindungen) {
+    const punkte = punkteDaten.map(p => {
+      // Umrechnung: phi (von oben), theta (um die Achse) in X,Y,Z
+      const v = new THREE.Vector3(
+        radius * Math.sin(p.phi) * Math.cos(p.theta),
+        radius * Math.cos(p.phi),
+        radius * Math.sin(p.phi) * Math.sin(p.theta)
+      );
+      const stern = new THREE.Mesh(sternGeo, sternMat);
+      stern.position.copy(v);
+      gruppe.add(stern);
+      return v;
+    });
+
+    verbindungen.forEach(v => {
+      const geo = new THREE.BufferGeometry().setFromPoints([punkte[v[0]], punkte[v[1]]]);
+      const linie = new THREE.Line(geo, linienMat);
+      gruppe.add(linie);
+    });
+  }
+
+  // Orion (Naehe Himmelsaequator)
+  erstelleSternbild([
+    { phi: 1.4, theta: 0.2 }, { phi: 1.4, theta: -0.2 }, // 0, 1 (Schultern)
+    { phi: 1.6, theta: 0.1 }, { phi: 1.6, theta: 0 }, { phi: 1.6, theta: -0.1 }, // 2, 3, 4 (Guertel)
+    { phi: 1.8, theta: 0.2 }, { phi: 1.8, theta: -0.2 } // 5, 6 (Fuesse)
+  ], [[0, 1], [2, 3], [3, 4], [0, 2], [1, 4], [2, 5], [4, 6]]);
+
+  // Großer Bär / Wagen (Noerdlicher)
+  erstelleSternbild([
+    { phi: 0.5, theta: 2.3 }, { phi: 0.6, theta: 2.6 }, { phi: 0.8, theta: 2.5 }, { phi: 0.7, theta: 2.2 }, // 0,1,2,3 (Kasten)
+    { phi: 0.9, theta: 2.8 }, { phi: 1.0, theta: 3.0 }, { phi: 1.1, theta: 3.1 } // 4,5,6 (Deichsel)
+  ], [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5], [5, 6]]);
 }
 
 export function dreheHimmel(gruppe, pausiert) {
