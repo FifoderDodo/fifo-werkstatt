@@ -17,3 +17,12 @@ Ich habe die Funktion erstelleKuppel mit einer Zylinder-Plattform, einer Brüstu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (05.12.2026 20:17)
+Vorher verstanden: Ich werde die Verbindungslinien zwischen den Hauptsternen des Orion zeichnen, um die Figur des Himmelsjägers sichtbar zu machen, wobei ich darauf achten muss, die Linien-Geometrien exakt zwischen den Positionen der Stern-Meshes zu spannen.
+
+Ich habe die Funktion `erstelleLinien` in `sterne.js` implementiert, die nun eine Liste von Sternenpaaren abarbeitet und diese mit feinen, halbtransparenten Linien verbindet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
