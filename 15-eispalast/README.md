@@ -4,7 +4,7 @@ Eine frostige, polygonale Winterlandschaft
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: fertig
+Stand: in Arbeit, Teil 5 von etwa 7
 
 ## Ausprobieren
 
