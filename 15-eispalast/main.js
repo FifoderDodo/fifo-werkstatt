@@ -1,5 +1,4 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { steuerung } from './buehne.js';
 
 const canvas = document.getElementById('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -18,13 +17,29 @@ const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerH
 camera.position.set(80, 45, 100);
 camera.lookAt(0, 15, 0);
 
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
-controls.dampingFactor = 0.05;
-controls.minDistance = 30;
-controls.maxDistance = 250;
-controls.maxPolarAngle = Math.PI / 2 - 0.02;
-controls.target.set(0, 15, 0);
+// Kamera-Steuerung ohne Internet über den Baukasten einrichten
+function setupControls(cam, rend) {
+  return steuerung(cam, rend, new THREE.Vector3(0, 15, 0));
+}
+
+setupControls(camera, renderer);
+
+// Platzhalter für die nächsten Ausbauschritte
+let snowWindLogged = false;
+function updateSnowWind(t) {
+  if (!snowWindLogged) {
+    console.log('kommt noch: updateSnowWind');
+    snowWindLogged = true;
+  }
+}
+
+function setupExtraControls() {
+  console.log('kommt noch: setupExtraControls');
+}
+
+function createIceHeart() {
+  console.log('kommt noch: createIceHeart');
+}
 
 const ambient = new THREE.AmbientLight(0xaaccff, 2.0);
 scene.add(ambient);
@@ -232,6 +247,8 @@ function buildWalls() {
   innerFloor.rotation.x = -Math.PI / 2;
   innerFloor.position.y = 0.02;
   palaceGroup.add(innerFloor);
+
+  createIceHeart();
 }
 
 buildWalls();
@@ -287,8 +304,8 @@ function animate() {
   requestAnimationFrame(animate);
   time += 0.016;
   
-  controls.update();
-  
+  updateSnowWind(time);
+
   const positions = snowGeom.attributes.position.array;
   const velocities = snowGeom.attributes.aVelocity.array;
   
@@ -373,4 +390,5 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-console.log('❄️ Eispalast Teil 4 initialisiert – Sichtbarkeit & Farben optimiert.');
+setupExtraControls();
+console.log('❄️ Eispalast Teil 5 initialisiert – Offline-Start & Steuerung aktiv.');
