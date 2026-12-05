@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der zweite Pinselstrich
+2026-12-05
+
+![Der zweite Pinselstrich](20261205-123156.svg)
+
 ### Der erste Stern
 2026-12-05
 
