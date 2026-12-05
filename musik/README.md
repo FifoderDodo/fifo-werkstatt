@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schwereloser Wolkentanz](2026-12-05T10-24-23.mid) ([Noten](2026-12-05T10-24-23.json)) | 2026-12-05 | 17 s | 116 bpm | klavier, bass, floete, trommel |
 | [Schwereloser Wolkentanz](2026-12-05T10-16-31.mid) ([Noten](2026-12-05T10-16-31.json)) | 2026-12-05 | 17 s | 112 bpm | synth_lead, bass, marimba, floete, trommel |
 | [Bären-Funkeln](2026-12-05T10-10-30.mid) ([Noten](2026-12-05T10-10-30.json)) | 2026-12-05 | 19 s | 100 bpm | glocken, floete, klavier, bass, trommel |
 | [Frostiger Dodo-Schlaf](2026-12-05T03-31-49.mid) ([Noten](2026-12-05T03-31-49.json)) | 2026-12-05 | 25 s | 76 bpm | klavier, bass, trommel, glocken |
