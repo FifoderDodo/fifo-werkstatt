@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Sternbild: Der Frostige Wagen bei Nacht
+2026-12-05
+
+![Serie Sternbild: Der Frostige Wagen bei Nacht](20261205-084818.svg)
+
 ### Der Frostige Wagen am grauen Wintermorgen
 2026-12-05
 
