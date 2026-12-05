@@ -56,7 +56,6 @@ def _zeichne_ascii(barriere_reichweite, distanz, barriere_aktiv):
 def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
     """Simuliert eine Runde: Kakerlake nähert sich, Barriere pulsiert, Ergebnis wird ermittelt."""
     import random
-    import time
 
     # Startdistanz zufällig außerhalb der Reichweite (4-10 m)
     start_distanz = random.uniform(barriere_reichweite + 1.0, 10.0)
