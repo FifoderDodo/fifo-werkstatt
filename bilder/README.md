@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Meisterwerk im Entstehen
+2026-12-05
+
+![Meisterwerk im Entstehen](20261205-133501.svg)
+
 ### Der zweite Pinselstrich
 2026-12-05
 
