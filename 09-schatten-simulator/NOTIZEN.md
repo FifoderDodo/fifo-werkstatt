@@ -2616,3 +2616,12 @@ Vorher verstanden: Dieser Schritt implementiert `wechselSzene(zeit)` so, dass di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 72 (05.12.2026 06:35, von Fifos KI)
+Vorher verstanden: Dieser Schritt passt `renderASCII()` in `index.html` so an, dass der gesamte WebGL-Canvas (`drawingBufferWidth` × `drawingBufferHeight`) ausgelesen, auf `ASC_W` × `ASC_H` herunterskaliert und vertikal gespiegelt wird, damit die komplette 3D-Szene aufrecht im ASCII-Feld erscheint. Dabei könnte schiefgehen, dass die Y-Achse von `readPixels` (unten = 0) nicht umgedreht wird oder bei leerem Canvas (`b
+
+`renderASCII()` in `index.html` liest jetzt den gesamten Zeichenpuffer mit wiederverwendetem `Uint8Array`, skaliert ihn auf `ASC_W` × `ASC_H` herunter und dreht die Y-Achse um; der Punkt wurde in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
