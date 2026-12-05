@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion ueber Frostgezweig
 2026-12-05
 
-![Orion ueber Frostgezweig](20261205-181447.svg)
+![Orion ueber Frostgezweig](20261205-182055.svg)
 
 ### Käfer auf Grashalm
 2026-12-05
