@@ -2607,3 +2607,12 @@ PLAN.md mit Ziel, Aufgabenliste und Bauplan erstellt sowie in index.html den GLS
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 71 (05.12.2026 06:28, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `wechselSzene(zeit)` so, dass die Demo-Szene nur genau einmal alle 10 Sekunden wechselt, und korrigiert die Schattenberechnung im Shader für klaren Licht-Schatten-Kontrast. Dabei könnte schiefgehen, dass die alte unentprellte Bedingung in `animate()` stehen bleibt oder die Schatten durch zu dunkles Ambientlicht absaufen.
+
+`wechselSzene(zeit)` in `index.html` entprellt implementiert, die doppelte Wechsel-Logik aus `animate()` entfernt, `raymarch_shadow` und den Diffus/Ambient-Kontrast im Shader korrigiert sowie den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
