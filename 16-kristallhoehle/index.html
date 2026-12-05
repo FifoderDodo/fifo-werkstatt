@@ -85,68 +85,66 @@ wand.rotation.y = Math.PI;
 wand.receiveShadow = true;
 szene.add(wand);
 
-// Mehrere Test-Kristalle (Kegel + Oktaeder) – damit man das Licht an Material sieht
-const kristallGeo = new THREE.ConeGeometry(0.8, 3.2, 8);
-const oktaGeo = new THREE.OctahedronGeometry(1.0, 0);
-const kristallMat = new THREE.MeshStandardMaterial({
-  color: 0x00ffff,
-  roughness: 0.03,
-  metalness: 0.95,
-  transparent: false,
-  opacity: 1.0,
-  envMapIntensity: 5.0
-});
-const kristallMat2 = new THREE.MeshStandardMaterial({
-  color: 0xff33ff,
-  roughness: 0.05,
-  metalness: 0.85,
-  transparent: false,
-  opacity: 1.0,
-  envMapIntensity: 4.5
-});
+// Kristallformationen: unregelmäßige Cluster aus Kegeln und Oktaedern
+const basisKegelGeo = new THREE.ConeGeometry(0.55, 2.4, 6);
+const basisOktaGeo = new THREE.OctahedronGeometry(0.75, 0);
 
-const kristall1 = new THREE.Mesh(kristallGeo, kristallMat);
-kristall1.position.set(0, 2.0, 0);
-kristall1.scale.set(1.5, 2.0, 1.5);
-kristall1.castShadow = true;
-kristall1.receiveShadow = true;
-szene.add(kristall1);
+function baueKristallCluster(anzahl, farbe, x, z) {
+  const gruppe = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color: farbe,
+    roughness: 0.04,
+    metalness: 0.9,
+    envMapIntensity: 4.8
+  });
 
-const kristall2 = new THREE.Mesh(oktaGeo, kristallMat2);
-kristall2.position.set(-4, 2.2, 2.5);
-kristall2.scale.set(1.6, 1.6, 1.6);
-kristall2.castShadow = true;
-kristall2.receiveShadow = true;
-szene.add(kristall2);
+  for (let i = 0; i < anzahl; i++) {
+    const istKegel = i % 3 !== 2;
+    const stueck = new THREE.Mesh(istKegel ? basisKegelGeo : basisOktaGeo, mat);
+    const winkel = (i / anzahl) * Math.PI * 2 + (i * 0.4);
+    const abstand = i === 0 ? 0 : 0.6 + (i % 3) * 0.45;
+    const hoehe = i === 0 ? 1.5 : 0.75 + ((i * 37) % 10) * 0.08;
+    const breite = i === 0 ? 1.25 : 0.65 + ((i * 23) % 10) * 0.05;
 
-const kristall3 = new THREE.Mesh(kristallGeo, kristallMat);
-kristall3.position.set(3.5, 1.8, -2.5);
-kristall3.scale.set(1.3, 2.0, 1.3);
-kristall3.castShadow = true;
-kristall3.receiveShadow = true;
-szene.add(kristall3);
+    stueck.scale.set(breite, hoehe, breite);
+    stueck.position.set(
+      Math.cos(winkel) * abstand,
+      istKegel ? hoehe * 1.1 : hoehe * 0.7 + 0.2,
+      Math.sin(winkel) * abstand
+    );
+    stueck.rotation.set(
+      Math.sin(winkel) * (i === 0 ? 0.05 : 0.28),
+      winkel,
+      Math.cos(winkel) * (i === 0 ? 0.05 : 0.28)
+    );
+    stueck.castShadow = true;
+    stueck.receiveShadow = true;
+    gruppe.add(stueck);
+  }
 
-const kristall4 = new THREE.Mesh(oktaGeo, kristallMat2);
-kristall4.position.set(-2.0, 1.5, -3.5);
-kristall4.scale.set(1.1, 1.1, 1.1);
-kristall4.castShadow = true;
-kristall4.receiveShadow = true;
-szene.add(kristall4);
+  gruppe.position.set(x, 0, z);
+  return gruppe;
+}
 
-// Zusätzliche Kristalle für mehr Volumen
-const kristall5 = new THREE.Mesh(kristallGeo, kristallMat);
-kristall5.position.set(4.5, 1.5, 2.0);
-kristall5.scale.set(1.1, 1.7, 1.1);
-kristall5.castShadow = true;
-kristall5.receiveShadow = true;
-szene.add(kristall5);
+function baueHoehlenWaende(szene) {
+  console.log("kommt noch: baueHoehlenWaende");
+}
 
-const kristall6 = new THREE.Mesh(oktaGeo, kristallMat2);
-kristall6.position.set(-4.5, 1.3, -1.5);
-kristall6.scale.set(1.0, 1.0, 1.0);
-kristall6.castShadow = true;
-kristall6.receiveShadow = true;
-szene.add(kristall6);
+function baueFunkelPartikel(szene) {
+  console.log("kommt noch: baueFunkelPartikel");
+  return null;
+}
+
+const clusterListe = [
+  baueKristallCluster(6, 0x00ffff, 0, 0),
+  baueKristallCluster(5, 0xff33ff, -4.2, 2.2),
+  baueKristallCluster(5, 0x66ccff, 3.8, -2.4),
+  baueKristallCluster(4, 0xbb66ff, -2.2, -3.5)
+];
+clusterListe.forEach((cluster) => szene.add(cluster));
+
+baueHoehlenWaende(szene);
+baueFunkelPartikel(szene);
 
 // Schatten aktivieren
 r.shadowMap.enabled = true;
@@ -164,17 +162,14 @@ haupt.shadow.camera.far = 40;
 haupt.shadow.bias = -0.0008;
 haupt.shadow.mapSize.set(1024, 1024);
 
-// Animation: leichtes Pulsieren des Herz-Lichts + langsame Drehung der Test-Kristalle
+// Animation: leichtes Pulsieren des Herz-Lichts + sanfte Drehung der Kristall-Cluster
 let t = 0;
 r.setAnimationLoop(() => {
   t += 0.016;
   herz.intensity = 5.0 + Math.sin(t * 0.7) * 0.8; // sanftes Atmen
-  kristall1.rotation.y += 0.003;
-  kristall2.rotation.y += 0.004;
-  kristall3.rotation.y += 0.002;
-  kristall4.rotation.y += 0.005;
-  kristall5.rotation.y += 0.0035;
-  kristall6.rotation.y += 0.0045;
+  clusterListe.forEach((cluster, index) => {
+    cluster.rotation.y += 0.002 + index * 0.0007;
+  });
   // Kamera ganz sanft schweben lassen (näher dran)
   kamera.position.x = 14 + Math.sin(t * 0.12) * 0.8;
   kamera.position.y = 8 + Math.sin(t * 0.08) * 0.4;
