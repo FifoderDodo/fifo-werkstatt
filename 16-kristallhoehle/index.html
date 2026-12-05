@@ -58,32 +58,7 @@ const fill = new THREE.DirectionalLight(0xaaddff, 2.0);
 fill.position.set(0, 15, -12);
 szene.add(fill);
 
-// Einfacher "Boden" und "Wand" damit Licht sichtbar wird (Platzhalter, werden später ersetzt)
-const bodenGeo = new THREE.PlaneGeometry(20, 20);
-const bodenMat = new THREE.MeshStandardMaterial({
-  color: 0x1a2a3e,
-  roughness: 0.85,
-  metalness: 0.1
-});
-const boden = new THREE.Mesh(bodenGeo, bodenMat);
-boden.rotation.x = -Math.PI / 2;
-boden.position.y = -0.1;
-boden.receiveShadow = true;
-szene.add(boden);
-
-// Wand im Rücken – fängt Godrays auf
-const wandGeo = new THREE.PlaneGeometry(24, 16);
-const wandMat = new THREE.MeshStandardMaterial({
-  color: 0x1a2a42,
-  roughness: 0.9,
-  metalness: 0.05,
-  side: THREE.BackSide
-});
-const wand = new THREE.Mesh(wandGeo, wandMat);
-wand.position.set(0, 7, -12);
-wand.rotation.y = Math.PI;
-wand.receiveShadow = true;
-szene.add(wand);
+// Höhlenwände und Boden werden über baueHoehlenWaende(szene) aufgebaut
 
 // Kristallformationen: unregelmäßige Cluster aus Kegeln und Oktaedern
 const basisKegelGeo = new THREE.ConeGeometry(0.55, 2.4, 6);
@@ -126,8 +101,69 @@ function baueKristallCluster(anzahl, farbe, x, z) {
   return gruppe;
 }
 
+function verzerreFels(geo, staerke, mitteFlach = false) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const welle = Math.sin(x * 0.45 + y * 0.35) * Math.cos(z * 0.4 + x * 0.25);
+    if (mitteFlach) {
+      const randFaktor = Math.min(1, Math.hypot(x, y) / 7);
+      pos.setZ(i, z + welle * staerke * randFaktor);
+    } else {
+      pos.setXYZ(
+        i,
+        x + Math.sin(y * 0.5 + z * 0.3) * staerke,
+        y + Math.cos(x * 0.4 + z * 0.4) * staerke * 0.6,
+        z + welle * staerke
+      );
+    }
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function baueHoehlenWaende(szene) {
-  console.log("kommt noch: baueHoehlenWaende");
+  const felsMat = new THREE.MeshStandardMaterial({
+    color: 0x1c2d46,
+    roughness: 0.9,
+    metalness: 0.08,
+    flatShading: true
+  });
+  const wandMat = new THREE.MeshStandardMaterial({
+    color: 0x16243a,
+    roughness: 0.92,
+    metalness: 0.06,
+    flatShading: true
+  });
+
+  // Leicht gewellter Höhlenboden (Mitte bleibt flach für die Kristalle)
+  const bodenGeo = verzerreFels(new THREE.PlaneGeometry(34, 34, 16, 16), 0.75, true);
+  const boden = new THREE.Mesh(bodenGeo, felsMat);
+  boden.rotation.x = -Math.PI / 2;
+  boden.position.y = -0.1;
+  boden.receiveShadow = true;
+  szene.add(boden);
+
+  // Große, leicht verzerrte Felswände im Hintergrund und an den Seiten
+  const wandDaten = [
+    { b: 18, h: 15, t: 3, x: 0, y: 6.5, z: -12, ry: 0.05, rz: 0.03 },
+    { b: 16, h: 14, t: 3, x: -11, y: 6, z: -6, ry: 0.65, rz: -0.06 },
+    { b: 15, h: 13, t: 3, x: 11, y: 5.5, z: -7, ry: -0.58, rz: 0.05 },
+    { b: 14, h: 11, t: 3.5, x: -13, y: 4.5, z: 4, ry: 1.35, rz: -0.04 },
+    { b: 12, h: 7, t: 4, x: 5, y: 12.5, z: -10, ry: -0.2, rz: 0.12 }
+  ];
+
+  wandDaten.forEach((w) => {
+    const geo = verzerreFels(new THREE.BoxGeometry(w.b, w.h, w.t, 4, 4, 2), 0.55);
+    const wand = new THREE.Mesh(geo, wandMat);
+    wand.position.set(w.x, w.y, w.z);
+    wand.rotation.set(0, w.ry, w.rz);
+    wand.receiveShadow = true;
+    wand.castShadow = true;
+    szene.add(wand);
+  });
 }
 
 function baueFunkelPartikel(szene) {
