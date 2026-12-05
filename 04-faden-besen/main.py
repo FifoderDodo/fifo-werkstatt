@@ -1,4 +1,4 @@
-"""Faden-Besen, Teil 16: Der Besen stellt die Arbeit ein – Projekt abgeschlossen, letzte Runde gedreht, Flügel gefaltet."""
+"""Faden-Besen, Teil 17 (Version 2): Der Besen bekommt neue Tricks – Stichwort-Filter für klare Gedanken."""
 
 
 VERSUCHE_GESAMT = 0
@@ -56,6 +56,26 @@ def entferne_doppelte(eintraege):
             entfernte_duplikate.append(eintrag)
 
     return aufgeraeumt, leere_eintraege, entfernte_duplikate
+
+
+def filtere_faeden(faeden: list, suchwort: str) -> list:
+    """Filtert Fäden nach einem Stichwort (groß/klein egal). Leeres Suchwort gibt alle zurück."""
+    wort = suchwort.strip().lower()
+    if not wort:
+        return list(faeden)
+    return [f for f in faeden if wort in f.lower()]
+
+
+def lade_aufgeraeumt(dateiname: str = "aufgeraeumt.txt") -> list:
+    """Lädt zuvor gespeicherte Fäden aus einer Datei."""
+    print("kommt noch: lade_aufgeraeumt")
+    return []
+
+
+def zeige_faden_statistik(faeden: list) -> str:
+    """Erstellt eine kleine Statistik über die aufgeräumten Fäden."""
+    print("kommt noch: zeige_faden_statistik")
+    return ""
 
 
 def lade_demo_gedanken():
@@ -154,6 +174,11 @@ def _bereinige_runde(faeden: list, runden_name: str):
     for nummer, faden in enumerate(aufgeraeumt, start=1):
         print(f"{nummer}. {faden}")
 
+    suchwort = "faden"
+    gefiltert = filtere_faeden(aufgeraeumt, suchwort)
+    print(f"\nStichwort-Check '{suchwort}': {len(gefiltert)} Treffer -> {', '.join(gefiltert) if gefiltert else 'keine'}")
+    zeige_faden_statistik(aufgeraeumt)
+
     if entfernte_duplikate:
         print("\nWas der Besen weggeklickt hat (Dubletten):")
         for d in entfernte_duplikate:
@@ -182,7 +207,8 @@ def main():
     global VERSUCHE_GESAMT
     VERSUCHE_GESAMT = 0
     
-    print("Faden-Besen: Der sechzehnte kleine Besenstrich – Projekt abgeschlossen, Besen ruht sich aus!")
+    print("Faden-Besen v2: Der siebzehnte kleine Besenstrich – jetzt mit Stichwort-Filter!")
+    lade_aufgeraeumt()
     
     letzte_wahl = None
     runden_zaehler = 0
