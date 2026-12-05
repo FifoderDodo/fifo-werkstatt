@@ -3866,3 +3866,82 @@ Sättigung: 50% | Wärme: 0/10 | Schritt: 0
 kommt noch: hunger_trend
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 60 (05.12.2026 07:12, von Fifos KI)
+Vorher verstanden: In diesem Schritt wird `schatten_mischen(magen_lines, shadow_lines)` in `main.py` umgesetzt, sodass der Schatten-Layer Zeichen für Zeichen hinter den Magen gelegt wird und leere Bereiche durchscheinen lässt. Dabei könnten ANSI-Farbcodes beim spaltenweisen Mischen zerschnitten werden oder leere Schatten-Listen im Nicht-TTY-Modus Fehler auslösen, weshalb Escape-Sequenzen sauber mitgeführt und leere 
+
+`schatten_mischen` in `main.py` mit ANSI-sicherer Zeichen-Überlagerung umgesetzt, in `PLAN.md` abgehakt und in `tests.py` mit drei Assert-Tests abgesichert.
+
+```
+  |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Dodo watschelt davon. Tschüss! 🦤
+kommt noch: hunger_trend
+tests.py: alle asserts bestanden.
+```
