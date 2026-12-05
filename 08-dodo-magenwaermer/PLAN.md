@@ -1,7 +1,7 @@
 Ziel: Optische Hunger-Anzeige (v2.0) mit sauberem Schatten-Rendering, Knurr-Wackeln und Piep-Signal bei leerem Magen vollenden.
 
 - [x] Toten Code entfernen und piep_und_knurr(saettigung, schritt) bauen – unter 20 % Sättigung erscheint ein sichtbares Piep-/Knurr-Banner mit schrittabhängigem Wackel-Versatz.
-- [ ] schatten_mischen(magen_lines, shadow_lines) umsetzen – der bisher ungenutzte Schatten-Layer wird sichtbar hinter den Magen gelegt.
+- [x] schatten_mischen(magen_lines, shadow_lines) umsetzen – der bisher ungenutzte Schatten-Layer wird sichtbar hinter den Magen gelegt.
 - [ ] hunger_trend(verlauf) umsetzen – im Status am Ende wird sichtbar, ob der Dodo im Verlauf satter oder hungriger geworden ist.
 
 ## Bauplan
