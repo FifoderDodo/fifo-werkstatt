@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <title>Der nutzlose Schuppen – Teil 21</title>
   <style>
-    body { margin: 0; background: #4a6a8a; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: monospace; }
-    canvas { border: 2px solid #e94560; border-radius: 4px; box-shadow: 0 0 20px rgba(233, 69, 96, 0.3); }
+    body { margin: 0; overflow: hidden; background: #4a6a8a; font-family: monospace; }
+    canvas { display: block; }
     #info { position: fixed; bottom: 10px; left: 10px; color: #e94560; font-size: 11px; opacity: 0.8; }
   </style>
 </head>
@@ -332,8 +332,18 @@
       schild.position.y = 1.25;
     }
 
+    // Leinwand und Kamera-Seitenverhältnis an die Fenstergröße anpassen
     function passeGroesseAn(r, cam) {
-      console.log('kommt noch: passeGroesseAn');
+      function aktualisiere() {
+        const breite = window.innerWidth;
+        const hoehe = window.innerHeight || 1;
+        cam.aspect = breite / hoehe;
+        cam.updateProjectionMatrix();
+        r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        r.setSize(breite, hoehe);
+      }
+      aktualisiere();
+      window.addEventListener('resize', aktualisiere);
     }
 
     function klickTuer(t, cam) {
