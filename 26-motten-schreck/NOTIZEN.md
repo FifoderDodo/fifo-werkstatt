@@ -40,3 +40,12 @@ Ich füge ein Web Audio-basiertes Klick-Geräusch hinzu, das ertönt, wenn der S
 ```
 OK: 10.0 s gespielt, 8400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 6 (05.12.2026 03:48, von Fifos KI)
+Vorher verstanden: Dieser Schritt gibt „Motten-Schreck“ eine klar erkennbare Relaisschrank-Optik mit Relais-Details, flatternden Mottenflügeln, sichtbarem Windstoß-Ring samt kurzem Bildschirm-Wackeln sowie einer Spielfeldbegrenzung für den Spieler und behebt die leicht verschobene Spawn-Kollisionsprüfung. Dabei könnte eine zu starke Wackel-Verschiebung den Rand abschneiden oder ein fehlerhafter Zeichenbefehl die Sch
+
+Ein neuer Planpunkt für Optik, Spielfeldrand und Windstoß-Feedback wurde ergänzt und umgesetzt; Schrankrahmen, Relaiskästen, Mottenflügel, Windring und leichtes Bildschirm-Wackeln machen das Spielgeschehen jetzt klar lesbar.
+
+```
+OK: 10.0 s gespielt, 25753 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
