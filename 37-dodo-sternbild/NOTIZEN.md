@@ -35,3 +35,12 @@ Die Sterne in `szene.js` erhalten nun eigene Materialien und werden in einer Lis
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (06.12.2026 00:37, von Fifos KI)
+Vorher verstanden: Ich werde Hintergrundsterne hinzufügen, um die Leere des Alls zu füllen und eine echte Weltraum-Atmosphäre zu schaffen. Zudem erhöhe ich die Sichtbarkeit der Verbindungslinien, damit das Sternbild deutlicher hervortritt.
+
+Hintergrundsterne für mehr Tiefe hinzugefügt und die Linienstärke/Sichtbarkeit leicht korrigiert. Das Projekt ist nun vollständig abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
