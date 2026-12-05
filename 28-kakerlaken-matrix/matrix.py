@@ -30,14 +30,12 @@ def bewege_kakerlaken(matrix):
         # Mögliche Richtungen: oben, unten, links, rechts
         richtungen = [(-1, 0), (1, 0), (0, -1), (0, 1)]
         rng.shuffle(richtungen)
-        bewegt = False
         for dr, dc in richtungen:
             nr, nc = r + dr, c + dc
             # Kollisionsprüfung: Zielfeld muss im Gitter sein und genau '.' sein (keine Wände 'W' oder andere Kakerlaken 'K')
             if 0 <= nr < groesse and 0 <= nc < groesse and neu[nr][nc] == '.':
                 neu[r][c] = '.'
                 neu[nr][nc] = 'K'
-                bewegt = True
                 break
         # Wenn nicht bewegt möglich, bleibt sie stehen und kollidiert nicht
     return neu
