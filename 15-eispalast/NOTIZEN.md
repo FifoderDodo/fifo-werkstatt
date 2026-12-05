@@ -45,3 +45,12 @@ updateSnowWind mit weichem Wind-Rauschen (Interpolation zwischen zufälligen Wer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (05.12.2026 05:52, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll das Schnee-System mit weichem Zufall (Interpolation zwischen zufälligen Windwerten alle 10 Schritte) ruhig animieren, damit die Flocken sanft statt zappelig treiben. Da main.js nicht im Kontext sichtbar ist, darf sie nicht überschrieben werden; stattdessen wird ein neues Modul schnee.js angelegt und über index.html eingebunden, wobei ein transparentes Overlay-Canvas keine WebGL
+
+Ich habe schnee.js mit updateSnowWind(t) für weich interpolierte Windböen und ruhigem Schneefall angelegt, in index.html eingebunden und den Punkt in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
