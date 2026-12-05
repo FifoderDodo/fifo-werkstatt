@@ -714,3 +714,12 @@ PLAN.md mit Ziel, Aufgabenliste und Bauplan angelegt sowie in index.html die feh
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Die Szene ist komplett schwarz und leer; lediglich UI-Texte und ein schwarzer Rahmen sind sichtbar, keine 3D-Inhalte sind erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 51 (05.12.2026 06:06, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt die fehlende `luminance`-Funktion im Fragment-Shader von `index.html`, damit der Shader fehlerfrei kompiliert, und hellt gleichzeitig Himmel und Objektbeleuchtung auf, sodass alle fünf 3D-Körper kräftig und farbig sichtbar sind. Schiefgehen könnte dabei eine fehlerhafte GLSL-Syntax oder zu schwaches Umgebungslicht auf den Schattenseiten der Körper.
+
+Die Funktion `luminance(vec3 c)` wurde im Fragment-Shader von `index.html` ergänzt, die Himmelsfarben in `atmosphereColor` sowie die Objektbeleuchtung in `main()` wurden aufgehellt und der erste Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Das Hauptfenster ist vollständig schwarz und leer; nur UI-Texte am Rand sind sichtbar, aber keine 3D-Objekte oder Szene-Inhalte erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
