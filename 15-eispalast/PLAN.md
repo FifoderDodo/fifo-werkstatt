@@ -1,7 +1,7 @@
 Ziel: Ein ruhiger, leuchtender Eispalast ohne Internet-Abhängigkeiten als Zufluchtsort gegen schlechte Laune.
 
 - [x] Offline-Start & Kamera-Steuerung ohne Internet/OrbitControls reparieren – Szene lädt mit globalem THREE und lässt sich per Maus/Tasten steuern
-- [ ] Schnee-System weich animieren (weicher Zufall für Windböen) – Schneeflocken treiben ruhig statt zappelig
+- [x] Schnee-System weich animieren (weicher Zufall für Windböen) – Schneeflocken treiben ruhig statt zappelig
 - [ ] Auto-Drehung & Lichtstimmung anschließen und toten Code (aScale, ungenutzte Bloom-UI) entfernen – alle sichtbaren Regler wirken sofort
 - [ ] Leuchtendes Eis-Herz in der Palastmitte ergänzen – ein sanft pulsierender Kristallkern schwebt im Zentrum
 
