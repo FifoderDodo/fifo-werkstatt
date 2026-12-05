@@ -61,10 +61,50 @@ export function erstelleOrion(szene) {
 }
 
 export function erstelleLinien(orionGruppe) {
-  console.log("kommt noch: erstelleLinien", orionGruppe);
+  // Eine Liste, welche Sterne verbunden werden sollen (Name zu Name)
+  const verbindungen = [
+    ["Beteigeuze", "Bellatrix"], // Schultern
+    ["Beteigeuze", "Alnitak"],    // Oberkoerper links
+    ["Bellatrix", "Mintaka"],     // Oberkoerper rechts
+    ["Alnitak", "Alnilam"],       // Guertel 1-2
+    ["Alnilam", "Mintaka"],       // Guertel 2-3
+    ["Alnitak", "Saiph"],         // Bein links
+    ["Mintaka", "Rigel"],         // Bein rechts
+    ["Alnilam", "Orionnebel-Stern"] // Das Schwertgehaenge
+  ];
+
+  // Map erstellen, um die Positionen der Sterne schnell nach Namen zu finden
+  const sternPositionen = new Map();
+  orionGruppe.children.forEach(kind => {
+    if (kind.userData && kind.userData.name) {
+      // Nur die echten Sterne nehmen, nicht die Halos
+      if (kind.material && kind.material.opacity === undefined) {
+         sternPositionen.set(kind.userData.name, kind.position.clone());
+      }
+    }
+  });
+
+  const linienMaterial = new THREE.LineBasicMaterial({ 
+    color: 0x88aaff, 
+    transparent: true, 
+    opacity: 0.4 
+  });
+
+  verbindungen.forEach(([vonName, zuName]) => {
+    const vonPos = sternPositionen.get(vonName);
+    const zuPos = sternPositionen.get(zuName);
+
+    if (vonPos && zuPos) {
+      const punkte = [vonPos, zuPos];
+      const geoLinie = new THREE.BufferGeometry().setFromPoints(punkte);
+      const linie = new THREE.Line(geoLinie, linienMaterial);
+      orionGruppe.add(linie);
+    }
+  });
 }
 
 export function erstelleKuppel(szene) {
+  console.log("kommt noch: Sternen-Fokus Interaktion");
   const gruppe = new THREE.Group();
 
   // Die Beobachtungsplattform (Boden)
