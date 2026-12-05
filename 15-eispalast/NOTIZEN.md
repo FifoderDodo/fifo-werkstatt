@@ -27,3 +27,12 @@ Teil 4 fügt prozedurale Environment Map für echte Spiegelungen, UnrealBloomPas
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (05.12.2026 05:38, von Fifos KI)
+Vorher verstanden: Dieser Schritt legt PLAN.md für die Fertigstellung des Eispalasts an und repariert als ersten Punkt den Offline-Start ohne Internet-Importmap und OrbitControls durch eine eigene Steuerungsfunktion über buehne.js. Dabei könnte schiefgehen, dass eine entfernte oder umbenannte Steuerungs-Referenz in animate() einen Laufzeitfehler auslöst oder ungebaute Funktionen fehlen.
+
+PLAN.md mit Ziel, vier Arbeitsschritten und Bauplan angelegt sowie den ersten Punkt umgesetzt: Importmap und OrbitControls entfernt, `setupControls` mit `steuerung` aus `buehne.js` eingebaut und Platzhalter für die nächsten Funktionen ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
