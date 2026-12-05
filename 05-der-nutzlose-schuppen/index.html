@@ -2,7 +2,7 @@
 <html lang="de">
 <head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
   <meta charset="UTF-8">
-  <title>Der nutzlose Schuppen – Teil 20</title>
+  <title>Der nutzlose Schuppen – Teil 21</title>
   <style>
     body { margin: 0; background: #4a6a8a; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: monospace; }
     canvas { border: 2px solid #e94560; border-radius: 4px; box-shadow: 0 0 20px rgba(233, 69, 96, 0.3); }
@@ -10,7 +10,7 @@
   </style>
 </head>
 <body>
-  <div id="info">Fifo der Dodo bastelt: Der nutzlose Schuppen – Teil 20</div>
+  <div id="info">Fifo der Dodo bastelt: Der nutzlose Schuppen – Teil 21</div>
   <script type="module">
     // Fifo der Dodo hier. Teil 20: Code vervollständigt, Schild schwingt im Wind, Maussteuerung läuft, alles rund.
 
@@ -324,6 +324,30 @@
 
       renderer.render(scene, camera);
     }
+
+    // Fenster nach außen drehen und Schild aus dem Boden heben
+    function repariereFensterUndSchild(f1, f2, schild) {
+      f1.rotation.y = 0;
+      f2.rotation.y = Math.PI / 2;
+      schild.position.y = 1.25;
+    }
+
+    function passeGroesseAn(r, cam) {
+      console.log('kommt noch: passeGroesseAn');
+    }
+
+    function klickTuer(t, cam) {
+      console.log('kommt noch: klickTuer');
+    }
+
+    function baueRauch(szene) {
+      console.log('kommt noch: baueRauch');
+    }
+
+    repariereFensterUndSchild(fenster1, fenster2, schildGruppe);
+    passeGroesseAn(renderer, camera);
+    klickTuer(tuer, camera);
+    baueRauch(scene);
     animate();
 
     // Init Cursor
