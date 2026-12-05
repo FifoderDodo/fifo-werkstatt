@@ -322,6 +322,19 @@
       brett2.rotation.z = -0.2 + Math.cos(t * 0.8) * 0.015;
       brett3.rotation.z = 0.1 + Math.sin(t * 1.5) * 0.01;
 
+      // Tür wackeln, falls ausgelöst
+      const tw = window.__tuerWackel;
+      if (tw && tw.wackelZeit > 0) {
+        tw.wackelZeit -= clock.getDelta();
+        const fortschritt = 1 - tw.wackelZeit / tw.wackelDauer;
+        // Dämpfende Sinus-Welle um lokale Z-Achse (klappt wie ein Türflügel)
+        const winkel = Math.sin(fortschritt * Math.PI * 8) * tw.wackelStaerke * (1 - fortschritt);
+        tw.tuer.rotation.z = tw.originalRot.z + winkel;
+        if (tw.wackelZeit <= 0) {
+          tw.tuer.rotation.z = tw.originalRot.z;
+        }
+      }
+
       renderer.render(scene, camera);
     }
 
@@ -347,7 +360,48 @@
     }
 
     function klickTuer(t, cam) {
-      console.log('kommt noch: klickTuer');
+      // Originalrotation merken für Rücksetzung
+      const originalRot = t.rotation.clone();
+      let wackelZeit = 0;
+      let wackelDauer = 0.3; // Sekunden
+      let wackelStaerke = 0.15; // Radiant
+
+      // Raycaster für Klick-Erkennung
+      const raycaster = new THREE.Raycaster();
+      const maus = new THREE.Vector2();
+
+      function aufKlick(e) {
+        // Nur reagieren, wenn nicht gezogen wurde (kein Drag)
+        if (isDragging) return;
+
+        // Mausposition in NDC (-1 bis +1)
+        const rect = canvas.getBoundingClientRect();
+        maus.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        maus.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(maus, cam);
+        const schnitte = raycaster.intersectObject(t, false);
+
+        if (schnitte.length > 0) {
+          // Tür wurde getroffen – Wackeln starten
+          wackelZeit = wackelDauer;
+        }
+      }
+
+      canvas.addEventListener('click', aufKlick);
+
+      // Wackel-Animation in der Hauptloop mitlaufen lassen
+      // (wir haken uns in die bestehende animate-Funktion ein, indem wir
+      //  eine Referenz auf die Tür und die Wackel-Variablen nutzen)
+      // Da animate() oben schon läuft, speichern wir die Infos global
+      // damit sie dort abgefragt werden können.
+      window.__tuerWackel = {
+        tuer: t,
+        originalRot: originalRot,
+        wackelZeit: 0,
+        wackelDauer: wackelDauer,
+        wackelStaerke: wackelStaerke
+      };
     }
 
     function baueRauch(szene) {
