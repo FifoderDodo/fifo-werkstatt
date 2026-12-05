@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Grosse Wagen im Winterschlaf
+2026-12-05
+
+![Der Grosse Wagen im Winterschlaf](20261205-030537.svg)
+
 ### Fluechtiger Kakerlaken-Glanz
 2026-12-05
 
