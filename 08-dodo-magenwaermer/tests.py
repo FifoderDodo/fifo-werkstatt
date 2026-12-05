@@ -1,4 +1,4 @@
-from main import piep_und_knurr, satte_pruefung, draw_bar, schatten_mischen
+from main import piep_und_knurr, satte_pruefung, draw_bar, schatten_mischen, hunger_trend
 
 # Tests für piep_und_knurr
 assert piep_und_knurr(50, 0) == ""
@@ -16,5 +16,10 @@ assert schatten_mischen(["  A  "], ["..B.."]) == ["..A.."]
 assert schatten_mischen(["\033[32m  |  |\033[0m"], ["\033[2m  (~~)\033[0m"]) == [
     "\033[2m  \033[0m\033[32m|\033[0m\033[2m~~\033[0m\033[32m|\033[0m"
 ]
+
+# Tests für hunger_trend
+assert "Satter" in hunger_trend([50, 70])
+assert "Hungriger" in hunger_trend([60, 40])
+assert "unverändert" in hunger_trend([50, 50])
 
 print("tests ok")
