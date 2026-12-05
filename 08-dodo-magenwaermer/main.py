@@ -251,9 +251,54 @@ def draw_magen(saettigung: int, waerme: int, schritt: int) -> list:
 
 
 def schatten_mischen(magen_lines: list, shadow_lines: list) -> list:
-    """Platzhalter: Mischt den Schatten-Layer hinter die Magen-Zeilen."""
-    print("kommt noch: schatten_mischen")
-    return magen_lines
+    """Mischt den Schatten-Layer sichtbar hinter die Magen-Zeilen."""
+    if not shadow_lines:
+        return list(magen_lines)
+
+    def parse_zeile(zeile: str) -> list:
+        """Zerlegt eine Zeile in (sichtbares_zeichen, aktueller_ansi_stil)."""
+        zellen = []
+        stil = ""
+        i = 0
+        n = len(zeile)
+        while i < n:
+            if zeile[i] == "\033" and i + 1 < n and zeile[i + 1] == "[":
+                ende = zeile.find("m", i + 2)
+                if ende != -1:
+                    seq = zeile[i : ende + 1]
+                    stil = "" if seq == "\033[0m" else stil + seq
+                    i = ende + 1
+                    continue
+            zellen.append((zeile[i], stil))
+            i += 1
+        return zellen
+
+    ergebnis = []
+    gesamt = max(len(magen_lines), len(shadow_lines))
+    for idx in range(gesamt):
+        m_zellen = parse_zeile(magen_lines[idx]) if idx < len(magen_lines) else []
+        s_zellen = parse_zeile(shadow_lines[idx]) if idx < len(shadow_lines) else []
+        breite = max(len(m_zellen), len(s_zellen))
+        teile = []
+        akt_stil = ""
+        for col in range(breite):
+            m_ch, m_st = m_zellen[col] if col < len(m_zellen) else (" ", "")
+            s_ch, s_st = s_zellen[col] if col < len(s_zellen) else (" ", "")
+            if m_ch != " ":
+                ch, st = m_ch, m_st
+            else:
+                ch, st = s_ch, s_st
+            if st != akt_stil:
+                if akt_stil:
+                    teile.append("\033[0m")
+                if st:
+                    teile.append(st)
+                akt_stil = st
+            teile.append(ch)
+        if akt_stil:
+            teile.append("\033[0m")
+        ergebnis.append("".join(teile))
+    return ergebnis
 
 
 def piep_und_knurr(saettigung: int, schritt: int) -> str:
