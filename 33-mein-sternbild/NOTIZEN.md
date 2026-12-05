@@ -35,3 +35,12 @@ Ich habe `starteFunkeln(sterne)` in `sternbild.js` mit einer Leertasten-Steuerun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (05.12.2026 02:41, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den scharfen weißen Streifen am unteren Bildrand, indem das Canvas als Blockelement dargestellt und der Seitenhintergrund dunkelblau-schwarz gesetzt wird, und trägt den behobenen Punkt oben in PLAN.md ein. Dabei darf die Vollbild-Darstellung mit `overflow: hidden` und die laufende Three.js-Szene nicht beeinträchtigt werden.
+
+Ich habe in `index.html` `canvas{display:block}` sowie den dunklen Hintergrund `#020308` für `html,body` ergänzt, damit am unteren Bildrand kein weißer Streifen mehr erscheint, und den behobenen Punkt in `PLAN.md` eingetragen; damit ist das Projekt fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
