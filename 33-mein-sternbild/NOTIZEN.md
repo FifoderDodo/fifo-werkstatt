@@ -26,3 +26,12 @@ Ich habe `verbindeSterne(szene, sterne)` in `sternbild.js` umgesetzt, sodass leu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (05.12.2026 02:34, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt `starteFunkeln(sterne)` in `sternbild.js` um, sodass das Sternbild beim Drücken der Leertaste über eine kurze `requestAnimationFrame`-Animation größer pulsiert und heller leuchtet. Dabei könnte schiefgehen, dass mehrfaches schnelles Drücken der Leertaste parallele Animationsschleifen stapelt oder die Grundhelligkeit überschreibt, weshalb laufende Frames abgebrochen und die Aus
+
+Ich habe `starteFunkeln(sterne)` in `sternbild.js` mit einer Leertasten-Steuerung samt Puls- und Leuchtanimation umgesetzt und den vierten Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
