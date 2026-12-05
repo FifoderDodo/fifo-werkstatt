@@ -1,0 +1,27 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden;background:#0a0c1e}</style><body><script type="module">
+import { buehne, steuerung, boden } from "./buehne.js";
+import { erstelleSchrott, sammleSchrott } from "./schrott.js";
+import { erzeugeStern } from "./sternbild.js";
+
+const { szene, kamera, renderer, los } = buehne(0x101030);
+kamera.position.set(12, 10, 12);
+const licht = new THREE.AmbientLight(0xffffff, 2.5);
+szene.add(licht);
+const richtungsLicht = new THREE.DirectionalLight(0xffffff, 2);
+richtungsLicht.position.set(5, 10, 5);
+szene.add(richtungsLicht);
+steuerung(kamera, renderer);
+boden(szene, 20, 0x203020);
+
+const schrottTeile = erstelleSchrott(szene, 47);
+sammleSchrott(schrottTeile, 0);
+erzeugeStern(szene, null);
+
+los((t) => {
+  schrottTeile.forEach((teil) => {
+    teil.rotation.x += 0.01;
+    teil.rotation.y += 0.015;
+    teil.position.y = teil.userData.urY + Math.sin(t * teil.userData.tempo) * 0.08;
+  });
+});
+</script></body>
