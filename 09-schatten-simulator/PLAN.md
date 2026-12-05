@@ -2,7 +2,7 @@ Ziel: Dreidimensionale Tiefe und echten Schattenwurf für flache digitale Bilder
 
 - [x] Raymarch-Shader-Fehler in index.html beheben und Fenstergröße dynamisch anpassen (groesseAnpassen) – woran man sieht, dass er klappt: Keine GLSL-Compilerfehler in der Konsole, die Szene füllt die Breite des Fensters und passt sich beim Vergrößern oder Verkleinern an.
 - [x] Demo-Szenenwechsel entprellen und Licht-Schatten-Kontrast verfeinern (wechselSzene) – woran man sieht, dass er klappt: Im Demo-Modus wechselt die Szene nur alle 10 Sekunden einmal statt mehrfach pro Sekunde.
-- [ ] ASCII-Vorschau korrekt aus dem gesamten Canvas-Bereich herunterskalieren (renderASCII) – woran man sieht, dass er klappt: Das ASCII-Bild zeigt die komplette 3D-Szene aufrecht statt nur die untere linke Ecke auf dem Kopf.
+- [x] ASCII-Vorschau korrekt aus dem gesamten Canvas-Bereich herunterskalieren (renderASCII) – woran man sieht, dass er klappt: Das ASCII-Bild zeigt die komplette 3D-Szene aufrecht statt nur die untere linke Ecke auf dem Kopf.
 - [ ] Kamera-Steuerung mit Maus/Touch und Tasten ergänzen (kameraSteuerung) – woran man sieht, dass er klappt: Ziehen auf der Bühne dreht die Kamera um die Szene und Pfeiltasten verschieben den Blickpunkt.
 
 ## Bauplan
