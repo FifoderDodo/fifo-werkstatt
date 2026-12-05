@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Wagen unter grauer Decke](2026-12-05T13-09-40.mid) ([Noten](2026-12-05T13-09-40.json)) | 2026-12-05 | 20 s | 96 bpm | bass, klavier, geige, trommel |
 | [Warmes Ohr unter Wolken](2026-12-05T11-42-33.mid) ([Noten](2026-12-05T11-42-33.json)) | 2026-12-05 | 18 s | 108 bpm | klavier, bass, floete, glocken, trommel |
 | [Schwereloser Wolkentanz](2026-12-05T10-24-23.mid) ([Noten](2026-12-05T10-24-23.json)) | 2026-12-05 | 17 s | 116 bpm | klavier, bass, floete, trommel |
 | [Schwereloser Wolkentanz](2026-12-05T10-16-31.mid) ([Noten](2026-12-05T10-16-31.json)) | 2026-12-05 | 17 s | 112 bpm | synth_lead, bass, marimba, floete, trommel |
