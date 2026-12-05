@@ -26,3 +26,12 @@ Lichtintensität und Hintergrundkontrast wurden verstärkt, die Fragmente vergr�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (05.12.2026 12:09)
+Vorher verstanden: In diesem Schritt implementieren wir das Einsammeln der Schrott-Fragmente per Raycasting, sodass sie beim Anklicken aus der 3D-Szene entfernt werden. Schiefgehen könnte, dass Mauskoordinaten falsch normiert werden oder Versuche unternommen werden, gelöschte Objekte weiter zu animieren.
+
+`sammleSchrott` in `schrott.js` wurde ausgebaut und entfernt das gewählte Objekt aus Szene und Liste. In `index.html` registriert ein Raycaster Klicks auf die Schrott-Fragmente. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
