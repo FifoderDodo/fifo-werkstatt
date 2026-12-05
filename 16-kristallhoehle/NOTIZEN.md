@@ -38,3 +38,12 @@ In `index.html` wurden der provisorische Boden und die einzelne Rückwand entfer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (05.12.2026 05:31, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `baueFunkelPartikel(szene)`, um winzige, farbig schimmernde Eis- und Mineralpartikel als `THREE.Points` in der Höhlenluft zu verteilen und in der Animationsschleife sanft funkeln zu lassen. Dabei könnten Partikel zu groß, zu dunkel oder durch fehlende Transparenz bzw. Tiefenpuffer-Schreiben als störende eckige Punkte vor den Kristallen erscheinen, weshalb `AdditiveBlen
+
+`baueFunkelPartikel(szene)` in `index.html` mit `THREE.BufferGeometry`, Vertex-Farben und `THREE.PointsMaterial` umgesetzt sowie eine sanfte Drehung und Deckkraft-Modulation ergänzt; den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
