@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kiesel-Parade](2026-12-05T14-48-27.mid) ([Noten](2026-12-05T14-48-27.json)) | 2026-12-05 | 19 s | 100 bpm | cello, marimba, harfe, floete |
 | [Schrott-Sterne über der Stadt](2026-12-05T13-21-10.mid) ([Noten](2026-12-05T13-21-10.json)) | 2026-12-05 | 23 s | 84 bpm | synth_flaeche, bass, klavier, glocken |
 | [Wagen unter grauer Decke](2026-12-05T13-09-40.mid) ([Noten](2026-12-05T13-09-40.json)) | 2026-12-05 | 20 s | 96 bpm | bass, klavier, geige, trommel |
 | [Warmes Ohr unter Wolken](2026-12-05T11-42-33.mid) ([Noten](2026-12-05T11-42-33.json)) | 2026-12-05 | 18 s | 108 bpm | klavier, bass, floete, glocken, trommel |
