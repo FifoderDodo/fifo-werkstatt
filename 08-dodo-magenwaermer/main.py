@@ -1,7 +1,6 @@
 import random
 import time
 import sys
-import math
 
 USE_ANSI = sys.stdout.isatty()
 MAX_EINGABEN = 20
@@ -166,7 +165,6 @@ def draw_shadow_layer(wert: int, schritt: int, offset_x: int = 2, offset_y: int 
     shadow_color = "\033[38;2;85;85;110m"
     reset = "\033[0m"
     shadow_char = "░"
-    shadow_char_dark = "▓"
     
     def welle(row: int) -> str:
         chars = ["~", "-", "_"]
@@ -200,12 +198,6 @@ def draw_magen(saettigung: int, waerme: int, schritt: int) -> list:
     # Feder-Indikator
     feder = draw_feder(saettigung, schritt)
     
-    # Dampf über dem Magen (abhängig von Wärme)
-    dampf = ""
-    if waerme > 0:
-        dampf_chars = ["~", "∼", "∿", "≈"]
-        dampf = ""  # wird in der Zeile eingefügt
-    
     # Haupt-Magen zeilenweise bauen
     # Zeile 0: Header mit Feder
     if USE_ANSI:
@@ -228,7 +220,7 @@ def draw_magen(saettigung: int, waerme: int, schritt: int) -> list:
         lines.append(f"  |{dampf_str}|")
     
     # Zeilen 2-4: Magenkörper mit Füllstand
-    fuell_hoehe = max(1, int((saettigung / 100) * 3))
+    fuell_hoehe = 0 if saettigung <= 0 else max(1, int((saettigung / 100) * 3))
     for row in range(3):
         if USE_ANSI:
             farbe = interpolate_color(saettigung / 100.0)
@@ -255,10 +247,30 @@ def draw_magen(saettigung: int, waerme: int, schritt: int) -> list:
     else:
         lines.append(f"  \_____/")
     
-    # Jetzt Schatten und Haupt-Magen kombinieren (Schatten versetzt hinter Haupt)
-    # Wir geben nur die Haupt-Magen-Zeilen zurück, Schatten wird separat gerendert
-    # oder hier zusammengefügt. Für einfaches Rendering: nur Haupt-Magen.
-    return lines
+    return schatten_mischen(lines, shadow_lines)
+
+
+def schatten_mischen(magen_lines: list, shadow_lines: list) -> list:
+    """Platzhalter: Mischt den Schatten-Layer hinter die Magen-Zeilen."""
+    print("kommt noch: schatten_mischen")
+    return magen_lines
+
+
+def piep_und_knurr(saettigung: int, schritt: int) -> str:
+    """Erzeugt bei Hunger (<20 %) eine wackelnde Piep- und Knurr-Warnung."""
+    if not satte_pruefung(saettigung):
+        return ""
+    versatz = (2 - (schritt % 3)) if saettigung < 10 else (schritt % 2)
+    einzug = " " * versatz
+    if USE_ANSI:
+        return f"{einzug}\033[91m⚠ [PIEP!] Magen knurrt laut!\033[0m"
+    return f"{einzug}!! [PIEP!] Magen knurrt laut!"
+
+
+def hunger_trend(verlauf: list) -> str:
+    """Platzhalter: Fasst den Sättigungs-Verlauf als kurzen Trend-Text zusammen."""
+    print("kommt noch: hunger_trend")
+    return ""
 
 
 def main() -> None:
@@ -267,8 +279,9 @@ def main() -> None:
     waerme = 0
     schritt = 0
     eingaben = 0
+    verlauf = [saettigung]
     
-    print("🦤 Dodo-Magenwärmer v1.0 — Schritt 58/58")
+    print("🦤 Dodo-Magenwärmer v2.0 — Schritt 59/61")
     print("Dein Dodo-Magen knurrt. Füttere ihn, bevor er piept!")
     print("Befehle: [f]ressen  [w]asser  [Enter]warten  [q]uit\n")
     
@@ -289,11 +302,9 @@ def main() -> None:
         print(f"Sättigung: {saettigung}% | Wärme: {waerme}/10 | Schritt: {schritt}")
         
         # Warnung bei niedriger Sättigung
-        if satte_pruefung(saettigung):
-            if USE_ANSI:
-                print("\033[91m⚠ Magen knurrt laut!\033[0m")
-            else:
-                print("!! Magen knurrt laut!")
+        knurr_text = piep_und_knurr(saettigung, schritt)
+        if knurr_text:
+            print(knurr_text)
         
         print("[f]ressen [w]asser [Enter]warten [q]uit")
         
@@ -328,10 +339,15 @@ def main() -> None:
             print("Unbekannte Eingabe, bitte f, w, <Enter> oder q.")
             continue
         
-        # Nach jeder Aktion: Schritt erhöhen, Pause
+        # Nach jeder Aktion: Verlauf merken, Schritt erhöhen, Pause
+        verlauf.append(saettigung)
         schritt += 1
         eingaben += 1
         pause(0.3)
+    
+    trend_text = hunger_trend(verlauf)
+    if trend_text:
+        print(trend_text)
     
     # Ende nach MAX_EINGABEN
     if eingaben >= MAX_EINGABEN:
