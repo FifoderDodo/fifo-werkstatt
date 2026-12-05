@@ -2598,3 +2598,12 @@ Fragment-Shader abgeschlossen (fehlendes gl_FragColor und schließende Klammern)
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 70 (05.12.2026 06:21, von Fifos KI)
+Vorher verstanden: Ich lege zuerst den Projektplan in PLAN.md an und behebe in index.html die Klammer- und Schleifenfehler im Raymarch-Fragment-Shader, während ich die Funktion groesseAnpassen() für eine dynamische Fenstergröße einbaue und die übrigen geplanten Funktionen als Platzhalter anlege. Dabei kann schiefgehen, dass eine nicht konstante Schleifengrenze im GLSL-Shader oder eine falsche Klammerung den WebGL-Co
+
+PLAN.md mit Ziel, Aufgabenliste und Bauplan erstellt sowie in index.html den GLSL-Raymarch-Shader repariert, groesseAnpassen() implementiert und Platzhalter für wechselSzene() und kameraSteuerung() ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
