@@ -6,3 +6,4 @@
 - [x] Schild-Status: Unsichtbarkeit, Energie, Effektivität pro Runde anzeigen
 - [x] Rundenzusammenfassung: gefangene Kakerlaken, Köderstand, Schildzustand
 - [x] Speichern/Laden: Spielstand in JSON, sauberer Neustart
+- [x] Fehlerbehebung & Feinschliff: Menü ohne Eingabe, toten Code entfernen, Speicherlogik auslagern
