@@ -2,7 +2,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 
 - [x] Nachthimmel-Kugel und Basis aufbauen – man sieht eine blaue Gitter-Himmelskugel mit leuchtendem Äquatorring und Polarstern über dunklem Boden.
 - [x] Funkelnde Hintergrundsterne in der Kugel verteilen – viele helle Sternpunkte leuchten rundherum auf der Innenseite der Himmelskugel.
-- [ ] Echte Sternbilder als leuchtende Linien zeichnen – markante Sternbilder wie Orion und Großer Bär erscheinen mit Sternen und Verbindungslinien.
+- [x] Echte Sternbilder als leuchtende Linien zeichnen – markante Sternbilder wie Orion und Großer Bär erscheinen mit Sternen und Verbindungslinien.
 - [ ] Himmelsdrehung und Leertaste zum Pausieren einbauen – der Sternenhimmel wandert sanft weiter und hält per Leertaste an.
 
 ## Bauplan
