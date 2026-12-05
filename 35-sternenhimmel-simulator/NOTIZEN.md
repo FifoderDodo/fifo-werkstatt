@@ -8,3 +8,12 @@ PLAN.md mit Ziel, 4 Schritten und Bauplan angelegt, `himmel.js` mit `baueHimmelk
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 2 (06.12.2026 00:44, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll die Funktion streueSterne in himmel.js umsetzen, damit 80 helle Hintergrundsterne gleichmäßig auf der Innenseite der Himmelskugel verteilt leuchten. Dabei könnte schiefgehen, dass die Sterne sich an den Polen ballen, außerhalb der Kugel landen oder als winzige Punkte im Browser kaum sichtbar sind.
+
+Ich habe `streueSterne(gruppe, anzahl)` in `himmel.js` mit kleinen leuchtenden Sternkugeln auf der Innenseite der Himmelskugel umgesetzt und den zweiten Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
