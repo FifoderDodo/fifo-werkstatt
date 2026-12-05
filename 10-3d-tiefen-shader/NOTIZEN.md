@@ -705,3 +705,12 @@ Part 49 fertiggestellt: Farbliche Nuancen und sanfter Mondschein verfeinert (Mon
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Der Bildschirm ist fast vollständig schwarz, lediglich Text ist am unteren Rand sichtbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 50 (05.12.2026 05:59, von Fifos KI)
+Vorher verstanden: In diesem Schritt erstelle ich zuerst den Projektplan in PLAN.md und behebe danach den schwarzen Bildschirm in index.html, indem ich die im Fragment-Shader fehlende Funktion luminance(c) ergänze sowie Himmel und Beleuchtung für kräftigere Farben aufhelle. Dabei könnte schiefgehen, dass ein Tippfehler im GLSL-Code den Shader weiterhin am Kompilieren hindert oder der Bauplan nicht exakt zu den vorha
+
+PLAN.md mit Ziel, Aufgabenliste und Bauplan angelegt sowie in index.html die fehlende GLSL-Funktion luminance(c) ergänzt, Himmel und Licht aufgehellt und einen Platzhalter für resetCamera() eingebaut. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Die Szene ist komplett schwarz und leer; lediglich UI-Texte und ein schwarzer Rahmen sind sichtbar, keine 3D-Inhalte sind erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
