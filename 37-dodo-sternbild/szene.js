@@ -10,9 +10,23 @@ export function erzeugeWeltraum(szene) {
 }
 
 function platziereSterne(szene) {
-    const geo = new THREE.SphereGeometry(0.2);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const punkte = [[0, 2, 0], [-1, 1, 0], [1, 1, 0], [-0.5, -1, 0], [0.5, -1, 0]];
+    const geo = new THREE.SphereGeometry(0.2, 16, 16);
+    const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffdf80,
+        emissiveIntensity: 1.5
+    });
+    // Feste 3D-Koordinaten für die Dodo-Silhouette: Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, Füße
+    const punkte = [
+        [-2.2, 1.9, 0.3],
+        [-1.3, 2.1, 0.1],
+        [-0.8, 1.0, -0.2],
+        [0.4, 1.2, 0.2],
+        [1.8, 1.6, -0.3],
+        [0.1, -0.2, 0.1],
+        [-0.5, -1.3, 0.3],
+        [0.7, -1.3, -0.2]
+    ];
     punkte.forEach(p => {
         const stern = new THREE.Mesh(geo, mat);
         stern.position.set(...p);
@@ -21,5 +35,5 @@ function platziereSterne(szene) {
 }
 
 function verbindeSterne(szene) {
-    // Linien werden im nächsten Schritt hinzugefügt
+    console.log("kommt noch: verbindeSterne");
 }
