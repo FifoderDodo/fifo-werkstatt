@@ -86,5 +86,47 @@ export function verbindeSterne(szene, sterne) {
 }
 
 export function starteFunkeln(sterne) {
-  console.log("kommt noch: starteFunkeln");
+  // Beim Drücken der Leertaste pulsiert jeder Stern kurz und leuchtet heller
+  if (!sterne || sterne.length === 0) return;
+
+  for (const stern of sterne) {
+    if (stern.material && stern.userData.grundLeuchten === undefined) {
+      stern.userData.grundLeuchten = stern.material.emissiveIntensity;
+    }
+  }
+
+  let animationsId = null;
+
+  window.addEventListener("keydown", (ereignis) => {
+    if (ereignis.code !== "Space" && ereignis.key !== " ") return;
+    ereignis.preventDefault();
+    if (ereignis.repeat) return;
+
+    if (animationsId !== null) {
+      cancelAnimationFrame(animationsId);
+    }
+
+    const startZeit = performance.now();
+    const dauer = 700;
+
+    function schritt(jetzt) {
+      const fortschritt = Math.min((jetzt - startZeit) / dauer, 1);
+      const puls = Math.sin(fortschritt * Math.PI);
+
+      for (const stern of sterne) {
+        stern.scale.setScalar(1 + 0.45 * puls);
+        if (stern.material) {
+          stern.material.emissiveIntensity = stern.userData.grundLeuchten + 1.8 * puls;
+        }
+      }
+
+      if (fortschritt < 1) {
+        animationsId = requestAnimationFrame(schritt);
+      } else {
+        animationsId = null;
+      }
+    }
+
+    animationsId = requestAnimationFrame(schritt);
+  });
 }
