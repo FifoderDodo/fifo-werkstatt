@@ -4,7 +4,7 @@ Eine frostige unterirdische Höhle mit funkelnden Mineralien
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: fertig
+Stand: in Arbeit, Teil 4 von etwa 6
 
 ## Ausprobieren
 
