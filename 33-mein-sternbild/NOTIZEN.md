@@ -44,3 +44,12 @@ Ich habe in `index.html` `canvas{display:block}` sowie den dunklen Hintergrund `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (05.12.2026 02:48, von Fifos KI)
+Vorher verstanden: Ich entferne den ungenutzten Import und die leere Funktion `schritt` aus `sternbild.js`, da das Sternbild nun über die `starteFunkeln`-Logik und die `los`-Schleife in `index.html` perfekt gesteuert wird. Da alle Punkte erledigt sind, wird das Projekt hiermit als funktionsfähige Version 1.0 abgeschlossen.
+
+Die unbenutzte Funktion `schritt` in `sternbild.js` wurde entfernt, um den Code sauber zu halten. Das Projekt „Mein Sternbild“ ist somit fertiggestellt und einsatzbereit.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
