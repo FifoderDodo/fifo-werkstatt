@@ -4,7 +4,7 @@ Ein kleines Konsolenprogramm zur Simulation einer elektronischen Barriere
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 8 von etwa 10
+Stand: in Arbeit, Teil 9 von etwa 10
 
 ## Ausprobieren
 
@@ -71,7 +71,7 @@ Wähle Option (z. B. 1):
 Runden gesamt: 1
 Erfolge:       1
 Fehlschläge:   0
-Ø Distanz (Erfolge): 2.79 m
+Ø Distanz (Erfolge): 2.98 m
 Tschüss! Barriere wird deaktiviert. 👋
 ```
 
