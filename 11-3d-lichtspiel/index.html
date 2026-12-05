@@ -267,12 +267,41 @@ function fixConeOrientation() {
 }
 
 function createFallingLeaves(count) {
-  console.log("kommt noch: createFallingLeaves", count);
-  return new THREE.Group();
+  const group = new THREE.Group();
+  const leafGeom = new THREE.BoxGeometry(0.34, 0.03, 0.22);
+  for (let i = 0; i < count; i++) {
+    const inSpot1 = i % 2 === 0;
+    const centerX = inSpot1 ? 2.5 : -3.0;
+    const centerZ = inSpot1 ? 4.5 : -3.5;
+    const leaf = new THREE.Mesh(leafGeom, matLeaf[i % matLeaf.length]);
+    leaf.castShadow = true;
+    leaf.userData = {
+      baseX: centerX + (Math.random() - 0.5) * 9.0,
+      baseZ: centerZ + (Math.random() - 0.5) * 9.0,
+      offsetY: Math.random() * 15.0,
+      fallSpeed: 0.7 + Math.random() * 0.6,
+      swayAmp: 0.6 + Math.random() * 0.8,
+      swayFreq: 0.8 + Math.random() * 0.7,
+      phase: Math.random() * Math.PI * 2,
+      rotSpeedX: 0.8 + Math.random() * 1.2,
+      rotSpeedY: 0.6 + Math.random() * 1.0
+    };
+    group.add(leaf);
+  }
+  return group;
 }
 
 function animateLeaves(leaves, time) {
-  if (time < 0.05) console.log("kommt noch: animateLeaves", leaves.children.length);
+  const span = 15.0;
+  leaves.children.forEach(leaf => {
+    const d = leaf.userData;
+    leaf.position.y = 15.5 - ((d.offsetY + time * d.fallSpeed) % span);
+    leaf.position.x = d.baseX + Math.sin(time * d.swayFreq + d.phase) * d.swayAmp;
+    leaf.position.z = d.baseZ + Math.cos(time * d.swayFreq * 0.8 + d.phase) * d.swayAmp * 0.7;
+    leaf.rotation.x = time * d.rotSpeedX + d.phase;
+    leaf.rotation.y = time * d.rotSpeedY + d.phase;
+    leaf.rotation.z = Math.sin(time * d.swayFreq + d.phase) * 0.5;
+  });
 }
 
 function handleResize() {
