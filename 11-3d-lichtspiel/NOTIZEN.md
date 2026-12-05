@@ -3088,3 +3088,12 @@ Ich habe `fixConeOrientation()` in `index.html` implementiert, die Kegel-Skalier
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 108 (05.12.2026 06:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `createFallingLeaves(count)` und `animateLeaves(leaves, time)` in `index.html`, damit kleine herbstfarbene Blätter erzeugt werden und sanft schaukelnd durch die beiden Lichtkegel zu Boden sinken. Dabei könnte schiefgehen, dass Blätter außerhalb der Lichtkegel spawnen oder bei hoher Framerate ungleichmäßig fallen, weshalb die Positionen gezielt um die Lichtkegelachsen v
+
+Ich habe `createFallingLeaves(count)` und `animateLeaves(leaves, time)` in `index.html` umgesetzt, sodass 24 farbige Herbstblätter durch die Lichtkegel taumeln, und den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
