@@ -159,6 +159,7 @@ def pruefe_fänge(welt):
             if koeder["ladungen"] <= 0:
                 koeder["aktiv"] = False
                 print(f"  ⚠ Köder leer! ({koeder['x']},{koeder['y']})")
+                break
     return gefangen
 
 
