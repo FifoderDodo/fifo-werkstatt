@@ -2,7 +2,7 @@ Ziel: Räumliche Tiefe und stimmungsvolle Lichtkegel im herbstlichen Park erzeug
 
 - [x] Kamera-Höhe in updateCamera stabilisieren – Kamera bleibt im Park statt nach oben wegzufliegen, Pfeiltasten und Leertaste steuern sauber
 - [x] Lichtkegel-Ausrichtung und Shader-Uniforms korrigieren – Kegel zeigen exakt in Spotlight-Richtung, ungenutzte Uniforms entfernt
-- [ ] Schwebende Herbstblätter im Lichtkegel ergänzen – kleine farbige Blätter sinken sanft durch die Lichtkegel und verstärken die räumliche Tiefe
+- [x] Schwebende Herbstblätter im Lichtkegel ergänzen – kleine farbige Blätter sinken sanft durch die Lichtkegel und verstärken die räumliche Tiefe
 - [ ] Fenstergröße dynamisch anpassen – Canvas füllt das Browserfenster aus und reagiert auf Größenänderungen
 
 ## Bauplan
