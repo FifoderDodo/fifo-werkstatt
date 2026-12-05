@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenwirbel über der Wildwiese
+2026-12-05
+
+![Sternenwirbel über der Wildwiese](20261205-094520.svg)
+
 ### Serie Sternbild: Der Frostige Wagen bei Nacht
 2026-12-05
 
