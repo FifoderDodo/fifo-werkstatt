@@ -2,9 +2,10 @@ Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Ste
 - [x] Weltraum-Umgebung mit dunklem Hintergrund und Kamera-Steuerung aufsetzen.
 - [x] Sterne an festen Koordinaten als leuchtende Kugeln im Raum verteilen.
 - [x] Linien zwischen den Sternen ziehen, um die Dodo-Form zu bilden.
-- [ ] Ein sanftes Funkeln der Sterne durch Animation hinzufügen.
+- [x] Ein sanftes Funkeln der Sterne durch Animation hinzufügen.
 
 ## Bauplan
 szene.js: erzeugeWeltraum(szene) -> void, gerufen von index.html
 szene.js: platziereSterne(szene) -> void, gerufen von erzeugeWeltraum
 szene.js: verbindeSterne(szene) -> void, gerufen von erzeugeWeltraum
+szene.js: funkleSterne() -> void, gerufen von index.html
