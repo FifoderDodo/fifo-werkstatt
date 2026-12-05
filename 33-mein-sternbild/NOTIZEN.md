@@ -8,3 +8,12 @@ Ich habe PLAN.md mit Ziel, Checkliste und Bauplan erstellt, `sternbild.js` mit `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 2 (05.12.2026 02:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt baut in `sternbild.js` die Funktion `baueSternbild(szene)`, die fünf verschieden hohe, leuchtende Sterne als klares 3D-Muster über dem Boden platziert und als Array zurückgibt, und hakt den Punkt in `PLAN.md` ab. Dabei könnten Sterne außerhalb des Kamerablickfelds landen, mit dem Leitstern zusammenstoßen oder bei fehlender Leuchtkraft im dunklen Nachthimmel kaum sichtbar sein.
+
+Ich habe `baueSternbild(szene)` in `sternbild.js` mit fünf leuchtenden 3D-Sternen in unterschiedlichen Höhen umgesetzt und den zweiten Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
