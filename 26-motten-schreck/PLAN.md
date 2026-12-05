@@ -5,6 +5,7 @@
 - [x] Spieler verscheucht Motten mit Leertaste (Windstoß) – Motten fliegen weg vom Spieler
 - [x] Punkte für verscheuchte Motten, neue Motten spawnen – Zähler oben links steigt
 - [x] Ratter-Sound über Web Audio bei Kollision – hörbares Klicken beim Anstoßen
+- [x] Relaisschrank-Optik, Mottenflügel, Spielfeldrand und Windstoß-Feedback – Schrank und Motten erkennbar, Spieler bleibt im Feld
 
 ## Bauplan
 index.html: update(dt) -> void, zeichnen() -> void, Hauptschleife über spielschleife()
