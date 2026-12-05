@@ -4,7 +4,7 @@ Eine digitale 3D-Sternenwarte, in der man die Konstellationen des Winterhimmels 
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 5
+Stand: in Arbeit, Teil 2 von etwa 5
 
 ## Ausprobieren
 
