@@ -140,15 +140,21 @@ function kameraSteuerung(){
 }
 kameraSteuerung();
 
+let _asciiBuf=null;
+// Liest den gesamten WebGL-Canvas aus, skaliert ihn herunter und dreht die Y-Achse aufrecht
 function renderASCII(){
   const ctx=renderer.getContext();
-  const pixels=new Uint8Array(ASC_W*ASC_H*4);
-  ctx.readPixels(0,0,ASC_W,ASC_H,ctx.RGBA,ctx.UNSIGNED_BYTE,pixels);
+  const bw=ctx.drawingBufferWidth, bh=ctx.drawingBufferHeight;
+  if(bw<=0||bh<=0)return;
+  if(!_asciiBuf||_asciiBuf.length!==bw*bh*4)_asciiBuf=new Uint8Array(bw*bh*4);
+  ctx.readPixels(0,0,bw,bh,ctx.RGBA,ctx.UNSIGNED_BYTE,_asciiBuf);
   let str='';
   for(let y=0;y<ASC_H;y++){
+    const sy=Math.min(bh-1,Math.floor((ASC_H-1-y+0.5)*bh/ASC_H));
     for(let x=0;x<ASC_W;x++){
-      const i=(y*ASC_W+x)*4;
-      const lum=(pixels[i]*0.299+pixels[i+1]*0.587+pixels[i+2]*0.114)/255;
+      const sx=Math.min(bw-1,Math.floor((x+0.5)*bw/ASC_W));
+      const i=(sy*bw+sx)*4;
+      const lum=(_asciiBuf[i]*0.299+_asciiBuf[i+1]*0.587+_asciiBuf[i+2]*0.114)/255;
       const idx=Math.floor(lum*(ramp.length-1));
       str+=ramp[idx];
     }
