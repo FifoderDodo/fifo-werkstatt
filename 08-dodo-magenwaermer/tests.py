@@ -1,4 +1,4 @@
-from main import piep_und_knurr, satte_pruefung, draw_bar
+from main import piep_und_knurr, satte_pruefung, draw_bar, schatten_mischen
 
 # Tests für piep_und_knurr
 assert piep_und_knurr(50, 0) == ""
@@ -9,5 +9,12 @@ assert "Magen knurrt" in piep_und_knurr(19, 1)
 assert satte_pruefung(19) is True
 assert satte_pruefung(20) is False
 assert "50%" in draw_bar(50)
+
+# Tests für schatten_mischen
+assert schatten_mischen(["  A  "], []) == ["  A  "]
+assert schatten_mischen(["  A  "], ["..B.."]) == ["..A.."]
+assert schatten_mischen(["\033[32m  |  |\033[0m"], ["\033[2m  (~~)\033[0m"]) == [
+    "\033[2m  \033[0m\033[32m|\033[0m\033[2m~~\033[0m\033[32m|\033[0m"
+]
 
 print("tests ok")
