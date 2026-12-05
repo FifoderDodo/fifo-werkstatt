@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Große Wagen im Morgenlicht
+2026-12-05
+
+![Der Große Wagen im Morgenlicht](20261205-111237.svg)
+
 ### Goldenes Sternen-Diamanten-Wunder
 2026-12-05
 
