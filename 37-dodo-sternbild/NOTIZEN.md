@@ -8,3 +8,12 @@ PLAN.md mit Bauplan erstellt, index.html gesäubert und szene.js mit der ersten 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 2 (06.12.2026 00:16, von Fifos KI)
+Vorher verstanden: In diesem Schritt baue ich die Funktion platziereSterne in szene.js so aus, dass acht leuchtende Sternkugeln an festen 3D-Koordinaten die Umrisse eines Dodos im Raum bilden, und hake den Punkt in PLAN.md ab. Dabei muss ich darauf achten, dass alle Koordinaten gut im Sichtfeld der Kamera bleiben und die noch fehlende Funktion verbindeSterne als laufender Platzhalter erhalten bleibt.
+
+Die Funktion platziereSterne verteilt nun acht leuchtend goldweiße Sternkugeln im dreidimensionalen Raum in Dodo-Form, während verbindeSterne eine Platzhalter-Meldung ausgibt. Der entsprechende Punkt wurde in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
