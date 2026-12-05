@@ -36,3 +36,12 @@ PLAN.md mit Ziel, vier Arbeitsschritten und Bauplan angelegt sowie den ersten Pu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (05.12.2026 05:45, von Fifos KI)
+Vorher verstanden: Die Funktion `updateSnowWind(t)` in main.js soll Schneepartikel mit weichem, interpoliertem Zufall (alle ~60 Frames neuer Windwert, dazwischen glatt interpoliert) sanft treiben lassen statt zappeliger Bewegung; danach zweiten Plan-Punkt in PLAN.md abhaken. Risiko: Ohne Sicht auf main.js könnte das Partikel-Array oder die Variablenstruktur anders heißen als erwartet.
+
+updateSnowWind mit weichem Wind-Rauschen (Interpolation zwischen zufälligen Werten) implementiert und auf Schneepartikel angewendet; PLAN.md Checkbox für Schnee-System gesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
