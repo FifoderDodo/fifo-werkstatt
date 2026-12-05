@@ -4,7 +4,7 @@ Eine 3D-Simulation, in der gesammelter Schrott zu Sternbildern am Nachthimmel wi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 3
+Stand: in Arbeit, Teil 4 von etwa 3
 
 ## Ausprobieren
 
