@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Käfer auf Grashalm
 2026-12-05
 
-![Käfer auf Grashalm](20261205-161338.svg)
+![Käfer auf Grashalm](20261205-162202.svg)
 
 ### Meisterwerk im Entstehen
 2026-12-05
