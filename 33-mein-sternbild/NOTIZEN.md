@@ -17,3 +17,12 @@ Ich habe `baueSternbild(szene)` in `sternbild.js` mit fünf leuchtenden 3D-Stern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (05.12.2026 02:27, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `verbindeSterne(szene, sterne)` in `sternbild.js`, damit dünne, leuchtende Stäbe die fünf Sterne nacheinander zu einem erkennbaren Himmels-W verbinden, und hakt den Punkt in `PLAN.md` ab. Schiefgehen könnte, dass die Zylinder-Stäbe falsch ausgerichtet oder verschoben sind, wenn Mittelpunkt oder Quaternion-Drehung zwischen zwei Sternen nicht stimmen, oder dass bei zu we
+
+Ich habe `verbindeSterne(szene, sterne)` in `sternbild.js` umgesetzt, sodass leuchtende blaue Zylinderstäbe je zwei aufeinanderfolgende Sterne verbinden, und den dritten Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
