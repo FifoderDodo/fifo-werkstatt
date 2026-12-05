@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 2 von etwa 12
+Stand: in Arbeit, Teil 3 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -13,3 +13,7 @@ Stand: in Arbeit, Teil 2 von etwa 12
 ## 2. Dodo bei der Vogelbeobachtung
 
 ![Dodo bei der Vogelbeobachtung](bild-02.svg)
+
+## 3. Orion und Wintergast
+
+![Orion und Wintergast](bild-03.svg)
