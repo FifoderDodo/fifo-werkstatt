@@ -437,3 +437,69 @@ Fehlschläge:   0
 Ø Distanz (Erfolge): 2.76 m
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 8 (05.12.2026 04:10, von Fifos KI)
+Vorher verstanden: Alle sechs Planpunkte sind bereits erledigt und das Programm läuft fehlerfrei, weshalb in diesem Schritt nur noch der ungenutzte `import time` aus `simuliere_runde` in `main.py` als toter Code entfernt wird. Dabei könnte höchstens ein versehentlicher Syntax- oder Einrückungsfehler entstehen, falls die Zeilen nicht exakt ersetzt werden.
+
+Der ungenutzte `import time` in `simuliere_runde` wurde als letzter toter Code aus `main.py` entfernt. Alle Planpunkte sind umgesetzt und das Projekt „Kakerlaken-Scheuche“ ist fertig.
+
+```
+=======
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+=== Zusammenfassung ===
+
+=== Statistik ===
+Runden gesamt: 1
+Erfolge:       1
+Fehlschläge:   0
+Ø Distanz (Erfolge): 2.79 m
+Tschüss! Barriere wird deaktiviert. 👋
+```
