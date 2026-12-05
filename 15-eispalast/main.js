@@ -25,12 +25,15 @@ function setupControls(cam, rend) {
 setupControls(camera, renderer);
 
 // Platzhalter für die nächsten Ausbauschritte
-let snowWindLogged = false;
 function updateSnowWind(t) {
-  if (!snowWindLogged) {
-    console.log('kommt noch: updateSnowWind');
-    snowWindLogged = true;
+  const windX = Math.sin(t * 0.5) * 0.05;
+  const windZ = Math.cos(t * 0.3) * 0.05;
+  const pos = snowGeom.attributes.position.array;
+  for (let i = 0; i < snowCount; i++) {
+    pos[i * 3] += windX;
+    pos[i * 3 + 2] += windZ;
   }
+  snowGeom.attributes.position.needsUpdate = true;
 }
 
 function setupExtraControls() {
