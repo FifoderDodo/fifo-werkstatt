@@ -4,7 +4,7 @@ Aus purer Langeweile und veritabler Genervtheit baue ich jetzt den kaputten Schu
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: fertig
+Stand: in Arbeit, Teil 21 von etwa 23
 
 ## Ausprobieren
 
