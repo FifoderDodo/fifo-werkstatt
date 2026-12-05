@@ -2,7 +2,7 @@ Ziel: Ordnung im Kopf – Version 2 von Faden-Besen mit Stichwort-Filter, Laden 
 
 - [x] Stichwort-Filter `filtere_faeden` bauen – klappt, wenn `filtere_faeden` passende Fäden unabhängig von Groß-/Kleinschreibung findet und bei leerem Suchwort alle zurückgibt.
 - [x] Gespeicherte Fäden beim Start laden (`lade_aufgeraeumt`) – klappt, wenn `aufgeraeumt.txt` eingelesen wird oder bei fehlender Datei sauber eine leere Liste zurückkommt.
-- [ ] Kleine Faden-Statistik (`zeige_faden_statistik`) ergänzen – klappt, wenn Anzahl der Fäden, Wörter und der längste Faden übersichtlich ausgegeben werden.
+- [x] Kleine Faden-Statistik (`zeige_faden_statistik`) ergänzen – klappt, wenn Anzahl der Fäden, Wörter und der längste Faden übersichtlich ausgegeben werden.
 
 ## Bauplan
 main.py: _zaehle_versuch() -> bool, gerufen von _sichere_eingabe
