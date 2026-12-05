@@ -109,7 +109,7 @@ export function starteFunkeln(sterne) {
     const startZeit = performance.now();
     const dauer = 700;
 
-    function schritt(jetzt) {
+    function animationsSchritt(jetzt) {
       const fortschritt = Math.min((jetzt - startZeit) / dauer, 1);
       const puls = Math.sin(fortschritt * Math.PI);
 
@@ -121,12 +121,12 @@ export function starteFunkeln(sterne) {
       }
 
       if (fortschritt < 1) {
-        animationsId = requestAnimationFrame(schritt);
+        animationsId = requestAnimationFrame(animationsSchritt);
       } else {
         animationsId = null;
       }
     }
 
-    animationsId = requestAnimationFrame(schritt);
+    animationsId = requestAnimationFrame(animationsSchritt);
   });
 }
