@@ -29,3 +29,12 @@ Vorher verstanden: Dieser Schritt ersetzt die einzelnen Test-Kristalle durch ein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (05.12.2026 05:24, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `baueHoehlenWaende(szene)`, um die Platzhalter für Boden und Rückwand durch einen leicht gewellten Höhlenboden und mehrere verzerrte Felswände in kühlen Blaugrautönen zu ersetzen. Dabei könnte schiefgehen, dass Bodenwellen die Kristallcluster verdecken oder Felswände das Hauptlicht blockieren und alles zu dunkel machen.
+
+In `index.html` wurden der provisorische Boden und die einzelne Rückwand entfernt und `baueHoehlenWaende(szene)` mit einem leicht verzerrten Felsboden sowie fünf schräg gestellten, verzerrten Felswand-Boxen in kühler Felsfarbe umgesetzt. In `PLAN.md` wurde der Punkt für Höhlenwände und Boden abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
