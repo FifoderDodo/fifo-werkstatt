@@ -44,3 +44,12 @@ Ich habe `erzeugeStern` in `sternbild.js` implementiert, sodass gesammelte Fragm
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (05.12.2026 13:00)
+Vorher verstanden: In diesem Schritt füge ich eine UI-Anzeige hinzu, die den Fortschritt beim Einsammeln der 47 Schrott-Fragmente anzeigt. Schiefgehen könnte, dass das Overlay die Klicks blockiert oder die Aktualisierung des Zählers nach dem Einsammeln verpasst wird.
+
+Ich habe ein HTML-UI-Element zur Anzeige der verarbeiteten Fragmente eingebunden, das bei jedem Einsammeln hochzählt, und den Punkt in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
