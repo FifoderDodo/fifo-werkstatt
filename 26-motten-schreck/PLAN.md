@@ -1,5 +1,6 @@
 # Motten-Schreck – Kollisionsabfrage
 
+- [x] Spielfeld mittig auf dunklem Hintergrund ausrichten – kein weißer Leerraum unter dem Schrank
 - [x] Hindernisse im Spielzustand, Spieler kann nicht durchlaufen – Motte bleibt an Kästen hängen
 - [x] Motten schwirren zufällig im Schrank herum – sichtbare Bewegung mehrerer Motten
 - [x] Spieler verscheucht Motten mit Leertaste (Windstoß) – Motten fliegen weg vom Spieler
