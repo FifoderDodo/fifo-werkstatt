@@ -8,4 +8,3 @@
 - [x] Speichern/Laden: Spielstand in JSON, sauberer Neustart
 - [x] Fehlerbehebung & Feinschliff: Menü ohne Eingabe, toten Code entfernen, Speicherlogik auslagern
 - [x] Fehlerbehebung: Fang-Schleife bei 0 Köderladungen sofort beenden (kein negativer Bestand)
-- [x] Fehlerbehebung: Fang-Schleife bei 0 Köderladungen sofort beenden (kein negativer Bestand)
