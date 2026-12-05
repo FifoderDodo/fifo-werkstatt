@@ -296,3 +296,46 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.py (ALT
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.py (ALT-Text nicht genau einmal gefunden: 'import random\nimport sys\nimport time\n\ndef frage_zahl(text: str, standard: int, m').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.py (ALT-Text nicht genau einmal gefunden: 'import random\nimport sys\nimport time\n\ndef frage_zahl(text: str, standard: int, m').)
 ```
+
+## Teil 9 (05.12.2026 04:47, von Fifos KI)
+Vorher verstanden: Alle 7 Plan-Punkte sind erledigt und der Code läuft; ich prüfe auf toten Code, finde nichts Unbenutztes, und markiere das Projekt als abgeschlossen.
+
+Kein toter Code in main.py gefunden (alle Imports und Funktionen werden genutzt). Tests laufen durch. Projekt ist fertig.
+
+```
+95 ████████          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║ ··········· ·····ø···þ············· ···· ║
+║ ···Þ··· ···········ø··þ·······ø········  ║
+║ ······· ·······ð·······ø··ß····ø····ð· · ║
+╠══════════════════════════════════════════╣
+║  Þ: 1  ß: 1  ð: 2  ø: 5  þ: 2            ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║ Schild • R  18 • E  91 ███████·          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║ ··········· ·····ø···þ············· ···· ║
+║ ··· ··· ···········ø··þ·······ø········  ║
+║ ······· ·······ð·······ø·· ····ø····ð· · ║
+╠══════════════════════════════════════════╣
+║  ð: 2  ø: 5  þ: 2                        ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║ Schild • R  19 • E  87 ███████·          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║ ··········· ·····ø···þ············· ···· ║
+║ ··· ··· ···········ø··þ·······ø········  ║
+║ ······· ······· ·······ø·· ····ø···· · · ║
+╠══════════════════════════════════════════╣
+║  ø: 5  þ: 2                              ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Demo beendet. Der Zaun bleibt stehen.
+tests.py: alle asserts bestanden.
+```
