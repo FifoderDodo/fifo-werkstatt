@@ -1,0 +1,23 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}</style><body><script type="module">
+import { buehne, steuerung } from "./buehne.js";
+import { erstelleOrion, erstelleLinien, erstelleKuppel } from "./sterne.js";
+
+// Sternenklare Winternacht fuer die Sternenwarte
+const { szene, kamera, renderer, los } = buehne(0x050814);
+kamera.position.set(0, 3, 5);
+const ziel = steuerung(kamera, renderer, new THREE.Vector3(0, 3, -7));
+
+erstelleKuppel(szene);
+const orion = erstelleOrion(szene);
+erstelleLinien(orion);
+
+los(() => {
+  // Sanftes Pulsieren am Nachthimmel
+  const zeit = Date.now() * 0.002;
+  orion.children.forEach((kind, idx) => {
+    if (kind.isMesh && kind.material.opacity) {
+      kind.scale.setScalar((kind.scale.x > 0 ? 1 : 1) * (0.3 + 0.05 * Math.sin(zeit + idx)));
+    }
+  });
+});
+</script></body>
