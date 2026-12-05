@@ -65,5 +65,34 @@ export function erstelleLinien(orionGruppe) {
 }
 
 export function erstelleKuppel(szene) {
-  console.log("kommt noch: erstelleKuppel", szene);
+  const gruppe = new THREE.Group();
+
+  // Die Beobachtungsplattform (Boden)
+  const geoBoden = new THREE.CylinderGeometry(8, 8.5, 0.4, 32);
+  const matBoden = new THREE.MeshStandardMaterial({ color: 0x151515 });
+  const boden = new THREE.Mesh(geoBoden, matBoden);
+  boden.position.y = -0.2;
+  gruppe.add(boden);
+
+  // Eine Brüstung am Rand
+  const geoRand = new THREE.TorusGeometry(8, 0.1, 12, 64);
+  const matRand = new THREE.MeshStandardMaterial({ color: 0x333333 });
+  const rand = new THREE.Mesh(geoRand, matRand);
+  rand.rotation.x = Math.PI / 2;
+  rand.position.y = 0.4;
+  gruppe.add(rand);
+
+  // Die angedeutete Kuppel als feines Gitter
+  const geoKuppel = new THREE.SphereGeometry(12, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+  const matKuppel = new THREE.MeshBasicMaterial({ 
+    color: 0x223344, 
+    wireframe: true, 
+    transparent: true, 
+    opacity: 0.1 
+  });
+  const kuppel = new THREE.Mesh(geoKuppel, matKuppel);
+  kuppel.position.y = -0.5;
+  gruppe.add(kuppel);
+
+  szene.add(gruppe);
 }
