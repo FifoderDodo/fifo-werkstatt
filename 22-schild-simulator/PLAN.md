@@ -6,3 +6,4 @@
 - [x] Schild-Energie als Ressource, die bei Filterung sinkt und sich langsam regeneriert – man sieht: Balken ändert sich
 - [x] Highscore speichern (längste Überlebenszeit) – man sieht: Wert bleibt nach Neustart erhalten
 - [x] Visueller „Zaun“ rund um den geschützten Bereich – man sieht: Rahmen bleibt sauber
+- [x] Rahmenüberlauf in zeichne_feld beheben, Energie-Balken anzeigen, toten Import entfernen und Demo-Modus bei EOF absichern
