@@ -7,6 +7,8 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
+| [Orion-Sternenwarte](36-orion-sternenwarte/) | 3D-Szene | in Arbeit, Teil 1 von etwa 5 |
+| [Sternenhimmel-Simulator](35-sternenhimmel-simulator/) | 3D-Szene | in Arbeit, Teil 0 von etwa 4 |
 | [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
 | [Mein Sternbild](33-mein-sternbild/) | 3D-Szene | fertig |
 | [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | fertig |
