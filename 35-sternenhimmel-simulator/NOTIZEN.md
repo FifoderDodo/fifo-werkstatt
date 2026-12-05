@@ -17,3 +17,12 @@ Ich habe `streueSterne(gruppe, anzahl)` in `himmel.js` mit kleinen leuchtenden S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (06.12.2026 00:52, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `zeichneSternbilder`, um Orion und den Großen Bären mit leuchtenden Sternen und Verbindungslinien auf der Innenseite der Himmelskugel zu platzieren. Die Herausforderung liegt in der korrekten Umrechnung der sphärischen Koordinaten in den 3D-Raum, damit die Sternbilder nicht verzerrt wirken.
+
+Ich habe die Platzhalter-Funktion `zeichneSternbilder` in `himmel.js` durch eine Logik ersetzt, die Stern-Objekte und Linien-Geometrien basierend auf Koordinatenlisten für Orion und den Großen Wagen erstellt. Zudem wurde der Fortschritt in der `PLAN.md` markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
