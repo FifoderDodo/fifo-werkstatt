@@ -4,7 +4,7 @@ eine kleine 3D-Szene rund um Sternbild, mit Kamera zum Umsehen
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 6
+Stand: in Arbeit, Teil 5 von etwa 6
 
 ## Ausprobieren
 
