@@ -4,7 +4,7 @@ Automatischer Köder
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 7 von etwa 9
+Stand: in Arbeit, Teil 8 von etwa 9
 
 ## Ausprobieren
 
@@ -33,14 +33,14 @@ Köder bei (4,2) Reichweite 1 Ladungen 10/10
 Gefangen insgesamt: 0
 Schild: Unsichtbarkeit ✓ | Energie 3/4 (75%) | Effektivität 8%
 +-----+
-|  🪳 🪳|
-|🪳 🪳🪳 |
-|    ●|
+|🪳🪳   |
+|🪳🪳   |
+|    🪳|
 +-----+
 
 --- Rundenzusammenfassung ---
-Gefangen diese Runde: 2
-Köderladungen: 8/10
+Gefangen diese Runde: 1
+Köderladungen: 9/10
 Schild: Energie 3/4 (75%)
 
 --- Menü ---
