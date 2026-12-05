@@ -3,22 +3,22 @@ import { buehne, steuerung, boden } from "./buehne.js";
 import { erstelleSchrott, sammleSchrott } from "./schrott.js";
 import { erzeugeStern } from "./sternbild.js";
 
-const { szene, kamera, renderer, los } = buehne(0x4a5a7a);
-kamera.position.set(15, 15, 15);
-kamera.lookAt(0, 0, 0);
+const { szene, kamera, renderer, los } = buehne(0x6b82a6);
+kamera.position.set(16, 12, 16);
+kamera.lookAt(0, 1.5, 0);
 
-const licht = new THREE.AmbientLight(0xffffff, 0.8);
+const licht = new THREE.AmbientLight(0xffffff, 1.2);
 szene.add(licht);
-const richtungsLicht = new THREE.DirectionalLight(0xffffff, 2.0);
-richtungsLicht.position.set(5, 10, 5);
+const richtungsLicht = new THREE.DirectionalLight(0xffffff, 2.5);
+richtungsLicht.position.set(10, 15, 10);
 szene.add(richtungsLicht);
 
-const punktLicht = new THREE.PointLight(0xffffff, 50.0, 50);
-punktLicht.position.set(2, 5, 2);
+const punktLicht = new THREE.PointLight(0xffffaa, 80.0, 50);
+punktLicht.position.set(0, 6, 0);
 szene.add(punktLicht);
 
-steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
-boden(szene, 50, 0x5a6a5a);
+steuerung(kamera, renderer, new THREE.Vector3(0, 1.5, 0));
+boden(szene, 50, 0x4d7c54);
 
 const schrottTeile = erstelleSchrott(szene, 47);
 sammleSchrott(schrottTeile, 0);
