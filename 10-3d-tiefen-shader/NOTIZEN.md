@@ -723,3 +723,12 @@ Die Funktion `luminance(vec3 c)` wurde im Fragment-Shader von `index.html` ergä
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Das Hauptfenster ist vollständig schwarz und leer; nur UI-Texte am Rand sind sichtbar, aber keine 3D-Objekte oder Szene-Inhalte erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 52 (05.12.2026 06:14, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt die fehlende GLSL-Funktion luminance im Fragment-Shader von index.html, damit der Shader wieder fehlerfrei kompiliert, und hellt gleichzeitig Himmel sowie Objektbeleuchtung auf, sodass alle fünf 3D-Körper klar erkennbar sind. Schiefgehen kann, dass bei einem Tippfehler im GLSL-Code der Shader weiterhin nicht kompiliert oder die Farben durch zu starke Aufhellung übersteuern.
+
+Die fehlende Funktion luminance(vec3 c) wurde im Fragment-Shader ergänzt und sowohl die Himmelsfarben in atmosphereColor als auch die Licht- und Grundhelligkeit der fünf 3D-Körper wurden erhöht. Außerdem ist der erste Punkt in PLAN.md als erledigt abgehakt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Das zentrale Renderfenster ist vollständig schwarz und zeigt keinen erkennbaren 3D-Inhalt. Es sind lediglich UI-Texte und Steuerungshinweise am Bildschirmrand s). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
