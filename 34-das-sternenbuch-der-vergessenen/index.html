@@ -3,26 +3,41 @@ import { buehne, steuerung, boden } from "./buehne.js";
 import { erstelleSchrott, sammleSchrott } from "./schrott.js";
 import { erzeugeStern } from "./sternbild.js";
 
-const { szene, kamera, renderer, los } = buehne(0x6b82a6);
-kamera.position.set(16, 12, 16);
-kamera.lookAt(0, 1.5, 0);
+const { szene, kamera, renderer, los } = buehne(0xdeefff);
+kamera.position.set(25, 20, 25);
+kamera.lookAt(0, 0, 0);
 
-const licht = new THREE.AmbientLight(0xffffff, 1.2);
+const licht = new THREE.AmbientLight(0xffffff, 2.0);
 szene.add(licht);
-const richtungsLicht = new THREE.DirectionalLight(0xffffff, 2.5);
-richtungsLicht.position.set(10, 15, 10);
+const richtungsLicht = new THREE.DirectionalLight(0xffffff, 4.0);
+richtungsLicht.position.set(5, 10, 5);
 szene.add(richtungsLicht);
 
-const punktLicht = new THREE.PointLight(0xffffaa, 80.0, 50);
-punktLicht.position.set(0, 6, 0);
+const punktLicht = new THREE.PointLight(0xffffcc, 150.0, 30);
+punktLicht.position.set(0, 5, 0);
 szene.add(punktLicht);
 
 steuerung(kamera, renderer, new THREE.Vector3(0, 1.5, 0));
 boden(szene, 50, 0x4d7c54);
 
 const schrottTeile = erstelleSchrott(szene, 47);
-sammleSchrott(schrottTeile, 0);
-erzeugeStern(szene, null);
+
+const raycaster = new THREE.Raycaster();
+const maus = new THREE.Vector2();
+
+window.addEventListener("pointerdown", (event) => {
+  maus.x = (event.clientX / window.innerWidth) * 2 - 1;
+  maus.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(maus, kamera);
+  const treffer = raycaster.intersectObjects(schrottTeile);
+  if (treffer.length > 0) {
+    const idx = schrottTeile.indexOf(treffer[0].object);
+    if (idx !== -1) {
+      const fragment = sammleSchrott(schrottTeile, idx);
+      erzeugeStern(szene, fragment ? fragment.position : null);
+    }
+  }
+});
 
 los((t) => {
   schrottTeile.forEach((teil) => {
