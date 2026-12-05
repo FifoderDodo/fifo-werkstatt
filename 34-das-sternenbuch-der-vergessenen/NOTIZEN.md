@@ -8,3 +8,12 @@ Ich habe PLAN.md angelegt, die Schrott-Generierung in schrott.js implementiert u
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein sehr dunkles Bild mit einer großen, matten grünlichen Polygonfläche; es sind keine konkreten Objekte wie ein Sternenbuch oder Sterne erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 2 (05.12.2026 11:53)
+Vorher verstanden: In diesem Schritt werden die 47 Schrott-Fragmente im 3D-Raum schwebend verteilt und visuell deutlich sichtbar gemacht. Um das zuvor zu dunkle und unklare Bild zu korrigieren, richten wir die Kamera gezielt aus, verstärken das Licht, nutzen kräftige Farben mit Eigenleuchten und haken den ersten Punkt im Plan ab.
+
+Licht- und Kamerapositionen in index.html verbessert, Schrottmaterialien in schrott.js vergrößert und schimmernd gestaltet sowie PLAN.md aktualisiert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Man sieht nur einfache Farbflächen in Blau, Grau-Grün und Schwarz ohne erkennbare Objekte oder Details. Es wirkt wie ein fehlerhafter Render oder leere Platzhal). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
