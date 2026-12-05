@@ -3070,3 +3070,12 @@ Vervollständigte PointLight in Laterne, fügte zwei volumetrische Lichtkegel (C
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 106 (05.12.2026 06:42, von Fifos KI)
+Vorher verstanden: Ich lege zuerst den Projektplan in PLAN.md an, trage die noch offenen Verbesserungen samt Bauplan ein und repariere dann in index.html die Funktion updateCamera(), weil sich dort aktuell die Y-Position der Kamera jeden Frame aufaddiert und die Kamera aus dem Park wegfliegt. Dabei muss ich darauf achten, dass alle im Bauplan geplanten neuen Funktionen schon als Platzhalter aufgerufen werden und die
+
+PLAN.md mit 4 offenen Punkten und Bauplan angelegt sowie in index.html die Kamera-Höhenberechnung in updateCamera() repariert und Platzhalter für die nächsten Bauplan-Funktionen ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
