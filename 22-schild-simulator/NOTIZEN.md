@@ -239,3 +239,46 @@ Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
 
 Tschüss! Der Zaun bleibt stehen.
 ```
+
+## Teil 7 (05.12.2026 04:32, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den Rahmenüberlauf und die fehlende Balkenanzeige in zeichne_feld, entfernt den ungenutzten os-Import und sorgt dafür, dass das Programm ohne interaktive Eingabe (EOF) nicht sofort abbricht, sondern eine kurze Demo zeigt. Dabei könnte eine zu kleine Feldbreite den Umbruch der Zählerzeile erschweren oder eine leere Standardeingabe zu einer Endlosschleife führen, weshalb die Br
+
+Rahmenausrichtung, Energie-Balken aus dem Baukasten, automatischer Demo-Lauf bei EOF und Tests in tests.py wurden ergänzt sowie toter Code entfernt; das Projekt ist damit fertig.
+
+```
+95 ████████          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║ ð····ß······¤·····ø···þ··········¤······ ║
+║ ·········Þ················ø········ø···· ║
+║ ········ø···· · ·····ð·····þ· ·········· ║
+╠══════════════════════════════════════════╣
+║  Þ: 1  ß: 1  ¤: 2  ð: 2  ø: 4  þ: 2      ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║ Schild • R  18 • E  91 ███████·          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║ ð···· ······¤·····ø···þ··········¤······ ║
+║ ········· ················ø········ø···· ║
+║ ········ø···· · ·····ð·····þ· ·········· ║
+╠══════════════════════════════════════════╣
+║  ¤: 2  ð: 2  ø: 4  þ: 2                  ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+[2J[H╔══════════════════════════════════════════╗
+║ Schild • R  19 • E  87 ███████·          ║
+║ Highscore:   0 Runden                    ║
+╠══════════════════════════════════════════╣
+║  ···· ······ ·····ø···þ·········· ······ ║
+║ ········· ················ø········ø···· ║
+║ ········ø···· · ····· ·····þ· ·········· ║
+╠══════════════════════════════════════════╣
+║  ø: 4  þ: 2                              ║
+╚══════════════════════════════════════════╝
+Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)
+
+Demo beendet. Der Zaun bleibt stehen.
+tests.py: alle asserts bestanden.
+```
