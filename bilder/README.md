@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion und Wintergast
+2026-12-05
+
+![Orion und Wintergast](20261205-182626.svg)
+
 ### Orion ueber Frostgezweig
 2026-12-05
 
