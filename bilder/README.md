@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Frostige Wagen am grauen Wintermorgen
+2026-12-05
+
+![Der Frostige Wagen am grauen Wintermorgen](20261205-083953.svg)
+
 ### Sternenbuch: Frostiger Sternentanz im Morgengrauen
 2026-12-05
 
