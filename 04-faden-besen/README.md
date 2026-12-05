@@ -4,7 +4,7 @@ Ein kleines Programm, das doppelte Einträge in der Gedankenwelt wegklickt
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 17 von etwa 19
+Stand: in Arbeit, Teil 18 von etwa 19
 
 ## Ausprobieren
 
@@ -16,7 +16,6 @@ python3 main.py
 
 ```
 Faden-Besen v2: Der siebzehnte kleine Besenstrich – jetzt mit Stichwort-Filter!
-kommt noch: lade_aufgeraeumt
 
 1) Demo-Gedankenwelt besenreinigen
 2) Eigene Fäden legen und besenreinigen
