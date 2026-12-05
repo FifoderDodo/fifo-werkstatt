@@ -1,17 +1,26 @@
-<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}</style><body><script type="module">
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden} #info{position:absolute;bottom:20px;left:20px;color:#aaccff;font-family:monospace;background:rgba(0,10,30,0.7);padding:8px 15px;border:1px solid #334466;border-radius:4px;pointer-events:none;font-size:14px}</style><body><div id="info">Sterne anvisieren...</div><script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erstelleOrion, erstelleLinien, erstelleKuppel } from "./sterne.js";
+import { erstelleOrion, erstelleLinien, erstelleKuppel, checkeFokus } from "./sterne.js";
 
 // Sternenklare Winternacht fuer die Sternenwarte
 const { szene, kamera, renderer, los } = buehne(0x050814);
 kamera.position.set(0, 3, 5);
 const ziel = steuerung(kamera, renderer, new THREE.Vector3(0, 3, -7));
 
+const info = document.getElementById("info");
+const maus = new THREE.Vector2();
+window.addEventListener("pointermove", (e) => {
+  maus.x = (e.clientX / window.innerWidth) * 2 - 1;
+  maus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
 erstelleKuppel(szene);
 const orion = erstelleOrion(szene);
 erstelleLinien(orion);
 
 los(() => {
+  checkeFokus(kamera, maus, orion, info);
+
   // Sanftes Pulsieren am Nachthimmel
   const zeit = Date.now() * 0.002;
   orion.children.forEach((kind, idx) => {
