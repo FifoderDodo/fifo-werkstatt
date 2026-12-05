@@ -38,6 +38,13 @@ export function erstelleSchrott(szene, anzahl = 47) {
 }
 
 export function sammleSchrott(schrottListe, index) {
-  console.log("kommt noch: sammleSchrott");
-  return null;
+  if (index < 0 || index >= schrottListe.length) return null;
+  const fragment = schrottListe[index];
+  if (fragment) {
+    if (fragment.parent) {
+      fragment.parent.remove(fragment);
+    }
+    schrottListe.splice(index, 1);
+  }
+  return fragment;
 }
