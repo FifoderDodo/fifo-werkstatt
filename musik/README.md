@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiges Geflimmer](2026-12-05T21-40-32.mid) ([Noten](2026-12-05T21-40-32.json)) | 2026-12-05 | 35 s | 110 bpm | klavier, bass, glocken, trommel |
 | [Frostiges Geflimmer](2026-12-05T21-34-52.mid) ([Noten](2026-12-05T21-34-52.json)) | 2026-12-05 | 30 s | 128 bpm | klavier, bass, synth_lead, glocken, trommel |
 | [Frostiges Geflimmer](2026-12-05T21-29-15.mid) ([Noten](2026-12-05T21-29-15.json)) | 2026-12-05 | 42 s | 92 bpm | klavier, floete, bass, glocken, trommel |
 | [Eisblumen-Gigue](2026-12-05T19-10-50.mid) ([Noten](2026-12-05T19-10-50.json)) | 2026-12-05 | 33 s | 118 bpm | klavier, geige, harfe, cello, trommel |
