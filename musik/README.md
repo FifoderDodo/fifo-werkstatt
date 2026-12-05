@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Eisblumen-Gigue](2026-12-05T18-51-29.mid) ([Noten](2026-12-05T18-51-29.json)) | 2026-12-05 | 33 s | 112 bpm | klavier, bass, glocken, trommel, floete |
 | [Kiesel-Parade](2026-12-05T14-54-55.mid) ([Noten](2026-12-05T14-54-55.json)) | 2026-12-05 | 19 s | 100 bpm | cello, marimba, harfe, floete |
 | [Kiesel-Parade](2026-12-05T14-48-27.mid) ([Noten](2026-12-05T14-48-27.json)) | 2026-12-05 | 19 s | 100 bpm | cello, marimba, harfe, floete |
 | [Schrott-Sterne über der Stadt](2026-12-05T13-21-10.mid) ([Noten](2026-12-05T13-21-10.json)) | 2026-12-05 | 23 s | 84 bpm | synth_flaeche, bass, klavier, glocken |
