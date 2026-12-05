@@ -157,3 +157,12 @@ Ich habe `passeGroesseAn(r, cam)` in `index.html` mit direkter Größenanpassung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 23 (05.12.2026 08:10)
+Vorher verstanden: Implementiere die klickTuer-Funktion mit Raycasting, damit ein Klick auf die schiefe Tür sie kurz sichtbar wackeln lässt; dabei muss der Klick vom Ziehen (Drag) unterschieden werden und die Tür-Originalrotation für die Rücksetzung gespeichert werden.
+
+klickTuer-Funktion mit Raycasting und Wackel-Animation implementiert, Click-Event-Listener hinzugefügt der Drag von Klick unterscheidet, Tür wackelt kurz um ihre lokale Z-Achse.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
