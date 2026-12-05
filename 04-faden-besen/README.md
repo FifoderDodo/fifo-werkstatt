@@ -4,7 +4,7 @@ Ein kleines Programm, das doppelte Einträge in der Gedankenwelt wegklickt
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 18 von etwa 19
+Stand: in Arbeit, Teil 19 von etwa 19
 
 ## Ausprobieren
 
@@ -56,7 +56,8 @@ Ordentlich ausgelegte Gedankenfäden (alphabetisch):
 21. q
 
 Stichwort-Check 'faden': 1 Treffer -> Blauer Ideenfaden
-kommt noch: zeige_faden_statistik
+
+Faden-Statistik: 21 Fäden, 26 Wörter, längster Faden: 'Kleiner Korkenknoten' (20 Zeichen)
 
 Was der Besen weggeklickt hat (Dubletten):
   - blauer ideenfaden
