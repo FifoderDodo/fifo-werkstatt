@@ -3945,3 +3945,80 @@ Sättigung: 50% | Wärme: 0/10 | Schritt: 0
 kommt noch: hunger_trend
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 61 (05.12.2026 07:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll `hunger_trend(verlauf)` in `main.py` umsetzen, damit am Programmende sichtbar wird, ob der Dodo im Verlauf satter oder hungriger geworden ist, und den Punkt in `PLAN.md` abhaken. Dabei kann schiefgehen, dass eine zu kurze `verlauf`-Liste (weniger als zwei Werte) einen Indexfehler auslöst oder die neue Funktion nicht in `tests.py` importiert und mit `assert`-Tests geprüft wird.
+
+`hunger_trend(verlauf)` in `main.py` mit Differenz-Auswertung (satter, hungriger, unverändert sowie Schutz für kurze Verläufe) umgesetzt, drei `assert`-Tests in `tests.py` ergänzt und den Punkt in `PLAN.md` abgehakt.
+
+```
+|      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Dodo watschelt davon. Tschüss! 🦤
+Trend: Noch keine Veränderung im Verlauf.
+tests.py: alle asserts bestanden.
+```
