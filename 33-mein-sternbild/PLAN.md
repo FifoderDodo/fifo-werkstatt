@@ -4,6 +4,7 @@ Am Ende kann man damit: ein schwebendes 3D-Sternbild aus leuchtenden Sternen und
 - [x] Sternbild-Gruppe aus mehreren Sternen in 3D – man sieht 5 verschieden hohe Sterne, die ein klares Muster bilden.
 - [x] Leuchtende Linien zwischen den Sternen – dünne Stäbe verbinden die Sterne zu einem erkennbaren Sternbild.
 - [x] Funkeln per Leertaste – beim Drücken der Leertaste pulsiert das Sternbild kurz und leuchtet heller.
+- [x] Projekt "Mein Sternbild" v1.0 ist fertiggestellt.
 
 ## Bauplan
 sternbild.js: baueLeitstern(szene) -> THREE.Group, gerufen von index.html
