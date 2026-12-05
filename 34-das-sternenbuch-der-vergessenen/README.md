@@ -4,7 +4,7 @@ Eine 3D-Simulation, in der gesammelter Schrott zu Sternbildern am Nachthimmel wi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1 von etwa 3
+Stand: in Arbeit, Teil 2 von etwa 3
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 1 von etwa 3
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Auf dem Bild ist kaum etwas zu erkennen (Ein sehr dunkles Bild mit einer großen, matten grünlichen Polygonfläche; es sind keine konkreten Objekte wie ein Sternenbuch oder Sterne erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+Auf dem Bild ist kaum etwas zu erkennen (Man sieht nur einfache Farbflächen in Blau, Grau-Grün und Schwarz ohne erkennbare Objekte oder Details. Es wirkt wie ein fehlerhafter Render oder leere Platzhal). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
