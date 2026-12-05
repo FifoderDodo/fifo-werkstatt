@@ -35,3 +35,12 @@ Vorher verstanden: In diesem Schritt implementieren wir das Einsammeln der Schro
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (05.12.2026 12:16)
+Vorher verstanden: In diesem Schritt wird die Funktion `erzeugeStern` ausgebaut, die beim Einsammeln eines Schrott-Fragments einen leuchtenden Stern hoch oben am Nachthimmel platziert. Dabei könnte schiefgehen, dass ohne ein übergebenes Positions-Objekt ein Fehler entsteht oder die Sterne zu tief geraten und im Boden versinken.
+
+Ich habe `erzeugeStern` in `sternbild.js` implementiert, sodass gesammelte Fragmente als leuchtende Oktaeder mit Punktlicht an den Himmel aufsteigen, und den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
