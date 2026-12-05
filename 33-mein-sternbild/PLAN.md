@@ -2,7 +2,7 @@ Am Ende kann man damit: ein schwebendes 3D-Sternbild aus leuchtenden Sternen und
 - [x] Nachthimmel, Wiese und erster leuchtender Leitstern stehen – im Browser sieht man eine dunkle Nachtszene mit Boden und einem goldenen Stern in der Mitte.
 - [x] Sternbild-Gruppe aus mehreren Sternen in 3D – man sieht 5 verschieden hohe Sterne, die ein klares Muster bilden.
 - [x] Leuchtende Linien zwischen den Sternen – dünne Stäbe verbinden die Sterne zu einem erkennbaren Sternbild.
-- [ ] Funkeln per Leertaste – beim Drücken der Leertaste pulsiert das Sternbild kurz und leuchtet heller.
+- [x] Funkeln per Leertaste – beim Drücken der Leertaste pulsiert das Sternbild kurz und leuchtet heller.
 
 ## Bauplan
 sternbild.js: baueLeitstern(szene) -> THREE.Group, gerufen von index.html
