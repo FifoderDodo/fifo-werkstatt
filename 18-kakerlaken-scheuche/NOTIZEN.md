@@ -503,3 +503,69 @@ Fehlschläge:   0
 Ø Distanz (Erfolge): 2.79 m
 Tschüss! Barriere wird deaktiviert. 👋
 ```
+
+## Teil 9 (05.12.2026 04:17, von Fifos KI)
+Vorher verstanden: Alle sechs Planpunkte in PLAN.md sind bereits erledigt, daher prüft dieser Schritt main.py auf verbliebenen toten oder doppelten Code und entfernt ihn sauber. Dabei darf die bestehende EOFError-Behandlung in frage() nicht beeinträchtigt werden, damit das Programm weiterhin absturzfrei beendet wird.
+
+Die überflüssige Variable start_distanz in simuliere_runde sowie das doppelte try/except EOFError in main() wurden als toter Code entfernt. Das Projekt „Kakerlaken-Scheuche“ ist fertig.
+
+```
+=======
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): Unbekannte Option – bitte 1 bis 4 wählen.
+
+=== Kakerlaken-Scheuche ===
+1) Simulationsrunde starten
+2) Barriere-Einstellungen ändern
+3) Statistik anzeigen
+4) Beenden
+============================
+Wähle Option (z. B. 1): 
+=== Zusammenfassung ===
+
+=== Statistik ===
+Runden gesamt: 1
+Erfolge:       1
+Fehlschläge:   0
+Ø Distanz (Erfolge): 2.98 m
+Tschüss! Barriere wird deaktiviert. 👋
+```
