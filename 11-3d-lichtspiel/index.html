@@ -268,24 +268,51 @@ scene.add(cone1);
 const cone2 = new THREE.Mesh(coneGeom, coneMaterial.clone());
 scene.add(cone2);
 
+// --- Platzhalter für nächste Schritte ---
+function fixConeOrientation() {
+  console.log("kommt noch: fixConeOrientation");
+}
+
+function createFallingLeaves(count) {
+  console.log("kommt noch: createFallingLeaves", count);
+  return new THREE.Group();
+}
+
+function animateLeaves(leaves, time) {
+  if (time < 0.05) console.log("kommt noch: animateLeaves", leaves.children.length);
+}
+
+function handleResize() {
+  console.log("kommt noch: handleResize");
+}
+
+fixConeOrientation();
+const fallingLeaves = createFallingLeaves(24);
+scene.add(fallingLeaves);
+addEventListener('resize', handleResize);
+handleResize();
+
 // --- Steuerung ---
-let yaw = 0, pitch = 0.4, dist = 35;
+let yaw = 0, pitch = 0.4, dist = 35, camHeightOffset = 2;
 const keys = {};
 addEventListener('keydown', e => keys[e.code] = true);
 addEventListener('keyup', e => keys[e.code] = false);
 
 function updateCamera() {
-  const speed = keys['ShiftLeft'] || keys['ShiftRight'] ? 0.6 : 0.2;
+  const shiftDown = keys['ShiftLeft'] || keys['ShiftRight'];
+  const speed = shiftDown ? 0.6 : 0.2;
   if (keys['ArrowLeft']) yaw += speed * 0.02;
   if (keys['ArrowRight']) yaw -= speed * 0.02;
   if (keys['ArrowUp']) pitch = Math.min(1.3, pitch + speed * 0.02);
-  if (keys['ArrowDown']) pitch = Math.max(-0.2, pitch - speed * 0.02);
-  if (keys['Space']) camera.position.y += speed * 0.5;
-  if (keys['ShiftLeft'] || keys['ShiftRight']) camera.position.y -= speed * 0.5;
-  
+  if (keys['ArrowDown']) pitch = Math.max(-0.1, pitch - speed * 0.02);
+  if (keys['Space']) {
+    camHeightOffset += (shiftDown ? -1 : 1) * speed * 0.35;
+    camHeightOffset = Math.max(0, Math.min(15, camHeightOffset));
+  }
+
   camera.position.x = Math.sin(yaw) * Math.cos(pitch) * dist;
   camera.position.z = Math.cos(yaw) * Math.cos(pitch) * dist;
-  camera.position.y += Math.sin(pitch) * dist;
+  camera.position.y = Math.max(1.5, camHeightOffset + Math.sin(pitch) * dist);
   camera.lookAt(0, 2, 0);
 }
 
@@ -309,6 +336,7 @@ function render(time) {
   time *= 0.001;
   updateCamera();
   animateTrees(time);
+  animateLeaves(fallingLeaves, time);
   
   // Update cone uniforms for spot1
   const spot1Dir = new THREE.Vector3().subVectors(spot.target.position, spot.position).normalize();
