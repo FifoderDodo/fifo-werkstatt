@@ -2,7 +2,7 @@
 <html lang="de">
 <head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
 <meta charset="UTF-8">
-<title>Schatten-Simulator – Teil 67</title>
+<title>Schatten-Simulator – Teil 70</title>
 <style>
   body { margin:0; background:#2b2b4f; color:#eee; font-family:monospace; display:flex; flex-direction:column; align-items:center; height:100vh; overflow:hidden; }
   h1 { font-size:1.2rem; margin:0.5rem; }
@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<h1>Schatten-Simulator – Teil 67</h1>
+<h1>Schatten-Simulator – Teil 70</h1>
 <div id="ui">
   <button id="btnDemo" class="active">Demo-Sequenz</button>
   <button id="btnInteraktiv">Interaktiv</button>
@@ -34,7 +34,8 @@
 <canvas id="canvas" width="400" height="400"></canvas>
 <pre id="ascii"></pre>
 <script type="module">
-const W=400, H=400, ASC_W=100, ASC_H=100;
+let W=window.innerWidth, H=Math.max(200, Math.floor(window.innerHeight*0.6));
+const ASC_W=100, ASC_H=100;
 const ramp = " .'`^\":;~!><{}[]()\\/|@#$%&*";
 const asciiEl=document.getElementById('ascii');
 const canvas=document.getElementById('canvas');
@@ -86,8 +87,8 @@ const shaderMat=new THREE.ShaderMaterial({
   float map_canyon(vec3 p){float w=abs(p.z)-3.0;float floor=p.y+1.0;float wall=max(w,floor);float noise=sin(p.x*2.0)*0.3+cos(p.z*1.5)*0.2;return max(wall, p.y-noise);}
   float map(vec3 p){if(uScene==0)return map_hill(p);else if(uScene==1)return map_waves(p);else return map_canyon(p);}
   vec3 calcNormal(vec3 p){vec2 e=vec2(0.001,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-  float raymarch_shadow(vec3 ro,vec3 rd,float tmax){vec3 ldir=normalize(uLightPos-ro);vec3 up=abs(ldir.y)<0.99?vec3(0,1,0):vec3(1,0,0);vec3 u=normalize(cross(up,ldir))*0.15;vec3 v=cross(ldir,u);float shadow=1.0;for(int s=0;s<uSamples;s++){float f=0.0,inv=0.5;int i=s;for(;i>0;i>>=1){f+=float(i&1)*inv;inv*=0.5;}vec2 xi=vec2(float(s)/float(uSamples),f);vec3 ldir_j=normalize(ldir+u*(xi.x-0.5)*0.3+v*(xi.y-0.5)*0.3);float t_sh=0.0;for(int m=0;m<32;m++){vec3 pos=ro+ldir_j*t_sh;float d=map(pos);float bias=uBias+0.005*abs(dot(calcNormal(pos),ldir_j));if(d<bias){shadow*=0.8;break;}t_sh+=max(d*0.5,0.02);if(t_sh>tmax)break;}}return shadow/float(uSamples);}
-  vec3 raymarch(vec3 ro,vec3 rd){float t=0.0;for(int i=0;i<MAX_STEPS;i++){vec3 p=ro+rd*t;float d=map(p);if(d<SURF_DIST){vec3 n=calcNormal(p);vec3 ldir=normalize(uLightPos-p);float diff=max(dot(n,ldir),0.0);float sh=raymarch_shadow(p+n*0.01,ldir,length(uLightPos-p));float ao=1.0;for(int k=1;k<5;k++){float h=float(k)*0.15;ao*=clamp(map(p+n*h)/h*2.0,0.0,1.0);}vec3 col=mix(vec3(1.0,0.8,0.2),vec3(0.2,0.9,1.0),smoothstep(2.0,12.0,t));col*=diff*sh*0.9+0.7;col*=ao;col=mix(col,vec3(0.5,0.5,0.6),smoothstep(10.0,30.0,t));return col;}}t+=max(d*0.5,0.01);if(t>MAX_DIST)break;}return vec3(0.5,0.5,0.6);}
+  float raymarch_shadow(vec3 ro,vec3 rd,float tmax){vec3 ldir=normalize(uLightPos-ro);vec3 up=abs(ldir.y)<0.99?vec3(0,1,0):vec3(1,0,0);vec3 u=normalize(cross(up,ldir))*0.15;vec3 v=cross(ldir,u);float shadow=1.0;for(int s=0;s<32;s++){if(s>=uSamples)break;float f=0.0,inv=0.5;int i=s;for(;i>0;i>>=1){f+=float(i&1)*inv;inv*=0.5;}vec2 xi=vec2(float(s)/float(uSamples),f);vec3 ldir_j=normalize(ldir+u*(xi.x-0.5)*0.3+v*(xi.y-0.5)*0.3);float t_sh=0.0;for(int m=0;m<32;m++){vec3 pos=ro+ldir_j*t_sh;float d=map(pos);float bias=uBias+0.005*abs(dot(calcNormal(pos),ldir_j));if(d<bias){shadow*=0.8;break;}t_sh+=max(d*0.5,0.02);if(t_sh>tmax)break;}}return shadow/float(uSamples);}
+  vec3 raymarch(vec3 ro,vec3 rd){float t=0.0;for(int i=0;i<MAX_STEPS;i++){vec3 p=ro+rd*t;float d=map(p);if(d<SURF_DIST){vec3 n=calcNormal(p);vec3 ldir=normalize(uLightPos-p);float diff=max(dot(n,ldir),0.0);float sh=raymarch_shadow(p+n*0.01,ldir,length(uLightPos-p));float ao=1.0;for(int k=1;k<5;k++){float h=float(k)*0.15;ao*=clamp(map(p+n*h)/h*2.0,0.0,1.0);}vec3 col=mix(vec3(1.0,0.8,0.2),vec3(0.2,0.9,1.0),smoothstep(2.0,12.0,t));col*=diff*sh*0.9+0.7;col*=ao;col=mix(col,vec3(0.5,0.5,0.6),smoothstep(10.0,30.0,t));return col;}t+=max(d*0.5,0.01);if(t>MAX_DIST)break;}return vec3(0.5,0.5,0.6);}
   void main(){vec2 uv=(gl_FragCoord.xy-0.5*uResolution)/min(uResolution.x,uResolution.y);vec3 forward=normalize(vec3(0,0,-1));vec3 right=vec3(1,0,0);vec3 up=vec3(0,1,0);vec3 rd=normalize(forward+uv.x*right+uv.y*up);vec3 col=raymarch(vec3(0,10,20),rd);col=pow(col,vec3(0.9));gl_FragColor=vec4(col,1.0);}`
 });
 const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),shaderMat);
@@ -110,6 +111,31 @@ ly.oninput=e=>shaderMat.uniforms.uLightPos.value.y=parseFloat(e.target.value);
 lz.oninput=e=>shaderMat.uniforms.uLightPos.value.z=parseFloat(e.target.value);
 samples.oninput=e=>shaderMat.uniforms.uSamples.value=parseInt(e.target.value);
 bias.oninput=e=>shaderMat.uniforms.uBias.value=parseFloat(e.target.value);
+
+// Passt Bühne, Kamera und Shader-Auflösung an die Fenstergröße an
+function groesseAnpassen(){
+  W=window.innerWidth;
+  H=Math.max(200, Math.floor(window.innerHeight*0.6));
+  renderer.setSize(W,H);
+  camera.aspect=W/H;
+  camera.updateProjectionMatrix();
+  shaderMat.uniforms.uResolution.value.set(W,H);
+}
+window.addEventListener('resize', groesseAnpassen);
+groesseAnpassen();
+
+let _wechselGemeldet=false;
+function wechselSzene(zeit){
+  if(!_wechselGemeldet){
+    console.log("kommt noch: wechselSzene");
+    _wechselGemeldet=true;
+  }
+}
+
+function kameraSteuerung(){
+  console.log("kommt noch: kameraSteuerung");
+}
+kameraSteuerung();
 
 function renderASCII(){
   const ctx=renderer.getContext();
@@ -139,6 +165,7 @@ function animate(){
     lx.value=shaderMat.uniforms.uLightPos.value.x.toFixed(1);
     ly.value=shaderMat.uniforms.uLightPos.value.y.toFixed(1);
     lz.value=shaderMat.uniforms.uLightPos.value.z.toFixed(1);
+    wechselSzene(time);
     if(Math.floor(time*2)%20===0){
       shaderMat.uniforms.uScene.value=(shaderMat.uniforms.uScene.value+1)%3;
       sceneSel.value=shaderMat.uniforms.uScene.value;
