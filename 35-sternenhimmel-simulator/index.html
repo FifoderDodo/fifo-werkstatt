@@ -1,0 +1,16 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}</style><body><script type="module">
+import { buehne, steuerung, boden } from "./buehne.js";   // Vollbild, wächst mit; steuerung: ziehen, zoomen, Touch, WASD
+import { baueHimmelkugel, streueSterne, zeichneSternbilder, dreheHimmel } from "./himmel.js";
+
+const { szene, kamera, renderer, los } = buehne(0x050816);
+steuerung(kamera, renderer, new THREE.Vector3(0, 1.5, 0));
+boden(szene, 12, 0x0d1324);
+
+const himmel = baueHimmelkugel(szene);
+streueSterne(himmel, 80);
+zeichneSternbilder(himmel);
+
+los(() => {
+  dreheHimmel(himmel, false);
+});
+</script></body>
