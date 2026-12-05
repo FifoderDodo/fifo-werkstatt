@@ -27,6 +27,26 @@ assert pruefe_fänge(test_welt) == 1
 assert test_welt["gefangen_gesamt"] == 1
 assert test_welt["koeder"]["aktiv"] is False
 
+# Mehrere Kakerlaken in Reichweite bei nur 1 Ladung dürfen den Köder nicht ins Minus ziehen
+test_welt_voll = {
+    "breite": 10,
+    "hoehe": 10,
+    "kaefler": [
+        {"x": 5, "y": 5, "gefangen": False},
+        {"x": 5, "y": 6, "gefangen": False},
+    ],
+    "koeder": {"x": 5, "y": 6, "aktiv": True, "ladungen": 1, "kapazitaet": 2},
+    "koeder_reichweite": 2,
+    "max_runden": 5,
+    "runde": 1,
+    "gefangen_gesamt": 0,
+    "koeder_nachfuellungen": 0,
+    "schild": {"aktiv": True, "unsichtbar": True, "energie": 10, "max_energie": 10, "effektivitaet": 80},
+}
+assert pruefe_fänge(test_welt_voll) == 1
+assert test_welt_voll["koeder"]["ladungen"] == 0
+assert test_welt_voll["kaefler"][1]["gefangen"] is False
+
 # Tests für speichern und laden
 test_datei = "_test_spielstand.json"
 try:
