@@ -313,9 +313,17 @@ def piep_und_knurr(saettigung: int, schritt: int) -> str:
 
 
 def hunger_trend(verlauf: list) -> str:
-    """Platzhalter: Fasst den Sättigungs-Verlauf als kurzen Trend-Text zusammen."""
-    print("kommt noch: hunger_trend")
-    return ""
+    """Fasst den Sättigungs-Verlauf als kurzen Trend-Text zusammen."""
+    if len(verlauf) < 2:
+        return "Trend: Noch keine Veränderung im Verlauf."
+    start = verlauf[0]
+    ende = verlauf[-1]
+    diff = ende - start
+    if diff > 0:
+        return f"Trend: Satter geworden (+{diff}% von {start}% auf {ende}%)."
+    if diff < 0:
+        return f"Trend: Hungriger geworden ({diff}% von {start}% auf {ende}%)."
+    return f"Trend: Sättigung unverändert ({ende}%)."
 
 
 def main() -> None:
