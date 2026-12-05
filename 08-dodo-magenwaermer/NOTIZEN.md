@@ -3789,3 +3789,80 @@ Sättigung: 50% | Wärme: 0/10 | Schritt: 0
 [f]ressen [w]asser [Enter]warten [q]uit
 > Dodo watschelt davon. Tschüss! 🦤
 ```
+
+## Teil 59 (05.12.2026 07:05, von Fifos KI)
+Vorher verstanden: In diesem Schritt erstelle ich PLAN.md mit Ziel, drei kleinen Ausbau-Punkten und dem Bauplan, entferne toten Code in main.py und baue die Funktion piep_und_knurr(saettigung, schritt) für eine wackelnde Piep-Warnung bei leerem Magen sowie Platzhalter für die nächsten zwei Funktionen. Dabei könnte schiefgehen, dass die neuen Funktionen nicht aufgerufen werden, Platzhalter falsche Rückgabetypen liefe
+
+PLAN.md angelegt und Punkt 1 abgehakt, toten Code (math, ungenutztes dampf und shadow_char_dark) aus main.py entfernt, 0%-Füllstand korrigiert, piep_und_knurr samt Platzhaltern schatten_mischen/hunger_trend eingebaut und tests.py mit assert-Tests erstellt.
+
+```
+r]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+kommt noch: schatten_mischen
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+kommt noch: schatten_mischen
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+kommt noch: schatten_mischen
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+kommt noch: schatten_mischen
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Unbekannte Eingabe, bitte f, w, <Enter> oder q.
+
+--- Schritt 0 ---
+kommt noch: schatten_mischen
+   +======+   -~
+  |        |
+  |      |
+  |      |
+  |~~~~~~|
+  \_____/
+[############............]  50%
+Sättigung: 50% | Wärme: 0/10 | Schritt: 0
+[f]ressen [w]asser [Enter]warten [q]uit
+> Dodo watschelt davon. Tschüss! 🦤
+kommt noch: hunger_trend
+tests.py: alle asserts bestanden.
+```
