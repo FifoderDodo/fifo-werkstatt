@@ -5,8 +5,20 @@ export function erzeugeWeltraum(szene) {
     szene.add(licht);
     szene.add(new THREE.AmbientLight(0x404040));
 
+    erzeugeHintergrund(szene);
     platziereSterne(szene);
     verbindeSterne(szene);
+}
+
+function erzeugeHintergrund(szene) {
+    const geo = new THREE.BufferGeometry();
+    const pos = [];
+    for (let i = 0; i < 600; i++) {
+        pos.push((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80);
+    }
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.5 });
+    szene.add(new THREE.Points(geo, mat));
 }
 
 // Feste 3D-Koordinaten für die Dodo-Silhouette: Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, Fuß1, Fuß2
@@ -48,7 +60,7 @@ function verbindeSterne(szene) {
     const mat = new THREE.LineBasicMaterial({ 
         color: 0x88aaff, 
         transparent: true, 
-        opacity: 0.4 
+        opacity: 0.7 
     });
     
     const pfad = [];
