@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Das Chaos des Orion
 2026-12-05
 
-![Das Chaos des Orion](20261205-192434.svg)
+![Das Chaos des Orion](20261205-193003.svg)
 
 ### Orion und Wintergast
 2026-12-05
