@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schuppen-Sirius](2026-12-05T23-07-16.mid) ([Noten](2026-12-05T23-07-16.json)) | 2026-12-05 | 27 s | 144 bpm | klavier, bass, trommel |
 | [Schuppen-Sirius](2026-12-05T23-01-32.mid) ([Noten](2026-12-05T23-01-32.json)) | 2026-12-05 | 31 s | 122 bpm | klavier, bass, glocken, trommel, geige |
 | [Schuppen-Sirius](2026-12-05T22-55-40.mid) ([Noten](2026-12-05T22-55-40.json)) | 2026-12-05 | 29 s | 132 bpm | klavier, bass, glocken, trommel, synth_flaeche |
 | [Frostiges Geflimmer](2026-12-05T21-40-32.mid) ([Noten](2026-12-05T21-40-32.json)) | 2026-12-05 | 35 s | 110 bpm | klavier, bass, glocken, trommel |
