@@ -4,7 +4,7 @@ Ein kleines Programm, das doppelte Einträge in der Gedankenwelt wegklickt
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: fertig
+Stand: in Arbeit, Teil 17 von etwa 19
 
 ## Ausprobieren
 
@@ -15,7 +15,8 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-Faden-Besen: Der sechzehnte kleine Besenstrich – Projekt abgeschlossen, Besen ruht sich aus!
+Faden-Besen v2: Der siebzehnte kleine Besenstrich – jetzt mit Stichwort-Filter!
+kommt noch: lade_aufgeraeumt
 
 1) Demo-Gedankenwelt besenreinigen
 2) Eigene Fäden legen und besenreinigen
@@ -55,6 +56,9 @@ Ordentlich ausgelegte Gedankenfäden (alphabetisch):
 20. nein
 21. q
 
+Stichwort-Check 'faden': 1 Treffer -> Blauer Ideenfaden
+kommt noch: zeige_faden_statistik
+
 Was der Besen weggeklickt hat (Dubletten):
   - blauer ideenfaden
   - KNOTEN AUS WOLLSTAUB
@@ -68,6 +72,7 @@ Aufgeräumte Fäden gespeichert in 'aufgeraeumt.txt'.
 Zu viele Wirbelwind-Antworten (20). Der Besen ruht sich aus.
 
 1 Runde gekehrt. Der Besen stellt sich in die Ecke und nickt zufrieden.
+tests.py: alle asserts bestanden.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
