@@ -79,9 +79,23 @@ def lade_aufgeraeumt(dateiname: str = "aufgeraeumt.txt") -> list:
 
 
 def zeige_faden_statistik(faeden: list) -> str:
-    """Erstellt eine kleine Statistik über die aufgeräumten Fäden."""
-    print("kommt noch: zeige_faden_statistik")
-    return ""
+    """Erstellt eine kleine Statistik über die aufgeräumten Fäden und gibt sie aus."""
+    if not faeden:
+        text = "Faden-Statistik: 0 Fäden, 0 Wörter, längster Faden: keiner"
+        print(f"\n{text}")
+        return text
+
+    anzahl = len(faeden)
+    woerter = sum(len(str(f).split()) for f in faeden)
+    laengster = max((str(f) for f in faeden), key=len)
+    faden_wort = "Faden" if anzahl == 1 else "Fäden"
+    wort_wort = "Wort" if woerter == 1 else "Wörter"
+    text = (
+        f"Faden-Statistik: {anzahl} {faden_wort}, {woerter} {wort_wort}, "
+        f"längster Faden: '{laengster}' ({len(laengster)} Zeichen)"
+    )
+    print(f"\n{text}")
+    return text
 
 
 def lade_demo_gedanken():
