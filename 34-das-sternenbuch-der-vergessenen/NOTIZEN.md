@@ -17,3 +17,12 @@ Licht- und Kamerapositionen in index.html verbessert, Schrottmaterialien in schr
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Man sieht nur einfache Farbflächen in Blau, Grau-Grün und Schwarz ohne erkennbare Objekte oder Details. Es wirkt wie ein fehlerhafter Render oder leere Platzhal). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 3 (05.12.2026 12:03)
+Vorher verstanden: In diesem Schritt werden 47 schimmernde Schrott-Fragmente im 3D-Raum verteilt und schwebend platziert sowie der Darstellungsfehler behoben. Wenn Kamera, Ausleuchtung oder Objektgrößen unpassend gewählt sind, wirken die Fragmente im Render unscheinbar oder verschwinden im Hintergrund.
+
+Lichtintensität und Hintergrundkontrast wurden verstärkt, die Fragmente vergrößert sowie in einem breiteren Radius schwebend über dem Boden angeordnet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
