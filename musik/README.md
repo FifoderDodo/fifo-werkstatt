@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiger Dodo-Schlaf](2026-12-05T03-31-49.mid) ([Noten](2026-12-05T03-31-49.json)) | 2026-12-05 | 25 s | 76 bpm | klavier, bass, trommel, glocken |
 | [Frostiger Schrott auf dem Weg zur Arbeit](2026-12-04T23-00-29.mid) ([Noten](2026-12-04T23-00-29.json)) | 2026-12-04 | 42 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Sternenschrott am Morgen](2026-12-04T21-50-56.mid) ([Noten](2026-12-04T21-50-56.json)) | 2026-12-04 | 18 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Sternenschrott am Morgen](2026-12-04T21-44-59.mid) ([Noten](2026-12-04T21-44-59.json)) | 2026-12-04 | 46 s | 84 bpm | klavier, bass, trommel, glocken, synth_flaeche |
