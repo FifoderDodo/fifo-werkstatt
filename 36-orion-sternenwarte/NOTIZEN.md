@@ -26,3 +26,12 @@ Ich habe die Funktion `erstelleLinien` in `sterne.js` implementiert, die nun ein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (05.12.2026 20:23)
+Vorher verstanden: Der Fokus-Schritt fügt Interaktivität hinzu, indem er mit einem Raycaster prüft, welcher Stern unter der Maus liegt, und dessen Namen in einem UI-Element anzeigt. Da Sterne im 3D-Raum klein sind, muss die Abfrage präzise sein und auch die Halos berücksichtigen.
+
+Ich habe ein Info-Overlay in `index.html` eingebaut, die Mausbewegung registriert und in `sterne.js` die Funktion `checkeFokus` implementiert, die den Raycaster steuert. Der Platzhalter in `erstelleKuppel` wurde entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
