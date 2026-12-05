@@ -104,7 +104,6 @@ export function erstelleLinien(orionGruppe) {
 }
 
 export function erstelleKuppel(szene) {
-  console.log("kommt noch: Sternen-Fokus Interaktion");
   const gruppe = new THREE.Group();
 
   // Die Beobachtungsplattform (Boden)
@@ -135,4 +134,24 @@ export function erstelleKuppel(szene) {
   gruppe.add(kuppel);
 
   szene.add(gruppe);
+}
+
+const strahlPruefer = new THREE.Raycaster();
+export function checkeFokus(kamera, maus, orion, info) {
+  strahlPruefer.setFromCamera(maus, kamera);
+  const treffer = strahlPruefer.intersectObjects(orion.children);
+
+  if (treffer.length > 0) {
+    // Finde das erste Objekt mit einem Namen in userData (Stern oder Halo)
+    const fund = treffer.find(t => t.object.userData && t.object.userData.name);
+    if (fund) {
+      info.innerText = "⭐ Stern: " + fund.object.userData.name;
+      return;
+    }
+  }
+  info.innerText = "Blick in den Orion... (Maus bewegen)";
+}
+
+function zoomEffekt() {
+  console.log("kommt noch: Zoom-Details");
 }
