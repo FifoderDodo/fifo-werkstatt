@@ -167,8 +167,39 @@ function baueHoehlenWaende(szene) {
 }
 
 function baueFunkelPartikel(szene) {
-  console.log("kommt noch: baueFunkelPartikel");
-  return null;
+  const anzahl = 180;
+  const positionen = new Float32Array(anzahl * 3);
+  const farben = new Float32Array(anzahl * 3);
+  const farbPalette = [0xccffff, 0x88ddff, 0xffaaff, 0xffffff];
+
+  for (let i = 0; i < anzahl; i++) {
+    const i3 = i * 3;
+    positionen[i3] = (Math.random() - 0.5) * 20;
+    positionen[i3 + 1] = 0.5 + Math.random() * 10.5;
+    positionen[i3 + 2] = (Math.random() - 0.5) * 20;
+
+    const c = new THREE.Color(farbPalette[i % farbPalette.length]);
+    farben[i3] = c.r;
+    farben[i3 + 1] = c.g;
+    farben[i3 + 2] = c.b;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positionen, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(farben, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.14,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const partikel = new THREE.Points(geo, mat);
+  szene.add(partikel);
+  return partikel;
 }
 
 const clusterListe = [
@@ -180,7 +211,7 @@ const clusterListe = [
 clusterListe.forEach((cluster) => szene.add(cluster));
 
 baueHoehlenWaende(szene);
-baueFunkelPartikel(szene);
+const funkel = baueFunkelPartikel(szene);
 
 // Schatten aktivieren
 r.shadowMap.enabled = true;
@@ -206,6 +237,8 @@ r.setAnimationLoop(() => {
   clusterListe.forEach((cluster, index) => {
     cluster.rotation.y += 0.002 + index * 0.0007;
   });
+  funkel.rotation.y += 0.0008;
+  funkel.material.opacity = 0.72 + Math.sin(t * 1.8) * 0.18;
   // Kamera ganz sanft schweben lassen (näher dran)
   kamera.position.x = 14 + Math.sin(t * 0.12) * 0.8;
   kamera.position.y = 8 + Math.sin(t * 0.08) * 0.4;
