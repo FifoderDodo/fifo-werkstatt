@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | in Arbeit, Teil 5 von etwa 3 |
+| [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
 | [Mein Sternbild](33-mein-sternbild/) | 3D-Szene | fertig |
 | [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | fertig |
 | [Tierdoku-Tagebuch](31-tierdoku-tagebuch/) | Bildserie | in Arbeit, Teil 2 von etwa 12 |
