@@ -26,3 +26,12 @@ Die Stern-Koordinaten wurden zentralisiert, damit sowohl die Platzierung als auc
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (06.12.2026 00:30, von Fifos KI)
+Vorher verstanden: Dieser Schritt fügt in `szene.js` eine neue Funktion `funkleSterne()` hinzu und ruft sie in der Animationsschleife von `index.html` auf, damit die Sterne des Dodo-Sternbilds sanft und leicht versetzt funkeln. Dabei kann schiefgehen, dass alle Sterne gleichzeitig blinken, wenn sie sich ein einziges Material teilen, oder dass sie bei zu starker Abdunklung kaum noch sichtbar sind.
+
+Die Sterne in `szene.js` erhalten nun eigene Materialien und werden in einer Liste gespeichert, sodass die neue Funktion `funkleSterne()` ihre Leuchtintensität und Größe in `index.html` sanft animieren kann.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
