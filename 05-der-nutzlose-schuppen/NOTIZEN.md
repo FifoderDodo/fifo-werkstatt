@@ -148,3 +148,12 @@ PLAN.md mit vier V2-Punkten und Bauplan angelegt sowie in index.html die Funktio
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 22 (05.12.2026 07:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `passeGroesseAn(r, cam)`, damit die Zeichenfläche beim Start und bei jedem Ziehen des Browserfensters die volle Fenstergröße ausfüllt und das Seitenverhältnis der Kamera aktuell bleibt. Dabei könnte schiefgehen, dass `cam.updateProjectionMatrix()` vergessen wird und das Bild verzerrt, oder dass Ränder und Scrollbalken die Vollbilddarstellung stören.
+
+Ich habe `passeGroesseAn(r, cam)` in `index.html` mit direkter Größenanpassung und `resize`-Listener umgesetzt, das CSS auf Vollbild ohne Scrollbalken angepasst und den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
