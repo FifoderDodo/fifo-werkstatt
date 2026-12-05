@@ -17,3 +17,12 @@ Die Funktion platziereSterne verteilt nun acht leuchtend goldweiße Sternkugeln 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (06.12.2026 00:23, von Fifos KI)
+Vorher verstanden: Ich werde die Stern-Koordinaten in eine zentrale Liste auslagern und die Funktion verbindeSterne mit LineSegments füllen, um die Dodo-Form sichtbar zu machen; dabei ist die Reihenfolge der Indizes entscheidend.
+
+Die Stern-Koordinaten wurden zentralisiert, damit sowohl die Platzierung als auch die Linien darauf zugreifen können, und die Verbindungen wurden als bläuliche Linien gezeichnet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
