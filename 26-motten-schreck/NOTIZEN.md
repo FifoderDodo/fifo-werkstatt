@@ -49,3 +49,12 @@ Ein neuer Planpunkt für Optik, Spielfeldrand und Windstoß-Feedback wurde ergä
 ```
 OK: 10.0 s gespielt, 25753 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 7 (05.12.2026 03:55, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den großen weißen Leerraum unter dem Spielfeld, indem der Canvas-Bereich in `index.html` per CSS auf einem dunklen Hintergrund mittig im Fenster ausgerichtet wird, und ergänzt dafür einen neuen Planpunkt in `PLAN.md`. Dabei könnte schiefgehen, dass die Canvas-Größe durch CSS verzerrt wird oder die `ALT`-Zeilen nicht exakt übereinstimmen.
+
+Das Spielfeld ist jetzt mit Flexbox mittig auf einem dunklen Hintergrund ausgerichtet, sodass unter dem Relaisschrank kein leerer weißer Bereich mehr entsteht. Der passende Punkt wurde oben in `PLAN.md` ergänzt und abgehakt.
+
+```
+OK: 10.0 s gespielt, 25753 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
