@@ -67,9 +67,15 @@ def filtere_faeden(faeden: list, suchwort: str) -> list:
 
 
 def lade_aufgeraeumt(dateiname: str = "aufgeraeumt.txt") -> list:
-    """Lädt zuvor gespeicherte Fäden aus einer Datei."""
-    print("kommt noch: lade_aufgeraeumt")
-    return []
+    """Lädt zuvor gespeicherte Fäden aus einer Datei. Gibt bei fehlender Datei [] zurück."""
+    try:
+        with open(dateiname, "r", encoding="utf-8") as f:
+            faeden = [zeile.strip() for zeile in f if zeile.strip()]
+        if faeden:
+            print(f"Aus '{dateiname}' geladen: {len(faeden)} Fäden.")
+        return faeden
+    except OSError:
+        return []
 
 
 def zeige_faden_statistik(faeden: list) -> str:
