@@ -52,8 +52,37 @@ export function baueSternbild(szene) {
 }
 
 export function verbindeSterne(szene, sterne) {
-  console.log("kommt noch: verbindeSterne");
-  return [];
+  // Dünne, leuchtende Stäbe verbinden je zwei benachbarte Sterne zum Himmels-W
+  if (!sterne || sterne.length < 2) return [];
+
+  const gruppe = new THREE.Group();
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xbae6fd,
+    emissive: 0x38bdf8,
+    emissiveIntensity: 0.7,
+    roughness: 0.3
+  });
+  const oben = new THREE.Vector3(0, 1, 0);
+  const linien = [];
+
+  for (let i = 0; i < sterne.length - 1; i++) {
+    const start = sterne[i].position;
+    const ende = sterne[i + 1].position;
+    const richtung = new THREE.Vector3().subVectors(ende, start);
+    const laenge = richtung.length();
+    if (laenge === 0) continue;
+
+    const geometrie = new THREE.CylinderGeometry(0.03, 0.03, laenge, 8);
+    const stab = new THREE.Mesh(geometrie, material);
+    stab.position.copy(start).add(ende).multiplyScalar(0.5);
+    stab.quaternion.setFromUnitVectors(oben, richtung.normalize());
+
+    gruppe.add(stab);
+    linien.push(stab);
+  }
+
+  szene.add(gruppe);
+  return linien;
 }
 
 export function starteFunkeln(sterne) {
