@@ -296,10 +296,69 @@
       }
     });
 
+    // RAUCH-PARTIKEL für Schornstein
+    const rauchPartikel = [];
+    const maxPartikel = 40;
+    const rauchMaterial = new THREE.MeshStandardMaterial({
+      color: 0x888888,
+      transparent: true,
+      opacity: 0.6,
+      depthWrite: false
+    });
+    const rauchGeometrie = new THREE.SphereGeometry(0.08, 6, 6);
+
+    function erstelleRauchPartikel() {
+      const p = new THREE.Mesh(rauchGeometrie, rauchMaterial.clone());
+      // Startposition: Rohrende (oberes Ende des Zylinders)
+      // Rohr: position (1.1, 4.2, -0.5), Höhe 1.2, geneigt um x=0.25, z=-0.15
+      // Oberes Ende in lokalen Koordinaten: y = +0.6 (halbe Höhe)
+      const lokalOben = new THREE.Vector3(0, 0.6, 0);
+      const weltOben = lokalOben.clone().applyMatrix4(rohr.matrixWorld);
+      p.position.copy(weltOben);
+      // Leicht versetzt für natürlicheres Aussehen
+      p.position.x += (Math.random() - 0.5) * 0.15;
+      p.position.z += (Math.random() - 0.5) * 0.15;
+      p.userData = {
+        leben: 1.0,      // 1.0 = neu, 0.0 = tot
+        geschw: 0.3 + Math.random() * 0.2,  // Aufstiegsgeschwindigkeit
+        drift: (Math.random() - 0.5) * 0.02 // seitliches Driften
+      };
+      scene.add(p);
+      rauchPartikel.push(p);
+    }
+
+    function aktualisiereRauch(dt) {
+      // Neue Partikel spawnen (alle ~0.15s)
+      if (Math.random() < dt * 6.5 && rauchPartikel.length < maxPartikel) {
+        erstelleRauchPartikel();
+      }
+      // Bestehende Partikel aktualisieren
+      for (let i = rauchPartikel.length - 1; i >= 0; i--) {
+        const p = rauchPartikel[i];
+        p.userData.leben -= dt * 0.7; // Lebensdauer ~1.4s
+        if (p.userData.leben <= 0) {
+          scene.remove(p);
+          p.geometry.dispose();
+          p.material.dispose();
+          rauchPartikel.splice(i, 1);
+          continue;
+        }
+        // Aufsteigen und leicht driften
+        p.position.y += p.userData.geschw * dt;
+        p.position.x += p.userData.drift * dt;
+        p.position.z += p.userData.drift * dt;
+        // Verblassen und kleiner werden
+        const alpha = p.userData.leben;
+        p.material.opacity = 0.6 * alpha;
+        p.scale.setScalar(0.5 + alpha * 0.8);
+      }
+    }
+
     // ANIMATIONSLOOP – alles bewegt sich leicht
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
+      const dt = clock.getDelta();
       const t = clock.getElapsedTime();
 
       // Kamera aus Spherical aktualisieren
@@ -316,6 +375,7 @@
 
       // Rohr vibriert minimal
       rohr.rotation.x = 0.25 + Math.sin(t * 2.3) * 0.008;
+      rohr.updateMatrixWorld(true); // Wichtig für exakte Partikel-Position
 
       // Bretter flattern ganz wenig
       brett1.rotation.z = 0.3 + Math.sin(t * 1.1) * 0.02;
@@ -325,7 +385,7 @@
       // Tür wackeln, falls ausgelöst
       const tw = window.__tuerWackel;
       if (tw && tw.wackelZeit > 0) {
-        tw.wackelZeit -= clock.getDelta();
+        tw.wackelZeit -= dt;
         const fortschritt = 1 - tw.wackelZeit / tw.wackelDauer;
         // Dämpfende Sinus-Welle um lokale Z-Achse (klappt wie ein Türflügel)
         const winkel = Math.sin(fortschritt * Math.PI * 8) * tw.wackelStaerke * (1 - fortschritt);
@@ -334,6 +394,9 @@
           tw.tuer.rotation.z = tw.originalRot.z;
         }
       }
+
+      // Rauch aktualisieren
+      aktualisiereRauch(dt);
 
       renderer.render(scene, camera);
     }
@@ -405,7 +468,9 @@
     }
 
     function baueRauch(szene) {
-      console.log('kommt noch: baueRauch');
+      // Rauch-System wird in animate() über globale rauchPartikel verwaltet
+      // Hier nur Initialisierung, falls nötig
+      console.log('Rauch-System aktiv');
     }
 
     repariereFensterUndSchild(fenster1, fenster2, schildGruppe);
