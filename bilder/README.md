@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der erste Stern
+2026-12-05
+
+![Der erste Stern](20261205-122604.svg)
+
 ### Der Große Wagen im Morgenlicht
 2026-12-05
 
