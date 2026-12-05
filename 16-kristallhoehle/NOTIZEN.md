@@ -20,3 +20,12 @@ Kamera näher an die Kristalle gerückt (Distanz ~18 statt ~67), Hintergrund dun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (05.12.2026 05:16, von Fifos KI)
+Vorher verstanden: Dieser Schritt ersetzt die einzelnen Test-Kristalle durch eine Funktion `baueKristallCluster`, die unregelmäßige Kristallgruppen aus Kegeln und Oktaedern als `THREE.Group` baut, und ergänzt den Bauplan samt Platzhalterfunktionen in `PLAN.md` und `index.html`. Dabei kann schiefgehen, dass alte Variablennamen (`kristall1` bis `kristall6`) in der Animationsschleife übrig bleiben oder Kristalle unter 
+
+`baueKristallCluster` baut jetzt vier mehrteilige Kristallgruppen aus unterschiedlich skalierten und geneigten Kegeln und Oktaedern, während `baueHoehlenWaende` und `baueFunkelPartikel` als aufgerufene Platzhalter bereitstehen. `PLAN.md` wurde um den Bauplan ergänzt und der Punkt für die Kristallformationen abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
