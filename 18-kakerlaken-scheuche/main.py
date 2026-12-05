@@ -58,8 +58,7 @@ def simuliere_runde(barriere_freq, barriere_reichweite, barriere_intervall):
     import random
 
     # Startdistanz zufällig außerhalb der Reichweite (4-10 m)
-    start_distanz = random.uniform(barriere_reichweite + 1.0, 10.0)
-    distanz = start_distanz
+    distanz = random.uniform(barriere_reichweite + 1.0, 10.0)
     geschwindigkeit = 0.5  # m/s Annäherung
     zeit_schritt = 0.1     # Simulationsschritt in Sekunden
     barriere_aktiv = False
@@ -161,11 +160,8 @@ def main():
         print("Ungültige Eingabe – nutze Standardwerte.")
 
     while True:
-        try:
-            menü_zeigen()
-            wahl = menü_auswahl()
-        except EOFError:
-            wahl = "4"
+        menü_zeigen()
+        wahl = menü_auswahl()
 
         if wahl == "1":
             ergebnis = simuliere_runde(einstellungen["freq"], einstellungen["reich"], einstellungen["intervall"])
