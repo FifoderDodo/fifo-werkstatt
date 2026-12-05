@@ -166,3 +166,12 @@ klickTuer-Funktion mit Raycasting und Wackel-Animation implementiert, Click-Even
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (05.12.2026 08:20)
+Vorher verstanden: Rauchpartikel-System für den Schornstein implementieren – kleine graue Kugeln spawnen am Rohrende, steigen nach oben, verblassen und werden recycelt; dabei muss die Animationsschleife erweitert werden ohne bestehende Funktionen zu brechen.
+
+baueRauch() durch Partikel-System ersetzt, Partikel-Array und Spawn-Logik in animate()-Loop integriert, Rohr-Position als Emissionsquelle genutzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
