@@ -2,7 +2,8 @@ import random
 import time
 import sys
 import select
-import os
+
+from baukasten import balken
 
 HIGHSCORE_DATEI = "highscore.txt"
 
@@ -98,8 +99,28 @@ def grid_zu_strings(grid: list, breite: int) -> list:
                 s += "·"
             else:
                 s += zelle[0] if zelle[1] > 0 else " "
-        lines.append(s)
+        lines.append(s[:breite].ljust(breite, "·"))
     return lines
+
+# Formatiert Typ-Zähler in Zeilen passend zur Rahmenbreite
+def formatiere_zaehler(counts: dict, max_breite: int) -> list:
+    max_breite = max(1, max_breite)
+    eintraege = [f"{sym}:{cnt:2d}" for sym, cnt in counts.items() if cnt > 0]
+    if not eintraege:
+        return ["Feld sauber!"[:max_breite]]
+    zeilen = []
+    aktuell = ""
+    for eintrag in eintraege:
+        kandidat = eintrag if not aktuell else f"{aktuell}  {eintrag}"
+        if len(kandidat) <= max_breite:
+            aktuell = kandidat
+        else:
+            if aktuell:
+                zeilen.append(aktuell[:max_breite])
+            aktuell = eintrag[:max_breite]
+    if aktuell:
+        zeilen.append(aktuell[:max_breite])
+    return zeilen
 
 # Zeichnet das Feld mit Rahmen und Zählern
 def zeichne_feld(grid: list, runde: int, energie: int, breite: int, highscore: int) -> None:
@@ -110,22 +131,21 @@ def zeichne_feld(grid: list, runde: int, energie: int, breite: int, highscore: i
     rahmen_mitte = "╠" + "═" * inner_breite + "╣"
     rahmen_unten = "╚" + "═" * inner_breite + "╝"
     print(rahmen_oben)
-    # Titelzeile linksbündig, aufgefüllt auf inner_breite
-    titel = f"  Schild-Simulator  •  Runde {runde:3d}  •  Energie {energie:3d}"
+    # Titelzeile mit Energie-Balken, passend auf inner_breite gekürzt
+    energie_balken = balken(energie, 100, breite=8)
+    titel = f" Schild • R {runde:3d} • E {energie:3d} {energie_balken}"[:inner_breite]
     print(f"║{titel:<{inner_breite}}║")
-    highscore_zeile = f"  Highscore: {highscore:3d} Runden"
+    highscore_zeile = f" Highscore: {highscore:3d} Runden"[:inner_breite]
     print(f"║{highscore_zeile:<{inner_breite}}║")
     print(rahmen_mitte)
     for line in grid_zu_strings(grid, breite):
         print(f"║ {line} ║")
     print(rahmen_mitte)
-    # Zähler pro Typ anzeigen
+    # Zähler pro Typ umgebrochen anzeigen, damit der rechte Rahmen bündig bleibt
     counts = zaehle_typen(grid)
-    zaehler_zeile = "  ".join(f"{sym}:{cnt:2d}" for sym, cnt in counts.items() if cnt > 0)
-    if zaehler_zeile:
-        print(f"║  {zaehler_zeile:<{inner_breite - 4}}║")
-    else:
-        print(f"║  {'Feld sauber!':<{inner_breite - 4}}║")
+    platz = max(1, inner_breite - 4)
+    for z_zeile in formatiere_zaehler(counts, platz):
+        print(f"║  {z_zeile:<{platz}}  ║")
     print(rahmen_unten)
     print("Drücke Enter zum Filtern (Strg+C / Strg+D zum Beenden)")
 
@@ -134,8 +154,8 @@ def frage(text: str, standard: str) -> str:
         print(f"{text} (z. B. {standard}): ", end="", flush=True)
         return input().strip() or standard
     except EOFError:
-        print("\nTschüss! Der Zaun bleibt stehen.")
-        sys.exit(0)
+        print(standard)
+        return standard
 
 def main() -> None:
     # Start-Parameter abfragen (mit Defaults)
@@ -157,11 +177,14 @@ def main() -> None:
     print(f"\nHallo {name}! Der Schild wird aktiviert... (Highscore: {highscore} Runden)")
     time.sleep(0.5)
 
+    breite = max(10, breite)
+    hoehe = max(3, hoehe)
     runde = 0
     energie = 100
     grid = erzeuge_feld(breite, hoehe, dichte)
     letzter_spawn = time.time()
     spawn_intervall = 3.0  # Sekunden
+    demo_schritte = 0
 
     while True:
         zeichne_feld(grid, runde, energie, breite, highscore)
@@ -181,16 +204,17 @@ def main() -> None:
             zeichne_feld(grid, runde, energie, breite, highscore)
             # Kurz warten damit man den Spawn sieht
             time.sleep(0.3)
-            continue  # Erneut auf Eingabe warten
+            if not ready:
+                continue  # Erneut auf Eingabe warten
 
         if ready:
-            try:
-                eingabe = sys.stdin.readline()
-                if not eingabe:  # EOF
-                    raise EOFError
-            except EOFError:
-                print("\nTschüss! Der Zaun bleibt stehen.")
-                break
+            eingabe = sys.stdin.readline()
+            if not eingabe:  # EOF ohne Terminal -> kurze Demo ausführen
+                if demo_schritte >= 3:
+                    print("\nDemo beendet. Der Zaun bleibt stehen.")
+                    break
+                demo_schritte += 1
+                time.sleep(0.25)
 
             # Filter anwenden
             filter_kaekelaken(grid)
