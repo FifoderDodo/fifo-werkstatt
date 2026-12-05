@@ -3079,3 +3079,12 @@ PLAN.md mit 4 offenen Punkten und Bauplan angelegt sowie in index.html die Kamer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 107 (05.12.2026 06:50, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll `fixConeOrientation()` umsetzen, damit die Kegelgeometrie mit der Spitze im Ursprung entlang `-Y` ausgerichtet ist, die Raymarching-Basis und Distanzfunktion im Fragment-Shader exakt zur Spotlight-Richtung passen und die ungenutzten Uniforms `uViewMatrix` und `uProjMatrix` entfernt werden; schiefgehen kann dabei, dass Kegel falsch skaliert oder seitlich gedreht bleiben oder das
+
+Ich habe `fixConeOrientation()` in `index.html` implementiert, die Kegel-Skalierung sowie die lokale Raymarching-Basis und `sdCone` im Shader korrigiert, `uViewMatrix` und `uProjMatrix` überall entfernt und den Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
