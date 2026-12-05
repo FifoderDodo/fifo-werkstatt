@@ -1,7 +1,5 @@
 import random
-import time
-import json
-import os
+from speicher import speichern, laden
 
 
 def frage(text, standard):
@@ -27,7 +25,7 @@ def initialisiere_welt():
     anzahl_kaefer = frage_int("Anzahl Kakerlaken", 5)
     koeder_reichweite = frage_int("Köderreichweite (Felder)", 3)
     koeder_kapazitaet = frage_int("Köderkapazität (Ladungen)", 5)
-    max_runden = frage_int("Maximale Runden", 15)
+    max_runden = frage_int("Maximale Runden", 10)
 
     # Schild-Parameter
     schild_energie = frage_int("Schild-Energie (Start)", 100)
@@ -191,43 +189,6 @@ def platziere_koeder(welt):
     print(f"  ✓ Neuer Köder bei ({x},{y}) mit {welt['koeder']['kapazitaet']} Ladungen")
 
 
-def speichern(welt, dateiname="spielstand.json"):
-    """Speichert den Spielstand als JSON."""
-    daten = {
-        "breite": welt["breite"],
-        "hoehe": welt["hoehe"],
-        "kaefler": welt["kaefler"],
-        "koeder": welt["koeder"],
-        "koeder_reichweite": welt["koeder_reichweite"],
-        "max_runden": welt["max_runden"],
-        "runde": welt["runde"],
-        "gefangen_gesamt": welt["gefangen_gesamt"],
-        "koeder_nachfuellungen": welt["koeder_nachfuellungen"],
-        "schild": welt["schild"],
-    }
-    try:
-        with open(dateiname, "w", encoding="utf-8") as f:
-            json.dump(daten, f, ensure_ascii=False, indent=2)
-        print(f"  ✓ Spielstand gespeichert: {dateiname}")
-    except Exception as e:
-        print(f"  ⚠ Fehler beim Speichern: {e}")
-
-
-def laden(dateiname="spielstand.json"):
-    """Lädt den Spielstand aus JSON. Gibt None bei Fehler."""
-    if not os.path.exists(dateiname):
-        print(f"  ⚠ Datei nicht gefunden: {dateiname}")
-        return None
-    try:
-        with open(dateiname, "r", encoding="utf-8") as f:
-            daten = json.load(f)
-        print(f"  ✓ Spielstand geladen: {dateiname}")
-        return daten
-    except Exception as e:
-        print(f"  ⚠ Fehler beim Laden: {e}")
-        return None
-
-
 def menue(welt):
     """Zeigt Menü nach jeder Runde und behandelt Auswahl."""
     print("\n--- Menü ---")
@@ -239,7 +200,7 @@ def menue(welt):
     print("6) Beenden")
     while True:
         try:
-            wahl = input("Wahl (1-6, z. B. 1): ").strip()
+            wahl = input("Wahl (1-6, z. B. 1): ").strip() or "1"
         except EOFError:
             return "beenden"
         if wahl == "1":
@@ -325,7 +286,7 @@ def main():
             uebrig = sum(1 for k in welt["kaefler"] if not k["gefangen"])
             print(f"Noch frei: {uebrig}")
 
-            if not frage_ja_nein("\nNeue Simulation starten?", True):
+            if not frage_ja_nein("\nNeue Simulation starten?", False):
                 print("\n👋 Auf Wiedersehen!")
                 return
             # sonst: äußere Schleife läuft weiter -> Neustart
