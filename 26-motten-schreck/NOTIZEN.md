@@ -58,3 +58,12 @@ Das Spielfeld ist jetzt mit Flexbox mittig auf einem dunklen Hintergrund ausgeri
 ```
 OK: 10.0 s gespielt, 25753 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 8 (05.12.2026 04:03, von Fifos KI)
+Vorher verstanden: Da das Projekt laut Plan fertiggestellt ist und keine Fehler vorliegen, entferne ich den toten Code (die ungenutzte Variable mTest innerhalb der update-Funktion) und bereinige die Struktur. Es kann nichts schiefgehen, da die Logik der Mottenbewegung bereits stabil implementiert ist.
+
+Der mehrfache Definition von mTest in der update-Funktion wurde bereinigt und der Code auf Sauberkeit geprüft; Projekt ist somit abgeschlossen. Den Fehler gleich repariert.
+
+```
+OK: 10.0 s gespielt, 25753 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
