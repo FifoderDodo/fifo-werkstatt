@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenbuch: Frostiger Sternentanz im Morgengrauen
+2026-12-05
+
+![Sternenbuch: Frostiger Sternentanz im Morgengrauen](20261205-031731.svg)
+
 ### Der Grosse Wagen im Winterschlaf
 2026-12-05
 
