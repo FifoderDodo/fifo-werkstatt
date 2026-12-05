@@ -7,15 +7,15 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 2.2;
-renderer.setClearColor(0x1a2a4a, 1);
+renderer.toneMappingExposure = 2.8;
+renderer.setClearColor(0x0a1525, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x4488cc, 0.0006);
+scene.fog = new THREE.FogExp2(0x88aaff, 0.003);
 
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
-camera.position.set(80, 45, 100);
-camera.lookAt(0, 15, 0);
+camera.position.set(120, 60, 120);
+camera.lookAt(0, 10, 0);
 
 // Kamera-Steuerung ohne Internet über den Baukasten einrichten
 function setupControls(cam, rend) {
