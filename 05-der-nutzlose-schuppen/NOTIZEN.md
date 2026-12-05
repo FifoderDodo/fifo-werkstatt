@@ -139,3 +139,12 @@ Code ab dem Abbruch vervollständigt: brett3, Fass, Reifen, zwei Platten, Boden,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (05.12.2026 07:49, von Fifos KI)
+Vorher verstanden: Ich erstelle zuerst PLAN.md für Version 2 des nutzlosen Schuppens und setze direkt den ersten Punkt um, indem ich die verkehrt herum gedrehten Fenster nach außen richte und das halb im Boden versunkene Schild anhebe, während die übrigen Bauplan-Funktionen als Platzhalter angelegt werden. Dabei kann schiefgehen, dass eine falsche Achsrotation ein Fenster weiterhin unsichtbar macht oder das Schild z
+
+PLAN.md mit vier V2-Punkten und Bauplan angelegt sowie in index.html die Funktion `repariereFensterUndSchild` umgesetzt und die drei offenen Funktionen als Platzhalter eingebunden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
