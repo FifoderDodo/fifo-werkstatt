@@ -274,3 +274,37 @@ Nach einem Schritt:
 +---+---+---+---+---+
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 11 (05.12.2026 02:55, von Fifos KI)
+Vorher verstanden: Alle fünf Punkte in PLAN.md sind bereits erledigt und die Tests laufen durch, daher entferne ich im Feinschliff nur noch die ungenutzte Variable `bewegt` in `matrix.py` als letzten toten Code. Dabei darf sich an der Bewegungslogik und den Funktionssignaturen nichts ändern, damit alle bestehenden Tests weiterhin bestehen.
+
+Die ungenutzte Variable `bewegt` in `matrix.py` wurde als letzter toter Code entfernt; das Projekt „Kakerlaken-Matrix“ ist damit vollständig fertig.
+
+```
+Start:
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+
+Nach einem Schritt:
++---+---+---+---+---+
+| . | K | . | . | . |
++---+---+---+---+---+
+| K | . | . | . | K |
++---+---+---+---+---+
+| . | . | K | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+| . | . | . | . | . |
++---+---+---+---+---+
+tests.py: alle asserts bestanden.
+```
