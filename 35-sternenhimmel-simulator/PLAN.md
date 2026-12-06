@@ -5,6 +5,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Echte Sternbilder als leuchtende Linien zeichnen – markante Sternbilder wie Orion und Großer Bär erscheinen mit Sternen und Verbindungslinien.
 - [x] Himmelsdrehung und Leertaste zum Pausieren einbauen – der Sternenhimmel wandert sanft weiter und hält per Leertaste an.
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert (Projekt fertig).
+- [x] Finale Kamera-Justierung und Plattform-Anpassung.
 
 ## Bauplan
 himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
