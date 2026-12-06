@@ -4,7 +4,7 @@ Ein textbasiertes Spiel, das Nutzer über die in Dezember sichtbaresten Sternbil
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 10
+Stand: in Arbeit, Teil 5 von etwa 10
 
 ## Ausprobieren
 
@@ -15,7 +15,7 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-ernhaufen im Stier, der als 'Siebenstern' oder 'Plejaden' bekannt ist?
+iebenstern' oder 'Plejaden' bekannt ist?
   1) Plejaden
   2) Hyaden
   3) Praesepe
@@ -50,6 +50,8 @@ Deine Wahl (1-4): ✗ Falsch. Richtig: Andromeda. Die Andromedagalaxie (M31) lie
 Punkte: 1/10
 Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
+
+🎉 NEUER HIGHSCORE: 1 Punkte!
 tests.py: alle asserts bestanden.
 ```
 
