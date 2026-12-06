@@ -125,3 +125,12 @@ Kein toter Code gefunden, alle exportierten Funktionen werden genutzt, die Szene
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 15 (06.12.2026 02:19, von Fifos KI)
+Vorher verstanden: Ich füge eine leichte, pulsierende Animation (Atmung) des Himmels hinzu, um den Simulator lebendiger wirken zu lassen; dabei könnte durch eine unsaubere Sinus-Berechnung ein Ruckeln bei der Rotation entstehen.
+
+Ein sanftes Pulsieren (Skalierung) zur Himmelskugel hinzugefügt, um den "lebendigen" Nachthimmel-Effekt zu verstärken; PLAN.md aktualisiert und final markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
