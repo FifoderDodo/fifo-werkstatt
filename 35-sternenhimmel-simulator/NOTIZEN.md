@@ -305,3 +305,12 @@ Die Lichtintensität wurde angepasst, um den Kontrast zwischen den leuchtenden S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 35 (06.12.2026 04:51, von Fifos KI)
+Vorher verstanden: Ich füge eine leichte Rotations-Beschleunigung beim Pausieren hinzu, damit der Sternenhimmel bei der Pause sanft abbremst, anstatt abrupt zu stoppen; dabei könnte die mathematische Interpolation bei zu schnellen Werten ruckeln.
+
+Die Funktion `dreheHimmel` in `himmel.js` wurde um eine sanfte Abbrems-Logik mit `lerp` ergänzt, sodass die Bewegung bei der Pause elegant ausklingt. Das Projekt ist nun vollständig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
