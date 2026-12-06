@@ -3,9 +3,10 @@ import { buehne, steuerung, boden } from "./buehne.js";
 import { baueHimmelkugel, streueSterne, zeichneSternbilder, dreheHimmel } from "./himmel.js";
 
 const { szene, kamera, renderer, los } = buehne(0x050816);
-szene.add(new THREE.AmbientLight(0xffffff, 0.7));
-steuerung(kamera, renderer, new THREE.Vector3(0, 0.8, 0));
-boden(szene, 12, 0x050816);
+szene.add(new THREE.AmbientLight(0xffffff, 0.4));
+kamera.position.set(0, 2, 6);
+steuerung(kamera, renderer, new THREE.Vector3(0, 1.2, 0));
+boden(szene, 12, 0x020308);
 
 const himmel = baueHimmelkugel(szene);
 streueSterne(himmel, 80);
