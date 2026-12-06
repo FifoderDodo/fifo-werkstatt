@@ -6,8 +6,8 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Himmelsdrehung und Leertaste zum Pausieren einbauen – der Sternenhimmel wandert sanft weiter und hält per Leertaste an.
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
-- [x] Projekt vollständig abgeschlossen (Fertig).
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
+- [x] Projekt vollständig abgeschlossen (Fertig).
 
 ## Bauplan
 himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
@@ -16,4 +16,4 @@ himmel.js: zeichneSternbilder(gruppe) -> nichts, gerufen von index.html
 himmel.js: dreheHimmel(gruppe, pausiert) -> nichts, gerufen von los in index.html
 
 ## Status
-✅ Alle Aufgaben erledigt – Projekt ist fertiggestellt und läuft fehlerfrei.
+✅ Alle Aufgaben erledigt – Das Projekt ist vollständig, getestet und einsatzbereit.
