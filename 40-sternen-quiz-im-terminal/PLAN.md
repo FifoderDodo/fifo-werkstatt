@@ -2,7 +2,7 @@ Ziel: Am Ende kann man damit: ein 10-Fragen-Sternenquiz im Terminal spielen (3 M
 
 - [x] Erste 3 Fragen zu markanten Wintersternbildern entwerfen und Eingabelogik programmieren
 - [x] Timer (3 Minuten) und Punktezählung einbauen
-- [ ] Restliche 7 Fragen zu Dezember-Sternbildern hinzufügen
+- [x] Restliche 7 Fragen zu Dezember-Sternbildern hinzufügen
 - [ ] Feedback pro Antwort (Richtig/Falsch mit Kurzerklärung) ausgeben
 - [ ] Highscore speichern und am Ende anzeigen
 - [ ] Spiel per Enter neu startbar machen
