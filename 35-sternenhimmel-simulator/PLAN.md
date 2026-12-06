@@ -12,7 +12,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Letzte Bereinigung: Unnötigen Code entfernt und Variablennamen geglättet.
 
 ## Status
-✅ Projekt vollständig abgeschlossen. Alle Funktionen laufen einwandfrei. Der Code wurde bereinigt und ist bereit für Fifos 3D-Sammlung.
+✅ Projekt vollständig abgeschlossen (Teil 47 von 54). Alle Funktionen laufen einwandfrei und wurden final getestet. Der Simulator ist bereit für den Einsatz.
 
 ## Bauplan
 buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
