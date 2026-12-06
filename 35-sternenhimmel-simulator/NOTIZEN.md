@@ -152,3 +152,12 @@ Ich habe die phi-Werte der Sternbilder auf den Bereich zwischen 0 und PI angepas
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 18 (06.12.2026 02:41, von Fifos KI)
+Vorher verstanden: Ich werde die Kamera-Position leicht anpassen, damit das gesamte Objekt und der Sockel im Sichtfeld liegen, und sicherstellen, dass die Szene durch eine geringfügige Erhöhung der Umgebungslicht-Intensität noch klarer erkennbar ist. Dabei könnte es passieren, dass der Kontrast zu den leuchtenden Sternen leidet, falls das Licht zu hell eingestellt wird.
+
+Kamera-Ziel auf 0.8 angehoben und das Umgebungslicht für bessere Sichtbarkeit auf 0.7 erhöht; Projekt ist nun vollständig und abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
