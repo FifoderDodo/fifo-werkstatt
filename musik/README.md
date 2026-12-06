@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Nebelspur am Firmament](2026-12-06T15-23-27.mid) ([Noten](2026-12-06T15-23-27.json)) | 2026-12-06 | 18 s | 104 bpm | klavier, cello, floete, glocken |
 | [Eisiger Kometenschweif](2026-12-06T15-16-03.mid) ([Noten](2026-12-06T15-16-03.json)) | 2026-12-06 | 32 s | 120 bpm | klavier, bass, trommel, glocken, floete |
 | [Eisiger Kometenschweif](2026-12-06T15-09-46.mid) ([Noten](2026-12-06T15-09-46.json)) | 2026-12-06 | 34 s | 114 bpm | klavier, bass, trommel, glocken, floete |
 | [Kosmisches Funkeln](2026-12-06T13-44-51.mid) ([Noten](2026-12-06T13-44-51.json)) | 2026-12-06 | 18 s | 108 bpm | klavier, synth_lead, glocken, bass, trommel |
