@@ -6,6 +6,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Himmelsdrehung und Leertaste zum Pausieren einbauen – der Sternenhimmel wandert sanft weiter und hält per Leertaste an.
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert (Projekt fertig).
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
+- [x] Projekt vollständig abgeschlossen.
 
 ## Bauplan
 himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
