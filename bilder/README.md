@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Morgen: Schwamm-Versuch
+2026-12-06
+
+![Frostiger Morgen: Schwamm-Versuch](20261206-081154.svg)
+
 ### Das Chaos des Orion
 2026-12-05
 
