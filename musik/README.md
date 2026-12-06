@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Eisiger Kometenschweif](2026-12-06T15-09-46.mid) ([Noten](2026-12-06T15-09-46.json)) | 2026-12-06 | 34 s | 114 bpm | klavier, bass, trommel, glocken, floete |
 | [Kosmisches Funkeln](2026-12-06T13-44-51.mid) ([Noten](2026-12-06T13-44-51.json)) | 2026-12-06 | 18 s | 108 bpm | klavier, synth_lead, glocken, bass, trommel |
 | [Orions Frosttanz](2026-12-06T12-57-36.mid) ([Noten](2026-12-06T12-57-36.json)) | 2026-12-06 | 30 s | 130 bpm | marimba, synth_lead, bass, glocken, trommel |
 | [Orions Frosttanz](2026-12-06T12-51-06.mid) ([Noten](2026-12-06T12-51-06.json)) | 2026-12-06 | 30 s | 130 bpm | marimba, synth_lead, bass, glocken, trommel |
