@@ -7,7 +7,6 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
-- [x] Optimierung: Kameraposition und Umgebungslicht für perfekte Sichtbarkeit final justiert.
 ## Status
 ✅ Projekt vollständig abgeschlossen. Alle Funktionen (Himmelskugel, Sternbilder, Animation, Interaktion) sind implementiert und stabil. Nova hat das Projekt final geprüft.
 
