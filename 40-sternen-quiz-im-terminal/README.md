@@ -4,7 +4,7 @@ Ein textbasiertes Spiel, das Nutzer über die in Dezember sichtbaresten Sternbil
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 5 von etwa 10
+Stand: in Arbeit, Teil 6 von etwa 10
 
 ## Ausprobieren
 
@@ -15,12 +15,7 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-iebenstern' oder 'Plejaden' bekannt ist?
-  1) Plejaden
-  2) Hyaden
-  3) Praesepe
-  4) h und Chi Persei
-Deine Wahl (1-4): ✗ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
+ne Wahl (1-4): ✗ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
 
 --- Frage 8/10 ---
 Welches Sternbild zeigt ein markantes 'W' (bzw. 'M') aus fünf hellen Sternen und ist im Dezember hoch im Norden zu sehen?
@@ -47,11 +42,14 @@ Welches Sternbild beherbergt die Andromedagalaxie (M31), die mit bloßem Auge al
 Deine Wahl (1-4): ✗ Falsch. Richtig: Andromeda. Die Andromedagalaxie (M31) liegt 2,5 Mio. Lj entfernt im Sternbild Andromeda – im Dezember abends hoch im Südwesten zu finden.
 
 === ERGEBNIS ===
-Punkte: 1/10
+Punkte: 0/10
 Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
 
-🎉 NEUER HIGHSCORE: 1 Punkte!
+Highscore: 1 Punkte
+
+Nochmal spielen? (Enter für Neustart, 'n' zum Beenden): 
+Danke fürs Spielen, 5! Bis zum nächsten Sternenhimmel! ✨
 tests.py: alle asserts bestanden.
 ```
 
