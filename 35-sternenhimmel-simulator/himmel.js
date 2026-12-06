@@ -120,8 +120,9 @@ export function justiereSicht(szene, kamera) {
   const umgebungslicht = new THREE.AmbientLight(0x223355, 0.8);
   szene.add(umgebungslicht);
 
-  // Punktlicht fuer bessere Sichtbarkeit der Sternbilder
-  const licht = new THREE.PointLight(0xffffff, 1.5, 5);
+  // Punktlicht durch sanftes gerichtetes Licht ersetzt fuer gleichmaessige Leuchtkraft
+  const licht = new THREE.DirectionalLight(0xffffff, 1.2);
+  licht.position.set(1, 1, 1);
   szene.add(licht);
 
   // Kameraposition fuer freien Blick auf Himmelskugel und Sockel
