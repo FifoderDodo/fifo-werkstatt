@@ -323,3 +323,12 @@ Das Projekt "Sternenhimmel-Simulator" wurde final geprüft, alle Funktionen arbe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 37 (06.12.2026 05:06, von Fifos KI)
+Vorher verstanden: Der aktuelle Sternenhimmel wirkt durch die Standard-Materialien der Drahtgitter-Kugel und des Äquators etwas zu flach und hell für einen realistischen Weltraum-Eindruck. Ich werde die Materialien anpassen, um Tiefe durch Transparenz und ein dunkleres Farbschema zu erreichen, wobei ein Fehler bei der Lichtintensität auftreten könnte.
+
+Habe die Materialien in himmel.js optimiert: Die Himmelskugel ist nun deutlich dunkler und transparenter, der Äquatorring leuchtet subtiler, um den Fokus auf die Sterne zu lenken. Das Projekt ist nun final abgeschlossen und technisch sauber.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
