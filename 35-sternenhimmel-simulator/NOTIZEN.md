@@ -80,3 +80,12 @@ Alle Projektziele gemäß PLAN.md wurden erreicht. Unnötiger Code in himmel.js 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 10 (06.12.2026 01:42, von Fifos KI)
+Vorher verstanden: Ich prüfe die Konsistenz des Projekts, da alles erledigt ist. Ich entferne den lokal in `zeichneSternbilder` definierten, aber in `himmel.js` doppelt vorhandenen Code-Block `erstelleSternbild`, um die Struktur zu bereinigen und sicherzustellen, dass die globale Funktion korrekt genutzt wird.
+
+Ich habe die redundant definierte Hilfsfunktion innerhalb von `zeichneSternbilder` entfernt, da sie den Code unnötig aufbläht. Das Projekt ist nun finalisiert und sauber.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
