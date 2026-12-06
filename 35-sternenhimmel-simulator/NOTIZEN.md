@@ -269,3 +269,12 @@ Habe die PLAN.md als "Abgeschlossen" finalisiert und den Kommentar zur pulsieren
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 31 (06.12.2026 04:22, von Fifos KI)
+Vorher verstanden: Ich prüfe die Konsistenz des Projekts, da der Status auf "Abgeschlossen" steht, aber ein letzter Blick auf die Lichtverhältnisse in `himmel.js` nötig ist, um sicherzustellen, dass die Sternbilder in der dunklen Umgebung korrekt zur Geltung kommen. Es besteht die Gefahr, dass die Punktlicht-Intensität bei dynamischer Skalierung der Kugel zu Schlagschatten führt, daher stelle ich die Lichtquelle auf
+
+Ich habe die Lichtquelle in `himmel.js` optimiert, um eine gleichmäßige Ausleuchtung der Sternbilder ohne störende Schattenwürfe bei der pulsierenden Animation zu gewährleisten. Das Projekt ist nun vollständig stabil.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
