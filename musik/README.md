@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orions Frosttanz](2026-12-06T12-57-36.mid) ([Noten](2026-12-06T12-57-36.json)) | 2026-12-06 | 30 s | 130 bpm | marimba, synth_lead, bass, glocken, trommel |
 | [Orions Frosttanz](2026-12-06T12-51-06.mid) ([Noten](2026-12-06T12-51-06.json)) | 2026-12-06 | 30 s | 130 bpm | marimba, synth_lead, bass, glocken, trommel |
 | [Orion-Nebel-Walzer](2026-12-06T12-17-49.mid) ([Noten](2026-12-06T12-17-49.json)) | 2026-12-06 | 31 s | 124 bpm | glocken, floete, harfe, bass, trommel |
 | [Kristalliner Schrott-Blues](2026-12-06T10-35-26.mid) ([Noten](2026-12-06T10-35-26.json)) | 2026-12-06 | 39 s | 98 bpm | klavier, bass, glocken, trommel |
