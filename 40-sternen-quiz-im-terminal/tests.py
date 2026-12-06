@@ -1,4 +1,4 @@
-from main import frage, lade_fragen, stelle_frage, spiele_quiz
+from main import frage, lade_fragen, stelle_frage, spiele_quiz, lade_highscore, speichere_highscore
 import time
 import builtins
 from io import StringIO
@@ -73,8 +73,39 @@ def test_feedback_ausgabe():
     assert "Testerklärung" in output
     print("feedback test ok")
 
+
+def test_highscore():
+    # Teste laden/speichern Highscore
+    import os
+    test_file = "highscore.txt"
+    # Backup existing
+    backup = None
+    if os.path.exists(test_file):
+        with open(test_file, "r") as f:
+            backup = f.read()
+    try:
+        # Test default 0
+        if os.path.exists(test_file):
+            os.remove(test_file)
+        assert lade_highscore() == 0
+        # Test save and load
+        speichere_highscore(42)
+        assert lade_highscore() == 42
+        speichere_highscore(100)
+        assert lade_highscore() == 100
+        print("highscore test ok")
+    finally:
+        # Restore
+        if backup is not None:
+            with open(test_file, "w") as f:
+                f.write(backup)
+        elif os.path.exists(test_file):
+            os.remove(test_file)
+
+
 if __name__ == "__main__":
     test_frage_logik()
     test_fragen_inhalt()
     test_timer_abbruch()
     test_feedback_ausgabe()
+    test_highscore()
