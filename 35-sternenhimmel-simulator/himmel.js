@@ -100,15 +100,15 @@ export function zeichneSternbilder(gruppe) {
 
   // Orion (Naehe Himmelsaequator)
   erstelleSternbild([
-    { phi: 1.4, theta: 0.2 }, { phi: 1.4, theta: -0.2 }, // 0, 1 (Schultern)
-    { phi: 1.6, theta: 0.1 }, { phi: 1.6, theta: 0 }, { phi: 1.6, theta: -0.1 }, // 2, 3, 4 (Guertel)
-    { phi: 1.8, theta: 0.2 }, { phi: 1.8, theta: -0.2 } // 5, 6 (Fuesse)
-  ], [[0, 1], [2, 3], [3, 4], [0, 2], [1, 4], [2, 5], [4, 6]]);
+    { phi: 1.45, theta: 0.2 }, { phi: 1.45, theta: -0.2 },
+    { phi: 1.6, theta: 0.1 }, { phi: 1.6, theta: 0 }, { phi: 1.6, theta: -0.1 },
+    { phi: 1.8, theta: 0.2 }, { phi: 1.8, theta: -0.2 }
+  ], [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]]);
 
-  // Großer Bär / Wagen (Noerdlicher)
+  // Großer Bär (Noerdlicher)
   erstelleSternbild([
-    { phi: 0.5, theta: 2.3 }, { phi: 0.6, theta: 2.6 }, { phi: 0.8, theta: 2.5 }, { phi: 0.7, theta: 2.2 }, // 0,1,2,3 (Kasten)
-    { phi: 0.9, theta: 2.8 }, { phi: 1.0, theta: 3.0 }, { phi: 1.1, theta: 3.1 } // 4,5,6 (Deichsel)
+    { phi: 0.4, theta: 2.3 }, { phi: 0.5, theta: 2.6 }, { phi: 0.7, theta: 2.5 }, { phi: 0.6, theta: 2.2 },
+    { phi: 0.8, theta: 2.8 }, { phi: 0.9, theta: 3.0 }, { phi: 1.0, theta: 3.2 }
   ], [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5], [5, 6]]);
 }
 
