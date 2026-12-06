@@ -114,3 +114,12 @@ Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()
 Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
 ```
+
+## Teil 12 (07.12.2026 00:39, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `window.prompt()` im Browser und hake den Punkt in `PLAN.md` ab. Dabei muss abgefangen werden, dass `prompt()` bei Abbruch `null` oder einen leeren String zurückgibt, damit in diesem Fall sauber der Standardwert verwendet wird und `main()` ohne Fehler weiterläuft.
+
+`frage(text, standard)` in `quiz.js` als `async`-Funktion mit `window.prompt()` und Fallback auf `standard` umgesetzt sowie den entsprechenden Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Duplicate export of 'main'
+```
