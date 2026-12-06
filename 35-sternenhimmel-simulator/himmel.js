@@ -114,3 +114,12 @@ export function dreheHimmel(gruppe, pausiert) {
     gruppe.rotation.y += 0.002;
   }
 }
+
+export function justiereSicht(szene, kamera) {
+  // Sanftes Umgebungslicht fuer klare Konturen im Nachthimmel
+  const umgebungslicht = new THREE.AmbientLight(0xddeeff, 0.65);
+  szene.add(umgebungslicht);
+
+  // Kameraposition fuer freien Blick auf Himmelskugel und Sockel
+  kamera.position.set(0, 2.3, 5.2);
+}
