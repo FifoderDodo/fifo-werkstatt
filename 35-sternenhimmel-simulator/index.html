@@ -2,7 +2,7 @@
 import { buehne, steuerung, boden } from "./buehne.js";
 import { baueHimmelkugel, streueSterne, zeichneSternbilder, dreheHimmel, justiereSicht } from "./himmel.js";
 
-const { szene, kamera, renderer, los } = buehne(0x050816);
+const { szene, kamera, renderer, los } = buehne(0x020205);
 justiereSicht(szene, kamera);
 steuerung(kamera, renderer, new THREE.Vector3(0, 1.5, 0));
 boden(szene, 12, 0x020308);
