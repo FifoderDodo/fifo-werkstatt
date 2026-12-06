@@ -123,3 +123,14 @@ Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text,
 ```
 Uncaught SyntaxError: Duplicate export of 'main'
 ```
+
+## Teil 13 (07.12.2026 00:46, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()`, damit Benutzereingaben im Browser entgegengenommen werden können, und hake den Punkt in `PLAN.md` ab. Dabei muss ich darauf achten, `frage` als `async`-Funktion umzusetzen, bei Abbruch (`null`) oder leerer Eingabe den `standard`-Wert zurückzugeben und keinen doppelten Export von `main` zu
+
+Die Platzhalterfunktion `frage(text, standard)` in `quiz.js` wurde durch eine `async`-Implementierung mit `prompt()` und Fallback auf `standard` ersetzt. Außerdem wurde der entsprechende Aufgabenpunkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+```
