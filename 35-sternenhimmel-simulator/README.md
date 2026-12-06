@@ -4,7 +4,7 @@ Eine kleine 3D-Kugel, in der die echten Sternbilder als Linien wandern und leuch
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 25 von etwa 34
+Stand: in Arbeit, Teil 26 von etwa 34
 
 ## Ausprobieren
 
