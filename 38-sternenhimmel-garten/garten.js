@@ -1,20 +1,21 @@
 // Fifos frostiger Sternenhimmel-Garten
 export function richteHimmel(szene, kamera) {
-  // Frostiger Nachthimmel mit sanftem Nebel
-  szene.background = new THREE.Color(0x0a1530);
-  szene.fog = new THREE.Fog(0x0a1530, 5, 40);
+  // Hellerer, frostiger Nachthimmel mit weitem Nebel für bessere Sichtbarkeit
+  const frostFarbe = 0x1a2a4a;
+  szene.background = new THREE.Color(frostFarbe);
+  szene.fog = new THREE.Fog(frostFarbe, 10, 120);
 
-  // Helleres, klares Mondlicht
-  const mondlicht = new THREE.DirectionalLight(0xffffff, 5);
-  mondlicht.position.set(20, 20, 20);
+  // Starkes Mondlicht für klare Konturen
+  const mondlicht = new THREE.DirectionalLight(0xffffff, 6);
+  mondlicht.position.set(30, 40, 30);
   szene.add(mondlicht);
 
-  // Deutlichere Umgebungshelligkeit
-  const umgebungslicht = new THREE.AmbientLight(0xffffff, 3);
+  // Kräftiges, bläuliches Umgebungslicht
+  const umgebungslicht = new THREE.AmbientLight(0x4488ff, 2.5);
   szene.add(umgebungslicht);
 
-  // Kamera weiter weg für besseren Überblick
-  kamera.position.set(25, 25, 25);
+  // Kamera weiter weg und auf die Mitte gerichtet
+  kamera.position.set(35, 30, 35);
   kamera.lookAt(0, 0, 0);
 }
 
