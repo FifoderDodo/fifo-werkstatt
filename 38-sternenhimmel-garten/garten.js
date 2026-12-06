@@ -20,11 +20,26 @@ export function richteHimmel(szene, kamera) {
 }
 
 export function baueEisboden(szene) {
-  const geo = new THREE.PlaneGeometry(30, 30);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x66aadd, side: THREE.DoubleSide });
+  // Eine dicke Eisplatte statt einer dünnen Fläche für mehr Substanz
+  const geo = new THREE.CylinderGeometry(20, 21, 0.8, 32);
+  const mat = new THREE.MeshStandardMaterial({ 
+    color: 0x88ccff, 
+    emissive: 0x112244,
+    roughness: 0.1,
+    metalness: 0.5
+  });
   const boden = new THREE.Mesh(geo, mat);
-  boden.rotation.x = -Math.PI / 2;
+  
+  // Etwas tiefer setzen, damit die Oberseite auf y=0 liegt
+  boden.position.y = -0.4;
   szene.add(boden);
+
+  // Kleiner Trick: Ein zweiter, flacherer Ring für den Frost-Rand
+  const randGeo = new THREE.TorusGeometry(20, 0.2, 8, 64);
+  const randMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xaabbff });
+  const rand = new THREE.Mesh(randGeo, randMat);
+  rand.rotation.x = Math.PI / 2;
+  szene.add(rand);
 }
 
 export function streueKristalle(szene, anzahl) {
