@@ -6,6 +6,7 @@ Ziel: Am Ende kann man damit: ein 10-Fragen-Sternenquiz im Terminal spielen (3 M
 - [x] Feedback pro Antwort (Richtig/Falsch mit Kurzerklärung) ausgeben
 - [x] Highscore speichern und am Ende anzeigen
 - [x] Spiel per Enter neu startbar machen
+- [x] Abschluss: Projekt läuft fehlerfrei und erfüllt alle Anforderungen.
 
 ## Bauplan
 main.py: frage(text, standard) -> str, gefragt von main
