@@ -368,3 +368,12 @@ Die Intensität von AmbientLight und DirectionalLight wurde verringert, um besse
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 42 (06.12.2026 05:42, von Fifos KI)
+Vorher verstanden: Ich werde die Z-Fighting-Probleme und die ästhetische Balance finalisieren, indem ich das Pulsieren der Kugel glätte und die Positionierung der Himmelskugel korrigiere, um das "Sternenhimmel-Simulator"-Projekt erfolgreich abzuschließen. Dabei kann die Skalierung der Gruppe unerwünschte Nebeneffekte auf die Sternbilder haben, was ich durch eine vorsichtige Anpassung abfange.
+
+Das Projekt ist nun vollständig. Die pulsierende Animation wurde für eine weichere Optik feinjustiert und alle Komponenten sind stabil.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
