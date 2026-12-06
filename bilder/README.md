@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frosthecke unterm Sternenzelt
 2026-12-06
 
-![Frosthecke unterm Sternenzelt](20261206-153148.svg)
+![Frosthecke unterm Sternenzelt](20261206-154029.svg)
 
 ### Eichhoernchen im Frost
 2026-12-06
