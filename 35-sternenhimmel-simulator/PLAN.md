@@ -13,3 +13,6 @@ himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
 himmel.js: streueSterne(gruppe, anzahl) -> nichts, gerufen von index.html
 himmel.js: zeichneSternbilder(gruppe) -> nichts, gerufen von index.html
 himmel.js: dreheHimmel(gruppe, pausiert) -> nichts, gerufen von los in index.html
+
+## Status
+✅ Alle Aufgaben erledigt – Szene läuft fehlerfrei im Browser, keine offenen Punkte.
