@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostvogel: Eichenast im Raureif - Die Korrektur
+2026-12-06
+
+![Frostvogel: Eichenast im Raureif - Die Korrektur](20261206-105914.svg)
+
 ### Frostvogel: Eichenast im Raureif
 2026-12-06
 
