@@ -6,11 +6,11 @@ export function baueHimmelkugel(szene) {
 
   // Zarte Himmelskugel als Orientierungsnetz
   const kugelMat = new THREE.MeshStandardMaterial({
-    color: 0x3366cc,
-    emissive: 0x112255,
+    color: 0x1a2a6c,
+    emissive: 0x050a1a,
     wireframe: true,
     transparent: true,
-    opacity: 0.45
+    opacity: 0.3
   });
   const kugel = new THREE.Mesh(new THREE.SphereGeometry(1.6, 18, 12), kugelMat);
   gruppe.add(kugel);
