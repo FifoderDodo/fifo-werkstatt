@@ -33,7 +33,7 @@ export function baueHimmelkugel(szene) {
   polarstern.position.y = 1.6;
   gruppe.add(polarstern);
 
-  // Kleiner Sockel unter der Kugel
+  // Sockel unter der Kugel
   const sockelMat = new THREE.MeshStandardMaterial({
     color: 0x2a3348,
     emissive: 0x0b1020
@@ -110,7 +110,7 @@ export function erstelleSternbild(gruppe, punkteDaten, verbindungen) {
 }
 
 export function dreheHimmel(gruppe, pausiert) {
-  if (!pausiert && gruppe) {
+  if (!pausiert) {
     gruppe.rotation.y += 0.002;
   }
 }
