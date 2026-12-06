@@ -3,6 +3,7 @@ import { buehne, steuerung, boden } from "./buehne.js";   // Vollbild, wächst m
 import { baueHimmelkugel, streueSterne, zeichneSternbilder, dreheHimmel } from "./himmel.js";
 
 const { szene, kamera, renderer, los } = buehne(0x050816);
+szene.add(new THREE.AmbientLight(0x223355, 1.5));
 steuerung(kamera, renderer, new THREE.Vector3(0, 1.5, 0));
 boden(szene, 12, 0x0d1324);
 
