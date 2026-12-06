@@ -1,4 +1,26 @@
 import time
+import os
+
+HIGHSCORE_DATEI = "highscore.txt"
+
+def lade_highscore() -> int:
+    """Lädt den Highscore aus der Datei, gibt 0 zurück bei Fehler."""
+    try:
+        with open(HIGHSCORE_DATEI, "r", encoding="utf-8") as f:
+            inhalt = f.read().strip()
+            return int(inhalt) if inhalt else 0
+    except Exception:
+        return 0
+
+
+def speichere_highscore(wert: int) -> None:
+    """Speichert den Highscore in die Datei."""
+    try:
+        with open(HIGHSCORE_DATEI, "w", encoding="utf-8") as f:
+            f.write(str(wert))
+    except Exception:
+        pass  # Still fehlschlagen, Spiel läuft weiter
+
 
 def frage(text, standard):
     """Fragt eine Eingabe mit Standardwert ab, fängt EOFError ab."""
@@ -143,6 +165,14 @@ def main():
     ende = time.time()
     zeit_abgelaufen = (ende - start) >= zeit_limit
     zeige_ergebnis(punkte, len(fragen), ende - start, zeit_abgelaufen)
+
+    # Highscore laden, vergleichen, speichern, anzeigen
+    highscore = lade_highscore()
+    if punkte > highscore:
+        speichere_highscore(punkte)
+        print(f"\n🎉 NEUER HIGHSCORE: {punkte} Punkte!")
+    else:
+        print(f"\nHighscore: {highscore} Punkte")
 
 
 if __name__ == "__main__":
