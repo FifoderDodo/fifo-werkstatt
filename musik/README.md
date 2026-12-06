@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stadt-Schnee-Groove](2026-12-06T10-29-06.mid) ([Noten](2026-12-06T10-29-06.json)) | 2026-12-06 | 33 s | 116 bpm | klavier, bass, glocken, trommel |
 | [Stadt-Schnee-Groove](2026-12-06T10-23-23.mid) ([Noten](2026-12-06T10-23-23.json)) | 2026-12-06 | 37 s | 104 bpm | floete, klavier, bass, trommel |
 | [Kristalliner Schrott-Blues](2026-12-06T08-39-17.mid) ([Noten](2026-12-06T08-39-17.json)) | 2026-12-06 | 22 s | 88 bpm | klavier, bass, trommel, glocken |
 | [Schuppen-Sirius](2026-12-05T23-07-16.mid) ([Noten](2026-12-05T23-07-16.json)) | 2026-12-05 | 27 s | 144 bpm | klavier, bass, trommel |
