@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion im Frostlicht
+2026-12-06
+
+![Orion im Frostlicht](20261206-093707.svg)
+
 ### Frostiges Sternengeflimmer
 2026-12-06
 
