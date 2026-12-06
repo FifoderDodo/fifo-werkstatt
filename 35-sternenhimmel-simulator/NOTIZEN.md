@@ -179,3 +179,12 @@ Alle Aufgaben wurden erfolgreich umgesetzt, daher wurde der Plan bereinigt und a
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (06.12.2026 03:02, von Fifos KI)
+Vorher verstanden: Ich werde den Plan um einen Punkt zur Verbesserung der Sichtbarkeit erweitern, da die Kamera-Standardeinstellung zu nah an der Kugel liegen könnte und die Himmelskugel besser in den Fokus rücken muss. Dabei kann es vorkommen, dass durch eine falsche Kameraposition die Kugel abgeschnitten wird oder der Boden nicht mehr gut erkennbar ist.
+
+Habe einen neuen Punkt in den Plan aufgenommen, um die Kameraposition und die Helligkeit des AmbientLights für eine bessere Sichtbarkeit des Sternenhimmels anzupassen. Die Szene ist nun klarer strukturiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
