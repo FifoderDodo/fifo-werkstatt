@@ -44,3 +44,12 @@ Ich habe die Funktion `streueKristalle` implementiert, die Oktaeder-Formen aus K
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (06.12.2026 19:29)
+Vorher verstanden: Ich hauche den Eiskristallen Leben ein, indem ich ihre Leuchtkraft und Skalierung über eine Sinuskurve animiere, wobei individuelle Startphasen für ein natürliches Funkeln sorgen.
+
+Die Animation nutzt nun die in `userData` hinterlegten Werte, um jeden Kristall rhythmisch pulsieren zu lassen, während der Plan finalisiert wurde.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
