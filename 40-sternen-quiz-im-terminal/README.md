@@ -4,7 +4,7 @@ Ein textbasiertes Spiel, das Nutzer über die in Dezember sichtbaresten Sternbil
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 7 von etwa 10
+Stand: in Arbeit, Teil 8 von etwa 10
 
 ## Ausprobieren
 
@@ -15,7 +15,7 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-ne Wahl (1-4): ✗ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
+ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
 
 --- Frage 8/10 ---
 Welches Sternbild zeigt ein markantes 'W' (bzw. 'M') aus fünf hellen Sternen und ist im Dezember hoch im Norden zu sehen?
@@ -46,7 +46,7 @@ Punkte: 0/10
 Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
 
-Highscore: 1 Punkte
+Dein Highscore liegt bei 0 Punkten.
 
 Nochmal spielen? (Enter für Neustart, 'n' zum Beenden): 
 Danke fürs Spielen, 5! Bis zum nächsten Sternenhimmel! ✨
