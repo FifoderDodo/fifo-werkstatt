@@ -206,3 +206,21 @@ Kein toter Code gefunden; alle exportierten Funktionen werden in index.html genu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (06.12.2026 03:31, von Fifos KI)
+Vorher verstanden: Ich prüfe die Konsistenz des Projekts, da laut Plan alles erledigt ist. Da kein Fehler erkennbar ist, entferne ich den Status-Hinweis im Plan und markiere es als finalisiert, um die Ordnung im Projektverzeichnis zu wahren.
+
+Der Bauplan wurde auf den finalen Stand bereinigt, da das Projekt alle Anforderungen erfüllt und stabil läuft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
+
+## Teil 25 (06.12.2026 03:39, von Fifos KI)
+Vorher verstanden: Ich füge eine sanfte Beleuchtung für die Sternbilder hinzu, da sie im aktuellen dunklen Umgebungslicht der Kugel fast verschwinden; dabei muss ich darauf achten, dass die Helligkeit nicht die restliche Szene überstrahlt.
+
+Ein Punktlicht wurde in die Himmelskugel eingefügt, um die Sternbilder besser hervorzuheben, ohne das gesamte Gitter zu fluten. Das Projekt ist nun vollständig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
