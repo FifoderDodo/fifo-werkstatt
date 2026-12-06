@@ -26,3 +26,12 @@ Ich habe die Platzhalter-Funktion `zeichneSternbilder` in `himmel.js` durch eine
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (06.12.2026 00:59, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die sanfte Drehung der Himmelskugel in `dreheHimmel` und fügt in `index.html` einen Tastatur-Listener für die Leertaste zum Umschalten des Pause-Zustands hinzu. Dabei könnte schiefgehen, dass die Drehgeschwindigkeit zu hoch ist, `gruppe` nicht geprüft wird oder die Leertaste bei Fokusverlust oder ohne `preventDefault()` unerwartet reagiert.
+
+Ich habe die Platzhalter-Funktion `dreheHimmel` in `himmel.js` durch eine sanfte Rotation um die Y-Achse ersetzt, in `index.html` die Pause-Steuerung per Leertaste eingebaut und den letzten Punkt in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
