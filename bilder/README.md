@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion im Nebelpunkt
 2026-12-06
 
-![Orion im Nebelpunkt](20261206-183601.svg)
+![Orion im Nebelpunkt](20261206-184039.svg)
 
 ### Eisige Ruhe
 2026-12-06
