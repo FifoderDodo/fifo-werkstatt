@@ -4,7 +4,7 @@ Eine kleine winterliche 3D-Welt, in der leuchtende Sternbilder als Eiskristalle 
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 5 von etwa 4
+Stand: in Arbeit, Teil 6 von etwa 4
 
 ## Ausprobieren
 
