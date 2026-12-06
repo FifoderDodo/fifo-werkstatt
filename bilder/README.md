@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild im Schwammnebel
+2026-12-06
+
+![Sternbild im Schwammnebel](20261206-081812.svg)
+
 ### Frostiger Morgen: Schwamm-Versuch
 2026-12-06
 
