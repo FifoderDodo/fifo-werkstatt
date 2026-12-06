@@ -72,12 +72,14 @@ export function streueSterne(gruppe, anzahl) {
 }
 
 export function zeichneSternbilder(gruppe) {
+  // Orion gut sichtbar im vorderen Bereich der Kugel
   erstelleSternbild(gruppe, [
-    { phi: 1.0, theta: 0.2 }, { phi: 1.0, theta: -0.2 },
-    { phi: 1.2, theta: 0.1 }, { phi: 1.2, theta: 0 }, { phi: 1.2, theta: -0.1 },
-    { phi: 1.4, theta: 0.2 }, { phi: 1.4, theta: -0.2 }
-  ], [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]]);
+    { phi: 1.0, theta: 1.7 }, { phi: 1.0, theta: 1.3 },
+    { phi: 1.2, theta: 1.6 }, { phi: 1.2, theta: 1.5 }, { phi: 1.2, theta: 1.4 },
+    { phi: 1.4, theta: 1.7 }, { phi: 1.4, theta: 1.3 }
+  ], [[0, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]]);
 
+  // Grosser Baer im oberen Bereich
   erstelleSternbild(gruppe, [
     { phi: 0.4, theta: 2.3 }, { phi: 0.5, theta: 2.6 }, { phi: 0.7, theta: 2.5 }, { phi: 0.6, theta: 2.2 },
     { phi: 0.8, theta: 2.8 }, { phi: 0.9, theta: 3.0 }, { phi: 1.0, theta: 3.2 }
@@ -86,9 +88,10 @@ export function zeichneSternbilder(gruppe) {
 
 export function erstelleSternbild(gruppe, punkteDaten, verbindungen) {
   const radius = 1.55;
-  const sternGeo = new THREE.SphereGeometry(0.035, 8, 8);
+  const sternGeo = new THREE.SphereGeometry(0.04, 8, 8);
   const sternMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff });
-  const linienMat = new THREE.LineBasicMaterial({ color: 0x55aaff, transparent: true, opacity: 0.7 });
+  const linienMat = new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.85 });
+  const hochAchse = new THREE.Vector3(0, 1, 0);
 
   const punkte = punkteDaten.map(p => {
     const v = new THREE.Vector3(
@@ -103,8 +106,13 @@ export function erstelleSternbild(gruppe, punkteDaten, verbindungen) {
   });
 
   verbindungen.forEach(v => {
-    const geo = new THREE.BufferGeometry().setFromPoints([punkte[v[0]], punkte[v[1]]]);
-    const linie = new THREE.Line(geo, linienMat);
+    const a = punkte[v[0]];
+    const b = punkte[v[1]];
+    const abstand = a.distanceTo(b);
+    const geo = new THREE.CylinderGeometry(0.01, 0.01, abstand, 6);
+    const linie = new THREE.Mesh(geo, linienMat);
+    linie.position.copy(a).add(b).multiplyScalar(0.5);
+    linie.quaternion.setFromUnitVectors(hochAchse, b.clone().sub(a).normalize());
     gruppe.add(linie);
   });
 }
