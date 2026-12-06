@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Pinselkunst
+2026-12-06
+
+![Frostige Pinselkunst](20261206-120526.svg)
+
 ### Staffelei im Frostnebel
 2026-12-06
 
