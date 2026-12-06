@@ -341,3 +341,12 @@ Da das Projekt laut PLAN.md vollständig abgeschlossen ist, habe ich den Code au
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 39 (06.12.2026 05:20, von Fifos KI)
+Vorher verstanden: Der untere Bereich der Szene zeigt einen visuellen Fehler (wahrscheinlich Z-Fighting zwischen Bodenplane und Sockel der Himmelskugel bei y≈0), zudem wirkt der Polarstern oben wie eine „Sonne“; ich entferne die störende Bodenplane, da ein Himmelsimulator keinen Boden braucht.
+
+Einen neuen Planpunkt für den visuellen Fix eingetragen, `boden()`-Aufruf in index.html entfernt, Planstatus aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
