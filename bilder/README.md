@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frosthecke im Sternenflimmern
+2026-12-06
+
+![Frosthecke im Sternenflimmern](20261206-154752.svg)
+
 ### Frosthecke unterm Sternenzelt
 2026-12-06
 
