@@ -350,3 +350,12 @@ Einen neuen Planpunkt für den visuellen Fix eingetragen, `boden()`-Aufruf in in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 40 (06.12.2026 05:28, von Fifos KI)
+Vorher verstanden: Dieser Schritt entfernt den ungenutzten Import von `boden` in `index.html` sowie den veralteten Bauplan-Eintrag in `PLAN.md`, da alle acht Planpunkte erledigt sind und die Szene fehlerfrei läuft. Dabei darf kein benötigter Import oder Aufruf versehentlich gelöscht werden, damit der Sternenhimmel weiter startet.
+
+Der ungenutzte `boden`-Import in `index.html` und der dazugehörige Eintrag im Bauplan von `PLAN.md` wurden als toter Code entfernt. Das Projekt „Sternenhimmel-Simulator“ ist damit vollständig fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
