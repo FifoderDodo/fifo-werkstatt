@@ -7,6 +7,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
+- [x] Visuellen Fehler im unteren Bereich beheben: Bodenplane entfernt, da sie mit Sockel z-fightet und den Himmelsblick stört.
 ## Status
 ✅ Projekt vollständig abgeschlossen und visuell finalisiert. Alle Funktionen laufen einwandfrei.
 
