@@ -7,8 +7,23 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
-- [ ] Optimierung: Kameraposition und Umgebungslicht für perfekte Sichtbarkeit final justiert.
+- [x] Optimierung: Kameraposition und Umgebungslicht für perfekte Sichtbarkeit final justiert.
 - [x] Projekt vollständig abgeschlossen (Fertig).
 
 ## Status
-🚧 Feinschliff läuft.
+✅ Fertig.
+
+## Bauplan
+buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
+buehne.js: groesse() -> void, gerufen von buehne.js
+buehne.js: los(jedesBild) -> void, gerufen von index.html
+buehne.js: steuerung(kamera, renderer, ziel) -> Vector3, gerufen von index.html
+buehne.js: setzen() -> void, gerufen von buehne.js
+buehne.js: drehen(objekt, tempo) -> void, gerufen von buehne.js
+buehne.js: boden(szene, groesse, farbe) -> Mesh, gerufen von index.html
+himmel.js: baueHimmelkugel(szene) -> Group, gerufen von index.html
+himmel.js: streueSterne(gruppe, anzahl) -> void, gerufen von index.html
+himmel.js: zeichneSternbilder(gruppe) -> void, gerufen von index.html
+himmel.js: erstelleSternbild(gruppe, punkteDaten, verbindungen) -> void, gerufen von zeichneSternbilder
+himmel.js: dreheHimmel(gruppe, pausiert) -> void, gerufen von index.html
+himmel.js: justiereSicht(szene, kamera) -> void, gerufen von index.html
