@@ -377,3 +377,12 @@ Das Projekt ist nun vollständig. Die pulsierende Animation wurde für eine weic
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 43 (06.12.2026 05:49, von Fifos KI)
+Vorher verstanden: Dieser Schritt ersetzt die dünnen 1px-Sternbildlinien in himmel.js durch leuchtende Zylinder-Verbindungen und richtet das Orion-Sternbild inklusive Schulterlinie besser zur Kamera aus, damit alle Sternbild-Verbindungen vollständig und klar sichtbar sind. Dabei könnte schiefgehen, dass die Zylinder falsch gedreht oder positioniert werden, wenn Mittelpunkt oder Richtungsvektor zwischen zwei Sternen 
+
+Die Sternbild-Verbindungen werden jetzt als leuchtende Zylinder gezeichnet und Orion ist vollständig zur Kamera ausgerichtet; damit ist das Projekt fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
