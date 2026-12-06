@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Geflimmer: Version Raureif und Sternenlicht
+2026-12-06
+
+![Frostiges Geflimmer: Version Raureif und Sternenlicht](20261206-092540.svg)
+
 ### Orion im Raureif
 2026-12-06
 
