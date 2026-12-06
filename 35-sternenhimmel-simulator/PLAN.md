@@ -18,7 +18,6 @@ buehne.js: los(jedesBild) -> void, gerufen von index.html
 buehne.js: steuerung(kamera, renderer, ziel) -> Vector3, gerufen von index.html
 buehne.js: setzen() -> void, gerufen von buehne.js
 buehne.js: drehen(objekt, tempo) -> void, gerufen von buehne.js
-buehne.js: boden(szene, groesse, farbe) -> Mesh, gerufen von index.html
 himmel.js: baueHimmelkugel(szene) -> Group, gerufen von index.html
 himmel.js: streueSterne(gruppe, anzahl) -> void, gerufen von index.html
 himmel.js: zeichneSternbilder(gruppe) -> void, gerufen von index.html
