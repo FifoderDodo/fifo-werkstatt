@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion im Raureif
+2026-12-06
+
+![Orion im Raureif](20261206-082410.svg)
+
 ### Sternbild im Schwammnebel
 2026-12-06
 
