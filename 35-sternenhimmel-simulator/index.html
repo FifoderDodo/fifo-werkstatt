@@ -19,7 +19,11 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
+let zeit = 0;
 los(() => {
+  zeit += 0.02;
+  const puls = 1 + Math.sin(zeit) * 0.02;
+  himmel.scale.set(puls, puls, puls);
   dreheHimmel(himmel, pausiert);
 });
 </script></body>
