@@ -17,3 +17,12 @@ Kamera-Blickwinkel zentriert, weiches Mondlicht verstärkt und linearen Frostneb
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Das Bild zeigt einen großflächigen, dunklen Gradienten von Nachtblau zu einem etwas helleren Blau am unteren Rand. Es sind keine Details, Objekte oder Strukture). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 3 (06.12.2026 16:55)
+Vorher verstanden: Ich richte das frostige Ambiente ein und behebe das Sichtbarkeitsproblem, indem ich die Nebelreichweite erhöhe, da die Kamera bisher außerhalb des sichtbaren Bereichs stand. Dabei achte ich auf hellere, kräftigere Farben und eine größere Distanz für den Überblick.
+
+Nebelreichweite (Fog) deutlich erhöht, Lichtintensität verstärkt und Kamera-Position für bessere Übersicht angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
