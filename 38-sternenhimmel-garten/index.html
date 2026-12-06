@@ -1,0 +1,14 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}</style><body><script type="module">
+import { buehne, steuerung } from "./buehne.js";
+import { richteHimmel, baueEisboden, streueKristalle, animiereGarten } from "./garten.js";
+
+const { szene, kamera, renderer, los } = buehne(0x060c18);
+steuerung(kamera, renderer);
+richteHimmel(szene, kamera);
+baueEisboden(szene);
+streueKristalle(szene, 24);
+
+los((zeit) => {
+  animiereGarten(zeit);
+});
+</script></body>
