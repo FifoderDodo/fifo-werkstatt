@@ -8,3 +8,12 @@ PLAN.md angelegt mit Ziel und 5 Prüfpunkten, Bauplan mit 8 Funktionen skizziert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 2 (06.12.2026 22:49)
+Vorher verstanden: Implementiere die Funktion lade_fragen() in quiz.js, die ein Array mit 10 Sternen-Quiz-Fragen zurückgibt (je Frage: frage, antwort, optionen), damit das Quiz echte Inhalte hat statt leerer Platzhalter.
+
+Platzhalter-Funktion lade_fragen() durch echte Implementierung mit 10 Dezember-Sternbilder-Fragen ersetzt (Orion, Sirius, Beteigeuze, Rigel, Plejaden, Kassiopeia, Großer Hund, Zwillinge, Stier, Himmelsäquator).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
