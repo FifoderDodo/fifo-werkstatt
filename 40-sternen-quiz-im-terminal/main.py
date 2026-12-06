@@ -1,5 +1,4 @@
 import time
-import os
 
 HIGHSCORE_DATEI = "highscore.txt"
 
@@ -130,10 +129,6 @@ def spiele_quiz(fragen, start_zeit, zeit_limit=180):
         if time.time() - start_zeit >= zeit_limit:
             print(f"\n⏰ Zeit abgelaufen! ({zeit_limit // 60} Minuten)")
             break
-        if f["antwort"] == "":
-            print(f"\n--- Frage {i}/{len(fragen)} ---")
-            print("kommt noch: weitere Fragen")
-            continue
         if stelle_frage(f, i, len(fragen)):
             punkte += 1
     return punkte
