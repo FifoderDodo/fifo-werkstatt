@@ -8,3 +8,12 @@ PLAN.md mit Projektziel und Bauplan angelegt, richteHimmel in garten.js implemen
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Das Bild zeigt keine erkennbaren Inhalte einer 3D-Szene. Es ist lediglich ein minimalistisches Design aus einer dunkelblauen Fläche im oberen Bereich und einer ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 2 (06.12.2026 16:45)
+Vorher verstanden: In diesem Schritt passe ich richteHimmel an, damit Kamera, Mondlicht und Frostnebel eine klare räumliche Nachtstimmung erzeugen und nicht wie eine zweigeteilte Farbfläche wirken; schiefgehen könnte, dass zu dichter Nebel die Geometrie wieder verschluckt oder die Kamera am Boden vorbeischaut.
+
+Kamera-Blickwinkel zentriert, weiches Mondlicht verstärkt und linearen Frostnebel eingerichtet.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Das Bild zeigt einen großflächigen, dunklen Gradienten von Nachtblau zu einem etwas helleren Blau am unteren Rand. Es sind keine Details, Objekte oder Strukture). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
