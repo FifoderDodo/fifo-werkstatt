@@ -10,7 +10,15 @@ const himmel = baueHimmelkugel(szene);
 streueSterne(himmel, 80);
 zeichneSternbilder(himmel);
 
+let pausiert = false;
+window.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    pausiert = !pausiert;
+  }
+});
+
 los(() => {
-  dreheHimmel(himmel, false);
+  dreheHimmel(himmel, pausiert);
 });
 </script></body>
