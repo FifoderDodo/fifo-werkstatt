@@ -26,3 +26,12 @@ Nebelreichweite (Fog) deutlich erhöht, Lichtintensität verstärkt und Kamera-P
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (06.12.2026 19:09)
+Vorher verstanden: In diesem Schritt erstelle ich eine dicke, schimmernde Eisplatte statt einer dünnen Fläche, damit der Boden Substanz hat und das „schwebende Raute“-Problem gelöst wird. Dabei muss das Material so eingestellt werden, dass es das Mondlicht reflektiert und frostig glänzt.
+
+Ich habe die flache Plane durch eine Zylinder-Geometrie mit Tiefe ersetzt und das Material mit Metallkraft und Glanz für den Eisschimmer verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
