@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frost im Park
 2026-12-06
 
-![Frost im Park](20261206-172355.svg)
+![Frost im Park](20261206-172946.svg)
 
 ### Frosthecke im Sternenflimmern
 2026-12-06
