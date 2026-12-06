@@ -18,11 +18,10 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-let zeit = 0;
+let t = 0;
 los(() => {
-  zeit += 0.02;
-  // Dezentes pulsierendes Leuchten fuer Tiefe
-  const puls = 1 + Math.sin(zeit * 0.5) * 0.015;
+  t += 0.02;
+  const puls = 1 + Math.sin(t * 0.5) * 0.015;
   himmel.scale.set(puls, puls, puls);
   dreheHimmel(himmel, pausiert);
 });
