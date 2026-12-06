@@ -120,11 +120,11 @@ export function justiereSicht(szene, kamera) {
   const umgebungslicht = new THREE.AmbientLight(0x223355, 0.8);
   szene.add(umgebungslicht);
 
-  // Punktlicht durch sanftes gerichtetes Licht ersetzt fuer gleichmaessige Leuchtkraft
-  const licht = new THREE.DirectionalLight(0xffffff, 1.2);
+  // Dezentes gerichtetes Licht zur subtilen Betonung der Kugelform
+  const licht = new THREE.DirectionalLight(0xffffff, 0.4);
   licht.position.set(1, 1, 1);
   szene.add(licht);
 
-  // Kameraposition fuer freien Blick auf Himmelskugel und Sockel
-  kamera.position.set(0, 2.3, 5.2);
+  // Kameraposition fuer optimalen Blick auf das Himmelszentrum
+  kamera.position.set(0, 2.0, 4.5);
 }
