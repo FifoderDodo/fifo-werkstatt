@@ -5,20 +5,20 @@ export function baueHimmelkugel(szene) {
   gruppe.position.set(0, 1.8, 0);
 
   // Zarte Himmelskugel als Orientierungsnetz
-  const kugelMat = new THREE.MeshStandardMaterial({
-    color: 0x1a2a6c,
-    emissive: 0x050a1a,
+  const kugelMat = new THREE.MeshBasicMaterial({
+    color: 0x0a1020,
     wireframe: true,
     transparent: true,
-    opacity: 0.3
+    opacity: 0.15
   });
   const kugel = new THREE.Mesh(new THREE.SphereGeometry(1.6, 18, 12), kugelMat);
   gruppe.add(kugel);
 
   // Leuchtender Himmelsaequator
-  const ringMat = new THREE.MeshStandardMaterial({
-    color: 0x44ddff,
-    emissive: 0x1188bb
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0x2266aa,
+    transparent: true,
+    opacity: 0.5
   });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.03, 10, 48), ringMat);
   ring.rotation.x = Math.PI / 2;
@@ -118,11 +118,11 @@ export function dreheHimmel(gruppe, pausiert) {
 
 export function justiereSicht(szene, kamera) {
   // Sanftes Umgebungslicht fuer klare Konturen im Nachthimmel
-  const umgebungslicht = new THREE.AmbientLight(0x223355, 0.8);
+  const umgebungslicht = new THREE.AmbientLight(0x111122, 0.5);
   szene.add(umgebungslicht);
 
   // Dezentes gerichtetes Licht zur subtilen Betonung der Kugelform
-  const licht = new THREE.DirectionalLight(0xffffff, 0.4);
+  const licht = new THREE.DirectionalLight(0x88aaff, 0.3);
   licht.position.set(1, 1, 1);
   szene.add(licht);
 
