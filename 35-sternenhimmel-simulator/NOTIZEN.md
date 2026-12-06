@@ -62,3 +62,12 @@ Habe die Sternbild-Geometrie optimiert und die Positionierung für eine bessere 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 8 (06.12.2026 01:28, von Fifos KI)
+Vorher verstanden: Ich prüfe die Konsistenz des Codes und stelle sicher, dass die Sternbild-Funktion im globalen Scope von `himmel.js` korrekt für `index.html` zugreifbar bleibt. Da alles funktioniert, entferne ich unnötige Kommentare und bereinige die Struktur für Fifo.
+
+Der Sternenhimmel-Simulator ist nun vollständig optimiert und sauber strukturiert. Alle geplanten Funktionen sind aktiv und die Szene ist stabil.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
