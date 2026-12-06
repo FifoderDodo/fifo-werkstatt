@@ -4,7 +4,7 @@ Ein textbasiertes Spiel, das Nutzer über die in Dezember sichtbaresten Sternbil
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 2 von etwa 10
+Stand: in Arbeit, Teil 3 von etwa 10
 
 ## Ausprobieren
 
@@ -15,56 +15,39 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-ifo): Hallo 5! Willkommen beim Sternen-Quiz (Dezember-Himmel).
-10 Fragen, 3 Minuten – viel Spaß!
-
---- Frage 1/10 ---
-Welches Sternbild dominiert den Dezemberhimmel mit seinem markanten Gürtel aus drei Sternen?
-  1) Orion
-  2) Großer Bär
-  3) Kassiopeia
-  4) Skorpion
-Deine Wahl (1-4): ✗ Falsch. Richtig: Orion. Orion ist das auffälligste Wintersternbild – sein Gürtel aus Alnitak, Alnilam und Mintaka leuchtet hell im Süden.
-
---- Frage 2/10 ---
-Wie heißt der hellste Stern am Nachthimmel, der im Großen Hund (Canis Major) leuchtet?
-  1) Sirius
-  2) Beteigeuze
-  3) Rigel
-  4) Prokyon
-Deine Wahl (1-4): ✗ Falsch. Richtig: Sirius. Sirius (Alpha Canis Majoris) ist mit -1,46 mag der hellste Fixstern – im Dezember funkelt er tief im Südosten.
-
---- Frage 3/10 ---
-Welches Sternbild trägt ein rotes Auge (Aldebaran) und einen V-förmigen Kopf?
-  1) Stier (Taurus)
-  2) Zwillinge (Gemini)
-  3) Widder (Aries)
-  4) Fuhrmann (Auriga)
-Deine Wahl (1-4): ✗ Falsch. Richtig: Stier (Taurus). Der Stier zeigt den roten Riesen Aldebaran als Auge und die Hyaden als V-förmigen Kopf – neben ihm die Plejaden.
-
---- Frage 4/10 ---
-kommt noch: weitere Fragen
-
---- Frage 5/10 ---
-kommt noch: weitere Fragen
-
---- Frage 6/10 ---
-kommt noch: weitere Fragen
-
---- Frage 7/10 ---
-kommt noch: weitere Fragen
+ernhaufen im Stier, der als 'Siebenstern' oder 'Plejaden' bekannt ist?
+  1) Plejaden
+  2) Hyaden
+  3) Praesepe
+  4) h und Chi Persei
+Deine Wahl (1-4): ✗ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
 
 --- Frage 8/10 ---
-kommt noch: weitere Fragen
+Welches Sternbild zeigt ein markantes 'W' (bzw. 'M') aus fünf hellen Sternen und ist im Dezember hoch im Norden zu sehen?
+  1) Kassiopeia
+  2) Cepheus
+  3) Andromeda
+  4) Perseus
+Deine Wahl (1-4): ✗ Falsch. Richtig: Kassiopeia. Kassiopeia mit ihren fünf Hauptsternen (Schedar, Caph, Gamma, Ruchbah, Segin) bildet ein breites W – zirkumpolär, also das ganze Jahr sichtbar.
 
 --- Frage 9/10 ---
-kommt noch: weitere Fragen
+Welcher Stern im Perseus ändert alle 2,87 Tage seine Helligkeit und heißt 'Dämonenstern'?
+  1) Algol
+  2) Mirfak
+  3) Algenib
+  4) Almach
+Deine Wahl (1-4): ✗ Falsch. Richtig: Algol. Algol (Beta Persei) ist ein bedeckungsveränderlicher Stern – alle 2,87 Tage sinkt seine Helligkeit von 2,1 auf 3,4 mag für wenige Stunden.
 
 --- Frage 10/10 ---
-kommt noch: weitere Fragen
+Welches Sternbild beherbergt die Andromedagalaxie (M31), die mit bloßem Auge als nebliger Fleck sichtbar ist?
+  1) Andromeda
+  2) Pegasus
+  3) Dreieck (Triangulum)
+  4) Kassiopeia
+Deine Wahl (1-4): ✗ Falsch. Richtig: Andromeda. Die Andromedagalaxie (M31) liegt 2,5 Mio. Lj entfernt im Sternbild Andromeda – im Dezember abends hoch im Südwesten zu finden.
 
 === ERGEBNIS ===
-Punkte: 0/10
+Punkte: 1/10
 Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
 tests.py: alle asserts bestanden.
