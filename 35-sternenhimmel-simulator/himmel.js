@@ -50,23 +50,21 @@ export function streueSterne(gruppe, anzahl) {
   // Gemeinsame Form und drei helle Sternfarben fuer den Nachthimmel
   const sternGeo = new THREE.SphereGeometry(0.025, 6, 6);
   const farben = [
-    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xddeeff }),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff }),
     new THREE.MeshStandardMaterial({ color: 0xfff4d6, emissive: 0xffdd99 }),
     new THREE.MeshStandardMaterial({ color: 0xcce6ff, emissive: 0x88bbff })
   ];
 
   for (let i = 0; i < anzahl; i++) {
-    // Gleichmaessige Verteilung auf der Innenseite der Kugel ohne Pol-Ballung
-    const winkel = Math.random() * Math.PI * 2;
-    const cosPhi = Math.random() * 2 - 1;
-    const sinPhi = Math.sqrt(1 - cosPhi * cosPhi);
-    const radius = 1.5;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const radius = 1.45;
 
     const stern = new THREE.Mesh(sternGeo, farben[i % farben.length]);
     stern.position.set(
-      radius * sinPhi * Math.cos(winkel),
-      radius * cosPhi,
-      radius * sinPhi * Math.sin(winkel)
+      radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.sin(theta)
     );
     stern.scale.setScalar(0.7 + Math.random() * 0.6);
     gruppe.add(stern);
