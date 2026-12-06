@@ -11,7 +11,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Projekt vollständig abgeschlossen (Fertig).
 
 ## Status
-✅ Fertig.
+✅ Fertig – alle Funktionen implementiert, getestet und lauffähig.
 
 ## Bauplan
 buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
