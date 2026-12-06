@@ -188,3 +188,12 @@ Habe einen neuen Punkt in den Plan aufgenommen, um die Kameraposition und die He
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 22 (06.12.2026 03:10, von Fifos KI)
+Vorher verstanden: In diesem Schritt ergänze ich den fehlenden Bauplan in PLAN.md, baue daraus die Funktion justiereSicht zur finalen Abstimmung von Kameraposition und Umgebungslicht in himmel.js ein und rufe sie in index.html auf. Dabei muss ich darauf achten, dass der Importname in index.html exakt mit dem Export in himmel.js übereinstimmt und kein doppeltes Umgebungslicht entsteht, damit die Himmelskugel weder üb
+
+Die neue Funktion justiereSicht(szene, kamera) in himmel.js setzt Umgebungslicht und Kameraposition für optimale Sichtbarkeit und wird in index.html statt der bisherigen Einzelzeilen aufgerufen. Außerdem wurde der Bauplan in PLAN.md ergänzt und der letzte offene Punkt abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
