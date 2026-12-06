@@ -1,6 +1,6 @@
 Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden Sternbildern im Nachthimmel erkunden und per Steuerung betrachten.
 
-- [x] Sternbild-Verbindungen reparieren: leuchtende Zylinder statt dünner Linien und Orion vollständig zur Kamera ausgerichtet.
+- [x] Sternbild-Verbindungen repariert: leuchtende Zylinder statt dünner Linien und Orion vollständig zur Kamera ausgerichtet.
 - [x] Nachthimmel-Kugel und Basis aufbauen – man sieht eine blaue Gitter-Himmelskugel mit leuchtendem Äquatorring und Polarstern über dunklem Boden.
 - [x] Funkelnde Hintergrundsterne in der Kugel verteilen – viele helle Sternpunkte leuchten rundherum auf der Innenseite der Himmelskugel.
 - [x] Echte Sternbilder als leuchtende Linien zeichnen – markante Sternbilder wie Orion und Großer Bär erscheinen mit Sternen und Verbindungslinien.
