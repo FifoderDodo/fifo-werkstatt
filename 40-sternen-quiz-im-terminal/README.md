@@ -4,7 +4,7 @@ Ein textbasiertes Spiel, das Nutzer über die in Dezember sichtbaresten Sternbil
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 8 von etwa 10
+Stand: in Arbeit, Teil 9 von etwa 10
 
 ## Ausprobieren
 
@@ -46,7 +46,7 @@ Punkte: 0/10
 Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
 
-Dein Highscore liegt bei 0 Punkten.
+Dein Highscore liegt bei 1 Punkten.
 
 Nochmal spielen? (Enter für Neustart, 'n' zum Beenden): 
 Danke fürs Spielen, 5! Bis zum nächsten Sternenhimmel! ✨
