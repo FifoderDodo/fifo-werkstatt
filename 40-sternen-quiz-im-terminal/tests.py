@@ -1,4 +1,4 @@
-from main import frage, lade_fragen, stelle_frage, spiele_quiz, lade_highscore, speichere_highscore
+from main import frage, lade_fragen, stelle_frage, spiele_quiz, lade_highscore, speichere_highscore, frage_neustart
 import time
 import builtins
 from io import StringIO
@@ -103,9 +103,28 @@ def test_highscore():
             os.remove(test_file)
 
 
+def test_neustart():
+    original_input = builtins.input
+    try:
+        builtins.input = lambda _: ""
+        assert frage_neustart() is True
+        builtins.input = lambda _: "n"
+        assert frage_neustart() is False
+        builtins.input = lambda _: "nein"
+        assert frage_neustart() is False
+        def mock_eof(_):
+            raise EOFError
+        builtins.input = mock_eof
+        assert frage_neustart() is False
+    finally:
+        builtins.input = original_input
+
+
 if __name__ == "__main__":
     test_frage_logik()
     test_fragen_inhalt()
     test_timer_abbruch()
     test_feedback_ausgabe()
     test_highscore()
+    test_neustart()
+    print("tests ok")
