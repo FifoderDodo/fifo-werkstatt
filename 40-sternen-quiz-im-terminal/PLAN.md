@@ -5,10 +5,11 @@ Ziel: Am Ende kann man damit: ein 10-Fragen-Sternenquiz im Terminal spielen (3 M
 - [x] Restliche 7 Fragen zu Dezember-Sternbildern hinzufügen
 - [x] Feedback pro Antwort (Richtig/Falsch mit Kurzerklärung) ausgeben
 - [x] Highscore speichern und am Ende anzeigen
-- [ ] Spiel per Enter neu startbar machen
+- [x] Spiel per Enter neu startbar machen
 
 ## Bauplan
 main.py: frage(text, standard) -> str, gefragt von main
+main.py: frage_neustart() -> bool, gefragt von main
 main.py: lade_fragen() -> list[dict], gefragt von main
 main.py: stelle_frage(frage_dict, nummer, gesamt) -> bool, gefragt von main
 main.py: spiele_quiz(fragen, start_zeit, zeit_limit) -> int (punkte), gefragt von main
