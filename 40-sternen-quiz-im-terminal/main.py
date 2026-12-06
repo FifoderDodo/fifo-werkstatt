@@ -154,25 +154,42 @@ def zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen=False):
         print("Sternen-Anfänger – weiter so! 🌌")
 
 
+def frage_neustart() -> bool:
+    """Fragt ab, ob das Spiel per Enter neu gestartet werden soll."""
+    try:
+        antwort = input("\nNochmal spielen? (Enter für Neustart, 'n' zum Beenden): ").strip().lower()
+        return antwort not in ("n", "nein", "q", "quit", "exit")
+    except EOFError:
+        return False
+
+
 def main():
     name = frage("Wie heißt du?", "Fifo")
     print(f"Hallo {name}! Willkommen beim Sternen-Quiz (Dezember-Himmel).")
-    print("10 Fragen, 3 Minuten – viel Spaß!")
-    fragen = lade_fragen()
-    start = time.time()
-    zeit_limit = 180
-    punkte = spiele_quiz(fragen, start, zeit_limit)
-    ende = time.time()
-    zeit_abgelaufen = (ende - start) >= zeit_limit
-    zeige_ergebnis(punkte, len(fragen), ende - start, zeit_abgelaufen)
+    runden = 0
+    max_runden = 5
+    while runden < max_runden:
+        runden += 1
+        print("\n10 Fragen, 3 Minuten – viel Spaß!")
+        fragen = lade_fragen()
+        start = time.time()
+        zeit_limit = 180
+        punkte = spiele_quiz(fragen, start, zeit_limit)
+        ende = time.time()
+        zeit_abgelaufen = (ende - start) >= zeit_limit
+        zeige_ergebnis(punkte, len(fragen), ende - start, zeit_abgelaufen)
 
-    # Highscore laden, vergleichen, speichern, anzeigen
-    highscore = lade_highscore()
-    if punkte > highscore:
-        speichere_highscore(punkte)
-        print(f"\n🎉 NEUER HIGHSCORE: {punkte} Punkte!")
-    else:
-        print(f"\nHighscore: {highscore} Punkte")
+        # Highscore laden, vergleichen, speichern, anzeigen
+        highscore = lade_highscore()
+        if punkte > highscore:
+            speichere_highscore(punkte)
+            print(f"\n🎉 NEUER HIGHSCORE: {punkte} Punkte!")
+        else:
+            print(f"\nHighscore: {highscore} Punkte")
+
+        if not frage_neustart():
+            print(f"\nDanke fürs Spielen, {name}! Bis zum nächsten Sternenhimmel! ✨")
+            break
 
 
 if __name__ == "__main__":
