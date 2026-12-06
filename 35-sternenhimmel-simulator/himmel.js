@@ -72,11 +72,6 @@ export function streueSterne(gruppe, anzahl) {
 }
 
 export function zeichneSternbilder(gruppe) {
-  const radius = 1.55;
-  const sternGeo = new THREE.SphereGeometry(0.035, 8, 8);
-  const sternMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff });
-  const linienMat = new THREE.LineBasicMaterial({ color: 0x55aaff, transparent: true, opacity: 0.7 });
-
   // Orion (Naehe Himmelsaequator)
   erstelleSternbild(gruppe, [
     { phi: 1.45, theta: 0.2 }, { phi: 1.45, theta: -0.2 },
