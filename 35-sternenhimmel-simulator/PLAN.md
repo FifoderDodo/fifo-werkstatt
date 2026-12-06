@@ -16,4 +16,4 @@ himmel.js: zeichneSternbilder(gruppe) -> nichts, gerufen von index.html
 himmel.js: dreheHimmel(gruppe, pausiert) -> nichts, gerufen von los in index.html
 
 ## Status
-✅ Alle Aufgaben erledigt – Szene läuft fehlerfrei im Browser, keine offenen Punkte.
+✅ Alle Aufgaben erledigt – Projekt ist fertiggestellt und läuft fehlerfrei.
