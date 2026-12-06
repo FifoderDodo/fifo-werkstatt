@@ -7,6 +7,7 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Projekt vollständig abgeschlossen (Fertig).
+- [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
 
 ## Bauplan
 himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
