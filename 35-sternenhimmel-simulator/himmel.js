@@ -46,8 +46,6 @@ export function baueHimmelkugel(szene) {
   return gruppe;
 }
 
-// Interne Hilfsfunktion fuer Sternbilder wurde in zeichneSternbilder integriert
-
 export function streueSterne(gruppe, anzahl) {
   // Gemeinsame Form und drei helle Sternfarben fuer den Nachthimmel
   const sternGeo = new THREE.SphereGeometry(0.025, 6, 6);
