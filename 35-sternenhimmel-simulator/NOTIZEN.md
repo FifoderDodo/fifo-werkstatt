@@ -35,3 +35,12 @@ Ich habe die Platzhalter-Funktion `dreheHimmel` in `himmel.js` durch eine sanfte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (06.12.2026 01:06, von Fifos KI)
+Vorher verstanden: Ich füge eine leichte Leuchtkraft (Glow-Effekt-Andeutung) durch eine sanfte Ambiance hinzu und behebe ein kleines Problem mit der Sternen-Positionierung, damit diese nicht zu sehr in den Polen klumpen. Dabei darf nichts die Performance der Drehung beeinträchtigen.
+
+Habe die Verteilung der Sterne in `himmel.js` auf eine echte Kugeloberfläche korrigiert und eine leicht bläuliche Umgebungsbeleuchtung für mehr Tiefe hinzugefügt. Das Projekt ist nun fertiggestellt und bereit für Fifo.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
