@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eichhoernchen im Frost
+2026-12-06
+
+![Eichhoernchen im Frost](20261206-143638.svg)
+
 ### Eichhörnchen im Frostnebel
 2026-12-06
 
