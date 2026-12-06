@@ -35,3 +35,12 @@ Ich habe die flache Plane durch eine Zylinder-Geometrie mit Tiefe ersetzt und da
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (06.12.2026 19:19)
+Vorher verstanden: Ich werde schwebende, facettierte Kristalle erzeugen und im Raum verteilen, wobei ich ein leuchtendes Material nutze, damit sie wie glitzernde Sterne im Garten wirken; eine Herausforderung ist die Speicherung für die spätere Animation.
+
+Ich habe die Funktion `streueKristalle` implementiert, die Oktaeder-Formen aus Kugeln erzeugt und in einer Liste für die spätere Animation speichert, sowie den Eisschimmer des Bodens verstärkt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
