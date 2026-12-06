@@ -5,7 +5,60 @@ const HIGHSCORE_KEY = "sternenzug-highscore";
 const ZEIT_LIMIT = 180; // 3 Minuten
 
 // --- Platzhalter für noch nicht gebaute Funktionen ---
-function lade_fragen() { print("kommt noch: lade_fragen"); return []; }
+function lade_fragen() {
+  return [
+    {
+      frage: "Welches Sternbild dominiert den Dezemberhimmel mit seinem markanten Gürtel aus drei Sternen?",
+      optionen: ["Orion", "Großer Bär", "Kassiopeia", "Skorpion"],
+      antwort: "Orion"
+    },
+    {
+      frage: "Wie heißt der hellste Stern am Nachthimmel, der im Großen Hund (Canis Major) leuchtet?",
+      optionen: ["Sirius", "Beteigeuze", "Rigel", "Prokyon"],
+      antwort: "Sirius"
+    },
+    {
+      frage: "Welcher rote Riese markiert die linke Schulter des Orion?",
+      optionen: ["Beteigeuze", "Bellatrix", "Rigel", "Saiph"],
+      antwort: "Beteigeuze"
+    },
+    {
+      frage: "Welcher blaue Superriese bildet den rechten Fuß des Orion?",
+      optionen: ["Rigel", "Beteigeuze", "Bellatrix", "Saiph"],
+      antwort: "Rigel"
+    },
+    {
+      frage: "Wie nennt man den offenen Sternhaufen im Stier, der als 'Sieben Schwestern' bekannt ist?",
+      optionen: ["Plejaden", "Hyaden", "Kugelsternhaufen M13", "Orionnebel"],
+      antwort: "Plejaden"
+    },
+    {
+      frage: "Welches Sternbild bildet ein markantes 'W' am Nordhimmel und ist das ganze Jahr sichtbar?",
+      optionen: ["Kassiopeia", "Cepheus", "Drache", "Kleiner Bär"],
+      antwort: "Kassiopeia"
+    },
+    {
+      frage: "Welcher Stern ist der hellste im Sternbild Zwillinge (Gemini)?",
+      optionen: ["Pollux", "Castor", "Alhena", "Mebsuta"],
+      antwort: "Pollux"
+    },
+    {
+      frage: "Welches Sternbild enthält den roten Riesen Aldebaran als hellsten Stern?",
+      optionen: ["Stier", "Widder", "Zwillinge", "Krebs"],
+      antwort: "Stier"
+    },
+    {
+      frage: "Wie heißt der hellste Stern im Kleinen Hund (Canis Minor)?",
+      optionen: ["Prokyon", "Sirius", "Gomeisa", "Aludra"],
+      antwort: "Prokyon"
+    },
+    {
+      frage: "Welche gedachte Linie am Himmel trennt den Nord- vom Südhimmel?",
+      optionen: ["Himmelsäquator", "Ekliptik", "Milchstraße", "Meridian"],
+      antwort: "Himmelsäquator"
+    }
+  ];
+}
 function frage(text, standard) { print("kommt noch: frage"); return standard; }
 function spiele_quiz(fragen, start_zeit, zeit_limit) { print("kommt noch: spiele_quiz"); return 0; }
 function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) { print("kommt noch: zeige_ergebnis"); }
