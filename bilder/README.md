@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eichhörnchen im Frostnebel
+2026-12-06
+
+![Eichhörnchen im Frostnebel](20261206-141947.svg)
+
 ### Orion im Nebel
 2026-12-06
 
