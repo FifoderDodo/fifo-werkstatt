@@ -109,10 +109,11 @@ export function erstelleSternbild(gruppe, punkteDaten, verbindungen) {
   });
 }
 
+let aktuellesTempo = 0.002;
 export function dreheHimmel(gruppe, pausiert) {
-  if (!pausiert) {
-    gruppe.rotation.y += 0.002;
-  }
+  const zielTempo = pausiert ? 0 : 0.002;
+  aktuellesTempo += (zielTempo - aktuellesTempo) * 0.1;
+  gruppe.rotation.y += aktuellesTempo;
 }
 
 export function justiereSicht(szene, kamera) {
