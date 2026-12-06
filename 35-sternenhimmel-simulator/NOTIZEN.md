@@ -89,3 +89,12 @@ Ich habe die redundant definierte Hilfsfunktion innerhalb von `zeichneSternbilde
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 11 (06.12.2026 01:50, von Fifos KI)
+Vorher verstanden: Alle sieben Planpunkte sind bereits erledigt und die Szene läuft im Browser fehlerfrei, daher entferne ich nur noch die ungenutzten Variablen in `zeichneSternbilder` aus `himmel.js`. Dabei muss ich genau darauf achten, nur die vier toten Deklarationen zu löschen und keine von `erstelleSternbild` benötigten Zeilen zu verändern, damit die Sternbilder weiterhin gezeichnet werden.
+
+Ich habe die vier ungenutzten Variablen (`radius`, `sternGeo`, `sternMat`, `linienMat`) in `zeichneSternbilder` aus `himmel.js` entfernt. Damit ist das Projekt vollständig aufgeräumt und fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
