@@ -1,9 +1,11 @@
 from main import frage, lade_fragen, stelle_frage, spiele_quiz
 import time
+import builtins
+from io import StringIO
+import sys
 
 def test_frage_logik():
     # frage() mit EOFError -> Standardwert
-    import builtins
     original_input = builtins.input
     def mock_input_eof(prompt):
         raise EOFError
@@ -35,7 +37,44 @@ def test_timer_abbruch():
     assert punkte == 0, "Bei abgelaufener Zeit sollten 0 Punkte erreicht werden"
     print("timer test ok")
 
+def test_feedback_ausgabe():
+    # Teste dass stelle_frage Feedback korrekt ausgibt (mock input)
+    frage_dict = {
+        "frage": "Testfrage?",
+        "optionen": ["A", "B", "C", "D"],
+        "antwort": "A",
+        "erklaerung": "Testerklärung"
+    }
+    # Mock input für richtige Antwort
+    original_input = builtins.input
+    builtins.input = lambda _: "1"
+    # Capture stdout
+    old_stdout = sys.stdout
+    sys.stdout = StringIO()
+    richtig = stelle_frage(frage_dict, 1, 1)
+    output = sys.stdout.getvalue()
+    sys.stdout = old_stdout
+    builtins.input = original_input
+    assert richtig == True
+    assert "✓ Richtig!" in output
+    assert "Testerklärung" in output
+
+    # Mock input für falsche Antwort
+    builtins.input = lambda _: "2"
+    old_stdout = sys.stdout
+    sys.stdout = StringIO()
+    richtig = stelle_frage(frage_dict, 1, 1)
+    output = sys.stdout.getvalue()
+    sys.stdout = old_stdout
+    builtins.input = original_input
+    assert richtig == False
+    assert "✗ Falsch" in output
+    assert "Richtig: A" in output
+    assert "Testerklärung" in output
+    print("feedback test ok")
+
 if __name__ == "__main__":
     test_frage_logik()
     test_fragen_inhalt()
     test_timer_abbruch()
+    test_feedback_ausgabe()
