@@ -165,3 +165,47 @@ Zeit: 0 Sekunden
 Sternen-Anfänger – weiter so! 🌌
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 4 (06.12.2026 21:51)
+Vorher verstanden: Die Feedback-Funktion ist in `stelle_frage` bereits vollständig implementiert (Richtig/Falsch mit Erklärung wird ausgegeben), sie muss nur im Plan als erledigt markiert und die Tests verifiziert werden.
+
+PLAN.md aktualisiert: viertes Ziel auf [x] gesetzt; Tests laufen durch.
+
+```
+ernhaufen im Stier, der als 'Siebenstern' oder 'Plejaden' bekannt ist?
+  1) Plejaden
+  2) Hyaden
+  3) Praesepe
+  4) h und Chi Persei
+Deine Wahl (1-4): ✗ Falsch. Richtig: Plejaden. Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar.
+
+--- Frage 8/10 ---
+Welches Sternbild zeigt ein markantes 'W' (bzw. 'M') aus fünf hellen Sternen und ist im Dezember hoch im Norden zu sehen?
+  1) Kassiopeia
+  2) Cepheus
+  3) Andromeda
+  4) Perseus
+Deine Wahl (1-4): ✗ Falsch. Richtig: Kassiopeia. Kassiopeia mit ihren fünf Hauptsternen (Schedar, Caph, Gamma, Ruchbah, Segin) bildet ein breites W – zirkumpolär, also das ganze Jahr sichtbar.
+
+--- Frage 9/10 ---
+Welcher Stern im Perseus ändert alle 2,87 Tage seine Helligkeit und heißt 'Dämonenstern'?
+  1) Algol
+  2) Mirfak
+  3) Algenib
+  4) Almach
+Deine Wahl (1-4): ✗ Falsch. Richtig: Algol. Algol (Beta Persei) ist ein bedeckungsveränderlicher Stern – alle 2,87 Tage sinkt seine Helligkeit von 2,1 auf 3,4 mag für wenige Stunden.
+
+--- Frage 10/10 ---
+Welches Sternbild beherbergt die Andromedagalaxie (M31), die mit bloßem Auge als nebliger Fleck sichtbar ist?
+  1) Andromeda
+  2) Pegasus
+  3) Dreieck (Triangulum)
+  4) Kassiopeia
+Deine Wahl (1-4): ✗ Falsch. Richtig: Andromeda. Die Andromedagalaxie (M31) liegt 2,5 Mio. Lj entfernt im Sternbild Andromeda – im Dezember abends hoch im Südwesten zu finden.
+
+=== ERGEBNIS ===
+Punkte: 1/10
+Zeit: 0 Sekunden
+Sternen-Anfänger – weiter so! 🌌
+tests.py: alle asserts bestanden.
+```
