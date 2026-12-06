@@ -73,9 +73,9 @@ export function streueSterne(gruppe, anzahl) {
 
 export function zeichneSternbilder(gruppe) {
   erstelleSternbild(gruppe, [
-    { phi: 1.45, theta: 0.2 }, { phi: 1.45, theta: -0.2 },
-    { phi: 1.6, theta: 0.1 }, { phi: 1.6, theta: 0 }, { phi: 1.6, theta: -0.1 },
-    { phi: 1.8, theta: 0.2 }, { phi: 1.8, theta: -0.2 }
+    { phi: 1.0, theta: 0.2 }, { phi: 1.0, theta: -0.2 },
+    { phi: 1.2, theta: 0.1 }, { phi: 1.2, theta: 0 }, { phi: 1.2, theta: -0.1 },
+    { phi: 1.4, theta: 0.2 }, { phi: 1.4, theta: -0.2 }
   ], [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]]);
 
   erstelleSternbild(gruppe, [
