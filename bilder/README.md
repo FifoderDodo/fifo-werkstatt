@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Punktlandung im Gefrierfach
+2026-12-06
+
+![Punktlandung im Gefrierfach](20261206-195131.svg)
+
 ### Orion im Nebelpunkt
 2026-12-06
 
