@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| ["Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | in Arbeit, Teil 3 von etwa 10 |
+| ["Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | in Arbeit, Teil 4 von etwa 10 |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | in Arbeit, Teil 0 von etwa 4 |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
 | [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | fertig |
