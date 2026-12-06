@@ -48,3 +48,12 @@ Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` und gib
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
 ```
+
+## Teil 6 (06.12.2026 23:55, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()` im Browser und hake den entsprechenden Punkt in `PLAN.md` ab. Dabei muss darauf geachtet werden, dass `frage` ein Promise zurückgibt und bei Abbruch (`null`) oder leerer Eingabe sauber auf den `standard`-Wert zurückfällt, damit `main()` im Browser und in automatisierten Tests nicht mit `nu
+
+Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` mit Fallback auf `standard`, und der Punkt wurde in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
+```
