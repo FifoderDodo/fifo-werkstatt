@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternengeflimmer
+2026-12-06
+
+![Frostiges Sternengeflimmer](20261206-093152.svg)
+
 ### Frostiges Geflimmer: Version Raureif und Sternenlicht
 2026-12-06
 
