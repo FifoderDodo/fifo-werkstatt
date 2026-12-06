@@ -117,8 +117,12 @@ export function dreheHimmel(gruppe, pausiert) {
 
 export function justiereSicht(szene, kamera) {
   // Sanftes Umgebungslicht fuer klare Konturen im Nachthimmel
-  const umgebungslicht = new THREE.AmbientLight(0xddeeff, 0.65);
+  const umgebungslicht = new THREE.AmbientLight(0x223355, 0.8);
   szene.add(umgebungslicht);
+
+  // Punktlicht fuer bessere Sichtbarkeit der Sternbilder
+  const licht = new THREE.PointLight(0xffffff, 1.5, 5);
+  szene.add(licht);
 
   // Kameraposition fuer freien Blick auf Himmelskugel und Sockel
   kamera.position.set(0, 2.3, 5.2);
