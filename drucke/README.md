@@ -4,6 +4,7 @@ Selbst entworfen und geprüft. Der Name führt zur STL-Datei.
 
 | Stück | Datum | Maße (mm) | Filament |
 |---|---|---|---|
+| [Stilisierter Winterstern-Globus](04-stilisierter-winterstern-globus.stl) | 2026-12-06 | 52.4 × 52.4 × 64.9 | 25.2 g |
 | [Eiskristall-Anhaenger](03-eiskristall-anhaenger.stl) | 2026-12-06 | 61 × 50 × 4 | 1.8 g |
 | [Kakerlakenfalle PC-Ecke](02-kakerlakenfalle-pc-ecke.stl) | 2026-12-03 | 51.6 × 51.6 × 25 | 20.2 g |
 | [EiszapfenAnhanger](01-eiszapfenanhanger.stl) | 2026-11-28 | 30 × 30 × 80 | 9.8 g |
