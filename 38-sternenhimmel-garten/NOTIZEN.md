@@ -53,3 +53,12 @@ Die Animation nutzt nun die in `userData` hinterlegten Werte, um jeden Kristall 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (06.12.2026 19:36)
+Vorher verstanden: Der Szene fehlt ein optischer Mittelpunkt, um das Thema „Sternenhimmel-Garten“ abzurunden; ein zentraler Polar-Kristall sorgt für Orientierung und wertet die Ästhetik auf. Da dies der letzte Schritt ist, wird die Szene damit finalisiert und poliert.
+
+Ein leuchtender Polar-Kristall wurde als zentrales Element hinzugefügt, der Plan wurde aktualisiert und das Projekt ist nun fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
