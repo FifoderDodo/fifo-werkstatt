@@ -79,5 +79,20 @@ export function streueKristalle(szene, anzahl) {
 }
 
 export function animiereGarten(zeit) {
-  // Platzhalter für den nächsten Schritt: Kristalle pulsieren lassen
+  kristalle.forEach((kristall) => {
+    const { phase, speed } = kristall.userData;
+    // Sinuswelle für sanftes Auf- und Abschwellen
+    const welle = Math.sin(zeit * speed + phase);
+    
+    // Leuchtkraft pulsieren lassen
+    kristall.material.emissiveIntensity = 1.2 + 0.8 * welle;
+    
+    // Größe leicht mitschwingen lassen
+    const skale = 1.0 + 0.15 * welle;
+    kristall.scale.setScalar(skale);
+    
+    // Langsame, frostige Eigenrotation
+    kristall.rotation.y += 0.005;
+    kristall.rotation.z += 0.003;
+  });
 }
