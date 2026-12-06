@@ -7,7 +7,8 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Sternverteilung und Umgebungslicht korrigiert.
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
+- [ ] Optimierung: Kameraposition und Umgebungslicht für perfekte Sichtbarkeit final justiert.
 - [x] Projekt vollständig abgeschlossen (Fertig).
 
 ## Status
-✅ Das Projekt ist vollständig, getestet und einsatzbereit.
+🚧 Feinschliff läuft.
