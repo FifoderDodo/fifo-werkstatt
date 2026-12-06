@@ -78,6 +78,26 @@ export function streueKristalle(szene, anzahl) {
   }
 }
 
+export function bauePolarstern(szene) {
+  // Ein großer, diamantförmiger Kristall als Nordstern
+  const geo = new THREE.SphereGeometry(1.5, 4, 2);
+  const mat = new THREE.MeshStandardMaterial({ 
+    color: 0xffffaa, 
+    emissive: 0xffaa00,
+    emissiveIntensity: 2.5,
+    metalness: 1,
+    roughness: 0
+  });
+  const polar = new THREE.Mesh(geo, mat);
+  polar.position.set(0, 16, 0);
+  
+  // Eigene Animationsdaten für den Fixstern
+  polar.userData = { phase: 0, speed: 0.3 };
+  
+  szene.add(polar);
+  kristalle.push(polar);
+}
+
 export function animiereGarten(zeit) {
   kristalle.forEach((kristall) => {
     const { phase, speed } = kristall.userData;
