@@ -26,3 +26,16 @@ Checkbox für „Quiz-Fragen laden (lade_fragen)“ in PLAN.md auf erledigt gese
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (06.12.2026 23:02, von Fifos KI)
+Vorher verstanden: Dieser Schritt ersetzt den Platzhalter `frage(text, standard)` in `quiz.js` durch eine asynchrone Funktion, die per `prompt()` im Browser eine Benutzereingabe entgegennimmt und als Promise zurückgibt. Dabei kann schiefgehen, dass der Nutzer auf Abbrechen klickt (`null`) oder nur Leerzeichen eingibt, weshalb in diesen Fällen sauber auf den Standardwert zurückgefallen wird.
+
+Die Funktion `frage(text, standard)` in `quiz.js` wurde mit `prompt()` und Fallback auf den Standardwert implementiert und der entsprechende Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
