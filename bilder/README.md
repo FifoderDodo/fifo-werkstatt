@@ -2,6 +2,16 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion im Nebelpunkt
+2026-12-06
+
+![Orion im Nebelpunkt](20261206-183601.svg)
+
+### Eisige Ruhe
+2026-12-06
+
+![Eisige Ruhe](20261206-173555.svg)
+
 ### Frost im Park
 2026-12-06
 
