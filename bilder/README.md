@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Staffelei im Frostnebel
 2026-12-06
 
-![Staffelei im Frostnebel](20261206-114914.svg)
+![Staffelei im Frostnebel](20261206-115558.svg)
 
 ### Frostvogel: Eichenast im Raureif - Die Korrektur
 2026-12-06
