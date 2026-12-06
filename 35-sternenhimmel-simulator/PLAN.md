@@ -8,10 +8,8 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Finale Kamera-Justierung und Plattform-Anpassung.
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
 - [x] Optimierung: Kameraposition und Umgebungslicht für perfekte Sichtbarkeit final justiert.
-- [x] Projekt vollständig abgeschlossen (Fertig).
-
 ## Status
-✅ Fertig – alle Funktionen implementiert, getestet und lauffähig.
+✅ Projekt vollständig abgeschlossen. Alle Funktionen implementiert und getestet.
 
 ## Bauplan
 buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
