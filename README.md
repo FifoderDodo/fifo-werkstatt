@@ -7,8 +7,10 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
+| [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
+| [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | fertig |
 | [Orion-Sternenwarte](36-orion-sternenwarte/) | 3D-Szene | fertig |
-| [Sternenhimmel-Simulator](35-sternenhimmel-simulator/) | 3D-Szene | in Arbeit, Teil 0 von etwa 4 |
+| [Sternenhimmel-Simulator](35-sternenhimmel-simulator/) | 3D-Szene | fertig |
 | [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
 | [Mein Sternbild](33-mein-sternbild/) | 3D-Szene | fertig |
 | [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | fertig |
