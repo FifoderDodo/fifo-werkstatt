@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion im Nebel
+2026-12-06
+
+![Orion im Nebel](20261206-131447.svg)
+
 ### Serie Sternbild: Orion im Nebel
 2026-12-06
 
