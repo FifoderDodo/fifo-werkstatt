@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostvogel: Eichenast im Raureif
 2026-12-06
 
-![Frostvogel: Eichenast im Raureif](20261206-104221.svg)
+![Frostvogel: Eichenast im Raureif](20261206-104707.svg)
 
 ### Orion im Frostlicht
 2026-12-06
