@@ -9,11 +9,5 @@ Am Ende kann man damit: eine drehende 3D-Himmelskugel mit echten, leuchtenden St
 - [x] Feinschliff: Pulsierende Animation für mehr Tiefe hinzugefügt.
 - [x] Projekt vollständig abgeschlossen (Fertig).
 
-## Bauplan
-himmel.js: baueHimmelkugel(szene) -> gruppe, gerufen von index.html
-himmel.js: streueSterne(gruppe, anzahl) -> nichts, gerufen von index.html
-himmel.js: zeichneSternbilder(gruppe) -> nichts, gerufen von index.html
-himmel.js: dreheHimmel(gruppe, pausiert) -> nichts, gerufen von los in index.html
-
 ## Status
-✅ Alle Aufgaben erledigt – Das Projekt ist vollständig, getestet und einsatzbereit.
+✅ Das Projekt ist vollständig, getestet und einsatzbereit.
