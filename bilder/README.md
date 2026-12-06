@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Sternbild: Orion im Nebel
+2026-12-06
+
+![Serie Sternbild: Orion im Nebel](20261206-130250.svg)
+
 ### Frostige Pinselkunst
 2026-12-06
 
