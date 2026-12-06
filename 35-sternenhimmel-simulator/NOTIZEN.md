@@ -359,3 +359,12 @@ Der ungenutzte `boden`-Import in `index.html` und der dazugehörige Eintrag im B
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 41 (06.12.2026 05:35, von Fifos KI)
+Vorher verstanden: Ich reduziere die Lichtintensität, damit die Sterne und Linien nicht von zu starkem Umgebungslicht überstrahlt werden und die Himmelskugel besser erkennbar ist; ein zu schwaches Licht könnte die Szene zu dunkel machen.
+
+Die Intensität von AmbientLight und DirectionalLight wurde verringert, um bessere Kontraste zu erzielen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
