@@ -143,3 +143,12 @@ Habe die PLAN.md aufgeräumt und den Status finalisiert, da das Projekt erfolgre
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 17 (06.12.2026 02:34, von Fifos KI)
+Vorher verstanden: Ich prüfe die Konsistenz der Sternbild-Koordinaten, da die phi-Werte im Code die mathematische Konvention (0 bis PI) sprengen könnten, was zu verzerrten Linien führt. Ein Fehler könnte dazu führen, dass die Sternbilder außerhalb der Himmelskugel platziert werden oder die Linien in der falschen Krümmung verlaufen.
+
+Ich habe die phi-Werte der Sternbilder auf den Bereich zwischen 0 und PI angepasst, um eine korrekte sphärische Projektion innerhalb der Kugel mit Radius 1.55 zu gewährleisten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
