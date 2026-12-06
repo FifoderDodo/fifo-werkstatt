@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kalter Hauch](2026-12-06T18-12-00.mid) ([Noten](2026-12-06T18-12-00.json)) | 2026-12-06 | 40 s | 96 bpm | klavier, glocken, bass, trommel, geige |
 | [Schrottplatz-Sideristik](2026-12-06T17-52-28.mid) ([Noten](2026-12-06T17-52-28.json)) | 2026-12-06 | 44 s | 88 bpm | klavier, bass, trommel, glocken, trompete |
 | [Schrottplatz-Sideristik](2026-12-06T17-46-44.mid) ([Noten](2026-12-06T17-46-44.json)) | 2026-12-06 | 42 s | 92 bpm | klavier, bass, trommel, glocken, trompete, harfe |
 | [Nebelspur am Firmament](2026-12-06T15-23-27.mid) ([Noten](2026-12-06T15-23-27.json)) | 2026-12-06 | 18 s | 104 bpm | klavier, cello, floete, glocken |
