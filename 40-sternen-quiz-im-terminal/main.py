@@ -1,3 +1,5 @@
+import time
+
 def frage(text, standard):
     """Fragt eine Eingabe mit Standardwert ab, fängt EOFError ab."""
     try:
@@ -65,10 +67,13 @@ def stelle_frage(frage_dict, nummer, gesamt):
     return richtig
 
 
-def spiele_quiz(fragen):
-    """Spielt das Quiz durch, gibt erreichte Punktezahl zurück."""
+def spiele_quiz(fragen, start_zeit, zeit_limit=180):
+    """Spielt das Quiz durch, bricht nach zeit_limit Sekunden ab, gibt Punkte zurück."""
     punkte = 0
     for i, f in enumerate(fragen, 1):
+        if time.time() - start_zeit >= zeit_limit:
+            print(f"\n⏰ Zeit abgelaufen! ({zeit_limit // 60} Minuten)")
+            break
         if f["antwort"] == "":
             print(f"\n--- Frage {i}/{len(fragen)} ---")
             print("kommt noch: weitere Fragen")
@@ -78,11 +83,13 @@ def spiele_quiz(fragen):
     return punkte
 
 
-def zeige_ergebnis(punkte, gesamt, dauer):
-    """Zeigt Endergebnis mit Punkten und Zeit an."""
+def zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen=False):
+    """Zeigt Endergebnis mit Punkten, Zeit und Hinweis bei Zeitablauf an."""
     print(f"\n=== ERGEBNIS ===")
     print(f"Punkte: {punkte}/{gesamt}")
     print(f"Zeit: {dauer:.0f} Sekunden")
+    if zeit_abgelaufen:
+        print("⏰ Zeit war abgelaufen!")
     if punkte == gesamt:
         print("Sternen-Meister! 🌟")
     elif punkte >= gesamt * 0.7:
@@ -92,15 +99,16 @@ def zeige_ergebnis(punkte, gesamt, dauer):
 
 
 def main():
-    import time
     name = frage("Wie heißt du?", "Fifo")
     print(f"Hallo {name}! Willkommen beim Sternen-Quiz (Dezember-Himmel).")
     print("10 Fragen, 3 Minuten – viel Spaß!")
     fragen = lade_fragen()
     start = time.time()
-    punkte = spiele_quiz(fragen)
+    zeit_limit = 180
+    punkte = spiele_quiz(fragen, start, zeit_limit)
     ende = time.time()
-    zeige_ergebnis(punkte, len(fragen), ende - start)
+    zeit_abgelaufen = (ende - start) >= zeit_limit
+    zeige_ergebnis(punkte, len(fragen), ende - start, zeit_abgelaufen)
 
 
 if __name__ == "__main__":
