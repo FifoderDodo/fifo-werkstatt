@@ -17,3 +17,12 @@ Platzhalter-Funktion lade_fragen() durch echte Implementierung mit 10 Dezember-S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (06.12.2026 22:55)
+Vorher verstanden: Die Funktion `lade_fragen` ist bereits vollständig implementiert mit 10 Sternen-Fragen (Orion, Sirius, Beteigeuze, Rigel, Plejaden, Kassiopeia, Zwillinge, Stier, Kleiner Hund, Himmelsäquator). Dieser Schritt besteht nur darin, den Plan-Status in PLAN.md zu aktualisieren.
+
+Checkbox für „Quiz-Fragen laden (lade_fragen)“ in PLAN.md auf erledigt gesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
