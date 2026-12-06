@@ -174,16 +174,17 @@ def main():
         zeit_abgelaufen = (ende - start) >= zeit_limit
         zeige_ergebnis(punkte, len(fragen), ende - start, zeit_abgelaufen)
 
-    # Highscore laden, vergleichen, speichern, anzeigen
-    highscore = lade_highscore()
-    if punkte > highscore:
-        speichere_highscore(punkte)
-        print(f"\n🎉 NEUER HIGHSCORE: {punkte} Punkte!")
-    else:
-        print(f"\nDein Highscore liegt bei {highscore} Punkten.")
+        # Highscore laden, vergleichen, speichern, anzeigen
+        highscore = lade_highscore()
+        if punkte > highscore:
+            speichere_highscore(punkte)
+            print(f"\n🎉 NEUER HIGHSCORE: {punkte} Punkte!")
+        else:
+            print(f"\nDein Highscore liegt bei {highscore} Punkten.")
 
-    if not frage_neustart():
-        print(f"\nDanke fürs Spielen, {name}! Bis zum nächsten Sternenhimmel! ✨")
+        if not frage_neustart():
+            print(f"\nDanke fürs Spielen, {name}! Bis zum nächsten Sternenhimmel! ✨")
+            break
 
 
 if __name__ == "__main__":
