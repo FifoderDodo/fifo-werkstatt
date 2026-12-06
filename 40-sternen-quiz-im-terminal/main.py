@@ -9,7 +9,7 @@ def frage(text, standard):
 
 
 def lade_fragen():
-    """Gibt die Liste der Quiz-Fragen zurück (hier erst 3, Rest Platzhalter)."""
+    """Gibt die Liste der Quiz-Fragen zurück (10 Fragen zu Dezember-Sternbildern)."""
     return [
         {
             "frage": "Welches Sternbild dominiert den Dezemberhimmel mit seinem markanten Gürtel aus drei Sternen?",
@@ -29,14 +29,48 @@ def lade_fragen():
             "antwort": "Stier (Taurus)",
             "erklaerung": "Der Stier zeigt den roten Riesen Aldebaran als Auge und die Hyaden als V-förmigen Kopf – neben ihm die Plejaden."
         },
-        # Platzhalter für weitere 7 Fragen
-        {"frage": "kommt noch: Frage 4", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 5", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 6", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 7", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 8", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 9", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
-        {"frage": "kommt noch: Frage 10", "optionen": [], "antwort": "", "erklaerung": "kommt noch"},
+        {
+            "frage": "Welches Sternbild bilden die beiden hellen Sterne Castor und Pollux als 'Brüderpaar'?",
+            "optionen": ["Zwillinge (Gemini)", "Fuhrmann (Auriga)", "Krebs (Cancer)", "Löwe (Leo)"],
+            "antwort": "Zwillinge (Gemini)",
+            "erklaerung": "Castor (Alpha Geminorum) und Pollux (Beta Geminorum) markieren die Häupter der Zwillinge – im Dezember hoch im Osten."
+        },
+        {
+            "frage": "Welcher gelblich leuchtende Stern ist der Hauptstern des Fuhrmanns (Auriga) und der sechsthellste am Nachthimmel?",
+            "optionen": ["Capella", "Aldebaran", "Prokyon", "Rigel"],
+            "antwort": "Capella",
+            "erklaerung": "Capella (Alpha Aurigae) ist ein gelber Riese, 42 Lichtjahre entfernt – im Dezember steht er fast im Zenit."
+        },
+        {
+            "frage": "Wie heißt der helle Stern im Kleinen Hund (Canis Minor), der mit Sirius und Beteigeuze das Winter-Dreieck bildet?",
+            "optionen": ["Prokyon", "Rigel", "Capella", "Aldebaran"],
+            "antwort": "Prokyon",
+            "erklaerung": "Prokyon (Alpha Canis Minoris) ist mit 0,34 mag der achthellste Stern – zusammen mit Sirius und Beteigeuze spannt er das Winter-Dreieck."
+        },
+        {
+            "frage": "Wie nennt man den offenen Sternhaufen im Stier, der als 'Siebenstern' oder 'Plejaden' bekannt ist?",
+            "optionen": ["Plejaden", "Hyaden", "Praesepe", "h und Chi Persei"],
+            "antwort": "Plejaden",
+            "erklaerung": "Die Plejaden (M45) sind ein junger Sternhaufen, 440 Lj entfernt – im Dezember gut mit bloßem Auge als kleines 'Wägelchen' sichtbar."
+        },
+        {
+            "frage": "Welches Sternbild zeigt ein markantes 'W' (bzw. 'M') aus fünf hellen Sternen und ist im Dezember hoch im Norden zu sehen?",
+            "optionen": ["Kassiopeia", "Cepheus", "Andromeda", "Perseus"],
+            "antwort": "Kassiopeia",
+            "erklaerung": "Kassiopeia mit ihren fünf Hauptsternen (Schedar, Caph, Gamma, Ruchbah, Segin) bildet ein breites W – zirkumpolär, also das ganze Jahr sichtbar."
+        },
+        {
+            "frage": "Welcher Stern im Perseus ändert alle 2,87 Tage seine Helligkeit und heißt 'Dämonenstern'?",
+            "optionen": ["Algol", "Mirfak", "Algenib", "Almach"],
+            "antwort": "Algol",
+            "erklaerung": "Algol (Beta Persei) ist ein bedeckungsveränderlicher Stern – alle 2,87 Tage sinkt seine Helligkeit von 2,1 auf 3,4 mag für wenige Stunden."
+        },
+        {
+            "frage": "Welches Sternbild beherbergt die Andromedagalaxie (M31), die mit bloßem Auge als nebliger Fleck sichtbar ist?",
+            "optionen": ["Andromeda", "Pegasus", "Dreieck (Triangulum)", "Kassiopeia"],
+            "antwort": "Andromeda",
+            "erklaerung": "Die Andromedagalaxie (M31) liegt 2,5 Mio. Lj entfernt im Sternbild Andromeda – im Dezember abends hoch im Südwesten zu finden."
+        },
     ]
 
 
