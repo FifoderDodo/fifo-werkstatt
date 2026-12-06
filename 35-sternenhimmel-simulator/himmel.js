@@ -1,6 +1,4 @@
-// Himmelskugel und Platzhalter fuer den Sternenhimmel-Simulator
-
-let drehHinweis = false;
+// Himmelskugel und Sternbilder fuer den Sternenhimmel-Simulator
 
 export function baueHimmelkugel(szene) {
   const gruppe = new THREE.Group();
@@ -117,8 +115,7 @@ export function zeichneSternbilder(gruppe) {
 }
 
 export function dreheHimmel(gruppe, pausiert) {
-  if (!drehHinweis) {
-    console.log("kommt noch: dreheHimmel", Boolean(gruppe), pausiert);
-    drehHinweis = true;
+  if (!pausiert && gruppe) {
+    gruppe.rotation.y += 0.002;
   }
 }
