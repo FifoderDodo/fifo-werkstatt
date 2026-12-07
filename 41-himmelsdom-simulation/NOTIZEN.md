@@ -44,3 +44,12 @@ Die Funktion `dreheHimmel` berechnet nun die Rotation basierend auf der vergange
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (07.12.2026 11:39)
+Vorher verstanden: Der Sternschnuppen-Effekt erfordert das Erzeugen kurzer, flüchtiger Linien, die über das Sichtfeld huschen und verblassen. Schiefgehen kann dabei, dass die Linien an der falschen Position im 3D-Raum erscheinen oder die Performance durch zu viele ungelöschte Objekte sinkt.
+
+Ich habe die Funktionen `erzeugeSternschnuppe` und `updateSternschnuppen` implementiert, damit nun zufällig weiße Blitze über das Firmament zischen und sanft verblassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
