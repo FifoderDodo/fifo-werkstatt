@@ -428,3 +428,14 @@ Die Platzhalter-Funktion `frage` in `quiz.js` wurde durch eine `async`-Implement
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 41 (07.12.2026 04:09, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js`, damit Benutzereingaben per `prompt()` im Browser entgegengenommen und als `Promise<string>` zurückgegeben werden, und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass `prompt()` in einem Headless-Browser `null` zurückgibt oder das erste Zeichnen der Seite blockiert, weshalb zuvor kurz abgewartet und bei lee
+
+Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` mit Fallback auf `standard` und gibt das Ergebnis asynchron zurück. In `PLAN.md` wurde der entsprechende Punkt als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
