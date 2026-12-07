@@ -19,8 +19,13 @@
     berechneSternbildZentrum
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
+  import {
+    aktiviereSternFunkeln,
+    erzeugeNebelschwaden,
+    aktualisiereAtmosphaere
+  } from "./atmosphaere.js";
 
-  // Fifos Himmelsdom - M3: Kamera-Fokus-System
+  // Fifos Himmelsdom - M5: Visuelle Politur
   const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
   const ziel = steuerung(kamera, renderer);
   
@@ -30,6 +35,8 @@
   
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 500);
+  aktiviereSternFunkeln(sternMesh);
+  erzeugeNebelschwaden(szene);
   
   // Drei Beispiel-Sternbilder: Indizes in die 500 Sterne (zufällig gepickt, aber fix für Demo)
   const sternbilder = [
@@ -125,7 +132,7 @@
 
   los(() => {
     aktualisiereKameraAnimation();
-    // Hier wird später das sanfte Funkeln berechnet
+    aktualisiereAtmosphaere();
   });
 </script>
 </body>
