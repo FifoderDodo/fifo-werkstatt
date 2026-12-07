@@ -173,19 +173,32 @@ async function main() {
   print("10 Fragen, 3 Minuten – viel Spaß!");
   print("");
 
-  const fragen = lade_fragen();
-  const start = Date.now();
-  const punkte = await spiele_quiz(fragen, start, ZEIT_LIMIT);
-  const ende = Date.now();
-  const zeit_abgelaufen = (ende - start) >= ZEIT_LIMIT * 1000;
-  zeige_ergebnis(punkte, fragen.length, (ende - start) / 1000, zeit_abgelaufen);
+  let highscore = lade_highscore();
+  let hochscoreGemerkt = highscore;
 
-  const highscore = lade_highscore();
-  if (punkte > highscore) {
-    speichere_highscore(punkte);
-    print(`\n🎉 NEUER HIGHSCORE: ${punkte} Punkte!`);
-  } else {
-    print(`\nHighscore: ${highscore} Punkte`);
+  while (true) {
+    const fragen = lade_fragen();
+    const start = Date.now();
+    const punkte = await spiele_quiz(fragen, start, ZEIT_LIMIT);
+    const ende = Date.now();
+    const zeit_abgelaufen = (ende - start) >= ZEIT_LIMIT * 1000;
+    zeige_ergebnis(punkte, fragen.length, (ende - start) / 1000, zeit_abgelaufen);
+
+    if (punkte > hochscoreGemerkt) {
+      speichere_highscore(punkte);
+      hochscoreGemerkt = punkte;
+      print(`\n🎉 NEUER HIGHSCORE: ${punkte} Punkte!`);
+    } else {
+      print(`\nHighscore: ${hochscoreGemerkt} Punkte`);
+    }
+
+    print("");
+    const nochmal = (await frage("Noch eine Runde? (j/n)", "n")).toLowerCase();
+    if (nochmal !== "j" && nochmal !== "ja" && nochmal !== "y" && nochmal !== "yes") {
+      print("Danke fürs Spielen! Bis zum nächsten Mal.");
+      break;
+    }
+    print("\n--- NEUE RUNDE ---\n");
   }
 }
 
