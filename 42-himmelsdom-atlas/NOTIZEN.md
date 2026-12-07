@@ -53,3 +53,12 @@ Das neue Modul `atmosphaere.js` ergänzt einen GLSL-Funkel-Shader für alle Ster
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (08.12.2026 00:11, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M6 um, indem über 50 Sternbilder in ein eigenes Datenmodul ausgelagert und über eine filterbare Katalog-UI zum schnellen Anspringen mit der Kamera-Animation verknüpft werden. Dabei kann schiefgehen, dass Klicks, Scrollen oder Tastatureingaben im Suchfeld versehentlich an das 3D-Raycasting oder die WASD-Kamera durchgereicht werden oder Stern-Indizes außerhalb des 50
+
+Die neuen Module `katalogDaten.js` (54 Sternbilder) und `katalogUI.js` (filterbare Seitenleiste mit Direktflug) wurden angelegt und in `index.html` eingebunden; in `PLAN.md` ist M6 abgehakt und der Rückblick aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
