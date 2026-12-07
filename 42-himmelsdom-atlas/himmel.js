@@ -1,49 +1,70 @@
-// Fifos Himmelsmodul - Hier entstehen die Sterne
+// Fifos Himmelsmodul - Hier entstehen die Sterne (Instanced für Performance)
 export function initialisiereHimmel(szene) {
-    // Ein sehr schwaches Umgebungslicht, damit man später auch feste Objekte sieht
-    const licht = new THREE.AmbientLight(0xffffff, 0.2);
+    // Stärkeres Umgebungslicht, damit Sterne und Objekte gut sichtbar sind
+    const licht = new THREE.AmbientLight(0xffffff, 1.2);
     szene.add(licht);
     
-    // Die Szene bekommt eine tiefe, schwarze Farbe für den Weltraum
-    szene.background = new THREE.Color(0x000005);
+    // Die Szene bekommt eine sichtbare Nachtblau-Farbe (nicht zu dunkel)
+    szene.background = new THREE.Color(0x1a1a3a);
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
-    const sternGruppe = new THREE.Group();
-    
-    // Wir nehmen eine einfache Kugel-Geometrie für jeden Stern, 
-    // damit wir sie später einzeln anklicken können.
+    // Eine gemeinsame Geometrie für alle Sterne
     const sternGeo = new THREE.SphereGeometry(0.5, 8, 8);
     
+    // Material mit Vertex-Farben für per-Instanz-Farbe
+    const sternMat = new THREE.MeshBasicMaterial({ 
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.95
+    });
+    
+    // InstancedMesh: ein Draw-Call für alle Sterne
+    const sternMesh = new THREE.InstancedMesh(sternGeo, sternMat, anzahl);
+    sternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // selten geändert, aber erlaubt Updates
+    
+    // Farb-Array für Instanzen (RGB pro Stern)
+    const farbArray = new Float32Array(anzahl * 3);
+    const farbPalette = [
+        new THREE.Color(0xffffff), // Weiß
+        new THREE.Color(0xfffaee), // Gelblich
+        new THREE.Color(0xdaeef2), // Bläulich
+        new THREE.Color(0xffd1a1)  // Orange
+    ];
+    
+    const dummy = new THREE.Object3D();
+    
     for (let i = 0; i < anzahl; i++) {
-        const material = new THREE.MeshBasicMaterial({ 
-            color: waehleSternFarbe() 
-        });
-        
-        const stern = new THREE.Mesh(sternGeo, material);
-        
-        // Sterne auf einer riesigen Himmelskugel verteilen (Radius ca. 200 bis 400)
-        const radius = 300 + Math.random() * 100;
+        // Position auf Himmelskugel (Radius 20-50, näher für bessere Sichtbarkeit)
+        const radius = 20 + Math.random() * 30;
         const phi = Math.acos(2 * Math.random() - 1);
         const theta = 2 * Math.PI * Math.random();
         
-        stern.position.set(
-            radius * Math.sin(phi) * Math.cos(theta),
-            radius * Math.sin(phi) * Math.sin(theta),
-            radius * Math.cos(phi)
-        );
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.sin(phi) * Math.sin(theta);
+        const z = radius * Math.cos(phi);
         
-        // Zufällige Größe für mehr Natürlichkeit
-        const skale = 0.5 + Math.random() * 1.5;
-        stern.scale.set(skale, skale, skale);
+        dummy.position.set(x, y, z);
         
-        sternGruppe.add(stern);
+        // Zufällige Skalierung (3.0 - 7.0) für besser sichtbare Sterne
+        const skale = 3.0 + Math.random() * 4.0;
+        dummy.scale.set(skale, skale, skale);
+        
+        dummy.updateMatrix();
+        sternMesh.setMatrixAt(i, dummy.matrix);
+        
+        // Farbe zuweisen
+        const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
+        farbArray[i * 3] = farbe.r;
+        farbArray[i * 3 + 1] = farbe.g;
+        farbArray[i * 3 + 2] = farbe.b;
     }
     
-    szene.add(sternGruppe);
-}
-
-function waehleSternFarbe() {
-    const farben = [0xffffff, 0xfffaee, 0xdaeef2, 0xffd1a1]; // Weiß, Gelblich, Bläulich, Orange
-    return farben[Math.floor(Math.random() * farben.length)];
+    // InstancedBufferAttribute für Farben (muss 'color' heißen für vertexColors)
+    sternGeo.setAttribute('color', new THREE.InstancedBufferAttribute(farbArray, 3));
+    
+    szene.add(sternMesh);
+    
+    // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
+    return sternMesh;
 }
