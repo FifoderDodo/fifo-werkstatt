@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Raureif-Morgen
+2026-12-07
+
+![Raureif-Morgen](20261207-095831.svg)
+
 ### Raureif-Morgen mit Staffelei
 2026-12-07
 
