@@ -216,3 +216,14 @@ Ich habe `frage(text, standard)` in `quiz.js` mit `prompt()` und Fallback auf `s
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
 ```
+
+## Teil 21 (07.12.2026 01:43, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js` mit `prompt()` als `async`-Funktion, damit `main()` den Namen über einen Browser-Dialog entgegennehmen kann, und hake den Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass der Benutzer den Dialog abbricht (`null`) oder nur Leerzeichen eingibt, weshalb in diesen Fällen sicher auf den Standardwert zurückgefalle
+
+Die Platzhalter-Funktion `frage(text, standard)` in `quiz.js` wurde durch eine `async`-Implementierung mit `prompt()` und Fallback auf `standard` ersetzt. Zudem wurde der entsprechende Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
