@@ -535,3 +535,12 @@ Die Funktion `spiele_quiz` in `quiz.js` wurde vollständig umgesetzt und in `mai
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 51 (07.12.2026 05:21, von Fifos KI)
+Vorher verstanden: In diesem Schritt wird die Funktion `zeige_ergebnis` in `quiz.js` umgesetzt, um am Ende der Quiz-Runde die erreichten Punkte, die benötigte Zeit, einen möglichen Zeitablauf sowie die Bewertung (Meister, Kenner oder Anfänger) im Terminal auszugeben und den Punkt in `PLAN.md` abzuhaken. Dabei könnte schiefgehen, dass bei `gesamt === 0` durch null geteilt wird oder negative Zeitwerte entstehen, wesha
+
+Die Funktion `zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen)` wurde in `quiz.js` implementiert und gibt Punkte, Prozentwert, formatierte Zeit, Zeitlimit-Status sowie die Bewertung aus. Außerdem wurde der entsprechende Punkt in `PLAN.md` als erledigt markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
