@@ -1,6 +1,3 @@
-// Sternen-Quiz im Browser-Terminal
-// Teil 1: Highscore speichern und Ergebnis anzeigen
-
 const HIGHSCORE_KEY = "sternenzug-highscore";
 const ZEIT_LIMIT = 180; // 3 Minuten
 
