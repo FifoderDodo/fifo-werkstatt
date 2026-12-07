@@ -4,7 +4,7 @@ Ein rotierendes 3D-Firmament mit den Sternbildern unserer Vorfahren
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 58 von etwa 64
+Stand: in Arbeit, Teil 59 von etwa 64
 
 ## Ausprobieren
 
