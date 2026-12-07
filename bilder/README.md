@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenpfad im Raureif
+2026-12-07
+
+![Sternenpfad im Raureif](20261207-183338.svg)
+
 ### Nebelgeister am Morgenbrunnen
 2026-12-07
 
