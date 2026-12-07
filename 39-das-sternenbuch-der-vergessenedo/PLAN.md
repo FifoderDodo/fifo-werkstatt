@@ -9,3 +9,9 @@
 - [x] Endergebnis anzeigen (zeige_ergebnis) – Punkte, Zeit, Bewertung (Meister/Kenner/Anfänger)
 - [x] Highscore in localStorage speichern/lade (speichere_highscore, lade_highscore) – persistiert Bestwert
 - [x] Quiz-Neustart anbieten am Ende – erlaubt Wiederholung ohne Seitenneuladen
+
+# Teil 2: 3D-Sternenbuch – Rotierendes Firmament
+
+**Ziel:** Interaktive 3D-Sternenkarte mit Sternbildern der Vorfahren, frei drehbar, zoom- und schwenkbar.
+
+- [x] Erste 3D-Szene mit Sternenhimmel und Konstellationen (Orion, Großer Wagen, Kassiopeia) – rotiert sanft, Kamera steuerbar
