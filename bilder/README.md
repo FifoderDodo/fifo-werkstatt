@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eiskristall-Kern
+2026-12-07
+
+![Eiskristall-Kern](20261207-172557.svg)
+
 ### Frostiges Sternbild
 2026-12-07
 
