@@ -118,13 +118,54 @@ export function erzeugeSternbilder() {
   return gruppe;
 }
 
-// Erzeugt eine einzelne Sternschnuppe
+// Erzeugt eine einzelne Sternschnuppe mit Mesh und Bewegungsdaten
 export function erzeugeSternschnuppe() {
-  console.log("kommt noch: erzeugeSternschnuppe");
-  return null;
+  const punkte = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 20)];
+  const geo = new THREE.BufferGeometry().setFromPoints(punkte);
+  const mat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1 });
+  const linie = new THREE.Line(geo, mat);
+
+  // Zufällige Position auf der Kugel
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.random() * Math.PI;
+  linie.position.set(
+    STERN_RADIUS * Math.sin(phi) * Math.cos(theta),
+    STERN_RADIUS * Math.sin(phi) * Math.sin(theta),
+    STERN_RADIUS * Math.cos(phi)
+  );
+
+  // Blickrichtung grob zum Zentrum mit Zufall
+  linie.lookAt(0, 0, 0);
+  
+  // Geschwindigkeit und Lebensdauer
+  return {
+    mesh: linie,
+    v: linie.position.clone().normalize().multiplyScalar(-1.2), // Richtung Zentrum
+    life: 1.0
+  };
 }
 
-// Aktualisiert alle aktiven Sternschnuppen
-export function updateSternschnuppen(delta) {
-  // noch leer (Teil 5)
+// Aktualisiert alle aktiven Sternschnuppen (erzeugt neue, bewegt vorhandene)
+export function updateSternschnuppen(delta, gruppe) {
+  // Seltene Chance auf neue Sternschnuppe pro Frame (ca. alle 2-3 Sek)
+  if (Math.random() < 0.015) {
+    const s = erzeugeSternschnuppe();
+    gruppe.add(s.mesh);
+    sternschnuppen.push(s);
+  }
+
+  // Bestehende updaten
+  for (let i = sternschnuppen.length - 1; i >= 0; i--) {
+    const s = sternschnuppen[i];
+    s.mesh.position.add(s.v.clone().multiplyScalar(delta * 0.5));
+    s.life -= delta * 0.002; // Verblassen
+    s.mesh.material.opacity = s.life;
+
+    if (s.life <= 0) {
+      gruppe.remove(s.mesh);
+      s.mesh.geometry.dispose();
+      s.mesh.material.dispose();
+      sternschnuppen.splice(i, 1);
+    }
+  }
 }
