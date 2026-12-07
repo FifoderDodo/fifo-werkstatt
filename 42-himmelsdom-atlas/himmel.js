@@ -2,6 +2,8 @@
 // und die Sternbild-Linien (Verbindungslisten auf Stern-Indizes)
 
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
+let _sternMesh = null;       // Referenz auf das InstancedMesh für Raycasting
+let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
 export function initialisiereHimmel(szene) {
     // Stärkeres Umgebungslicht, damit Sterne und Objekte gut sichtbar sind
@@ -26,6 +28,9 @@ export function erzeugeSternenfeld(szene, anzahl) {
     // InstancedMesh: ein Draw-Call für alle Sterne
     const sternMesh = new THREE.InstancedMesh(sternGeo, sternMat, anzahl);
     sternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    // Wichtig für Raycasting auf InstancedMesh
+    sternMesh.count = anzahl;
+    sternMesh.frustumCulled = false;
     
     // Farb-Array für Instanzen (RGB pro Stern)
     const farbArray = new Float32Array(anzahl * 3);
@@ -74,6 +79,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
     sternGeo.setAttribute('color', new THREE.InstancedBufferAttribute(farbArray, 3));
     
     szene.add(sternMesh);
+    _sternMesh = sternMesh;
     
     // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
     return sternMesh;
@@ -88,6 +94,65 @@ export function gibSternPositionen() {
 }
 
 /**
+ * Gibt das InstancedMesh der Sterne zurück (für Raycasting)
+ * @returns {THREE.InstancedMesh}
+ */
+export function gibSternMesh() {
+    return _sternMesh;
+}
+
+/**
+ * Speichert die Sternbild-Daten für spätere Zuordnung (Stern-Index -> Sternbild)
+ * @param {Object[]} sternbilder - Array von Sternbild-Definitionen
+ */
+export function setzeSternbilderDaten(sternbilder) {
+    _sternbilderDaten = sternbilder;
+}
+
+/**
+ * Findet das Sternbild, zu dem ein gegebener Stern-Index gehört.
+ * @param {number} sternIndex - Index des Sterns
+ * @returns {Object|null} Sternbild-Definition oder null
+ */
+export function findeSternbildZuStern(sternIndex) {
+    if (!_sternbilderDaten) return null;
+    for (const sb of _sternbilderDaten) {
+        for (const paar of sb.indices) {
+            if (paar[0] === sternIndex || paar[1] === sternIndex) {
+                return sb;
+            }
+        }
+    }
+    return null;
+}
+
+/**
+ * Berechnet das Zentrum eines Sternbilds aus seinen Stern-Indizes.
+ * @param {Object} sternbild - Sternbild-Definition mit indices
+ * @returns {THREE.Vector3} Zentrumsposition
+ */
+export function berechneSternbildZentrum(sternbild) {
+    const zentrum = new THREE.Vector3();
+    let anzahl = 0;
+    const geseheneIndizes = new Set();
+    
+    for (const paar of sternbild.indices) {
+        for (const idx of paar) {
+            if (!geseheneIndizes.has(idx) && _sternPositionen[idx]) {
+                zentrum.add(_sternPositionen[idx]);
+                geseheneIndizes.add(idx);
+                anzahl++;
+            }
+        }
+    }
+    
+    if (anzahl > 0) {
+        zentrum.divideScalar(anzahl);
+    }
+    return zentrum;
+}
+
+/**
  * Erzeugt Sternbild-Linien als LineSegments zwischen vorgegebenen Stern-Indizes.
  * @param {THREE.Scene} szene - Die Three.js-Szene
  * @param {Object[]} sternbilder - Array von Sternbild-Definitionen: { name, indices, farbe }
@@ -95,6 +160,9 @@ export function gibSternPositionen() {
  */
 export function erzeugeSternbilder(szene, sternbilder) {
     const gruppe = new THREE.Group();
+    
+    // Daten speichern für spätere Zuordnung
+    setzeSternbilderDaten(sternbilder);
     
     sternbilder.forEach(sb => {
         // Linien-Material für dieses Sternbild
