@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eisiger Hauch
+2026-12-07
+
+![Eisiger Hauch](20261207-135803.svg)
+
 ### Schnecke im Raureif
 2026-12-07
 
