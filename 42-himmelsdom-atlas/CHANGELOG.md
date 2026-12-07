@@ -19,3 +19,7 @@
 ## Version 5 – 07.12.2026
 - Meilenstein: M5: Visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden im Hintergrund.
 - Das neue Modul `atmosphaere.js` ergänzt einen GLSL-Funkel-Shader für alle Stern-Instanzen sowie eine prozedurale Nebelschwaden-Kuppel im Hintergrund und wird in `index.html` initialisiert und animiert; in `PLAN.md` ist M5 abgehakt. Den Fehler gleich repariert.
+
+## Version 6 – 08.12.2026
+- Meilenstein: M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
+- Die neuen Module `katalogDaten.js` (54 Sternbilder) und `katalogUI.js` (filterbare Seitenleiste mit Direktflug) wurden angelegt und in `index.html` eingebunden; in `PLAN.md` ist M6 abgehakt und der Rückblick aktualisiert.
