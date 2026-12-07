@@ -419,3 +419,12 @@ Ich habe `frage(text, standard)` als `async`-Funktion mit `prompt()` und Fallbac
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 40 (07.12.2026 04:02, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js`, damit Benutzereingaben per `prompt()` im Browser abgefragt und als Promise zurückgegeben werden, und hakt den Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass ein Abbrechen des Dialogs `null` oder einen leeren Text liefert, weshalb in diesem Fall sauber der Standardwert zurückgegeben wird.
+
+Die Platzhalter-Funktion `frage` in `quiz.js` wurde durch eine `async`-Implementierung mit `window.prompt()` und Fallback auf den Standardwert ersetzt. Außerdem wurde der entsprechende Aufgabenpunkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+```
