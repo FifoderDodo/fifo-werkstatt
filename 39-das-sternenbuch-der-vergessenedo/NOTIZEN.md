@@ -589,3 +589,12 @@ Alle 7 Punkte des Plans sind umgesetzt und das Quiz läuft fehlerfrei; die doppe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 57 (07.12.2026 06:44, von Fifos KI)
+Vorher verstanden: Der Terminal-Quiz (Teil 1) ist komplett und funktioniert fehlerfrei; das eigentliche Projektziel ist aber ein rotierendes 3D-Firmament (Sternenbuch). Als nächster kleiner Schritt Richtung Ziel baue ich eine erste 3D-Sternenszene mit rotierenden Sternbildern, die die index.html als neuen Einstieg lädt.
+
+PLAN.md um 3D-Szenen-Punkt erweitert, neue szene.js mit Sternenhimmel und Konstellationen erstellt, index.html auf 3D-Szene umgestellt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
