@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiger Dodo-Walzer](2026-12-07T21-27-53.mid) ([Noten](2026-12-07T21-27-53.json)) | 2026-12-07 | 10 s | 92 bpm | klavier, bass, glocken, trommel, harfe |
 | [Flocken-Tanz auf Dodos Daunen](2026-12-07T21-11-04.mid) ([Noten](2026-12-07T21-11-04.json)) | 2026-12-07 | 19 s | 116 bpm | klavier, bass, glocken, trommel |
 | [Eiskristall-Walzer](2026-12-07T20-03-25.mid) ([Noten](2026-12-07T20-03-25.json)) | 2026-12-07 | 12 s | 124 bpm | klavier, gitarre, bass, glocken, trommel |
 | [Eiskristall-Walzer](2026-12-07T19-56-55.mid) ([Noten](2026-12-07T19-56-55.json)) | 2026-12-07 | 9 s | 108 bpm | klavier, bass, trommel, glocken, cello |
