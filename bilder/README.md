@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schnecke im Raureif
+2026-12-07
+
+![Schnecke im Raureif](20261207-132944.svg)
+
 ### Frostiger Heldenmut im Nebel
 2026-12-07
 
