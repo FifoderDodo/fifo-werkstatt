@@ -44,3 +44,12 @@ Das neue Modul `infokarte.js` erstellt und steuert die einblendbare Info-Karte s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (07.12.2026 23:56, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M5 um, indem ein eigenes Modul `atmosphaere.js` den Sternen (`InstancedMesh`) einen individuellen GLSL-Funkel-Shader mit Phasen- und Tempovariation verleiht und hinter der Sternkuppel prozedurale, sanft driftende Nebelschwaden als Shader-Kuppel ergänzt. Dabei könnte schiefgehen, dass `instanceColor` oder `instanceMatrix` im Custom-Shader ohne `#ifdef`-Schutz Fehler
+
+Das neue Modul `atmosphaere.js` ergänzt einen GLSL-Funkel-Shader für alle Stern-Instanzen sowie eine prozedurale Nebelschwaden-Kuppel im Hintergrund und wird in `index.html` initialisiert und animiert; in `PLAN.md` ist M5 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
