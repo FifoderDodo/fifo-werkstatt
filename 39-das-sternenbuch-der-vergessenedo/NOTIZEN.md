@@ -262,3 +262,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 25 (07.12.2026 02:12, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js`, sodass sie per `prompt()` im Browser eine Benutzereingabe entgegennimmt und bei leerer Eingabe oder Abbruch den Standardwert zurückgibt, und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass `prompt()` bei Abbruch `null` liefert oder `frage` synchron statt als `Promise` aufgerufen wird, weshalb `async` und e
+
+Die Platzhalter-Funktion `frage` in `quiz.js` nutzt jetzt `prompt(text, standard)` als `async`-Funktion mit Fallback auf `standard`, und der entsprechende Punkt in `PLAN.md` ist als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
