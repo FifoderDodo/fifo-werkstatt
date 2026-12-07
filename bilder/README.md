@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Kernbeißer im Raureif
+2026-12-07
+
+![Geometrischer Kernbeißer im Raureif](20261207-204556.svg)
+
 ### Cassiopeia: Wackel-W im Frost
 2026-12-07
 
