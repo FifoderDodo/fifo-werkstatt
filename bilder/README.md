@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stilisierter Winterstern am frostigen Firmament
+2026-12-07
+
+![Stilisierter Winterstern am frostigen Firmament](20261207-120510.svg)
+
 ### Serie Der Funkelnde Eiskristall: Variante Frostschicht
 2026-12-07
 
