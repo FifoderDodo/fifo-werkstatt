@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kälte im Schwammtupfen
+2026-12-07
+
+![Kälte im Schwammtupfen](20261207-124502.svg)
+
 ### Stilisierter Winterstern am frostigen Firmament
 2026-12-07
 
