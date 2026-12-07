@@ -370,3 +370,12 @@ Die Funktion `frage(text, standard)` in `quiz.js` wurde mit `prompt()` und Fallb
 Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 35 (07.12.2026 03:25, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()`, damit Benutzereingaben im Browser entgegengenommen werden können, und hakt den entsprechenden Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass `prompt()` bei Abbruch `null` oder eine leere Eingabe liefert, weshalb in diesem Fall sauber auf den `standard`-Wert zurückgefallen wird.
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()` und Fallback auf `standard` umgesetzt und den Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+```
