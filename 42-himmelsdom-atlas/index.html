@@ -7,9 +7,13 @@
   import { buehne, steuerung } from "./buehne.js";
   import { initialisiereHimmel, erzeugeSternenfeld } from "./himmel.js";
 
-  // Fifos Himmelsdom - Schritt 1: Die Weite erschaffen
-  const { szene, kamera, renderer, los } = buehne(0x000005);
+  // Fifos Himmelsdom - M1: Himmelskuppel mit 500 Sternen (InstancedMesh)
+  const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
   steuerung(kamera, renderer);
+  
+  // Kamera etwas zurückziehen, damit man die Sternkuppel sieht
+  kamera.position.set(0, 0, 60);
+  kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
   erzeugeSternenfeld(szene, 500);
