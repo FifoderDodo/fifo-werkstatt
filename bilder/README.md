@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Cassiopeia: Wackel-W im Frost
+2026-12-07
+
+![Cassiopeia: Wackel-W im Frost](20261207-193523.svg)
+
 ### Sternenpfad im Raureif
 2026-12-07
 
