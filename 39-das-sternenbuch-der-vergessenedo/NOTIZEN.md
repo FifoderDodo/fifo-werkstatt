@@ -473,3 +473,12 @@ Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()
 ```
 Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'add')
 ```
+
+## Teil 45 (07.12.2026 04:38, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die asynchrone Funktion `frage(text, standard)` in `quiz.js` mit `prompt()` im Browser und hakt den entsprechenden Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass `prompt()` bei Abbruch `null` oder eine leere Eingabe zurückgibt, weshalb in diesen Fällen sicher auf `standard` zurückgefallen wird.
+
+Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` und gibt bei leerer Eingabe oder Abbruch den Standardwert zurück. Außerdem wurde der Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+```
