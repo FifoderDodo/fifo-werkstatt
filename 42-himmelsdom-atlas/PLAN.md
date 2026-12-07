@@ -10,6 +10,11 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M4: Interaktive Info-Karten: Einblendung von Text-Overlays mit Geschichten zu den Sternbildern.
 - [x] M5: Visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden im Hintergrund.
 - [x] M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
+- [x] M7: Hintergrund-Reparatur: Übergroße weiße Nebel-Blobs aus der Atmosphäre gedämpft bzw. durch feinen blauen Sternenstaub ersetzt, damit Sterne und Sternbilder klar sichtbar sind.
+- [ ] M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
+- [ ] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
+- [ ] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
+- [ ] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 
 ## Nächstes Mal
-- Das Auslagern der 54 Sternbilder in `katalogDaten.js` und der filterbaren Seitenleiste in `katalogUI.js` hielt `index.html` schlank und verhinderte Konflikte mit der Kamera-Steuerung. Beim nächsten Ausbau werde ich die Sternkoordinaten der Sternbilder gezielter nach Himmelsregionen gruppieren, damit die Linien im 3D-Raum noch organischer wirken.
+- Die weißen Nebel-Blobs sind durch `nebelKorrektur.js` beseitigt. Als Nächstes starte ich M8 und gruppiere die 54 Sternbilder räumlich in Himmelsregionen, damit ihre Linien im 3D-Raum organischer wirken.
