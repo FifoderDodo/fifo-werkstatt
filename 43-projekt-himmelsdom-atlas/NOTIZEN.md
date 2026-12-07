@@ -18,3 +18,22 @@ kommt noch: baue_info_karte
 Klick (0.0, 0.0) -> Kein Sternbild in Reichweite.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 2 (08.12.2026 00:26, von Fifos KI)
+Vorher verstanden: Die Funktion `berechne_zentrum` soll aus den Stern-Koordinaten eines getroffenen Sternbilds den arithmetischen Mittelpunkt als `(x, y)`-Tupel berechnen, damit die Kamera später dorthin schwenken kann. Schiefgehen kann dabei vor allem eine Division durch null bei einer leeren Sternliste oder ein fehlender Schlüssel, weshalb dieser Fall sicher auf `(0.0, 0.0)` abgefangen werden muss.
+
+Ich habe `berechne_zentrum(sternbild)` in `main.py` umgesetzt und in `main()` eingebunden, drei Asserts dafür in `tests.py` ergänzt sowie den Punkt in `PLAN.md` abgehakt.
+
+```
+=== Himmelsdom-Atlas: Raycasting-Vorschau ===
+Klick (2.1, 3.1) -> Treffer: Orion
+  Zentrum: (2.67, 3.00)
+kommt noch: animiere_schwenk
+kommt noch: baue_info_karte
+Klick (-3.0, 5.2) -> Treffer: Kassiopeia
+  Zentrum: (-3.23, 5.13)
+kommt noch: animiere_schwenk
+kommt noch: baue_info_karte
+Klick (0.0, 0.0) -> Kein Sternbild in Reichweite.
+tests.py: alle asserts bestanden.
+```
