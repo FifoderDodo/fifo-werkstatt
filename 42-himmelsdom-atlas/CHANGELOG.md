@@ -11,3 +11,7 @@
 ## Version 3 – 07.12.2026
 - Meilenstein: M3: Kamera-Fokus-System: Bei Klick auf einen Stern gleitet die Sicht sanft zum Zentrum des jeweiligen Sternbilds.
 - Raycasting für InstancedMesh in himmel.js vorbereitet, Sternbild-Zentren berechenbar gemacht, index.html um Klick-Handler und Kamera-Animation erweitert, PLAN.md: M3 abgehakt mit Rückblick. Den Fehler gleich repariert.
+
+## Version 4 – 07.12.2026
+- Meilenstein: M4: Interaktive Info-Karten: Einblendung von Text-Overlays mit Geschichten zu den Sternbildern.
+- Das neue Modul `infokarte.js` erstellt und steuert die einblendbare Info-Karte samt Tastatur- und Button-Schließung, `index.html` bindet die Geschichten sowie das Anzeigen nach der Kamera-Animation ein, und in `PLAN.md` ist M4 abgehakt.
