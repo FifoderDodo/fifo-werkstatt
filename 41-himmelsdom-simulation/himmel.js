@@ -52,11 +52,15 @@ function aufResize() {
 
 // Drehung des gesamten Himmelsdoms um Y-Achse (sehr langsam)
 function dreheHimmel(delta) {
-  // noch leer (Teil 4)
+  if (himmelGruppe) {
+    // Sanfte Drehung: ca. eine volle Umdrehung in 2-3 Minuten
+    himmelGruppe.rotation.y += delta * 0.00005;
+  }
 }
 
 // Haupt-Animationsschleife
 export function animate(zeit) {
+  if (!letzteZeit) letzteZeit = zeit; // Fix: Erster Frame ohne großen Zeitsprung
   const delta = zeit - letzteZeit;
   letzteZeit = zeit;
 
