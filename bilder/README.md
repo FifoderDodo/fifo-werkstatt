@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenfall im Schuppen
 2026-12-07
 
-![Sternenfall im Schuppen](20261207-223309.svg)
+![Sternenfall im Schuppen](20261207-223847.svg)
 
 ### Wühlmaus im Frost
 2026-12-07
