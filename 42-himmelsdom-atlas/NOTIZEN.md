@@ -26,3 +26,12 @@ himmel.js um Sternpositions-Speicherung und neue Funktion erzeugeSternbilder erw
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (07.12.2026 16:18)
+Vorher verstanden: Ich implementiere M3 (Kamera-Fokus-System): Bei Klick auf einen Stern wird per Raycasting der Stern-Index ermittelt, das zugehörige Sternbild gefunden, dessen Zentrum berechnet und die Kamera dorthin sanft animiert. Risiko: Raycasting auf InstancedMesh braucht besondere Behandlung, und die OrbitControls (steuerung) müssen während der Animation kurz pausieren oder das Ziel sanft mitziehen.
+
+Raycasting für InstancedMesh in himmel.js vorbereitet, Sternbild-Zentren berechenbar gemacht, index.html um Klick-Handler und Kamera-Animation erweitert, PLAN.md: M3 abgehakt mit Rückblick. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
