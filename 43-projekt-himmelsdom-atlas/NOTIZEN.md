@@ -37,3 +37,22 @@ kommt noch: baue_info_karte
 Klick (0.0, 0.0) -> Kein Sternbild in Reichweite.
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 3 (08.12.2026 00:47, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt die Funktion `animiere_schwenk(start, ziel, schritte=5)` um, die per quadratischem Ease-Out eine flüssige Liste von Kamerapositionen bis zum Sternbild-Zentrum berechnet und in `main()` ausgibt. Dabei könnten bei `schritte <= 0` eine Division durch null oder bei Rundungsfehlern ein ungenauer Endpunkt entstehen, weshalb `schritte <= 0` abgefangen und der Ablauf mit Tests abgesic
+
+Ich habe `animiere_schwenk(start, ziel, schritte=5)` mit Ease-Out-Interpolation in `main.py` umgesetzt und in `main()` ausgegeben, drei Asserts dafür in `tests.py` ergänzt sowie den Punkt in `PLAN.md` abgehakt.
+
+```
+=== Himmelsdom-Atlas: Raycasting-Vorschau ===
+Klick (2.1, 3.1) -> Treffer: Orion
+  Zentrum: (2.67, 3.00)
+  Schwenk: (0.96, 1.08) -> (1.71, 1.92) -> (2.24, 2.52) -> (2.56, 2.88) -> (2.67, 3.00)
+kommt noch: baue_info_karte
+Klick (-3.0, 5.2) -> Treffer: Kassiopeia
+  Zentrum: (-3.23, 5.13)
+  Schwenk: (-1.16, 1.85) -> (-2.07, 3.29) -> (-2.72, 4.31) -> (-3.10, 4.93) -> (-3.23, 5.13)
+kommt noch: baue_info_karte
+Klick (0.0, 0.0) -> Kein Sternbild in Reichweite.
+tests.py: alle asserts bestanden.
+```
