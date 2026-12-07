@@ -23,3 +23,7 @@
 ## Version 6 – 08.12.2026
 - Meilenstein: M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
 - Die neuen Module `katalogDaten.js` (54 Sternbilder) und `katalogUI.js` (filterbare Seitenleiste mit Direktflug) wurden angelegt und in `index.html` eingebunden; in `PLAN.md` ist M6 abgehakt und der Rückblick aktualisiert.
+
+## Version 7 – 08.12.2026
+- Meilenstein: M7: Hintergrund-Reparatur: Übergroße weiße Nebel-Blobs aus der Atmosphäre gedämpft bzw. durch feinen blauen Sternenstaub ersetzt, damit Sterne und Sternbilder klar sichtbar sind.
+- Ich habe `nebelKorrektur.js` angelegt, in `index.html` eingebunden, um die übergroßen weißen Hintergrund-Blobs durch feinen blauen Sternenstaub zu ersetzen, und `PLAN.md` um die Meilensteine M7 bis M11 erweitert. Den Fehler gleich repariert.
