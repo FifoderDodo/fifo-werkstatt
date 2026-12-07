@@ -571,3 +571,12 @@ Alle Aufgaben aus PLAN.md wurden erfolgreich umgesetzt. Das Sternen-Quiz ist vol
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 55 (07.12.2026 06:30, von Fifos KI)
+Vorher verstanden: Das Sternen-Quiz (Teil 1) ist laut PLAN.md vollständig implementiert und funktioniert (Screenshot bestätigt). Für Version 7 füge ich ein kleines, aber feines Feature hinzu: eine „Noch mal spielen?“-Abfrage am Ende, damit man den Quiz ohne Neuladen der Seite wiederholen kann – ein Punkt in den Plan eintragen, umsetzen, danach läuft alles.
+
+Neuer Plan-Punkt „Quiz-Neustart anbieten am Ende“ hinzugefügt und in quiz.js umgesetzt: main() läuft jetzt in einer Schleife und fragt per prompt() nach Wiederholung; Highscore wird pro Sitzung nur einmal gespeichert, um Doppeleinträge zu vermeiden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
