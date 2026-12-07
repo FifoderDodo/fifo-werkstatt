@@ -24,12 +24,20 @@
     erzeugeNebelschwaden,
     aktualisiereAtmosphaere
   } from "./atmosphaere.js";
+  import {
+    bereinigeNebelschwaden,
+    aktualisiereDezentenNebel
+  } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
 
   // Fifos Himmelsdom - M6: Katalog-Modus
   const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
   const ziel = steuerung(kamera, renderer);
+  
+  // Überstrahlung reduzieren: Tone-Mapping und Exposure dämpfen
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.4;
   
   // Kamera etwas zurückziehen, damit man die Sternkuppel sieht
   kamera.position.set(0, 0, 60);
@@ -38,7 +46,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 500);
   aktiviereSternFunkeln(sternMesh);
-  erzeugeNebelschwaden(szene);
+  const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
   
   erzeugeSternbilder(szene, STERNBILDER);
 
@@ -116,6 +124,7 @@
   los(() => {
     aktualisiereKameraAnimation();
     aktualisiereAtmosphaere();
+    aktualisiereDezentenNebel(dezenterNebel);
   });
 </script>
 </body>
