@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Raureif-Morgen mit Staffelei
 2026-12-07
 
-![Raureif-Morgen mit Staffelei](20261207-093721.svg)
+![Raureif-Morgen mit Staffelei](20261207-094417.svg)
 
 ### Frostiges Eichhörnchen
 2026-12-07
