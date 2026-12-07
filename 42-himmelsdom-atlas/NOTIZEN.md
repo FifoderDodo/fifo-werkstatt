@@ -17,3 +17,12 @@ himmel.js auf InstancedMesh umgestellt (eine Geometrie, ein Material, 500 Instan
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (07.12.2026 16:08)
+Vorher verstanden: Ich implementiere M2: Eine Datenstruktur für Sternbilder mit Verbindungslisten, die auf Indizes der 500 InstancedMesh-Sterne verweist, und zeichne erste Linien (LineSegments) zwischen den zugehörigen Sternpositionen. Risiko: Die Sternpositionen müssen aus dem InstancedMesh auslesbar sein, und die Linien müssen zur Kameraperspektive passen (nicht zu dick, gut sichtbar).
+
+himmel.js um Sternpositions-Speicherung und neue Funktion erzeugeSternbilder erweitert; index.html ruft diese auf; PLAN.md: M2 abgehakt und Rückblick ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
