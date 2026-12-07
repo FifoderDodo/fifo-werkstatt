@@ -284,3 +284,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<style>body{margin:0;overflow:hidden;font-family:monospace;background:#0a0a1a;co').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 27 (07.12.2026 02:26, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()`, sodass Benutzereingaben im Browser entgegengenommen und als Promise zurückgegeben werden, und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass der Nutzer den Dialog abbricht (`null`) oder nichts eingibt, weshalb in beiden Fällen sauber auf den Standardwert zurückgefallen werden muss.
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()` und Fallback auf `standard` umgesetzt und den entsprechenden Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+```
