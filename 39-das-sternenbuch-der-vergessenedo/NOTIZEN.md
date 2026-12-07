@@ -337,3 +337,16 @@ Die Funktion `frage(text, standard)` wurde als `async`-Funktion mit `prompt()`-A
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 32 (07.12.2026 03:03, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js`, damit sie per `prompt()` im Browser eine Benutzereingabe als `Promise<string>` entgegennimmt, und hake den Punkt in `PLAN.md` ab. Schiefgehen kann dabei, dass ein sofortiges `prompt()` beim Laden das erste Zeichnen der Seite blockiert oder bei Abbruch `null` zurückgibt, was ohne Prüfung einen Fehler beim Trimmen
+
+Ich habe `frage(text, standard)` in `quiz.js` mit `prompt()`, kurzer Verzögerung für das erste Rendering und Fallback auf `standard` umgesetzt sowie den Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
