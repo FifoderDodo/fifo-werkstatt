@@ -84,3 +84,12 @@ Ich habe `nebelKorrektur.js` angelegt, in `index.html` eingebunden, um die über
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 10 (08.12.2026 00:40, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M8 um, indem er alle 54 Sternbilder in 12 räumliche Himmelssektoren auf der Himmelskuppel gruppiert und beim Fokussieren eines Sternbilds dessen Verbindungslinien animiert wachsen lässt. Schiefgehen könnten dabei doppelte Stern-Indizes zwischen Sternbildern in verschiedenen Sektoren (was lange Linien quer über den Himmel ziehen würde) oder veraltete InstancedMesh-M
+
+Ich habe das neue Modul `regionenWachstum.js` angelegt, in `index.html` eingebunden und Meilenstein M8 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
