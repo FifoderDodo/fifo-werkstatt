@@ -135,8 +135,31 @@ function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) {
   }
   print(`Bewertung: ${bewertung}`);
 }
-function speichere_highscore(wert) { print("kommt noch: speichere_highscore"); }
-function lade_highscore() { print("kommt noch: lade_highscore"); return 0; }
+// Speichert den neuen Highscore sicher im localStorage des Browsers
+function speichere_highscore(wert) {
+  if (typeof wert !== "number" || !Number.isFinite(wert) || wert < 0) {
+    return;
+  }
+  try {
+    localStorage.setItem(HIGHSCORE_KEY, String(Math.floor(wert)));
+  } catch (fehler) {
+    // Falls localStorage gesperrt oder voll ist, läuft das Quiz trotzdem weiter
+  }
+}
+
+// Lädt den gespeicherten Highscore aus dem localStorage (oder 0 als Standard)
+function lade_highscore() {
+  try {
+    const gespeichert = localStorage.getItem(HIGHSCORE_KEY);
+    if (gespeichert === null) {
+      return 0;
+    }
+    const zahl = Number.parseInt(gespeichert, 10);
+    return Number.isNaN(zahl) || zahl < 0 ? 0 : zahl;
+  } catch (fehler) {
+    return 0;
+  }
+}
 
 const terminal = document.getElementById("terminal");
 function print(text) {
