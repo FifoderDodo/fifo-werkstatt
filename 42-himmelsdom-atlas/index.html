@@ -36,6 +36,12 @@
     starteLinienWachstum,
     aktualisiereLinienWachstum
   } from "./regionenWachstum.js";
+  import {
+    initialisiereSternenReise,
+    aktualisiereSternenReise,
+    stoppeSternenReise,
+    istSternenReiseAktiv
+  } from "./sternenReise.js";
 
   // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
   const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
@@ -65,6 +71,11 @@
     starteKameraAnimation(ziel, zentrum, sternbild);
   });
 
+  initialisiereSternenReise(STERNBILDER, (sternbild) => {
+    const zentrum = berechneSternbildZentrum(sternbild);
+    starteKameraAnimation(ziel, zentrum, sternbild, true);
+  });
+
   // Raycasting für Klick auf Sterne (InstancedMesh)
   const raycaster = new THREE.Raycaster();
   const maus = new THREE.Vector2();
@@ -91,7 +102,11 @@
     }
   }
   
-  function starteKameraAnimation(steuerZiel, zielPosition, sternbild) {
+  function starteKameraAnimation(steuerZiel, zielPosition, sternbild, ausTour = false) {
+    if (!ausTour && istSternenReiseAktiv()) {
+      stoppeSternenReise();
+    }
+
     const start = steuerZiel.clone();
     const ende = zielPosition.clone();
     const dauer = 1.5; // Sekunden
@@ -135,6 +150,7 @@
   los(() => {
     aktualisiereKameraAnimation();
     aktualisiereLinienWachstum();
+    aktualisiereSternenReise();
     aktualisiereAtmosphaere();
     aktualisiereDezentenNebel(dezenterNebel);
   });
