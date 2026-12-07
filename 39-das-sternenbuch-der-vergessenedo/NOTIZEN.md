@@ -482,3 +482,16 @@ Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` und gib
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 46 (07.12.2026 04:45, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()`, damit Benutzereingaben im Browser entgegengenommen werden können, und hakt den Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass `prompt()` bei Abbruch `null` zurückgibt oder einen leeren String liefert, weshalb in diesem Fall sauber auf den Standardwert zurückgefallen werden muss.
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()` und Fallback auf den Standardwert umgesetzt sowie den Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+```
