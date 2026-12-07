@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 2 von etwa 3 |
+| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 3 von etwa 3 |
 | ["Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
