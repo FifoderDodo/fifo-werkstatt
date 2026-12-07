@@ -207,3 +207,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 20 (07.12.2026 01:36, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()`, damit Benutzer ihren Namen im Browser eingeben können, und hake den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass der Benutzer im Dialog auf „Abbrechen“ klickt (`null`) oder nur Leerzeichen eingibt, weshalb in diesen Fällen sauber auf den `standard`-Wert zurückgefallen w
+
+Ich habe `frage(text, standard)` in `quiz.js` mit `prompt()` und Fallback auf `standard` umgesetzt sowie den entsprechenden Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
+```
