@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gläserne Ampeln](2026-12-07T16-48-31.mid) ([Noten](2026-12-07T16-48-31.json)) | 2026-12-07 | 13 s | 116 bpm | glocken, bass, trommel, floete |
 | [Frosthauch der Stadtgedanken](2026-12-07T14-39-45.mid) ([Noten](2026-12-07T14-39-45.json)) | 2026-12-07 | 35 s | 104 bpm | klavier, bass, glocken, trommel |
 | [Frosthauch der Stadtgedanken](2026-12-07T14-30-17.mid) ([Noten](2026-12-07T14-30-17.json)) | 2026-12-07 | 36 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Frosthauch der Stadtgedanken](2026-12-07T14-24-23.mid) ([Noten](2026-12-07T14-24-23.json)) | 2026-12-07 | 34 s | 112 bpm | klavier, bass, glocken, trommel |
