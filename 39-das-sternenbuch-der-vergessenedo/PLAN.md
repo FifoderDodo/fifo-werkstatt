@@ -7,7 +7,7 @@
 - [x] Benutzer-Eingabe entgegennehmen (frage) – nutzt prompt() im Browser
 - [x] Quiz-Runde spielen (spiele_quiz) – stellt Fragen, prüft Antworten, zählt Punkte, bricht nach Zeitlimit ab
 - [x] Endergebnis anzeigen (zeige_ergebnis) – Punkte, Zeit, Bewertung (Meister/Kenner/Anfänger)
-- [ ] Highscore in localStorage speichern/lade (speichere_highscore, lade_highscore) – persistiert Bestwert
+- [x] Highscore in localStorage speichern/lade (speichere_highscore, lade_highscore) – persistiert Bestwert
 
 ## Bauplan
 quiz.js:
