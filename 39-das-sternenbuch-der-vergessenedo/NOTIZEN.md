@@ -272,3 +272,15 @@ Die Platzhalter-Funktion `frage` in `quiz.js` nutzt jetzt `prompt(text, standard
 Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 26 (07.12.2026 02:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()` im Browser und hakt den Punkt in `PLAN.md` ab. Schiefgehen kann, dass `prompt()` bei Abbruch `null` oder eine leere Eingabe liefert oder im kopflosen Testbrowser sofort `null` zurückgibt, weshalb sauber auf `standard` zurückgefallen werden muss.
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()`-Aufruf und Fallback auf den Standardwert umgesetzt und den Punkt in `PLAN.md` als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<style>body{margin:0;overflow:hidden;font-family:monospace;background:#0a0a1a;co').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<style>body{margin:0;overflow:hidden;font-family:monospace;background:#0a0a1a;co').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
