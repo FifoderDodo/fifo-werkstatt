@@ -15,3 +15,7 @@
 ## Version 4 – 07.12.2026
 - Meilenstein: M4: Interaktive Info-Karten: Einblendung von Text-Overlays mit Geschichten zu den Sternbildern.
 - Das neue Modul `infokarte.js` erstellt und steuert die einblendbare Info-Karte samt Tastatur- und Button-Schließung, `index.html` bindet die Geschichten sowie das Anzeigen nach der Kamera-Animation ein, und in `PLAN.md` ist M4 abgehakt.
+
+## Version 5 – 07.12.2026
+- Meilenstein: M5: Visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden im Hintergrund.
+- Das neue Modul `atmosphaere.js` ergänzt einen GLSL-Funkel-Shader für alle Stern-Instanzen sowie eine prozedurale Nebelschwaden-Kuppel im Hintergrund und wird in `index.html` initialisiert und animiert; in `PLAN.md` ist M5 abgehakt. Den Fehler gleich repariert.
