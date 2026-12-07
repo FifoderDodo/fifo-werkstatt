@@ -8,3 +8,12 @@ PLAN.md angelegt mit Ziel und 5 Schritten, Bauplan mit 3 Dateien (index.html, hi
 ```
 Uncaught SyntaxError: Identifier 'fortschritt' has already been declared
 ```
+
+## Teil 2 (07.12.2026 09:11)
+Vorher verstanden: In diesem Schritt wird der Syntax-Fehler in stern.js durch doppelte Variablendeklaration von fortschritt behoben und der Hintergrund der Szene auf Schwarz gesetzt. Dadurch startet das Skript ohne Fehler, initialisiert das Three.js-Kamerasystem und lässt die Render-Schleife sauber laufen.
+
+Ich habe die doppelte Deklaration der Variable 'fortschritt' in stern.js entfernt, die Szene in himmel.js auf schwarzen Hintergrund angepasst und PLAN.md bereinigt sowie den ersten Punkt abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
