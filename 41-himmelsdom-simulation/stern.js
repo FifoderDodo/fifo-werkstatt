@@ -22,13 +22,14 @@ export function erzeugeSterne(anzahl) {
   ];
   
   for (let i = 0; i < anzahl; i++) {
-    // Zufällige Position auf Kugeloberfläche (Fibonacci-Spirale für gleichmäßige Verteilung)
-    const phi = Math.acos(1 - 2 * (i + 0.5) / anzahl);
-    const theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
+    // Zufällige Verteilung auf der Kugeloberfläche für ein natürliches Sternenfeld
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = STERN_RADIUS * (0.97 + Math.random() * 0.06);
     
-    const x = STERN_RADIUS * Math.sin(phi) * Math.cos(theta);
-    const y = STERN_RADIUS * Math.sin(phi) * Math.sin(theta);
-    const z = STERN_RADIUS * Math.cos(phi);
+    const x = r * Math.sin(phi) * Math.cos(theta);
+    const y = r * Math.sin(phi) * Math.sin(theta);
+    const z = r * Math.cos(phi);
     
     positionen[i * 3] = x;
     positionen[i * 3 + 1] = y;
