@@ -517,3 +517,12 @@ Ich habe `frage(text, standard)` in `quiz.js` mit `prompt()` und Fallback auf de
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 49 (07.12.2026 05:07, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mit `prompt()` im Browser und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass ein synchroner `prompt()`-Dialog in einem automatisierten Headless-Browser den Hauptthread blockiert, sodass kein Screenshot erstellt werden kann, oder dass ein Abbruch (`null`) nicht abgefangen wird.
+
+Die Funktion `frage(text, standard)` in `quiz.js` wurde als `async`-Funktion mit `window.prompt()` sowie Fallback für leere Eingaben und Headless-Browser umgesetzt. In `PLAN.md` wurde der entsprechende Punkt als erledigt markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
