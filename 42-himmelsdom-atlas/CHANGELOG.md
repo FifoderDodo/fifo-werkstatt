@@ -31,3 +31,7 @@
 ## Version 8 – 08.12.2026
 - Meilenstein: M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
 - Ich habe das neue Modul `regionenWachstum.js` angelegt, in `index.html` eingebunden und Meilenstein M8 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 9 – 08.12.2026
+- Meilenstein: M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
+- Ich habe das Modul `sternenReise.js` mit umschaltbarer Auto-Tour durch ausgewählte Sternbilder erstellt, in `index.html` integriert und M9 inklusive Rückblick in `PLAN.md` aktualisiert.
