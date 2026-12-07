@@ -1,4 +1,4 @@
-from main import finde_sternbild_per_klick, berechne_zentrum, STERNBILDER
+from main import finde_sternbild_per_klick, berechne_zentrum, animiere_schwenk, STERNBILDER
 
 treffer_orion = finde_sternbild_per_klick(2.0, 3.0, STERNBILDER)
 assert treffer_orion is not None and treffer_orion["name"] == "Orion"
@@ -16,5 +16,10 @@ zx, zy = berechne_zentrum(STERNBILDER[0])
 assert abs(zx - 8.0 / 3) < 1e-6 and abs(zy - 3.0) < 1e-6
 
 assert berechne_zentrum({"name": "Leer", "sterne": []}) == (0.0, 0.0)
+
+schwenk = animiere_schwenk((0.0, 0.0), (10.0, 5.0), schritte=5)
+assert len(schwenk) == 5 and schwenk[-1] == (10.0, 5.0)
+assert schwenk[0][0] > 2.0 and (schwenk[1][0] - schwenk[0][0]) > (schwenk[-1][0] - schwenk[-2][0])
+assert animiere_schwenk((0.0, 0.0), (10.0, 5.0), schritte=0) == []
 
 print("tests ok")
