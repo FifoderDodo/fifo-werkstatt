@@ -65,7 +65,7 @@ export function animate(zeit) {
   letzteZeit = zeit;
 
   dreheHimmel(delta);
-  updateSternschnuppen(delta);
+  updateSternschnuppen(delta, himmelGruppe);
 
   renderer.render(szene, kamera);
 }
