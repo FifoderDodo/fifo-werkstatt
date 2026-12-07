@@ -17,3 +17,12 @@ Ich habe die doppelte Deklaration der Variable 'fortschritt' in stern.js entfern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (07.12.2026 09:17)
+Vorher verstanden: In diesem Schritt passe ich die Sternengenerierung an, damit die Sterne natürlich und zufällig auf der Kugeloberfläche verteilt sind statt in einem künstlich wirkenden mathematischen Spiralmuster, und hake den entsprechenden Punkt in PLAN.md ab. Bei der Verteilung muss darauf geachtet werden, dass durch Kugelkoordinaten-Sampling eine gleichmäßige Dichte ohne Klumpung an den Polen entsteht.
+
+Ich habe die Fibonacci-Verteilung in stern.js durch gleichmäßigen Kugel-Zufall ersetzt und den zweiten Punkt in PLAN.md als erledigt abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
