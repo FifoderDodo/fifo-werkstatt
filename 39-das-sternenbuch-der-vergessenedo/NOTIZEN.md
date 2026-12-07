@@ -526,3 +526,12 @@ Die Funktion `frage(text, standard)` in `quiz.js` wurde als `async`-Funktion mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 50 (07.12.2026 05:14, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `spiele_quiz(fragen, start_zeit, zeit_limit)` als `async`-Funktion, die alle Quiz-Fragen mit ihren Antwortoptionen im Terminal ausgibt, über `await frage(...)` die Benutzereingabe einliest, Antworten per Nummer oder Text vergleicht, richtige Treffer zählt und bei Überschreiten des Zeitlimits die Schleife mit `break` abbricht. Dabei kann schiefgehen, dass `main()` ohne 
+
+Die Funktion `spiele_quiz` in `quiz.js` wurde vollständig umgesetzt und in `main()` mit `await` aufgerufen, sodass Fragen gestellt, Antworten geprüft, Punkte gezählt und Zeitlimits eingehalten werden. Außerdem wurde der entsprechende Punkt in `PLAN.md` als erledigt abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
