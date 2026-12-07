@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Große Bär im Nebel
+2026-12-07
+
+![Der Große Bär im Nebel](20261207-165820.svg)
+
 ### Dodo-Sternbild im Winter
 2026-12-07
 
