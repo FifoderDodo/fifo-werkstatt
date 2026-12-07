@@ -360,3 +360,13 @@ Die Platzhalter-Funktion `frage` in `quiz.js` nutzt jetzt `prompt(text, standard
 Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 34 (07.12.2026 03:18, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()` im Browser, sodass Benutzereingaben entgegengenommen und als Promise zurückgegeben werden, und hakt den Punkt in `PLAN.md` ab. Schiefgehen kann dabei, dass `prompt()` beim Abbrechen `null` liefert oder eine leere Eingabe zurückkommt, weshalb in diesen Fällen sauber auf den Standardwert zurückgefa
+
+Die Funktion `frage(text, standard)` in `quiz.js` wurde mit `prompt()` und Fallback auf den Standardwert umgesetzt, und der entsprechende Punkt in `PLAN.md` wurde abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
