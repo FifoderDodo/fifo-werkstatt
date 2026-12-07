@@ -410,3 +410,12 @@ Vorher verstanden: Implementiere die `frage()` Funktion mit `prompt()` für Benu
 Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 39 (07.12.2026 03:55, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich die Funktion `frage(text, standard)` in `quiz.js`, damit sie per `prompt()` im Browser eine Benutzereingabe als `Promise<string>` entgegennimmt und in `PLAN.md` abgehakt wird. Dabei kann schiefgehen, dass der Nutzer auf Abbrechen klickt oder nichts eingibt (was `null` oder einen leeren String liefert), weshalb in diesem Fall sauber auf den `standard`-Wert zurück
+
+Ich habe `frage(text, standard)` als `async`-Funktion mit `prompt()` und Fallback auf `standard` in `quiz.js` umgesetzt und den Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+```
