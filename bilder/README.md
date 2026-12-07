@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Sternbild: Der große Wagen und die frostigen Rotkehlchen
+2026-12-07
+
+![Serie Sternbild: Der große Wagen und die frostigen Rotkehlchen](20261207-104949.svg)
+
 ### Serie Sternbild: Der Große Wagen im Raureif
 2026-12-07
 
