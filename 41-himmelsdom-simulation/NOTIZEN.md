@@ -26,3 +26,12 @@ Ich habe die Fibonacci-Verteilung in stern.js durch gleichmäßigen Kugel-Zufall
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (07.12.2026 11:19)
+Vorher verstanden: In diesem Schritt verbinde ich die Sternenpunkte der Sternbilder mit Linien, wobei ich darauf achte, dass die zukünftigen Funktionen für Rotation und Sternschnuppen nur als Platzhalter existieren. Eine Schwierigkeit ist die korrekte Projektion der Linien-Punkte auf den Kugelradius, damit sie exakt über dem Sternenfeld liegen.
+
+Ich habe die Funktion `erzeugeSternbilder` mit echten Geometrien für Orion, den Großen Wagen und Kassiopeia gefüllt und die noch nicht an der Reihe befindlichen Funktionen für Rotation und Sternschnuppen in Platzhalter verwandelt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
