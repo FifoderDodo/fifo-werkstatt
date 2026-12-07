@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Heldenmut im Nebel
+2026-12-07
+
+![Frostiger Heldenmut im Nebel](20261207-132429.svg)
+
 ### Kälte im Schwammtupfen
 2026-12-07
 
