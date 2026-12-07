@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Raureif-Eichhörnchen im frostigen Morgenlicht
+2026-12-07
+
+![Raureif-Eichhörnchen im frostigen Morgenlicht](20261207-081035.svg)
+
 ### Punktlandung im Gefrierfach
 2026-12-06
 
