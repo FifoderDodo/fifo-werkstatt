@@ -439,3 +439,16 @@ Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 42 (07.12.2026 04:16, von Fifos KI)
+Vorher verstanden: In diesem Schritt wird die Funktion `frage(text, standard)` in `quiz.js` mit `prompt()` im Browser umgesetzt und der zugehörige Punkt in `PLAN.md` abgehakt. Dabei kann schiefgehen, dass `prompt()` beim Abbrechen `null` oder eine leere Eingabe liefert und ohne Rückfall auf `standard` kein gültiger Name zurückkommt.
+
+Die Funktion `frage(text, standard)` in `quiz.js` fragt nun per `prompt()` im Browser nach und fällt bei Abbruch oder leerer Eingabe auf `standard` zurück. In `PLAN.md` wurde der Punkt „Benutzer-Eingabe entgegennehmen (frage)“ abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+```
