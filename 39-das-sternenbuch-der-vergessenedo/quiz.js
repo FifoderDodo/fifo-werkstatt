@@ -174,7 +174,6 @@ async function main() {
   print("");
 
   let highscore = lade_highscore();
-  let hochscoreGemerkt = highscore;
 
   while (true) {
     const fragen = lade_fragen();
@@ -184,12 +183,12 @@ async function main() {
     const zeit_abgelaufen = (ende - start) >= ZEIT_LIMIT * 1000;
     zeige_ergebnis(punkte, fragen.length, (ende - start) / 1000, zeit_abgelaufen);
 
-    if (punkte > hochscoreGemerkt) {
+    if (punkte > highscore) {
       speichere_highscore(punkte);
-      hochscoreGemerkt = punkte;
+      highscore = punkte;
       print(`\n🎉 NEUER HIGHSCORE: ${punkte} Punkte!`);
     } else {
-      print(`\nHighscore: ${hochscoreGemerkt} Punkte`);
+      print(`\nHighscore: ${highscore} Punkte`);
     }
 
     print("");
