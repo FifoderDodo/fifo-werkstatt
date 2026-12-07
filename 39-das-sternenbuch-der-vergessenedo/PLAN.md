@@ -6,7 +6,7 @@
 - [x] Quiz-Fragen laden (lade_fragen) – liefert Array mit 10 Sternen-Fragen
 - [x] Benutzer-Eingabe entgegennehmen (frage) – nutzt prompt() im Browser
 - [x] Quiz-Runde spielen (spiele_quiz) – stellt Fragen, prüft Antworten, zählt Punkte, bricht nach Zeitlimit ab
-- [ ] Endergebnis anzeigen (zeige_ergebnis) – Punkte, Zeit, Bewertung (Meister/Kenner/Anfänger)
+- [x] Endergebnis anzeigen (zeige_ergebnis) – Punkte, Zeit, Bewertung (Meister/Kenner/Anfänger)
 - [ ] Highscore in localStorage speichern/lade (speichere_highscore, lade_highscore) – persistiert Bestwert
 
 ## Bauplan
