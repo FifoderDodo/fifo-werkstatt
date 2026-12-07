@@ -30,14 +30,20 @@
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
+  import {
+    gruppiereInHimmelssektoren,
+    erfasseSternbilderGruppe,
+    starteLinienWachstum,
+    aktualisiereLinienWachstum
+  } from "./regionenWachstum.js";
 
-  // Fifos Himmelsdom - M6: Katalog-Modus
+  // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
   const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
   const ziel = steuerung(kamera, renderer);
   
   // Überstrahlung reduzieren: Tone-Mapping und Exposure dämpfen
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.4;
+  renderer.toneMapping = THREE.ReinhardToneMapping;
+  renderer.toneMappingExposure = 0.1;
   
   // Kamera etwas zurückziehen, damit man die Sternkuppel sieht
   kamera.position.set(0, 0, 60);
@@ -47,8 +53,12 @@
   const sternMesh = erzeugeSternenfeld(szene, 500);
   aktiviereSternFunkeln(sternMesh);
   const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
-  
-  erzeugeSternbilder(szene, STERNBILDER);
+  const sternPositionen = gibSternPositionen();
+
+  gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+  const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
+    erzeugeSternbilder(szene, STERNBILDER);
+  });
 
   initialisiereKatalog(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
@@ -89,6 +99,7 @@
     
     schliesseInfoKarte();
     markiereKatalogEintrag(sternbild);
+    starteLinienWachstum(szene, sternbild, sternPositionen, sternbilderGruppe);
     animiereKamera = { start, ende, dauer, startZeit, sternbild };
     
     // Visuelles Feedback: kurz den Sternnamen anzeigen
@@ -123,6 +134,7 @@
 
   los(() => {
     aktualisiereKameraAnimation();
+    aktualisiereLinienWachstum();
     aktualisiereAtmosphaere();
     aktualisiereDezentenNebel(dezenterNebel);
   });
