@@ -293,3 +293,12 @@ Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()
 ```
 Der Browser hat kein Bild geliefert.
 ```
+
+## Teil 28 (07.12.2026 02:34, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die asynchrone Funktion `frage(text, standard)` mit `prompt()` im Browser und hakt den Punkt in `PLAN.md` ab. Dabei könnte ein sofortiges `prompt()` beim Laden den ersten Bildaufbau im Browser blockieren oder bei Abbruch `null` liefern, weshalb zuerst ein Frame abgewartet und `null` sowie leere Eingaben auf `standard` zurückgefallen werden.
+
+Die Funktion `frage(text, standard)` in `quiz.js` wurde als `async`-Funktion mit `requestAnimationFrame`-Verzögerung und `prompt()` umgesetzt, und der entsprechende Punkt in `PLAN.md` wurde abgehakt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: los is not defined
+```
