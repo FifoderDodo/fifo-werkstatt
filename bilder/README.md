@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nass-in-nass Himmel über dem Park – Sternenstaub
+2026-12-07
+
+![Nass-in-nass Himmel über dem Park – Sternenstaub](20261207-145756.svg)
+
 ### Eisiger Hauch
 2026-12-07
 
