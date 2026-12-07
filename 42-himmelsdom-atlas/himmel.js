@@ -1,4 +1,8 @@
 // Fifos Himmelsmodul - Hier entstehen die Sterne (Instanced für Performance)
+// und die Sternbild-Linien (Verbindungslisten auf Stern-Indizes)
+
+let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
+
 export function initialisiereHimmel(szene) {
     // Stärkeres Umgebungslicht, damit Sterne und Objekte gut sichtbar sind
     const licht = new THREE.AmbientLight(0xffffff, 1.2);
@@ -21,7 +25,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
     
     // InstancedMesh: ein Draw-Call für alle Sterne
     const sternMesh = new THREE.InstancedMesh(sternGeo, sternMat, anzahl);
-    sternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // selten geändert, aber erlaubt Updates
+    sternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     
     // Farb-Array für Instanzen (RGB pro Stern)
     const farbArray = new Float32Array(anzahl * 3);
@@ -31,6 +35,9 @@ export function erzeugeSternenfeld(szene, anzahl) {
         new THREE.Color(0xdaeef2), // Bläulich
         new THREE.Color(0xffd1a1)  // Orange
     ];
+    
+    // Positionen speichern für spätere Sternbild-Linien
+    _sternPositionen = new Array(anzahl);
     
     const dummy = new THREE.Object3D();
     
@@ -53,6 +60,9 @@ export function erzeugeSternenfeld(szene, anzahl) {
         dummy.updateMatrix();
         sternMesh.setMatrixAt(i, dummy.matrix);
         
+        // Position merken (für Sternbild-Linien)
+        _sternPositionen[i] = new THREE.Vector3(x, y, z);
+        
         // Farbe zuweisen
         const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
         farbArray[i * 3] = farbe.r;
@@ -67,4 +77,54 @@ export function erzeugeSternenfeld(szene, anzahl) {
     
     // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
     return sternMesh;
+}
+
+/**
+ * Gibt die gespeicherten Sternpositionen zurück (für Sternbild-Linien, Raycasting, etc.)
+ * @returns {THREE.Vector3[]} Array der Sternpositionen
+ */
+export function gibSternPositionen() {
+    return _sternPositionen;
+}
+
+/**
+ * Erzeugt Sternbild-Linien als LineSegments zwischen vorgegebenen Stern-Indizes.
+ * @param {THREE.Scene} szene - Die Three.js-Szene
+ * @param {Object[]} sternbilder - Array von Sternbild-Definitionen: { name, indices, farbe }
+ * @returns {THREE.Group} Gruppe mit allen Sternbild-Linien
+ */
+export function erzeugeSternbilder(szene, sternbilder) {
+    const gruppe = new THREE.Group();
+    
+    sternbilder.forEach(sb => {
+        // Linien-Material für dieses Sternbild
+        const linienMat = new THREE.LineBasicMaterial({ 
+            color: sb.farbe || 0x88aaff, 
+            transparent: true, 
+            opacity: 0.7,
+            linewidth: 2 // Hinweis: linewidth wird von WebGLRenderer oft ignoriert (außer ANGLE)
+        });
+        
+        // Punkte für LineSegments sammeln (je 2 Punkte = 1 Segment)
+        const punkte = [];
+        
+        sb.indices.forEach(paar => {
+            const i = paar[0];
+            const j = paar[1];
+            if (_sternPositionen[i] && _sternPositionen[j]) {
+                punkte.push(_sternPositionen[i].clone());
+                punkte.push(_sternPositionen[j].clone());
+            }
+        });
+        
+        if (punkte.length > 0) {
+            const geo = new THREE.BufferGeometry().setFromPoints(punkte);
+            const linien = new THREE.LineSegments(geo, linienMat);
+            linien.userData = { sternbildName: sb.name };
+            gruppe.add(linien);
+        }
+    });
+    
+    szene.add(gruppe);
+    return gruppe;
 }
