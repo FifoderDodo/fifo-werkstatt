@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo-Sternbild im Winter
+2026-12-07
+
+![Dodo-Sternbild im Winter](20261207-151418.svg)
+
 ### Nass-in-nass Himmel über dem Park – Sternenstaub
 2026-12-07
 
