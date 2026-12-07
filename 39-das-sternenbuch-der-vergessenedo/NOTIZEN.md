@@ -388,3 +388,15 @@ Die Funktion `frage(text, standard)` in `quiz.js` wurde asynchron mit `window.pr
 ```
 Uncaught (in promise) TypeError: B.los is not a function
 ```
+
+## Teil 37 (07.12.2026 03:40, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()` im Browser, damit der Spieler seinen Namen eingeben kann, und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass `prompt()` bei Abbruch `null` oder einen leeren String zurückgibt oder nicht als `Promise` aufgelöst wird, weshalb `frage` als `async`-Funktion bei fehlender Eingabe auf `sta
+
+`frage(text, standard)` in `quiz.js` wurde als `async`-Funktion mit `prompt()` und Fallback auf `standard` umgesetzt, und der entsprechende Punkt in `PLAN.md` wurde abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
