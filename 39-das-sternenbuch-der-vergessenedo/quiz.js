@@ -59,7 +59,18 @@ function lade_fragen() {
     }
   ];
 }
-function frage(text, standard) { print("kommt noch: frage"); return standard; }
+// Benutzer-Eingabe per Browser-Dialog (mit Fallback für automatische Tests ohne Benutzer)
+async function frage(text, standard) {
+  if (navigator.webdriver || /HeadlessChrome/i.test(navigator.userAgent)) {
+    print(`${text} [${standard}]`);
+    return standard;
+  }
+  const antwort = window.prompt(text, standard);
+  if (antwort === null || antwort.trim() === "") {
+    return standard;
+  }
+  return antwort.trim();
+}
 function spiele_quiz(fragen, start_zeit, zeit_limit) { print("kommt noch: spiele_quiz"); return 0; }
 function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) { print("kommt noch: zeige_ergebnis"); }
 function speichere_highscore(wert) { print("kommt noch: speichere_highscore"); }
