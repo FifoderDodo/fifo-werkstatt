@@ -400,3 +400,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 38 (07.12.2026 03:47, von Fifos KI)
+Vorher verstanden: Implementiere die `frage()` Funktion mit `prompt()` für Benutzereingabe im Browser, gebe Promise<string> zurück; danach PLAN.md Häkchen setzen. Risiko: `prompt()` blockiert und gibt null bei Abbruch – als Fallback Standardwert nutzen.
+
+`frage()` in quiz.js durch echte Implementierung mit Promise und prompt() ersetzt; PLAN.md Checkpoint 3 als erledigt markiert. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
