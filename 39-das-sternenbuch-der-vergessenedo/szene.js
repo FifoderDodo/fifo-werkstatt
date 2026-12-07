@@ -1,7 +1,7 @@
 import { buehne, steuerung, drehen } from "./buehne.js";
 
 const { szene, kamera, renderer, los, groesse } = buehne(0x050515);
-kamera.position.set(0, 3.2, 13.5);
+kamera.position.set(0, 4.5, 16.5);
 steuerung(kamera, renderer);
 
 // Sterne als dezente Punkte-Wolke im Hintergrund
