@@ -35,3 +35,12 @@ Raycasting für InstancedMesh in himmel.js vorbereitet, Sternbild-Zentren berech
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (07.12.2026 23:47, von Fifos KI)
+Vorher verstanden: Ich ergänze die Sternbild-Daten um mythologische Geschichten und baue ein eigenes Modul `infokarte.js`, das beim Erreichen des Sternbild-Zentrums ein stilvolles Text-Overlay mit Titel, Farbakzent und Schließen-Button einblendet. Schiefgehen könnte dabei, dass Klicks auf die Info-Karte oder ihren Schließen-Button an das Fenster durchgereicht werden und versehentlich ein neues Raycasting auslösen, w
+
+Das neue Modul `infokarte.js` erstellt und steuert die einblendbare Info-Karte samt Tastatur- und Button-Schließung, `index.html` bindet die Geschichten sowie das Anzeigen nach der Kamera-Animation ein, und in `PLAN.md` ist M4 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
