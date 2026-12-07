@@ -7,3 +7,7 @@
 ## Version 2 – 07.12.2026
 - Meilenstein: M2: Datenstruktur für Sternbilder (Verbindungslisten) implementiert und erste Linien gezeichnet.
 - himmel.js um Sternpositions-Speicherung und neue Funktion erzeugeSternbilder erweitert; index.html ruft diese auf; PLAN.md: M2 abgehakt und Rückblick ergänzt.
+
+## Version 3 – 07.12.2026
+- Meilenstein: M3: Kamera-Fokus-System: Bei Klick auf einen Stern gleitet die Sicht sanft zum Zentrum des jeweiligen Sternbilds.
+- Raycasting für InstancedMesh in himmel.js vorbereitet, Sternbild-Zentren berechenbar gemacht, index.html um Klick-Handler und Kamera-Animation erweitert, PLAN.md: M3 abgehakt mit Rückblick. Den Fehler gleich repariert.
