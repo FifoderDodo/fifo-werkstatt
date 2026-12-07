@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostkristall-Geklirr](2026-12-07T19-10-05.mid) ([Noten](2026-12-07T19-10-05.json)) | 2026-12-07 | 9 s | 112 bpm | klavier, glocken, bass, trommel |
 | [Nachtlicht-Melodie](2026-12-07T18-55-20.mid) ([Noten](2026-12-07T18-55-20.json)) | 2026-12-07 | 20 s | 124 bpm | klavier, bass, glocken, trommel |
 | [Silberner Dunst](2026-12-07T18-44-15.mid) ([Noten](2026-12-07T18-44-15.json)) | 2026-12-07 | 26 s | 92 bpm | klavier, bass, glocken, trommel |
 | [Gläserne Ampeln](2026-12-07T16-48-31.mid) ([Noten](2026-12-07T16-48-31.json)) | 2026-12-07 | 13 s | 116 bpm | glocken, bass, trommel, floete |
