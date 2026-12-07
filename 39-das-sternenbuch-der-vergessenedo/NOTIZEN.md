@@ -544,3 +544,12 @@ Die Funktion `zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen)` wurde in `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 52 (07.12.2026 05:29, von Fifos KI)
+Vorher verstanden: In diesem Schritt implementiere ich `speichere_highscore(wert)` und `lade_highscore()` in `quiz.js`, damit der Bestwert dauerhaft im `localStorage` gespeichert und beim nächsten Start wieder geladen wird, und hake den letzten Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass `localStorage` im Browser blockiert ist oder ungültige beziehungsweise fehlende Werte liefert, was durch `try/catch` und
+
+Die Funktionen `speichere_highscore(wert)` und `lade_highscore()` wurden in `quiz.js` mit `localStorage`-Zugriff und Fehlerbehandlung umgesetzt, und der entsprechende Punkt in `PLAN.md` wurde als erledigt markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
