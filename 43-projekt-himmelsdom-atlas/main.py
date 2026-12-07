@@ -36,7 +36,15 @@ def finde_sternbild_per_klick(klick_x, klick_y, himmel, radius=1.5):
 
 
 def berechne_zentrum(sternbild):
-    print("kommt noch: berechne_zentrum")
+    """Berechnet den Mittelpunkt (x, y) aller Sterne eines Sternbilds."""
+    sterne = sternbild.get("sterne", []) if sternbild else []
+    if not sterne:
+        return (0.0, 0.0)
+
+    summe_x = sum(x for x, _ in sterne)
+    summe_y = sum(y for _, y in sterne)
+    anzahl = len(sterne)
+    return (summe_x / anzahl, summe_y / anzahl)
 
 
 def animiere_schwenk(start, ziel, schritte=5):
@@ -55,9 +63,10 @@ def main():
         sternbild = finde_sternbild_per_klick(klick_x, klick_y, STERNBILDER)
         if sternbild:
             print(f"Klick ({klick_x}, {klick_y}) -> Treffer: {sternbild['name']}")
-            berechne_zentrum(sternbild)
-            animiere_schwenk((0.0, 0.0), (klick_x, klick_y))
-            baue_info_karte(sternbild, (klick_x, klick_y))
+            zentrum = berechne_zentrum(sternbild)
+            print(f"  Zentrum: ({zentrum[0]:.2f}, {zentrum[1]:.2f})")
+            animiere_schwenk((0.0, 0.0), zentrum)
+            baue_info_karte(sternbild, zentrum)
         else:
             print(f"Klick ({klick_x}, {klick_y}) -> Kein Sternbild in Reichweite.")
 
