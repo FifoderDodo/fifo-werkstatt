@@ -62,3 +62,16 @@ Die neuen Module `katalogDaten.js` (54 Sternbilder) und `katalogUI.js` (filterba
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 8 (08.12.2026 00:18, von Fifos KI)
+Vorher verstanden: Ich erweitere den Plan um vier messbare Meilensteine für die nächste Hauptversion (M7–M10) und setze direkt M7 um, indem ich alle 54 Sternbilder festen Himmelsregionen samt eindeutigen Sternindizes zuordne, ihre 3D-Sternpositionen über ein neues Modul `regionen.js` organisch am Himmelsdom gruppiere und im Katalog nach Regionen filterbar mache. Dabei könnte schiefgehen, dass verschobene Instanzen i
+
+`PLAN.md` wurde um die Meilensteine M7–M10 erweitert, das neue Modul `regionen.js` ordnet die 54 Sternbilder mit eindeutigen Indizes aus `katalogDaten.js` nach sechs Himmelsregionen am Dom an, und `katalogUI.js` sowie `index.html` binden den neuen Regionsfilter und die Gruppierung ein. (Versuch verworfen)
+
+```
+ich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1'), buehne.js (ALT-Text nicht genau einmal gefunden: 'const renderer = new THREE.WebGLRenderer({ antialias: true });\n  renderer.setSiz').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
+```
