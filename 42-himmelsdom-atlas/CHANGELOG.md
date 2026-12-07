@@ -27,3 +27,7 @@
 ## Version 7 – 08.12.2026
 - Meilenstein: M7: Hintergrund-Reparatur: Übergroße weiße Nebel-Blobs aus der Atmosphäre gedämpft bzw. durch feinen blauen Sternenstaub ersetzt, damit Sterne und Sternbilder klar sichtbar sind.
 - Ich habe `nebelKorrektur.js` angelegt, in `index.html` eingebunden, um die übergroßen weißen Hintergrund-Blobs durch feinen blauen Sternenstaub zu ersetzen, und `PLAN.md` um die Meilensteine M7 bis M11 erweitert. Den Fehler gleich repariert.
+
+## Version 8 – 08.12.2026
+- Meilenstein: M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
+- Ich habe das neue Modul `regionenWachstum.js` angelegt, in `index.html` eingebunden und Meilenstein M8 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
