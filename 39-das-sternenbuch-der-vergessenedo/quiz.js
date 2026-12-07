@@ -112,7 +112,29 @@ async function spiele_quiz(fragen, start_zeit, zeit_limit) {
 
   return punkte;
 }
-function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) { print("kommt noch: zeige_ergebnis"); }
+// Zeigt am Ende Punkte, benötigte Zeit und eine Bewertung im Terminal an
+function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) {
+  const prozent = gesamt > 0 ? Math.round((punkte / gesamt) * 100) : 0;
+  const sekunden = Math.max(0, Math.round(dauer));
+  const minuten = Math.floor(sekunden / 60);
+  const restSekunden = sekunden % 60;
+  const zeitText = minuten > 0 ? `${minuten} Min ${restSekunden} Sek` : `${restSekunden} Sek`;
+
+  let bewertung = "Anfänger";
+  if (prozent >= 80) {
+    bewertung = "Meister";
+  } else if (prozent >= 50) {
+    bewertung = "Kenner";
+  }
+
+  print("=== ERGEBNIS ===");
+  print(`Punkte: ${punkte} von ${gesamt} (${prozent}%)`);
+  print(`Zeit: ${zeitText}`);
+  if (zeit_abgelaufen) {
+    print("Status: Zeit abgelaufen");
+  }
+  print(`Bewertung: ${bewertung}`);
+}
 function speichere_highscore(wert) { print("kommt noch: speichere_highscore"); }
 function lade_highscore() { print("kommt noch: lade_highscore"); return 0; }
 
