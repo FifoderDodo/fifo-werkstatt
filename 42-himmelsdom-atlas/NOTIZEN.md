@@ -93,3 +93,12 @@ Ich habe das neue Modul `regionenWachstum.js` angelegt, in `index.html` eingebun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 11 (08.12.2026 00:55, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert Meilenstein M9 („Sternen-Reise-Modus“) in einem neuen Modul `sternenReise.js` und bindet es in `index.html` ein, sodass eine umschaltbare Auto-Tour mindestens 6 ausgewählte Sternbilder nacheinander mit sanften Kamera-Übergängen, Linien-Wachstum und Info-Karten ansteuert. Dabei könnte schiefgehen, dass Klicks auf den Tour-Button gleichzeitig das Stern-Raycasting auslöse
+
+Ich habe das Modul `sternenReise.js` mit umschaltbarer Auto-Tour durch ausgewählte Sternbilder erstellt, in `index.html` integriert und M9 inklusive Rückblick in `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
