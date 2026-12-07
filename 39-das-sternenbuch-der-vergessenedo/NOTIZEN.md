@@ -598,3 +598,12 @@ PLAN.md um 3D-Szenen-Punkt erweitert, neue szene.js mit Sternenhimmel und Konste
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 58 (07.12.2026 06:52, von Fifos KI)
+Vorher verstanden: Ich behebe die flache 2D-Wirkung der 3D-Szene, indem ich die zu weit entfernten Sternbilder als leuchtende 3D-Kugeln mit Himmelsringen in den Kamerabereich hole und die flache, olivgrün wirkende Mittelscheibe durch einen beleuchteten 3D-Kern samt Punktlicht ersetze. Dabei muss ich aufpassen, dass die Y-Achse als Himmelsnordpol korrekt berechnet wird und die Rotation über drehen() nicht wieder über
+
+Die 3D-Szene zeigt nun Orion, Großer Wagen und Kassiopeia als leuchtende 3D-Kugeln innerhalb zweier goldener Himmelsringe um einen beleuchteten Kern, und toter Code (ungenutztes size-Attribut, ungenutzte ziel-Variable, überschriebene Rotation) wurde entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
