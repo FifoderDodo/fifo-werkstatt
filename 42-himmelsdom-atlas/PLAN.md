@@ -4,7 +4,7 @@ Die Nutzer können Sternbilder nicht nur sehen, sondern ihre organische Entstehu
 Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit astronomischer Neugier verbindet.
 
 ## Meilensteine
-- [ ] M1: Himmelskuppel-Architektur mit 500 generierten Sternpunkten ist im 3D-Raum sichtbar.
+- [x] M1: Himmelskuppel-Architektur mit 500 generierten Sternpunkten ist im 3D-Raum sichtbar.
 - [ ] M2: Datenstruktur für Sternbilder (Verbindungslisten) implementiert und erste Linien gezeichnet.
 - [ ] M3: Kamera-Fokus-System: Bei Klick auf einen Stern gleitet die Sicht sanft zum Zentrum des jeweiligen Sternbilds.
 - [ ] M4: Interaktive Info-Karten: Einblendung von Text-Overlays mit Geschichten zu den Sternbildern.
@@ -12,4 +12,4 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [ ] M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
 
 ## Nächstes Mal
-- Sternbilder-Datenstruktur entwerfen und die ersten Linien zwischen den Punkten ziehen (M2).
+- InstancedMesh läuft flüssig, 500 Sterne sind performant im Raum sichtbar. Nächstes Mal: Sternbilder-Datenstruktur (Verbindungslisten) entwerfen und erste Linien zwischen den Punkten zeichnen (M2).
