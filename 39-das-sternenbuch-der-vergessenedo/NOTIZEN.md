@@ -464,3 +464,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 44 (07.12.2026 04:31, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mit `prompt()` und gibt ein `Promise<string>` zurück, wobei bei Abbruch oder leerer Eingabe der Standardwert verwendet wird. Dabei kann schiefgehen, dass `prompt()` im Headless-Browser `null` liefert oder eine leere Eingabe den Spielernamen überschreibt, weshalb beides auf `standard` zurückfallen muss.
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()` und Fallback auf `standard` umgesetzt und den Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'add')
+```
