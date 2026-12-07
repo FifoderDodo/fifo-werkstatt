@@ -75,3 +75,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.DirectionalLight(0xffffff, 1);\n  licht.position.set(5, 1').)
 ```
+
+## Teil 9 (08.12.2026 00:33, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt zuerst die übergroßen weißen Nebel-Blobs im Hintergrund durch ein eigenes Modul `nebelKorrektur.js`, das überskalierte Shader-Nebelobjekte ausblendet und durch einen dezenten Sternenstaub-Schleier ersetzt, und ergänzt in `PLAN.md` die neuen Meilensteine für die nächste Hauptversion. Schiefgehen könnte dabei, dass Partikel zu nah an der Kamera platziert werden oder zu hell ble
+
+Ich habe `nebelKorrektur.js` angelegt, in `index.html` eingebunden, um die übergroßen weißen Hintergrund-Blobs durch feinen blauen Sternenstaub zu ersetzen, und `PLAN.md` um die Meilensteine M7 bis M11 erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
