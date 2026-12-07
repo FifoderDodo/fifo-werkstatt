@@ -607,3 +607,12 @@ Die 3D-Szene zeigt nun Orion, Großer Wagen und Kassiopeia als leuchtende 3D-Kug
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 59 (07.12.2026 08:48)
+Vorher verstanden: Ich werde die Kamera-Distanz in `szene.js` leicht anpassen, damit der Orion bei der Rotation nicht durch den Kern verdeckt wird und die Proportionen besser zur Geltung kommen. Dabei könnte eine zu weite Kameraeinstellung dazu führen, dass die Details der Sternbilder verloren gehen, was ich durch vorsichtiges Herantasten vermeide.
+
+Die Kameraposition wurde optimiert, um eine klarere Sicht auf die rotierenden Sternbilder zu gewährleisten und die visuelle Überlagerung durch den Kern zu minimieren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
