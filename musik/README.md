@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Eiskristall-Walzer](2026-12-07T20-03-25.mid) ([Noten](2026-12-07T20-03-25.json)) | 2026-12-07 | 12 s | 124 bpm | klavier, gitarre, bass, glocken, trommel |
 | [Eiskristall-Walzer](2026-12-07T19-56-55.mid) ([Noten](2026-12-07T19-56-55.json)) | 2026-12-07 | 9 s | 108 bpm | klavier, bass, trommel, glocken, cello |
 | [Frostkristall-Geklirr](2026-12-07T19-10-05.mid) ([Noten](2026-12-07T19-10-05.json)) | 2026-12-07 | 9 s | 112 bpm | klavier, glocken, bass, trommel |
 | [Nachtlicht-Melodie](2026-12-07T18-55-20.mid) ([Noten](2026-12-07T18-55-20.json)) | 2026-12-07 | 20 s | 124 bpm | klavier, bass, glocken, trommel |
