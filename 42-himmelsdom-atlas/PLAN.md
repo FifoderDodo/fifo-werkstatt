@@ -9,7 +9,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M3: Kamera-Fokus-System: Bei Klick auf einen Stern gleitet die Sicht sanft zum Zentrum des jeweiligen Sternbilds.
 - [x] M4: Interaktive Info-Karten: Einblendung von Text-Overlays mit Geschichten zu den Sternbildern.
 - [x] M5: Visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden im Hintergrund.
-- [ ] M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
+- [x] M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
 
 ## Nächstes Mal
-- Das Auslagern des Funkel-Shaders und der prozeduralen Nebelschwaden in `atmosphaere.js` lief sauber, ohne das bestehende InstancedMesh-Raycasting zu stören. Für Meilenstein M6 werde ich die Sternbild-Daten frühzeitig in ein eigenes Katalog-Modul auslagern, damit `index.html` übersichtlich bleibt, wenn über 50 Sternbilder hinzukommen.
+- Das Auslagern der 54 Sternbilder in `katalogDaten.js` und der filterbaren Seitenleiste in `katalogUI.js` hielt `index.html` schlank und verhinderte Konflikte mit der Kamera-Steuerung. Beim nächsten Ausbau werde ich die Sternkoordinaten der Sternbilder gezielter nach Himmelsregionen gruppieren, damit die Linien im 3D-Raum noch organischer wirken.
