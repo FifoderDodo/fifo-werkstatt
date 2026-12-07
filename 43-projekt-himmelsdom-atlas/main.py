@@ -48,7 +48,22 @@ def berechne_zentrum(sternbild):
 
 
 def animiere_schwenk(start, ziel, schritte=5):
-    print("kommt noch: animiere_schwenk")
+    """Berechnet weiche Kamerapositionen mit quadratischem Ease-Out."""
+    if schritte <= 0:
+        return []
+
+    start_x, start_y = start
+    ziel_x, ziel_y = ziel
+    pfad = []
+
+    for i in range(1, schritte + 1):
+        t = i / schritte
+        ease = 1.0 - (1.0 - t) ** 2
+        x = start_x + (ziel_x - start_x) * ease
+        y = start_y + (ziel_y - start_y) * ease
+        pfad.append((x, y))
+
+    return pfad
 
 
 def baue_info_karte(sternbild, zentrum):
@@ -65,7 +80,9 @@ def main():
             print(f"Klick ({klick_x}, {klick_y}) -> Treffer: {sternbild['name']}")
             zentrum = berechne_zentrum(sternbild)
             print(f"  Zentrum: ({zentrum[0]:.2f}, {zentrum[1]:.2f})")
-            animiere_schwenk((0.0, 0.0), zentrum)
+            schwenk = animiere_schwenk((0.0, 0.0), zentrum)
+            schwenk_text = " -> ".join(f"({x:.2f}, {y:.2f})" for x, y in schwenk)
+            print(f"  Schwenk: {schwenk_text}")
             baue_info_karte(sternbild, zentrum)
         else:
             print(f"Klick ({klick_x}, {klick_y}) -> Kein Sternbild in Reichweite.")
