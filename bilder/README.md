@@ -2,6 +2,16 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenfall im Schuppen
+2026-12-07
+
+![Sternenfall im Schuppen](20261207-223309.svg)
+
+### Wühlmaus im Frost
+2026-12-07
+
+![Wühlmaus im Frost](20261207-213501.svg)
+
 ### Geometrischer Kernbeißer im Raureif
 2026-12-07
 
