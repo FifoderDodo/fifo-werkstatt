@@ -4,7 +4,6 @@
 const HIGHSCORE_KEY = "sternenzug-highscore";
 const ZEIT_LIMIT = 180; // 3 Minuten
 
-// --- Platzhalter für noch nicht gebaute Funktionen ---
 function lade_fragen() {
   return [
     {
