@@ -35,3 +35,12 @@ Ich habe die Funktion `erzeugeSternbilder` mit echten Geometrien für Orion, den
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (07.12.2026 11:29)
+Vorher verstanden: In diesem Schritt wird die sanfte Rotation der gesamten Himmelsgruppe um die Y-Achse aktiviert und ein Fehler in der Zeitberechnung der Animation behoben, um Ruckler beim Start zu verhindern.
+
+Die Funktion `dreheHimmel` berechnet nun die Rotation basierend auf der vergangenen Zeit, und `animate` wurde gegen Zeitsprünge beim ersten Frame abgesichert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
