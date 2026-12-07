@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Sternbild: Der Große Wagen im Raureif
+2026-12-07
+
+![Serie Sternbild: Der Große Wagen im Raureif](20261207-104218.svg)
+
 ### Raureif-Morgen
 2026-12-07
 
