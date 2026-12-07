@@ -15,3 +15,4 @@
 **Ziel:** Interaktive 3D-Sternenkarte mit Sternbildern der Vorfahren, frei drehbar, zoom- und schwenkbar.
 
 - [x] Erste 3D-Szene mit Sternenhimmel und Konstellationen (Orion, Großer Wagen, Kassiopeia) – rotiert sanft, Kamera steuerbar
+- [x] 3D-Darstellung und Kamerablick korrigieren: leuchtender Kern mit Punktlicht und Himmelsringen statt flacher Scheibe, Sternbilder als 3D-Kugeln im Sichtfeld
