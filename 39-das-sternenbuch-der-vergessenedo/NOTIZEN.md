@@ -227,3 +227,14 @@ Der Browser hat kein Bild geliefert.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
 ```
+
+## Teil 22 (07.12.2026 01:51, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js`, sodass sie über `prompt()` im Browser eine Eingabe entgegennimmt und als `Promise<string>` zurückgibt, und hakt den Punkt in `PLAN.md` ab. Dabei kann schiefgehen, dass `prompt()` in Headless-Browsern oder beim Abbrechen `null` oder einen leeren Text liefert, weshalb in diesem Fall sauber der `standard`-Wert zurückgegeb
+
+Ich habe `frage(text, standard)` in `quiz.js` als `async`-Funktion mit `prompt()` und Fallback auf `standard` umgesetzt und den entsprechenden Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { main } from "./quiz.js";\nmain();\n</script>').)
+```
