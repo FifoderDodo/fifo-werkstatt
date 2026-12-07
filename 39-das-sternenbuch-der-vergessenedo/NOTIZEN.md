@@ -302,3 +302,17 @@ Die Funktion `frage(text, standard)` in `quiz.js` wurde als `async`-Funktion mit
 ```
 Uncaught ReferenceError: los is not defined
 ```
+
+## Teil 29 (07.12.2026 02:41, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion `frage(text, standard)` in `quiz.js` mithilfe von `prompt()`, damit Benutzereingaben im Browser als `Promise<string>` entgegengenommen werden können, und hakt den Punkt in `PLAN.md` ab. Dabei könnte schiefgehen, dass `prompt()` bei Abbruch `null` oder einen leeren Text zurückgibt, weshalb in diesem Fall sauber auf den Standardwert zurückgefallen wird.
+
+Die Funktion `frage(text, standard)` in `quiz.js` nutzt jetzt `prompt()` und gibt bei leerer Eingabe oder Abbruch den Standardwert zurück. Außerdem wurde der entsprechende Punkt in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Der Browser hat kein Bild geliefert.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<div id="terminal"></div><script type="module">\nimport { main } from "./quiz.js"').)
+```
