@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Der Funkelnde Eiskristall: Variante Frostschicht
+2026-12-07
+
+![Serie Der Funkelnde Eiskristall: Variante Frostschicht](20261207-110331.svg)
+
 ### Serie Sternbild: Der große Wagen und die frostigen Rotkehlchen
 2026-12-07
 
