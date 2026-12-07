@@ -280,7 +280,6 @@ export function updateSternschnuppen(delta) {
       const fortschritt = alter / s.dauer;
       
       // Trail per Material-Opacity ausblenden (einfacher, ohne Custom-Shader)
-      const fortschritt = alter / s.dauer;
       s.mesh.material.opacity = 1 - fortschritt;
       // Zusätzlich: Linie "wachsen" lassen durch Skalierung der Geometrie
       const geo = s.mesh.geometry;
