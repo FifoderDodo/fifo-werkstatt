@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternbild
+2026-12-07
+
+![Frostiges Sternbild](20261207-171715.svg)
+
 ### Der Große Bär im Nebel
 2026-12-07
 
