@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nebelgeister am Morgenbrunnen
+2026-12-07
+
+![Nebelgeister am Morgenbrunnen](20261207-181500.svg)
+
 ### Eiskristall-Kern
 2026-12-07
 
