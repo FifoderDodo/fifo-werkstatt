@@ -8,9 +8,9 @@ let letzteZeit = 0;
 
 // Initialisiert die komplette Himmelsdom-Szene
 export function initHimmel() {
-  // Szene mit dunkelblauem Hintergrund (Nachthimmel)
+  // Szene mit schwarzem Hintergrund (Nachthimmel)
   szene = new THREE.Scene();
-  szene.background = new THREE.Color(0x000022);
+  szene.background = new THREE.Color(0x000000);
 
   // Kamera außerhalb der Sternkugel (Radius 400), auf Zentrum gerichtet
   kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
