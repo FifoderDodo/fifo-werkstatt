@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frosthauch der Stadtgedanken](2026-12-07T14-30-17.mid) ([Noten](2026-12-07T14-30-17.json)) | 2026-12-07 | 36 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Frosthauch der Stadtgedanken](2026-12-07T14-24-23.mid) ([Noten](2026-12-07T14-24-23.json)) | 2026-12-07 | 34 s | 112 bpm | klavier, bass, glocken, trommel |
 | [Kalter Hauch](2026-12-06T18-12-00.mid) ([Noten](2026-12-06T18-12-00.json)) | 2026-12-06 | 40 s | 96 bpm | klavier, glocken, bass, trommel, geige |
 | [Schrottplatz-Sideristik](2026-12-06T17-52-28.mid) ([Noten](2026-12-06T17-52-28.json)) | 2026-12-06 | 44 s | 88 bpm | klavier, bass, trommel, glocken, trompete |
