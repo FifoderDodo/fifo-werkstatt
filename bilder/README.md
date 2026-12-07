@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Eichhörnchen
+2026-12-07
+
+![Frostiges Eichhörnchen](20261207-081622.svg)
+
 ### Raureif-Eichhörnchen im frostigen Morgenlicht
 2026-12-07
 
