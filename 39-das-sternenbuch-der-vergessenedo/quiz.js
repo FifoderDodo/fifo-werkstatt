@@ -71,7 +71,47 @@ async function frage(text, standard) {
   }
   return antwort.trim();
 }
-function spiele_quiz(fragen, start_zeit, zeit_limit) { print("kommt noch: spiele_quiz"); return 0; }
+// Spielt eine Quiz-Runde, prüft Antworten und bricht bei Zeitlimit ab
+async function spiele_quiz(fragen, start_zeit, zeit_limit) {
+  let punkte = 0;
+  if (!Array.isArray(fragen)) {
+    return punkte;
+  }
+
+  for (let i = 0; i < fragen.length; i++) {
+    if ((Date.now() - start_zeit) >= zeit_limit * 1000) {
+      print("⏰ Zeit abgelaufen! Das Quiz wird beendet.");
+      break;
+    }
+
+    const aktuell = fragen[i];
+    print(`Frage ${i + 1}/${fragen.length}: ${aktuell.frage}`);
+    if (Array.isArray(aktuell.optionen)) {
+      aktuell.optionen.forEach((opt, idx) => {
+        print(`  ${idx + 1}. ${opt}`);
+      });
+    }
+
+    const eingabe = (await frage("Deine Antwort (Nummer oder Name):", "1")).trim();
+    let gewaehlt = eingabe;
+    if (Array.isArray(aktuell.optionen)) {
+      const nummer = Number.parseInt(eingabe, 10);
+      if (!Number.isNaN(nummer) && String(nummer) === eingabe && nummer >= 1 && nummer <= aktuell.optionen.length) {
+        gewaehlt = aktuell.optionen[nummer - 1];
+      }
+    }
+
+    if (gewaehlt.toLowerCase() === aktuell.antwort.toLowerCase()) {
+      punkte++;
+      print("✓ Richtig!");
+    } else {
+      print(`✗ Falsch! Richtige Antwort: ${aktuell.antwort}`);
+    }
+    print("");
+  }
+
+  return punkte;
+}
 function zeige_ergebnis(punkte, gesamt, dauer, zeit_abgelaufen) { print("kommt noch: zeige_ergebnis"); }
 function speichere_highscore(wert) { print("kommt noch: speichere_highscore"); }
 function lade_highscore() { print("kommt noch: lade_highscore"); return 0; }
@@ -94,7 +134,7 @@ async function main() {
 
   const fragen = lade_fragen();
   const start = Date.now();
-  const punkte = spiele_quiz(fragen, start, ZEIT_LIMIT);
+  const punkte = await spiele_quiz(fragen, start, ZEIT_LIMIT);
   const ende = Date.now();
   const zeit_abgelaufen = (ende - start) >= ZEIT_LIMIT * 1000;
   zeige_ergebnis(punkte, fragen.length, (ende - start) / 1000, zeit_abgelaufen);
