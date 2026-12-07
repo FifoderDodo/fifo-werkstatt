@@ -12,9 +12,9 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M6: Katalog-Modus: Eine UI-Liste zum schnellen Anspringen von über 50 verschiedenen Sternbildern.
 - [x] M7: Hintergrund-Reparatur: Übergroße weiße Nebel-Blobs aus der Atmosphäre gedämpft bzw. durch feinen blauen Sternenstaub ersetzt, damit Sterne und Sternbilder klar sichtbar sind.
 - [x] M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
-- [ ] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
+- [x] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
 - [ ] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
 - [ ] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 
 ## Nächstes Mal
-- Die Gruppierung der 54 Sternbilder in 12 Himmelssektoren und das animierte Linien-Wachstum beim Fokussieren über `regionenWachstum.js` haben ohne Eingriff in bestehende Module geklappt. Beim nächsten Meilenstein (M9: Sternen-Reise-Modus) achte ich darauf, die Auto-Tour sauber mit der bestehenden Kamera-Animation und den Info-Karten zu verknüpfen.
+- Die Anbindung der Auto-Tour über `sternenReise.js` an `starteKameraAnimation` hat gut funktioniert, sodass Übergänge, Linien-Wachstum und Info-Karten direkt zusammenspielen. Beim nächsten Meilenstein (M10: Himmels-Kompass & Orientierungs-HUD) achte ich darauf, das Kompass-Overlay so zu platzieren, dass es weder den Katalog noch den Reise-Schalter verdeckt.
