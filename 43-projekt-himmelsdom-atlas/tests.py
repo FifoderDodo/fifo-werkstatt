@@ -1,4 +1,4 @@
-from main import finde_sternbild_per_klick, berechne_zentrum, animiere_schwenk, STERNBILDER
+from main import finde_sternbild_per_klick, berechne_zentrum, animiere_schwenk, baue_info_karte, STERNBILDER
 
 treffer_orion = finde_sternbild_per_klick(2.0, 3.0, STERNBILDER)
 assert treffer_orion is not None and treffer_orion["name"] == "Orion"
@@ -21,5 +21,10 @@ schwenk = animiere_schwenk((0.0, 0.0), (10.0, 5.0), schritte=5)
 assert len(schwenk) == 5 and schwenk[-1] == (10.0, 5.0)
 assert schwenk[0][0] > 2.0 and (schwenk[1][0] - schwenk[0][0]) > (schwenk[-1][0] - schwenk[-2][0])
 assert animiere_schwenk((0.0, 0.0), (10.0, 5.0), schritte=0) == []
+
+karte = baue_info_karte(STERNBILDER[0], (2.67, 3.0))
+assert isinstance(karte, str) and "Orion" in karte and "Himmelsjaeger" in karte
+assert "(2.0, 3.0)" in karte and karte.startswith("+") and karte.endswith("+")
+assert "Kein Sternbild" in baue_info_karte(None, (0.0, 0.0))
 
 print("tests ok")
