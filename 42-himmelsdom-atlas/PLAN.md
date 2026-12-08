@@ -22,4 +22,5 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M15 abgeschlossen: Erweiterte Katalog-Suche mit Textfilter (Name/Latein), Filter-Chips für Hemisphäre (Nord/Süd/Beide) und Jahreszeit (4 Jahreszeiten) sowie 3D-Highlighting der passenden Sterne (pulsierendes Gold) implementiert. Beim nächsten Meilenstein (M16) plane ich den finalen Feinschliff: Performance-Optimierung, Mobile-Touch-Bedienbarkeit und Export-Funktion für persönliche Sternen-Reisen.
+- M15 abgeschlossen: Erweiterte Katalog-Suche mit Textfilter (Name/Latein), Filter-Chips für Hemisphäre (Nord/Süd/Beide) und Jahreszeit (4 Jahreszeiten) sowie 3D-Highlighting der passenden Sterne (pulsierendes Gold) implementiert.
+- M16: Sichtbarkeit & Balance wiederhergestellt – Exposure 0.95, Hintergrund 0x141a2e, Stern-Opacity 0.85, Nebel-Staub 0.35/0.7. Nächster Meilenstein (M17): Lichtintensität der Sternencluster verfeinern für sanftes Galaxien-Leuchten (additive Blending, Bloom-Vorbereitung, Cluster-spezifische Intensität).
