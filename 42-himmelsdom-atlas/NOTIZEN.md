@@ -228,3 +228,12 @@ Sterne im Shader verkleinert (0.15-0.35 statt 0.3-0.7), Tone-Mapping-Exposure au
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 26 (08.12.2026 20:57)
+Vorher verstanden: Ich optimiere die Shader-Parameter und die visuelle Hierarchie der Sternenpunkte, um die "Klumpenbildung" und Überstrahlung bei hoher Dichte zu reduzieren und das Interface ästhetisch zu verfeinern. Dabei könnte durch zu aggressive Transparenz die Lesbarkeit der Sternbilder bei geringer Zoomstufe leiden, weshalb ich eine Balance aus PointSize-Attenuierung und sanfterem Tone-Mapping anstrebe.
+
+Die Sternen-Shader wurden auf eine subtilere Wiedergabe angepasst und das UI-Styling wurde entschlackt, um die Immersion zu erhöhen. In PLAN.md wurden drei neue Meilensteine (M16-M18) für die weitere Entwicklung ergänzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem UI-Element für eine Zeit-Reise links oben und einem Hinweis-Text unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Bild ist leer und zeigt keinerlei 3D-Inhalte oder Sterne, obwohl der Titel eine 3D-Szene eines Himmelsdoms verspricht. Die Darstellung ist völlig inhaltsleer und nicht nutzbar. Behebe genau das.
+```
