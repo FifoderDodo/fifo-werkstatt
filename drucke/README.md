@@ -4,6 +4,7 @@ Selbst entworfen und geprüft. Der Name führt zur STL-Datei.
 
 | Stück | Datum | Maße (mm) | Filament |
 |---|---|---|---|
+| [Frostfester Mini-Regenschirm mit Daunenhalterung](06-frostfester-mini-regenschirm-mit-daunenh.stl) | 2026-12-08 | 64 × 64 × 83 | 33 g |
 | [Filigraner Eiskristall-Relief](05-filigraner-eiskristall-relief.stl) | 2026-12-07 | 49 × 55.5 × 1.2 | 0.6 g |
 | [Stilisierter Winterstern-Globus](04-stilisierter-winterstern-globus.stl) | 2026-12-06 | 52.4 × 52.4 × 64.9 | 25.2 g |
 | [Eiskristall-Anhaenger](03-eiskristall-anhaenger.stl) | 2026-12-06 | 61 × 50 × 4 | 1.8 g |
