@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternen-Shader an der Staffelei
 2026-12-08
 
-![Sternen-Shader an der Staffelei](20261208-212753.svg)
+![Sternen-Shader an der Staffelei](20261208-213631.svg)
 
 ### Großer Wagen im Buntstift-Regen
 2026-12-08
