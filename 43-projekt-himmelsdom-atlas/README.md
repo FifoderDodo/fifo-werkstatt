@@ -4,7 +4,7 @@ Raycasting Feinabstimmung
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 15
+Stand: in Arbeit, Teil 5 von etwa 15
 
 ## Ausprobieren
 
@@ -15,11 +15,7 @@ python3 main.py
 ## Letzte Ausgabe
 
 ```
-=== Himmelsdom-Atlas: Raycasting-Vorschau ===
-Klick (2.1, 3.1) -> Treffer: Orion
-  Zentrum: (2.67, 3.00)
-  Schwenk: (0.96, 1.08) -> (1.71, 1.92) -> (2.24, 2.52) -> (2.56, 2.88) -> (2.67, 3.00)
-+---------------------------------------------------------+
+--------------------------------------------------+
 | Sternbild: Orion                                        |
 | Zentrum:   (2.67, 3.00)                                 |
 | Sterne (3): (2.0, 3.0), (2.8, 3.5), (3.2, 2.5)          |
@@ -27,14 +23,27 @@ Klick (2.1, 3.1) -> Treffer: Orion
 +---------------------------------------------------------+
 Klick (-3.0, 5.2) -> Treffer: Kassiopeia
   Zentrum: (-3.23, 5.13)
-  Schwenk: (-1.16, 1.85) -> (-2.07, 3.29) -> (-2.72, 4.31) -> (-3.10, 4.93) -> (-3.23, 5.13)
+  Schwenk: (0.54, 3.77) -> (-1.11, 4.37) -> (-2.29, 4.79) -> (-3.00, 5.05) -> (-3.23, 5.13)
 +---------------------------------------------------+
 | Sternbild: Kassiopeia                             |
 | Zentrum:   (-3.23, 5.13)                          |
 | Sterne (3): (-4.0, 5.0), (-3.2, 5.6), (-2.5, 4.8) |
 | Info:      Das leuchtende Himmels-W im Norden.    |
 +---------------------------------------------------+
+Klick (6.9, -1.9) -> Treffer: Grosser Wagen
+  Zentrum: (6.83, -2.13)
+  Schwenk: (0.39, 2.52) -> (3.21, 0.48) -> (5.22, -0.97) -> (6.43, -1.84) -> (6.83, -2.13)
++----------------------------------------------------+
+| Sternbild: Grosser Wagen                           |
+| Zentrum:   (6.83, -2.13)                           |
+| Sterne (3): (6.0, -2.0), (7.0, -1.8), (7.5, -2.6)  |
+| Info:      Ein bekannter Wegweiser zum Polarstern. |
++----------------------------------------------------+
 Klick (0.0, 0.0) -> Kein Sternbild in Reichweite.
+
+=== Abschlussbericht ===
+Demo-Klicks: 4 | Treffer: 3 | Ohne Treffer: 1
+Gezeigte Info-Karten: Orion, Kassiopeia, Grosser Wagen
 tests.py: alle asserts bestanden.
 ```
 
