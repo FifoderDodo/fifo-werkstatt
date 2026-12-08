@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenreigen-Walzer](2026-12-08T20-28-45.mid) ([Noten](2026-12-08T20-28-45.json)) | 2026-12-08 | 8 s | 126 bpm | klavier, bass, trommel, glocken |
 | [Kristalliner Nachtflug](2026-12-08T18-36-03.mid) ([Noten](2026-12-08T18-36-03.json)) | 2026-12-08 | 32 s | 112 bpm | klavier, bass, glocken, trommel, synth_lead |
 | [Kristalliner Nachtflug](2026-12-08T18-21-25.mid) ([Noten](2026-12-08T18-21-25.json)) | 2026-12-08 | 33 s | 118 bpm | klavier, bass, glocken, trommel, synth_lead |
 | [Kristalliner Nachtflug](2026-12-08T18-16-25.mid) ([Noten](2026-12-08T18-16-25.json)) | 2026-12-08 | 44 s | 88 bpm | klavier, bass, glocken, trommel, synth_flaeche |
