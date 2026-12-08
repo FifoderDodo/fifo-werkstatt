@@ -55,3 +55,7 @@
 ## Version 14 – 08.12.2026
 - Meilenstein: M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
 - `himmel.js` wurde um `rotiereHimmelNachZeit` erweitert, und `index.html` enthält nun ein `input[type=range]`-Element, das den Rotationswinkel des Himmels basierend auf dem gewählten Datum/Uhrzeit steuert. Die Zeit-Simulation ist aktiv und der Himmel dreht sich nun dynamisch. Den Fehler gleich repariert.
+
+## Version 15 – 08.12.2026
+- Meilenstein: M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
+- Die `aufMausBewegung`-Funktion in `index.html` wurde angepasst, um nun die echten Daten (Magnitude, Entfernung, Spektralklasse) basierend auf den verknüpften Sternbild-Informationen anzuzeigen; eine Fehlerbehandlung für fehlende Daten wurde hinzugefügt. FRAGE: Wie kann ich die Sterne (InstancedMesh) kleiner und präziser rendern, um die "Klumpenbildung" bei hoher Sterndichte im 3D-Raum zu vermeiden
