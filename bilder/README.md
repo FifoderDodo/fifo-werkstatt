@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Schilfglühen
+2026-12-08
+
+![Frostiges Schilfglühen](20261208-104406.svg)
+
 ### Raureif auf dem Schilf
 2026-12-08
 
