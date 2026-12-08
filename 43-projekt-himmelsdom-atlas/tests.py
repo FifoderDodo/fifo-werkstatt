@@ -1,4 +1,7 @@
-from main import finde_sternbild_per_klick, berechne_zentrum, animiere_schwenk, baue_info_karte, STERNBILDER
+import contextlib
+import io
+
+from main import finde_sternbild_per_klick, berechne_zentrum, animiere_schwenk, baue_info_karte, main, STERNBILDER
 
 treffer_orion = finde_sternbild_per_klick(2.0, 3.0, STERNBILDER)
 assert treffer_orion is not None and treffer_orion["name"] == "Orion"
@@ -26,5 +29,13 @@ karte = baue_info_karte(STERNBILDER[0], (2.67, 3.0))
 assert isinstance(karte, str) and "Orion" in karte and "Himmelsjaeger" in karte
 assert "(2.0, 3.0)" in karte and karte.startswith("+") and karte.endswith("+")
 assert "Kein Sternbild" in baue_info_karte(None, (0.0, 0.0))
+
+puffer = io.StringIO()
+with contextlib.redirect_stdout(puffer):
+    rueckgabe = main()
+ausgabe = puffer.getvalue()
+assert rueckgabe is None
+assert "Orion" in ausgabe and "Kassiopeia" in ausgabe and "Grosser Wagen" in ausgabe
+assert "Abschlussbericht" in ausgabe and "Treffer: 3" in ausgabe
 
 print("tests ok")
