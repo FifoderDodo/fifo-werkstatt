@@ -59,3 +59,7 @@
 ## Version 15 – 08.12.2026
 - Meilenstein: M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
 - Die `aufMausBewegung`-Funktion in `index.html` wurde angepasst, um nun die echten Daten (Magnitude, Entfernung, Spektralklasse) basierend auf den verknüpften Sternbild-Informationen anzuzeigen; eine Fehlerbehandlung für fehlende Daten wurde hinzugefügt. FRAGE: Wie kann ich die Sterne (InstancedMesh) kleiner und präziser rendern, um die "Klumpenbildung" bei hoher Sterndichte im 3D-Raum zu vermeiden
+
+## Version 16 – 08.12.2026
+- Meilenstein: M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
+- Erweitere katalogDaten.js um Hemisphäre/Jahreszeit-Metadaten, baue Filter-Chip-UI in katalogUI.js mit Mehrfachauswahl, füge 3D-Highlighting in himmel.js hinzu (Sterne der gefilterten Sternbilder pulsieren/leuchten). Den Fehler gleich repariert.
