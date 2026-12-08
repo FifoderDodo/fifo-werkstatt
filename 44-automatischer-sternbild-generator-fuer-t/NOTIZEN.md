@@ -53,3 +53,12 @@ Ich habe die Funktion `animiereEinblenden` in `sternbild.js` mit einer `requestA
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (08.12.2026 18:01)
+Vorher verstanden: Der finale Schritt verleiht der Anwendung durch einen Titel und Steuerungshinweise ein fertiges Aussehen. Ich korrigiere außerdem die Beschreibungen im Bauplan, da alle Funktionen nun implementiert sind.
+
+Ich habe einen Titel und Bedienhinweise in die index.html eingefügt und die Dateibeschreibung in sternbild.js sowie den Bauplan in PLAN.md aktualisiert. Das Projekt ist nun abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
