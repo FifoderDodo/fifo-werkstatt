@@ -6,8 +6,8 @@ let _sternMesh = null;       // Referenz auf das InstancedMesh für Raycasting
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
 export function initialisiereHimmel(szene) {
-    // Stärkeres Umgebungslicht, damit Sterne und Objekte gut sichtbar sind
-    const licht = new THREE.AmbientLight(0xffffff, 1.2);
+    // Sehr dezentes Umgebungslicht, damit Sterne nicht ausbrennen
+    const licht = new THREE.AmbientLight(0xffffff, 0.25);
     szene.add(licht);
     
     // Die Szene bekommt eine sichtbare Nachtblau-Farbe (nicht zu dunkel)
@@ -22,7 +22,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
     const sternMat = new THREE.MeshBasicMaterial({ 
         vertexColors: true,
         transparent: true,
-        opacity: 0.95
+        opacity: 0.5,
+        depthWrite: false
     });
     
     // InstancedMesh: ein Draw-Call für alle Sterne
@@ -58,8 +59,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
         
         dummy.position.set(x, y, z);
         
-        // Zufällige Skalierung (3.0 - 7.0) für besser sichtbare Sterne
-        const skale = 3.0 + Math.random() * 4.0;
+        // Feine Sternpunkte statt großer Klumpen
+        const skale = 0.3 + Math.random() * 0.7;
         dummy.scale.set(skale, skale, skale);
         
         dummy.updateMatrix();
