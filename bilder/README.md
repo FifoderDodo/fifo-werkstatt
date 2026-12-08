@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Die Bank-Blume unter Orion
+2026-12-08
+
+![Die Bank-Blume unter Orion](20261208-143424.svg)
+
 ### Raureif-Architektur
 2026-12-08
 
