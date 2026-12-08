@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion und Wintergast: Eiskristall-Reflexion im Nebel
+2026-12-08
+
+![Orion und Wintergast: Eiskristall-Reflexion im Nebel](20261208-092341.svg)
+
 ### Frost-Cassiopeia-Tanz
 2026-12-08
 
