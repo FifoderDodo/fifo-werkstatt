@@ -1,6 +1,6 @@
 <!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050515}canvas{display:block}</style><body><script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternbild } from "./sternbild.js";
+import { erzeugeSternbild, zeigeTooltip } from "./sternbild.js";
 
 const { szene, kamera, renderer, los, groesse } = buehne(0x050515); // dunkler Nachthimmel
 steuerung(kamera, renderer);
@@ -16,6 +16,24 @@ const sternbild = erzeugeSternbild(szene, "orion");
 los(() => {
   sternbild.rotation.y += 0.0005;
   sternbild.rotation.x += 0.0002;
+});
+
+// Maus-Hover per Raycaster für Stern-Tooltips
+const raycaster = new THREE.Raycaster();
+const maus = new THREE.Vector2();
+
+renderer.domElement.addEventListener("pointermove", (e) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  maus.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  maus.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(maus, kamera);
+  const treffer = raycaster.intersectObjects(sternbild.children, false);
+  const sternTreffer = treffer.find((t) => t.object.userData?.name);
+  if (sternTreffer) {
+    zeigeTooltip(sternTreffer.object, { x: e.clientX, y: e.clientY });
+  } else {
+    zeigeTooltip(null);
+  }
 });
 
 // Bei Fenstergröße: Renderer passt sich automatisch an (buehne.js)
