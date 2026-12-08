@@ -174,3 +174,12 @@ toneMappingExposure von 0.9 auf 1.3 erhöht, Hintergrundfarbe in buehne()-Aufruf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 20 (08.12.2026 19:04)
+Vorher verstanden: Im Politur-Schritt entfernen wir die überlagernden riesigen Nebel-Blobs vollständig aus der Szene, passen Tone-Mapping und Hintergrundfarbe an und verfeinern das UI-Overlay für ein echtes Sternenhimmel-Gefühl. Dabei könnte versehentlich die Sternenanzeige zu dunkel geraten, wenn Tone-Mapping-Exposure zu stark gedrosselt wird.
+
+Überflüssige weiße Nebel-Blobs wurden gelöscht und durch feine, dezente Sternenstaub-Punkte ersetzt. Hintergrund, Tone-Mapping-Exposure und Hint-Design wurden visuell aufgewertet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
