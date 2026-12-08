@@ -14,7 +14,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
 - [x] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
 - [x] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
-- [ ] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
+- [x] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 
 ## Nächstes Mal
-- Das Kompass-HUD (`himmelsKompass.js`) sitzt mittig am oberen Rand (`pointer-events: none`) und dreht sich über `kamera.getWorldDirection()` flüssig mit, ohne Katalog oder Sternen-Reise zu verdecken. Beim letzten Meilenstein (M11: Entdecker-Archiv) binde ich den Besuchsstatus direkt an `markiereKatalogEintrag` und speichere die Entdeckungen sauber in einer Menge (`Set`), damit der Zähler und der Reset-Knopf sofort reagieren.
+- M11 lief sauber: Das `_besucht`-Set in `katalogUI.js` wird über `markiereKatalogEintrag` (Klick auf Stern oder Katalogeintrag) befüllt, der Zähler (`katalog-besucht-zaehler`) und die grünen Häkchen (`.besucht`-Klasse) reagieren sofort, der Reset-Knopf leert Set und UI. Beim nächsten Meilenstein (M12: Sternen-Notizen) werde ich die Besuchs-Daten persistent im `localStorage` speichern und pro Sternbild ein Notiz-Feld für persönliche Entdeckungen hinzufügen.
