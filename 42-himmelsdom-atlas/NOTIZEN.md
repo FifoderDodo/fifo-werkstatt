@@ -165,3 +165,12 @@ Erstelle zeitSimulation.js Modul mit Zeitstate und Himmelsrotation, baue UI-Steu
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Der Bildschirm ist fast vollständig schwarz mit nur einer weißen Anleitungstextzeile; die eigentliche 3D-Szene fehlt oder wurde nicht gerendert.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
 ```
+
+## Teil 19 (08.12.2026 06:49, von Fifos KI)
+Vorher verstanden: Zuerst die Sichtbarkeit reparieren (Schwarzer Bildschirm) durch höheren Tone-Mapping-Exposure und helleren Hintergrund, danach kleiner Schritt Richtung M13 (Zeit-Simulation: Datum/Uhrzeit-UI und Sternrotation). Risk: Zu hohe Exposure überstrahlt Sterne, zu helle Hintergrundfarbe killt Kontrast.
+
+toneMappingExposure von 0.9 auf 1.3 erhöht, Hintergrundfarbe in buehne()-Aufruf von 0x0f1a3a auf 0x1a2a4a aufgehellt, Kamera-Position beibehalten (80 passt zu Sternradius ~85-115).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
