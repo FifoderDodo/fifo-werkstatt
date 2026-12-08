@@ -36,6 +36,7 @@
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
+  import { setzeSternMeshRef, highlightSternbilderIn3D, stoppeHighlightAnimation } from "./himmel.js";
   import {
     gruppiereInHimmelssektoren,
     erfasseSternbilderGruppe,
@@ -57,9 +58,9 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1024);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer, dunkler Nachthimmel mit minimaler Belichtung gegen Überstrahlung
+  // Klarer, dunkler Nachthimmel mit angepasster Belichtung für feinere Sterne
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 0.05;
+  renderer.toneMappingExposure = 0.15;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
   kamera.position.set(0, 0, 80);
@@ -82,6 +83,14 @@
     rotiereHimmel(sternMesh, parseFloat(e.target.value));
   });
 
+  // SternMesh-Referenz für 3D-Highlighting übergeben
+  setzeSternMeshRef(sternMesh, sternPositionen, findeSternbildZuStern);
+  
+  // Globale Callback für 3D-Highlighting aus Katalog-Filter
+  window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
+    highlightSternbilderIn3D(gefilterteSternbilder);
+  };
+  
   initialisiereKatalog(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
     starteKameraAnimation(ziel, zentrum, sternbild);
@@ -189,6 +198,11 @@
     aktualisiereHimmelsKompass(kamera);
     aktualisiereAtmosphaere();
     aktualisiereDezentenNebel(dezenterNebel);
+  });
+  
+  // Cleanup beim Verlassen
+  window.addEventListener('beforeunload', () => {
+    stoppeHighlightAnimation();
   });
 </script>
 </body>
