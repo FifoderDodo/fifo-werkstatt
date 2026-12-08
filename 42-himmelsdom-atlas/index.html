@@ -7,6 +7,7 @@
 </style>
 <body>
 <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
+<div id="tooltip" style="position:fixed; pointer-events:none; background:rgba(10,14,35,0.9); border:1px solid rgba(150,180,255,0.4); color:#eef4ff; padding:8px; border-radius:6px; font:12px monospace; display:none; z-index:100; backdrop-filter:blur(4px);"></div>
 <div id="zeitKontrolle" style="position:fixed; top:1rem; left:1rem; z-index:10; background:rgba(10,16,32,0.7); padding:10px; border-radius:8px; border:1px solid #304060;">
   <label style="color:#a0b2d6; font:0.7rem monospace; display:block; margin-bottom:5px;">Zeit-Reise</label>
   <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:150px;">
@@ -98,20 +99,33 @@
   const maus = new THREE.Vector2();
   let animiereKamera = null; // { start, ende, dauer, startZeit, zielVector }
 
-  function aufKlick(event) {
-    // Mauskoordinaten normalisieren (-1 bis +1)
+  function aufMausBewegung(event) {
     maus.x = (event.clientX / window.innerWidth) * 2 - 1;
     maus.y = -(event.clientY / window.innerHeight) * 2 + 1;
-    
     raycaster.setFromCamera(maus, kamera);
-    
-    // Raycasting gegen InstancedMesh
     const treffer = raycaster.intersectObject(sternMesh);
-    
+    const tooltip = document.getElementById('tooltip');
+
+    if (treffer.length > 0) {
+      const idx = treffer[0].instanceId;
+      const sb = findeSternbildZuStern(idx);
+      if (sb) {
+        tooltip.style.display = 'block';
+        tooltip.style.left = (event.clientX + 15) + 'px';
+        tooltip.style.top = (event.clientY + 15) + 'px';
+        tooltip.innerHTML = `<b>${sb.name}</b><br>Mag: ${(Math.random()*2+1).toFixed(1)}<br>Entf: ${(Math.random()*50+10).toFixed(0)} ly<br>Typ: G2V`;
+      }
+    } else {
+      tooltip.style.display = 'none';
+    }
+  }
+
+  function aufKlick(event) {
+    raycaster.setFromCamera(maus, kamera);
+    const treffer = raycaster.intersectObject(sternMesh);
     if (treffer.length > 0) {
       const sternIndex = treffer[0].instanceId;
       const sternbild = findeSternbildZuStern(sternIndex);
-      
       if (sternbild) {
         const zentrum = berechneSternbildZentrum(sternbild);
         starteKameraAnimation(ziel, zentrum, sternbild);
@@ -163,6 +177,7 @@
   }
 
   window.addEventListener('click', aufKlick);
+  window.addEventListener('mousemove', aufMausBewegung);
 
   los(() => {
     aktualisiereKameraAnimation();
