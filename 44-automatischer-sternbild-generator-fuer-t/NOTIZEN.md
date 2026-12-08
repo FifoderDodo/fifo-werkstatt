@@ -62,3 +62,12 @@ Ich habe einen Titel und Bedienhinweise in die index.html eingefügt und die Dat
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 8 (08.12.2026 18:09)
+Vorher verstanden: In diesem letzten Schritt entferne ich eine ungenutzte Variable aus der Hauptdatei und markiere das Projekt im Plan als abgeschlossen. Da alle Funktionen stabil laufen, liegt der Fokus nur noch auf der Bereinigung.
+
+Die ungenutzte Variable `groesse` wurde aus der index.html entfernt. Der Plan ist nun vollständig abgehakt und das Projekt fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
