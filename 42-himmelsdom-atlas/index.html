@@ -73,13 +73,14 @@
   const sternMesh = erzeugeSternenfeld(szene, 500);
   aktiviereSternFunkeln(sternMesh);
   
-  // Feine, scharfe Sternpunkte
+  // Feine, scharfe Sternpunkte – additives Blending gegen Klumpen
   if (sternMesh.material) {
     sternMesh.material.transparent = true;
-    sternMesh.material.opacity = 0.9;
-    sternMesh.material.size = 0.05;
+    sternMesh.material.opacity = 0.7;
+    sternMesh.material.size = 0.04;
     sternMesh.material.sizeAttenuation = true;
-    sternMesh.material.depthWrite = true;
+    sternMesh.material.depthWrite = false;
+    sternMesh.material.blending = THREE.AdditiveBlending;
   }
   const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
   const sternPositionen = gibSternPositionen();
