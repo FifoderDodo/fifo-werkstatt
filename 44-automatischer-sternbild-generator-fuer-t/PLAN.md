@@ -7,7 +7,7 @@
 - [x] Interaktion: Maus-Hover zeigt Sternnamen (Tooltip/Label)
 - [x] Mehrere Sternbilder auswählbar (Dropdown oder Tasten)
 - [x] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
-- [ ] Animiertes „Einblenden“ der Sterne beim Laden
+- [x] Animiertes „Einblenden“ der Sterne beim Laden
 
 ## Bauplan
 sterne.js: getSternbild(name) -> { name, sterne: [{ name, x, y, z, mag, farbe }] }, gerufen von sternbild.js
