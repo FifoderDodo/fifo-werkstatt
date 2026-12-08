@@ -63,3 +63,7 @@
 ## Version 16 – 08.12.2026
 - Meilenstein: M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 - Erweitere katalogDaten.js um Hemisphäre/Jahreszeit-Metadaten, baue Filter-Chip-UI in katalogUI.js mit Mehrfachauswahl, füge 3D-Highlighting in himmel.js hinzu (Sterne der gefilterten Sternbilder pulsieren/leuchten). Den Fehler gleich repariert.
+
+## Version 17 – 09.12.2026
+- Meilenstein: Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
+- Politur-Meilenstein vor M17 in PLAN.md eingetragen und umgesetzt: Radial-Falloff mit additivem Blending im Sternfunkel-Shader ergänzt, Stern-Geometrie verkleinert, toten Material- und Farb-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
