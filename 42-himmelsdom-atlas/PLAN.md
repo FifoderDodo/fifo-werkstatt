@@ -19,7 +19,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Riesige Nebel-Blobs entfernt, feine Sternenstaub-Partikel genutzt, Tone-Mapping & UI-Overlay optimiert.
 - [x] M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
 - [x] M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
-- [ ] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
+- [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M13 abgeschlossen: Zeit-Simulation implementiert, Sternenhimmel dreht sich nun via UI-Slider. Beim nächsten Meilenstein (M14) plane ich die Implementierung eines detaillierten Hover-Tooltips für Sterne, um astronomische Fakten direkt im 3D-Raum anzuzeigen.
+- M15 abgeschlossen: Erweiterte Katalog-Suche mit Textfilter (Name/Latein), Filter-Chips für Hemisphäre (Nord/Süd/Beide) und Jahreszeit (4 Jahreszeiten) sowie 3D-Highlighting der passenden Sterne (pulsierendes Gold) implementiert. Beim nächsten Meilenstein (M16) plane ich den finalen Feinschliff: Performance-Optimierung, Mobile-Touch-Bedienbarkeit und Export-Funktion für persönliche Sternen-Reisen.
