@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Raureif auf dem Schilf
+2026-12-08
+
+![Raureif auf dem Schilf](20261208-103026.svg)
+
 ### Orion und Wintergast: Eiskristall-Reflexion im Nebel
 2026-12-08
 
