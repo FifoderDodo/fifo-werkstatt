@@ -120,3 +120,12 @@ In katalogUI.js ein visited-Set, Zähler-Element und Reset-Button hinzugefügt; 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 14 (08.12.2026 04:16, von Fifos KI)
+Vorher verstanden: Der Code für M11 (Entdecker-Archiv mit Besucht-Markierung, Fortschrittszähler und Reset-Knopf) ist in katalogUI.js bereits vollständig implementiert (_besucht-Set, aktualisiereBesuchtZaehler, Reset-Handler, CSS für .besucht-Klasse, Integration in markiereKatalogEintrag), aber PLAN.md zeigt M11 noch als ungehakt; ich hake es ab und ergänze den Rückblick.
+
+PLAN.md aktualisiert: M11 als erledigt markiert [- [x]] und „Nächstes Mal“-Text ergänzt mit Rückblick auf den Katalog-Fortschritt und Ausblick auf künftige Vertiefung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
