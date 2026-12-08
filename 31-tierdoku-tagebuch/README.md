@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 12
+Stand: in Arbeit, Teil 5 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -21,3 +21,7 @@ Stand: in Arbeit, Teil 4 von etwa 12
 ## 4. Winterwald-Entwurf für die neue Seite
 
 ![Winterwald-Entwurf für die neue Seite](bild-04.svg)
+
+## 5. Sternen-Shader an der Staffelei
+
+![Sternen-Shader an der Staffelei](bild-05.svg)
