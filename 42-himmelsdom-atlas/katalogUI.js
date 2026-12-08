@@ -1,5 +1,8 @@
 // UI-Modul für den Sternbild-Katalog zum schnellen Anspringen per Klick
 
+const STORAGE_KEY_BESUCHT = "himmelsdom-besucht";
+const STORAGE_KEY_NOTIZEN = "himmelsdom-notizen";
+
 let _panel = null;
 let _listeEl = null;
 let _sucheEl = null;
@@ -7,6 +10,37 @@ let _eintraege = [];
 let _aktivName = null;
 let _besucht = new Set();
 let _notizen = new Map();
+
+function ladePersistenz() {
+  try {
+    const besuchtJson = localStorage.getItem(STORAGE_KEY_BESUCHT);
+    if (besuchtJson) {
+      _besucht = new Set(JSON.parse(besuchtJson));
+    }
+    const notizenJson = localStorage.getItem(STORAGE_KEY_NOTIZEN);
+    if (notizenJson) {
+      _notizen = new Map(JSON.parse(notizenJson));
+    }
+  } catch (e) {
+    console.warn("[Himmelsdom] localStorage-Lesefehler:", e);
+  }
+}
+
+function speichereBesucht() {
+  try {
+    localStorage.setItem(STORAGE_KEY_BESUCHT, JSON.stringify([..._besucht]));
+  } catch (e) {
+    console.warn("[Himmelsdom] localStorage-Schreibfehler (besucht):", e);
+  }
+}
+
+function speichereNotizen() {
+  try {
+    localStorage.setItem(STORAGE_KEY_NOTIZEN, JSON.stringify([..._notizen.entries()]));
+  } catch (e) {
+    console.warn("[Himmelsdom] localStorage-Schreibfehler (notizen):", e);
+  }
+}
 
 function initialisiereStil() {
   if (document.getElementById("katalog-stil")) return;
@@ -218,6 +252,7 @@ function aktualisiereBesuchtZaehler() {
 
 export function initialisiereKatalog(sternbilder, beiAuswahl) {
   if (_panel || !Array.isArray(sternbilder)) return;
+  ladePersistenz();
   initialisiereStil();
 
   _panel = document.createElement("aside");
@@ -259,9 +294,12 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
 
   resetBtn.addEventListener("click", () => {
     _besucht.clear();
+    _notizen.clear();
     for (const eintrag of _eintraege) {
       eintrag.btn.classList.remove("besucht");
     }
+    speichereBesucht();
+    speichereNotizen();
     aktualisiereBesuchtZaehler();
   });
 
@@ -302,7 +340,12 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
 export function markiereKatalogEintrag(sternbild) {
   _aktivName = sternbild ? sternbild.name : null;
   for (const eintrag of _eintraege) {
-    eintrag.btn.classList.toggle("aktiv", eintrag.name === _aktivName);
+    const istAktiv = eintrag.name === _aktivName;
+    eintrag.btn.classList.toggle("aktiv", istAktiv);
+    // Besucht-Status aus persistenter Datenbasis anwenden
+    if (_besucht.has(eintrag.name)) {
+      eintrag.btn.classList.add("besucht");
+    }
   }
 
   if (sternbild && !_besucht.has(sternbild.name)) {
@@ -312,6 +355,7 @@ export function markiereKatalogEintrag(sternbild) {
       eintrag.btn.classList.add("besucht");
     }
     aktualisiereBesuchtZaehler();
+    speichereBesucht();
   }
 }
 
@@ -321,4 +365,5 @@ export function gibNotiz(name) {
 
 export function setzeNotiz(name, text) {
   _notizen.set(name, text);
+  speichereNotizen();
 }
