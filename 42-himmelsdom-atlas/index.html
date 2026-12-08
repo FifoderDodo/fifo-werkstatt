@@ -113,7 +113,10 @@
         tooltip.style.display = 'block';
         tooltip.style.left = (event.clientX + 15) + 'px';
         tooltip.style.top = (event.clientY + 15) + 'px';
-        tooltip.innerHTML = `<b>${sb.name}</b><br>Mag: ${(Math.random()*2+1).toFixed(1)}<br>Entf: ${(Math.random()*50+10).toFixed(0)} ly<br>Typ: G2V`;
+        const mag = (sb.mag || 2.5).toFixed(1);
+        const ly = (sb.entfernung || 50).toFixed(0);
+        const typ = sb.typ || "G2V";
+        tooltip.innerHTML = `<b>${sb.name}</b><br>Helligkeit: ${mag} mag<br>Entfernung: ${ly} ly<br>Spektralklasse: ${typ}`;
       }
     } else {
       tooltip.style.display = 'none';
