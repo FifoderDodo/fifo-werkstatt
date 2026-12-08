@@ -47,25 +47,7 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `
-    #sternbild-katalog {
-      position: fixed;
-      top: 1.5rem;
-      left: 1.5rem;
-      width: min(275px, calc(100vw - 3rem));
-      max-height: calc(100vh - 5rem);
-      display: flex;
-      flex-direction: column;
-      background: rgba(12, 16, 36, 0.86);
-      border: 1px solid rgba(170, 200, 255, 0.28);
-      border-radius: 12px;
-      color: #eef3ff;
-      font-family: Georgia, serif;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
-      z-index: 20;
-      overflow: hidden;
-    }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1.5rem; left: 1.5rem; width: min(275px, calc(100vw - 3rem)); max-height: calc(100vh - 5rem); display: flex; flex-direction: column; background: rgba(12, 16, 36, 0.86); border: 1px solid rgba(170, 200, 255, 0.28); border-radius: 12px; color: #eef3ff; font-family: Georgia, serif; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px); z-index: 20; overflow: hidden; }
     #sternbild-katalog.eingeklappt #katalog-koerper {
       display: none;
     }
@@ -160,20 +142,7 @@ function initialisiereStil() {
       overflow-y: auto;
       max-height: calc(100vh - 12rem);
     }
-    .katalog-eintrag {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 0.45rem 0.55rem;
-      color: #dfe8fa;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
+    .katalog-eintrag { display: flex; align-items: center; gap: 0.55rem; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 0.45rem 0.55rem; color: #dfe8fa; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease; }
     .katalog-eintrag:hover {
       background: rgba(136, 170, 255, 0.14);
     }
