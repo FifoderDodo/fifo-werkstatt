@@ -23,4 +23,12 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 
 ## Nächstes Mal
 - M15 abgeschlossen: Erweiterte Katalog-Suche mit Textfilter (Name/Latein), Filter-Chips für Hemisphäre (Nord/Süd/Beide) und Jahreszeit (4 Jahreszeiten) sowie 3D-Highlighting der passenden Sterne (pulsierendes Gold) implementiert.
-- M16: Sichtbarkeit & Balance wiederhergestellt – Exposure 0.95, Hintergrund 0x141a2e, Stern-Opacity 0.85, Nebel-Staub 0.35/0.7. Nächster Meilenstein (M17): Lichtintensität der Sternencluster verfeinern für sanftes Galaxien-Leuchten (additive Blending, Bloom-Vorbereitung, Cluster-spezifische Intensität).
+- M16: Sichtbarkeit & Balance wiederhergestellt – Exposure 0.95, Hintergrund 0x141a2e, Stern-Opacity 0.85, Nebel-Staub 0.35/0.7.
+- M17 (aktiv): Lichtintensität der Sternencluster verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
+
+## Meilensteine Version 17 (nächste Hauptversion)
+- [ ] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
+- [ ] M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
+- [ ] M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
+- [ ] M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
+- [ ] M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
