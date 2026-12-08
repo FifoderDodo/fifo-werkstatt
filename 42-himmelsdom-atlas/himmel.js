@@ -135,7 +135,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
     const sternMat = new THREE.MeshBasicMaterial({ 
         vertexColors: true,
         transparent: true,
-        opacity: 0.5,
+        opacity: 0.85,
         depthWrite: false
     });
     
