@@ -102,3 +102,12 @@ Ich habe das Modul `sternenReise.js` mit umschaltbarer Auto-Tour durch ausgewäh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 12 (08.12.2026 01:02, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt das Projekt um das Modul `himmelsKompass.js`, das ein leichtes Orientierungs-HUD mit drehbarer Kompassrose und Gradanzeige oben mittig einblendet und live an die Kamerablickrichtung koppelt; schiefgehen könnte dabei eine Überlappung mit bestehenden UI-Elementen, ein Blockieren von Mausklicks auf Sterne oder ein Zappeln des Winkels beim Blick senkrecht nach oben oder unten.
+
+Ich habe das Modul `himmelsKompass.js` erstellt, in `index.html` initialisiert sowie im Animations-Loop aktualisiert und M10 samt Rückblick in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
