@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Cassiopeia-Tanz
+2026-12-08
+
+![Frost-Cassiopeia-Tanz](20261208-082838.svg)
+
 ### Schneefloh-Cassiopeia im Morgennebel
 2026-12-08
 
