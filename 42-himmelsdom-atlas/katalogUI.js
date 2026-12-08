@@ -6,6 +6,7 @@ let _sucheEl = null;
 let _eintraege = [];
 let _aktivName = null;
 let _besucht = new Set();
+let _notizen = new Map();
 
 function initialisiereStil() {
   if (document.getElementById("katalog-stil")) return;
@@ -312,4 +313,12 @@ export function markiereKatalogEintrag(sternbild) {
     }
     aktualisiereBesuchtZaehler();
   }
+}
+
+export function gibNotiz(name) {
+  return _notizen.get(name) || "";
+}
+
+export function setzeNotiz(name, text) {
+  _notizen.set(name, text);
 }
