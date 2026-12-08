@@ -14,9 +14,11 @@ export function erzeugeSternbild(szene, name = "orion") {
     const material = new THREE.MeshStandardMaterial({
       color: s.farbe,
       emissive: s.farbe,
-      emissiveIntensity: 0.15,
+      emissiveIntensity: 0.2,
+      roughness: 0.1,
+      metalness: 0.5,
       transparent: true,
-      opacity: 0.8
+      opacity: 0.9
     });
     const stern = new THREE.Mesh(sternGeometry, material);
     stern.scale.setScalar(groesse);
@@ -99,7 +101,45 @@ export function verbindeSterne(group, verbindungen) {
   group.add(linien);
 }
 
-// Platzhalter: Animiertes Einblenden
+// Animiert die Sterne und Linien von 0 auf volle Sichtbarkeit
 export function animiereEinblenden(group) {
-  console.log("kommt noch: animiereEinblenden für", group.name);
+  const dauer = 1500;
+  const startZeit = performance.now();
+
+  // Alle Kinder der Gruppe vorbereiten (Sterne und Linien)
+  group.children.forEach((kind) => {
+    kind.userData.zielSkalierung = kind.scale.x;
+    kind.userData.zielOpacity = kind.material ? kind.material.opacity : 1;
+    
+    if (kind.isMesh) kind.scale.setScalar(0);
+    if (kind.material) {
+      kind.material.opacity = 0;
+      kind.material.needsUpdate = true;
+    }
+  });
+
+  function schritt(jetzt) {
+    const elapsed = jetzt - startZeit;
+    const fortschritt = Math.min(1, elapsed / dauer);
+    const ease = 1 - Math.pow(1 - fortschritt, 3); // Cubic Ease Out
+
+    group.children.forEach((kind) => {
+      if (kind.isMesh) {
+        kind.scale.setScalar(kind.userData.zielSkalierung * ease);
+      }
+      if (kind.material) {
+        kind.material.opacity = kind.userData.zielOpacity * ease;
+        // Sanftes Pulsieren des Leuchtens während des Einblendens
+        if (kind.material.emissiveIntensity !== undefined) {
+          kind.material.emissiveIntensity = ease * 1.2;
+        }
+      }
+    });
+
+    if (fortschritt < 1) {
+      requestAnimationFrame(schritt);
+    }
+  }
+
+  requestAnimationFrame(schritt);
 }
