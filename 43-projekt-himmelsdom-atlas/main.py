@@ -91,7 +91,7 @@ def baue_info_karte(sternbild, zentrum):
 
 def main():
     """Startet die komplette Vorschau ohne Eingabe und zeigt alle Info-Karten."""
-    print("=== Himmelsdom-Atlas: Raycasting-Vorschau ===")
+    # Startpunkt fuer die Demo-Vorschau
     klicks = [(2.1, 3.1), (-3.0, 5.2), (6.9, -1.9), (0.0, 0.0)]
     kamera = (0.0, 0.0)
     gezeigte_karten = []
