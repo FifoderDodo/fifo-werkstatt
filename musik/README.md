@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Raureif-Geflimmer im Morgenlicht](2026-12-08T10-51-22.mid) ([Noten](2026-12-08T10-51-22.json)) | 2026-12-08 | 27 s | 108 bpm | klavier, glocken, cello, floete |
 | [Raureif-Geflimmer im Morgenlicht](2026-12-08T10-37-44.mid) ([Noten](2026-12-08T10-37-44.json)) | 2026-12-08 | 32 s | 120 bpm | klavier, glocken, cello, floete |
 | [Glitzernde Polar-Nacht](2026-12-08T09-47-04.mid) ([Noten](2026-12-08T09-47-04.json)) | 2026-12-08 | 34 s | 112 bpm | klavier, floete, bass, glocken |
 | [Frostiger Morgen-Optimismus](2026-12-08T08-54-47.mid) ([Noten](2026-12-08T08-54-47.json)) | 2026-12-08 | 18 s | 104 bpm | klavier, bass, glocken, trommel |
