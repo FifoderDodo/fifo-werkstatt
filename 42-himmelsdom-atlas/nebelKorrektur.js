@@ -5,34 +5,8 @@ export function bereinigeNebelschwaden(szene, erzeugeNebelFn) {
   erzeugeNebelFn(szene);
 
   for (const objekt of [...szene.children]) {
-    if (vorher.has(objekt)) continue;
-
-    let hatShaderNebel = false;
-    objekt.traverse((kind) => {
-      const mat = kind.material;
-      if (!mat) return;
-
-      if (mat.isShaderMaterial) {
-        hatShaderNebel = true;
-        return;
-      }
-
-      mat.transparent = true;
-      mat.depthWrite = false;
-      mat.blending = THREE.NormalBlending;
-      if (typeof mat.opacity === "number") {
-        mat.opacity = Math.min(mat.opacity, 0.14);
-      }
-      if (typeof mat.size === "number") {
-        mat.size = Math.min(mat.size, 3.0);
-      }
-      if (mat.color && mat.color.isColor) {
-        mat.color.lerp(new THREE.Color(0x2a3d7a), 0.75);
-      }
-    });
-
-    if (hatShaderNebel) {
-      objekt.visible = false;
+    if (!vorher.has(objekt)) {
+      szene.remove(objekt);
     }
   }
 
@@ -71,11 +45,11 @@ function erzeugeDezentenNebel(szene) {
   geometrie.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
 
   const material = new THREE.PointsMaterial({
-    size: 1.2,
+    size: 0.5,
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.25,
+    opacity: 0.15,
     depthWrite: false
   });
 
