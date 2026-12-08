@@ -1,0 +1,239 @@
+// UI-Modul für den Sternbild-Katalog zum schnellen Anspringen per Klick
+
+let _panel = null;
+let _listeEl = null;
+let _sucheEl = null;
+let _eintraege = [];
+let _aktivName = null;
+
+function initialisiereStil() {
+  if (document.getElementById("katalog-stil")) return;
+
+  const stil = document.createElement("style");
+  stil.id = "katalog-stil";
+  stil.textContent = `
+    #sternbild-katalog {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      width: min(275px, calc(100vw - 3rem));
+      max-height: calc(100vh - 5rem);
+      display: flex;
+      flex-direction: column;
+      background: rgba(12, 16, 36, 0.86);
+      border: 1px solid rgba(170, 200, 255, 0.28);
+      border-radius: 12px;
+      color: #eef3ff;
+      font-family: Georgia, serif;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      overflow: hidden;
+    }
+    #sternbild-katalog.eingeklappt #katalog-koerper {
+      display: none;
+    }
+    #katalog-kopf {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid rgba(170, 200, 255, 0.16);
+    }
+    #katalog-titel {
+      margin: 0;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+    #katalog-zaehler {
+      font: 0.75rem monospace;
+      color: #9fb3d9;
+      margin-left: 0.35rem;
+    }
+    #katalog-toggle {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #d7e1f5;
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font: 1rem/1 monospace;
+      flex-shrink: 0;
+    }
+    #katalog-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    #katalog-koerper {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #katalog-suche-wrap {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid rgba(170, 200, 255, 0.12);
+    }
+    #katalog-suche {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.42rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid rgba(170, 200, 255, 0.25);
+      background: rgba(6, 9, 22, 0.75);
+      color: #eef3ff;
+      font: 0.82rem monospace;
+      outline: none;
+    }
+    #katalog-suche:focus {
+      border-color: #88b4ff;
+    }
+    #katalog-liste {
+      list-style: none;
+      margin: 0;
+      padding: 0.35rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 12rem);
+    }
+    .katalog-eintrag {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.45rem 0.55rem;
+      color: #dfe8fa;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .katalog-eintrag:hover {
+      background: rgba(136, 170, 255, 0.14);
+    }
+    .katalog-eintrag.aktiv {
+      background: rgba(136, 170, 255, 0.22);
+      border-color: rgba(170, 200, 255, 0.45);
+    }
+    .katalog-punkt {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .katalog-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .katalog-name {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .katalog-latein {
+      font: 0.7rem monospace;
+      color: #93a7ce;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  `;
+  document.head.appendChild(stil);
+}
+
+function aktualisiereFilter() {
+  const begriff = (_sucheEl?.value || "").trim().toLowerCase();
+  let sichtbar = 0;
+
+  for (const eintrag of _eintraege) {
+    const passt = !begriff || eintrag.suchtext.includes(begriff);
+    eintrag.li.style.display = passt ? "" : "none";
+    if (passt) sichtbar++;
+  }
+
+  const zaehler = _panel.querySelector("#katalog-zaehler");
+  if (zaehler) {
+    zaehler.textContent = begriff ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
+  }
+}
+
+export function initialisiereKatalog(sternbilder, beiAuswahl) {
+  if (_panel || !Array.isArray(sternbilder)) return;
+  initialisiereStil();
+
+  _panel = document.createElement("aside");
+  _panel.id = "sternbild-katalog";
+  _panel.innerHTML = `
+    <div id="katalog-kopf">
+      <h2 id="katalog-titel">Sternbilder<span id="katalog-zaehler">(${sternbilder.length})</span></h2>
+      <button id="katalog-toggle" type="button" aria-label="Katalog ein- oder ausklappen">−</button>
+    </div>
+    <div id="katalog-koerper">
+      <div id="katalog-suche-wrap">
+        <input id="katalog-suche" type="search" placeholder="Sternbild suchen..." aria-label="Sternbild suchen">
+      </div>
+      <ul id="katalog-liste"></ul>
+    </div>
+  `;
+  document.body.appendChild(_panel);
+
+  _listeEl = _panel.querySelector("#katalog-liste");
+  _sucheEl = _panel.querySelector("#katalog-suche");
+  const toggleBtn = _panel.querySelector("#katalog-toggle");
+
+  // Eingaben und Klicks im Katalog nicht an 3D-Szene oder WASD-Steuerung weiterleiten
+  for (const ereignis of ["click", "mousedown", "pointerdown", "touchstart", "wheel"]) {
+    _panel.addEventListener(ereignis, (e) => e.stopPropagation());
+  }
+  _sucheEl.addEventListener("keydown", (e) => e.stopPropagation());
+  _sucheEl.addEventListener("input", aktualisiereFilter);
+
+  toggleBtn.addEventListener("click", () => {
+    const eingeklappt = _panel.classList.toggle("eingeklappt");
+    toggleBtn.textContent = eingeklappt ? "+" : "−";
+  });
+
+  _eintraege = sternbilder.map((sternbild) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "katalog-eintrag";
+
+    const farbeHex = "#" + new THREE.Color(sternbild.farbe || 0x88aaff).getHexString();
+    btn.innerHTML = `
+      <span class="katalog-punkt" style="background:${farbeHex};box-shadow:0 0 8px ${farbeHex}"></span>
+      <span class="katalog-text">
+        <span class="katalog-name"></span>
+        <span class="katalog-latein"></span>
+      </span>
+    `;
+    btn.querySelector(".katalog-name").textContent = sternbild.name;
+    btn.querySelector(".katalog-latein").textContent = sternbild.latein || "";
+
+    btn.addEventListener("click", () => {
+      markiereKatalogEintrag(sternbild);
+      if (beiAuswahl) beiAuswahl(sternbild);
+    });
+
+    li.appendChild(btn);
+    _listeEl.appendChild(li);
+
+    return {
+      name: sternbild.name,
+      suchtext: `${sternbild.name} ${sternbild.latein || ""}`.toLowerCase(),
+      li,
+      btn
+    };
+  });
+}
+
+export function markiereKatalogEintrag(sternbild) {
+  _aktivName = sternbild ? sternbild.name : null;
+  for (const eintrag of _eintraege) {
+    eintrag.btn.classList.toggle("aktiv", eintrag.name === _aktivName);
+  }
+}
