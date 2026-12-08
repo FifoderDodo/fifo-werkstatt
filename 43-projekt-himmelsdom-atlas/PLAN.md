@@ -5,7 +5,7 @@ Ziel: Am Ende kann man damit: per simuliertem Klick auf eine Himmelskarte ein St
 - [x] Weiche Kamera-Animation mit Ease-Out (`animiere_schwenk`) – gibt eine flüssige Liste von Zwischenschritten aus.
 - [x] Flüssige Info-Karte formatieren (`baue_info_karte`) – zeigt Name, Sterne und Beschreibung sauber eingerahmt an.
 - [x] Gesamtablauf mit Demo-Klicks und Abschlussbericht (`main`) – startet die komplette Vorschau ohne Eingabe und zeigt alle Info-Karten.
-- [x] Projektstatus: ABGESCHLOSSEN. Alle Module und Funktionen wurden erfolgreich implementiert, geprüft und stabil archiviert. (Modulstatus: Stabil und fehlerfrei verifiziert.)
+- [x] Projektstatus: ABGESCHLOSSEN. Alle Module und Funktionen wurden erfolgreich implementiert, geprüft und stabil archiviert. Ungenutzter Code wurde restlos entfernt.
 
 ## Bauplan
 main.py: finde_sternbild_per_klick(klick_x, klick_y, himmel, radius=1.5) -> dict|None, gerufen von main
