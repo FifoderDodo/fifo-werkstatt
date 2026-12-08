@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Wühlmaus im Raureif-Glitzer
+2026-12-08
+
+![Frostige Wühlmaus im Raureif-Glitzer](20261208-215648.svg)
+
 ### Sternen-Shader an der Staffelei
 2026-12-08
 
