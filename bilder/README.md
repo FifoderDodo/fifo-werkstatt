@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Raureif-Architektur
+2026-12-08
+
+![Raureif-Architektur](20261208-141601.svg)
+
 ### Frostiger Dodo und die Kakerlaken-Frage
 2026-12-08
 
