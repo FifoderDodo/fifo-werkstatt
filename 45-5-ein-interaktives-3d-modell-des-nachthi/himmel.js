@@ -61,10 +61,92 @@ export function baueNachthimmel(szene) {
   return gruppe;
 }
 
-// Platzhalter für das nächste Teil: baut ein einzelnes Sternbild
+// Baut ein einzelnes Sternbild aus leuchtenden Sternen und Verbindungslinien
 export function baueSternbild(szene, schluessel) {
-  console.log("kommt noch: baueSternbild", schluessel);
-  return null;
+  const gruppe = new THREE.Group();
+
+  if (schluessel === "dodo") {
+    // Koordinaten für "Der große Dodo" – 9 Sterne formen einen Dodo-Vogel
+    // Positioniert auf der Himmelskugel (Radius ~45) über dem Horizont
+    const sternPositionen = [
+      new THREE.Vector3(-12, 18, -40),  // Schnabelspitze
+      new THREE.Vector3(-8, 20, -38),   // Kopf oben
+      new THREE.Vector3(-4, 19, -36),   // Nacken
+      new THREE.Vector3(2, 17, -34),    // Rückenhöhe
+      new THREE.Vector3(8, 14, -32),    // Schwanzansatz
+      new THREE.Vector3(10, 11, -30),   // Schwanzspitze
+      new THREE.Vector3(4, 12, -33),    // Bauch unten
+      new THREE.Vector3(-2, 14, -35),   // Brust
+      new THREE.Vector3(-6, 22, -39),   // Auge / Krone
+    ];
+
+    // Stern-Geometrie: leuchtende Punkte
+    const sternGeo = new THREE.BufferGeometry();
+    const sternPos = [];
+    sternPositionen.forEach(p => sternPos.push(p.x, p.y, p.z));
+    sternGeo.setAttribute("position", new THREE.Float32BufferAttribute(sternPos, 3));
+
+    const sternMat = new THREE.PointsMaterial({
+      size: 0.8,
+      color: 0xfff8e7,
+      transparent: true,
+      opacity: 1.0,
+      sizeAttenuation: true
+    });
+
+    const sterne = new THREE.Points(sternGeo, sternMat);
+    gruppe.add(sterne);
+
+    // Verbindungslinien zwischen den Sternen (in Dodo-Reihenfolge)
+    const linienPunkte = [
+      0, 1,  // Schnabel -> Kopf
+      1, 2,  // Kopf -> Nacken
+      2, 3,  // Nacken -> Rücken
+      3, 4,  // Rücken -> Schwanzansatz
+      4, 5,  // Schwanzansatz -> Schwanzspitze
+      4, 6,  // Schwanzansatz -> Bauch
+      6, 7,  // Bauch -> Brust
+      7, 2,  // Brust -> Nacken (geschlossen)
+      1, 8,  // Kopf -> Auge/Krone
+    ];
+
+    const linienPos = [];
+    for (let i = 0; i < linienPunkte.length; i += 2) {
+      const a = sternPositionen[linienPunkte[i]];
+      const b = sternPositionen[linienPunkte[i + 1]];
+      linienPos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+
+    const linienGeo = new THREE.BufferGeometry();
+    linienGeo.setAttribute("position", new THREE.Float32BufferAttribute(linienPos, 3));
+
+    const linienMat = new THREE.LineBasicMaterial({
+      color: 0xffd48a,
+      transparent: true,
+      opacity: 0.6,
+      linewidth: 2
+    });
+
+    const linien = new THREE.LineSegments(linienGeo, linienMat);
+    gruppe.add(linien);
+
+    // Leichter Glow-Effekt: größere, durchsichtige Kreise hinter den Sternen
+    const glowGeo = new THREE.BufferGeometry();
+    glowGeo.setAttribute("position", new THREE.Float32BufferAttribute(sternPos, 3));
+    const glowMat = new THREE.PointsMaterial({
+      size: 1.8,
+      color: 0xffdf9e,
+      transparent: true,
+      opacity: 0.25,
+      sizeAttenuation: true,
+      depthWrite: false
+    });
+    const glow = new THREE.Points(glowGeo, glowMat);
+    gruppe.add(glow);
+  }
+
+  szene.add(gruppe);
+  return gruppe;
 }
 
 // Platzhalter für sanfte Bewegung / Funkeln am Himmel
