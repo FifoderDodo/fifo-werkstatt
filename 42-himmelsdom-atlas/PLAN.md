@@ -17,9 +17,9 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 - [x] M12: Sternen-Notizen: Besuchte Sternbilder & persönliche Notizen persistent im localStorage speichern; Notiz-Eingabefeld in der Info-Karte pro Sternbild; Daten bleiben nach Neuladen erhalten.
 - [x] Politur: Riesige Nebel-Blobs entfernt, feine Sternenstaub-Partikel genutzt, Tone-Mapping & UI-Overlay optimiert.
-- [ ] M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
+- [x] M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
 - [ ] M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
 - [ ] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M12 abgeschlossen: localStorage-Persistenz für `_besucht` (Set) und `_notizen` (Map) in `katalogUI.js` implementiert – Laden beim Start, Speichern bei jeder Änderung, Reset löscht beide Stores. Die Info-Karte in `infokarte.js` hatte bereits die Textarea und nutzt `gibNotiz`/`setzeNotiz`. **M13 (Zeit-Simulation) in Arbeit** – Datum/Uhrzeit einstellbar, Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang), UI-Slider für Zeitreise.
+- M13 abgeschlossen: Zeit-Simulation implementiert, Sternenhimmel dreht sich nun via UI-Slider. Beim nächsten Meilenstein (M14) plane ich die Implementierung eines detaillierten Hover-Tooltips für Sterne, um astronomische Fakten direkt im 3D-Raum anzuzeigen.
