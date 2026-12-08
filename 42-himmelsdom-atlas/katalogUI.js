@@ -5,6 +5,7 @@ let _listeEl = null;
 let _sucheEl = null;
 let _eintraege = [];
 let _aktivName = null;
+let _besucht = new Set();
 
 function initialisiereStil() {
   if (document.getElementById("katalog-stil")) return;
@@ -41,6 +42,11 @@ function initialisiereStil() {
       padding: 0.75rem 0.9rem;
       border-bottom: 1px solid rgba(170, 200, 255, 0.16);
     }
+    #katalog-titel-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
     #katalog-titel {
       margin: 0;
       font-size: 0.98rem;
@@ -50,6 +56,29 @@ function initialisiereStil() {
       font: 0.75rem monospace;
       color: #9fb3d9;
       margin-left: 0.35rem;
+    }
+    #katalog-besucht-zaehler {
+      font: 0.75rem monospace;
+      color: #88d988;
+      background: rgba(136, 217, 136, 0.12);
+      border: 1px solid rgba(136, 217, 136, 0.25);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+    }
+    #katalog-reset {
+      background: transparent;
+      border: 1px solid rgba(255, 180, 80, 0.35);
+      color: #ffb450;
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      font: 0.7rem monospace;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    #katalog-reset:hover {
+      background: rgba(255, 180, 80, 0.18);
+      color: #ffcc88;
+      border-color: rgba(255, 180, 80, 0.55);
     }
     #katalog-toggle {
       background: transparent;
@@ -117,11 +146,29 @@ function initialisiereStil() {
       background: rgba(136, 170, 255, 0.22);
       border-color: rgba(170, 200, 255, 0.45);
     }
+    .katalog-eintrag.besucht .katalog-punkt::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #88d988;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #88d988;
+      left: -3px;
+      top: -3px;
+    }
+    .katalog-eintrag.besucht .katalog-name::after {
+      content: " ✓";
+      color: #88d988;
+      font-size: 0.75rem;
+      margin-left: 0.25rem;
+    }
     .katalog-punkt {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
+      position: relative;
     }
     .katalog-text {
       display: flex;
@@ -161,6 +208,13 @@ function aktualisiereFilter() {
   }
 }
 
+function aktualisiereBesuchtZaehler() {
+  const besuchtEl = _panel.querySelector("#katalog-besucht-zaehler");
+  if (besuchtEl) {
+    besuchtEl.textContent = `${_besucht.size}/${_eintraege.length}`;
+  }
+}
+
 export function initialisiereKatalog(sternbilder, beiAuswahl) {
   if (_panel || !Array.isArray(sternbilder)) return;
   initialisiereStil();
@@ -169,7 +223,11 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
   _panel.id = "sternbild-katalog";
   _panel.innerHTML = `
     <div id="katalog-kopf">
-      <h2 id="katalog-titel">Sternbilder<span id="katalog-zaehler">(${sternbilder.length})</span></h2>
+      <div id="katalog-titel-wrap">
+        <h2 id="katalog-titel">Sternbilder<span id="katalog-zaehler">(${sternbilder.length})</span></h2>
+        <span id="katalog-besucht-zaehler">0/${sternbilder.length}</span>
+        <button id="katalog-reset" type="button" title="Entdeckungen zurücksetzen" aria-label="Entdeckungen zurücksetzen">Reset</button>
+      </div>
       <button id="katalog-toggle" type="button" aria-label="Katalog ein- oder ausklappen">−</button>
     </div>
     <div id="katalog-koerper">
@@ -184,6 +242,7 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
   _listeEl = _panel.querySelector("#katalog-liste");
   _sucheEl = _panel.querySelector("#katalog-suche");
   const toggleBtn = _panel.querySelector("#katalog-toggle");
+  const resetBtn = _panel.querySelector("#katalog-reset");
 
   // Eingaben und Klicks im Katalog nicht an 3D-Szene oder WASD-Steuerung weiterleiten
   for (const ereignis of ["click", "mousedown", "pointerdown", "touchstart", "wheel"]) {
@@ -195,6 +254,14 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
   toggleBtn.addEventListener("click", () => {
     const eingeklappt = _panel.classList.toggle("eingeklappt");
     toggleBtn.textContent = eingeklappt ? "+" : "−";
+  });
+
+  resetBtn.addEventListener("click", () => {
+    _besucht.clear();
+    for (const eintrag of _eintraege) {
+      eintrag.btn.classList.remove("besucht");
+    }
+    aktualisiereBesuchtZaehler();
   });
 
   _eintraege = sternbilder.map((sternbild) => {
@@ -235,5 +302,14 @@ export function markiereKatalogEintrag(sternbild) {
   _aktivName = sternbild ? sternbild.name : null;
   for (const eintrag of _eintraege) {
     eintrag.btn.classList.toggle("aktiv", eintrag.name === _aktivName);
+  }
+
+  if (sternbild && !_besucht.has(sternbild.name)) {
+    _besucht.add(sternbild.name);
+    const eintrag = _eintraege.find(e => e.name === sternbild.name);
+    if (eintrag) {
+      eintrag.btn.classList.add("besucht");
+    }
+    aktualisiereBesuchtZaehler();
   }
 }
