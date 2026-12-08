@@ -294,8 +294,7 @@ export function erzeugeSternbilder(szene, sternbilder) {
         const linienMat = new THREE.LineBasicMaterial({ 
             color: sb.farbe || 0x88aaff, 
             transparent: true, 
-            opacity: 0.7,
-            linewidth: 2 // Hinweis: linewidth wird von WebGLRenderer oft ignoriert (außer ANGLE)
+            opacity: 0.7
         });
         
         // Punkte für LineSegments sammeln (je 2 Punkte = 1 Segment)
