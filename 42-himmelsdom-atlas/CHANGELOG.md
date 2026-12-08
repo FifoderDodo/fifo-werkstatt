@@ -35,3 +35,7 @@
 ## Version 9 – 08.12.2026
 - Meilenstein: M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
 - Ich habe das Modul `sternenReise.js` mit umschaltbarer Auto-Tour durch ausgewählte Sternbilder erstellt, in `index.html` integriert und M9 inklusive Rückblick in `PLAN.md` aktualisiert.
+
+## Version 10 – 08.12.2026
+- Meilenstein: M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
+- Ich habe das Modul `himmelsKompass.js` erstellt, in `index.html` initialisiert sowie im Animations-Loop aktualisiert und M10 samt Rückblick in `PLAN.md` abgehakt.
