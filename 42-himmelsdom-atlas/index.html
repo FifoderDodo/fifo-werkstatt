@@ -8,9 +8,9 @@
 <body>
 <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
 <div id="tooltip" style="position:fixed; pointer-events:none; background:rgba(10,14,35,0.9); border:1px solid rgba(150,180,255,0.4); color:#eef4ff; padding:8px; border-radius:6px; font:12px monospace; display:none; z-index:100; backdrop-filter:blur(4px);"></div>
-<div id="zeitKontrolle" style="position:fixed; top:1rem; left:1rem; z-index:10; background:rgba(10,16,32,0.7); padding:10px; border-radius:8px; border:1px solid #304060;">
-  <label style="color:#a0b2d6; font:0.7rem monospace; display:block; margin-bottom:5px;">Zeit-Reise</label>
-  <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:150px;">
+<div id="zeitKontrolle" style="position:fixed; bottom:0.8rem; right:1rem; z-index:20; background:rgba(10,16,32,0.75); padding:8px 10px; border-radius:8px; border:1px solid rgba(120,160,255,0.22); backdrop-filter:blur(4px);">
+  <label style="color:#a0b2d6; font:0.7rem monospace; display:block; margin-bottom:4px;">Zeit-Reise</label>
+  <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:130px;">
 </div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
@@ -54,13 +54,13 @@
     aktualisiereHimmelsKompass
   } from "./himmelsKompass.js";
 
-  // Fifos Himmelsdom - Politur: Feiner Sternenstaub & ausgewogene Belichtung
+  // Fifos Himmelsdom - Politur: Feine Sternpunkte, saubere UI-Anordnung
   const { szene, kamera, renderer, los } = buehne(0x0a1024);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit angepasster Belichtung
+  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit ausgewogener Belichtung
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 0.8;
+  renderer.toneMappingExposure = 0.95;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
   kamera.position.set(0, 0, 80);
@@ -72,16 +72,6 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 500);
   aktiviereSternFunkeln(sternMesh);
-  
-  // Feine, scharfe Sternpunkte – additives Blending gegen Klumpen
-  if (sternMesh.material) {
-    sternMesh.material.transparent = true;
-    sternMesh.material.opacity = 0.7;
-    sternMesh.material.size = 0.04;
-    sternMesh.material.sizeAttenuation = true;
-    sternMesh.material.depthWrite = false;
-    sternMesh.material.blending = THREE.AdditiveBlending;
-  }
   const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
   const sternPositionen = gibSternPositionen();
 
