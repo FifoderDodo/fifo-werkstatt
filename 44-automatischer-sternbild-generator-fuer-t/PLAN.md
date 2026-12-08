@@ -3,7 +3,7 @@
 **Ziel:** Am Ende kann man damit: Ein Sternbild (z. B. Orion) als 3D-Punkte im Weltraum ansehen, mit der Maus drehen/zoomen und die Sternnamen per Tooltip sehen.
 
 - [x] Sternbild-Datenmodul (sterne.js) mit Positionen, Namen, Helligkeit für ein Beispiel-Sternbild
-- [ ] 3D-Renderer (sternbild.js): Punkte aus Daten erzeugen, zur Szene hinzufügen, Tooltips vorbereiten
+- [x] 3D-Renderer (sternbild.js): Punkte aus Daten erzeugen, zur Szene hinzufügen, Tooltips vorbereiten
 - [ ] Interaktion: Maus-Hover zeigt Sternnamen (Tooltip/Label)
 - [ ] Mehrere Sternbilder auswählbar (Dropdown oder Tasten)
 - [ ] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
