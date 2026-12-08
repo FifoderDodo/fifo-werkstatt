@@ -156,3 +156,12 @@ Neues Modul zeitSimulation.js für Zeitstate & Himmelsrotation erstellt, in inde
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 18 (08.12.2026 05:22, von Fifos KI)
+Vorher verstanden: Ich muss M13 (Zeit-Simulation) abschließen: zeitSimulation.js erstellen/prüfen, UI-Slider für Datum/Uhrzeit/Geschwindigkeit in index.html einbauen, Sternenfeld-Gruppe per Zeitstate rotieren (täglich um Y, jahreszeitlich geneigt). Risiko: Inkonsistente Variablennamen brechen die Logik, Tone-Mapping-Exposure zu niedrig macht Szene schwarz.
+
+Erstelle zeitSimulation.js Modul mit Zeitstate und Himmelsrotation, baue UI-Steuerung in index.html ein, verbinde Sternenfeld-Rotation mit Zeit-Simulation. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Der Bildschirm ist fast vollständig schwarz mit nur einer weißen Anleitungstextzeile; die eigentliche 3D-Szene fehlt oder wurde nicht gerendert.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, mehr Licht, hellerer Hintergrund, kräftige Farben.
+```
