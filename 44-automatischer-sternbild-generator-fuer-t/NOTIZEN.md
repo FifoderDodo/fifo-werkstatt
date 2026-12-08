@@ -35,3 +35,12 @@ In index.html ein Dropdown-Menü oben links ergänzt, das beim Wechsel das alte 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 5 (08.12.2026 17:48)
+Vorher verstanden: Ich implementiere die Funktion für die Verbindungslinien, damit aus den einzelnen Lichtpunkten erkennbare Sternbilder werden, und achte darauf, dass die Linien die Rotation der Gruppe mitmachen. Schiefgehen könnte, dass die Linien-Geometrie nicht aktualisiert wird, falls sich Sternpositionen dynamisch ändern würden (was hier aber statisch bleibt).
+
+Die Funktion `verbindeSterne` wurde ausformuliert und nutzt nun `LineSegments` für effizientes Zeichnen der Konstellationslinien. In `erzeugeSternbild` wird die Funktion nun zusammen mit dem Platzhalter für die Animation aufgerufen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
