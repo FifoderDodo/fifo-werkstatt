@@ -264,3 +264,12 @@ Exposure von 0.15 auf 0.95 angehoben, Hintergrund auf 0x141a2e aufgehellt, Stern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 30 (08.12.2026 23:16)
+Vorher verstanden: Ich füge die Orion-Koordinaten in den 3D-Himmelsdom ein (prüfe ob im Katalog vorhanden), justiere Sternenhelligkeit und Punktgröße für realistischeren Look (kleinere Points, stärkere Linien), und definiere 3-5 neue Meilensteine für Version 17 mit Start des ersten.
+
+Orion im KatalogDaten geprüft/ergänzt, Stern-Point-Size reduziert (0.7→0.35), Linien-Material opacity/linewidth erhöht, Tone-Mapping feinjustiert, PLAN.md um M17-M21 erweitert mit Start von M17 (Galaxien-Leuchten/Bloom-Vorbereitung). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
