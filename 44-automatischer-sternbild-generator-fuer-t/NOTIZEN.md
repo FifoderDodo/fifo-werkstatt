@@ -26,3 +26,12 @@ In sternbild.js wurde zeigeTooltip(stern, position) mit einem HTML-Overlay imple
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (08.12.2026 07:49, von Fifos KI)
+Vorher verstanden: In diesem Schritt soll in index.html ein Dropdown-Menü eingebaut werden, mit dem man zwischen den vorhandenen Sternbildern (Orion und Großer Wagen) umschalten kann. Dabei muss das bisherige Sternbild sauber aus der Szene entfernt und die Variable für Rotation und Raycaster-Hover aktualisiert werden, sonst bleiben alte Sterne sichtbar oder der Tooltip greift ins Leere.
+
+In index.html ein Dropdown-Menü oben links ergänzt, das beim Wechsel das alte Sternbild aus der Szene entfernt und das gewählte neu erzeugt. Punkt 4 in PLAN.md als erledigt abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
