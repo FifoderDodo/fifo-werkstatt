@@ -49,8 +49,9 @@ function erzeugeDezentenNebel(szene) {
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.15,
-    depthWrite: false
+    opacity: 0.22,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
 
   const staub = new THREE.Points(geometrie, material);
