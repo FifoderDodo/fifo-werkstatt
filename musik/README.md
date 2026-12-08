@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kristalliner Nachtflug](2026-12-08T18-21-25.mid) ([Noten](2026-12-08T18-21-25.json)) | 2026-12-08 | 33 s | 118 bpm | klavier, bass, glocken, trommel, synth_lead |
 | [Kristalliner Nachtflug](2026-12-08T18-16-25.mid) ([Noten](2026-12-08T18-16-25.json)) | 2026-12-08 | 44 s | 88 bpm | klavier, bass, glocken, trommel, synth_flaeche |
 | [Lyra in Trümmern](2026-12-08T17-04-30.mid) ([Noten](2026-12-08T17-04-30.json)) | 2026-12-08 | 9 s | 102 bpm | klavier, glocken, bass, trommel |
 | [Lyra in Trümmern](2026-12-08T16-45-06.mid) ([Noten](2026-12-08T16-45-06.json)) | 2026-12-08 | 9 s | 108 bpm | klavier, glocken, bass, trommel |
