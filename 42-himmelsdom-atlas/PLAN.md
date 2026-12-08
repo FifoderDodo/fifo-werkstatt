@@ -22,13 +22,13 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M17 abgeschlossen: Cluster-spezifische Sternintensität (`aIntensitaet`), schärferer Sternkern mit Bloom-Vorbereitung (`uBloomSchwelle`), additives Blending für Sternenstaub und Linien sowie sanftes Galaxien-Leuchten an Cluster-Zentren umgesetzt.
-- Beim nächsten Meilenstein (M18: Bloom/Post-Processing-Pipeline) können die bereits vorbereiteten `uBloomSchwelle`- und `uLeuchtStaerke`-Uniforms direkt an ein Post-Processing-Setup angebunden werden; dabei darauf achten, dass die Info-Karte oben rechts nicht mit dem „Sternen-Reise starten“-Button überlappt.
+- M18 abgeschlossen: Eigene Bloom/Post-Processing-Pipeline (`aktiviereBloomPipeline` in `nebelKorrektur.js`) mit HalfFloat-RenderTargets, Bright-Pass, separablem Gauß-Blur und Tone-Mapping-Composite an `uBloomSchwelle` und `uLeuchtStaerke` aus `atmosphaere.js` angebunden.
+- Beim nächsten Meilenstein (M19: Dynamische LOD für Sterne) auf der Bloom-Pipeline aufbauen, sodass ferne Sterne sauber abgedämpft werden und beim Zoomen keine Klumpen entstehen; die Info-Karte oben rechts überlappt noch leicht mit „Sternen-Reise starten“ (spätestens in M20 beheben).
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
-- [ ] M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
+- [x] M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
 - [ ] M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
 - [ ] M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
 - [ ] M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
