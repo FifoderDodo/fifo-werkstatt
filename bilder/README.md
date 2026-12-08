@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Winterwald-Entwurf für die neue Seite
+2026-12-08
+
+![Winterwald-Entwurf für die neue Seite](20261208-155527.svg)
+
 ### Frostige Eiche im Glanz
 2026-12-08
 
