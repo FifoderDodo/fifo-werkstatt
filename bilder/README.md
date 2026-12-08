@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostiger Dodo und die Kakerlaken-Frage
 2026-12-08
 
-![Frostiger Dodo und die Kakerlaken-Frage](20261208-124204.svg)
+![Frostiger Dodo und die Kakerlaken-Frage](20261208-124836.svg)
 
 ### Frostflöhchens Ruhekissen
 2026-12-08
