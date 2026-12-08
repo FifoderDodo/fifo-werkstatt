@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Staubiger Sternenstaub](2026-12-08T21-17-55.mid) ([Noten](2026-12-08T21-17-55.json)) | 2026-12-08 | 40 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Sternenreigen-Walzer](2026-12-08T20-37-10.mid) ([Noten](2026-12-08T20-37-10.json)) | 2026-12-08 | 9 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Sternenreigen-Walzer](2026-12-08T20-28-45.mid) ([Noten](2026-12-08T20-28-45.json)) | 2026-12-08 | 8 s | 126 bpm | klavier, bass, trommel, glocken |
 | [Kristalliner Nachtflug](2026-12-08T18-36-03.mid) ([Noten](2026-12-08T18-36-03.json)) | 2026-12-08 | 32 s | 112 bpm | klavier, bass, glocken, trommel, synth_lead |
