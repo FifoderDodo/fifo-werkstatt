@@ -255,3 +255,12 @@ toneMappingExposure von 0.15 auf 1.0 erhöht, Kamera auf z=100 gezogen, PLAN.md 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem Zeit-Reise-Schieberegler oben links und einem Hinweistext in der unteren Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptziel der Szene, den 'Himmelsdom-Atlas', kann man nicht sehen. Der Bildschirm ist fast leer und dunkel, was das Erlebnis nichtig macht. Es gibt keine Sterne, keine Teilchen und keine 3D-Inhalte, die den Titel rechtfertigen würden. Die Szene wirkt völlig unfertig oder technisch nicht geladen. Behebe genau das.
 ```
+
+## Teil 29 (08.12.2026 22:44)
+Vorher verstanden: Die Szene ist fast schwarz (Note 2/10) – Kamera steht zwar auf 80, aber Tone-Mapping-Exposure 0.15 bei Reinhard ist viel zu niedrig für leuchtende Sterne, und der Hintergrund 0x0a1024 schluckt alles. Erst Sichtbarkeit wiederherstellen (Exposure ~0.9, Hintergrund etwas heller, Stern-Opacity hoch), dann den Feinschliff für Galaxien-Leuchten angehen.
+
+Exposure von 0.15 auf 0.95 angehoben, Hintergrund auf 0x141a2e aufgehellt, Stern-Material Opacity 0.5→0.85, Nebel-Staub Opacity 0.15→0.35, Punktgröße 0.5→0.7 – Sterne und Staub sind jetzt klar sichtbar, ohne zu überstrahlen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
