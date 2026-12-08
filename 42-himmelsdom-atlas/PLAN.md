@@ -15,10 +15,10 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
 - [x] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
 - [x] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
-- [ ] M12: Sternen-Notizen: Besuchte Sternbilder & persönliche Notizen persistent im localStorage speichern; Notiz-Eingabefeld in der Info-Karte pro Sternbild; Daten bleiben nach Neuladen erhalten.
+- [x] M12: Sternen-Notizen: Besuchte Sternbilder & persönliche Notizen persistent im localStorage speichern; Notiz-Eingabefeld in der Info-Karte pro Sternbild; Daten bleiben nach Neuladen erhalten.
 - [ ] M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
 - [ ] M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
 - [ ] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M11 lief sauber: Das `_besucht`-Set in `katalogUI.js` wird über `markiereKatalogEintrag` (Klick auf Stern oder Katalogeintrag) befüllt, der Zähler (`katalog-besucht-zaehler`) und die grünen Häkchen (`.besucht`-Klasse) reagieren sofort, der Reset-Knopf leert Set und UI. Aktueller Fokus: M12 (Sternen-Notizen) – localStorage-Persistenz für `_besucht` und `_notizen` implementieren, Notiz-Textarea in `infokarte.js` einbauen, Speichern bei Eingabe/Blur, Laden beim Öffnen der Karte.
+- M12 abgeschlossen: localStorage-Persistenz für `_besucht` (Set) und `_notizen` (Map) in `katalogUI.js` implementiert – Laden beim Start, Speichern bei jeder Änderung, Reset löscht beide Stores. Die Info-Karte in `infokarte.js` hatte bereits die Textarea und nutzt `gibNotiz`/`setzeNotiz`. Nächster Fokus: M13 (Zeit-Simulation) – Datum/Uhrzeit einstellbar, Sternhimmel dreht sich entsprechend, UI-Slider für Zeitreise.
