@@ -42,6 +42,10 @@
     stoppeSternenReise,
     istSternenReiseAktiv
   } from "./sternenReise.js";
+  import {
+    initialisiereHimmelsKompass,
+    aktualisiereHimmelsKompass
+  } from "./himmelsKompass.js";
 
   // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
   const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
@@ -75,6 +79,8 @@
     const zentrum = berechneSternbildZentrum(sternbild);
     starteKameraAnimation(ziel, zentrum, sternbild, true);
   });
+
+  initialisiereHimmelsKompass();
 
   // Raycasting für Klick auf Sterne (InstancedMesh)
   const raycaster = new THREE.Raycaster();
@@ -151,6 +157,7 @@
     aktualisiereKameraAnimation();
     aktualisiereLinienWachstum();
     aktualisiereSternenReise();
+    aktualisiereHimmelsKompass(kamera);
     aktualisiereAtmosphaere();
     aktualisiereDezentenNebel(dezenterNebel);
   });
