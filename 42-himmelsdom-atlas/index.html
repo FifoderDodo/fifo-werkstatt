@@ -58,13 +58,16 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1024);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer, dunkler Nachthimmel mit angepasster Belichtung für feinere Sterne
+  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit Exposure nahe 1.0 für leuchtende Sterne
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 0.15;
+  renderer.toneMappingExposure = 0.95;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
   kamera.position.set(0, 0, 80);
   kamera.lookAt(0, 0, 0);
+  
+  // Hintergrund etwas heller, damit Sternenstaub kontrastiert
+  szene.background = new THREE.Color(0x141a2e);
   
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 500);
