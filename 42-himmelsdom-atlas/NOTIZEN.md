@@ -273,3 +273,12 @@ Orion im KatalogDaten geprüft/ergänzt, Stern-Point-Size reduziert (0.7→0.35)
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 31 (08.12.2026 23:24)
+Vorher verstanden: Additive Blending für Stern-Material aktivieren, um sanftes Galaxien-Leuchten ohne Überstrahlung zu erzeugen; Stern-Größe leicht reduzieren gegen Klumpenbildung.
+
+Stern-Material auf AdditiveBlending umgestellt und Point-Size auf 0.3 fixiert für feinere Punkte. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
