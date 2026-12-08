@@ -129,3 +129,12 @@ PLAN.md aktualisiert: M11 als erledigt markiert [- [x]] und „Nächstes Mal“-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 15 (08.12.2026 04:34, von Fifos KI)
+Vorher verstanden: Alle 11 Meilensteine sind erledigt; ich füge 4 neue Meilensteine für Version 12 in PLAN.md ein (M12: Sternen-Notizen mit localStorage & Notizfeld, M13: Zeit-Simulation für Datum/Jahreszeit, M14: Stern-Details auf Hover, M15: Erweiterte Suche/Filter) und beginne sofort mit M12 – zuerst localStorage-Persistenz für besuchte Sternbilder und Notizen in der Info-Karte.
+
+PLAN.md um M12–M15 erweitert, M12 als aktuellen Fokus markiert; katalogUI.js speichert/ladet `_besucht` und `_notizen` nun im localStorage; infokarte.js erhält ein Notiz-Eingabefeld pro Sternbild. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
