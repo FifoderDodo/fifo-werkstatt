@@ -318,3 +318,12 @@ Cluster-spezifische Sternintensität (`aIntensitaet`), schärferer Sternkern mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 36 (09.12.2026 00:34, von Fifos KI)
+Vorher verstanden: Für Meilenstein M18 wird eine eigene Bloom/Post-Processing-Pipeline mit `THREE.WebGLRenderTarget`, Bright-Pass, separablem Gauß-Blur und Tone-Mapping-Composite gebaut und an `uBloomSchwelle` sowie `uLeuchtStaerke` gekoppelt, damit helle Sterne und Cluster weich leuchten. Dabei können Offscreen-RenderTargets ohne Tone-Mapping oder falscher Farbraum-Ausgabe zu dunkle oder überstrahlte Bilder erzeuge
+
+Custom Bloom/Post-Processing-Pipeline (`aktiviereBloomPipeline`) in `nebelKorrektur.js` ergänzt, über `konfiguriereBloomUniforms` in `atmosphaere.js` und `index.html` eingebunden sowie M18 in `PLAN.md` abgehakt; im Browser-Test leuchten helle Sterne und Cluster weich ohne Konsolenfehler.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
