@@ -192,3 +192,12 @@ Vorher verstanden: Ich implementiere eine Zeit-Simulation, die den gesamten Ster
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 22 (08.12.2026 19:29)
+Vorher verstanden: Ich implementiere ein Tooltip-System, das beim Hovern über Sterne deren Daten aus dem Katalog anzeigt, wobei ich raycaster.intersectObject verwende, um die Mausposition mit dem instanzierten Sternenfeld abzugleichen. Mögliche Fehler sind Performance-Einbußen bei der Raycast-Berechnung in jedem Frame oder ein zitterndes Tooltip, wenn die Maus knapp am Rand des Stern-Meshs liegt.
+
+Ein `div` für Tooltips in `index.html` hinzugefügt und `aufMausBewegung` in der `index.html` implementiert, um via `raycaster` die Sternen-Details bei Hover anzuzeigen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
