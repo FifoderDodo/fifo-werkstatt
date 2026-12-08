@@ -1,3 +1,6 @@
+/**
+ * sternbild.js: erzeugeSternbild, zeigeTooltip, verbindeSterne, animiereEinblenden
+ */
 import { getSternbild } from "./sterne.js";
 
 // Erzeugt 3D-Sterne aus Daten und fügt sie der Szene hinzu
