@@ -9,8 +9,41 @@ steuerung(kamera, renderer);
 kamera.position.set(0, 0, 12);
 kamera.lookAt(0, 0, 0);
 
-// Sternbild erzeugen (Orion als Standard)
-const sternbild = erzeugeSternbild(szene, "orion");
+// Aktuelles Sternbild erzeugen (Orion als Standard) und per Dropdown wechselbar machen
+let sternbild = erzeugeSternbild(szene, "orion");
+
+function waehleSternbild(name) {
+  if (sternbild) {
+    szene.remove(sternbild);
+  }
+  zeigeTooltip(null);
+  sternbild = erzeugeSternbild(szene, name);
+}
+
+const auswahl = document.createElement("select");
+auswahl.style.position = "fixed";
+auswahl.style.top = "12px";
+auswahl.style.left = "12px";
+auswahl.style.zIndex = "20";
+auswahl.style.padding = "6px 10px";
+auswahl.style.borderRadius = "6px";
+auswahl.style.background = "rgba(10, 14, 35, 0.88)";
+auswahl.style.border = "1px solid rgba(150, 180, 255, 0.45)";
+auswahl.style.color = "#eef4ff";
+auswahl.style.fontFamily = "sans-serif";
+auswahl.style.fontSize = "14px";
+auswahl.style.cursor = "pointer";
+[
+  { wert: "orion", text: "Orion" },
+  { wert: "grosserwagen", text: "Großer Wagen" }
+].forEach((eintrag) => {
+  const opt = document.createElement("option");
+  opt.value = eintrag.wert;
+  opt.textContent = eintrag.text;
+  auswahl.appendChild(opt);
+});
+auswahl.addEventListener("change", () => waehleSternbild(auswahl.value));
+document.body.appendChild(auswahl);
 
 // Leichte Rotation der ganzen Gruppe für Dynamik
 los(() => {
