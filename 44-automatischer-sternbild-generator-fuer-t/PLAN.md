@@ -6,7 +6,7 @@
 - [x] 3D-Renderer (sternbild.js): Punkte aus Daten erzeugen, zur Szene hinzufügen, Tooltips vorbereiten
 - [x] Interaktion: Maus-Hover zeigt Sternnamen (Tooltip/Label)
 - [x] Mehrere Sternbilder auswählbar (Dropdown oder Tasten)
-- [ ] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
+- [x] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
 - [ ] Animiertes „Einblenden“ der Sterne beim Laden
 
 ## Bauplan
