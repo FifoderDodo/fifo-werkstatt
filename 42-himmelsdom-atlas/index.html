@@ -48,15 +48,15 @@
   } from "./himmelsKompass.js";
 
   // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
-  const { szene, kamera, renderer, los } = buehne(0x1a1a3a);
+  const { szene, kamera, renderer, los } = buehne(0x0f1a3a);
   const ziel = steuerung(kamera, renderer);
   
-  // Überstrahlung reduzieren: Tone-Mapping und Exposure dämpfen
+  // Helle, klare Darstellung: Tone-Mapping mit hoher Exposure für leuchtende Sterne
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 0.1;
+  renderer.toneMappingExposure = 0.9;
   
-  // Kamera etwas zurückziehen, damit man die Sternkuppel sieht
-  kamera.position.set(0, 0, 60);
+  // Kamera weiter zurück für vollen Überblick über die Sternkuppel
+  kamera.position.set(0, 0, 80);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
