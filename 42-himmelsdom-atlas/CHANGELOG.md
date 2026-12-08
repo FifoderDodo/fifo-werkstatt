@@ -43,3 +43,7 @@
 ## Version 11 – 08.12.2026
 - Meilenstein: M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 - PLAN.md aktualisiert: M11 als erledigt markiert [- [x]] und „Nächstes Mal“-Text ergänzt mit Rückblick auf den Katalog-Fortschritt und Ausblick auf künftige Vertiefung.
+
+## Version 12 – 08.12.2026
+- Meilenstein: M12: Sternen-Notizen: Besuchte Sternbilder & persönliche Notizen persistent im localStorage speichern; Notiz-Eingabefeld in der Info-Karte pro Sternbild; Daten bleiben nach Neuladen erhalten.
+- katalogUI.js um localStorage-Laden/-Speichern für _besucht und _notizen erweitert; Reset löscht nun auch localStorage; Initialisierung lädt persistente Daten vor UI-Aufbau.
