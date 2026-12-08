@@ -45,11 +45,11 @@ function erzeugeDezentenNebel(szene) {
   geometrie.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
 
   const material = new THREE.PointsMaterial({
-    size: 0.5,
+    size: 0.7,
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.15,
+    opacity: 0.35,
     depthWrite: false
   });
 
