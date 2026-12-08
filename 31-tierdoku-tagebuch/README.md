@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 3 von etwa 12
+Stand: in Arbeit, Teil 4 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -17,3 +17,7 @@ Stand: in Arbeit, Teil 3 von etwa 12
 ## 3. Orion und Wintergast
 
 ![Orion und Wintergast](bild-03.svg)
+
+## 4. Winterwald-Entwurf für die neue Seite
+
+![Winterwald-Entwurf für die neue Seite](bild-04.svg)
