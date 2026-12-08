@@ -67,3 +67,7 @@
 ## Version 17 – 09.12.2026
 - Meilenstein: Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - Politur-Meilenstein vor M17 in PLAN.md eingetragen und umgesetzt: Radial-Falloff mit additivem Blending im Sternfunkel-Shader ergänzt, Stern-Geometrie verkleinert, toten Material- und Farb-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
+
+## Version 18 – 09.12.2026
+- Meilenstein: M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
+- Cluster-spezifische Sternintensität (`aIntensitaet`), schärferer Sternkern mit `uBloomSchwelle`-Uniform sowie sanftes additives Galaxien-Leuchten (`verfeinereClusterLeuchten`) in `atmosphaere.js` umgesetzt, additives Blending in `nebelKorrektur.js` und `himmel.js` ergänzt, in `index.html` eingebunden und M17 in `PLAN.md` abgehakt.
