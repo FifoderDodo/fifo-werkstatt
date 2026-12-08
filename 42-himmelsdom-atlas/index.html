@@ -28,6 +28,7 @@
   import {
     aktiviereSternFunkeln,
     erzeugeNebelschwaden,
+    verfeinereClusterLeuchten,
     aktualisiereAtmosphaere
   } from "./atmosphaere.js";
   import {
@@ -79,6 +80,7 @@
   const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
     erzeugeSternbilder(szene, STERNBILDER);
   });
+  verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
   const zeitSlider = document.getElementById('zeitSlider');
   zeitSlider.addEventListener('input', (e) => {
