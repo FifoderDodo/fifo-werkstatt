@@ -5,6 +5,13 @@ let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[
 let _sternMesh = null;       // Referenz auf das InstancedMesh für Raycasting
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
+let _sternMeshRef = null;
+let _sternPositionenRef = null;
+let _sternbildZuSternRef = null;
+let _highlightAnimFrame = null;
+let _highlightZeit = 0;
+let _originalFarben = null;
+
 export function initialisiereHimmel(szene) {
     // Sehr dezentes Umgebungslicht, damit Sterne nicht ausbrennen
     const licht = new THREE.AmbientLight(0xffffff, 0.25);
@@ -12,6 +19,112 @@ export function initialisiereHimmel(szene) {
     
     // Die Szene bekommt eine sichtbare Nachtblau-Farbe (nicht zu dunkel)
     szene.background = new THREE.Color(0x1a1a3a);
+}
+
+export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
+  _sternMeshRef = mesh;
+  _sternPositionenRef = positionen;
+  _sternbildZuSternRef = sternbildZuSternFn;
+  
+  // Original-Farben speichern für Reset
+  if (mesh && mesh.geometry && mesh.geometry.attributes.color) {
+    const colors = mesh.geometry.attributes.color;
+    _originalFarben = new Float32Array(colors.array.length);
+    _originalFarben.set(colors.array);
+  }
+}
+
+export function highlightSternbilderIn3D(sternbilder) {
+  if (!_sternMeshRef || !_sternPositionenRef || !_sternbildZuSternRef) return;
+  
+  const geometry = _sternMeshRef.geometry;
+  const colors = geometry.attributes.color;
+  const instanceCount = _sternMeshRef.count;
+  
+  // Erst alle auf Basis-Farbe zurücksetzen
+  if (_originalFarben) {
+    colors.array.set(_originalFarben);
+  }
+  
+  if (!sternbilder || sternbilder.length === 0) {
+    colors.needsUpdate = true;
+    return;
+  }
+  
+  // Indizes der Sterne sammeln, die zu den gefilterten Sternbildern gehören
+  const highlightIndices = new Set();
+  for (const sb of sternbilder) {
+    if (sb.indices) {
+      for (const pair of sb.indices) {
+        highlightIndices.add(pair[0]);
+        highlightIndices.add(pair[1]);
+      }
+    }
+  }
+  
+  // Highlight-Farbe anwenden (warmes Gold)
+  const highlightColor = new THREE.Color(0xffcc66);
+  const baseColor = new THREE.Color(0xffffff);
+  
+  for (let i = 0; i < instanceCount; i++) {
+    if (highlightIndices.has(i)) {
+      colors.setXYZ(i, highlightColor.r, highlightColor.g, highlightColor.b);
+    }
+  }
+  
+  colors.needsUpdate = true;
+  
+  // Pulsier-Animation starten
+  starteHighlightAnimation(sternbilder);
+}
+
+function starteHighlightAnimation(sternbilder) {
+  if (_highlightAnimFrame) cancelAnimationFrame(_highlightAnimFrame);
+  _highlightZeit = 0;
+  
+  const highlightIndices = new Set();
+  for (const sb of sternbilder) {
+    if (sb.indices) {
+      for (const pair of sb.indices) {
+        highlightIndices.add(pair[0]);
+        highlightIndices.add(pair[1]);
+      }
+    }
+  }
+  
+  function animate() {
+    _highlightZeit += 0.05;
+    const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2);
+    
+    if (!_sternMeshRef || !_sternMeshRef.geometry) return;
+    const colors = _sternMeshRef.geometry.attributes.color;
+    
+    for (const idx of highlightIndices) {
+      const baseIdx = idx * 3;
+      // Pulsieren zwischen Gold und hellerem Gold
+      const r = 1.0;
+      const g = 0.8 * pulse + 0.2;
+      const b = 0.0;
+      colors.array[baseIdx] = r;
+      colors.array[baseIdx + 1] = g;
+      colors.array[baseIdx + 2] = b;
+    }
+    colors.needsUpdate = true;
+    _highlightAnimFrame = requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+export function stoppeHighlightAnimation() {
+  if (_highlightAnimFrame) {
+    cancelAnimationFrame(_highlightAnimFrame);
+    _highlightAnimFrame = null;
+  }
+  // Farben zurücksetzen
+  if (_sternMeshRef && _sternMeshRef.geometry && _originalFarben) {
+    _sternMeshRef.geometry.attributes.color.array.set(_originalFarben);
+    _sternMeshRef.geometry.attributes.color.needsUpdate = true;
+  }
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
