@@ -282,3 +282,12 @@ Stern-Material auf AdditiveBlending umgestellt und Point-Size auf 0.3 fixiert f�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 32 (08.12.2026 23:47)
+Vorher verstanden: In diesem Schritt verfeinere ich die Sternendarstellung durch Anpassung der Material-Eigenschaften (Größe, Opazität, Depth-Test) und korrigiere das Tone-Mapping, um die "Klumpenbildung" zu beheben und einen klaren, eleganten Sternenhimmel zu erzeugen. Dabei kann es zu Helligkeitsproblemen kommen, wenn die Exposure-Werte oder das Blending nicht perfekt mit der Hintergrundfarbe harmonieren.
+
+Habe die Stern-Größe von 0.15 auf 0.05 reduziert und das `depthWrite` sowie `blending` in `index.html` angepasst, um die Sterne als feine Punkte statt als Klumpen zu rendern. Die Exposure wurde auf 0.8 angehoben, um die Sterne brillanter bei dunklerem Hintergrund wirken zu lassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
