@@ -58,9 +58,9 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1024);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit Exposure nahe 1.0 für leuchtende Sterne
+  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit angepasster Belichtung
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 0.4;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
   kamera.position.set(0, 0, 80);
@@ -72,6 +72,12 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 500);
   aktiviereSternFunkeln(sternMesh);
+  // M17: Additive blending für sanftes Galaxien-Leuchten, feinere Sternpunkte
+  if (sternMesh.material) {
+    sternMesh.material.blending = THREE.NormalBlending;
+    sternMesh.material.depthWrite = true;
+    if (sternMesh.material.size !== undefined) sternMesh.material.size = 0.15;
+  }
   const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
   const sternPositionen = gibSternPositionen();
 
