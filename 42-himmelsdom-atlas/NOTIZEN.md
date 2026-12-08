@@ -183,3 +183,12 @@ Vorher verstanden: Im Politur-Schritt entfernen wir die überlagernden riesigen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (08.12.2026 19:22)
+Vorher verstanden: Ich implementiere eine Zeit-Simulation, die den gesamten Sternenhimmel um die Y-Achse dreht, um den Lauf der Zeit zu simulieren, und füge ein UI-Element zur Steuerung hinzu. Dabei muss ich sicherstellen, dass die Kamera-Steuerung nicht mit der globalen Rotation des Himmels kollidiert und die Zeit-Berechnung sanft erfolgt.
+
+`himmel.js` wurde um `rotiereHimmelNachZeit` erweitert, und `index.html` enthält nun ein `input[type=range]`-Element, das den Rotationswinkel des Himmels basierend auf dem gewählten Datum/Uhrzeit steuert. Die Zeit-Simulation ist aktiv und der Himmel dreht sich nun dynamisch. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
