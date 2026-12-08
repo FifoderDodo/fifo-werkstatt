@@ -44,3 +44,12 @@ Die Funktion `verbindeSterne` wurde ausformuliert und nutzt nun `LineSegments` f
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (08.12.2026 17:54)
+Vorher verstanden: In diesem letzten Schritt wird die Animation beim Erscheinen der Sterne implementiert, um den Übergang beim Wechseln der Sternbilder flüssiger zu machen. Schiefgehen könnte, dass parallele Animationen beim schnellen Klicken im Dropdown-Menü die Performance drücken oder Materialien nicht korrekt auf Opazitätsänderungen reagieren.
+
+Ich habe die Funktion `animiereEinblenden` in `sternbild.js` mit einer `requestAnimationFrame`-Schleife gefüllt, die Skalierung, Opazität und das Leuchten der Sterne über 1,5 Sekunden sanft hochfährt. In `erzeugeSternbild` wurden die Materialeigenschaften für einen schöneren Glanz angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
