@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostige Eiche im Glanz
 2026-12-08
 
-![Frostige Eiche im Glanz](20261208-153717.svg)
+![Frostige Eiche im Glanz](20261208-154631.svg)
 
 ### Die Bank-Blume unter Orion
 2026-12-08
