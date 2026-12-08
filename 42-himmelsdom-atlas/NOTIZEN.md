@@ -111,3 +111,12 @@ Ich habe das Modul `himmelsKompass.js` erstellt, in `index.html` initialisiert s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 13 (08.12.2026 03:56, von Fifos KI)
+Vorher verstanden: Ich implementiere M11 (Entdecker-Archiv) indem ich ein Set für besuchte Sternbilder in katalogUI.js führe, den Fortschrittszähler (z. B. 3/54) und einen Reset-Knopf in die Katalog-UI einbaue, und `markiereKatalogEintrag` so erweitere, dass es den Besuchsstatus setzt, die Einträge visuell markiert und den Zähler aktualisiert.
+
+In katalogUI.js ein visited-Set, Zähler-Element und Reset-Button hinzugefügt; markiereKatalogEintrag registriert Besuche und aktualisiert UI; PLAN.md M11 abgehakt und Rückblick ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
