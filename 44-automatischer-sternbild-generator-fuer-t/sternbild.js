@@ -21,10 +21,12 @@ export function erzeugeSternbild(szene, name = "orion") {
     const stern = new THREE.Mesh(sternGeometry, material);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
-    stern.userData = { name: s.name, mag: s.mag, index: i };
+    // Daten für spätere Tooltips am Stern-Mesh ablegen
+    stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, index: i };
     group.add(stern);
   });
 
+  group.userData = { name: daten.name, verbindungen: daten.verbindungen };
   szene.add(group);
   return group;
 }
