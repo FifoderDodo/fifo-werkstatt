@@ -311,6 +311,14 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 /**
+ * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
+ */
+export function konfiguriereBloomUniforms({ bloomSchwelle = 1.15, leuchtStaerke = 1.25 } = {}) {
+  _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
+  _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
+}
+
+/**
  * Aktualisiert die Zeit-Uniforms für das Sternfunkeln und die Nebelschwaden.
  */
 export function aktualisiereAtmosphaere() {
