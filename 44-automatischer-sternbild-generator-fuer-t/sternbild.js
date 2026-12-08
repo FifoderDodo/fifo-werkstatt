@@ -31,9 +31,39 @@ export function erzeugeSternbild(szene, name = "orion") {
   return group;
 }
 
-// Platzhalter: Tooltip bei Hover
+let tooltipEl = null;
+
+// Tooltip bei Maus-Hover anzeigen oder ausblenden
 export function zeigeTooltip(stern, position) {
-  console.log("kommt noch: zeigeTooltip für", stern.userData?.name);
+  if (!tooltipEl) {
+    tooltipEl = document.createElement("div");
+    tooltipEl.style.position = "fixed";
+    tooltipEl.style.pointerEvents = "none";
+    tooltipEl.style.padding = "4px 8px";
+    tooltipEl.style.borderRadius = "4px";
+    tooltipEl.style.background = "rgba(10, 14, 35, 0.88)";
+    tooltipEl.style.border = "1px solid rgba(150, 180, 255, 0.45)";
+    tooltipEl.style.color = "#eef4ff";
+    tooltipEl.style.fontFamily = "sans-serif";
+    tooltipEl.style.fontSize = "13px";
+    tooltipEl.style.whiteSpace = "nowrap";
+    tooltipEl.style.zIndex = "10";
+    tooltipEl.style.display = "none";
+    document.body.appendChild(tooltipEl);
+  }
+
+  if (!stern || !stern.userData?.name) {
+    tooltipEl.style.display = "none";
+    document.body.style.cursor = "";
+    return;
+  }
+
+  const magText = stern.userData.mag !== undefined ? ` (mag ${stern.userData.mag})` : "";
+  tooltipEl.textContent = `${stern.userData.name}${magText}`;
+  tooltipEl.style.left = `${(position?.x ?? 0) + 12}px`;
+  tooltipEl.style.top = `${(position?.y ?? 0) + 12}px`;
+  tooltipEl.style.display = "block";
+  document.body.style.cursor = "pointer";
 }
 
 // Platzhalter: Verbindungslinien zwischen Hauptsternen
