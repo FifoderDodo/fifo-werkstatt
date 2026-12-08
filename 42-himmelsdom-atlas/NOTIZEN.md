@@ -291,3 +291,12 @@ Habe die Stern-Größe von 0.15 auf 0.05 reduziert und das `depthWrite` sowie `b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 33 (08.12.2026 23:57)
+Vorher verstanden: Dieser Schritt beginnt Meilenstein 17 (Lichtintensität der Sternencluster verfeinern) mit additives Blending für Sterne, depthWrite=false gegen Klumpenbildung und Bloom-Vorbereitung; gleichzeitig werden 4 neue Meilensteine für Version 17 in PLAN.md eingetragen.
+
+Stern-Material auf AdditiveBlending umgestellt, depthWrite deaktiviert, Größe leicht reduziert (0.04), Opazität auf 0.7 für feinere Punkte; PLAN.md um M17–M21 erweitert mit M17 als aktiv.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
