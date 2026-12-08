@@ -300,3 +300,12 @@ Stern-Material auf AdditiveBlending umgestellt, depthWrite deaktiviert, Größe 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 34 (09.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Die Sterne erschienen als große harte weiße Kreise, weil der Funkel-Shader keinen radialen Helligkeitsabfall hatte und in index.html wirkungslose PointsMaterial-Eigenschaften auf das ShaderMaterial gesetzt wurden; außerdem war der Zeit-Slider hinter dem Katalog versteckt. Mit einem View-Normal-Falloff im Shader, kompakteren Sternkugeln, versetztem Zeit-Slider und verschlankter Katalog-Leiste werde
+
+Politur-Meilenstein vor M17 in PLAN.md eingetragen und umgesetzt: Radial-Falloff mit additivem Blending im Sternfunkel-Shader ergänzt, Stern-Geometrie verkleinert, toten Material- und Farb-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
