@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frosts Schnecke Nr. 412
+2026-12-08
+
+![Frosts Schnecke Nr. 412](20261208-225149.svg)
+
 ### Frostige Wühlmaus im Raureif-Glitzer
 2026-12-08
 
