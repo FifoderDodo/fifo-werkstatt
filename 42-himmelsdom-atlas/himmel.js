@@ -128,6 +128,17 @@ export function findeSternbildZuStern(sternIndex) {
 }
 
 /**
+ * Rotiert ein Objekt (Gruppe oder Mesh) um die Y-Achse.
+ * @param {THREE.Object3D} objekt 
+ * @param {number} rotation 
+ */
+export function rotiereHimmel(objekt, rotation) {
+    if (objekt) {
+        objekt.rotation.y = rotation;
+    }
+}
+
+/**
  * Berechnet das Zentrum eines Sternbilds aus seinen Stern-Indizes.
  * @param {Object} sternbild - Sternbild-Definition mit indices
  * @returns {THREE.Vector3} Zentrumsposition
