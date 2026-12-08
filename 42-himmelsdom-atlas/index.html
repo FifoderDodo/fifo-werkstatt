@@ -29,11 +29,13 @@
     aktiviereSternFunkeln,
     erzeugeNebelschwaden,
     verfeinereClusterLeuchten,
+    konfiguriereBloomUniforms,
     aktualisiereAtmosphaere
   } from "./atmosphaere.js";
   import {
     bereinigeNebelschwaden,
-    aktualisiereDezentenNebel
+    aktualisiereDezentenNebel,
+    aktiviereBloomPipeline
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
@@ -81,6 +83,8 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
+  konfiguriereBloomUniforms({ bloomSchwelle: 1.15, leuchtStaerke: 1.25 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.55, staerke: 0.72, radius: 1.35 });
   
   const zeitSlider = document.getElementById('zeitSlider');
   zeitSlider.addEventListener('input', (e) => {
