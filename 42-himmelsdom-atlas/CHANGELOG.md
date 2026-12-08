@@ -39,3 +39,7 @@
 ## Version 10 – 08.12.2026
 - Meilenstein: M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
 - Ich habe das Modul `himmelsKompass.js` erstellt, in `index.html` initialisiert sowie im Animations-Loop aktualisiert und M10 samt Rückblick in `PLAN.md` abgehakt.
+
+## Version 11 – 08.12.2026
+- Meilenstein: M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
+- PLAN.md aktualisiert: M11 als erledigt markiert [- [x]] und „Nächstes Mal“-Text ergänzt mit Rückblick auf den Katalog-Fortschritt und Ausblick auf künftige Vertiefung.
