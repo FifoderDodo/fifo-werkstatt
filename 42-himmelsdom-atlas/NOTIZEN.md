@@ -138,3 +138,12 @@ PLAN.md um M12–M15 erweitert, M12 als aktuellen Fokus markiert; katalogUI.js s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 16 (08.12.2026 04:53, von Fifos KI)
+Vorher verstanden: localStorage-Persistenz für besuchte Sternbilder (_besucht) und Notizen (_notizen) in katalogUI.js implementieren: beim Initialisieren laden, bei Änderungen speichern, Reset-Button leert auch localStorage; infokarte.js nutzt bereits die API (gibNotiz/setzeNotiz) und Textarea.
+
+katalogUI.js um localStorage-Laden/-Speichern für _besucht und _notizen erweitert; Reset löscht nun auch localStorage; Initialisierung lädt persistente Daten vor UI-Aufbau.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
