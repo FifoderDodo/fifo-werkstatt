@@ -2,7 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternbild, zeigeTooltip } from "./sternbild.js";
 
-const { szene, kamera, renderer, los, groesse } = buehne(0x050515); // dunkler Nachthimmel
+const { szene, kamera, renderer, los } = buehne(0x050515); // dunkler Nachthimmel
 steuerung(kamera, renderer);
 
 // Kamera etwas weiter raus für Sternbild-Überblick
