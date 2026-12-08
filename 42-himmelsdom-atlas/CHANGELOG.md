@@ -71,3 +71,7 @@
 ## Version 18 – 09.12.2026
 - Meilenstein: M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
 - Cluster-spezifische Sternintensität (`aIntensitaet`), schärferer Sternkern mit `uBloomSchwelle`-Uniform sowie sanftes additives Galaxien-Leuchten (`verfeinereClusterLeuchten`) in `atmosphaere.js` umgesetzt, additives Blending in `nebelKorrektur.js` und `himmel.js` ergänzt, in `index.html` eingebunden und M17 in `PLAN.md` abgehakt.
+
+## Version 19 – 09.12.2026
+- Meilenstein: M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
+- Custom Bloom/Post-Processing-Pipeline (`aktiviereBloomPipeline`) in `nebelKorrektur.js` ergänzt, über `konfiguriereBloomUniforms` in `atmosphaere.js` und `index.html` eingebunden sowie M18 in `PLAN.md` abgehakt; im Browser-Test leuchten helle Sterne und Cluster weich ohne Konsolenfehler.
