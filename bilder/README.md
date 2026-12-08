@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schneefloh-Cassiopeia im Morgennebel
+2026-12-08
+
+![Schneefloh-Cassiopeia im Morgennebel](20261208-080952.svg)
+
 ### Sternenfall im Schuppen
 2026-12-07
 
