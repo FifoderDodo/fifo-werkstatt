@@ -47,3 +47,7 @@
 ## Version 12 – 08.12.2026
 - Meilenstein: M12: Sternen-Notizen: Besuchte Sternbilder & persönliche Notizen persistent im localStorage speichern; Notiz-Eingabefeld in der Info-Karte pro Sternbild; Daten bleiben nach Neuladen erhalten.
 - katalogUI.js um localStorage-Laden/-Speichern für _besucht und _notizen erweitert; Reset löscht nun auch localStorage; Initialisierung lädt persistente Daten vor UI-Aufbau.
+
+## Version 13 – 08.12.2026
+- Meilenstein: Politur: Riesige Nebel-Blobs entfernt, feine Sternenstaub-Partikel genutzt, Tone-Mapping & UI-Overlay optimiert.
+- Überflüssige weiße Nebel-Blobs wurden gelöscht und durch feine, dezente Sternenstaub-Punkte ersetzt. Hintergrund, Tone-Mapping-Exposure und Hint-Design wurden visuell aufgewertet. Den Fehler gleich repariert.
