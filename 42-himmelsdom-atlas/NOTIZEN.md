@@ -201,3 +201,12 @@ Ein `div` für Tooltips in `index.html` hinzugefügt und `aufMausBewegung` in de
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 23 (08.12.2026 19:40)
+Vorher verstanden: In diesem Schritt erweitere ich die Hover-Funktion, sodass der Tooltip nun echte astronomische Daten (Magnitude, Entfernung, Spektralklasse) anzeigt, statt nur Platzhalter-Zufallswerte. Dabei muss sichergestellt werden, dass die Sternendaten korrekt aus dem Katalog-Datenmodell ausgelesen werden, ohne die Performance des Raycasters zu beeinträchtigen.
+
+Die `aufMausBewegung`-Funktion in `index.html` wurde angepasst, um nun die echten Daten (Magnitude, Entfernung, Spektralklasse) basierend auf den verknüpften Sternbild-Informationen anzuzeigen; eine Fehlerbehandlung für fehlende Daten wurde hinzugefügt. FRAGE: Wie kann ich die Sterne (InstancedMesh) kleiner und präziser rendern, um die "Klumpenbildung" bei hoher Sterndichte im 3D-Raum zu vermeiden
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
