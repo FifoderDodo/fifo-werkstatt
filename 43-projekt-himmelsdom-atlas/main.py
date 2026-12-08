@@ -90,8 +90,11 @@ def baue_info_karte(sternbild, zentrum):
 
 
 def main():
+    """Startet die komplette Vorschau ohne Eingabe und zeigt alle Info-Karten."""
     print("=== Himmelsdom-Atlas: Raycasting-Vorschau ===")
-    klicks = [(2.1, 3.1), (-3.0, 5.2), (0.0, 0.0)]
+    klicks = [(2.1, 3.1), (-3.0, 5.2), (6.9, -1.9), (0.0, 0.0)]
+    kamera = (0.0, 0.0)
+    gezeigte_karten = []
 
     for klick_x, klick_y in klicks:
         sternbild = finde_sternbild_per_klick(klick_x, klick_y, STERNBILDER)
@@ -99,12 +102,20 @@ def main():
             print(f"Klick ({klick_x}, {klick_y}) -> Treffer: {sternbild['name']}")
             zentrum = berechne_zentrum(sternbild)
             print(f"  Zentrum: ({zentrum[0]:.2f}, {zentrum[1]:.2f})")
-            schwenk = animiere_schwenk((0.0, 0.0), zentrum)
+            schwenk = animiere_schwenk(kamera, zentrum)
             schwenk_text = " -> ".join(f"({x:.2f}, {y:.2f})" for x, y in schwenk)
             print(f"  Schwenk: {schwenk_text}")
             print(baue_info_karte(sternbild, zentrum))
+            kamera = zentrum
+            gezeigte_karten.append(sternbild["name"])
         else:
             print(f"Klick ({klick_x}, {klick_y}) -> Kein Sternbild in Reichweite.")
+
+    treffer_anzahl = len(gezeigte_karten)
+    karten_text = ", ".join(gezeigte_karten) if gezeigte_karten else "keine"
+    print("\n=== Abschlussbericht ===")
+    print(f"Demo-Klicks: {len(klicks)} | Treffer: {treffer_anzahl} | Ohne Treffer: {len(klicks) - treffer_anzahl}")
+    print(f"Gezeigte Info-Karten: {karten_text}")
 
 
 if __name__ == "__main__":
