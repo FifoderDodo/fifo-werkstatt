@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Glitzernde Polar-Nacht](2026-12-08T09-47-04.mid) ([Noten](2026-12-08T09-47-04.json)) | 2026-12-08 | 34 s | 112 bpm | klavier, floete, bass, glocken |
 | [Frostiger Morgen-Optimismus](2026-12-08T08-54-47.mid) ([Noten](2026-12-08T08-54-47.json)) | 2026-12-08 | 18 s | 104 bpm | klavier, bass, glocken, trommel |
 | [Frostiger Morgen-Optimismus](2026-12-08T08-47-27.mid) ([Noten](2026-12-08T08-47-27.json)) | 2026-12-08 | 19 s | 100 bpm | klavier, bass, glocken, trommel |
 | [Frostiger Dodo-Walzer](2026-12-07T21-27-53.mid) ([Noten](2026-12-07T21-27-53.json)) | 2026-12-07 | 10 s | 92 bpm | klavier, bass, glocken, trommel, harfe |
