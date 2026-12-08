@@ -10,6 +10,8 @@
 - [x] Animiertes „Einblenden“ der Sterne beim Laden
 - [x] Benutzeroberfläche mit Titel und Bedienhinweis verfeinern (Polishing)
 
+**Das Projekt ist fertig! Alle Sterne funkeln wie geplant.**
+
 ## Bauplan
 sterne.js: getSternbild(name) -> { name, sterne: [{ name, x, y, z, mag, farbe }] }, gerufen von sternbild.js
 sternbild.js: erzeugeSternbild(szene, daten) -> Group, gerufen von index.html
