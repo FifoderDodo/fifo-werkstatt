@@ -13,8 +13,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M7: Hintergrund-Reparatur: Übergroße weiße Nebel-Blobs aus der Atmosphäre gedämpft bzw. durch feinen blauen Sternenstaub ersetzt, damit Sterne und Sternbilder klar sichtbar sind.
 - [x] M8: Organische Himmelsregionen & Linien-Wachstum: Alle 54 Sternbilder in mindestens 12 räumliche Himmelssektoren gruppieren und ihre Verbindungslinien beim Fokussieren animiert wachsen lassen.
 - [x] M9: Sternen-Reise-Modus (Auto-Tour): Eine umschaltbare geführte Rundreise durch mindestens 5 ausgewählte Sternbilder mit sanften Kamera-Übergängen und Info-Karten.
-- [ ] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
+- [x] M10: Himmels-Kompass & Orientierungs-HUD: Ein leichtes Orientierungs-Overlay mit Himmelsrichtungen, das sich live mit der Kamerablickrichtung mitdreht.
 - [ ] M11: Entdecker-Archiv: Markierung bereits besuchter Sternbilder im Katalog mit Fortschrittszähler (z. B. 3/54) und Reset-Knopf.
 
 ## Nächstes Mal
-- Die Anbindung der Auto-Tour über `sternenReise.js` an `starteKameraAnimation` hat gut funktioniert, sodass Übergänge, Linien-Wachstum und Info-Karten direkt zusammenspielen. Beim nächsten Meilenstein (M10: Himmels-Kompass & Orientierungs-HUD) achte ich darauf, das Kompass-Overlay so zu platzieren, dass es weder den Katalog noch den Reise-Schalter verdeckt.
+- Das Kompass-HUD (`himmelsKompass.js`) sitzt mittig am oberen Rand (`pointer-events: none`) und dreht sich über `kamera.getWorldDirection()` flüssig mit, ohne Katalog oder Sternen-Reise zu verdecken. Beim letzten Meilenstein (M11: Entdecker-Archiv) binde ich den Besuchsstatus direkt an `markiereKatalogEintrag` und speichere die Entdeckungen sauber in einer Menge (`Set`), damit der Zähler und der Reset-Knopf sofort reagieren.
