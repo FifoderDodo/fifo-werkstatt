@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 6 von etwa 5 |
+| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 7 von etwa 5 |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
 | [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 19 von etwa 9999 |
 | [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | fertig |
