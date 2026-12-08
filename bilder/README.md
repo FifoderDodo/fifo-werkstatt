@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Großer Wagen im Buntstift-Regen
+2026-12-08
+
+![Großer Wagen im Buntstift-Regen](20261208-195330.svg)
+
 ### Frost-Fifo unter Cassiopeia
 2026-12-08
 
