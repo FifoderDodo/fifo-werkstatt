@@ -309,3 +309,12 @@ Politur-Meilenstein vor M17 in PLAN.md eingetragen und umgesetzt: Radial-Falloff
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 35 (09.12.2026 00:09, von Fifos KI)
+Vorher verstanden: Für Meilenstein M17 soll die Lichtintensität der Sternencluster über ein eigenes `aIntensitaet`-Attribut differenziert, der Sternkern für schärfere Punkte und Bloom-Vorbereitung verfeinert sowie additives Blending für Cluster-Glow, Linien und Sternenstaub aktiviert werden; schiefgehen kann dabei, dass überlappende additive Ebenen zu hell ausbrennen oder die Sternbild-Zentren bei der Zeit-Rotation 
+
+Cluster-spezifische Sternintensität (`aIntensitaet`), schärferer Sternkern mit `uBloomSchwelle`-Uniform sowie sanftes additives Galaxien-Leuchten (`verfeinereClusterLeuchten`) in `atmosphaere.js` umgesetzt, additives Blending in `nebelKorrektur.js` und `himmel.js` ergänzt, in `index.html` eingebunden und M17 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
