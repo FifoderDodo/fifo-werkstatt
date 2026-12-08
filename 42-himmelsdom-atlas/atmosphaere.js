@@ -37,6 +37,8 @@ export function aktiviereSternFunkeln(sternMesh) {
       attribute float aTempo;
       varying vec3 vFarbe;
       varying float vFunkeln;
+      varying vec3 vViewNormal;
+      varying vec3 vViewDir;
 
       void main() {
         #ifdef USE_INSTANCING_COLOR
@@ -51,26 +53,37 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         vec3 lokal = position * (0.85 + 0.3 * vFunkeln);
         vec4 mvPosition = vec4(lokal, 1.0);
+        vec3 instNormal = normal;
 
         #ifdef USE_INSTANCING
           mvPosition = instanceMatrix * mvPosition;
+          instNormal = mat3(instanceMatrix) * instNormal;
         #endif
 
         mvPosition = modelViewMatrix * mvPosition;
+        vViewNormal = normalize(normalMatrix * instNormal);
+        vViewDir = normalize(-mvPosition.xyz);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
     fragmentShader: `
       varying vec3 vFarbe;
       varying float vFunkeln;
+      varying vec3 vViewNormal;
+      varying vec3 vViewDir;
 
       void main() {
-        vec3 leuchten = vFarbe * (0.82 + 0.65 * vFunkeln);
-        float alpha = clamp(0.65 + 0.35 * vFunkeln, 0.0, 1.0);
+        float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
+        float kern = pow(d, 5.0);
+        float halo = pow(d, 2.0) * 0.42;
+        vec3 leuchten = vFarbe * (kern * (1.05 + 0.55 * vFunkeln) + halo * vFunkeln);
+        float alpha = clamp(kern + halo, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
     `,
-    transparent: true
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
 
   if (sternMesh.material) {
