@@ -27,6 +27,11 @@ export function erzeugeSternbild(szene, name = "orion") {
   });
 
   group.userData = { name: daten.name, verbindungen: daten.verbindungen };
+  
+  // Linien und Animationen triggern
+  verbindeSterne(group, daten.verbindungen);
+  animiereEinblenden(group);
+  
   szene.add(group);
   return group;
 }
@@ -66,9 +71,32 @@ export function zeigeTooltip(stern, position) {
   document.body.style.cursor = "pointer";
 }
 
-// Platzhalter: Verbindungslinien zwischen Hauptsternen
+// Erzeugt Liniensegmente zwischen den Sternen basierend auf den Verbindungsdaten
 export function verbindeSterne(group, verbindungen) {
-  console.log("kommt noch: verbindeSterne mit", verbindungen?.length, "Verbindungen");
+  if (!verbindungen || verbindungen.length === 0) return;
+
+  // Wir nehmen nur die Meshes (Sterne), um die korrekten Indizes zu erwischen
+  const sterne = group.children.filter((c) => c.isMesh);
+  const punkte = [];
+
+  verbindungen.forEach(([i, j]) => {
+    if (sterne[i] && sterne[j]) {
+      punkte.push(sterne[i].position.clone());
+      punkte.push(sterne[j].position.clone());
+    }
+  });
+
+  const geometrie = new THREE.BufferGeometry().setFromPoints(punkte);
+  const material = new THREE.LineBasicMaterial({
+    color: 0x88aaff,
+    transparent: true,
+    opacity: 0.35,
+    blending: THREE.AdditiveBlending,
+  });
+
+  const linien = new THREE.LineSegments(geometrie, material);
+  linien.name = "konstellation-linien";
+  group.add(linien);
 }
 
 // Platzhalter: Animiertes Einblenden
