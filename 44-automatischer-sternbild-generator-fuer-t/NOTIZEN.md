@@ -17,3 +17,12 @@ In index.html habe ich html/body und canvas auf Vollbild mit Nachthimmel-Hinterg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (08.12.2026 07:26, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die Funktion zeigeTooltip in sternbild.js und verbindet sie in index.html mit einem pointermove-Event und einem Three.js-Raycaster, damit beim Überfahren eines Sterns mit der Maus dessen Name als Tooltip erscheint. Dabei kann schiefgehen, dass die Mauskoordinaten bei falscher Umrechnung nicht zum Canvas passen, der Tooltip beim Wegfahren der Maus sichtbar bleibt oder d
+
+In sternbild.js wurde zeigeTooltip(stern, position) mit einem HTML-Overlay implementiert und in index.html per Raycaster an pointermove angebunden. Punkt 3 in PLAN.md wurde abgehakt und der Bauplan-Eintrag aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
