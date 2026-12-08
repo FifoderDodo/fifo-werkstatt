@@ -67,7 +67,26 @@ def animiere_schwenk(start, ziel, schritte=5):
 
 
 def baue_info_karte(sternbild, zentrum):
-    print("kommt noch: baue_info_karte")
+    """Formatiert eine sauber eingerahmte Info-Karte fuer ein Sternbild."""
+    if not sternbild:
+        return "+------------------+\n| Kein Sternbild   |\n+------------------+"
+
+    name = sternbild.get("name", "Unbekannt")
+    sterne = sternbild.get("sterne", [])
+    beschreibung = sternbild.get("beschreibung", "")
+    zx, zy = zentrum if zentrum else (0.0, 0.0)
+
+    sterne_text = ", ".join(f"({x:.1f}, {y:.1f})" for x, y in sterne) or "keine"
+    zeilen = [
+        f"Sternbild: {name}",
+        f"Zentrum:   ({zx:.2f}, {zy:.2f})",
+        f"Sterne ({len(sterne)}): {sterne_text}",
+        f"Info:      {beschreibung}",
+    ]
+    breite = max(len(z) for z in zeilen)
+    rahmen = "+" + "-" * (breite + 2) + "+"
+    innen = [f"| {z.ljust(breite)} |" for z in zeilen]
+    return "\n".join([rahmen, *innen, rahmen])
 
 
 def main():
@@ -83,7 +102,7 @@ def main():
             schwenk = animiere_schwenk((0.0, 0.0), zentrum)
             schwenk_text = " -> ".join(f"({x:.2f}, {y:.2f})" for x, y in schwenk)
             print(f"  Schwenk: {schwenk_text}")
-            baue_info_karte(sternbild, zentrum)
+            print(baue_info_karte(sternbild, zentrum))
         else:
             print(f"Klick ({klick_x}, {klick_y}) -> Kein Sternbild in Reichweite.")
 
