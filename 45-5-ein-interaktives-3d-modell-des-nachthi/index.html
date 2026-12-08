@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fifos Nachthimmel</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #050816; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import { buehne, steuerung, boden } from "./buehne.js";
+    import { baueNachthimmel, baueSternbild, aktualisiereHimmel } from "./himmel.js";
+
+    const { szene, kamera, renderer, los } = buehne(0x050816);
+    kamera.position.set(0, 2.5, 11);
+    steuerung(kamera, renderer, new THREE.Vector3(0, 2.5, 0));
+
+    // Dunkler Nachtboden als ruhiger Horizont
+    boden(szene, 40, 0x0b1326);
+
+    // Nachthimmel aufbauen
+    const himmelGruppe = baueNachthimmel(szene);
+
+    // Platzhalter für die Sternbild-Auswahl und den Mythos
+    function waehleSternbild(schluessel) {
+      console.log("kommt noch: waehleSternbild", schluessel);
+      baueSternbild(szene, schluessel);
+      zeigeMythos(schluessel);
+    }
+
+    function zeigeMythos(schluessel) {
+      console.log("kommt noch: zeigeMythos", schluessel);
+    }
+
+    waehleSternbild("dodo");
+
+    los((zeit) => {
+      aktualisiereHimmel(himmelGruppe, zeit);
+    });
+  </script>
+</body>
+</html>
