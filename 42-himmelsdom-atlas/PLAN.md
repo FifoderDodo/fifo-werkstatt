@@ -21,4 +21,4 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [ ] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M12 abgeschlossen: localStorage-Persistenz für `_besucht` (Set) und `_notizen` (Map) in `katalogUI.js` implementiert – Laden beim Start, Speichern bei jeder Änderung, Reset löscht beide Stores. Die Info-Karte in `infokarte.js` hatte bereits die Textarea und nutzt `gibNotiz`/`setzeNotiz`. Nächster Fokus: M13 (Zeit-Simulation) – Datum/Uhrzeit einstellbar, Sternhimmel dreht sich entsprechend, UI-Slider für Zeitreise.
+- M12 abgeschlossen: localStorage-Persistenz für `_besucht` (Set) und `_notizen` (Map) in `katalogUI.js` implementiert – Laden beim Start, Speichern bei jeder Änderung, Reset löscht beide Stores. Die Info-Karte in `infokarte.js` hatte bereits die Textarea und nutzt `gibNotiz`/`setzeNotiz`. **M13 (Zeit-Simulation) in Arbeit** – Datum/Uhrzeit einstellbar, Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang), UI-Slider für Zeitreise.
