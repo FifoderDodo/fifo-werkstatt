@@ -51,3 +51,7 @@
 ## Version 13 – 08.12.2026
 - Meilenstein: Politur: Riesige Nebel-Blobs entfernt, feine Sternenstaub-Partikel genutzt, Tone-Mapping & UI-Overlay optimiert.
 - Überflüssige weiße Nebel-Blobs wurden gelöscht und durch feine, dezente Sternenstaub-Punkte ersetzt. Hintergrund, Tone-Mapping-Exposure und Hint-Design wurden visuell aufgewertet. Den Fehler gleich repariert.
+
+## Version 14 – 08.12.2026
+- Meilenstein: M13: Zeit-Simulation: Datum & Uhrzeit einstellbar; Sternhimmel dreht sich entsprechend (Jahreszeiten, Sternauf-/untergang); UI-Slider für Zeitreise.
+- `himmel.js` wurde um `rotiereHimmelNachZeit` erweitert, und `index.html` enthält nun ein `input[type=range]`-Element, das den Rotationswinkel des Himmels basierend auf dem gewählten Datum/Uhrzeit steuert. Die Zeit-Simulation ist aktiv und der Himmel dreht sich nun dynamisch. Den Fehler gleich repariert.
