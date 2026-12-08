@@ -8,11 +8,12 @@
 - [x] Mehrere Sternbilder auswählbar (Dropdown oder Tasten)
 - [x] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
 - [x] Animiertes „Einblenden“ der Sterne beim Laden
+- [x] Benutzeroberfläche mit Titel und Bedienhinweis verfeinern (Polishing)
 
 ## Bauplan
 sterne.js: getSternbild(name) -> { name, sterne: [{ name, x, y, z, mag, farbe }] }, gerufen von sternbild.js
 sternbild.js: erzeugeSternbild(szene, daten) -> Group, gerufen von index.html
 sternbild.js: zeigeTooltip(stern, position) -> void, gerufen von Event-Handler (index.html)
-sternbild.js: verbindeSterne(group, verbindungen) -> void, gerufen von index.html (kommt noch)
-sternbild.js: animiereEinblenden(group) -> void, gerufen von index.html (kommt noch)
+sternbild.js: verbindeSterne(group, verbindungen) -> void, gerufen von sternbild.js
+sternbild.js: animiereEinblenden(group) -> void, gerufen von sternbild.js
 index.html: Einstieg, lädt buehne, steuerung, sterne, sternbild, startet Szene
