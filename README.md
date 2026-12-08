@@ -7,9 +7,11 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 1 von etwa 9999 |
+| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 4 von etwa 5 |
+| [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
+| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 19 von etwa 9999 |
 | [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | fertig |
-| ["Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
+| [Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
 | [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | fertig |
@@ -18,7 +20,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
 | [Mein Sternbild](33-mein-sternbild/) | 3D-Szene | fertig |
 | [Bilder|Tierdoku-Tagebuch](32-bilder-tierdoku-tagebuch/) | Schreibprojekt | fertig |
-| [Tierdoku-Tagebuch](31-tierdoku-tagebuch/) | Bildserie | in Arbeit, Teil 3 von etwa 12 |
+| [Tierdoku-Tagebuch](31-tierdoku-tagebuch/) | Bildserie | in Arbeit, Teil 4 von etwa 12 |
 | [Kakerlaken-Vertreiber](30-kakerlaken-vertreiber/) | Programm | fertig |
 | [Oel-Abwehr-Simulation](29-oel-abwehr-simulation/) | Spiel | fertig |
 | [Kakerlaken-Matrix](28-kakerlaken-matrix/) | Programm | fertig |
