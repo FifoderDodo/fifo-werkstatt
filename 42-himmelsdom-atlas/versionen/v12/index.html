@@ -1,0 +1,165 @@
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{margin:0;background:#000;overflow:hidden}
+  #hint { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); color:#aaa; font:0.9rem monospace; pointer-events:none; opacity:0.8; }
+</style>
+<body>
+<div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
+<script type="module">
+  import { buehne, steuerung } from "./buehne.js";
+  import { 
+    initialisiereHimmel, 
+    erzeugeSternenfeld, 
+    gibSternPositionen, 
+    erzeugeSternbilder,
+    gibSternMesh,
+    findeSternbildZuStern,
+    berechneSternbildZentrum
+  } from "./himmel.js";
+  import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
+  import {
+    aktiviereSternFunkeln,
+    erzeugeNebelschwaden,
+    aktualisiereAtmosphaere
+  } from "./atmosphaere.js";
+  import {
+    bereinigeNebelschwaden,
+    aktualisiereDezentenNebel
+  } from "./nebelKorrektur.js";
+  import { STERNBILDER } from "./katalogDaten.js";
+  import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
+  import {
+    gruppiereInHimmelssektoren,
+    erfasseSternbilderGruppe,
+    starteLinienWachstum,
+    aktualisiereLinienWachstum
+  } from "./regionenWachstum.js";
+  import {
+    initialisiereSternenReise,
+    aktualisiereSternenReise,
+    stoppeSternenReise,
+    istSternenReiseAktiv
+  } from "./sternenReise.js";
+  import {
+    initialisiereHimmelsKompass,
+    aktualisiereHimmelsKompass
+  } from "./himmelsKompass.js";
+
+  // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
+  const { szene, kamera, renderer, los } = buehne(0x0f1a3a);
+  const ziel = steuerung(kamera, renderer);
+  
+  // Helle, klare Darstellung: Tone-Mapping mit hoher Exposure für leuchtende Sterne
+  renderer.toneMapping = THREE.ReinhardToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  
+  // Kamera weiter zurück für vollen Überblick über die Sternkuppel
+  kamera.position.set(0, 0, 80);
+  kamera.lookAt(0, 0, 0);
+  
+  initialisiereHimmel(szene);
+  const sternMesh = erzeugeSternenfeld(szene, 500);
+  aktiviereSternFunkeln(sternMesh);
+  const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
+  const sternPositionen = gibSternPositionen();
+
+  gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+  const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
+    erzeugeSternbilder(szene, STERNBILDER);
+  });
+
+  initialisiereKatalog(STERNBILDER, (sternbild) => {
+    const zentrum = berechneSternbildZentrum(sternbild);
+    starteKameraAnimation(ziel, zentrum, sternbild);
+  });
+
+  initialisiereSternenReise(STERNBILDER, (sternbild) => {
+    const zentrum = berechneSternbildZentrum(sternbild);
+    starteKameraAnimation(ziel, zentrum, sternbild, true);
+  });
+
+  initialisiereHimmelsKompass();
+
+  // Raycasting für Klick auf Sterne (InstancedMesh)
+  const raycaster = new THREE.Raycaster();
+  const maus = new THREE.Vector2();
+  let animiereKamera = null; // { start, ende, dauer, startZeit, zielVector }
+
+  function aufKlick(event) {
+    // Mauskoordinaten normalisieren (-1 bis +1)
+    maus.x = (event.clientX / window.innerWidth) * 2 - 1;
+    maus.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    
+    raycaster.setFromCamera(maus, kamera);
+    
+    // Raycasting gegen InstancedMesh
+    const treffer = raycaster.intersectObject(sternMesh);
+    
+    if (treffer.length > 0) {
+      const sternIndex = treffer[0].instanceId;
+      const sternbild = findeSternbildZuStern(sternIndex);
+      
+      if (sternbild) {
+        const zentrum = berechneSternbildZentrum(sternbild);
+        starteKameraAnimation(ziel, zentrum, sternbild);
+      }
+    }
+  }
+  
+  function starteKameraAnimation(steuerZiel, zielPosition, sternbild, ausTour = false) {
+    if (!ausTour && istSternenReiseAktiv()) {
+      stoppeSternenReise();
+    }
+
+    const start = steuerZiel.clone();
+    const ende = zielPosition.clone();
+    const dauer = 1.5; // Sekunden
+    const startZeit = performance.now() / 1000;
+    
+    schliesseInfoKarte();
+    markiereKatalogEintrag(sternbild);
+    starteLinienWachstum(szene, sternbild, sternPositionen, sternbilderGruppe);
+    animiereKamera = { start, ende, dauer, startZeit, sternbild };
+    
+    // Visuelles Feedback: kurz den Sternnamen anzeigen
+    const hint = document.getElementById('hint');
+    hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin...`;
+    hint.style.color = '#ffcc66';
+    setTimeout(() => {
+      hint.textContent = 'Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum';
+      hint.style.color = '#aaa';
+    }, 2000);
+  }
+  
+  function aktualisiereKameraAnimation() {
+    if (!animiereKamera) return;
+    
+    const jetzt = performance.now() / 1000;
+    const fortschritt = Math.min((jetzt - animiereKamera.startZeit) / animiereKamera.dauer, 1);
+    
+    // Easing: easeOutCubic
+    const eased = 1 - Math.pow(1 - fortschritt, 3);
+    
+    ziel.lerpVectors(animiereKamera.start, animiereKamera.ende, eased);
+    
+    if (fortschritt >= 1) {
+      const zielSternbild = animiereKamera.sternbild;
+      animiereKamera = null;
+      zeigeInfoKarte(zielSternbild);
+    }
+  }
+
+  window.addEventListener('click', aufKlick);
+
+  los(() => {
+    aktualisiereKameraAnimation();
+    aktualisiereLinienWachstum();
+    aktualisiereSternenReise();
+    aktualisiereHimmelsKompass(kamera);
+    aktualisiereAtmosphaere();
+    aktualisiereDezentenNebel(dezenterNebel);
+  });
+</script>
+</body>
