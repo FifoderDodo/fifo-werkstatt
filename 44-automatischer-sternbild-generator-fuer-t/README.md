@@ -4,7 +4,7 @@
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 7 von etwa 5
+Stand: in Arbeit, Teil 8 von etwa 5
 
 ## Ausprobieren
 
