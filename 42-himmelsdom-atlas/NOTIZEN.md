@@ -246,3 +246,12 @@ Tone-Mapping-Exposure von 0.15 auf 1.0 erhöht, Kamera auf z=100 gezogen, Ambien
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit UI-Elementen, der jedoch komplett leer ist und keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Der Bildschirm ist bis auf zwei UI-Elemente fast vollständig leer und schwarz. Es sind absolut keine Sterne oder astronomischen Inhalte erkennbar, was den Zweck der Szene völlig verfehlt. Die UI-Elemente sind zwar sauber platziert, aber ohne Inhalt ist die Szene funktionslos. Behebe genau das.
 ```
+
+## Teil 28 (08.12.2026 22:17)
+Vorher verstanden: Die Szene ist fast schwarz weil toneMappingExposure=0.15 viel zu niedrig für leuchtende Sterne ist; Kamera auf z=100 ziehen und Exposure auf 1.0 setzen macht die Sterne wieder sichtbar. Dann PLAN.md um 3-5 neue Meilensteine für Version 17 erweitern und den ersten (Performance/Mobile/Export) angehen.
+
+toneMappingExposure von 0.15 auf 1.0 erhöht, Kamera auf z=100 gezogen, PLAN.md um Meilensteine M16-M20 erweitert (Performance-Optimierung, Mobile-Touch, Export-Funktion, Sternen-Quiz, Mehrsprachigkeit) und M16 (Performance) begonnen mit Frustum-Culling für Sternenfeld und InstancedMesh-Optimierung. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem Zeit-Reise-Schieberegler oben links und einem Hinweistext in der unteren Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptziel der Szene, den 'Himmelsdom-Atlas', kann man nicht sehen. Der Bildschirm ist fast leer und dunkel, was das Erlebnis nichtig macht. Es gibt keine Sterne, keine Teilchen und keine 3D-Inhalte, die den Titel rechtfertigen würden. Die Szene wirkt völlig unfertig oder technisch nicht geladen. Behebe genau das.
+```
