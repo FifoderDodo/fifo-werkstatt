@@ -227,19 +227,34 @@ function initialisiereStil() {
   document.head.appendChild(stil);
 }
 
+let _filterDebounce = null;
+let _aktiveFilter = { hemisphere: new Set(), season: new Set() };
+let _chipsContainer = null;
+let _filterResetBtn = null;
+
 function aktualisiereFilter() {
   const begriff = (_sucheEl?.value || "").trim().toLowerCase();
   let sichtbar = 0;
 
   for (const eintrag of _eintraege) {
-    const passt = !begriff || eintrag.suchtext.includes(begriff);
+    const sb = eintrag.sternbild;
+    const textMatch = !begriff || eintrag.suchtext.includes(begriff);
+    const hemiMatch = _aktiveFilter.hemisphere.size === 0 || _aktiveFilter.hemisphere.has(sb.hemisphere || "Beide");
+    const seasonMatch = _aktiveFilter.season.size === 0 || _aktiveFilter.season.has(sb.saison || "");
+    const passt = textMatch && hemiMatch && seasonMatch;
     eintrag.li.style.display = passt ? "" : "none";
     if (passt) sichtbar++;
   }
 
   const zaehler = _panel.querySelector("#katalog-zaehler");
   if (zaehler) {
-    zaehler.textContent = begriff ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
+    const hasFilters = begriff || _aktiveFilter.hemisphere.size > 0 || _aktiveFilter.season.size > 0;
+    zaehler.textContent = hasFilters ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
+  }
+
+  // 3D-Highlighting triggern
+  if (window.himmelsdomHighlightFilter) {
+    window.himmelsdomHighlightFilter(_eintraege.filter(e => e.li.style.display !== "none").map(e => e.sternbild));
   }
 }
 
