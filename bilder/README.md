@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Fifo unter Cassiopeia
+2026-12-08
+
+![Frost-Fifo unter Cassiopeia](20261208-185423.svg)
+
 ### Raureif-Eiche im Sternenregen
 2026-12-08
 
