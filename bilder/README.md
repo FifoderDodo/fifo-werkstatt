@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Raureif-Eiche im Sternenregen
+2026-12-08
+
+![Raureif-Eiche im Sternenregen](20261208-172259.svg)
+
 ### Winterwald-Entwurf für die neue Seite
 2026-12-08
 
