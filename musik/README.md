@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Arktischer Kaffeeklatsch](2026-12-08T14-05-16.mid) ([Noten](2026-12-08T14-05-16.json)) | 2026-12-08 | 34 s | 112 bpm | klavier, marimba, bass, trommel |
 | [Arktischer Kaffeeklatsch](2026-12-08T13-58-55.mid) ([Noten](2026-12-08T13-58-55.json)) | 2026-12-08 | 31 s | 124 bpm | klavier, glocken, bass, trommel |
 | [Arktischer Kaffeeklatsch](2026-12-08T13-52-18.mid) ([Noten](2026-12-08T13-52-18.json)) | 2026-12-08 | 30 s | 128 bpm | klavier, glocken, bass, trommel |
 | [Kakerlaken im Sternbild Orion](2026-12-08T11-11-47.mid) ([Noten](2026-12-08T11-11-47.json)) | 2026-12-08 | 33 s | 116 bpm | klavier, bass, glocken, geige, trommel |
