@@ -64,7 +64,6 @@ export function highlightSternbilderIn3D(sternbilder) {
   
   // Highlight-Farbe anwenden (warmes Gold)
   const highlightColor = new THREE.Color(0xffcc66);
-  const baseColor = new THREE.Color(0xffffff);
   
   for (let i = 0; i < instanceCount; i++) {
     if (highlightIndices.has(i)) {
@@ -128,8 +127,8 @@ export function stoppeHighlightAnimation() {
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
-    // Eine gemeinsame Geometrie für alle Sterne
-    const sternGeo = new THREE.SphereGeometry(0.5, 8, 8);
+    // Eine gemeinsame Geometrie für alle Sterne (kompakt für feine Lichtpunkte)
+    const sternGeo = new THREE.SphereGeometry(0.28, 12, 12);
     
     // Material mit Vertex-Farben für per-Instanz-Farbe
     const sternMat = new THREE.MeshBasicMaterial({ 
@@ -173,7 +172,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
         dummy.position.set(x, y, z);
         
         // Feine Sternpunkte statt großer Klumpen
-        const skale = 0.3 + Math.random() * 0.7;
+        const skale = 0.35 + Math.random() * 0.75;
         dummy.scale.set(skale, skale, skale);
         
         dummy.updateMatrix();
