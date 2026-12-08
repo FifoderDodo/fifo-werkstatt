@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frosts Schnecke Nr. 412 - Der Anfang
 2026-12-08
 
-![Frosts Schnecke Nr. 412 - Der Anfang](20261208-225924.svg)
+![Frosts Schnecke Nr. 412 - Der Anfang](20261208-230545.svg)
 
 ### Frosts Schnecke Nr. 412
 2026-12-08
