@@ -2,8 +2,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-  body{margin:0;background:#000;overflow:hidden}
-  #hint { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); color:#aaa; font:0.9rem monospace; pointer-events:none; opacity:0.8; }
+  body{margin:0;background:#050a14;overflow:hidden}
+  #hint { position:fixed; bottom:0.8rem; left:50%; transform:translateX(-50%); color:#a0b2d6; font:0.8rem monospace; pointer-events:none; opacity:0.85; background:rgba(10,16,32,0.75); padding:5px 14px; border-radius:12px; border:1px solid rgba(120,160,255,0.15); backdrop-filter:blur(4px); }
 </style>
 <body>
 <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
@@ -47,13 +47,13 @@
     aktualisiereHimmelsKompass
   } from "./himmelsKompass.js";
 
-  // Fifos Himmelsdom - M8: Himmelsregionen & Linien-Wachstum
-  const { szene, kamera, renderer, los } = buehne(0x1a2a4a);
+  // Fifos Himmelsdom - Politur: Feiner Sternenstaub & ausgewogene Belichtung
+  const { szene, kamera, renderer, los } = buehne(0x0a1024);
   const ziel = steuerung(kamera, renderer);
   
-  // Helle, klare Darstellung: Tone-Mapping mit hoher Exposure für leuchtende Sterne
+  // Klarer, dunkler Nachthimmel mit minimaler Belichtung gegen Überstrahlung
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 0.05;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
   kamera.position.set(0, 0, 80);
