@@ -147,3 +147,12 @@ katalogUI.js um localStorage-Laden/-Speichern für _besucht und _notizen erweite
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 17 (08.12.2026 05:15, von Fifos KI)
+Vorher verstanden: Implementiere M13 Zeit-Simulation mit einstellbarem Datum/Uhrzeit, Sternhimmel dreht sich täglich (Siderischer Tag) und jahreszeitlich (Ekliptik-Neigung), UI-Slider für Zeitreise; Risiko: Koordinatensystem der Sterne muss zur Rotation passen, Performance bei 500 Instanzen.
+
+Neues Modul zeitSimulation.js für Zeitstate & Himmelsrotation erstellt, in index.html UI-Slider (Datum, Uhrzeit, Geschwindigkeit) eingebaut, Sternenfeld-Gruppe wird per Zeitstate rotiert (täglich um Y, jahreszeitlich geneigt). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
