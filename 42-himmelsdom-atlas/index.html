@@ -7,13 +7,18 @@
 </style>
 <body>
 <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
+<div id="zeitKontrolle" style="position:fixed; top:1rem; left:1rem; z-index:10; background:rgba(10,16,32,0.7); padding:10px; border-radius:8px; border:1px solid #304060;">
+  <label style="color:#a0b2d6; font:0.7rem monospace; display:block; margin-bottom:5px;">Zeit-Reise</label>
+  <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:150px;">
+</div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
-  import { 
+  import {
     initialisiereHimmel, 
     erzeugeSternenfeld, 
     gibSternPositionen, 
     erzeugeSternbilder,
+    rotiereHimmel,
     gibSternMesh,
     findeSternbildZuStern,
     berechneSternbildZentrum
@@ -68,6 +73,12 @@
   gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
   const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
     erzeugeSternbilder(szene, STERNBILDER);
+  });
+  
+  const zeitSlider = document.getElementById('zeitSlider');
+  zeitSlider.addEventListener('input', (e) => {
+    rotiereHimmel(sternbilderGruppe, parseFloat(e.target.value));
+    rotiereHimmel(sternMesh, parseFloat(e.target.value));
   });
 
   initialisiereKatalog(STERNBILDER, (sternbild) => {
