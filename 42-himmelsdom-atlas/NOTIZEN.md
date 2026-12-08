@@ -237,3 +237,12 @@ Die Sternen-Shader wurden auf eine subtilere Wiedergabe angepasst und das UI-Sty
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem UI-Element für eine Zeit-Reise links oben und einem Hinweis-Text unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Bild ist leer und zeigt keinerlei 3D-Inhalte oder Sterne, obwohl der Titel eine 3D-Szene eines Himmelsdoms verspricht. Die Darstellung ist völlig inhaltsleer und nicht nutzbar. Behebe genau das.
 ```
+
+## Teil 27 (08.12.2026 21:08)
+Vorher verstanden: Der Bildschirm ist fast schwarz weil Tone-Mapping-Exposure (0.15) viel zu niedrig ist für leuchtende Sterne – ich hebe es auf ~1.0 an, stelle die Kamera etwas weiter zurück (z=100) für besseren Überblick, erhöhe das Umgebungslicht leicht und baue einen dezenten UI-Hinweis für den Zeit-Slider ein, damit der schwarze Bildschirm verschwindet und die Stern-Shader durchscheinen.
+
+Tone-Mapping-Exposure von 0.15 auf 1.0 erhöht, Kamera auf z=100 gezogen, AmbientLight auf 0.35 angehoben, Zeit-Slider bekommt Tooltip-Label und einen dezenten Glow-Rahmen damit er als Bedienelement erkennbar ist. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit UI-Elementen, der jedoch komplett leer ist und keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Der Bildschirm ist bis auf zwei UI-Elemente fast vollständig leer und schwarz. Es sind absolut keine Sterne oder astronomischen Inhalte erkennbar, was den Zweck der Szene völlig verfehlt. Die UI-Elemente sind zwar sauber platziert, aber ohne Inhalt ist die Szene funktionslos. Behebe genau das.
+```
