@@ -210,3 +210,12 @@ Die `aufMausBewegung`-Funktion in `index.html` wurde angepasst, um nun die echte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (08.12.2026 20:18)
+Vorher verstanden: Ich implementiere M15 (Erweiterte Suche & Filter) mit Suchfeldern für Name/Latein, Filter-Chips für Hemisphäre/Jahreszeit und 3D-Highlighting der Treffer; Risiko: fehlende Hemisphäre/Jahreszeit-Daten im Katalog und Performanz beim 3D-Highlighting vieler Sterne.
+
+Erweitere katalogDaten.js um Hemisphäre/Jahreszeit-Metadaten, baue Filter-Chip-UI in katalogUI.js mit Mehrfachauswahl, füge 3D-Highlighting in himmel.js hinzu (Sterne der gefilterten Sternbilder pulsieren/leuchten). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
