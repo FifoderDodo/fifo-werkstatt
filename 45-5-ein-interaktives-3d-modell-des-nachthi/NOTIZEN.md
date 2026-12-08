@@ -8,3 +8,12 @@ PLAN.md mit 4-Schritte-Bauplan angelegt, baueNachthimmel mit 500 verteilten Ster
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 2 (09.12.2026 00:41, von Fifos KI)
+Vorher verstanden: Implementiere die Funktion `baueSternbild` in himmel.js, um das Sternbild "Der große Dodo" aus leuchtenden Sternpunkten und Verbindungslinien zu zeichnen, sodass die Figur eines Dodos am Nachthimmel erkennbar wird. Dabei muss die Funktion eine THREE.Group zurückgeben, die in die Szene eingefügt wird, und die Platzhalter-Funktion in index.html soll weiterhin funktionieren.
+
+Die Funktion `baueSternbild` in himmel.js wurde durch eine echte Implementierung ersetzt, die 9 Sterne in Form eines Dodos platziert und diese mit leuchtenden Linien verbindet. Die Funktion gibt die Sternbild-Gruppe zurück, damit sie später beim Wechseln entfernt werden kann.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
