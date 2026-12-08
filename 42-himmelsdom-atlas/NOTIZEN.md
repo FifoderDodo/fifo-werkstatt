@@ -219,3 +219,12 @@ Erweitere katalogDaten.js um Hemisphäre/Jahreszeit-Metadaten, baue Filter-Chip-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 25 (08.12.2026 20:48)
+Vorher verstanden: Dieser Schritt startet Version 17 mit Fokus auf visuelle Qualität (feinere Sterne, weniger Überlagerung), schlankeres UI und Mobile-Touch-Bedienbarkeit als erste große Meilensteine der neuen Hauptversion. Risiko: Zu aggressive Skalierung der Sterne macht sie unsichtbar, Touch-Events konflieren mit Maus-Events.
+
+Sterne im Shader verkleinert (0.15-0.35 statt 0.3-0.7), Tone-Mapping-Exposure auf 0.9 erhöht für Leuchtkraft, Katalog-Panel schmaler (240px) und standardmäßig eingeklappt, Touch-Event-Handling für mobile Navigation hinzugefügt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
