@@ -5,6 +5,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Sternbilder als verbundene Linien hinzufügen – 3-5 bekannte Sternbilder erkennbar
 - [x] Langsame Rotation des gesamten Himmelsdoms implementieren – sanfte Drehung um Y-Achse
 - [x] Sternschnuppen-Effekt hinzufügen – zufällige Spuren, die über den Himmel ziehen
+- [x] Sterne als weiche, runde Lichtpunkte darstellen, Kamera im Himmelsdom zentrieren und Sternschnuppen tangential ziehen lassen
 
 ## Bauplan
 index.html: main() -> startet App, lädt Module, ruft initHimmel(), ruft animate()
