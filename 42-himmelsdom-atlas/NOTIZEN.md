@@ -693,3 +693,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 77 (09.12.2026 16:32)
+Vorher verstanden: Ich refaktoriere die Linien-Wachstum-Logik in regionenWachstum.js, indem ich das LineBasicMaterial durch ein robustes ShaderMaterial ersetze, das Wachstum per Uniform steuert (statt Geometry-Manipulation), und bereite die Vergleichs-Highlights visuell vor. Risiko: Shader-Kompilierungsfehler oder Uniform-Übergabe, die das Wachstum unsichtbar macht.
+
+ShaderMaterial für Linien-Wachstum erstellt (Vertex/Fragment), Wachstum per uFortschritt-Uniform statt CPU-Side Geometry-Update, Vergleichs-Highlight-Farbe als Uniform vorbereitet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm ohne sichtbare 3D-Sterne oder Himmelsdarstellung, lediglich mit UI-Elementen wie dem Zeit-Reise-Regler und Anzeige-Buttons.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 7 von 10): Der Bildschirm ist völlig leer; das eigentliche Kernobjekt (der Himmelsdom) ist nicht sichtbar. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Das UI nimmt zwar keinen großen Platz ein, aber der fehlende Bildinhalt macht das Erlebnis unbrauchbar. Behebe genau das.
+```
