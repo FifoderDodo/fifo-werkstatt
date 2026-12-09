@@ -336,3 +336,12 @@ Dynamische LOD für Sterne (`konfiguriereSternLOD` und distanzbasierte Größen-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 38 (09.12.2026 01:05, von Fifos KI)
+Vorher verstanden: Dieser Politur-Schritt aktiviert die echten Sternfarben im Funkel-Shader, balanciert Stern-Halo und Linien-Opazität für mehr Tiefe im Nachthimmel, entfernt toten Filter-Code sowie doppelte Imports und behebt den fehlenden Sternbild-Verweis in der Katalogsuche; schiefgehen könnten Shader-Attributfehler oder fehlende Einträge beim Filtern.
+
+Sternfarben über `attribute vec3 color` im Funkel-Shader in `atmosphaere.js` aktiviert und Kern/Halo-Exponenten mit reduzierter Linien-Opazität (`0.38` in `himmel.js`) ausbalanciert, tote Filter-Variablen sowie fehlende `sternbild`-Referenz in `katalogUI.js` und doppelten `himmel.js`-Import in `index.html` bereinigt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
