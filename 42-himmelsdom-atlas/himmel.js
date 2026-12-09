@@ -207,14 +207,6 @@ export function gibSternPositionen() {
 }
 
 /**
- * Gibt das InstancedMesh der Sterne zurück (für Raycasting)
- * @returns {THREE.InstancedMesh}
- */
-export function gibSternMesh() {
-    return _sternMesh;
-}
-
-/**
  * Speichert die Sternbild-Daten für spätere Zuordnung (Stern-Index -> Sternbild)
  * @param {Object[]} sternbilder - Array von Sternbild-Definitionen
  */
