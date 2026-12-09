@@ -139,3 +139,7 @@
 ## Version 35 – 09.12.2026
 - Meilenstein: Politur: Harmonisiertes HUD-Design mit Glas-Effekten und Vorbereitung der Schnell-Navigationsleiste (Zenit/Pol).
 - Ich habe das UI-Design durch verbesserte Glassmorphism-Effekte und Hover-Animationen harmonisiert sowie eine neue Navigationsleiste (Schnell-Nav) oben links für den schnellen Zugriff auf Zenit und Pol hinzugefügt. Den Fehler gleich repariert.
+
+## Version 36 – 09.12.2026
+- Meilenstein: Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helle Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
+- In atmosphaere.js die Shader um uSpektralModulation, uHaloWeichheit, uKernKontrast erweitert und im Fragment-Shader verdrahtet; in index.html die beiden Funktionen importiert, aufgerufen (Spektralfarben an, Halo weicher) und toter Import-Code (nicht existente Imports) bereinigt. Den Fehler gleich repariert.
