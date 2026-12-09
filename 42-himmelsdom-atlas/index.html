@@ -59,7 +59,7 @@
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
   
   <!-- Katalog-Container (links) -->
-  <div id="katalogContainer" style="position:fixed; top:4rem; left:0.75rem; z-index:20; max-height:70vh; width:220px;"></div>
+  <div id="katalogContainer" style="position:fixed; top:3.5rem; left:0.65rem; z-index:20; max-height:52vh; width:192px;"></div>
   
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px; color:#c0d4f0;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -436,10 +436,10 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Shader-Uniforms gebündelt: Bloom 0.62/0.95, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.62, leuchtStaerke: 0.95 });
+  // Shader-Uniforms gebündelt: Bloom 0.72/0.65, Halo 0.75/2.4, LOD 10/280/0.7, Spektralfarben an
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.72, leuchtStaerke: 0.65 });
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
-  justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
+  justiereClusterHalo({ weichheit: 0.75, kernKontrast: 2.4 });
   aktiviereSpektralFarben(true);
   
   const fokusRahmen2 = fokusRahmen.clone();
