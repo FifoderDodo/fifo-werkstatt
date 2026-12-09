@@ -625,3 +625,12 @@ Ich habe die HUD-Styles für einen tieferen Glas-Effekt optimiert, die Stern-LOD
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne ist minimalistisch und wirkt sehr abstrakt durch die linienbasierte Gruppierung, was die Übersicht erschwert. Es gibt keine ausgeprägten Mängel wie Überlappungen oder Abschneidungen, jedoch wirkt das Interface sehr 'leer' und technisch kühl. Die feinen Linien sind zwar sau Behebe genau das.
 ```
+
+## Teil 70 (09.12.2026 14:24)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M31 in PLAN.md ein und vertiefe die Shader-Berechnungen für Sternenlichter (Spektralfarben, Bloom-Schärfe, Cluster-Halo-Abstufung) sowie bereinige toten Code in index.html – alles messbar sichtbar auf dem Bild, ohne die 9/10-Qualität zu gefährden.
+
+Politur-Meilenstein in PLAN.md eingefügt; Shader-Parameter in atmosphaere.js für spektrale Farbvarianz und präzisere Bloom-Schwelle geschärft; index.html von doppeltem Highlight-Code und ungenutzten Variablen bereinigt; Zenit-Fokus-Konflikt behoben. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
