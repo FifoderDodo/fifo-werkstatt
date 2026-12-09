@@ -151,3 +151,7 @@
 ## Version 38 – 09.12.2026
 - Meilenstein: M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
 - Ich habe die Schnell-Fokus-Logik in index.html ergänzt und die `berechneFokusDaten`-Funktion für den Pol und Zenit mit expliziten Ziel-Vektoren robust gemacht. Zusätzlich wurde eine kleine Politur für den UI-Abstand der Buttons vorgenommen.
+
+## Version 39 – 09.12.2026
+- Meilenstein: Politur: Konsolidierung der Linien-Wachstum-Shader, Entfernung redundanter Kamera-Animations-Callback-Logik, visuelle Harmonisierung der Vergleichs-Highlights.
+- Kamera-Animation auf essenzielle Properties reduziert (start/ende Position, Ziel, Dauer), _hintTimer als Modul-Variable geführt, Vergleichs-Highlights nutzen nun shared Easing mit 1.8Hz für sanfteres Pulsing.
