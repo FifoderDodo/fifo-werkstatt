@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frost-Tanz der Dodos](2026-12-09T23-33-28.mid) ([Noten](2026-12-09T23-33-28.json)) | 2026-12-09 | 34 s | 100 bpm | klavier, bass, trommel, marimba, floete, cello |
 | [Frost-Tanz der Dodos](2026-12-09T23-25-10.mid) ([Noten](2026-12-09T23-25-10.json)) | 2026-12-09 | 8 s | 116 bpm | klavier, bass, trommel, glocken |
 | [Orion-Splitter](2026-12-09T20-53-42.mid) ([Noten](2026-12-09T20-53-42.json)) | 2026-12-09 | 21 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Heiterer Nieselregen](2026-12-09T19-24-54.mid) ([Noten](2026-12-09T19-24-54.json)) | 2026-12-09 | 26 s | 112 bpm | klavier, bass, trommel |
