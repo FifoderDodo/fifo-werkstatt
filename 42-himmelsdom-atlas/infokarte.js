@@ -18,9 +18,11 @@ function initialisiereKarte() {
   stil.textContent = `
     #info-karte {
       position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
-      width: min(320px, calc(100vw - 3rem));
+      top: 4.8rem;
+      right: 1rem;
+      width: min(320px, calc(100vw - 2rem));
+      max-height: calc(100vh - 9.2rem);
+      overflow-y: auto;
       background: rgba(12, 16, 36, 0.88);
       border: 1px solid rgba(170, 200, 255, 0.28);
       border-radius: 12px;
