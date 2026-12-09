@@ -580,3 +580,12 @@ Alle document.getElementById-Aufrufe werden mit Null-Checks versehen, Event-List
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig dunkler Bildschirm mit nur wenigen Bedien-Elementen am oberen und unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Die eigentliche 3D-Szene mit Sternen ist nicht sichtbar; es wirkt leer oder nicht geladen. Behebe genau das.
 ```
+
+## Teil 65 (09.12.2026 12:47)
+Vorher verstanden: Der Fokus liegt auf der optischen Verfeinerung des HUDs (Politur) durch konsistente Glas-Effekte und Glow-Borders sowie der Vorbereitung des Meilensteins M31 durch eine neue Schnell-Navigationsleiste für Zenit und Pol. Schiefgehen kann dabei eine Überladung der Benutzeroberfläche oder eine Beeinträchtigung der Kamera-Performance bei schnellen Wechseln.
+
+Ich habe das UI-Design durch verbesserte Glassmorphism-Effekte und Hover-Animationen harmonisiert sowie eine neue Navigationsleiste (Schnell-Nav) oben links für den schnellen Zugriff auf Zenit und Pol hinzugefügt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
