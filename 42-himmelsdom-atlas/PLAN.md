@@ -36,6 +36,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Stern-Sichtbarkeit & UI-Klarheit – Sterne etwas größer & kontrastreicher (Kern 1.0→1.15, Halo weicher 0.45→0.35, Kontrast 1.8→2.0), Bloom schwächer (0.55→0.45) für schärfere Punkte, UI-Schrift minimal größer & kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Fokus-Rahmen Basis-Opazität 0.22→0.35, Tooltip-Hintergrund dunkler für Lesbarkeit.
 - [x] Politur: UI-Harmonie & toter Code – Top-Bar Glas-Effekte vereinheitlichen, doppelte Easing-Funktion konsolidieren, ungenutzte Imports in index.html entfernen, Fokus-Rahmen Opazität finalisieren (0.35), Tooltip-Hintergrund dunkler für Lesbarkeit.
 - [x] Politur: Top-Bar & Kompass entzerrt, ZEIT-Label lesbar gemacht, doppelten setzeSternMeshRef-Aufruf, ungenutzte Imports (gibSternMesh, erfasseSternbilderGruppe) & No-Op-Listener in index.html entfernt, Kamera-Vergleichs-Check korrigiert.
+- [x] Politur: Toten Code (erfasseSternbilderGruppe) und doppelte Radius-Berechnung entfernt, Shader-Uniforms gebündelt, Stern-Brillanz (Bloom 0.62/0.95, Kern-Exponent 22) und Sternbild-Linien (Opazität 0.44) verfeinert.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
