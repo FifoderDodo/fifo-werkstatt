@@ -119,3 +119,7 @@
 ## Version 30 – 09.12.2026
 - Meilenstein: Politur: Katalog-Listenrand mit weichem Ausblend-Verlauf & HUD-Glasstil (#zeitKontrolle, #tooltip) harmonisiert, doppelte Highlight-Logik/toten Code in himmel.js entfernt und katalogUI.js unter 300 Zeilen gestrafft.
 - In katalogUI.js wurde ein weicher Ausblend-Verlauf am unteren Listenrand ergänzt und das CSS unter 300 Zeilen gestrafft, in index.html wurden #zeitKontrolle und #tooltip stilistisch und in der Randausrichtung an das übrige HUD angeglichen, und in himmel.js wurden _sternMesh sowie doppelte Highlight-Schleifen entfernt (SELBSTTEST OK und BROWSER OK ohne Konsolenfehler).
+
+## Version 31 – 09.12.2026
+- Meilenstein: M27: Himmelsregionen-Legende & Sektor-Fokus – Die 12 Himmelssektoren (Nord-Krone, Äquator-Band, Süd-Krone) im Katalog filterbar machen und beim Auswählen sanft hervorheben.
+- Katalog-Sektorfilter für Nord-Krone, Äquator-Band und Süd-Krone an Sektor-Indizes angepasst, Sektor-Name im Katalog-Eintrag ergänzt und PLAN.md aktualisiert.
