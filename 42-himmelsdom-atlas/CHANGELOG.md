@@ -115,3 +115,7 @@
 ## Version 29 – 09.12.2026
 - Meilenstein: M26: Klarere Sternbild-Silhouetten & UI-Balance – Sternbild-Verbindungslinien mit höherer Lesbarkeit (Opazität 0.36) und schlankerem Katalog-/Hinweis-Overlay für mehr freien Nachthimmel.
 - In PLAN.md wurden die vier neuen Meilensteine M26–M29 für Version 29 eingetragen und M26 abgeschlossen: Sternbild-Linien sind mit Opazität 0.36 klarer erkennbar, das Katalog-Panel und der untere Hinweis wirken schlanker und lassen dem Sternenhimmel mehr Raum. Den Fehler gleich repariert.
+
+## Version 30 – 09.12.2026
+- Meilenstein: Politur: Katalog-Listenrand mit weichem Ausblend-Verlauf & HUD-Glasstil (#zeitKontrolle, #tooltip) harmonisiert, doppelte Highlight-Logik/toten Code in himmel.js entfernt und katalogUI.js unter 300 Zeilen gestrafft.
+- In katalogUI.js wurde ein weicher Ausblend-Verlauf am unteren Listenrand ergänzt und das CSS unter 300 Zeilen gestrafft, in index.html wurden #zeitKontrolle und #tooltip stilistisch und in der Randausrichtung an das übrige HUD angeglichen, und in himmel.js wurden _sternMesh sowie doppelte Highlight-Schleifen entfernt (SELBSTTEST OK und BROWSER OK ohne Konsolenfehler).
