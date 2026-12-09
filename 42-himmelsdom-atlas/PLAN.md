@@ -22,12 +22,12 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M30 abgeschlossen: Sternen-Leuchtkraft & Linien-Präsenz mit prägnanteren Leitsternen und deutlich besser lesbaren Sternbild-Verbindungslinien vollendet.
+- Shader-Tiefe & Sternenlicht-Verfeinerung abgeschlossen: Spektralfarben im Funkel-Shader aktiv, Bloom-Schwelle auf 0.78 geschärft, Cluster-Halo mit Weichheit 0.85 und Kernkontrast 1.15 sanfter abgestuft, ungenutzte Imports bereinigt. Nächstes Mal: M31 Zenit- & Pol-Schnellfokus umsetzen.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
 - [x] Politur: Harmonisiertes HUD-Design mit Glas-Effekten und Vorbereitung der Schnell-Navigationsleiste (Zenit/Pol).
-- [ ] Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helle Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
+- [x] Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helle Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
 - [ ] M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
