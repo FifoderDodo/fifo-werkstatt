@@ -711,3 +711,12 @@ Bloom-Schwellen in Shader-Uniforms und Post-Processing-Pipeline von 0.68 auf 0.3
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 79 (09.12.2026 16:52)
+Vorher verstanden: Konsolidiere Linien-Wachstum-Shader in regionenWachstum.js, bereinige redundante Kamera-Animations-Callbacks in index.html (vereinfachte animiereKamera-Zustandsverwaltung, window._hintTimer durch lokale Variable ersetzen), harmonisiere Vergleichs-Highlight-Pulsing mit einheitlicher Easing-Funktion und ruhigerer Frequenz.
+
+Kamera-Animation auf essenzielle Properties reduziert (start/ende Position, Ziel, Dauer), _hintTimer als Modul-Variable geführt, Vergleichs-Highlights nutzen nun shared Easing mit 1.8Hz für sanfteres Pulsing.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
