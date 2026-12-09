@@ -11,6 +11,7 @@
 - [x] Benutzeroberfläche mit Titel und Bedienhinweis verfeinern (Polishing)
 - [x] Sterne mit weichem Leuchten, 3D-Hintergrund-Sternenfeld und sauberer Kamerarahmung veredeln
 - [x] Astronomisch korrekte Anordnung und Linienführung von Orion sowie feinere, natürliche Lichtpunkte für die Sterne
+- [x] Orion mit Schwert (inkl. Orionnebel), Bogen und Keule vervollständigen sowie Sternen-Atmosphäre und Hintergrundtiefe verfeinern
 
 **Das Projekt ist fertig! Alle Sterne funkeln wie geplant.**
 
