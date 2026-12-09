@@ -417,3 +417,12 @@ Sternschnuppen-Spuren mit weichem Schweif-Verlauf und ein sanfter Zenit-Glanz in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 47 (09.12.2026 03:29, von Fifos KI)
+Vorher verstanden: In diesem Schritt trage ich 4 neue, messbare Meilensteine (M26–M29) für die nächste Hauptversion in PLAN.md ein und setze M26 um, indem alle 54 Sternbilder dezente, mitdrehende Namens-Etiketten erhalten, die per HUD-Schalter („Namen: An/Aus“) umschaltbar sind und beim Fokussieren golden aufleuchten; schiefgehen könnten dabei abgeschnittene Labels am Bildschirmrand, fehlende Aktualisierung bei Zeit
+
+Vier neue Hauptversions-Meilensteine (M26–M29) in PLAN.md ergänzt und M26 umgesetzt: Schwebende Sternbild-Etiketten in regionenWachstum.js mit 3D-auf-2D-Projektion, Fokus-Hervorhebung und „Namen: An/Aus“-Schalter im Kompass-HUD von himmelsKompass.js; Selbsttest und Browser-Prüfung ohne Konsolenfehler bestanden. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das UI ist sehr dominant und überlagert große Teile des Sichtfeldes. Die Schriftart im Seitenmenü ist teilweise zu klein oder wirkt überladen. Die grafischen Symbole für die Sternbilder (linienbasierte Formen) sind teils sehr dünn und im Kontrast zu den helleren UI-Elementen schwerer zu erfassen. Di Behebe genau das.
+```
