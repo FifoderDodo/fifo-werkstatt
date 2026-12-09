@@ -124,30 +124,31 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1630);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Renderer-Setup für optimale Sichtbarkeit der Sterne
+  // Politur: Renderer-Setup für optimale Sichtbarkeit der Sterne (Werte aus PLAN.md: Distanz 160, Exposure 1.15, Bloom 0.68/0.65)
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.5;
-  kamera.far = 3000;
-  kamera.position.set(0, 20, 100);
+  renderer.toneMappingExposure = 1.15;
+  kamera.far = 5000;
+  kamera.position.set(0, 0, 160);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
-  
-  // Erzeuge Sternenfeld über Modul (InstancedMesh mit Shader für Funkel/Cluster)
   erzeugeSternenfeld(szene, 5000);
   const sternMesh = gibSternMesh();
+  sternMesh.frustumCulled = false;
+  szene.add(sternMesh);
+  
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const sternPositionen = gibSternPositionen();
 
-  gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
   const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
     erzeugeSternbilder(szene, STERNBILDER);
   });
+  gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
-  // Bloom – Werte für präzises Leuchten bei dunklem Himmel (aus Politur finalisiert)
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 0.85 });
+  // Bloom – Werte für präzises Leuchten bei dunklem Himmel (aus PLAN.md finalisiert: Schwelle 0.68, Stärke 0.65)
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 0.65 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
