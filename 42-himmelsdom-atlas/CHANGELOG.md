@@ -83,3 +83,7 @@
 ## Version 21 – 09.12.2026
 - Meilenstein: Politur: Sternfarben im Funkel-Shader aktiviert, Stern-Halo & Linien-Opazität (0.38) ausbalanciert, toten Code/Imports in katalogUI.js & index.html entfernt und Katalog-Listenrand geglättet.
 - Sternfarben über `attribute vec3 color` im Funkel-Shader in `atmosphaere.js` aktiviert und Kern/Halo-Exponenten mit reduzierter Linien-Opazität (`0.38` in `himmel.js`) ausbalanciert, tote Filter-Variablen sowie fehlende `sternbild`-Referenz in `katalogUI.js` und doppelten `himmel.js`-Import in `index.html` bereinigt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
+
+## Version 22 – 09.12.2026
+- Meilenstein: M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
+- Die Katalog-Seitenleiste wurde verbreitert und ihr Header so angepasst, dass Zähler, Reset- und Einklapp-Button ohne Überlappung passen und der eingeklappte Zustand kompakt bleibt; zudem sitzt die Info-Karte nun unterhalb des Sternen-Reise-Buttons und M20 wurde in PLAN.md abgehakt. Den Fehler gleich repariert.
