@@ -14,9 +14,9 @@ function holeLeuchtTextur() {
   const ctx = c.getContext("2d");
   const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.14, "rgba(255, 255, 255, 0.85)");
-  grad.addColorStop(0.35, "rgba(210, 230, 255, 0.28)");
-  grad.addColorStop(0.7, "rgba(140, 180, 255, 0.06)");
+  grad.addColorStop(0.05, "rgba(255, 255, 255, 0.9)");
+  grad.addColorStop(0.16, "rgba(215, 232, 255, 0.3)");
+  grad.addColorStop(0.42, "rgba(140, 180, 255, 0.05)");
   grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 128, 128);
@@ -55,11 +55,11 @@ export function erzeugeHintergrundSterne(szene, anzahl = 650) {
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 0.42,
+    size: 0.36,
     map: holeLeuchtTextur(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.82,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
@@ -80,29 +80,29 @@ export function erzeugeSternbild(szene, name = "orion") {
   const glowTex = holeLeuchtTextur();
 
   daten.sterne.forEach((s, i) => {
-    // Feiner, heller Lichtkern statt grober Kugel (heller = etwas größer)
-    const groesse = Math.max(0.045, 0.13 - s.mag * 0.022);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.55);
+    // Sehr feiner, heller Lichtpunkt statt überdimensionierter Kugel (heller = etwas größer)
+    const groesse = Math.max(0.024, 0.068 - s.mag * 0.013);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.68);
     const material = new THREE.MeshBasicMaterial({
       color: kernFarbe,
       transparent: true,
-      opacity: 0.96
+      opacity: 0.98
     });
     const stern = new THREE.Mesh(sternGeometry, material);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
 
-    // Weicher Lichtschein (Halo) als Kind-Sprite in Sternfarbe
+    // Zarter, natürlicher Lichtschein (Halo) als Kind-Sprite in Sternfarbe
     const haloMat = new THREE.SpriteMaterial({
       map: glowTex,
       color: s.farbe,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const halo = new THREE.Sprite(haloMat);
-    halo.scale.setScalar(7.5);
+    halo.scale.setScalar(7.0);
     stern.add(halo);
 
     // Daten für spätere Tooltips am Stern-Mesh ablegen
