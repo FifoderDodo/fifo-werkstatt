@@ -911,3 +911,12 @@ Vorher verstanden: Dieser Schritt stellt das fehlende Katalog-UI-Modul (`katalog
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 101 (10.12.2026 00:06, von Fifos KI)
+Vorher verstanden: Ich poliere das HUD und bereinige toten sowie doppelten Code in `index.html` und `himmelsKompass.js`, indem ich den Kompass unter die Top-Bar rücke, das `ZEIT`-Label lesbar färbe, ungenutzte Imports/Listener und den doppelten `setzeSternMeshRef`-Aufruf entferne und den Vergleichs-Check in `aktualisiereKameraAnimation` vor dem Zurücksetzen sichere; dabei könnte höchstens das Layout verrutschen oder
+
+In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, den Himmelskompass auf `top: 2.45rem` unter die Top-Bar gerückt, dem Zeit-Panel `color:#c0d4f0` gegeben sowie ungenutzte Imports (`gibSternMesh`, `erfasseSternbilderGruppe`), leere Event-Listener, den doppelten `setzeSternMeshRef`-Aufruf und den fehlerhaften `kameraAnim`-Null-Check in `index.html` bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
