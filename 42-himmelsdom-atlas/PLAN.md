@@ -40,3 +40,9 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
 - [x] M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
 - [x] M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
+
+## Meilensteine Version 29 (nächste Hauptversion)
+- [x] M26: Klarere Sternbild-Silhouetten & UI-Balance – Sternbild-Verbindungslinien mit höherer Lesbarkeit (Opazität 0.36) und schlankerem Katalog-/Hinweis-Overlay für mehr freien Nachthimmel.
+- [ ] M27: Himmelsregionen-Legende & Sektor-Fokus – Die 12 Himmelssektoren (Nord-Krone, Äquator-Band, Süd-Krone) im Katalog filterbar machen und beim Auswählen sanft hervorheben.
+- [ ] M28: Astronomische Uhr & Jahreszeiten-Anzeige – Den Zeit-Reise-Slider um eine kompakte Monats-/Uhrzeit-Anzeige und einen „Jetzt“-Schnellknopf ergänzen.
+- [ ] M29: Himmels-Ruhe-Modus – Ein kompakter HUD-Schalter (oder Taste H), der alle Menüs sanft ausblendet, damit man den Sternenhimmel im Vollbild genießen kann.
