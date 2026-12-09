@@ -111,3 +111,7 @@
 ## Version 28 – 09.12.2026
 - Meilenstein: M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
 - Sternschnuppen-Spuren mit weichem Schweif-Verlauf und ein sanfter Zenit-Glanz in nebelKorrektur.js ergänzt, in index.html animiert und M25 sowie den Rückblick in PLAN.md aktualisiert; Selbsttest und Browser-Prüfung bestanden. Den Fehler gleich repariert.
+
+## Version 29 – 09.12.2026
+- Meilenstein: M26: Klarere Sternbild-Silhouetten & UI-Balance – Sternbild-Verbindungslinien mit höherer Lesbarkeit (Opazität 0.36) und schlankerem Katalog-/Hinweis-Overlay für mehr freien Nachthimmel.
+- In PLAN.md wurden die vier neuen Meilensteine M26–M29 für Version 29 eingetragen und M26 abgeschlossen: Sternbild-Linien sind mit Opazität 0.36 klarer erkennbar, das Katalog-Panel und der untere Hinweis wirken schlanker und lassen dem Sternenhimmel mehr Raum. Den Fehler gleich repariert.
