@@ -79,11 +79,15 @@ function initialisiereStil() {
 function aktualisiereFilter() {
   const begriff = (_sucheEl?.value || "").trim().toLowerCase();
   let sichtbar = 0;
+  const gefiltert = [];
 
   for (const eintrag of _eintraege) {
     const passt = !begriff || eintrag.suchtext.includes(begriff);
     eintrag.li.style.display = passt ? "" : "none";
-    if (passt) sichtbar++;
+    if (passt) {
+      sichtbar++;
+      gefiltert.push(eintrag.sternbild);
+    }
   }
 
   const zaehler = _panel.querySelector("#katalog-zaehler");
@@ -91,9 +95,8 @@ function aktualisiereFilter() {
     zaehler.textContent = begriff ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
   }
 
-  // 3D-Highlighting triggern
   if (window.himmelsdomHighlightFilter) {
-    window.himmelsdomHighlightFilter(_eintraege.filter(e => e.li.style.display !== "none").map(e => e.sternbild));
+    window.himmelsdomHighlightFilter(gefiltert);
   }
 }
 
