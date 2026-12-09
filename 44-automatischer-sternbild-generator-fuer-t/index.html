@@ -1,13 +1,14 @@
 <!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050515}canvas{display:block}</style><body><script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternbild, zeigeTooltip } from "./sternbild.js";
+import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
 
-const { szene, kamera, renderer, los } = buehne(0x050515); // dunkler Nachthimmel
-steuerung(kamera, renderer);
+const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
+// Kamera vor steuerung() positionieren, damit Abstand und Winkel übernommen werden
+kamera.position.set(0, 1.5, 14.5);
+steuerung(kamera, renderer, new THREE.Vector3(0, 0.2, 0));
 
-// Kamera etwas weiter raus für Sternbild-Überblick
-kamera.position.set(0, 0, 12);
-kamera.lookAt(0, 0, 0);
+// 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
+const hintergrundSterne = erzeugeHintergrundSterne(szene);
 
 // Aktuelles Sternbild erzeugen (Orion als Standard) und per Dropdown wechselbar machen
 let sternbild = erzeugeSternbild(szene, "orion");
@@ -21,18 +22,16 @@ function waehleSternbild(name) {
 }
 
 const auswahl = document.createElement("select");
-auswahl.style.position = "fixed";
-auswahl.style.top = "12px";
-auswahl.style.left = "12px";
-auswahl.style.zIndex = "20";
-auswahl.style.padding = "6px 10px";
-auswahl.style.borderRadius = "6px";
-auswahl.style.background = "rgba(10, 14, 35, 0.88)";
-auswahl.style.border = "1px solid rgba(150, 180, 255, 0.45)";
-auswahl.style.color = "#eef4ff";
-auswahl.style.fontFamily = "sans-serif";
-auswahl.style.fontSize = "14px";
-auswahl.style.cursor = "pointer";
+auswahl.style.cssText = [
+  "position:fixed", "top:16px", "left:16px", "z-index:20",
+  "padding:8px 14px", "border-radius:10px",
+  "background:rgba(12, 18, 44, 0.72)",
+  "backdrop-filter:blur(8px)",
+  "border:1px solid rgba(140, 175, 255, 0.35)",
+  "box-shadow:0 4px 18px rgba(0, 0, 0, 0.4)",
+  "color:#eef4ff", "font-family:system-ui, -apple-system, sans-serif",
+  "font-size:14px", "font-weight:500", "cursor:pointer", "outline:none"
+].join(";");
 [
   { wert: "orion", text: "Orion" },
   { wert: "grosserwagen", text: "Großer Wagen" }
@@ -40,30 +39,31 @@ auswahl.style.cursor = "pointer";
   const opt = document.createElement("option");
   opt.value = eintrag.wert;
   opt.textContent = eintrag.text;
+  opt.style.background = "#0c122c";
   auswahl.appendChild(opt);
 });
 auswahl.addEventListener("change", () => waehleSternbild(auswahl.value));
 document.body.appendChild(auswahl);
 
-// UI-Politur: Titel und Anleitung
+// UI-Politur: Titel und Anleitung als dezente Glas-Karte
 const info = document.createElement("div");
-info.style.position = "fixed";
-info.style.top = "12px";
-info.style.right = "12px";
-info.style.textAlign = "right";
-info.style.color = "#88aaff";
-info.style.fontFamily = "sans-serif";
-info.style.pointerEvents = "none";
-info.innerHTML = `
-  <div style="font-weight:bold; font-size:18px; letter-spacing:1px; color:#fff;">FIFOS STERNEN-ATLAS</div>
-  <div style="font-size:12px; opacity:0.7; margin-top:4px;">Ziehen zum Drehen | Rad zum Zoomen</div>
-`;
+info.style.cssText = [
+  "position:fixed", "top:16px", "right:16px", "z-index:20",
+  "padding:10px 16px", "border-radius:10px", "text-align:right",
+  "background:rgba(12, 18, 44, 0.58)",
+  "backdrop-filter:blur(8px)",
+  "border:1px solid rgba(140, 175, 255, 0.22)",
+  "color:#a9c4ff", "font-family:system-ui, -apple-system, sans-serif",
+  "pointer-events:none"
+].join(";");
+info.innerHTML = `<div style="font-weight:600;font-size:15px;letter-spacing:1.4px;color:#f0f6ff;">FIFOS STERNEN-ATLAS</div><div style="font-size:12px;opacity:0.78;margin-top:3px;">Ziehen zum Drehen · Rad zum Zoomen</div>`;
 document.body.appendChild(info);
 
-// Leichte Rotation der ganzen Gruppe für Dynamik
+// Sanfte Rotation für räumliche Dynamik
 los(() => {
   sternbild.rotation.y += 0.0005;
-  sternbild.rotation.x += 0.0002;
+  sternbild.rotation.x += 0.00015;
+  hintergrundSterne.rotation.y += 0.00008;
 });
 
 // Maus-Hover per Raycaster für Stern-Tooltips
