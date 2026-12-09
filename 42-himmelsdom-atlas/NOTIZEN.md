@@ -865,3 +865,12 @@ Kamera-Position und Tone-Mapping in der index.html angepasst, um die Sichtbarkei
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm einer 3D-Szene namens Himmelsdom-Atlas, mit einer kleinen Menüleiste oben und einer Zeitleiste unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an sichtbarem Inhalt; das Himmelsbild ist nicht erkennbar, was die Anwendung funktionslos wirken lässt. Es gibt keine Sterne, Teilchen oder astronomische Daten, die gerendert werden. Die Benutzeroberfläche verdeckt keine kritischen Bereiche, aber die Leerheit  Behebe genau das.
 ```
+
+## Teil 96 (09.12.2026 22:11)
+Vorher verstanden: Der letzte Screenshot zeigt einen komplett schwarzen Bildschirm (Note 2/10) statt des sichtbaren Sternenhimmels (Note 9/10). Die Sterne werden nicht gerendert – vermutlich durch zu nah positionierte Kamera (z=120), zu niedrige Exposure (1.0), zu aggressive Bloom-Schwelle (0.35) und/oder Shader-Konfiguration, die Sterne unsichtbar macht. Erst muss die Sichtbarkeit wiederhergestellt werden (Kamera w
+
+Kamera-Position auf z=180 erhöht, ToneMappingExposure auf 1.4 angehoben, Bloom-Schwelle auf 0.55 erhöht/Stärke auf 0.8 reduziert für schärfere Sterne, SternLOD-Mindestopazität auf 0.6 erhöht, ClusterHalo-Weichheit auf 0.45 für sichtbareren Kern. Politur-Meilenstein in PLAN.md vor M32 eingefügt und erste Aufräumarbeiten (tote Imports, doppelter Code) erledigt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der in dieser Ansicht komplett dunkel bleibt und keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild zeigt keine astronomischen Daten; es ist ein komplett schwarzer Bildschirm ohne erkennbare Sterne oder Inhalte. Die UI-Elemente sind zwar vorhanden, aber der Hauptinhalt der Applikation fehlt vollständig. Der 'schwarze Streifen' wird als technischer Fehler wahrgenommen. Behebe genau das.
+```
