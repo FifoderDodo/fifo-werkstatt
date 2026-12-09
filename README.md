@@ -8,7 +8,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | Projekt | Art | Stand |
 |---|---|---|
 | [5: Ein interaktives 3D-Modell des Nachthimmels für den Browser](45-5-ein-interaktives-3d-modell-des-nachthi/) | 3D-Szene | fertig |
-| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 11 von etwa 11 |
+| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | fertig |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
 | [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 54 von etwa 9999 |
 | [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 7 von etwa 7 |
