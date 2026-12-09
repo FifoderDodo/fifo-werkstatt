@@ -123,3 +123,7 @@
 ## Version 31 – 09.12.2026
 - Meilenstein: M27: Himmelsregionen-Legende & Sektor-Fokus – Die 12 Himmelssektoren (Nord-Krone, Äquator-Band, Süd-Krone) im Katalog filterbar machen und beim Auswählen sanft hervorheben.
 - Katalog-Sektorfilter für Nord-Krone, Äquator-Band und Süd-Krone an Sektor-Indizes angepasst, Sektor-Name im Katalog-Eintrag ergänzt und PLAN.md aktualisiert.
+
+## Version 32 – 09.12.2026
+- Meilenstein: M28: Astronomische Uhr & Jahreszeiten-Anzeige – Den Zeit-Reise-Slider um eine kompakte Monats-/Uhrzeit-Anzeige und einen „Jetzt“-Schnellknopf ergänzen.
+- UI-Kasten `#zeitKontrolle` in index.html um Monats-/Jahreszeiten-Text `zeitAnzeige` und Button `jetztKnopf` erweitert. Synchronisations-Funktion `aktualisiereZeit()` berechnet aus dem Rotationswinkel das Datum, die Jahreszeit und die Uhrzeit und erlaubt das Zurücksetzen per Klick.
