@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   body{margin:0;background:#050a14;overflow:hidden}
-  #hint { position:fixed; bottom:0.8rem; left:50%; transform:translateX(-50%); color:#a0b2d6; font:0.8rem monospace; pointer-events:none; opacity:0.85; background:rgba(10,16,32,0.75); padding:5px 14px; border-radius:12px; border:1px solid rgba(120,160,255,0.15); backdrop-filter:blur(4px); }
+  canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
+  #hint { position:fixed; bottom:0.8rem; left:50%; transform:translateX(-50%); color:#a0b2d6; font:0.8rem monospace; pointer-events:none; opacity:0.85; background:rgba(10,16,32,0.75); padding:5px 14px; border-radius:12px; border:1px solid rgba(120,160,255,0.15); backdrop-filter:blur(4px); z-index:10; }
 </style>
 <body>
 <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
@@ -75,9 +76,9 @@
   szene.background = new THREE.Color(0x050a14);
   
   initialisiereHimmel(szene);
-  const sternMesh = erzeugeSternenfeld(szene, 500);
+  const sternMesh = erzeugeSternenfeld(szene, 2500);
   aktiviereSternFunkeln(sternMesh);
-  konfiguriereSternLOD({ nahDistanz: 18.0, fernDistanz: 135.0, minOpazitaet: 0.50 });
+  konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 250.0, minOpazitaet: 0.25 });
   const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
   const sternPositionen = gibSternPositionen();
 
