@@ -6,8 +6,8 @@
   canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
   #hint { position:fixed; bottom:0.9rem; left:50%; transform:translateX(-50%); color:#f0f8ff; font:0.85rem/1.4 system-ui, sans-serif; letter-spacing:0.01em; pointer-events:none; background:linear-gradient(180deg, rgba(8,14,36,0.96), rgba(4,8,20,0.98)); padding:8px 22px; border-radius:999px; border:1px solid rgba(140,185,255,0.4); box-shadow:0 10px 28px rgba(0,0,0,0.6), 0 0 18px rgba(136,187,238,0.18); backdrop-filter:blur(14px); z-index:10; }
 
-  .hud-glas { background:linear-gradient(180deg, rgba(10,16,36,0.7), rgba(4,8,20,0.85)); border:1px solid rgba(140,185,255,0.2); box-shadow:0 4px 12px rgba(0,0,0,0.3); backdrop-filter:blur(8px); border-radius:8px; transition: all 0.3s ease; }
-  .hud-glas:hover { border-color: rgba(140,185,255,0.4); box-shadow:0 6px 16px rgba(0,0,0,0.4); }
+  .hud-glas { background:linear-gradient(180deg, rgba(8,14,32,0.58), rgba(4,8,20,0.74)); border:1px solid rgba(140,185,255,0.18); box-shadow:0 4px 12px rgba(0,0,0,0.28); backdrop-filter:blur(8px); border-radius:8px; transition: all 0.3s ease; }
+  .hud-glas:hover { border-color: rgba(140,185,255,0.35); box-shadow:0 6px 16px rgba(0,0,0,0.38); }
   
   .nav-knopf { background:rgba(136,187,238,0.08); border:1px solid rgba(140,185,255,0.15); color:#c0d0e8; cursor:pointer; padding:4px 10px; border-radius:4px; font:0.75rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:4px; }
   .nav-knopf:hover { background:rgba(136,187,238,0.25); border-color:#a0c0ff; color:#ffffff; }
@@ -55,11 +55,11 @@
     </div>
     <button id="ruheKnopf" class="nav-knopf" style="padding:1px 6px; font-size:0.65rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
-  <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
+  <div id="hint" style="opacity:0;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
   
   <!-- Katalog-Container (links) -->
-  <div id="katalogContainer" style="position:fixed; top:3.5rem; left:0.65rem; z-index:20; max-height:52vh; width:192px;"></div>
+  <div id="katalogContainer" style="position:fixed; top:3.5rem; left:0.65rem; z-index:20; max-height:52vh; width:184px;"></div>
   
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px; color:#c0d4f0;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -147,7 +147,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 4000);
   sternMesh.frustumCulled = false;
-  setzeSternMeshRef(sternMesh, gibSternPositionen(), findeSternbildZuStern);
+  setzeSternMeshRef(sternMesh, gibSternPositionen());
 
   // Sicherstellen, dass die Geometrie bereit ist
   const sternPositionen = gibSternPositionen();
@@ -163,7 +163,7 @@
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
   // Bloom – Pipeline aktivieren
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.48, staerke: 0.75, radius: 0.45 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.68, staerke: 0.42, radius: 0.35 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -436,8 +436,8 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Shader-Uniforms gebündelt: Bloom 0.72/0.65, Halo 0.75/2.4, LOD 10/280/0.7, Spektralfarben an
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.72, leuchtStaerke: 0.65 });
+  // Shader-Uniforms gebündelt: Bloom 0.78/0.45, Halo 0.75/2.4, LOD 10/280/0.7, Spektralfarben an
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 0.45 });
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
   justiereClusterHalo({ weichheit: 0.75, kernKontrast: 2.4 });
   aktiviereSpektralFarben(true);
@@ -463,12 +463,8 @@
     if (camPos.lengthSq() < 0.01) camPos.set(0, 1, 0);
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
-    if (kameraAnim.vergleichsModus) {
-      fokusMat.opacity = 0.35 * eased;
-      fokusRahmen2.material.opacity = 0.35 * eased;
-    } else {
-      fokusMat.opacity = 0.35 * eased;
-    }
+    fokusMat.opacity = 0.35 * eased;
+    if (kameraAnim.vergleichsModus) fokusRahmen2.material.opacity = 0.35 * eased;
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
       const warVergleich = kameraAnim.vergleichsModus;
