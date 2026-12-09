@@ -874,3 +874,12 @@ Kamera-Position auf z=180 erhöht, ToneMappingExposure auf 1.4 angehoben, Bloom-
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der in dieser Ansicht komplett dunkel bleibt und keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild zeigt keine astronomischen Daten; es ist ein komplett schwarzer Bildschirm ohne erkennbare Sterne oder Inhalte. Die UI-Elemente sind zwar vorhanden, aber der Hauptinhalt der Applikation fehlt vollständig. Der 'schwarze Streifen' wird als technischer Fehler wahrgenommen. Behebe genau das.
 ```
+
+## Teil 97 (09.12.2026 22:49)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – keine Sterne sichtbar. Kamera auf z=180 schaut in die Mitte, aber Shader-Uniforms (Bloom, LOD, Halo) und Belichtung lassen Sterne untergehen. Erst Sichtbarkeit reparieren (Kamera weiter raus, Exposure & Bloom justieren, Sterne kräftiger), dann Politur-Meilenstein in PLAN.md einfügen und daran arbeiten.
+
+Kamera auf z=300 gezogen, Exposure 1.3, Bloom-Schwelle 0.62/Stärke 0.45 für präzise Punkte, LOD minOpazitaet 0.7, Halo weicher 0.35/Kern 2.2, Spektralfarben an. Politur-Meilenstein vor M32 in PLAN.md eingetragen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der aktuell nur einen leeren, schwarzen Hintergrund zeigt, inklusive einer kleinen Steuerungseinheit am unteren rechten Bildrand). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an astronomischen Inhalten; es werden keine Sterne, Konstellationen oder Himmelskörper angezeigt. Die Szene ist leer, was die Kernfunktion unbrauchbar macht. Das UI-Element am unteren Rand ist zwar funktionsfähig, kann aber nicht kompensieren, dass die eigentl Behebe genau das.
+```
