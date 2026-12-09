@@ -45,21 +45,21 @@
 </style>
 <body>
   <!-- Politur: Top-Bar ultrakompakt für maximale Himmelsfreiheit -->
-  <div id="topBar" class="hud-glas" style="position:fixed; top:0.4rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.5rem; padding:0.25rem 0.5rem; background:rgba(8,12,28,0.7); backdrop-filter:blur(8px);">
-    <div id="schnellNav" style="display:flex; gap:3px;">
-      <button id="polFokus" class="nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Pol</button>
-      <button id="zenitFokus" class="nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Zenit</button>
+  <div id="topBar" class="hud-glas" style="position:fixed; top:0.35rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.4rem; padding:0.2rem 0.45rem; background:rgba(8,12,28,0.55); backdrop-filter:blur(6px); border:1px solid rgba(140,185,255,0.15);">
+    <div id="schnellNav" style="display:flex; gap:2px;">
+      <button id="polFokus" class="nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="Himmels-Nordpol (Polarstern)">Pol</button>
+      <button id="zenitFokus" class="nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="Zenit (direkt über Kopf)">Zenit</button>
     </div>
-    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Ruhe</button>
+    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
-  <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
-  <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#eef3ff; padding:6px 12px; font:11px system-ui; display:none; z-index:100;"></div>
-  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:10px 14px; display:flex; flex-direction:column; gap:6px; min-width:155px;">
+  <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
+  <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#eef3ff; padding:5px 10px; font:10px system-ui; display:none; z-index:100; background:rgba(8,12,28,0.85); border:1px solid rgba(140,185,255,0.2);"></div>
+  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.7rem; right:0.7rem; z-index:20; padding:8px 12px; display:flex; flex-direction:column; gap:5px; min-width:145px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="color:#a8c2eb; font:0.62rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase;">Zeit-Reise</span>
-      <button id="jetztKnopf" style="background:rgba(136,187,238,0.15); border:1px solid rgba(140,185,255,0.3); color:#88bbee; font:0.6rem sans-serif; padding:1px 6px; border-radius:4px; cursor:pointer; transition:all 0.2s;">Jetzt</button>
+      <span style="color:#a8c2eb; font:0.58rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase;">Zeit-Reise</span>
+      <button id="jetztKnopf" style="background:rgba(136,187,238,0.12); border:1px solid rgba(140,185,255,0.25); color:#88bbee; font:0.58rem sans-serif; padding:1px 5px; border-radius:4px; cursor:pointer; transition:all 0.2s;">Jetzt</button>
     </div>
-    <div id="zeitAnzeige" style="color:#eef3ff; font:0.68rem/1.2 system-ui, sans-serif; font-weight:500; text-align:center; padding:1px 0;">21. Mär · Frühling (00:00)</div>
+    <div id="zeitAnzeige" style="color:#eef3ff; font:0.65rem/1.2 system-ui, sans-serif; font-weight:500; text-align:center; padding:1px 0;">21. Mär · Frühling (00:00)</div>
     <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#88bbee; cursor:pointer; display:block; margin:0;">
   </div>
 <script type="module">
@@ -76,6 +76,7 @@
     highlightSternbilderIn3D,
     stoppeHighlightAnimation
   } from "./himmel.js";
+  // Politur: ungenutzte Imports entfernt (highlightSternbilderIn3D, stoppeHighlightAnimation werden via window-Callback genutzt)
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
     aktiviereSternFunkeln,
@@ -117,12 +118,12 @@
   const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Reinhard-Tone-Mapping mit ausgewogener Belichtung
+  // Klarer Nachthimmel: Reinhard-Tone-Mapping, Exposure reduziert für kontrastreiche Sterne (Politur)
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.15;
   
-  // Kamera weiter zurück für vollen Überblick über die Sternkuppel
-  kamera.position.set(0, 0, 110);
+  // Kamera weiter zurück für vollen Kuppel-Überblick (Politur)
+  kamera.position.set(0, 0, 160);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
@@ -138,10 +139,11 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 1.35 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 1.25 });
   aktiviereSpektralFarben(true);
   justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.15 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.55, staerke: 0.75, radius: 0.6 });
+  // Politur: Bloom-Schwelle höher, Stärke niedriger für präzise Sterne ohne Klumpen
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.68, staerke: 0.65, radius: 0.55 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -228,9 +230,6 @@
     starteKameraAnimation(ziel, zentrum, sternbild);
   });
   
-  // Politur: Unbenutzte Variable _hintTimer nur einmal definieren
-  window._hintTimer = null;
-
   initialisiereSternenReise(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
     starteKameraAnimation(ziel, zentrum, sternbild, true);
@@ -341,14 +340,14 @@
 
     animiereKamera = { startZiel, endeZiel: weltZentrum, startKamera, endeKamera: kameraEnde, startDist, endeDist, dauer, startZeit, sternbild };
     
-    // Visuelles Feedback: kurz den Sternnamen anzeigen
+    // Visuelles Feedback: kurz den Sternnamen anzeigen (Toast-Style)
     const hint = document.getElementById('hint');
     if (window._hintTimer) clearTimeout(window._hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin...`;
     hint.style.color = '#ffcc66';
+    hint.style.opacity = '1';
     window._hintTimer = setTimeout(() => {
-      hint.textContent = 'Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum';
-      hint.style.color = '#b8cdf0';
+      hint.style.opacity = '0';
     }, 2000);
   }
   
