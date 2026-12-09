@@ -819,3 +819,12 @@ Kamera-Distanz von 100 auf 160 erhöht, ToneMappingExposure auf 1.8 angepasst un
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der lediglich eine kleine Zeitleiste unten rechts und drei Schaltflächen am oberen Rand zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Himmelsdom ist komplett nicht sichtbar; das Bild zeigt nur die UI-Elemente, aber nicht das eigentliche Inhaltsobjekt. Da die Szene nicht geladen wurde oder schwarz dargestellt wird, ist eine inhaltliche Bewertung der Sterne nicht möglich. Das Bild ist für eine 3D-Szene funktionslos und leer. Behebe genau das.
 ```
+
+## Teil 91 (09.12.2026 20:45)
+Vorher verstanden: Die 3D-Szene ist komplett schwarz – nur UI-Elemente sind sichtbar, keine Sterne oder Himmelskuppel. Der Renderer-Hintergrund muss transparent werden, das CSS-Overay die Himmelsfarbe liefern, und Bloom/Exposure müssen so justiert werden, dass feine Sternpunkte wieder klar lesbar sind.
+
+Renderer auf alpha=true gesetzt, ClearColor transparent, CSS-Body-Hintergrund auf tiefes Nachtblau; Bloom-Schwelle 0.55/Stärke 0.65, Exposure 1.15 für kontrastreiche Sterne; Kamera-Distanz 70 beibehalten, Fokus-Rahmen-Opazität 0.35. PLAN.md um Politur-Meilenstein vor M32 ergänzt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild mit einer kleinen UI-Leiste oben und einem Zeit-Regler unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und dunkel, es sind keine astronomischen Objekte, Sterne oder Teilchen erkennbar. Das Interface ist minimal und verdeckt kaum etwas, aber der eigentliche Inhalt (der Himmelsdom) fehlt komplett oder wird nicht gerendert. Behebe genau das.
+```
