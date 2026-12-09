@@ -22,8 +22,13 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M29 abgeschlossen: Himmels-Ruhe-Modus vollständig mit Sanft-Ausblendung aller Menüs (Taste H / HUD-Schalter) und optimierter Sternstrahlenkraft integriert.
-- Alle 29 Meilensteine des Himmelsdom-Atlas sind nun erfolgreich vollendet.
+- M30 abgeschlossen: Sternen-Leuchtkraft & Linien-Präsenz mit prägnanteren Leitsternen und deutlich besser lesbaren Sternbild-Verbindungslinien vollendet.
+
+## Meilensteine Version 33 (nächste Hauptversion)
+- [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
+- [ ] M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
+- [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
+- [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
