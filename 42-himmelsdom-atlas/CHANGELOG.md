@@ -143,3 +143,7 @@
 ## Version 36 – 09.12.2026
 - Meilenstein: Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helle Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
 - In atmosphaere.js die Shader um uSpektralModulation, uHaloWeichheit, uKernKontrast erweitert und im Fragment-Shader verdrahtet; in index.html die beiden Funktionen importiert, aufgerufen (Spektralfarben an, Halo weicher) und toter Import-Code (nicht existente Imports) bereinigt. Den Fehler gleich repariert.
+
+## Version 37 – 09.12.2026
+- Meilenstein: Politur: Kamera-Distanz 160 für vollen Kuppel-Überblick, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65 für präzise Sterne, Top-Bar minimal, Hinweis-Toast bedarfsweise, toter Code (_hintTimer doppelt, ungenutzte Imports) entfernt.
+- Kamera auf 160 Distanz, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65, Top-Bar noch kompakter, Hinweis-Toast nur bei Bedarf, doppelte _hintTimer-Zeile und ungenutzte Imports bereinigt, PLAN.md um Politur-Meilenstein ergänzt.
