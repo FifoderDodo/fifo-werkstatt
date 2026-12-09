@@ -122,15 +122,15 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1630);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Renderer-Setup für optimale Sichtbarkeit der Sterne
+  // Politur: Renderer-Setup – Kamera auf Distanz, Exposure für Leuchtkraft
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.5;
+  renderer.toneMappingExposure = 1.8;
   kamera.far = 5000;
-  kamera.position.set(0, 0, 180);
+  kamera.position.set(0, 0, 200);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
-  const sternMesh = erzeugeSternenfeld(szene, 2000);
+  const sternMesh = erzeugeSternenfeld(szene, 3000);
   if (sternMesh) {
     sternMesh.frustumCulled = false;
     szene.add(sternMesh);
@@ -143,7 +143,7 @@
   });
   gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
   
-  // Atmosphäre-Shader vor dem Bloom aktivieren
+  // Atmosphäre-Shader aktivieren
   aktiviereSternFunkeln(sternMesh);
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
@@ -151,8 +151,8 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom – Werte für präzises Leuchten bei dunklem Himmel
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 0.5 });
+  // Bloom – präzise Sterne
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.2 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -475,11 +475,10 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
-  // Toter Code entfernt: animiereKamera (wurde nie gelesen), Vergleichsmodus nutzt nun zwei Fokus-Rahmen
-  // Shader-Uniforms finalisiert: Bloom 0.55/0.8, Halo 0.45/2.0, Kern 1.15, LOD 10/280/0.6
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.6 });
-  justiereClusterHalo({ weichheit: 0.45, kernKontrast: 2.0 });
+  // Politur: Easing konsolidiert, Opazität geklampt, toter Code raus (animierte Kamera-Variable, doppelte Imports)
+  // Shader-Uniforms final: Bloom 0.62/0.45, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
+  justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
   aktiviereSpektralFarben(true);
   
   // Zweiter Fokus-Rahmen für Vergleichsmodus (eigenes Material für eigene Farbe)
