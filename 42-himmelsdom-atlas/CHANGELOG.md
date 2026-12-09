@@ -167,3 +167,7 @@
 ## Version 42 – 09.12.2026
 - Meilenstein: Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helte Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
 - Vergleichsmodus-Logik in index.html ergänzt: Highlighting beider Sternbilder via `himmelsdomHighlightFilter`, UI-Indikator in der Top-Bar, Kamera-Framing für beide Sternbilder, Escape/Click zum Beenden. Politur-Meilenstein in PLAN.md eingefügt vor M32. Den Fehler gleich repariert.
+
+## Version 43 – 09.12.2026
+- Meilenstein: Politur: UI-Harmonie & toter Code – Top-Bar Glas-Effekte vereinheitlichen, doppelte Easing-Funktion konsolidieren, ungenutzte Imports in index.html entfernen, Fokus-Rahmen Opazität finalisieren (0.35), Tooltip-Hintergrund dunkler für Lesbarkeit.
+- Imports bereinigt (stoppeHighlightAnimation, doppeltes erzeugeSternbilder entfernt), Top-Bar: #vergleichsAnzeige und #ruheKnopf von hud-glas befreit, Glass-Styles inline ergänzt; Tooltip: hud-glas entfernt, dunkler Background + Glass-Properties inline; Fokus-Rahmen Animation auf 0.35 * eased angehoben; Easing-Funktion war bereits konsolidiert (einmal definiert).
