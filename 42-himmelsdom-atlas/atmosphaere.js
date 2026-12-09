@@ -72,12 +72,12 @@ export function aktiviereSternFunkeln(sternMesh) {
         float dist = length(mvZentrum.xyz);
 
         float nahSkala = smoothstep(4.0, uLodNah, dist);
-        float fernSkala = 1.0 - 0.35 * smoothstep(65.0, uLodFern, dist);
-        float lodGroesse = mix(0.45, 0.92, nahSkala) * fernSkala;
+        float fernSkala = 1.0 - 0.32 * smoothstep(65.0, uLodFern, dist);
+        float lodGroesse = mix(0.55, 0.98, nahSkala) * fernSkala;
 
         float fernFaktor = smoothstep(65.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
-        vLodHalo = mix(1.0, 0.30, fernFaktor);
+        vLodHalo = mix(1.0, 0.35, fernFaktor);
 
         vec3 lokal = position * (0.88 + 0.16 * vFunkeln) * lodGroesse;
         vec4 mvPosition = vec4(lokal, 1.0);
@@ -106,10 +106,10 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 22.0);
-        float halo = pow(d, 7.0) * 0.11 * vLodHalo;
+        float kern = pow(d, 19.0);
+        float halo = pow(d, 5.5) * 0.16 * vLodHalo;
         float gesamt = (kern * (1.45 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.6) * gesamt;
+        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.5) * gesamt;
         float alpha = clamp((kern * 1.4 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -173,7 +173,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.045 * clusterIntensitaet);
+      clusterStaerke.push(0.085 * clusterIntensitaet);
     }
   });
 
