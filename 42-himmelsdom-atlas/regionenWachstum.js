@@ -144,20 +144,6 @@ function waehleSternIndex(originalIdx, lokaleZuordnung, belegteSterne, freieSter
 }
 
 /**
- * Erfasst die von erzeugeSternbilder erzeugte Three.js-Gruppe in der Szene.
- */
-export function erfasseSternbilderGruppe(szene, erzeugeFn) {
-  const vorher = new Set(szene.children);
-  erzeugeFn();
-  for (const objekt of szene.children) {
-    if (!vorher.has(objekt)) {
-      return objekt;
-    }
-  }
-  return null;
-}
-
-/**
  * Startet das animierte Linien-Wachstum für das fokussierte Sternbild.
  */
 export function starteLinienWachstum(szene, sternbild, sternPositionen, sternbilderGruppe) {
