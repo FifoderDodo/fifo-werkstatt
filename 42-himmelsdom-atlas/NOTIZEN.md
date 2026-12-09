@@ -327,3 +327,12 @@ Custom Bloom/Post-Processing-Pipeline (`aktiviereBloomPipeline`) in `nebelKorrek
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 37 (09.12.2026 00:49, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M19 (Dynamische LOD für Sterne) direkt in den Vertex- und Fragment-Shadern von `atmosphaere.js`, sodass Größe, Halo und Opazität der Sterne sowie des Cluster-Leuchtens dynamisch anhand der Kamera-Distanz skaliert werden; dabei muss die Instanz-Mitte im View-Space exakt berechnet werden, damit die Rotation des Himmels und das Zoomen konsistent bleiben und ferne Sterne n
+
+Dynamische LOD für Sterne (`konfiguriereSternLOD` und distanzbasierte Größen-, Halo- und Opazitäts-Skalierung im Stern- sowie Cluster-Shader in `atmosphaere.js`) ergänzt, in `index.html` aktiviert und M19 in `PLAN.md` abgehakt; im Browser-Test sind nahe Sterne klar und ferne Sterne fein abgedämpft ohne Klumpenbildung oder Konsolenfehler. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
