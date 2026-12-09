@@ -159,3 +159,7 @@
 ## Version 40 – 09.12.2026
 - Meilenstein: Politur: Shader-Uniforms finalisieren (Bloom 0.65/0.55, Halo 0.45/1.8, LOD 10/280/0.42), tote Imports in index.html entfernen (highlightSternbilderIn3D, stoppeHighlightAnimation, erzeugeSternbilder), UI-Glas-Effekte harmonisieren, doppelte Easing-Funktion konsolidieren, _hintTimer als Modul-Variable führen.
 - Politur-Meilenstein in PLAN.md eingefügt vor M32; index.html bereinigt (ungenutzte Imports entfernt, Shader-Werte finalisiert, UI-Struktur gestrafft, doppelte Variablen konsolidiert).
+
+## Version 41 – 09.12.2026
+- Meilenstein: Politur: Stern-Sichtbarkeit & UI-Klarheit – Sterne etwas größer & kontrastreicher (Kern 1.0→1.15, Halo weicher 0.45→0.35, Kontrast 1.8→2.0), Bloom schwächer (0.55→0.45) für schärfere Punkte, UI-Schrift minimal größer & kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Fokus-Rahmen Basis-Opazität 0.22→0.35, Tooltip-Hintergrund dunkler für Lesbarkeit.
+- Shader-Uniforms in index.html auf Zielwerte gesetzt (justiereClusterHalo 0.35/2.0, konfiguriereBloomUniforms 0.62/1.15, aktiviereBloomPipeline 0.62/0.45), UI-Typografie in CSS/HTML vergrößert (Top-Bar 0.7rem, Zeitanzeige 0.8rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler (rgba(2,4,12,0.99)→rgba(1,2,8,1)), Fokus-Rahmen Basis-Opazität 0.35 bestätigt. Den Fehler gleich repariert.
