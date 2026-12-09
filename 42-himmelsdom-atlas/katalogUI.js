@@ -47,32 +47,32 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(260px, calc(100vw - 2rem)); max-height: min(284px, calc(100vh - 9rem)); display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(14, 21, 44, 0.72), rgba(8, 12, 28, 0.80)); border: 1px solid rgba(140, 185, 255, 0.22); border-radius: 12px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
-    #sternbild-katalog.eingeklappt { max-height: 44px; width: fit-content; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 0.75rem; left: 0.75rem; width: min(220px, calc(100vw - 1.5rem)); max-height: min(260px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(14, 21, 44, 0.78), rgba(8, 12, 28, 0.85)); border: 1px solid rgba(140, 185, 255, 0.18); border-radius: 10px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
+    #sternbild-katalog.eingeklappt { max-height: 40px; width: fit-content; }
     #sternbild-katalog.eingeklappt #katalog-koerper, #sternbild-katalog.eingeklappt #katalog-reset { display: none; }
-    #katalog-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(170, 200, 255, 0.16); }
-    #katalog-titel-wrap { display: flex; align-items: center; gap: 0.35rem; min-width: 0; flex: 1; }
-    #katalog-titel { margin: 0; font-size: 0.82rem; letter-spacing: 0.01em; white-space: nowrap; display: flex; align-items: baseline; }
-    #katalog-zaehler { font: 0.7rem monospace; color: #9fb3d9; margin-left: 0.3rem; }
-    #katalog-besucht-zaehler { font: 0.7rem monospace; color: #88d988; background: rgba(136, 217, 136, 0.12); border: 1px solid rgba(136, 217, 136, 0.25); border-radius: 4px; padding: 0.1rem 0.35rem; flex-shrink: 0; }
-    #katalog-reset { background: transparent; border: 1px solid rgba(255, 180, 80, 0.35); color: #ffb450; border-radius: 6px; padding: 0.12rem 0.4rem; font: 0.68rem monospace; cursor: pointer; flex-shrink: 0; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
-    #katalog-reset:hover { background: rgba(255, 180, 80, 0.18); color: #ffcc88; border-color: rgba(255, 180, 80, 0.55); }
-    #katalog-toggle { background: transparent; border: 1px solid rgba(255, 255, 255, 0.22); color: #d7e1f5; border-radius: 6px; width: 24px; height: 24px; cursor: pointer; font: 0.95rem/1 monospace; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    #katalog-toggle:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    #katalog-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(170, 200, 255, 0.12); }
+    #katalog-titel-wrap { display: flex; align-items: center; gap: 0.3rem; min-width: 0; flex: 1; }
+    #katalog-titel { margin: 0; font-size: 0.78rem; letter-spacing: 0.01em; white-space: nowrap; display: flex; align-items: baseline; }
+    #katalog-zaehler { font: 0.65rem monospace; color: #9fb3d9; margin-left: 0.25rem; }
+    #katalog-besucht-zaehler { font: 0.65rem monospace; color: #88d988; background: rgba(136, 217, 136, 0.1); border: 1px solid rgba(136, 217, 136, 0.2); border-radius: 3px; padding: 0.08rem 0.3rem; flex-shrink: 0; }
+    #katalog-reset { background: transparent; border: 1px solid rgba(255, 180, 80, 0.3); color: #ffb450; border-radius: 5px; padding: 0.1rem 0.35rem; font: 0.62rem monospace; cursor: pointer; flex-shrink: 0; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+    #katalog-reset:hover { background: rgba(255, 180, 80, 0.15); color: #ffcc88; border-color: rgba(255, 180, 80, 0.5); }
+    #katalog-toggle { background: transparent; border: 1px solid rgba(255, 255, 255, 0.18); color: #d7e1f5; border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font: 0.85rem/1 monospace; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #katalog-toggle:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
     #katalog-koerper { display: flex; flex-direction: column; min-height: 0; }
-    #katalog-suche-wrap { padding: 0.5rem 0.7rem; border-bottom: 1px solid rgba(170, 200, 255, 0.12); }
-    #katalog-suche { width: 100%; box-sizing: border-box; padding: 0.4rem 0.58rem; border-radius: 7px; border: 1px solid rgba(170, 200, 255, 0.25); background: rgba(6, 9, 22, 0.75); color: #eef3ff; font: 0.82rem monospace; outline: none; }
+    #katalog-suche-wrap { padding: 0.4rem 0.55rem; border-bottom: 1px solid rgba(170, 200, 255, 0.1); }
+    #katalog-suche { width: 100%; box-sizing: border-box; padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid rgba(170, 200, 255, 0.2); background: rgba(6, 9, 22, 0.75); color: #eef3ff; font: 0.75rem monospace; outline: none; }
     #katalog-suche:focus { border-color: #88b4ff; }
-    #katalog-liste { list-style: none; margin: 0; padding: 0.35rem 0.35rem 0.85rem; overflow-y: auto; max-height: calc(100vh - 12rem); scrollbar-width: thin; scrollbar-color: rgba(140, 185, 255, 0.28) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }
-    .katalog-eintrag { display: flex; align-items: center; gap: 0.55rem; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 0.42rem 0.55rem; color: #dfe8fa; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease; }
-    .katalog-eintrag:hover { background: rgba(136, 170, 255, 0.14); }
-    .katalog-eintrag.aktiv { background: rgba(136, 170, 255, 0.22); border-color: rgba(170, 200, 255, 0.45); }
-    .katalog-eintrag.besucht .katalog-punkt::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid #88d988; border-radius: 50%; box-shadow: 0 0 6px #88d988; left: -3px; top: -3px; }
-    .katalog-eintrag.besucht .katalog-name::after { content: " ✓"; color: #88d988; font-size: 0.75rem; margin-left: 0.25rem; }
-    .katalog-punkt { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; position: relative; }
+    #katalog-liste { list-style: none; margin: 0; padding: 0.3rem 0.3rem 0.7rem; overflow-y: auto; max-height: calc(100vh - 11rem); scrollbar-width: thin; scrollbar-color: rgba(140, 185, 255, 0.25) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent); }
+    .katalog-eintrag { display: flex; align-items: center; gap: 0.45rem; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 0.35rem 0.45rem; color: #dfe8fa; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .katalog-eintrag:hover { background: rgba(136, 170, 255, 0.12); }
+    .katalog-eintrag.aktiv { background: rgba(136, 170, 255, 0.18); border-color: rgba(170, 200, 255, 0.4); }
+    .katalog-eintrag.besucht .katalog-punkt::after { content: ""; position: absolute; width: 12px; height: 12px; border: 1.5px solid #88d988; border-radius: 50%; box-shadow: 0 0 4px #88d988; left: -2px; top: -2px; }
+    .katalog-eintrag.besucht .katalog-name::after { content: " ✓"; color: #88d988; font-size: 0.7rem; margin-left: 0.2rem; }
+    .katalog-punkt { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; position: relative; }
     .katalog-text { display: flex; flex-direction: column; min-width: 0; }
-    .katalog-name { font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .katalog-latein { font: 0.73rem monospace; color: #9bb0d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`;
+    .katalog-name { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .katalog-latein { font: 0.68rem monospace; color: #9bb0d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }`;
   document.head.appendChild(stil);
 }
 
