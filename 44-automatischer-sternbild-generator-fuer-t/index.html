@@ -4,8 +4,8 @@ import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./ster
 
 const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
 // Kamera vor steuerung() positionieren, damit Abstand und Winkel übernommen werden
-kamera.position.set(0, 1.5, 14.5);
-steuerung(kamera, renderer, new THREE.Vector3(0, 0.2, 0));
+kamera.position.set(0.3, 1.6, 15.8);
+steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0));
 
 // 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
 const hintergrundSterne = erzeugeHintergrundSterne(szene);
