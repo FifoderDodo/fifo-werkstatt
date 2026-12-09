@@ -747,3 +747,12 @@ In PLAN.md Politur-Meilenstein vor M32 eingefügt; in index.html Shader-Uniforms
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 83 (09.12.2026 17:32)
+Vorher verstanden: Dieser Schritt finalisiert die Shader-Uniforms (Stern-Kern, Halo, Kontrast, Bloom) und UI-Klarheit (Schriftgrößen, Kontraste, Fokus-Rahmen, Tooltip) gemäß Meilenstein-Spezifikation, behebt zuvor den fehlenden Import für highlightSternbilderIn3D.
+
+Fehlenden Import für highlightSternbilderIn3D in index.html hinzugefügt, UI-Typografie minimal vergrößert (Top-Bar 0.65rem, Zeitanzeige 0.75rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler, Fokus-Rahmen Basis-Opazität auf 0.35 vereinheitlicht, PLAN.md Meilenstein abgehakt und Nächstes-Mal-Eintrag ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
