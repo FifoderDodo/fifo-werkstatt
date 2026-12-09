@@ -847,3 +847,12 @@ Ersetze die manuelle Stern-Erstellung durch den Modul-Aufruf `erzeugeSternenfeld
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der jedoch keine Sterne oder astronomische Objekte anzeigt, sondern nur einen komplett schwarzen Hintergrund und eine UI-Steueru). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt (leerer schwarzer Bildschirm). Die UI-Elemente wirken isoliert, und es findet keine Darstellung der astronomischen Daten statt. Aufgrund des Fehlens jeglichen Inhalts ist das Ziel der Anwendung nicht erfüllt. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js.)
 ```
+
+## Teil 94 (09.12.2026 21:49)
+Vorher verstanden: Die Sterne sind im 3D-Raum nicht sichtbar, weil `himmel.js` die Funktion `gibSternMesh()` nicht exportiert, die in `index.html` importiert und für Shader-Aktivierung, Raycasting und Sternbild-Logik benötigt wird. Der InstancedMesh wird in `erzeugeSternenfeld` erstellt und der Szene hinzugefügt, aber nicht im Modul gespeichert, sodass `gibSternMesh()` `undefined` zurückgibt und Folgefehler verursac
+
+In `himmel.js` einen Modul-Speicher `_sternMesh` für den erzeugten InstancedMesh hinzugefügt, diesen in `erzeugeSternenfeld` gesetzt und `gibSternMesh()` als Export implementiert, damit die Referenz in `index.html` korrekt funktioniert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung, dargestellt in einem nahezu vollständig schwarzen Bildschirmbereich, mit kleinen UI-Elementen am oberen und). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz, wodurch kein astronomischer Inhalt oder ein 'Himmelsdom' erkennbar ist. Es sind keine Sterne oder astronomischen Strukturen sichtbar, die bewertet werden könnten. Die UI ist zwar vorhanden, aber der Hauptinhalt ist nicht geladen oder nicht sichtb Behebe genau das.
+```
