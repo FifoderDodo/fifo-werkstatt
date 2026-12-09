@@ -2,7 +2,6 @@
 // und die Sternbild-Linien (Verbindungslisten auf Stern-Indizes)
 
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
-let _sternMesh = null;       // Referenz auf das InstancedMesh für Raycasting
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
 let _sternMeshRef = null;
@@ -33,77 +32,53 @@ export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
 
 export function highlightSternbilderIn3D(sternbilder) {
   if (!_sternMeshRef || !_sternPositionenRef || !_sternbildZuSternRef) return;
-  
-  const geometry = _sternMeshRef.geometry;
-  const colors = geometry.attributes.color;
-  const instanceCount = _sternMeshRef.count;
-  
-  // Erst alle auf Basis-Farbe zurücksetzen
+
+  if (!sternbilder || sternbilder.length === 0 || (_sternbilderDaten && sternbilder.length >= _sternbilderDaten.length)) {
+    stoppeHighlightAnimation();
+    return;
+  }
+
+  const colors = _sternMeshRef.geometry.attributes.color;
   if (_originalFarben) {
     colors.array.set(_originalFarben);
   }
-  
-  if (!sternbilder || sternbilder.length === 0) {
-    colors.needsUpdate = true;
-    return;
-  }
-  
-  // Indizes der Sterne sammeln, die zu den gefilterten Sternbildern gehören
+
   const highlightIndices = new Set();
   for (const sb of sternbilder) {
-    if (sb.indices) {
-      for (const pair of sb.indices) {
-        highlightIndices.add(pair[0]);
-        highlightIndices.add(pair[1]);
-      }
+    if (!sb.indices) continue;
+    for (const [a, b] of sb.indices) {
+      highlightIndices.add(a);
+      highlightIndices.add(b);
     }
   }
-  
-  // Highlight-Farbe anwenden (warmes Gold)
+
   const highlightColor = new THREE.Color(0xffcc66);
-  
-  for (let i = 0; i < instanceCount; i++) {
-    if (highlightIndices.has(i)) {
-      colors.setXYZ(i, highlightColor.r, highlightColor.g, highlightColor.b);
+  for (const idx of highlightIndices) {
+    if (idx < _sternMeshRef.count) {
+      colors.setXYZ(idx, highlightColor.r, highlightColor.g, highlightColor.b);
     }
   }
-  
   colors.needsUpdate = true;
-  
-  // Pulsier-Animation starten
-  starteHighlightAnimation(sternbilder);
+
+  starteHighlightAnimation(highlightIndices);
 }
 
-function starteHighlightAnimation(sternbilder) {
+function starteHighlightAnimation(highlightIndices) {
   if (_highlightAnimFrame) cancelAnimationFrame(_highlightAnimFrame);
   _highlightZeit = 0;
-  
-  const highlightIndices = new Set();
-  for (const sb of sternbilder) {
-    if (sb.indices) {
-      for (const pair of sb.indices) {
-        highlightIndices.add(pair[0]);
-        highlightIndices.add(pair[1]);
-      }
-    }
-  }
-  
+
   function animate() {
     _highlightZeit += 0.05;
     const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2);
-    
+
     if (!_sternMeshRef || !_sternMeshRef.geometry) return;
     const colors = _sternMeshRef.geometry.attributes.color;
-    
+
     for (const idx of highlightIndices) {
       const baseIdx = idx * 3;
-      // Pulsieren zwischen Gold und hellerem Gold
-      const r = 1.0;
-      const g = 0.8 * pulse + 0.2;
-      const b = 0.0;
-      colors.array[baseIdx] = r;
-      colors.array[baseIdx + 1] = g;
-      colors.array[baseIdx + 2] = b;
+      colors.array[baseIdx] = 1.0;
+      colors.array[baseIdx + 1] = 0.8 * pulse + 0.2;
+      colors.array[baseIdx + 2] = 0.0;
     }
     colors.needsUpdate = true;
     _highlightAnimFrame = requestAnimationFrame(animate);
@@ -189,7 +164,6 @@ export function erzeugeSternenfeld(szene, anzahl) {
     sternGeo.setAttribute('color', new THREE.InstancedBufferAttribute(farbArray, 3));
     
     szene.add(sternMesh);
-    _sternMesh = sternMesh;
     
     // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
     return sternMesh;
