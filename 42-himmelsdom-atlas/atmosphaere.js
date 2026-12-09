@@ -2,7 +2,10 @@
 
 const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 1.0 }
+  uBloomSchwelle: { value: 1.0 },
+  uLodNah: { value: 18.0 },
+  uLodFern: { value: 135.0 },
+  uLodMinOpazitaet: { value: 0.50 }
 };
 
 const _nebelUniforms = {
@@ -43,12 +46,17 @@ export function aktiviereSternFunkeln(sternMesh) {
     uniforms: _funkelUniforms,
     vertexShader: `
       uniform float uZeit;
+      uniform float uLodNah;
+      uniform float uLodFern;
+      uniform float uLodMinOpazitaet;
       attribute float aPhase;
       attribute float aTempo;
       attribute float aIntensitaet;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
+      varying float vLodOpazitaet;
+      varying float vLodHalo;
       varying vec3 vViewNormal;
       varying vec3 vViewDir;
 
@@ -64,7 +72,22 @@ export function aktiviereSternFunkeln(sternMesh) {
         vFunkeln = 0.55 + 0.45 * (0.7 * welle + 0.3 * mikro);
         vIntensitaet = aIntensitaet;
 
-        vec3 lokal = position * (0.85 + 0.25 * vFunkeln);
+        vec4 mvZentrum = vec4(0.0, 0.0, 0.0, 1.0);
+        #ifdef USE_INSTANCING
+          mvZentrum = instanceMatrix * mvZentrum;
+        #endif
+        mvZentrum = modelViewMatrix * mvZentrum;
+        float dist = length(mvZentrum.xyz);
+
+        float nahSkala = smoothstep(4.0, uLodNah, dist);
+        float fernSkala = 1.0 - 0.35 * smoothstep(65.0, uLodFern, dist);
+        float lodGroesse = mix(0.45, 0.92, nahSkala) * fernSkala;
+
+        float fernFaktor = smoothstep(65.0, uLodFern, dist);
+        vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
+        vLodHalo = mix(1.0, 0.30, fernFaktor);
+
+        vec3 lokal = position * (0.72 + 0.18 * vFunkeln) * lodGroesse;
         vec4 mvPosition = vec4(lokal, 1.0);
         vec3 instNormal = normal;
 
@@ -84,16 +107,18 @@ export function aktiviereSternFunkeln(sternMesh) {
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
+      varying float vLodOpazitaet;
+      varying float vLodHalo;
       varying vec3 vViewNormal;
       varying vec3 vViewDir;
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 11.0);
-        float halo = pow(d, 2.6) * 0.26;
-        float gesamt = (kern * (1.2 + 0.55 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle;
-        vec3 leuchten = vFarbe * gesamt;
-        float alpha = clamp((kern + halo) * min(vIntensitaet, 1.35), 0.0, 1.0);
+        float kern = pow(d, 22.0);
+        float halo = pow(d, 7.0) * 0.10 * vLodHalo;
+        float gesamt = (kern * (1.05 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.35) * gesamt;
+        float alpha = clamp((kern * 1.1 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
     `,
@@ -279,8 +304,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
       void main() {
         vFarbe = aFarbe;
         float atmen = 0.9 + 0.1 * sin(uZeit * 0.45 + position.x * 0.12 + position.z * 0.12);
-        vStaerke = aStaerke * atmen;
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        float dist = length(mvPosition.xyz);
+        float clusterLod = 1.0 - 0.55 * smoothstep(55.0, 128.0, dist);
+        vStaerke = aStaerke * atmen * clusterLod;
         gl_PointSize = clamp(1200.0 / max(-mvPosition.z, 10.0), 18.0, 95.0);
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -316,6 +343,15 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 export function konfiguriereBloomUniforms({ bloomSchwelle = 1.15, leuchtStaerke = 1.25 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
+}
+
+/**
+ * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
+ */
+export function konfiguriereSternLOD({ nahDistanz = 22.0, fernDistanz = 128.0, minOpazitaet = 0.35 } = {}) {
+  _funkelUniforms.uLodNah.value = nahDistanz;
+  _funkelUniforms.uLodFern.value = fernDistanz;
+  _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
 }
 
 /**
