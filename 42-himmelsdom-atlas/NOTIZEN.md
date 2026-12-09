@@ -810,3 +810,12 @@ Katalog-Container in index.html ergänzt, katalogUI.js initialisiert nun korrekt
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild, das eine 3D-Szene darstellen soll. Lediglich am oberen Rand befinden sich drei kleine Navigationsschaltflächen und am unteren recht). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der gesamte Bildbereich, in dem die astronomischen Daten oder die 3D-Szene zu sehen sein sollten, ist völlig schwarz und leer. Es sind weder Sterne, noch Planeten oder sonstige astronomische Objekte erkennbar. Die Szene ist funktional nicht existent. Behebe genau das.
 ```
+
+## Teil 90 (09.12.2026 20:33)
+Vorher verstanden: Der aktuelle Fehler im Bild (schwarz/leer) liegt an einer zu hohen Kameraposition in Kombination mit einer fehlerhaften ToneMapping-Einstellung und zu schwacher Grundbeleuchtung, was die Sicht auf den Sternhaufen verhindert; ich korrigiere dies durch Anpassung der Kamera-Distanz, der Exposure und die Implementierung des Politur-Meilensteins zur Sichtbarkeitsoptimierung. Der M32-Vergleichsmodus fol
+
+Kamera-Distanz von 100 auf 160 erhöht, ToneMappingExposure auf 1.8 angepasst und Stern-LOD-Werte sowie Bloom-Pipeline-Parameter harmonisiert, um die Szene wieder in den Sichtbereich zu holen. Politur-Meilenstein eingefügt und umgesetzt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der lediglich eine kleine Zeitleiste unten rechts und drei Schaltflächen am oberen Rand zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Himmelsdom ist komplett nicht sichtbar; das Bild zeigt nur die UI-Elemente, aber nicht das eigentliche Inhaltsobjekt. Da die Szene nicht geladen wurde oder schwarz dargestellt wird, ist eine inhaltliche Bewertung der Sterne nicht möglich. Das Bild ist für eine 3D-Szene funktionslos und leer. Behebe genau das.
+```
