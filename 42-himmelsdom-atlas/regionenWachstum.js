@@ -71,10 +71,11 @@ export function gruppiereInHimmelssektoren(sternbilder, sternPositionen, sternMe
     sektorListe.forEach((sb, posImSektor) => {
       const anzahlImSektor = sektorListe.length;
       const kreisWinkel = (posImSektor / Math.max(1, anzahlImSektor)) * Math.PI * 2;
-      const spreizung = anzahlImSektor > 1 ? 0.22 : 0;
+      const spreizung = anzahlImSektor > 1 ? 0.16 : 0;
 
       const sbTheta = basisTheta + Math.cos(kreisWinkel) * spreizung;
-      const sbPhi = Math.max(0.14, Math.min(Math.PI - 0.14, basisPhi + Math.sin(kreisWinkel) * spreizung * 0.7));
+      const sbPhi = Math.max(0.18, Math.min(Math.PI - 0.18, basisPhi + Math.sin(kreisWinkel) * spreizung * 0.7));
+      const basisRadius = 42 + (sektorIndex % 3) * 2.5 + (posImSektor % 2) * 1.0;
 
       // Eindeutige Sterne dieses Sternbilds sammeln
       const sternListe = [];
@@ -87,13 +88,13 @@ export function gruppiereInHimmelssektoren(sternbilder, sternPositionen, sternMe
       sternListe.forEach((sternIdx, k) => {
         const pos = sternPositionen[sternIdx];
         if (!pos) return;
-        const radius = pos.length() || 45;
+        const radius = basisRadius + ((k % 3) - 1) * 0.6;
 
         // Organische Anordnung innerhalb des Sternbild-Clusters
         const winkel = (k / Math.max(1, sternListe.length)) * Math.PI * 2 + (sb.sektor * 0.37);
-        const abstand = 0.055 + ((k % 3) * 0.025);
+        const abstand = 0.042 + ((k % 3) * 0.018);
         const theta = sbTheta + Math.cos(winkel) * abstand;
-        const phi = Math.max(0.1, Math.min(Math.PI - 0.1, sbPhi + Math.sin(winkel) * abstand * 0.8));
+        const phi = Math.max(0.12, Math.min(Math.PI - 0.12, sbPhi + Math.sin(winkel) * abstand * 0.8));
 
         pos.set(
           radius * Math.sin(phi) * Math.cos(theta),
