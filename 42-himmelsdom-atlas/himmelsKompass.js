@@ -88,10 +88,10 @@ export function initialisiereHimmelsKompass() {
     width: "76px",
     height: "76px",
     borderRadius: "50%",
-    background: "rgba(10, 14, 34, 0.72)",
-    border: "1px solid rgba(136, 204, 255, 0.38)",
-    backdropFilter: "blur(6px)",
-    boxShadow: "0 0 14px rgba(20, 40, 90, 0.45)"
+    background: "rgba(12, 18, 40, 0.78)",
+    border: "1px solid rgba(140, 185, 255, 0.24)",
+    backdropFilter: "blur(10px)",
+    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
   });
 
   const zeiger = document.createElement("div");
