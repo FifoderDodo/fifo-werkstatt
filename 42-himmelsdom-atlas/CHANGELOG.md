@@ -171,3 +171,7 @@
 ## Version 43 – 09.12.2026
 - Meilenstein: Politur: UI-Harmonie & toter Code – Top-Bar Glas-Effekte vereinheitlichen, doppelte Easing-Funktion konsolidieren, ungenutzte Imports in index.html entfernen, Fokus-Rahmen Opazität finalisieren (0.35), Tooltip-Hintergrund dunkler für Lesbarkeit.
 - Imports bereinigt (stoppeHighlightAnimation, doppeltes erzeugeSternbilder entfernt), Top-Bar: #vergleichsAnzeige und #ruheKnopf von hud-glas befreit, Glass-Styles inline ergänzt; Tooltip: hud-glas entfernt, dunkler Background + Glass-Properties inline; Fokus-Rahmen Animation auf 0.35 * eased angehoben; Easing-Funktion war bereits konsolidiert (einmal definiert).
+
+## Version 44 – 10.12.2026
+- Meilenstein: Politur: Top-Bar & Kompass entzerrt, ZEIT-Label lesbar gemacht, doppelten setzeSternMeshRef-Aufruf, ungenutzte Imports (gibSternMesh, erfasseSternbilderGruppe) & No-Op-Listener in index.html entfernt, Kamera-Vergleichs-Check korrigiert.
+- In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, den Himmelskompass auf `top: 2.45rem` unter die Top-Bar gerückt, dem Zeit-Panel `color:#c0d4f0` gegeben sowie ungenutzte Imports (`gibSternMesh`, `erfasseSternbilderGruppe`), leere Event-Listener, den doppelten `setzeSternMeshRef`-Aufruf und den fehlerhaften `kameraAnim`-Null-Check in `index.html` bereinigt.
