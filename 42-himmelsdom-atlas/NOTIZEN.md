@@ -444,3 +444,12 @@ In katalogUI.js wurde ein weicher Ausblend-Verlauf am unteren Listenrand ergänz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 50 (09.12.2026 04:05, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M27 um, indem er eine Himmelsregionen-Legende (Nord-Krone, Äquator-Band, Süd-Krone) sowie die Auswahl aller 12 Himmelssektoren in den Katalog einbaut und gewählte Sektoren in 3D samt sanftem Kamera-Fokus hervorhebt; schiefgehen könnten Überlappungen im schmalen Katalog-Kopf, zu grelle Linien oder ein ungewolltes Öffnen der Info-Karte beim Sektor-Fokus.
+
+In katalogUI.js wurden die farbcodierte Himmelsregionen-Legende, das 12-Sektoren-Auswahlfeld und die Sektor-Anzeige pro Eintrag ergänzt, in himmel.js und index.html das sanfte Linien-/Stern-Highlight sowie der Sektor-Kamerafokus ohne Info-Karten-Zwang implementiert und M27 in PLAN.md abgehakt (SELBSTTEST OK und BROWSER OK ohne Konsolenfehler). (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die grafischen Markierungen der Sternbilder bestehen aus groben, pixeligen Linien, die nicht wie feine Lichtpunkte, sondern wie unsaubere Pfade wirken. Das Menü an der linken Seite wirkt überladen, die Schrift ist teilweise klein und die visuelle Hierarchie ist unruhig. Die Übergänge zwischen den fa Behebe genau das.
+```
