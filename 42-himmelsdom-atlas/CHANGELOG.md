@@ -127,3 +127,7 @@
 ## Version 32 – 09.12.2026
 - Meilenstein: M28: Astronomische Uhr & Jahreszeiten-Anzeige – Den Zeit-Reise-Slider um eine kompakte Monats-/Uhrzeit-Anzeige und einen „Jetzt“-Schnellknopf ergänzen.
 - UI-Kasten `#zeitKontrolle` in index.html um Monats-/Jahreszeiten-Text `zeitAnzeige` und Button `jetztKnopf` erweitert. Synchronisations-Funktion `aktualisiereZeit()` berechnet aus dem Rotationswinkel das Datum, die Jahreszeit und die Uhrzeit und erlaubt das Zurücksetzen per Klick.
+
+## Version 33 – 09.12.2026
+- Meilenstein: M29: Himmels-Ruhe-Modus – Ein kompakter HUD-Schalter (oder Taste H), der alle Menüs sanft ausblendet, damit man den Sternenhimmel im Vollbild genießen kann.
+- M29 im PLAN.md abgehakt, Rückblick aktualisiert und Sternen-Tone-Mapping sowie LOD-Mindestopazität für noch knackigere Sterne im Ruhemodus angepasst.
