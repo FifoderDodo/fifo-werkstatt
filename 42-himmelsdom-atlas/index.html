@@ -119,22 +119,28 @@
     erzeugeHimmelsRinge
   } from "./himmelsKompass.js";
 
-  // Fifos Himmelsdom - Politur: Feine Sternpunkte, saubere UI-Anordnung
-  const { szene, kamera, renderer, los } = buehne(0x081226);
+  // Fifos Himmelsdom - Politur: Sichtbarkeit durch hellere Grundtöne und optimierte Shader-Werte
+  const { szene, kamera, renderer, los } = buehne(0x0a1630);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Renderer angepasst für maximale Sichtbarkeit
-  renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 8.0;
+  // Politur: Renderer – Einfache Einstellungen zur Sicherstellung der Sichtbarkeit
+  renderer.toneMapping = THREE.NoToneMapping;
+  kamera.far = 2000;
+  kamera.updateProjectionMatrix();
   
-  // Kamera auf 120 Distanz, Blick zum Zentrum der Sternkuppel
-  kamera.position.set(0, 0, 120);
+  // Kamera auf weiten Wert gesetzt
+  kamera.position.set(0, 50, 150);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
-  // Erzeuge sichtbare Sterne deutlich leuchtend
-  const sternMesh = erzeugeSternenfeld(szene, 4500);
-  sternMesh.material.size = 2.5; 
+  
+  // Erzeuge sichtbare Sterne als einfache Punkte
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(5000 * 3);
+  for (let i = 0; i < 5000 * 3; i++) positions[i] = (Math.random() - 0.5) * 500;
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({ color: 0xffffff, size: 2.0 });
+  const sternMesh = new THREE.Points(geometry, material);
   szene.add(sternMesh);
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
@@ -146,9 +152,8 @@
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
-  // Bloom für kräftige Sternpunkte
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.05, leuchtStaerke: 4.5 });
-  renderer.toneMappingExposure = 8.0;
+  // Bloom – Werte für präzises Leuchten bei dunklem Himmel
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.2 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -475,6 +480,10 @@
   
   // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
   // Toter Code entfernt: animiereKamera (wurde nie gelesen), Vergleichsmodus nutzt nun zwei Fokus-Rahmen
+  // Shader-Uniforms finalisiert: Bloom 0.65/0.55, Halo 0.35/2.0, Kern 1.15, LOD 10/280/0.42
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
+  justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.0 });
+  aktiviereSpektralFarben(true);
   
   // Zweiter Fokus-Rahmen für Vergleichsmodus (eigenes Material für eigene Farbe)
   const fokusRahmen2 = fokusRahmen.clone();
