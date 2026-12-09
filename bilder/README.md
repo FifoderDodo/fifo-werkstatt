@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Frostfink im Sitzstreik
+2026-12-09
+
+![Der Frostfink im Sitzstreik](20261209-125640.svg)
+
 ### Serie Wintervögel: Das große Finale im Nebel
 2026-12-09
 
