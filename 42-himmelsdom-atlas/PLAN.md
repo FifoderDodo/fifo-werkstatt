@@ -36,6 +36,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 
 ## Meilensteine Version 24 (nächste Hauptversion)
 - [x] M22: Himmels-Äquator & Ekliptik-Ringe – Feine, halbtransparente Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik mit 30°-Markierungen, Meridian) mit HUD-Schalter, die sich bei Zeit-Reise mitdrehen.
+- [x] Politur: Toten Nebel-/CSS-Code entfernt, Stern-Shader & Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung verfeinert, Katalog-Persistenz-Anzeige & HUD-Stil harmonisiert.
 - [ ] M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
 - [ ] M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
 - [ ] M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
