@@ -363,3 +363,12 @@ Die Katalog-Seitenleiste wurde verbreitert und ihr Header so angepasst, dass Zä
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 41 (09.12.2026 01:49, von Fifos KI)
+Vorher verstanden: Wir implementieren Meilenstein M21 mit erweiterten Sternbild-Narrativen, dreistufiger Kapitel-Navigation, Web-Audio-Chimes/Sprachausgabe als Audio-Hinweise und persistentem Kapitel-Fortschritts-Tracking. Dabei fixieren wir die Canvas-Skalierung per CSS, um jegliche Ränder am unteren Bildrand zu verhindern.
+
+Neue Datei infokarte.js für erweiterte Kapitel-Geschichten mit Audio-Hinweisen und Fortschrittszähler angelegt sowie CSS-Canvas-Eigenschaften in index.html abgesichert und PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
