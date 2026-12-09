@@ -98,3 +98,12 @@ Orion besitzt jetzt seine vollständige Silhouette inklusive Schwert mit M42-Ori
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 12 (09.12.2026 09:17)
+Vorher verstanden: Alle 10 Punkte des Plans sind bereits vollständig umgesetzt und die 3D-Sternbild-Anwendung funktioniert einwandfrei. In diesem Abschluss-Schritt werden lediglich verbleibende ungenutzte Kommentar-Zeilen in index.html entfernt, um den Code sauber zu hinterlassen.
+
+Unnötigen Kommentar in index.html entfernt. Das Projekt ist nun vollständig abgeschlossen und alle Punkte sind erfüllt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
