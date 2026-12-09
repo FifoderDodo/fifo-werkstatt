@@ -47,7 +47,7 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(268px, calc(100vw - 2rem)); max-height: min(290px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.55); border: 1px solid rgba(170, 200, 255, 0.18); border-radius: 10px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(268px, calc(100vw - 2rem)); max-height: min(290px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(16, 24, 50, 0.76), rgba(8, 12, 28, 0.84)); border: 1px solid rgba(140, 185, 255, 0.22); border-radius: 12px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
     #sternbild-katalog.eingeklappt {
       max-height: 44px;
       width: fit-content;
