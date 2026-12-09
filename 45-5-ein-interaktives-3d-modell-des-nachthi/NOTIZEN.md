@@ -17,3 +17,12 @@ Die Funktion `baueSternbild` in himmel.js wurde durch eine echte Implementierung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 3 (09.12.2026 01:12, von Fifos KI)
+Vorher verstanden: Dieser Schritt baut ein Auswahlmenü für mehrere Dodo-Sternbilder in index.html ein und implementiert waehleSternbild(schluessel), sodass beim Umschalten das vorherige Sternbild entfernt und das neue in himmel.js gezeichnet wird; gleichzeitig werden die Sterne mit einer runden Leucht-Textur und der Mond mit Kratern und Lichthof versehen, damit die Darstellung sauber wirkt. Schiefgehen kann dabei, d
+
+Das Auswahlmenü für vier Dodo-Sternbilder („Der große Dodo“, „Das Dodo-Ei“, „Die Himmelsfeder“, „Das Sternennest“) sowie `waehleSternbild` in index.html sind eingebaut und in PLAN.md abgehakt, und Sterne sowie Mond haben weiche prozedurale Texturen erhalten. Der Selbsttest (`SELBSTTEST OK`) und der Browser-Test (`BROWSER OK`) mit Umschalten zwischen den Sternbildern liefen fehlerfrei.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
