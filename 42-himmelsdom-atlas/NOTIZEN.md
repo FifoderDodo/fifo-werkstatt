@@ -354,3 +354,12 @@ UI der Katalog-Seitenleiste auf moderne Sans-Serif-Typografie umgestellt, beim A
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 40 (09.12.2026 01:28, von Fifos KI)
+Vorher verstanden: Ich behebe die Überlappung zwischen Reset- und Einklapp-Button im Katalog-Header sowie die Überlappung zwischen der Info-Karte und dem Sternen-Reise-Button oben rechts, damit Meilenstein M20 (UI-Overhaul) sauber abgeschlossen werden kann; dabei muss darauf geachtet werden, dass der Katalog auch im eingeklappten Zustand und auf kleineren Bildschirmen bündig bleibt.
+
+Die Katalog-Seitenleiste wurde verbreitert und ihr Header so angepasst, dass Zähler, Reset- und Einklapp-Button ohne Überlappung passen und der eingeklappte Zustand kompakt bleibt; zudem sitzt die Info-Karte nun unterhalb des Sternen-Reise-Buttons und M20 wurde in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
