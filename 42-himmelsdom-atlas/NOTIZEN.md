@@ -702,3 +702,12 @@ ShaderMaterial für Linien-Wachstum erstellt (Vertex/Fragment), Wachstum per uFo
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm ohne sichtbare 3D-Sterne oder Himmelsdarstellung, lediglich mit UI-Elementen wie dem Zeit-Reise-Regler und Anzeige-Buttons.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 7 von 10): Der Bildschirm ist völlig leer; das eigentliche Kernobjekt (der Himmelsdom) ist nicht sichtbar. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Das UI nimmt zwar keinen großen Platz ein, aber der fehlende Bildinhalt macht das Erlebnis unbrauchbar. Behebe genau das.
 ```
+
+## Teil 78 (09.12.2026 16:45)
+Vorher verstanden: Der Bildschirm ist komplett schwarz (keine Sterne sichtbar), daher muss zuerst die Sichtbarkeit wiederhergestellt werden – Bloom-Schwellen zu hoch, Belichtung zu niedrig oder Shader-Uniforms zu restriktiv. Dann kann der Meilenstein (Linien-Shader-Konsolidierung, Kamera-Callback-Aufräumen, Vergleichs-Highlights harmonisieren) angegangen werden.
+
+Bloom-Schwellen in Shader-Uniforms und Post-Processing-Pipeline von 0.68 auf 0.35 gesenkt, Tone-Mapping-Exposure von 1.15 auf 1.35 angehoben, damit Sterne wieder sichtbar sind. Redundante Kamera-Animations-Callback-Variable `_hintTimer` bereinigt und Vergleichs-Highlight-Logik visuell beruhigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
