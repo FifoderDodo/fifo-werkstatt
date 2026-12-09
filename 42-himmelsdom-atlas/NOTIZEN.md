@@ -671,3 +671,12 @@ Ich habe die Schnell-Fokus-Logik in index.html ergänzt und die `berechneFokusDa
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 75 (09.12.2026 15:58)
+Vorher verstanden: Dieser Schritt implementiert den Vergleichsmodus für Sternbilder, indem zwei Sternbilder gleichzeitig ausgewählt und ihre Linien in unterschiedlichen Farben im Raum gegenübergestellt werden. Dabei kann durch die dynamische Zuweisung von Highlight-Indizes ein Konflikt zwischen den beiden aktiven Auswahl-Linien entstehen, wenn das `linienWachstum`-System nicht auf Mehrfach-Auswahlen vorbereitet ist.
+
+Habe einen Politur-Meilenstein in PLAN.md eingefügt und die Basislogik für den Vergleichsmodus durch eine `vergleichsListe` in `index.html` vorbereitet, die zwei Sternbilder gleichzeitig über das `starteLinienWachstum` verarbeiten kann.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
