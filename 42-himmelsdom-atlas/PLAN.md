@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- Shader-Tiefe & Sternenlicht-Verfeinerung abgeschlossen: Spektralfarben im Funkel-Shader aktiv, Bloom-Schwelle auf 0.78 geschärft, Cluster-Halo mit Weichheit 0.85 und Kernkontrast 1.15 sanfter abgestuft, ungenutzte Imports bereinigt. Nächstes Mal: M31 Zenit- & Pol-Schnellfokus umsetzen.
+- Sichtbarkeit wiederhergestellt (Bloom-Schwellen 0.35, Exposure 1.35), redundanter _hintTimer-Callback durch dataset.timerId ersetzt, Vergleichs-Highlights bei zwei Sternbildern sanfter gepulst. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
