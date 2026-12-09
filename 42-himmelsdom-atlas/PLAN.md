@@ -22,8 +22,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M27 abgeschlossen: Die 12 Himmelssektoren und 3 Haupt-Himmelsregionen (Nord-Krone, Äquator-Band, Süd-Krone) sind im Katalog filterbar und heben zugehörige Sternbilder in 3D hervor.
-- Als nächstes M28: Astronomische Uhr & Jahreszeiten-Anzeige umsetzen.
+- M28 abgeschlossen: Der Zeit-Reise-Slider wurde um eine elegante Monats-, Jahreszeiten- und Uhrzeit-Anzeige sowie einen "Jetzt"-Schnellknopf zum Zurücksetzen erweitert.
+- Als nächstes M29: Himmels-Ruhe-Modus umsetzen.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
@@ -45,5 +45,5 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M26: Klarere Sternbild-Silhouetten & UI-Balance – Sternbild-Verbindungslinien mit höherer Lesbarkeit (Opazität 0.36) und schlankerem Katalog-/Hinweis-Overlay für mehr freien Nachthimmel.
 - [x] Politur: Katalog-Listenrand mit weichem Ausblend-Verlauf & HUD-Glasstil (#zeitKontrolle, #tooltip) harmonisiert, doppelte Highlight-Logik/toten Code in himmel.js entfernt und katalogUI.js unter 300 Zeilen gestrafft.
 - [x] M27: Himmelsregionen-Legende & Sektor-Fokus – Die 12 Himmelssektoren (Nord-Krone, Äquator-Band, Süd-Krone) im Katalog filterbar machen und beim Auswählen sanft hervorheben.
-- [ ] M28: Astronomische Uhr & Jahreszeiten-Anzeige – Den Zeit-Reise-Slider um eine kompakte Monats-/Uhrzeit-Anzeige und einen „Jetzt“-Schnellknopf ergänzen.
+- [x] M28: Astronomische Uhr & Jahreszeiten-Anzeige – Den Zeit-Reise-Slider um eine kompakte Monats-/Uhrzeit-Anzeige und einen „Jetzt“-Schnellknopf ergänzen.
 - [ ] M29: Himmels-Ruhe-Modus – Ein kompakter HUD-Schalter (oder Taste H), der alle Menüs sanft ausblendet, damit man den Sternenhimmel im Vollbild genießen kann.
