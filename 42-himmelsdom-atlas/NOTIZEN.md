@@ -920,3 +920,12 @@ In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, den H
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 102 (10.12.2026 00:15, von Fifos KI)
+Vorher verstanden: In dieser Politur-Runde entferne ich toten und doppelten Code (`erfasseSternbilderGruppe` in `regionenWachstum.js`, doppelte Radius-Berechnung in `index.html`), bündele die Shader-Uniforms und verbessere die Stern-Brillanz sowie die Sichtbarkeit der Sternbild-Linien; dabei muss die Kamera-Fokusberechnung für Einzel- und Vergleichsmodus unverändert präzise bleiben.
+
+In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, die ungenutzte Funktion `erfasseSternbilderGruppe` aus `regionenWachstum.js` entfernt, `berechneFokusDaten` in `index.html` auf `berechneSternbildRadius` umgestellt, die Shader-Uniforms in `index.html` gebündelt (`bloomSchwelle: 0.62`, `leuchtStaerke: 0.95`) sowie in `atmosphaere.js` (Kern-Exponent 22, Halo 0.12, größere LO
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
