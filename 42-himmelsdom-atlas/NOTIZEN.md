@@ -453,3 +453,12 @@ In katalogUI.js wurden die farbcodierte Himmelsregionen-Legende, das 12-Sektoren
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die grafischen Markierungen der Sternbilder bestehen aus groben, pixeligen Linien, die nicht wie feine Lichtpunkte, sondern wie unsaubere Pfade wirken. Das Menü an der linken Seite wirkt überladen, die Schrift ist teilweise klein und die visuelle Hierarchie ist unruhig. Die Übergänge zwischen den fa Behebe genau das.
 ```
+
+## Teil 51 (09.12.2026 08:08)
+Vorher verstanden: Der aktuelle Schritt implementiert die „Himmelsregionen-Legende“ im Katalog, indem die 12 Himmelssektoren als filterbare Kategorien hinzugefügt werden, um den Benutzer bei der Navigation durch den Atlas zu unterstützen. Dabei kann es zu Anzeigefehlern in der UI-Hierarchie kommen, wenn die Sektoren-Filter nicht sauber mit dem bestehenden Suchfeld interagieren.
+
+Implementierung der `regionenKatalog` Logik in `katalogUI.js` und Integration in `index.html` zur Auswahl der Himmelssektoren. Die Filterung erfolgt nun über ein Dropdown-Menü, das die Himmelssektoren direkt ansteuert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne ist durchgehend mit zu großen, glühenden Lichtpunkten (Klumpen) umgesetzt, was die astronomische Präzision mindert. Die UI-Elemente wirken teilweise überproportional groß und überlagern den Sternenhimmel deutlich. Die Farbwahl ist etwas einseitig und die grafische Qualität Behebe genau das.
+```
