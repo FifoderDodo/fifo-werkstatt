@@ -47,7 +47,7 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(255px, calc(100vw - 2rem)); max-height: calc(100vh - 4.5rem); display: flex; flex-direction: column; background: rgba(12, 16, 36, 0.84); border: 1px solid rgba(170, 200, 255, 0.25); border-radius: 12px; color: #eef3ff; font-family: Georgia, serif; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px); z-index: 20; overflow: hidden; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(246px, calc(100vw - 2rem)); max-height: min(310px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.52); border: 1px solid rgba(170, 200, 255, 0.16); border-radius: 10px; color: #eef3ff; font-family: Georgia, serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; }
     #sternbild-katalog.eingeklappt #katalog-koerper {
       display: none;
     }
@@ -55,23 +55,23 @@ function initialisiereStil() {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.3rem;
-      padding: 0.65rem 0.7rem;
+      gap: 0.25rem;
+      padding: 0.55rem 0.6rem;
       border-bottom: 1px solid rgba(170, 200, 255, 0.16);
     }
     #katalog-titel-wrap {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       min-width: 0;
     }
     #katalog-titel {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       letter-spacing: 0.01em;
     }
     #katalog-zaehler {
-      font: 0.75rem monospace;
+      font: 0.72rem monospace;
       color: #9fb3d9;
       margin-left: 0.35rem;
     }
