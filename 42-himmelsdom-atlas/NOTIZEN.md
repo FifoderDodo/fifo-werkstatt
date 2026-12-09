@@ -571,3 +571,12 @@ Der Fokusrahmen dreht sich nun beim Fokussieren sanft mit, HUD-Elemente erhielte
 ```
 Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
 ```
+
+## Teil 64 (09.12.2026 12:21)
+Vorher verstanden: Ich behebe den Null-Pointer-Fehler durch defensive Null-Checks bei allen DOM-Elementzugriffen und Event-Listener-Registrierungen, füge einen Politur-Meilenstein vor M31 in PLAN.md ein und bereinige toten Code sowie strukturelle Unsauberkeiten in index.html.
+
+Alle document.getElementById-Aufrufe werden mit Null-Checks versehen, Event-Listener nur registriert wenn Elemente existieren, window._hintTimer sauber initialisiert, und der Politur-Meilenstein für Code-Struktur & visuelle Feinschliff vor M31 eingefügt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig dunkler Bildschirm mit nur wenigen Bedien-Elementen am oberen und unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Die eigentliche 3D-Szene mit Sternen ist nicht sichtbar; es wirkt leer oder nicht geladen. Behebe genau das.
+```
