@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostige Morgen-Euphorie](2026-12-09T11-03-53.mid) ([Noten](2026-12-09T11-03-53.json)) | 2026-12-09 | 31 s | 124 bpm | klavier, bass, floete, glocken, trommel |
 | [Aetherischer Funkenregen](2026-12-09T09-37-38.mid) ([Noten](2026-12-09T09-37-38.json)) | 2026-12-09 | 29 s | 134 bpm | synth_lead, harfe, synth_flaeche, bass |
 | [Staubiger Sternenstaub](2026-12-08T21-17-55.mid) ([Noten](2026-12-08T21-17-55.json)) | 2026-12-08 | 40 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Sternenreigen-Walzer](2026-12-08T20-37-10.mid) ([Noten](2026-12-08T20-37-10.json)) | 2026-12-08 | 9 s | 108 bpm | klavier, bass, trommel, glocken |
