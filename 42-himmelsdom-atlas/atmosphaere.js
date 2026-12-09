@@ -110,9 +110,9 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 22.0);
-        float halo = pow(d, 9.0) * 0.12 * vLodHalo;
-        float gesamt = (kern * (1.55 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float kern = pow(d, 24.0);
+        float halo = pow(d, 14.0) * 0.08 * vLodHalo;
+        float gesamt = (kern * (1.85 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
         float alpha = clamp((kern * 1.4 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
