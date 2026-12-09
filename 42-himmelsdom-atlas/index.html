@@ -163,8 +163,7 @@
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
   // Bloom – Pipeline aktivieren
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.3, staerke: 0.8, radius: 0.4 });
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.3, leuchtStaerke: 0.8 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.48, staerke: 0.75, radius: 0.45 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -352,24 +351,14 @@
   function berechneFokusDaten(sternbild, basisZentrum) {
     const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
     const weltZentrum = basisZentrum.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-    let maxRadius = 2.5;
-    const gesehen = new Set();
-    for (const [a, b] of sternbild.indices || []) {
-      for (const idx of [a, b]) {
-        if (!gesehen.has(idx) && sternPositionen[idx]) {
-          gesehen.add(idx);
-          const dist = sternPositionen[idx].distanceTo(basisZentrum);
-          if (dist > maxRadius) maxRadius = dist;
-        }
-      }
-    }
+    const rahmenRadius = berechneSternbildRadius(sternbild, basisZentrum);
+    const maxRadius = rahmenRadius / 1.18;
     const istPolOderZenit = basisZentrum.lengthSq() < 0.1 || Math.abs(basisZentrum.y) > 30;
     const richtung = istPolOderZenit 
       ? new THREE.Vector3(0, 1, 0) 
       : (weltZentrum.lengthSq() > 0.001 ? weltZentrum.clone().normalize() : new THREE.Vector3(0, 0, 1));
     const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
     const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
-    const rahmenRadius = Math.max(3.2, Math.min(14, maxRadius * 1.18));
     return { weltZentrum, kameraEnde, rahmenRadius, maxRadius };
   }
 
@@ -447,7 +436,8 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Shader-Uniforms final: Bloom 0.65/0.65, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
+  // Shader-Uniforms gebündelt: Bloom 0.62/0.95, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.62, leuchtStaerke: 0.95 });
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
   justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
   aktiviereSpektralFarben(true);
