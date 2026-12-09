@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Sternen-Dodo am frostigen Morgen
+2026-12-09
+
+![Der Sternen-Dodo am frostigen Morgen](20261209-083919.svg)
+
 ### Frosts Schnecke Nr. 412 - Der Anfang
 2026-12-08
 
