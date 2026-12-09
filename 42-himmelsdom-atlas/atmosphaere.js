@@ -111,11 +111,11 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 10.0);
-        float halo = pow(d, 4.0) * 0.20 * vLodHalo;
-        float gesamt = (kern * (1.1 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.35) * gesamt;
-        float alpha = clamp((kern * 1.15 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
+        float kern = pow(d, 22.0);
+        float halo = pow(d, 7.0) * 0.10 * vLodHalo;
+        float gesamt = (kern * (1.2 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.45) * gesamt;
+        float alpha = clamp((kern * 1.2 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
     `,
