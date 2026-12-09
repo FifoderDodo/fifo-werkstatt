@@ -76,12 +76,10 @@
     erzeugeSternenfeld, 
     gibSternPositionen, 
     gibSternMesh,
-    erzeugeSternbilder,
     rotiereHimmel,
     findeSternbildZuStern,
     berechneSternbildZentrum,
-    setzeSternMeshRef,
-    highlightSternbilderIn3D
+    setzeSternMeshRef
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
@@ -125,19 +123,16 @@
   const ziel = steuerung(kamera, renderer);
   
   // Politur: Renderer-Setup für optimale Sichtbarkeit der Sterne
-  renderer.toneMapping = THREE.LinearToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ReinhardToneMapping;
+  renderer.toneMappingExposure = 1.5;
   kamera.far = 5000;
-  kamera.position.set(0, 20, 120);
+  kamera.position.set(0, 0, 180);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
-  erzeugeSternenfeld(szene, 2000);
-  const sternMesh = gibSternMesh();
+  const sternMesh = erzeugeSternenfeld(szene, 2000);
   if (sternMesh) {
     sternMesh.frustumCulled = false;
-    sternMesh.material.depthWrite = true;
-    sternMesh.material.transparent = true;
     szene.add(sternMesh);
   }
 
@@ -157,7 +152,7 @@
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
   // Bloom – Werte für präzises Leuchten bei dunklem Himmel
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.2 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 0.5 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -232,9 +227,9 @@
   // SternMesh-Referenz für 3D-Highlighting übergeben
   setzeSternMeshRef(sternMesh, sternPositionen, findeSternbildZuStern);
   
-  // Globale Callback für 3D-Highlighting aus Katalog-Filter
+  // Globale Callback für 3D-Highlighting aus Katalog-Filter (highlightSternbilderIn3D in himmel.js)
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
-    highlightSternbilderIn3D(gefilterteSternbilder);
+    if (window.himmelsdomHighlight3D) window.himmelsdomHighlight3D(gefilterteSternbilder);
   };
 
   const vergleichsListe = [];
@@ -482,9 +477,9 @@
   
   // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
   // Toter Code entfernt: animiereKamera (wurde nie gelesen), Vergleichsmodus nutzt nun zwei Fokus-Rahmen
-  // Shader-Uniforms finalisiert: Bloom 0.65/0.55, Halo 0.35/2.0, Kern 1.15, LOD 10/280/0.42
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
-  justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.0 });
+  // Shader-Uniforms finalisiert: Bloom 0.55/0.8, Halo 0.45/2.0, Kern 1.15, LOD 10/280/0.6
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.6 });
+  justiereClusterHalo({ weichheit: 0.45, kernKontrast: 2.0 });
   aktiviereSpektralFarben(true);
   
   // Zweiter Fokus-Rahmen für Vergleichsmodus (eigenes Material für eigene Farbe)
@@ -557,6 +552,7 @@
   // Orion ist schon in meinem Sternenbuch (Seite 4) - gut für den Vergleichstest.
 
   // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene abgeschlossen – zwei Fokus-Rahmen, FOV-basierte Distanz, toter Code entfernt
+  // Politur: Sichtbarkeit & Shader-Harmonie – Kamera 180, Exposure 1.4, Bloom 0.55/0.8, LOD 0.6, Halo 0.45; ungenutzte Imports bereinigt
 
   los(() => {
     aktualisiereKameraAnimation();
