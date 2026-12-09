@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Heiterer Nieselregen](2026-12-09T19-24-54.mid) ([Noten](2026-12-09T19-24-54.json)) | 2026-12-09 | 26 s | 112 bpm | klavier, bass, trommel |
 | [Heiterer Nieselregen](2026-12-09T19-18-17.mid) ([Noten](2026-12-09T19-18-17.json)) | 2026-12-09 | 31 s | 76 bpm | klavier |
 | [Frostige Morgen-Euphorie](2026-12-09T11-03-53.mid) ([Noten](2026-12-09T11-03-53.json)) | 2026-12-09 | 31 s | 124 bpm | klavier, bass, floete, glocken, trommel |
 | [Aetherischer Funkenregen](2026-12-09T09-37-38.mid) ([Noten](2026-12-09T09-37-38.json)) | 2026-12-09 | 29 s | 134 bpm | synth_lead, harfe, synth_flaeche, bass |
