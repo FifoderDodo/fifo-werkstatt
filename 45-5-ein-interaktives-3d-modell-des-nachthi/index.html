@@ -5,10 +5,62 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fifos Nachthimmel</title>
   <style>
-    body { margin: 0; overflow: hidden; background: #050816; }
+    body { margin: 0; overflow: hidden; background: #050816; font-family: system-ui, -apple-system, sans-serif; }
+    #sternbild-menu {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(10, 18, 42, 0.78);
+      border: 1px solid rgba(255, 212, 138, 0.25);
+      backdrop-filter: blur(6px);
+      color: #f5ecd7;
+    }
+    #sternbild-menu .titel {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #ffd48a;
+      margin-right: 6px;
+    }
+    #sternbild-menu button {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 223, 158, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4efe6;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    #sternbild-menu button:hover {
+      background: rgba(255, 212, 138, 0.18);
+      border-color: rgba(255, 212, 138, 0.6);
+    }
+    #sternbild-menu button.aktiv {
+      background: rgba(255, 212, 138, 0.28);
+      border-color: #ffd48a;
+      color: #fff6dc;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
+  <nav id="sternbild-menu" aria-label="Sternbild-Auswahl">
+    <span class="titel">Dodo-Sternbilder:</span>
+    <button type="button" data-sternbild="dodo">Der große Dodo</button>
+    <button type="button" data-sternbild="ei">Das Dodo-Ei</button>
+    <button type="button" data-sternbild="feder">Die Himmelsfeder</button>
+    <button type="button" data-sternbild="nest">Das Sternennest</button>
+  </nav>
+
   <script type="module">
     import { buehne, steuerung, boden } from "./buehne.js";
     import { baueNachthimmel, baueSternbild, aktualisiereHimmel } from "./himmel.js";
@@ -22,17 +74,32 @@
 
     // Nachthimmel aufbauen
     const himmelGruppe = baueNachthimmel(szene);
+    let aktivesSternbild = null;
 
-    // Platzhalter für die Sternbild-Auswahl und den Mythos
+    // Wechselt das aktive Sternbild in der 3D-Szene und markiert den Menüpunkt
     function waehleSternbild(schluessel) {
-      console.log("kommt noch: waehleSternbild", schluessel);
-      baueSternbild(szene, schluessel);
+      if (aktivesSternbild) {
+        szene.remove(aktivesSternbild);
+      }
+      aktivesSternbild = baueSternbild(szene, schluessel);
+
+      const knoepfe = document.querySelectorAll("#sternbild-menu button");
+      knoepfe.forEach((knopf) => {
+        knopf.classList.toggle("aktiv", knopf.dataset.sternbild === schluessel);
+      });
+
       zeigeMythos(schluessel);
     }
 
     function zeigeMythos(schluessel) {
       console.log("kommt noch: zeigeMythos", schluessel);
     }
+
+    document.querySelectorAll("#sternbild-menu button").forEach((knopf) => {
+      knopf.addEventListener("click", () => {
+        waehleSternbild(knopf.dataset.sternbild);
+      });
+    });
 
     waehleSternbild("dodo");
 
