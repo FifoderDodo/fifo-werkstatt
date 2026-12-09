@@ -50,6 +50,27 @@
       color: #fff6dc;
       font-weight: 600;
     }
+    #mythos-tafel {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 90%;
+      max-width: 440px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(10, 18, 42, 0.88);
+      border: 1px solid rgba(255, 212, 138, 0.28);
+      backdrop-filter: blur(8px);
+      color: #f5ecd7;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #mythos-tafel h2 { margin: 0 0 10px 0; font-size: 18px; color: #ffd48a; letter-spacing: 0.02em; }
+    #mythos-tafel p { margin: 0; font-size: 15px; line-height: 1.55; opacity: 0.92; font-style: italic; }
+    #mythos-tafel .info { font-size: 12px; margin-top: 12px; opacity: 0.5; font-style: normal; display: block; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; }
   </style>
 </head>
 <body>
@@ -61,9 +82,15 @@
     <button type="button" data-sternbild="nest">Das Sternennest</button>
   </nav>
 
+  <article id="mythos-tafel" aria-live="polite">
+    <h2>Sternbild</h2>
+    <p>Lade Mythos...</p>
+    <span class="info">Klicke Sterne für Details (Platzhalter) • 3D-Navigation aktiv</span>
+  </article>
+
   <script type="module">
     import { buehne, steuerung, boden } from "./buehne.js";
-    import { baueNachthimmel, baueSternbild, aktualisiereHimmel } from "./himmel.js";
+    import { baueNachthimmel, baueSternbild, aktualisiereHimmel, STERNBILDER } from "./himmel.js";
 
     const { szene, kamera, renderer, los } = buehne(0x050816);
     kamera.position.set(0, 2.5, 11);
@@ -92,7 +119,14 @@
     }
 
     function zeigeMythos(schluessel) {
-      console.log("kommt noch: zeigeMythos", schluessel);
+      const daten = STERNBILDER[schluessel];
+      const tafel = document.getElementById("mythos-tafel");
+      if (daten && tafel) {
+        const knopfText = document.querySelector(`[data-sternbild="${schluessel}"]`).innerText;
+        tafel.querySelector("h2").innerText = knopfText;
+        tafel.querySelector("p").innerText = daten.mythos;
+        tafel.style.opacity = "1";
+      }
     }
 
     document.querySelectorAll("#sternbild-menu button").forEach((knopf) => {
