@@ -902,3 +902,12 @@ ToneMapping auf ACESFilmic mit Exposure 1.15 zurückgesetzt, Kamera auf 160 Dist
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne sichtbare 3D-Inhalte, Sterne oder Teilchen. Lediglich die UI-Elemente am oberen und unteren Rand sind erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist das Fehlen jeglicher visueller Daten der 3D-Szene. Der Himmel ist komplett schwarz, es sind keine Sterne oder Himmelskörper zu sehen. Die UI wirkt isoliert vor einem leeren, dunklen Hintergrund. Es gibt keine inhaltliche Substanz im Hauptbildbereich. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'setzeSternMeshRef(mesh, positionen, sternbildZuSternFn); highlightSternbilderIn3').)
 ```
+
+## Teil 100 (10.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Dieser Schritt stellt das fehlende Katalog-UI-Modul (`katalogUI.js`) wieder her und behebt fehlende bzw. fehlerhafte Bindungen in `index.html` (`erzeugeSternbilder`-Import, `let los`, Sektorgruppierung vor dem Erzeugen der Sternbild-Linien), damit der 3D-Himmelsdom überhaupt startet; schiefgehen könnten abweichende Export-Signaturen gegenüber `infokarte.js` oder unvollständige Filter-/Notizfunktio
+
+`katalogUI.js` mit Suche, 12-Sektoren-Filter, Entdecker-Archiv (`localStorage`) und Notiz-Speicher neu angelegt sowie in `index.html` `erzeugeSternbilder` importiert, `los` als `let` deklariert und `gruppiereInHimmelssektoren` vor `erzeugeSternbilder` aufgerufen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
