@@ -783,3 +783,12 @@ Vergleichsmodus-Logik in index.html ergänzt: Highlighting beider Sternbilder vi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 87 (09.12.2026 18:49)
+Vorher verstanden: Dieser Schritt bereinigt die UI-Struktur in index.html: ungenutzte und doppelte Imports aus himmel.js entfernen, nested hud-glas-Klassen in der Top-Bar auflösen (Vergleichsanzeige, Ruhe-Knopf), Tooltip von hud-glas auf soliden dunklen Hintergrund umstellen für Lesbarkeit, Fokus-Rahmen-Animations-Opazität von 0.22 auf 0.35 anheben zur Konsistenz mit Basis-Pulsing. Risiko: Durch Entfernen von hud-gl
+
+Imports bereinigt (stoppeHighlightAnimation, doppeltes erzeugeSternbilder entfernt), Top-Bar: #vergleichsAnzeige und #ruheKnopf von hud-glas befreit, Glass-Styles inline ergänzt; Tooltip: hud-glas entfernt, dunkler Background + Glass-Properties inline; Fokus-Rahmen Animation auf 0.35 * eased angehoben; Easing-Funktion war bereits konsolidiert (einmal definiert).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
