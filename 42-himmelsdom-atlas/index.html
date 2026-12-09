@@ -118,23 +118,44 @@
     erzeugeHimmelsRinge
   } from "./himmelsKompass.js";
 
-  // Fifos Himmelsdom - Politur: Sichtbarkeit durch hellere Grundtöne und optimierte Shader-Werte
-  const { szene, kamera, renderer, los } = buehne(0x0a1630);
+  // Fifos Himmelsdom - Initialisierung der Welt
+  const { szene, kamera, renderer, los } = buehne(0x000205);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Renderer-Setup – Kamera auf Distanz, Exposure für Leuchtkraft
-  renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.8;
-  kamera.far = 5000;
+  renderer.toneMapping = THREE.NoToneMapping;
+  kamera.far = 10000;
   kamera.position.set(0, 0, 200);
   kamera.lookAt(0, 0, 0);
+
+  // Sicherheitsnetz: Kamera-Reset bei Totalausfall (leere Szene, NaN-Position)
+  function resetKamera() {
+    kamera.position.set(0, 0, 160);
+    kamera.lookAt(0, 0, 0);
+    ziel.set(0, 0, 0);
+    kamera.updateProjectionMatrix();
+  }
+  // Prüfung pro Frame: unsichtbare Szene → Reset
+  let _leereFrames = 0;
+  const _ursprungsLos = los;
+  los = (callback) => _ursprungsLos((dt) => {
+    callback(dt);
+    if (!sternMesh || !sternMesh.visible || !sternMesh.geometry || kamera.position.lengthSq() === 0 || Number.isNaN(kamera.position.x)) {
+      _leereFrames++;
+      if (_leereFrames > 2) { resetKamera(); _leereFrames = 0; }
+    } else { _leereFrames = 0; }
+  });
   
   initialisiereHimmel(szene);
-  const sternMesh = erzeugeSternenfeld(szene, 3000);
-  if (sternMesh) {
-    sternMesh.frustumCulled = false;
-    szene.add(sternMesh);
+  const sternMesh = erzeugeSternenfeld(szene, 4000);
+  sternMesh.frustumCulled = false;
+  sternMesh.visible = true;
+  if (sternMesh.material) {
+    sternMesh.material.color.setHex(0xffffff);
+    sternMesh.material.transparent = false;
+    sternMesh.material.depthWrite = true;
   }
+  szene.add(sternMesh);
+  setzeSternMeshRef(sternMesh, gibSternPositionen(), findeSternbildZuStern);
 
   // Sicherstellen, dass die Geometrie bereit ist
   const sternPositionen = gibSternPositionen();
@@ -151,8 +172,9 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom – präzise Sterne
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.2 });
+  // Bloom – Pipeline aktivieren & präzise Sterne
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.55, staerke: 0.8, radius: 1.35 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.55, leuchtStaerke: 0.8 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
