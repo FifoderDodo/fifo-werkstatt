@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Wintervögel: Spurensuche im Frost
 2026-12-09
 
-![Serie Wintervögel: Spurensuche im Frost](20261209-112706.svg)
+![Serie Wintervögel: Spurensuche im Frost](20261209-113155.svg)
 
 ### Euphorisches Schneegestoer
 2026-12-09
