@@ -47,54 +47,61 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(235px, calc(100vw - 2rem)); max-height: min(300px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.55); border: 1px solid rgba(170, 200, 255, 0.18); border-radius: 10px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(268px, calc(100vw - 2rem)); max-height: min(290px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.55); border: 1px solid rgba(170, 200, 255, 0.18); border-radius: 10px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
     #sternbild-katalog.eingeklappt {
-      max-height: 38px;
+      max-height: 44px;
       width: fit-content;
     }
-    #sternbild-katalog.eingeklappt #katalog-koerper {
+    #sternbild-katalog.eingeklappt #katalog-koerper,
+    #sternbild-katalog.eingeklappt #katalog-reset {
       display: none;
     }
     #katalog-kopf {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.25rem;
-      padding: 0.55rem 0.6rem;
+      gap: 0.4rem;
+      padding: 0.45rem 0.6rem;
       border-bottom: 1px solid rgba(170, 200, 255, 0.16);
     }
     #katalog-titel-wrap {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       min-width: 0;
+      flex: 1;
     }
     #katalog-titel {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.01em;
+      white-space: nowrap;
+      display: flex;
+      align-items: baseline;
     }
     #katalog-zaehler {
-      font: 0.72rem monospace;
+      font: 0.7rem monospace;
       color: #9fb3d9;
-      margin-left: 0.35rem;
+      margin-left: 0.3rem;
     }
     #katalog-besucht-zaehler {
-      font: 0.75rem monospace;
+      font: 0.7rem monospace;
       color: #88d988;
       background: rgba(136, 217, 136, 0.12);
       border: 1px solid rgba(136, 217, 136, 0.25);
       border-radius: 4px;
-      padding: 0.1rem 0.4rem;
+      padding: 0.1rem 0.35rem;
+      flex-shrink: 0;
     }
     #katalog-reset {
       background: transparent;
       border: 1px solid rgba(255, 180, 80, 0.35);
       color: #ffb450;
       border-radius: 6px;
-      padding: 0.15rem 0.5rem;
-      font: 0.7rem monospace;
+      padding: 0.12rem 0.4rem;
+      font: 0.68rem monospace;
       cursor: pointer;
+      flex-shrink: 0;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     #katalog-reset:hover {
@@ -107,10 +114,13 @@ function initialisiereStil() {
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #d7e1f5;
       border-radius: 6px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       cursor: pointer;
-      font: 1rem/1 monospace;
+      font: 0.95rem/1 monospace;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
     #katalog-toggle:hover {
