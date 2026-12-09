@@ -5,12 +5,15 @@ const _funkelUniforms = {
   uBloomSchwelle: { value: 1.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
-  uLodMinOpazitaet: { value: 0.50 }
+  uLodMinOpazitaet: { value: 0.50 },
+  uSpektralModulation: { value: 0.0 }
 };
 
 const _clusterUniforms = {
   uZeit: { value: 0 },
-  uLeuchtStaerke: { value: 1.0 }
+  uLeuchtStaerke: { value: 1.0 },
+  uHaloWeichheit: { value: 0.85 },
+  uKernKontrast: { value: 1.15 }
 };
 
 let _clusterLeuchten = null;
@@ -96,6 +99,7 @@ export function aktiviereSternFunkeln(sternMesh) {
     `,
     fragmentShader: `
       uniform float uBloomSchwelle;
+      uniform float uSpektralModulation;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
@@ -109,7 +113,8 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kern = pow(d, 32.0);
         float halo = pow(d, 10.0) * 0.09 * vLodHalo;
         float gesamt = (kern * (1.55 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
+        vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
         float alpha = clamp((kern * 1.4 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -213,6 +218,8 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
     `,
     fragmentShader: `
       uniform float uLeuchtStaerke;
+      uniform float uHaloWeichheit;
+      uniform float uKernKontrast;
       varying vec3 vFarbe;
       varying float vStaerke;
 
@@ -220,9 +227,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         vec2 uv = gl_PointCoord - vec2(0.5);
         float dist = length(uv) * 2.0;
         if (dist > 1.0) discard;
-        float gauss = exp(-dist * dist * 8.5) * (1.0 - dist);
-        vec3 farbe = vFarbe * gauss * vStaerke * uLeuchtStaerke;
-        gl_FragColor = vec4(farbe, gauss * vStaerke);
+        float gauss = exp(-dist * dist * (8.5 * uHaloWeichheit)) * (1.0 - dist);
+        float kern = pow(1.0 - dist, uKernKontrast);
+        vec3 farbe = vFarbe * (gauss + kern * 0.15) * vStaerke * uLeuchtStaerke;
+        gl_FragColor = vec4(farbe, (gauss + kern * 0.1) * vStaerke);
       }
     `,
     transparent: true,
