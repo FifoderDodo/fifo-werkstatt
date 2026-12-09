@@ -3,11 +3,9 @@
 
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
-let _sternMesh = null;        // Referenz auf den InstancedMesh der Sterne
 
 let _sternMeshRef = null;
 let _sternPositionenRef = null;
-let _sternbildZuSternRef = null;
 let _highlightAnimFrame = null;
 let _highlightZeit = 0;
 let _originalFarben = null;
@@ -18,10 +16,9 @@ export function initialisiereHimmel(szene) {
     szene.add(licht);
 }
 
-export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
+export function setzeSternMeshRef(mesh, positionen) {
   _sternMeshRef = mesh;
   _sternPositionenRef = positionen;
-  _sternbildZuSternRef = sternbildZuSternFn;
   
   // Original-Farben speichern für Reset
   if (mesh && mesh.geometry && mesh.geometry.attributes.color) {
@@ -34,8 +31,8 @@ export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
   window.himmelsdomHighlight3D = highlightSternbilderIn3D;
 }
 
-export function highlightSternbilderIn3D(sternbilder) {
-  if (!_sternMeshRef || !_sternPositionenRef || !_sternbildZuSternRef) return;
+function highlightSternbilderIn3D(sternbilder) {
+  if (!_sternMeshRef || !_sternPositionenRef) return;
 
   if (!sternbilder || sternbilder.length === 0 || (_sternbilderDaten && sternbilder.length >= _sternbilderDaten.length)) {
     stoppeHighlightAnimation();
@@ -169,19 +166,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
     
     szene.add(sternMesh);
     
-    // Referenz im Modul speichern für gibSternMesh()
-    _sternMesh = sternMesh;
-    
     // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
     return sternMesh;
-}
-
-/**
- * Gibt den erzeugten Sternen-InstancedMesh zurück (für Shader, Raycasting, Highlighting)
- * @returns {THREE.InstancedMesh|null} Der Sternen-Mesh
- */
-export function gibSternMesh() {
-    return _sternMesh;
 }
 
 /**
