@@ -517,3 +517,12 @@ UI-Overlay für Zeit-Reise um Uhrzeit, Datum und Jahreszeit sowie Reset-Knopf er
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die groben, teils blockartigen Icons/Cluster in den Sternbildern wenig realistisch. Die UI-Elemente sind sehr dominant und rahmen den zentralen Arbeitsbereich stark ein, wobei der Kontrast zwischen den feinen Sternen und den massiven Menükästen zu unausgewogen  Behebe genau das.
 ```
+
+## Teil 58 (09.12.2026 10:26)
+Vorher verstanden: Dieser Schritt ergänzt den Zeit-Reise-Slider um eine kompakte Monats-, Jahreszeiten- und Uhrzeit-Anzeige sowie einen „Jetzt“-Knopf zum schnellen Zurücksetzen. Dabei könnte das UI-Overlay zu wuchtig werden oder den Blick auf die feinen Sternenpunkte verdecken, weshalb das Design extrem schlank und glasartig gehalten wird.
+
+UI-Kasten `#zeitKontrolle` in index.html um Monats-/Jahreszeiten-Text `zeitAnzeige` und Button `jetztKnopf` erweitert. Synchronisations-Funktion `aktualisiereZeit()` berechnet aus dem Rotationswinkel das Datum, die Jahreszeit und die Uhrzeit und erlaubt das Zurücksetzen per Klick.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
