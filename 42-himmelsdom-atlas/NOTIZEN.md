@@ -508,3 +508,12 @@ Katalog-Sektorfilter für Nord-Krone, Äquator-Band und Süd-Krone an Sektor-Ind
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 57 (09.12.2026 09:52)
+Vorher verstanden: In diesem Schritt ergänzen wir den Zeit-Reise-Slider um eine astronomische Uhrzeit- und Jahreszeiten-Anzeige sowie einen „Jetzt“-Knopf zum Zurücksetzen, und binden die Sage der Leier in die Info-Karte ein; schiefgehen könnte eine falsche Berechnung der Monats-/Uhrzeitwerte oder ein Darstellungsfehler im UI-Overlay.
+
+UI-Overlay für Zeit-Reise um Uhrzeit, Datum und Jahreszeit sowie Reset-Knopf erweitert; Mythos-Text für Orpheus' Leier in der Info-Karte verfeinert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die groben, teils blockartigen Icons/Cluster in den Sternbildern wenig realistisch. Die UI-Elemente sind sehr dominant und rahmen den zentralen Arbeitsbereich stark ein, wobei der Kontrast zwischen den feinen Sternen und den massiven Menükästen zu unausgewogen  Behebe genau das.
+```
