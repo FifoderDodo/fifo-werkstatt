@@ -322,7 +322,7 @@
       const sternbild = findeSternbildZuStern(sternIndex);
       if (sternbild) {
         const zentrum = berechneSternbildZentrum(sternbild);
-        starteKameraAnimation(ziel, zentrum, sternbild);
+        starteKameraAnimation(ziel, zentrum, sternbild, false, event.shiftKey);
       }
     }
   }
