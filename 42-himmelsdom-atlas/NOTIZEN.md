@@ -544,3 +544,12 @@ Ruhe-Modus Transitions verfeinert (Transform-Skalierung + Opacity), Ruhe-Knopf i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 61 (09.12.2026 11:15)
+Vorher verstanden: In diesem Schritt schließen wir M29 ab, indem wir den Himmels-Ruhe-Modus perfektionieren, alle HUD-Elemente im Ruhemodus sanft ausblenden und die Helligkeit der Sternpunkte für den Vollbild-Genuss schärfen. Schiefgehen könnte, dass einzelne Menüs beim Umschalten sichtbar bleiben oder die Sichtbarkeit der Sterne zu gering ausfällt.
+
+M29 im PLAN.md abgehakt, Rückblick aktualisiert und Sternen-Tone-Mapping sowie LOD-Mindestopazität für noch knackigere Sterne im Ruhemodus angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
