@@ -49,14 +49,14 @@
       <button id="polFokus" class="nav-knopf" title="Himmels-Nordpol">Pol</button>
       <button id="zenitFokus" class="nav-knopf" title="Zenit">Zenit</button>
     </div>
-    <div id="vergleichsAnzeige" class="hud-glas" style="display:none; align-items:center; gap:8px; padding:4px 12px; font-size:0.8rem; color:#ffcc66; border-color:rgba(255,204,102,0.4); background:linear-gradient(180deg, rgba(20,16,8,0.95), rgba(10,8,4,0.98));">
+    <div id="vergleichsAnzeige" style="display:none; align-items:center; gap:8px; padding:4px 12px; font-size:0.8rem; color:#ffcc66; border-radius:10px; border:1px solid rgba(255,204,102,0.4); background:linear-gradient(180deg, rgba(20,16,8,0.95), rgba(10,8,4,0.98)); box-shadow:0 10px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter:blur(14px); transition: all 0.3s ease;">
       <span id="vergleichsNamen"></span>
       <button id="vergleichsBeenden" class="nav-knopf" style="padding:2px 8px; font-size:0.7rem;">✕</button>
     </div>
-    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:4px 10px; font-size:0.8rem;" title="HUD ausblenden (H)">Ruhe</button>
+    <button id="ruheKnopf" class="nav-knopf" style="padding:4px 10px; font-size:0.8rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
   <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
-  <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border-color:rgba(140,185,255,0.4);"></div>
+  <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:20; padding:12px 20px; display:flex; flex-direction:column; gap:8px; min-width:200px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span style="color:#c0d8f8; font:0.68rem/1.1 sans-serif; letter-spacing:0.04em; text-transform:uppercase;">Zeit-Reise</span>
@@ -452,7 +452,7 @@
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
 
-    fokusMat.opacity = 0.22 * eased;
+    fokusMat.opacity = 0.35 * eased;
     
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
