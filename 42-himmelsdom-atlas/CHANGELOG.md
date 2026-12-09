@@ -95,3 +95,7 @@
 ## Version 24 – 09.12.2026
 - Meilenstein: M22: Himmels-Äquator & Ekliptik-Ringe – Feine, halbtransparente Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik mit 30°-Markierungen, Meridian) mit HUD-Schalter, die sich bei Zeit-Reise mitdrehen.
 - In PLAN.md vier neue Meilensteine (M22–M25) für Version 24 eingetragen und M22 in himmelsKompass.js sowie index.html umgesetzt (Himmelsäquator, 23,44°-Ekliptik, Meridian, Zeit-Reise-Drehung und Gradnetz-Schalter unter dem Kompass). Den Fehler gleich repariert.
+
+## Version 25 – 09.12.2026
+- Meilenstein: Politur: Toten Nebel-/CSS-Code entfernt, Stern-Shader & Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung verfeinert, Katalog-Persistenz-Anzeige & HUD-Stil harmonisiert.
+- In PLAN.md den Politur-Meilenstein vor M23 eingetragen und umgesetzt: ungenutzte `erzeugeNebelschwaden`/`bereinigeNebelschwaden` und tote `#katalog`-CSS-Regel entfernt, Stern-Geometrie (`SphereGeometry(0.24, 16, 16)`) und Funkel-Shader (`pow(d, 22.0)` Kern) geschärft, `erzeugeDezentenNebel` um ein geneigtes Milchstraßen-Staubband erweitert, Sternbild-Linien auf Opazität 0.21 angehoben sowie Katalo
