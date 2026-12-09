@@ -120,7 +120,42 @@
   // Raycasting für Klick auf Sterne (InstancedMesh)
   const raycaster = new THREE.Raycaster();
   const maus = new THREE.Vector2();
-  let animiereKamera = null; // { start, ende, dauer, startZeit, zielVector }
+  let animiereKamera = null;
+
+  // Dezenter 3D-Fokus-Rahmen um das ausgewählte Sternbild-Zentrum (M24)
+  const fokusPunkte = [];
+  for (let i = 0; i < 64; i++) {
+    const w = (i / 64) * Math.PI * 2;
+    fokusPunkte.push(new THREE.Vector3(Math.cos(w), Math.sin(w), 0));
+  }
+  const fokusGeo = new THREE.BufferGeometry().setFromPoints(fokusPunkte);
+  const fokusMat = new THREE.LineBasicMaterial({ color: 0x88ccff, transparent: true, opacity: 0.0, depthWrite: false });
+  const fokusRahmen = new THREE.LineLoop(fokusGeo, fokusMat);
+  fokusRahmen.visible = false;
+  szene.add(fokusRahmen);
+
+  function berechneFokusDaten(sternbild, basisZentrum) {
+    const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
+    const weltZentrum = basisZentrum.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    let maxRadius = 2.5;
+    const gesehen = new Set();
+    for (const [a, b] of sternbild.indices || []) {
+      for (const idx of [a, b]) {
+        if (!gesehen.has(idx) && sternPositionen[idx]) {
+          gesehen.add(idx);
+          const dist = sternPositionen[idx].distanceTo(basisZentrum);
+          if (dist > maxRadius) maxRadius = dist;
+        }
+      }
+    }
+    const richtung = weltZentrum.lengthSq() > 0.001
+      ? weltZentrum.clone().normalize()
+      : new THREE.Vector3(0, 0, 1);
+    const optimalerAbstand = Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
+    const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
+    const rahmenRadius = Math.max(3.2, Math.min(14, maxRadius * 1.18));
+    return { weltZentrum, kameraEnde, rahmenRadius };
+  }
 
   function aufMausBewegung(event) {
     maus.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -164,15 +199,26 @@
       stoppeSternenReise();
     }
 
-    const start = steuerZiel.clone();
-    const ende = zielPosition.clone();
-    const dauer = 1.5; // Sekunden
+    const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
+    const startZiel = steuerZiel.clone();
+    const startKamera = kamera.position.clone();
+    const startDist = Math.max(10, startKamera.length());
+    const endeDist = kameraEnde.length();
+    const dauer = 1.55; // Sekunden
     const startZeit = performance.now() / 1000;
     
     schliesseInfoKarte();
     markiereKatalogEintrag(sternbild);
     starteLinienWachstum(szene, sternbild, sternPositionen, sternbilderGruppe);
-    animiereKamera = { start, ende, dauer, startZeit, sternbild };
+
+    fokusMat.color.setHex(sternbild.farbe || 0x88ccff);
+    fokusMat.opacity = 0.0;
+    fokusRahmen.position.copy(weltZentrum);
+    fokusRahmen.scale.setScalar(rahmenRadius);
+    fokusRahmen.lookAt(kameraEnde);
+    fokusRahmen.visible = true;
+
+    animiereKamera = { startZiel, endeZiel: weltZentrum, startKamera, endeKamera: kameraEnde, startDist, endeDist, dauer, startZeit, sternbild };
     
     // Visuelles Feedback: kurz den Sternnamen anzeigen
     const hint = document.getElementById('hint');
@@ -186,15 +232,27 @@
   }
   
   function aktualisiereKameraAnimation() {
+    const jetzt = performance.now() / 1000;
+    if (fokusRahmen.visible && !animiereKamera) {
+      fokusMat.opacity = 0.24 + 0.1 * Math.sin(jetzt * 2.2);
+    }
     if (!animiereKamera) return;
     
-    const jetzt = performance.now() / 1000;
     const fortschritt = Math.min((jetzt - animiereKamera.startZeit) / animiereKamera.dauer, 1);
+    const eased = fortschritt < 0.5
+      ? 4 * fortschritt * fortschritt * fortschritt
+      : 1 - Math.pow(-2 * fortschritt + 2, 3) / 2;
     
-    // Easing: easeOutCubic
-    const eased = 1 - Math.pow(1 - fortschritt, 3);
-    
-    ziel.lerpVectors(animiereKamera.start, animiereKamera.ende, eased);
+    ziel.lerpVectors(animiereKamera.startZiel, animiereKamera.endeZiel, eased);
+
+    const camPos = new THREE.Vector3().lerpVectors(animiereKamera.startKamera, animiereKamera.endeKamera, eased);
+    if (camPos.lengthSq() < 0.01) camPos.set(0, 1, 0);
+    const zielAbstand = THREE.MathUtils.lerp(animiereKamera.startDist, animiereKamera.endeDist, eased);
+    camPos.setLength(zielAbstand);
+    kamera.position.copy(camPos);
+    kamera.lookAt(ziel);
+
+    fokusMat.opacity = 0.34 * eased;
     
     if (fortschritt >= 1) {
       const zielSternbild = animiereKamera.sternbild;
@@ -203,6 +261,10 @@
     }
   }
 
+  renderer.domElement.addEventListener('wheel', () => { animiereKamera = null; }, { passive: true });
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (e.buttons > 0) animiereKamera = null;
+  });
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
 
