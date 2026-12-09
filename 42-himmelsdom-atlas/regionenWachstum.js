@@ -209,7 +209,7 @@ export function starteLinienWachstum(szene, sternbild, sternPositionen, sternbil
   const material = new THREE.LineBasicMaterial({
     color: sternbild.farbe || 0x88ccff,
     transparent: true,
-    opacity: 0.95
+    opacity: 0.6
   });
 
   const linie = new THREE.LineSegments(geometrie, material);
