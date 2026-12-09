@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
   <style>
-  body{margin:0;background:#050a14;overflow:hidden;font-family:system-ui,sans-serif}
+  body{margin:0;background:#030618;overflow:hidden;font-family:system-ui,sans-serif}
   canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
   #hint { position:fixed; bottom:0.9rem; left:50%; transform:translateX(-50%); color:#f0f8ff; font:0.85rem/1.4 system-ui, sans-serif; letter-spacing:0.01em; pointer-events:none; background:linear-gradient(180deg, rgba(8,14,36,0.96), rgba(4,8,20,0.98)); padding:8px 22px; border-radius:999px; border:1px solid rgba(140,185,255,0.4); box-shadow:0 10px 28px rgba(0,0,0,0.6), 0 0 18px rgba(136,187,238,0.18); backdrop-filter:blur(14px); z-index:10; }
 
@@ -120,20 +120,21 @@
   } from "./himmelsKompass.js";
 
   // Fifos Himmelsdom - Politur: Feine Sternpunkte, saubere UI-Anordnung
-  const { szene, kamera, renderer, los } = buehne(0x050a14);
+  const { szene, kamera, renderer, los } = buehne(0x081226);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Sichtbarkeit repariert – Exposure und Kamera-Distanz für klare Sternen-Sicht
+  // Politur: Renderer angepasst für maximale Sichtbarkeit
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 2.5;
+  renderer.toneMappingExposure = 8.0;
   
-  // Kamera-Distanz angepasst für optimale Sicht auf das Sternenfeld (Radius 20-50)
-  kamera.position.set(0, 0, 70);
+  // Kamera auf 120 Distanz, Blick zum Zentrum der Sternkuppel
+  kamera.position.set(0, 0, 120);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
-  // Erzeuge sichtbare Sterne als Punkte-System statt InstancedMesh
-  const sternMesh = erzeugeSternenfeld(szene, 2500);
+  // Erzeuge sichtbare Sterne deutlich leuchtend
+  const sternMesh = erzeugeSternenfeld(szene, 4500);
+  sternMesh.material.size = 2.5; 
   szene.add(sternMesh);
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
@@ -145,9 +146,9 @@
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
-  // Sichtbarkeit sicherstellen
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.1, leuchtStaerke: 2.0 });
-  renderer.toneMappingExposure = 1.5;
+  // Bloom für kräftige Sternpunkte
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.05, leuchtStaerke: 4.5 });
+  renderer.toneMappingExposure = 8.0;
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
