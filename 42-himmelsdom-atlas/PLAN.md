@@ -22,8 +22,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M20 abgeschlossen: Überlappung zwischen Reset- und Einklapp-Button im Katalog-Header sowie zwischen Info-Karte und Sternen-Reise-Button oben rechts behoben, Katalog kompakt und sauber ausblendbar gestaltet.
-- Beim nächsten Meilenstein (M21: Himmelsdom-Narrative) die erweiterten Sternbild-Geschichten mit Kapitel-Navigation direkt in die überarbeitete Info-Karte integrieren und auf kompakte Darstellung achten.
+- M21 abgeschlossen: Erweiterte Sternbild-Geschichten mit 3 Kapiteln (Mythos, Astronomie, Guide), interaktiver Tab- & Button-Navigation, synthetisierten Audio-Hinweisen (Web Audio/Speech) und Kapitel-Fortschritts-Tracking in der Info-Karte integriert.
+- Beim nächsten Meilenstein (M22) verbleibende Interaktions-Details verfeinern und die visuelle Harmonie abrunden.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
@@ -32,4 +32,4 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
 - [x] Politur: Sternfarben im Funkel-Shader aktiviert, Stern-Halo & Linien-Opazität (0.38) ausbalanciert, toten Code/Imports in katalogUI.js & index.html entfernt und Katalog-Listenrand geglättet.
 - [x] M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
-- [ ] M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
+- [x] M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
