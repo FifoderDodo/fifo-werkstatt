@@ -87,3 +87,7 @@
 ## Version 22 – 09.12.2026
 - Meilenstein: M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
 - Die Katalog-Seitenleiste wurde verbreitert und ihr Header so angepasst, dass Zähler, Reset- und Einklapp-Button ohne Überlappung passen und der eingeklappte Zustand kompakt bleibt; zudem sitzt die Info-Karte nun unterhalb des Sternen-Reise-Buttons und M20 wurde in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+## Version 23 – 09.12.2026
+- Meilenstein: M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
+- Neue Datei infokarte.js für erweiterte Kapitel-Geschichten mit Audio-Hinweisen und Fortschrittszähler angelegt sowie CSS-Canvas-Eigenschaften in index.html abgesichert und PLAN.md aktualisiert. Den Fehler gleich repariert.
