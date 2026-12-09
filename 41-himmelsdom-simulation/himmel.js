@@ -1,21 +1,21 @@
 // Himmelsdom-Simulation – Grundstruktur für die 3D-Szene
 // Dunkler Nachthimmel, Kamera außerhalb der Sternkugel, Render-Schleife bereit
 
-import { erzeugeSterne, erzeugeSternbilder, erzeugeSternschnuppe, updateSternschnuppen } from "./stern.js";
+import { erzeugeSterne, erzeugeSternbilder, updateSternschnuppen } from "./stern.js";
 
 let szene, kamera, renderer, himmelGruppe;
 let letzteZeit = 0;
 
 // Initialisiert die komplette Himmelsdom-Szene
 export function initHimmel() {
-  // Szene mit schwarzem Hintergrund (Nachthimmel)
+  // Szene mit tiefdunklem Nachthimmel
   szene = new THREE.Scene();
-  szene.background = new THREE.Color(0x000000);
+  szene.background = new THREE.Color(0x020510);
 
-  // Kamera außerhalb der Sternkugel (Radius 400), auf Zentrum gerichtet
-  kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  kamera.position.set(0, 0, 500);
-  kamera.lookAt(0, 0, 0);
+  // Kamera im Zentrum des Himmelsdoms (Radius 400), Blick in den Sternenhimmel
+  kamera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
+  kamera.position.set(0, 0, 0);
+  kamera.lookAt(0, 0, -1);
 
   // Renderer füllt ganzes Fenster, wächst mit
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
