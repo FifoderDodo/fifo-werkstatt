@@ -47,7 +47,11 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(246px, calc(100vw - 2rem)); max-height: min(310px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.52); border: 1px solid rgba(170, 200, 255, 0.16); border-radius: 10px; color: #eef3ff; font-family: Georgia, serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(235px, calc(100vw - 2rem)); max-height: min(300px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: rgba(8, 12, 26, 0.55); border: 1px solid rgba(170, 200, 255, 0.18); border-radius: 10px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
+    #sternbild-katalog.eingeklappt {
+      max-height: 38px;
+      width: fit-content;
+    }
     #sternbild-katalog.eingeklappt #katalog-koerper {
       display: none;
     }
