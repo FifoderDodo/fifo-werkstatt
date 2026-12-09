@@ -8,9 +8,9 @@
 </style>
 <body>
   <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
-  <div id="tooltip" style="position:fixed; pointer-events:none; background:rgba(5,10,25,0.9); border:1px solid rgba(100,150,255,0.4); color:#eef; padding:8px 12px; border-radius:6px; font:12px system-ui; display:none; z-index:100; backdrop-filter:blur(12px);"></div>
-  <div id="zeitKontrolle" style="position:fixed; bottom:2rem; right:2rem; z-index:20; background:rgba(5,10,25,0.7); padding:10px 15px; border-radius:12px; border:1px solid rgba(100,150,255,0.3); backdrop-filter:blur(12px);">
-    <label style="color:#a8c2eb; font:0.7rem sans-serif; text-transform:uppercase; display:block; margin-bottom:6px;">Zeit-Reise</label>
+  <div id="tooltip" style="position:fixed; pointer-events:none; background:linear-gradient(180deg, rgba(14,21,44,0.82), rgba(8,12,28,0.9)); border:1px solid rgba(140,185,255,0.28); box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08); color:#eef3ff; padding:7px 11px; border-radius:8px; font:12px system-ui; display:none; z-index:100; backdrop-filter:blur(10px);"></div>
+  <div id="zeitKontrolle" style="position:fixed; bottom:0.9rem; right:1rem; z-index:20; background:linear-gradient(180deg, rgba(14,21,44,0.72), rgba(8,12,28,0.80)); padding:8px 13px; border-radius:12px; border:1px solid rgba(140,185,255,0.22); box-shadow:0 8px 24px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08); backdrop-filter:blur(10px);">
+    <label style="color:#a8c2eb; font:0.68rem/1.2 sans-serif; letter-spacing:0.05em; text-transform:uppercase; display:block; margin-bottom:5px;">Zeit-Reise</label>
     <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:120px; accent-color:#88bbee; cursor:pointer; display:block;">
   </div>
 <script type="module">
