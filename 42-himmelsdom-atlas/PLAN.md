@@ -30,5 +30,6 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
 - [x] M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
 - [x] M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
+- [x] Politur: Sternfarben im Funkel-Shader aktiviert, Stern-Halo & Linien-Opazität (0.38) ausbalanciert, toten Code/Imports in katalogUI.js & index.html entfernt und Katalog-Listenrand geglättet.
 - [ ] M20: UI-Overhaul – Kompakte, ausblendbare Katalog-Seitenleiste, Such-Highlight bleibt, Tooltip weniger dominant.
 - [ ] M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
