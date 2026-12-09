@@ -26,3 +26,12 @@ Das Auswahlmenü für vier Dodo-Sternbilder („Der große Dodo“, „Das Dodo-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 4 (09.12.2026 01:35, von Fifos KI)
+Vorher verstanden: Der letzte Schritt fügt eine Informationstafel für Dodo-Mythen hinzu und verfeinert die Grafik der Sterne und des Mondes, um das Klumpen und Überstrahlen zu beheben. Dabei muss die UI-Integration in das bestehende CSS-Layout passen, ohne die 3D-Szene zu überdecken.
+
+Ich habe die Mythen-Tafel in der index.html implementiert, die Sternen- und Mondgrafik in himmel.js für eine realistischere Optik angepasst und ein sanftes Funkeln hinzugefügt. Das STERNBILDER-Objekt enthält nun die Texte der Mythen und wird exportiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
