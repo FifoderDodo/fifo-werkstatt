@@ -124,8 +124,6 @@
   renderer.toneMapping = THREE.LinearToneMapping;
   renderer.toneMappingExposure = 1.0;
   kamera.far = 5000;
-  kamera.position.set(0, 0, 160);
-  kamera.lookAt(0, 0, 0);
 
   // Sicherheitsnetz: Kamera-Reset bei Totalausfall
   function resetKamera() {
@@ -133,6 +131,7 @@
     kamera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
   }
+  resetKamera();
   // Prüfung pro Frame: unsichtbare Szene → Reset
   let _leereFrames = 0;
   const _ursprungsLos = los;
@@ -147,7 +146,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 4000);
   sternMesh.frustumCulled = false;
-  setzeSternMeshRef(sternMesh, gibSternPositionen());
+  setzeSternMeshRef(sternMesh);
 
   // Sicherstellen, dass die Geometrie bereit ist
   const sternPositionen = gibSternPositionen();
@@ -227,6 +226,10 @@
   }
 
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && vergleichsModusAktiv) {
+      beendeVergleichsModus();
+      return;
+    }
     if (e.key === 'h' || e.key === 'H') {
       if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
         return;
@@ -313,9 +316,6 @@
   }
   
   document.getElementById('vergleichsBeenden')?.addEventListener('click', beendeVergleichsModus);
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && vergleichsModusAktiv) beendeVergleichsModus();
-  });
   
   const katalogContainer = document.getElementById('katalogContainer');
   initialisiereKatalog(STERNBILDER, (sternbild) => {
@@ -359,7 +359,7 @@
       : (weltZentrum.lengthSq() > 0.001 ? weltZentrum.clone().normalize() : new THREE.Vector3(0, 0, 1));
     const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
     const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
-    return { weltZentrum, kameraEnde, rahmenRadius, maxRadius };
+    return { weltZentrum, kameraEnde, rahmenRadius };
   }
 
   function aufMausBewegung(event) {
@@ -411,7 +411,7 @@
       vergleichsListe.length = 0;
       if (vergleichsModusAktiv) aktualisiereVergleichsUI();
     }
-    const { weltZentrum, kameraEnde, rahmenRadius, maxRadius } = berechneFokusDaten(sternbild, zielPosition);
+    const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
     const startKamera = kamera.position.clone();
     const startZiel = steuerZiel.clone();
     const dauer = 1.55;
@@ -426,7 +426,7 @@
     fokusRahmen.lookAt(kameraEnde);
     fokusRahmen.visible = true;
     fokusRahmen2.visible = false;
-    kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false, maxRadius };
+    kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false };
     const hint = document.getElementById('hint');
     if (hintTimer) clearTimeout(hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin…`;
