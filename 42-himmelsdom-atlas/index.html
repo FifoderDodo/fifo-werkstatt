@@ -20,9 +20,11 @@
     gibSternPositionen, 
     erzeugeSternbilder,
     rotiereHimmel,
-    gibSternMesh,
     findeSternbildZuStern,
-    berechneSternbildZentrum
+    berechneSternbildZentrum,
+    setzeSternMeshRef,
+    highlightSternbilderIn3D,
+    stoppeHighlightAnimation
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
@@ -40,7 +42,6 @@
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
-  import { setzeSternMeshRef, highlightSternbilderIn3D, stoppeHighlightAnimation } from "./himmel.js";
   import {
     gruppiereInHimmelssektoren,
     erfasseSternbilderGruppe,
@@ -177,7 +178,7 @@
     hint.style.color = '#ffcc66';
     setTimeout(() => {
       hint.textContent = 'Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum';
-      hint.style.color = '#aaa';
+      hint.style.color = '#a0b2d6';
     }, 2000);
   }
   
