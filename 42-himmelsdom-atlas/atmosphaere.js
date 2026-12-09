@@ -110,8 +110,8 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 24.0);
-        float halo = pow(d, 14.0) * 0.08 * vLodHalo;
+        float kern = pow(d, 36.0);
+        float halo = pow(d, 18.0) * 0.04 * vLodHalo;
         float gesamt = (kern * (1.85 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
@@ -178,7 +178,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.085 * clusterIntensitaet);
+      clusterStaerke.push(0.055 * clusterIntensitaet);
     }
   });
 
