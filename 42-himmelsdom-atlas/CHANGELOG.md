@@ -91,3 +91,7 @@
 ## Version 23 – 09.12.2026
 - Meilenstein: M21: Himmelsdom-Narrative – Erweiterte Sternbild-Geschichten mit Audio-Hinweisen, Kapitel-Navigation, Fortschritts-Tracking.
 - Neue Datei infokarte.js für erweiterte Kapitel-Geschichten mit Audio-Hinweisen und Fortschrittszähler angelegt sowie CSS-Canvas-Eigenschaften in index.html abgesichert und PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+## Version 24 – 09.12.2026
+- Meilenstein: M22: Himmels-Äquator & Ekliptik-Ringe – Feine, halbtransparente Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik mit 30°-Markierungen, Meridian) mit HUD-Schalter, die sich bei Zeit-Reise mitdrehen.
+- In PLAN.md vier neue Meilensteine (M22–M25) für Version 24 eingetragen und M22 in himmelsKompass.js sowie index.html umgesetzt (Himmelsäquator, 23,44°-Ekliptik, Meridian, Zeit-Reise-Drehung und Gradnetz-Schalter unter dem Kompass). Den Fehler gleich repariert.
