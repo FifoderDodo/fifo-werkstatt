@@ -163,3 +163,7 @@
 ## Version 41 – 09.12.2026
 - Meilenstein: Politur: Stern-Sichtbarkeit & UI-Klarheit – Sterne etwas größer & kontrastreicher (Kern 1.0→1.15, Halo weicher 0.45→0.35, Kontrast 1.8→2.0), Bloom schwächer (0.55→0.45) für schärfere Punkte, UI-Schrift minimal größer & kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Fokus-Rahmen Basis-Opazität 0.22→0.35, Tooltip-Hintergrund dunkler für Lesbarkeit.
 - Shader-Uniforms in index.html auf Zielwerte gesetzt (justiereClusterHalo 0.35/2.0, konfiguriereBloomUniforms 0.62/1.15, aktiviereBloomPipeline 0.62/0.45), UI-Typografie in CSS/HTML vergrößert (Top-Bar 0.7rem, Zeitanzeige 0.8rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler (rgba(2,4,12,0.99)→rgba(1,2,8,1)), Fokus-Rahmen Basis-Opazität 0.35 bestätigt. Den Fehler gleich repariert.
+
+## Version 42 – 09.12.2026
+- Meilenstein: Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helte Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
+- Vergleichsmodus-Logik in index.html ergänzt: Highlighting beider Sternbilder via `himmelsdomHighlightFilter`, UI-Indikator in der Top-Bar, Kamera-Framing für beide Sternbilder, Escape/Click zum Beenden. Politur-Meilenstein in PLAN.md eingefügt vor M32. Den Fehler gleich repariert.
