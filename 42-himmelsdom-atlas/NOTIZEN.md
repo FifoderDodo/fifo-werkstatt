@@ -828,3 +828,12 @@ Renderer auf alpha=true gesetzt, ClearColor transparent, CSS-Body-Hintergrund au
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild mit einer kleinen UI-Leiste oben und einem Zeit-Regler unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und dunkel, es sind keine astronomischen Objekte, Sterne oder Teilchen erkennbar. Das Interface ist minimal und verdeckt kaum etwas, aber der eigentliche Inhalt (der Himmelsdom) fehlt komplett oder wird nicht gerendert. Behebe genau das.
 ```
+
+## Teil 92 (09.12.2026 21:02)
+Vorher verstanden: Der Himmelsdom ist fast vollständig schwarz – Sterne und Nebel sind nicht sichtbar. Die Kamera steht zu nah (120), Exposure ist viel zu hoch (8.0), Bloom-Schwelle zu niedrig (0.05). Ziel: Kamera auf 160 zurückziehen, Exposure ~1.15, Bloom-Schwelle ~0.65, Sterngröße leicht erhöhen, damit der Sternenhimmel wieder klar und leuchtend sichtbar wird.
+
+Kamera-Distanz auf 160 gesetzt, Exposure auf 1.15 korrigiert, Bloom-Uniforms auf funktionierende Werte (0.65/0.55) zurückgeführt, Sternpunkt-Größe auf 2.8 erhöht, Politur-Meilenstein in PLAN.md vor M32 eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm ohne erkennbare Sterne, Himmelsobjekte oder 3D-Inhalte, lediglich die Benutzeroberfläche am oberen und unteren Rand ist sichtb). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Hauptinhalt (der Sternenhimmel) ist nicht vorhanden oder nicht gerendert; das Bild besteht fast ausschließlich aus leerem schwarzen Raum; die visuelle Darstellung der Szene ist komplett ausgefallen. Behebe genau das.
+```
