@@ -929,3 +929,12 @@ In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, die u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 103 (10.12.2026 00:20, von Fifos KI)
+Vorher verstanden: Die Politur-Runde soll das zu große linke Katalog-Menü verschlanken, die verwaschenen Stern- und Cluster-Halos für präzisere Lichtpunkte schärfen und toten Code in himmel.js entfernen; dabei darf weder das Raycasting noch die Katalog-Interaktion oder die Bloom-Pipeline gestört werden.
+
+Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Katalog-Seitenleiste in `index.html` und `katalogUI.js` auf 192px verschlankt und mit weichem Ausblend-Verlauf versehen, Stern-Kern und Cluster-Halo in `atmosphaere.js` und `index.html` geschärft (Bloom 0.56/0.55, Halo 0.75/2.4) sowie ungenutzten Code (`_sternMesh`, `gibSternMesh`, `_sternbildZuSternRef`) aus `himmel.js` entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
