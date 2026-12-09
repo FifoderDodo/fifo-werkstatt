@@ -5,8 +5,12 @@ const RICHTUNGEN = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
 
 let _kompassRingEl = null;
 let _anzeigeEl = null;
+let _netzSchalterEl = null;
 let _richtungsLabels = [];
 let _letzterAzimutGrad = 0;
+let _ringeGruppe = null;
+let _meridianGruppe = null;
+let _ringeSichtbar = true;
 
 /**
  * Ordnet einem Azimut-Winkel (0-360 Grad) die passende Himmelsrichtung zu.
@@ -165,12 +169,106 @@ export function initialisiereHimmelsKompass() {
     whiteSpace: "nowrap"
   });
 
+  const schalter = document.createElement("button");
+  schalter.type = "button";
+  schalter.id = "gradnetz-schalter";
+  schalter.textContent = "Gradnetz: An";
+  Object.assign(schalter.style, {
+    background: "rgba(10, 14, 34, 0.72)",
+    color: "#9ec4ff",
+    border: "1px solid rgba(136, 204, 255, 0.28)",
+    borderRadius: "999px",
+    padding: "0.14rem 0.55rem",
+    fontSize: "0.66rem",
+    fontFamily: "monospace",
+    letterSpacing: "0.03em",
+    cursor: "pointer",
+    pointerEvents: "auto"
+  });
+  schalter.addEventListener("click", (e) => {
+    e.stopPropagation();
+    _ringeSichtbar = !_ringeSichtbar;
+    if (_ringeGruppe) _ringeGruppe.visible = _ringeSichtbar;
+    if (_meridianGruppe) _meridianGruppe.visible = _ringeSichtbar;
+    schalter.textContent = _ringeSichtbar ? "Gradnetz: An" : "Gradnetz: Aus";
+    schalter.style.color = _ringeSichtbar ? "#9ec4ff" : "#6f82a3";
+  });
+
   container.appendChild(gehaeuse);
   container.appendChild(anzeige);
+  container.appendChild(schalter);
   document.body.appendChild(container);
 
   _kompassRingEl = ring;
   _anzeigeEl = anzeige;
+  _netzSchalterEl = schalter;
+}
+
+/**
+ * Erzeugt feine 3D-Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik, Meridian)
+ * um die Sternenkuppel und gibt die drehbare Himmels-Gruppe zurück.
+ */
+export function erzeugeHimmelsRinge(szene) {
+  if (!szene) return null;
+
+  const kreisPunkte = (radius, segmente = 128) => {
+    const pts = [];
+    for (let i = 0; i <= segmente; i++) {
+      const w = (i / segmente) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
+    }
+    return pts;
+  };
+
+  const teilstriche = (radius, anzahl, laenge, farbe, opazitaet) => {
+    const pts = [];
+    for (let i = 0; i < anzahl; i++) {
+      const w = (i / anzahl) * Math.PI * 2;
+      const c = Math.cos(w), s = Math.sin(w);
+      pts.push(
+        new THREE.Vector3(c * radius, -laenge * 0.5, s * radius),
+        new THREE.Vector3(c * radius, laenge * 0.5, s * radius)
+      );
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: opazitaet, depthWrite: false });
+    return new THREE.LineSegments(geo, mat);
+  };
+
+  _ringeGruppe = new THREE.Group();
+  _ringeGruppe.name = "HimmelsRinge";
+
+  // 1. Himmelsäquator (XZ-Ebene, kühles Blau)
+  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.5));
+  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.22, depthWrite: false });
+  _ringeGruppe.add(new THREE.Line(aequatorGeo, aequatorMat));
+  _ringeGruppe.add(teilstriche(51.5, 24, 1.3, 0x6699dd, 0.28));
+
+  // 2. Ekliptik (23.44° Neigung, warmes Gold)
+  const ekliptikGruppe = new THREE.Group();
+  ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
+  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.8));
+  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.25, depthWrite: false });
+  ekliptikGruppe.add(new THREE.Line(ekliptikGeo, ekliptikMat));
+  ekliptikGruppe.add(teilstriche(51.8, 12, 1.6, 0xd8a855, 0.32));
+  _ringeGruppe.add(ekliptikGruppe);
+
+  // 3. Lokaler Meridian (YZ-Ebene, dezentes Silberblau)
+  _meridianGruppe = new THREE.Group();
+  _meridianGruppe.name = "HimmelsMeridian";
+  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.2));
+  const meridianRing = new THREE.Line(
+    meridianGeo,
+    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.14, depthWrite: false })
+  );
+  meridianRing.rotation.z = Math.PI / 2;
+  _meridianGruppe.add(meridianRing);
+
+  _ringeGruppe.visible = _ringeSichtbar;
+  _meridianGruppe.visible = _ringeSichtbar;
+  szene.add(_ringeGruppe);
+  szene.add(_meridianGruppe);
+  return _ringeGruppe;
 }
 
 /**
