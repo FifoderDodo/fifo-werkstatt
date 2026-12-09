@@ -83,19 +83,30 @@ function aktualisiereFilter() {
   const gefiltert = [];
 
   for (const eintrag of _eintraege) {
+    const sb = eintrag.sternbild;
     const passtBegriff = !begriff || eintrag.suchtext.includes(begriff);
-    const passtSektor = sektion === "alle" || eintrag.sternbild.sektor === sektion;
+    let passtSektor = true;
+    if (sektion === "nord") {
+      passtSektor = sb.sektor >= 0 && sb.sektor <= 3;
+    } else if (sektion === "aequator") {
+      passtSektor = sb.sektor >= 4 && sb.sektor <= 7;
+    } else if (sektion === "sued") {
+      passtSektor = sb.sektor >= 8 && sb.sektor <= 11;
+    } else if (sektion !== "alle") {
+      passtSektor = String(sb.sektor) === sektion;
+    }
+
     const passt = passtBegriff && passtSektor;
     eintrag.li.style.display = passt ? "" : "none";
     if (passt) {
       sichtbar++;
-      gefiltert.push(eintrag.sternbild);
+      gefiltert.push(sb);
     }
   }
 
   const zaehler = _panel.querySelector("#katalog-zaehler");
   if (zaehler) {
-    zaehler.textContent = begriff ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
+    zaehler.textContent = (begriff || sektion !== "alle") ? `(${sichtbar}/${_eintraege.length})` : `(${_eintraege.length})`;
   }
 
   if (window.himmelsdomHighlightFilter) {
@@ -129,11 +140,11 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
     <div id="katalog-koerper">
       <div id="katalog-suche-wrap">
         <input id="katalog-suche" type="search" placeholder="Suchen...">
-        <select id="katalog-sektor-filter" style="width:100%;margin-top:0.3rem;background:#060916;color:#a0b8e0;border:1px solid #2a3a5a;font-size:0.7rem;padding:2px;">
-          <option value="alle">Alle Sektoren</option>
-          <option value="Nord">Nord-Krone</option>
-          <option value="Aequator">Äquator-Band</option>
-          <option value="Sued">Süd-Krone</option>
+        <select id="katalog-sektor-filter" style="width:100%;margin-top:0.35rem;background:#060916;color:#a0b8e0;border:1px solid rgba(140,185,255,0.25);font:0.68rem system-ui;padding:3px 4px;border-radius:4px;outline:none;cursor:pointer;">
+          <option value="alle">Alle Regionen (12 Sektoren)</option>
+          <option value="nord">Nord-Krone (Sektoren 1–4)</option>
+          <option value="aequator">Äquator-Band (Sektoren 5–8)</option>
+          <option value="sued">Süd-Krone (Sektoren 9–12)</option>
         </select>
       </div>
       <ul id="katalog-liste"></ul>
@@ -184,8 +195,9 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
         <span class="katalog-latein"></span>
       </span>
     `;
+    const infoUnter = [sternbild.latein, sternbild.sektorName].filter(Boolean).join(" · ");
     btn.querySelector(".katalog-name").textContent = sternbild.name;
-    btn.querySelector(".katalog-latein").textContent = sternbild.latein || "";
+    btn.querySelector(".katalog-latein").textContent = infoUnter;
 
     btn.addEventListener("click", () => {
       markiereKatalogEintrag(sternbild);
