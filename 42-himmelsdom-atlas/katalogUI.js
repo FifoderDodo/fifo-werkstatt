@@ -78,11 +78,14 @@ function initialisiereStil() {
 
 function aktualisiereFilter() {
   const begriff = (_sucheEl?.value || "").trim().toLowerCase();
+  const sektion = _panel.querySelector("#katalog-sektor-filter").value;
   let sichtbar = 0;
   const gefiltert = [];
 
   for (const eintrag of _eintraege) {
-    const passt = !begriff || eintrag.suchtext.includes(begriff);
+    const passtBegriff = !begriff || eintrag.suchtext.includes(begriff);
+    const passtSektor = sektion === "alle" || eintrag.sternbild.sektor === sektion;
+    const passt = passtBegriff && passtSektor;
     eintrag.li.style.display = passt ? "" : "none";
     if (passt) {
       sichtbar++;
@@ -117,15 +120,21 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
   _panel.innerHTML = `
     <div id="katalog-kopf">
       <div id="katalog-titel-wrap">
-        <h2 id="katalog-titel">Sternbilder<span id="katalog-zaehler">(${sternbilder.length})</span></h2>
+        <h2 id="katalog-titel">Atlas<span id="katalog-zaehler">(${sternbilder.length})</span></h2>
         <span id="katalog-besucht-zaehler">0/${sternbilder.length}</span>
-        <button id="katalog-reset" type="button" title="Entdeckungen zurücksetzen" aria-label="Entdeckungen zurücksetzen">Reset</button>
+        <button id="katalog-reset" type="button">Reset</button>
       </div>
-      <button id="katalog-toggle" type="button" aria-label="Katalog ein- oder ausklappen">−</button>
+      <button id="katalog-toggle" type="button">−</button>
     </div>
     <div id="katalog-koerper">
       <div id="katalog-suche-wrap">
-        <input id="katalog-suche" type="search" placeholder="Sternbild suchen..." aria-label="Sternbild suchen">
+        <input id="katalog-suche" type="search" placeholder="Suchen...">
+        <select id="katalog-sektor-filter" style="width:100%;margin-top:0.3rem;background:#060916;color:#a0b8e0;border:1px solid #2a3a5a;font-size:0.7rem;padding:2px;">
+          <option value="alle">Alle Sektoren</option>
+          <option value="Nord">Nord-Krone</option>
+          <option value="Aequator">Äquator-Band</option>
+          <option value="Sued">Süd-Krone</option>
+        </select>
       </div>
       <ul id="katalog-liste"></ul>
     </div>
@@ -143,6 +152,7 @@ export function initialisiereKatalog(sternbilder, beiAuswahl) {
   }
   _sucheEl.addEventListener("keydown", (e) => e.stopPropagation());
   _sucheEl.addEventListener("input", aktualisiereFilter);
+  _panel.querySelector("#katalog-sektor-filter").addEventListener("change", aktualisiereFilter);
 
   toggleBtn.addEventListener("click", () => {
     const eingeklappt = _panel.classList.toggle("eingeklappt");
