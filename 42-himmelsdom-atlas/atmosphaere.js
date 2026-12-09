@@ -239,7 +239,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 1.15, leuchtStaerke = 1.25 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.78, leuchtStaerke = 1.35 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
@@ -247,10 +247,28 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 1.15, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 22.0, fernDistanz = 128.0, minOpazitaet = 0.35 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 10.0, fernDistanz = 280.0, minOpazitaet = 0.42 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
+}
+
+/**
+ * Aktiviert spektrale Farbvarianz im Funkel-Shader basierend auf Stern-Temperatur.
+ * Erwartet uSpektralModulation Uniform im Shader.
+ */
+export function aktiviereSpektralFarben(aktiv = true) {
+  if (_funkelUniforms.uSpektralModulation) {
+    _funkelUniforms.uSpektralModulation.value = aktiv ? 1.0 : 0.0;
+  }
+}
+
+/**
+ * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
+ */
+export function justiereClusterHalo({ weichheit = 0.85, kernKontrast = 1.15 } = {}) {
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
 }
 
 /**
