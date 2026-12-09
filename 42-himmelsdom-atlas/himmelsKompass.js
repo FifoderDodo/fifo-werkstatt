@@ -69,7 +69,7 @@ export function initialisiereHimmelsKompass() {
   container.id = "himmels-kompass-hud";
   Object.assign(container.style, {
     position: "fixed",
-    top: "2.45rem",
+    top: "2.85rem",
     left: "50%",
     transform: "translateX(-50%)",
     zIndex: "950",
@@ -78,6 +78,7 @@ export function initialisiereHimmelsKompass() {
     alignItems: "center",
     gap: "0.3rem",
     fontFamily: "monospace",
+    opacity: "0.88",
     pointerEvents: "none",
     userSelect: "none"
   });
