@@ -24,7 +24,8 @@
   body.ruhe-modus [id*="katalog"],
   body.ruhe-modus [class*="katalog"],
   body.ruhe-modus [id*="kompass"],
-  body.ruhe-modus .kompass-hud {
+  body.ruhe-modus .kompass-hud,
+  body.ruhe-modus #topBar {
     opacity: 0 !important;
     transform: scale(0.97);
     pointer-events: none !important;
@@ -43,15 +44,14 @@
   }
 </style>
 <body>
-  <!-- Politur: Schnell-Navigation (M31 Vorbereitung) -->
-  <div id="schnellNav" class="hud-glas" style="position:fixed; top:0.85rem; left:12.8rem; z-index:1001; padding:6px 10px; display:flex; gap:8px;">
-    <button id="polFokus" class="nav-knopf" title="Kamera auf Polarstern ausrichten"><span>📍</span> Pol</button>
-    <button id="zenitFokus" class="nav-knopf" title="Kamera zum Zenit (Scheitelpunkt)"><span>🔭</span> Zenit</button>
+  <!-- Politur: Top-Bar ultrakompakt für maximale Himmelsfreiheit -->
+  <div id="topBar" class="hud-glas" style="position:fixed; top:0.4rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.5rem; padding:0.25rem 0.5rem; background:rgba(8,12,28,0.7); backdrop-filter:blur(8px);">
+    <div id="schnellNav" style="display:flex; gap:3px;">
+      <button id="polFokus" class="nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Pol</button>
+      <button id="zenitFokus" class="nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Zenit</button>
+    </div>
+    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:2px 6px; font-size:0.6rem;">Ruhe</button>
   </div>
-
-  <button id="ruheKnopf" class="hud-glas" title="Himmels-Ruhe-Modus umschalten (Taste H)" style="position:fixed; top:0.85rem; right:12.8rem; z-index:1001; color:#a8c2eb; padding:0.55rem 0.85rem; font:0.75rem/1 system-ui, sans-serif; cursor:pointer; display:flex; align-items:center; gap:6px; border-radius:8px;">
-    <span style="font-size:0.85rem">👁️</span> Ruhe-Modus <span style="opacity:0.55; font-size:0.65rem">(H)</span>
-  </button>
   <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
   <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#eef3ff; padding:6px 12px; font:11px system-ui; display:none; z-index:100;"></div>
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:10px 14px; display:flex; flex-direction:column; gap:6px; min-width:155px;">
@@ -82,6 +82,8 @@
     verfeinereClusterLeuchten,
     konfiguriereBloomUniforms,
     konfiguriereSternLOD,
+    aktiviereSpektralFarben,
+    justiereClusterHalo,
     aktualisiereAtmosphaere
   } from "./atmosphaere.js";
   import {
@@ -117,10 +119,10 @@
   
   // Klarer Nachthimmel: Reinhard-Tone-Mapping mit ausgewogener Belichtung
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.35;
   
   // Kamera weiter zurück für vollen Überblick über die Sternkuppel
-  kamera.position.set(0, 0, 80);
+  kamera.position.set(0, 0, 110);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
@@ -137,7 +139,9 @@
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 1.35 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.62, staerke: 0.52, radius: 0.55 });
+  aktiviereSpektralFarben(true);
+  justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.15 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.55, staerke: 0.75, radius: 0.6 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
