@@ -24,8 +24,11 @@ function holeLeuchtTextur() {
   return leuchtTextur;
 }
 
-// Erzeugt ein 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
-export function erzeugeHintergrundSterne(szene, anzahl = 650) {
+// Erzeugt ein 3D-Hintergrund-Sternenfeld mit zartem Milchstraßen-Schimmer für räumliche Tiefe
+export function erzeugeHintergrundSterne(szene, anzahl = 750) {
+  const gruppe = new THREE.Group();
+  gruppe.name = "hintergrund-sterne";
+
   const pos = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
   const palette = [
@@ -36,15 +39,31 @@ export function erzeugeHintergrundSterne(szene, anzahl = 650) {
   ];
 
   for (let i = 0; i < anzahl; i++) {
-    const r = 28 + Math.random() * 34;
+    const r = 24 + Math.random() * 36;
     const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    pos[i * 3 + 2] = r * Math.cos(phi);
+    // Ein Drittel der Sterne bildet ein sanft geneigtes Milchstraßen-Band
+    const istBand = i < anzahl * 0.35;
+    const phi = istBand
+      ? Math.PI / 2 + (Math.random() - 0.5) * 0.38
+      : Math.acos(2 * Math.random() - 1);
+
+    let x = r * Math.sin(phi) * Math.cos(theta);
+    let y = r * Math.sin(phi) * Math.sin(theta);
+    let z = r * Math.cos(phi);
+    if (istBand) {
+      const neig = 0.55;
+      const ny = y * Math.cos(neig) - z * Math.sin(neig);
+      const nz = y * Math.sin(neig) + z * Math.cos(neig);
+      y = ny;
+      z = nz;
+    }
+
+    pos[i * 3] = x;
+    pos[i * 3 + 1] = y;
+    pos[i * 3 + 2] = z;
 
     const c = palette[i % palette.length];
-    const hell = 0.45 + Math.random() * 0.55;
+    const hell = istBand ? 0.35 + Math.random() * 0.45 : 0.45 + Math.random() * 0.55;
     farben[i * 3] = c.r * hell;
     farben[i * 3 + 1] = c.g * hell;
     farben[i * 3 + 2] = c.b * hell;
@@ -55,19 +74,43 @@ export function erzeugeHintergrundSterne(szene, anzahl = 650) {
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 0.36,
+    size: 0.95,
     map: holeLeuchtTextur(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.82,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
 
-  const feld = new THREE.Points(geo, mat);
-  feld.name = "hintergrund-sterne";
-  szene.add(feld);
-  return feld;
+  gruppe.add(new THREE.Points(geo, mat));
+
+  // Zarte kosmische Nebelschwaden im Hintergrund für Tiefe
+  const nebelTex = holeLeuchtTextur();
+  const nebelFarben = [0x1c2b66, 0x2a1f55, 0x16335c];
+  for (let i = 0; i < 10; i++) {
+    const spriteMat = new THREE.SpriteMaterial({
+      map: nebelTex,
+      color: nebelFarben[i % nebelFarben.length],
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const nebel = new THREE.Sprite(spriteMat);
+    const winkel = (i / 10) * Math.PI * 2;
+    const dist = 32 + (i % 3) * 6;
+    nebel.position.set(
+      Math.cos(winkel) * dist,
+      Math.sin(winkel * 1.7) * 10,
+      Math.sin(winkel) * dist
+    );
+    nebel.scale.setScalar(26 + (i % 4) * 5);
+    gruppe.add(nebel);
+  }
+
+  szene.add(gruppe);
+  return gruppe;
 }
 
 // Erzeugt 3D-Sterne aus Daten und fügt sie der Szene hinzu
@@ -80,8 +123,8 @@ export function erzeugeSternbild(szene, name = "orion") {
   const glowTex = holeLeuchtTextur();
 
   daten.sterne.forEach((s, i) => {
-    // Sehr feiner, heller Lichtpunkt statt überdimensionierter Kugel (heller = etwas größer)
-    const groesse = Math.max(0.024, 0.068 - s.mag * 0.013);
+    // Feiner, heller Lichtpunkt (hellere Sterne und Hauptsterne etwas größer)
+    const groesse = Math.max(0.028, 0.075 - s.mag * 0.011);
     const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.68);
     const material = new THREE.MeshBasicMaterial({
       color: kernFarbe,
@@ -97,12 +140,12 @@ export function erzeugeSternbild(szene, name = "orion") {
       map: glowTex,
       color: s.farbe,
       transparent: true,
-      opacity: 0.72,
+      opacity: s.nebel ? 0.62 : 0.78,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const halo = new THREE.Sprite(haloMat);
-    halo.scale.setScalar(7.0);
+    halo.scale.setScalar(s.nebel ? 20.0 : 10.5);
     stern.add(halo);
 
     // Daten für spätere Tooltips am Stern-Mesh ablegen
