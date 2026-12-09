@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Wintervögel: Das große Finale im Nebel
+2026-12-09
+
+![Serie Wintervögel: Das große Finale im Nebel](20261209-113708.svg)
+
 ### Serie Wintervögel: Spurensuche im Frost
 2026-12-09
 
