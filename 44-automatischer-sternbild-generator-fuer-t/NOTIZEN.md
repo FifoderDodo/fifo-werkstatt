@@ -89,3 +89,12 @@ Orion hat jetzt seine charakteristische Sanduhr-Anordnung (inklusive geschlossen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 11 (09.12.2026 02:38, von Fifos KI)
+Vorher verstanden: Dieser Schritt vervollständigt das Sternbild Orion um Schwert (mit Orionnebel M42), Bogen und erhobene Keule und verstärkt die Sichtbarkeit der Hintergrundsterne sowie der Stern-Halos für mehr räumliche Tiefe; schiefgehen könnten falsche Verbindungsindizes oder zu aufdringliche Nebelschwaden.
+
+Orion besitzt jetzt seine vollständige Silhouette inklusive Schwert mit M42-Orionnebel, Bogen und Keule, und der Hintergrund zeigt nun ein klares 3D-Sternenfeld mit sanftem Milchstraßen-Schimmer und abgestimmter Kamerarahmung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
