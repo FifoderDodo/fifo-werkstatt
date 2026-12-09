@@ -607,3 +607,12 @@ PLAN.md um Politur-Meilenstein vor M31 erweitert; index.html: Kamera auf 110 Dis
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI wirkt funktional und etwas überladen mit Menüs und Overlays. Die Szene fehlt es an ästhetischem Schliff und wirkt steril. Behebe genau das.
 ```
+
+## Teil 68 (09.12.2026 13:38)
+Vorher verstanden: Dieser Schritt fügt eine Politur-Meilenstein vor M31 in PLAN.md ein und implementiert ästhetische Verbesserungen: individuelle Sternfarben nach Spektralklasse (OBAFGKM) statt einheitlichem Weiß, Aufräumen der UI-Overlays für weniger Clutter, Entfernen toten Codes. Risiko: Zu viele Shader-Wechsel brechen InstancedMesh-Batching; Lösung: ein Shader mit Spektralklassen-Attribut.
+
+Politur-Meilenstein in PLAN.md eingefügt; Stern-Shader um Spektralklassen-Farben (aSpektralKlasse-Attribut + Farb-LUT im Shader) erweitert; UI-Overlays (Hinweis, Tooltip, Zeitkontrolle) visuell entschlackt, Ruhezustand sanfter; toter Import-Code in index.html bereinigt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Die Ansicht besteht fast ausschließlich aus einem schwarzen Hintergrund mit einigen kleinen UI-Elementen an den Rändern. Der versprochene Sternenhimmel oder 3D-). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Keine Sterne oder Teilchen sind zu sehen; die Szene ist leer und dunkel. Es gibt keine Überladung oder Überbelichtung, aber der Inhalt fehlt weitgehend. Behebe genau das.
+```
