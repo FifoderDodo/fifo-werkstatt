@@ -589,3 +589,12 @@ Ich habe das UI-Design durch verbesserte Glassmorphism-Effekte und Hover-Animati
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 66 (09.12.2026 13:09)
+Vorher verstanden: Die Schnellnavigation für Polarstern und Zenit wird implementiert, indem die Kamera-Animation für absolute Himmelskoordinaten optimiert und der visuelle Fokus-Rahmen angepasst wird. Es wird ein Politur-Schritt zur UI-Harmonisierung und Code-Reinigung eingeschoben, um die Immersion zu steigern.
+
+Meilenstein-Plan für Politur und M31 erweitert; UI-Buttons für Schnell-Nav gestylt; Kamera-Logik für Zenit/Pol-Fokus stabilisiert (Gimbal-Lock-Vermeidung) und einen leuchtenden Polarstern-Marker als Fixpunkt hinzugefügt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle 3D-Sternenkarte mit Konstellationslinien in der Mitte und einem umfangreichen Bedienpanel links sowie Infoboxen am Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das linke Menü verdeckt einen großen Teil der Ansicht. Die Sterne sind nur feine Punkte, die Szene wirkt leer und funktional statt atmosphärisch. Behebe genau das.
+```
