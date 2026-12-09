@@ -57,6 +57,10 @@
   </div>
   <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
+  
+  <!-- Katalog-Container (links) -->
+  <div id="katalogContainer" style="position:fixed; top:4rem; left:0.75rem; z-index:20; max-height:70vh; width:220px;"></div>
+  
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span style="font-size:0.55rem; opacity:0.6; letter-spacing:0.05em;">ZEIT</span>
@@ -96,7 +100,7 @@
     aktualisiereSternschnuppen
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
-  import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
+  import { initialisiereKatalog, markiereKatalogEintrag, aktualisiereFilter } from "./katalogUI.js";
   import {
     gruppiereInHimmelssektoren,
     erfasseSternbilderGruppe,
@@ -121,10 +125,10 @@
   
   // Klarer Nachthimmel: Punktgrößen-Anpassung für organische Leuchtpunkte
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.5;
   
   // Kamera für vollen Kuppel-Überblick
-  kamera.position.set(0, 0, 150);
+  kamera.position.set(0, 0, 100);
   kamera.lookAt(0, 0, 0);
   
   // Politur: Shader-Uniforms finalisiert, tote Imports entfernt, UI harmonisiert, Sterne klarer sichtbar
@@ -132,6 +136,7 @@
   
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
+  szene.add(sternMesh);
   aktiviereSternFunkeln(sternMesh);
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
   const dezenterNebel = erzeugeDezentenNebel(szene);
@@ -144,11 +149,11 @@
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   // Politur: Sterne präzise & leuchtend – Kern 1.15, Halo weicher 0.35, Kontrast 2.2, Bloom 0.45 für mehr Tiefe
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 1.8 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 2.5 });
   aktiviereSpektralFarben(true);
-  justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
-  konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.3 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.6, staerke: 0.5, radius: 0.8 });
+  justiereClusterHalo({ weichheit: 0.5, kernKontrast: 1.5 });
+  konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.8 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.3, staerke: 0.8, radius: 0.4 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -324,10 +329,11 @@
     }
   });
   
+  const katalogContainer = document.getElementById('katalogContainer');
   initialisiereKatalog(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
     starteKameraAnimation(ziel, zentrum, sternbild);
-  });
+  }, katalogContainer);
   
   initialisiereSternenReise(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
@@ -475,8 +481,9 @@
   // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
   // Toter Code entfernt: animiereKamera (wurde nie gelesen), Vergleichsmodus nutzt nun zwei Fokus-Rahmen
   
-  // Zweiter Fokus-Rahmen für Vergleichsmodus
+  // Zweiter Fokus-Rahmen für Vergleichsmodus (eigenes Material für eigene Farbe)
   const fokusRahmen2 = fokusRahmen.clone();
+  fokusRahmen2.material = fokusRahmen.material.clone();
   fokusRahmen2.visible = false;
   szene.add(fokusRahmen2);
 
@@ -539,6 +546,10 @@
   document.getElementById('zenitFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff, indices: [] });
   });
+
+  // M32: Vergleichsmodus – Shift+Klick im Katalog oder auf Stern fügt zur Vergleichsliste hinzu (max 2)
+  // Bereits in starteKameraAnimation integriert: zweiter Parameter vergleichsModus = event.shiftKey
+  // Escape oder Button "✕" beendet Vergleichsmodus
 
   // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene abgeschlossen – zwei Fokus-Rahmen, FOV-basierte Distanz, toter Code entfernt
 
