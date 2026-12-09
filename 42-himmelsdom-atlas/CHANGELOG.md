@@ -131,3 +131,7 @@
 ## Version 33 – 09.12.2026
 - Meilenstein: M29: Himmels-Ruhe-Modus – Ein kompakter HUD-Schalter (oder Taste H), der alle Menüs sanft ausblendet, damit man den Sternenhimmel im Vollbild genießen kann.
 - M29 im PLAN.md abgehakt, Rückblick aktualisiert und Sternen-Tone-Mapping sowie LOD-Mindestopazität für noch knackigere Sterne im Ruhemodus angepasst.
+
+## Version 34 – 09.12.2026
+- Meilenstein: M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
+- Meilensteine M30-M33 in PLAN.md dokumentiert und M30 umgesetzt: Sternbild-Linien-Opazität erhöht, Leitsterne im Shader akzentuiert und LOD-Minimalopazität angepasst.
