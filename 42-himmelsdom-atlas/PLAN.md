@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- Linien-Wachstum-Shader konsolidiert (regionenWachstum.js), Kamera-Animation auf essenzielle Properties reduziert (start/ende Position, Ziel, Dauer), _hintTimer als Modul-Variable geführt, Vergleichs-Highlights nutzen shared Easing (easeInOutCubic) mit 1.8Hz für sanfteres Pulsing. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
+- Shader-Uniforms finalisiert (Bloom 0.62/0.45, Halo 0.35/2.0, LOD 10/280/0.42), UI-Typografie minimal vergrößert (Top-Bar 0.65rem, Zeitanzeige 0.75rem, Hinweis 0.85rem), Tooltip dunkler, Fokus-Rahmen Basis-Opazität 0.35 vereinheitlicht, fehlender highlightSternbilderIn3D-Import behoben. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
