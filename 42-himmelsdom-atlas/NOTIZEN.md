@@ -462,3 +462,12 @@ Implementierung der `regionenKatalog` Logik in `katalogUI.js` und Integration in
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne ist durchgehend mit zu großen, glühenden Lichtpunkten (Klumpen) umgesetzt, was die astronomische Präzision mindert. Die UI-Elemente wirken teilweise überproportional groß und überlagern den Sternenhimmel deutlich. Die Farbwahl ist etwas einseitig und die grafische Qualität Behebe genau das.
 ```
+
+## Teil 52 (09.12.2026 08:20)
+Vorher verstanden: Die Sternendarstellung ist durch zu große Sprites und übermäßiges Bloom unscharf und klumpig (Note 6 statt 9). Ich muss zuerst die visuelle Qualität wiederherstellen: Sternpunkte verkleinern, Bloom-Schwelle anheben, LOD-Opazität für ferne Sterne senken und das UI-Katalog-Panel etwas kompakter machen. Danach erst M27 angehen.
+
+Bloom-Parameter in index.html drastisch reduziert (Schwelle 1.2, Stärke 0.25, Radius 0.4), LOD minOpazitaet auf 0.35 gesenkt, Katalog-Panel Breite auf 220px und Schriftgrößen leicht verkleinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
