@@ -84,7 +84,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
         vLodHalo = mix(1.0, 0.30, fernFaktor);
 
-        vec3 lokal = position * (0.78 + 0.18 * vFunkeln) * lodGroesse;
+        vec3 lokal = position * (0.88 + 0.16 * vFunkeln) * lodGroesse;
         vec4 mvPosition = vec4(lokal, 1.0);
         vec3 instNormal = normal;
 
@@ -111,11 +111,11 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 22.0);
-        float halo = pow(d, 7.0) * 0.10 * vLodHalo;
-        float gesamt = (kern * (1.2 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.45) * gesamt;
-        float alpha = clamp((kern * 1.2 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
+        float kern = pow(d, 16.0);
+        float halo = pow(d, 6.0) * 0.08 * vLodHalo;
+        float gesamt = (kern * (1.4 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.55) * gesamt;
+        float alpha = clamp((kern * 1.35 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
     `,
@@ -271,7 +271,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.11 * clusterIntensitaet);
+      clusterStaerke.push(0.045 * clusterIntensitaet);
     }
   });
 
@@ -303,9 +303,9 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         float atmen = 0.9 + 0.1 * sin(uZeit * 0.45 + position.x * 0.12 + position.z * 0.12);
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPosition.xyz);
-        float clusterLod = 1.0 - 0.55 * smoothstep(55.0, 128.0, dist);
+        float clusterLod = 1.0 - 0.65 * smoothstep(55.0, 128.0, dist);
         vStaerke = aStaerke * atmen * clusterLod;
-        gl_PointSize = clamp(1200.0 / max(-mvPosition.z, 10.0), 18.0, 95.0);
+        gl_PointSize = clamp(520.0 / max(-mvPosition.z, 10.0), 8.0, 36.0);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -318,7 +318,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         vec2 uv = gl_PointCoord - vec2(0.5);
         float dist = length(uv) * 2.0;
         if (dist > 1.0) discard;
-        float gauss = exp(-dist * dist * 5.2) * (1.0 - dist);
+        float gauss = exp(-dist * dist * 8.5) * (1.0 - dist);
         vec3 farbe = vFarbe * gauss * vStaerke * uLeuchtStaerke;
         gl_FragColor = vec4(farbe, gauss * vStaerke);
       }
