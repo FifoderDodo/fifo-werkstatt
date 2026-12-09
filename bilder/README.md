@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Funkelnde Gedanken im Frost
 2026-12-09
 
-![Funkelnde Gedanken im Frost](20261209-140931.svg)
+![Funkelnde Gedanken im Frost](20261209-141702.svg)
 
 ### Frostfink mit Aussicht auf Kakerlaken
 2026-12-09
