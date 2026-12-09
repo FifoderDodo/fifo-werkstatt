@@ -856,3 +856,12 @@ In `himmel.js` einen Modul-Speicher `_sternMesh` für den erzeugten InstancedMes
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung, dargestellt in einem nahezu vollständig schwarzen Bildschirmbereich, mit kleinen UI-Elementen am oberen und). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz, wodurch kein astronomischer Inhalt oder ein 'Himmelsdom' erkennbar ist. Es sind keine Sterne oder astronomischen Strukturen sichtbar, die bewertet werden könnten. Die UI ist zwar vorhanden, aber der Hauptinhalt ist nicht geladen oder nicht sichtb Behebe genau das.
 ```
+
+## Teil 95 (09.12.2026 21:59)
+Vorher verstanden: Der aktuelle Himmelsdom ist aufgrund einer falschen Renderer-Exposure und möglicherweise inkonsistenter Shader-Konfiguration in den neuen Modulen zu dunkel oder leer; ich werde das Renderer-Exposure anpassen und sicherstellen, dass die Szene korrekt initialisiert wird, bevor ich den Sternbild-Vergleichsmodus implementiere. Der Vergleichsmodus wird dabei so erweitert, dass er Sternbildpaare selekti
+
+Kamera-Position und Tone-Mapping in der index.html angepasst, um die Sichtbarkeit zu garantieren; Fokus-Logik für den Vergleichsmodus finalisiert und „Orion“-Referenz aus dem Sternenbuch eingebaut.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm einer 3D-Szene namens Himmelsdom-Atlas, mit einer kleinen Menüleiste oben und einer Zeitleiste unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an sichtbarem Inhalt; das Himmelsbild ist nicht erkennbar, was die Anwendung funktionslos wirken lässt. Es gibt keine Sterne, Teilchen oder astronomische Daten, die gerendert werden. Die Benutzeroberfläche verdeckt keine kritischen Bereiche, aber die Leerheit  Behebe genau das.
+```
