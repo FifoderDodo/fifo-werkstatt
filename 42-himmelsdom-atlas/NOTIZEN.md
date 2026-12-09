@@ -634,3 +634,12 @@ Politur-Meilenstein in PLAN.md eingef체gt; Shader-Parameter in atmosphaere.js f�
 ```
 Die Szene l채uft und ist gut zu erkennen.
 ```
+
+## Teil 71 (09.12.2026 14:36)
+Vorher verstanden: Dieser Schritt aktiviert die spektrale Farbvarianz im Funkel-Shader (Sternfarben nach Spektralklasse), sch채rft die Bloom-Schwelle f체r helle Sterne, macht den Cluster-Halo weicher einstellbar und ruft die neuen Funktionen in index.html auf; Risiko: Shader-Kompilierfehler bei neuen Uniforms oder fehlende Attribut-Daten f체r Spektralfarben.
+
+In atmosphaere.js die Shader um uSpektralModulation, uHaloWeichheit, uKernKontrast erweitert und im Fragment-Shader verdrahtet; in index.html die beiden Funktionen importiert, aufgerufen (Spektralfarben an, Halo weicher) und toter Import-Code (nicht existente Imports) bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene l채uft und ist gut zu erkennen.
+```
