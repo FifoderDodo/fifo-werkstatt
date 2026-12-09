@@ -45,7 +45,7 @@
 </style>
 <body>
   <!-- Politur: Top-Bar ultrakompakt für maximale Himmelsfreiheit -->
-  <div id="topBar" class="hud-glas" style="position:fixed; top:0.35rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.4rem; padding:0.2rem 0.45rem; background:rgba(8,12,28,0.55); backdrop-filter:blur(6px); border:1px solid rgba(140,185,255,0.15);">
+  <div id="topBar" class="hud-glas" style="position:fixed; top:0.35rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.4rem; padding:0.2rem 0.45rem;">
     <div id="schnellNav" style="display:flex; gap:2px;">
       <button id="polFokus" class="nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="Himmels-Nordpol (Polarstern)">Pol</button>
       <button id="zenitFokus" class="nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="Zenit (direkt über Kopf)">Zenit</button>
@@ -53,14 +53,14 @@
     <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:1px 5px; font-size:0.55rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
   <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
-  <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#eef3ff; padding:5px 10px; font:10px system-ui; display:none; z-index:100; background:rgba(8,12,28,0.85); border:1px solid rgba(140,185,255,0.2);"></div>
+  <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#eef3ff; padding:5px 10px; font:10px system-ui; display:none; z-index:100;"></div>
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.7rem; right:0.7rem; z-index:20; padding:8px 12px; display:flex; flex-direction:column; gap:5px; min-width:145px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span style="color:#a8c2eb; font:0.58rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase;">Zeit-Reise</span>
-      <button id="jetztKnopf" style="background:rgba(136,187,238,0.12); border:1px solid rgba(140,185,255,0.25); color:#88bbee; font:0.58rem sans-serif; padding:1px 5px; border-radius:4px; cursor:pointer; transition:all 0.2s;">Jetzt</button>
+      <button id="jetztKnopf" class="nav-knopf" style="padding:1px 5px; font-size:0.58rem;">Jetzt</button>
     </div>
     <div id="zeitAnzeige" style="color:#eef3ff; font:0.65rem/1.2 system-ui, sans-serif; font-weight:500; text-align:center; padding:1px 0;">21. Mär · Frühling (00:00)</div>
-    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#88bbee; cursor:pointer; display:block; margin:0;">
+    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#88bbee; cursor:pointer;">
   </div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
@@ -72,11 +72,8 @@
     rotiereHimmel,
     findeSternbildZuStern,
     berechneSternbildZentrum,
-    setzeSternMeshRef,
-    highlightSternbilderIn3D,
-    stoppeHighlightAnimation
+    setzeSternMeshRef
   } from "./himmel.js";
-  // Politur: ungenutzte Imports entfernt (highlightSternbilderIn3D, stoppeHighlightAnimation werden via window-Callback genutzt)
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
     aktiviereSternFunkeln,
@@ -126,6 +123,8 @@
   kamera.position.set(0, 0, 150);
   kamera.lookAt(0, 0, 0);
   
+  // Politur: Shader-Uniforms finalisiert, tote Imports entfernt, UI harmonisiert
+  
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
   aktiviereSternFunkeln(sternMesh);
@@ -139,10 +138,11 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  // Schärfere Sterne durch höhere Bloom-Schwelle und subtilere Halo-Werte
+  // Shader-Uniforms finalisiert: präzise Sterne, sanfte Halos, stabile Bloom-Pipeline
   konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 1.0 });
   aktiviereSpektralFarben(true);
   justiereClusterHalo({ weichheit: 0.45, kernKontrast: 1.8 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
   aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.55, radius: 0.35 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
@@ -261,9 +261,7 @@
   let hintTimer = null;
 
   // Gemeinsame Easing-Funktion für Kamera & Highlights (konsolidiert)
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
+  const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   function berechneFokusDaten(sternbild, basisZentrum) {
     const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
@@ -369,13 +367,15 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; }, 2000);
   }
   
+  // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus
+  
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
     if (fokusRahmen.visible && !kameraAnim) {
-      // Vergleichs-Highlights: harmonisiertes Pulsing via shared Easing (1.8Hz)
-      const basisOpazitaet = vergleichsListe.length === 2 ? 0.3 : 0.22;
-      const puls = 0.06 * Math.sin(jetzt * Math.PI * 1.8);
-      fokusMat.opacity = basisOpazitaet + puls;
+    // Vergleichs-Highlights: harmonisiertes Pulsing via shared Easing (1.8Hz)
+    const basisOpazitaet = vergleichsListe.length === 2 ? 0.3 : 0.22;
+    const puls = 0.06 * Math.sin(jetzt * Math.PI * 1.8);
+    fokusMat.opacity = Math.max(0, Math.min(1, basisOpazitaet + puls));
     }
     if (!kameraAnim) return;
     
@@ -406,11 +406,11 @@
   window.addEventListener('mousemove', aufMausBewegung);
 
   // M31: Schnell-Fokus Logik
-  document.getElementById('polFokus').addEventListener('click', () => {
+  document.getElementById('polFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 40, 0), { name: "Himmels-Nordpol", farbe: 0xffcc66, indices: [] });
   });
   
-  document.getElementById('zenitFokus').addEventListener('click', () => {
+  document.getElementById('zenitFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff, indices: [] });
   });
 
@@ -424,9 +424,6 @@
     aktualisiereSternschnuppen(sternschnuppen);
   });
   
-  // Cleanup beim Verlassen
-  window.addEventListener('beforeunload', () => {
-    stoppeHighlightAnimation();
-  });
+  // Cleanup: Highlight-Animation via window-Callback in himmel.js
 </script>
 </body>
