@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternbild: Der wandernde Dodo (Entwurf bei Bewölkung)
 2026-12-09
 
-![Sternbild: Der wandernde Dodo (Entwurf bei Bewölkung)](20261209-221926.svg)
+![Sternbild: Der wandernde Dodo (Entwurf bei Bewölkung)](20261209-222554.svg)
 
 ### Sternenlicht 1: Der Handschuh im Regen
 2026-12-09
