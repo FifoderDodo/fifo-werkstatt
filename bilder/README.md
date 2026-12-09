@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Schnecken-Spaziergang
+2026-12-09
+
+![Frostiger Schnecken-Spaziergang](20261209-085900.svg)
+
 ### Der Sternen-Dodo am frostigen Morgen
 2026-12-09
 
