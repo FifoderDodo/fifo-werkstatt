@@ -124,8 +124,8 @@ export function stoppeHighlightAnimation() {
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
-    // Eine gemeinsame Geometrie für alle Sterne (weiche Kugel für glatte Shader-Normalen)
-    const sternGeo = new THREE.SphereGeometry(0.24, 16, 16);
+    // Eine gemeinsame Geometrie für alle Sterne (kompakt für feine Lichtpunkte)
+    const sternGeo = new THREE.SphereGeometry(0.18, 16, 16);
     
     // Material mit Vertex-Farben für per-Instanz-Farbe
     const sternMat = new THREE.MeshBasicMaterial({ 
@@ -282,7 +282,7 @@ export function erzeugeSternbilder(szene, sternbilder) {
         const linienMat = new THREE.LineBasicMaterial({ 
             color: sb.farbe || 0x88aaff, 
             transparent: true, 
-            opacity: 0.21,
+            opacity: 0.36,
             blending: THREE.NormalBlending,
             depthWrite: false
         });
