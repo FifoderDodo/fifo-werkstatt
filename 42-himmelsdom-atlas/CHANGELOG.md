@@ -175,3 +175,7 @@
 ## Version 44 – 10.12.2026
 - Meilenstein: Politur: Top-Bar & Kompass entzerrt, ZEIT-Label lesbar gemacht, doppelten setzeSternMeshRef-Aufruf, ungenutzte Imports (gibSternMesh, erfasseSternbilderGruppe) & No-Op-Listener in index.html entfernt, Kamera-Vergleichs-Check korrigiert.
 - In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, den Himmelskompass auf `top: 2.45rem` unter die Top-Bar gerückt, dem Zeit-Panel `color:#c0d4f0` gegeben sowie ungenutzte Imports (`gibSternMesh`, `erfasseSternbilderGruppe`), leere Event-Listener, den doppelten `setzeSternMeshRef`-Aufruf und den fehlerhaften `kameraAnim`-Null-Check in `index.html` bereinigt.
+
+## Version 45 – 10.12.2026
+- Meilenstein: Politur: Toten Code (erfasseSternbilderGruppe) und doppelte Radius-Berechnung entfernt, Shader-Uniforms gebündelt, Stern-Brillanz (Bloom 0.62/0.95, Kern-Exponent 22) und Sternbild-Linien (Opazität 0.44) verfeinert.
+- In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, die ungenutzte Funktion `erfasseSternbilderGruppe` aus `regionenWachstum.js` entfernt, `berechneFokusDaten` in `index.html` auf `berechneSternbildRadius` umgestellt, die Shader-Uniforms in `index.html` gebündelt (`bloomSchwelle: 0.62`, `leuchtStaerke: 0.95`) sowie in `atmosphaere.js` (Kern-Exponent 22, Halo 0.12, größere LO
