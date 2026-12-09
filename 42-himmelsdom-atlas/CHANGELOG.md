@@ -75,3 +75,7 @@
 ## Version 19 – 09.12.2026
 - Meilenstein: M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
 - Custom Bloom/Post-Processing-Pipeline (`aktiviereBloomPipeline`) in `nebelKorrektur.js` ergänzt, über `konfiguriereBloomUniforms` in `atmosphaere.js` und `index.html` eingebunden sowie M18 in `PLAN.md` abgehakt; im Browser-Test leuchten helle Sterne und Cluster weich ohne Konsolenfehler.
+
+## Version 20 – 09.12.2026
+- Meilenstein: M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
+- Dynamische LOD für Sterne (`konfiguriereSternLOD` und distanzbasierte Größen-, Halo- und Opazitäts-Skalierung im Stern- sowie Cluster-Shader in `atmosphaere.js`) ergänzt, in `index.html` aktiviert und M19 in `PLAN.md` abgehakt; im Browser-Test sind nahe Sterne klar und ferne Sterne fein abgedämpft ohne Klumpenbildung oder Konsolenfehler. Den Fehler gleich repariert.
