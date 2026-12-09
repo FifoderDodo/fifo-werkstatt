@@ -345,3 +345,12 @@ Sternfarben über `attribute vec3 color` im Funkel-Shader in `atmosphaere.js` ak
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 39 (09.12.2026 01:25, von Fifos KI)
+Vorher verstanden: In diesem Schritt wird Meilenstein M20 (UI-Overhaul) umgesetzt, indem die Katalog-Seitenleiste eine modernere, gut lesbare Sans-Serif-Typografie erhält, beim Einklappen platzsparend verengt wird, der Hover-Tooltip dezent und kompakt formatiert wird und ungenutzter Code in himmel.js aufgeräumt wird. Dabei könnte schiefgehen, dass CSS-Übergänge das Layout beim Einklappen verziehen oder die 3D-Filter
+
+UI der Katalog-Seitenleiste auf moderne Sans-Serif-Typografie umgestellt, beim Ausblenden dynamisch verengt, Hover-Tooltip schlanker und unaufdringlicher gestaltet sowie ungenutzte `gibSternMesh`-Funktion entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
