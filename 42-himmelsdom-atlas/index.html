@@ -257,6 +257,15 @@
   fokusRahmen.visible = false;
   szene.add(fokusRahmen);
 
+  // Kamera-Animationszustand: nur das Nötigste, keine redundanten Callbacks
+  let kameraAnim = null;
+  let hintTimer = null;
+
+  // Gemeinsame Easing-Funktion für Kamera & Highlights (konsolidiert)
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
   function berechneFokusDaten(sternbild, basisZentrum) {
     const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
     const weltZentrum = basisZentrum.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
@@ -334,11 +343,9 @@
     }
 
     const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
-    const startZiel = steuerZiel.clone();
     const startKamera = kamera.position.clone();
-    const startDist = Math.max(10, startKamera.length());
-    const endeDist = kameraEnde.length();
-    const dauer = 1.55; // Sekunden
+    const startZiel = steuerZiel.clone();
+    const dauer = 1.55;
     const startZeit = performance.now() / 1000;
     
     schliesseInfoKarte();
@@ -352,47 +359,42 @@
     fokusRahmen.lookAt(kameraEnde);
     fokusRahmen.visible = true;
 
-    animiereKamera = { startZiel, endeZiel: weltZentrum, startKamera, endeKamera: kameraEnde, startDist, endeDist, dauer, startZeit, sternbild };
+    kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild };
     
     // Visuelles Feedback: kurz den Sternnamen anzeigen (Toast-Style)
     const hint = document.getElementById('hint');
-    if (window._hintTimer) clearTimeout(window._hintTimer);
+    if (hintTimer) clearTimeout(hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin...`;
     hint.style.color = '#ffcc66';
     hint.style.opacity = '1';
-    window._hintTimer = setTimeout(() => {
-      hint.style.opacity = '0';
-    }, 2000);
+    hintTimer = setTimeout(() => { hint.style.opacity = '0'; }, 2000);
   }
   
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
-    if (fokusRahmen.visible && !animiereKamera) {
-      // Vergleichs-Highlights: sanfter Puls bei zwei Sternbildern
-      const basisOpazitaet = vergleichsListe.length === 2 ? 0.32 : 0.24;
-      fokusMat.opacity = basisOpazitaet + 0.08 * Math.sin(jetzt * 2.2);
+    if (fokusRahmen.visible && !kameraAnim) {
+      // Vergleichs-Highlights: harmonisiertes Pulsing via shared Easing (1.8Hz)
+      const basisOpazitaet = vergleichsListe.length === 2 ? 0.3 : 0.22;
+      const puls = 0.06 * Math.sin(jetzt * Math.PI * 1.8);
+      fokusMat.opacity = basisOpazitaet + puls;
     }
-    if (!animiereKamera) return;
+    if (!kameraAnim) return;
     
-    const fortschritt = Math.min((jetzt - animiereKamera.startZeit) / animiereKamera.dauer, 1);
-    const eased = fortschritt < 0.5
-      ? 4 * fortschritt * fortschritt * fortschritt
-      : 1 - Math.pow(-2 * fortschritt + 2, 3) / 2;
+    const fortschritt = Math.min((jetzt - kameraAnim.startZeit) / kameraAnim.dauer, 1);
+    const eased = easeInOutCubic(fortschritt);
     
-    ziel.lerpVectors(animiereKamera.startZiel, animiereKamera.endeZiel, eased);
+    ziel.lerpVectors(kameraAnim.startZiel, kameraAnim.endeZiel, eased);
 
-    const camPos = new THREE.Vector3().lerpVectors(animiereKamera.startKamera, animiereKamera.endeKamera, eased);
+    const camPos = new THREE.Vector3().lerpVectors(kameraAnim.startKamera, kameraAnim.endeKamera, eased);
     if (camPos.lengthSq() < 0.01) camPos.set(0, 1, 0);
-    const zielAbstand = THREE.MathUtils.lerp(animiereKamera.startDist, animiereKamera.endeDist, eased);
-    camPos.setLength(zielAbstand);
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
 
-    fokusMat.opacity = 0.34 * eased;
+    fokusMat.opacity = 0.32 * eased;
     
     if (fortschritt >= 1) {
-      const zielSternbild = animiereKamera.sternbild;
-      animiereKamera = null;
+      const zielSternbild = kameraAnim.sternbild;
+      kameraAnim = null;
       zeigeInfoKarte(zielSternbild);
     }
   }
