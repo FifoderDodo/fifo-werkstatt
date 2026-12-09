@@ -643,3 +643,13 @@ In atmosphaere.js die Shader um uSpektralModulation, uHaloWeichheit, uKernKontra
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 72 (09.12.2026 15:05)
+Vorher verstanden: In diesem Schritt fügen wir den Zenit- und Pol-Schnellfokus für die automatische Kameraausrichtung auf Polarstern und Zenit hinzu, wobei fehlerhafte Zielvektoren zu harten Sprüngen führen können.
+
+M31 (Zenit- & Pol-Schnellfokus) in PLAN.md ergänzt und abgehakt, Schnell-Buttons in index.html mit zielgenauen Kamera-Animationen versehen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle 3D-Sternkarte mit sichtbaren Sternbildern als Liniennetz und einem Seitenmenü mit Objektlisten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '').)
+```
