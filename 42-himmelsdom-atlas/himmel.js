@@ -29,6 +29,9 @@ export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
     _originalFarben = new Float32Array(colors.array.length);
     _originalFarben.set(colors.array);
   }
+  
+  // Globale Referenz für Highlight-Callback aus index.html
+  window.himmelsdomHighlight3D = highlightSternbilderIn3D;
 }
 
 export function highlightSternbilderIn3D(sternbilder) {
@@ -107,8 +110,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
     const sternMat = new THREE.MeshBasicMaterial({ 
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
-        depthWrite: false
+        opacity: 1.0,
+        depthWrite: true
     });
     
     // InstancedMesh: ein Draw-Call für alle Sterne
