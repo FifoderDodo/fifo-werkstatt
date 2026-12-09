@@ -535,3 +535,12 @@ M29 Himmels-Ruhe-Modus umgesetzt: Ein kompakter HUD-Schalter und die Taste 'H' b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 60 (09.12.2026 10:57)
+Vorher verstanden: In diesem Schritt verfeinern wir den Himmels-Ruhe-Modus durch sanfte CSS-Transitions und minimale Ausblend-Animationen aller HUD-Elemente, damit der Sternenhimmel ungestört genossen werden kann. Zudem haken wir Meilenstein 29 in PLAN.md ab und aktualisieren den Entwicklungs-Rückblick.
+
+Ruhe-Modus Transitions verfeinert (Transform-Skalierung + Opacity), Ruhe-Knopf im aktiven Ruhemodus noch dezent gestalltet und M29 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
