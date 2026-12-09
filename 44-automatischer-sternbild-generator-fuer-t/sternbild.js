@@ -3,6 +3,73 @@
  */
 import { getSternbild } from "./sterne.js";
 
+let leuchtTextur = null;
+
+// Erzeugt einmalig eine weiche radiale Licht-Textur (ohne externe Dateien)
+function holeLeuchtTextur() {
+  if (leuchtTextur) return leuchtTextur;
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext("2d");
+  const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
+  grad.addColorStop(0.14, "rgba(255, 255, 255, 0.85)");
+  grad.addColorStop(0.35, "rgba(210, 230, 255, 0.28)");
+  grad.addColorStop(0.7, "rgba(140, 180, 255, 0.06)");
+  grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  leuchtTextur = new THREE.CanvasTexture(c);
+  return leuchtTextur;
+}
+
+// Erzeugt ein 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
+export function erzeugeHintergrundSterne(szene, anzahl = 650) {
+  const pos = new Float32Array(anzahl * 3);
+  const farben = new Float32Array(anzahl * 3);
+  const palette = [
+    new THREE.Color(0xcad8ff),
+    new THREE.Color(0xffffff),
+    new THREE.Color(0xffe4c4),
+    new THREE.Color(0x9bbcff)
+  ];
+
+  for (let i = 0; i < anzahl; i++) {
+    const r = 28 + Math.random() * 34;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    pos[i * 3 + 2] = r * Math.cos(phi);
+
+    const c = palette[i % palette.length];
+    const hell = 0.45 + Math.random() * 0.55;
+    farben[i * 3] = c.r * hell;
+    farben[i * 3 + 1] = c.g * hell;
+    farben[i * 3 + 2] = c.b * hell;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.42,
+    map: holeLeuchtTextur(),
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.72,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const feld = new THREE.Points(geo, mat);
+  feld.name = "hintergrund-sterne";
+  szene.add(feld);
+  return feld;
+}
+
 // Erzeugt 3D-Sterne aus Daten und fügt sie der Szene hinzu
 export function erzeugeSternbild(szene, name = "orion") {
   const daten = getSternbild(name);
@@ -10,22 +77,34 @@ export function erzeugeSternbild(szene, name = "orion") {
   group.name = "sternbild-" + daten.name.toLowerCase();
 
   const sternGeometry = new THREE.SphereGeometry(1, 16, 16);
+  const glowTex = holeLeuchtTextur();
 
   daten.sterne.forEach((s, i) => {
-    // Größe basierend auf Helligkeit (heller = größer)
-    const groesse = Math.max(0.05, 0.25 - s.mag * 0.05);
-    const material = new THREE.MeshStandardMaterial({
-      color: s.farbe,
-      emissive: s.farbe,
-      emissiveIntensity: 0.2,
-      roughness: 0.1,
-      metalness: 0.5,
+    // Feiner, heller Lichtkern statt grober Kugel (heller = etwas größer)
+    const groesse = Math.max(0.045, 0.13 - s.mag * 0.022);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.55);
+    const material = new THREE.MeshBasicMaterial({
+      color: kernFarbe,
       transparent: true,
-      opacity: 0.9
+      opacity: 0.96
     });
     const stern = new THREE.Mesh(sternGeometry, material);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
+
+    // Weicher Lichtschein (Halo) als Kind-Sprite in Sternfarbe
+    const haloMat = new THREE.SpriteMaterial({
+      map: glowTex,
+      color: s.farbe,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const halo = new THREE.Sprite(haloMat);
+    halo.scale.setScalar(7.5);
+    stern.add(halo);
+
     // Daten für spätere Tooltips am Stern-Mesh ablegen
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, index: i };
     group.add(stern);
@@ -109,16 +188,22 @@ export function animiereEinblenden(group) {
   const dauer = 1500;
   const startZeit = performance.now();
 
-  // Alle Kinder der Gruppe vorbereiten (Sterne und Linien)
+  // Alle Kinder der Gruppe vorbereiten (Sterne, Halos und Linien)
   group.children.forEach((kind) => {
     kind.userData.zielSkalierung = kind.scale.x;
     kind.userData.zielOpacity = kind.material ? kind.material.opacity : 1;
-    
+
     if (kind.isMesh) kind.scale.setScalar(0);
     if (kind.material) {
       kind.material.opacity = 0;
       kind.material.needsUpdate = true;
     }
+    kind.children.forEach((unter) => {
+      if (unter.material) {
+        unter.userData.zielOpacity = unter.material.opacity;
+        unter.material.opacity = 0;
+      }
+    });
   });
 
   function schritt(jetzt) {
@@ -132,11 +217,12 @@ export function animiereEinblenden(group) {
       }
       if (kind.material) {
         kind.material.opacity = kind.userData.zielOpacity * ease;
-        // Sanftes Pulsieren des Leuchtens während des Einblendens
-        if (kind.material.emissiveIntensity !== undefined) {
-          kind.material.emissiveIntensity = ease * 1.2;
-        }
       }
+      kind.children.forEach((unter) => {
+        if (unter.material) {
+          unter.material.opacity = unter.userData.zielOpacity * ease;
+        }
+      });
     });
 
     if (fortschritt < 1) {
