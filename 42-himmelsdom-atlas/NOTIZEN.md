@@ -562,3 +562,12 @@ Meilensteine M30-M33 in PLAN.md dokumentiert und M30 umgesetzt: Sternbild-Linien
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 63 (09.12.2026 12:05)
+Vorher verstanden: In dieser Politur-Runde verfeinern wir die visuelle Präsentation des Fokusrahmens bei Kameraanflügen und reichern die mythologische Erzählung für Wintersternbilder wie Orion an. Fehler können entstehen, wenn Rotations-Transformationen des Ziel-Fokusrahmens die Ausrichtung auf die Kamera stören.
+
+Der Fokusrahmen dreht sich nun beim Fokussieren sanft mit, HUD-Elemente erhielten feinen Glanz und Orion erhielt erweiterte Mythos-Details zum Kampf mit dem Stier. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')
+```
