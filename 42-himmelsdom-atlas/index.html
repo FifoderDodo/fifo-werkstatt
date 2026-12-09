@@ -9,8 +9,8 @@
   .hud-glas { background:linear-gradient(180deg, rgba(10,16,36,0.9), rgba(4,8,20,0.98)); border:1px solid rgba(140,185,255,0.32); box-shadow:0 10px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter:blur(14px); border-radius:10px; transition: all 0.3s ease; }
   .hud-glas:hover { border-color: rgba(140,185,255,0.55); box-shadow:0 12px 32px rgba(0,0,0,0.6), 0 0 12px rgba(140,185,238,0.2); }
   
-  .nav-knopf { background:rgba(136,187,238,0.14); border:1px solid rgba(140,185,255,0.28); color:#d0e0f8; cursor:pointer; padding:5px 11px; border-radius:6px; font:0.7rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:5px; }
-  .nav-knopf:hover { background:rgba(136,187,238,0.28); border-color:#88bbee; color:#fff; transform:translateY(-1px); }
+  .nav-knopf { background:rgba(136,187,238,0.08); border:1px solid rgba(140,185,255,0.15); color:#c0d0e8; cursor:pointer; padding:5px 12px; border-radius:6px; font:0.8rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:6px; }
+  .nav-knopf:hover { background:rgba(136,187,238,0.15); border-color:#88bbee; color:#fff; }
 
   /* M29: Himmels-Ruhe-Modus Weicher Ausblend-Effekt */
   #hint, #zeitKontrolle, #sternen-reise-ui, #tooltip, #infoKarte, #schnellNav, [id*="katalog"], [class*="katalog"], [id*="kompass"], .kompass-hud {
@@ -44,17 +44,20 @@
   }
 </style>
 <body>
-  <!-- Politur: Top-Bar ultrakompakt für maximale Himmelsfreiheit -->
-  <div id="topBar" class="hud-glas" style="position:fixed; top:0.4rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.5rem; padding:0.25rem 0.6rem;">
-    <div id="schnellNav" style="display:flex; gap:3px;">
-      <button id="polFokus" class="nav-knopf" style="padding:2px 7px; font-size:0.7rem;" title="Himmels-Nordpol (Polarstern)">Pol</button>
-      <button id="zenitFokus" class="nav-knopf" style="padding:2px 7px; font-size:0.7rem;" title="Zenit (direkt über Kopf)">Zenit</button>
+  <div id="topBar" class="hud-glas" style="position:fixed; top:1rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.8rem; padding:0.4rem 0.8rem; opacity:0.95;">
+    <div id="schnellNav" style="display:flex; gap:4px;">
+      <button id="polFokus" class="nav-knopf" title="Himmels-Nordpol">Pol</button>
+      <button id="zenitFokus" class="nav-knopf" title="Zenit">Zenit</button>
     </div>
-    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:2px 7px; font-size:0.7rem;" title="HUD ausblenden (H)">Ruhe</button>
+    <div id="vergleichsAnzeige" class="hud-glas" style="display:none; align-items:center; gap:8px; padding:4px 12px; font-size:0.8rem; color:#ffcc66; border-color:rgba(255,204,102,0.4); background:linear-gradient(180deg, rgba(20,16,8,0.95), rgba(10,8,4,0.98));">
+      <span id="vergleichsNamen"></span>
+      <button id="vergleichsBeenden" class="nav-knopf" style="padding:2px 8px; font-size:0.7rem;">✕</button>
+    </div>
+    <button id="ruheKnopf" class="hud-glas nav-knopf" style="padding:4px 10px; font-size:0.8rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
   <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
   <div id="tooltip" class="hud-glas" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border-color:rgba(140,185,255,0.4);"></div>
-  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.7rem; right:0.7rem; z-index:20; padding:10px 14px; display:flex; flex-direction:column; gap:6px; min-width:155px;">
+  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:20; padding:12px 20px; display:flex; flex-direction:column; gap:8px; min-width:200px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span style="color:#c0d8f8; font:0.68rem/1.1 sans-serif; letter-spacing:0.04em; text-transform:uppercase;">Zeit-Reise</span>
       <button id="jetztKnopf" class="nav-knopf" style="padding:2px 7px; font-size:0.65rem;">Jetzt</button>
@@ -143,8 +146,8 @@
   konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 1.8 });
   aktiviereSpektralFarben(true);
   justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.65 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.45, staerke: 1.2, radius: 0.85 });
+  konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.3 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.6, staerke: 0.5, radius: 0.8 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -227,6 +230,57 @@
   };
 
   const vergleichsListe = [];
+  let vergleichsModusAktiv = false;
+  
+  function aktualisiereVergleichsUI() {
+    const anzeige = document.getElementById('vergleichsAnzeige');
+    const namenEl = document.getElementById('vergleichsNamen');
+    if (vergleichsListe.length === 2) {
+      vergleichsModusAktiv = true;
+      anzeige.style.display = 'flex';
+      namenEl.textContent = `⚖ ${vergleichsListe[0].name} ↔ ${vergleichsListe[1].name}`;
+      // Beide Sternbilder simultan highlighten
+      if (window.himmelsdomHighlightFilter) {
+        window.himmelsdomHighlightFilter(vergleichsListe);
+      }
+      // Kamera so positionieren, dass beide sichtbar sind
+      const z1 = berechneSternbildZentrum(vergleichsListe[0]);
+      const z2 = berechneSternbildZentrum(vergleichsListe[1]);
+      const mitte = new THREE.Vector3().addVectors(z1, z2).multiplyScalar(0.5);
+      const dist = z1.distanceTo(z2);
+      const richtung = mitte.lengthSq() > 0.001 ? mitte.clone().normalize() : new THREE.Vector3(0, 0, 1);
+      const abstand = Math.max(40, dist * 1.8 + 20);
+      const kameraEnde = mitte.clone().addScaledVector(richtung, abstand);
+      
+      const startKamera = kamera.position.clone();
+      const startZiel = ziel.clone();
+      const dauer = 1.2;
+      const startZeit = performance.now() / 1000;
+      
+      kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: mitte, dauer, startZeit, sternbild: null, vergleichsModus: true };
+    } else {
+      vergleichsModusAktiv = false;
+      anzeige.style.display = 'none';
+      // Highlight zurücksetzen
+      if (window.himmelsdomHighlightFilter) {
+        window.himmelsdomHighlightFilter([]);
+      }
+    }
+  }
+  
+  function beendeVergleichsModus() {
+    vergleichsListe.length = 0;
+    aktualisiereVergleichsUI();
+  }
+  
+  document.getElementById('vergleichsBeenden')?.addEventListener('click', beendeVergleichsModus);
+  
+  // Escape-Taste beendet Vergleichsmodus
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && vergleichsModusAktiv) {
+      beendeVergleichsModus();
+    }
+  });
   
   initialisiereKatalog(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
@@ -334,10 +388,16 @@
 
     // Vergleichslogik: Max 2 Sternbilder halten
     if (vergleichsModus) {
-      vergleichsListe.push(sternbild);
-      if (vergleichsListe.length > 2) vergleichsListe.shift();
+      // Prüfen ob schon in Liste
+      const schonDrin = vergleichsListe.some(sb => sb && sb.name === sternbild.name);
+      if (!schonDrin) {
+        vergleichsListe.push(sternbild);
+        if (vergleichsListe.length > 2) vergleichsListe.shift();
+      }
+      aktualisiereVergleichsUI();
     } else {
       vergleichsListe.length = 0;
+      if (vergleichsModusAktiv) aktualisiereVergleichsUI();
     }
 
     const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
@@ -369,7 +429,7 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus
+  // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
   
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
@@ -392,12 +452,14 @@
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
 
-    fokusMat.opacity = 0.35 * eased;
+    fokusMat.opacity = 0.22 * eased;
     
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
       kameraAnim = null;
-      zeigeInfoKarte(zielSternbild);
+      if (!kameraAnim?.vergleichsModus) {
+        zeigeInfoKarte(zielSternbild);
+      }
     }
   }
 
@@ -405,6 +467,7 @@
   renderer.domElement.addEventListener('pointermove', (e) => {
     if (e.buttons > 0) animiereKamera = null;
   });
+  // Klick außerhalb schließt Vergleichsmodus nicht, nur Escape oder Button
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
 
