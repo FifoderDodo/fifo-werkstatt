@@ -5,7 +5,6 @@ const RICHTUNGEN = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
 
 let _kompassRingEl = null;
 let _anzeigeEl = null;
-let _netzSchalterEl = null;
 let _richtungsLabels = [];
 let _letzterAzimutGrad = 0;
 let _ringeGruppe = null;
@@ -27,21 +26,21 @@ function bestimmeHimmelsrichtung(grad) {
 function erzeugeKompassSkala() {
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("width", "76");
-  svg.setAttribute("height", "76");
-  svg.setAttribute("viewBox", "0 0 76 76");
+  svg.setAttribute("width", "64");
+  svg.setAttribute("height", "64");
+  svg.setAttribute("viewBox", "0 0 64 64");
   svg.style.display = "block";
 
   for (let i = 0; i < 8; i++) {
     const winkel = (i * 45 * Math.PI) / 180;
     const istHaupt = i % 2 === 0;
-    const innen = istHaupt ? 31 : 33;
-    const aussen = 36;
+    const innen = istHaupt ? 25.5 : 27.5;
+    const aussen = 30.5;
 
-    const x1 = 38 + Math.sin(winkel) * innen;
-    const y1 = 38 - Math.cos(winkel) * innen;
-    const x2 = 38 + Math.sin(winkel) * aussen;
-    const y2 = 38 - Math.cos(winkel) * aussen;
+    const x1 = 32 + Math.sin(winkel) * innen;
+    const y1 = 32 - Math.cos(winkel) * innen;
+    const x2 = 32 + Math.sin(winkel) * aussen;
+    const y2 = 32 - Math.cos(winkel) * aussen;
 
     const strich = document.createElementNS(svgNS, "line");
     strich.setAttribute("x1", x1.toFixed(2));
@@ -52,7 +51,7 @@ function erzeugeKompassSkala() {
       "stroke",
       i === 0 ? "rgba(255, 204, 102, 0.85)" : "rgba(136, 204, 255, 0.45)"
     );
-    strich.setAttribute("stroke-width", istHaupt ? "1.6" : "1");
+    strich.setAttribute("stroke-width", istHaupt ? "1.5" : "1");
     svg.appendChild(strich);
   }
 
@@ -69,14 +68,14 @@ export function initialisiereHimmelsKompass() {
   container.id = "himmels-kompass-hud";
   Object.assign(container.style, {
     position: "fixed",
-    top: "2.85rem",
+    top: "2.35rem",
     left: "50%",
     transform: "translateX(-50%)",
     zIndex: "950",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: "0.3rem",
+    gap: "0.24rem",
     fontFamily: "monospace",
     opacity: "0.88",
     pointerEvents: "none",
@@ -86,8 +85,8 @@ export function initialisiereHimmelsKompass() {
   const gehaeuse = document.createElement("div");
   Object.assign(gehaeuse.style, {
     position: "relative",
-    width: "76px",
-    height: "76px",
+    width: "64px",
+    height: "64px",
     borderRadius: "50%",
     background: "rgba(12, 18, 40, 0.78)",
     border: "1px solid rgba(140, 185, 255, 0.24)",
@@ -98,14 +97,14 @@ export function initialisiereHimmelsKompass() {
   const zeiger = document.createElement("div");
   Object.assign(zeiger.style, {
     position: "absolute",
-    top: "-5px",
+    top: "-4px",
     left: "50%",
     transform: "translateX(-50%)",
     width: "0",
     height: "0",
-    borderLeft: "5px solid transparent",
-    borderRight: "5px solid transparent",
-    borderBottom: "7px solid #ffcc66"
+    borderLeft: "4px solid transparent",
+    borderRight: "4px solid transparent",
+    borderBottom: "6px solid #ffcc66"
   });
 
   const mittelpunkt = document.createElement("div");
@@ -114,8 +113,8 @@ export function initialisiereHimmelsKompass() {
     top: "50%",
     left: "50%",
     transform: "translate(-50%, -50%)",
-    width: "4px",
-    height: "4px",
+    width: "3px",
+    height: "3px",
     borderRadius: "50%",
     background: "rgba(136, 204, 255, 0.55)"
   });
@@ -129,10 +128,10 @@ export function initialisiereHimmelsKompass() {
   ring.appendChild(erzeugeKompassSkala());
 
   const kardinale = [
-    { text: "N", x: "50%", y: "13px", farbe: "#ffcc66" },
-    { text: "O", x: "63px", y: "50%", farbe: "#cfe4ff" },
-    { text: "S", x: "50%", y: "63px", farbe: "#cfe4ff" },
-    { text: "W", x: "13px", y: "50%", farbe: "#cfe4ff" }
+    { text: "N", x: "50%", y: "10px", farbe: "#ffcc66" },
+    { text: "O", x: "54px", y: "50%", farbe: "#cfe4ff" },
+    { text: "S", x: "50%", y: "54px", farbe: "#cfe4ff" },
+    { text: "W", x: "10px", y: "50%", farbe: "#cfe4ff" }
   ];
 
   _richtungsLabels = [];
@@ -145,7 +144,7 @@ export function initialisiereHimmelsKompass() {
       top: punkt.y,
       transform: "translate(-50%, -50%)",
       color: punkt.farbe,
-      fontSize: "0.72rem",
+      fontSize: "0.65rem",
       fontWeight: "700",
       lineHeight: "1"
     });
@@ -157,6 +156,13 @@ export function initialisiereHimmelsKompass() {
   gehaeuse.appendChild(mittelpunkt);
   gehaeuse.appendChild(zeiger);
 
+  const infoZeile = document.createElement("div");
+  Object.assign(infoZeile.style, {
+    display: "flex",
+    alignItems: "center",
+    gap: "0.28rem"
+  });
+
   const anzeige = document.createElement("div");
   anzeige.textContent = "N · 0° (+0°)";
   Object.assign(anzeige.style, {
@@ -164,8 +170,8 @@ export function initialisiereHimmelsKompass() {
     color: "#cfe4ff",
     border: "1px solid rgba(136, 204, 255, 0.28)",
     borderRadius: "999px",
-    padding: "0.15rem 0.55rem",
-    fontSize: "0.72rem",
+    padding: "0.12rem 0.5rem",
+    fontSize: "0.68rem",
     letterSpacing: "0.03em",
     whiteSpace: "nowrap"
   });
@@ -179,8 +185,8 @@ export function initialisiereHimmelsKompass() {
     color: "#9ec4ff",
     border: "1px solid rgba(136, 204, 255, 0.28)",
     borderRadius: "999px",
-    padding: "0.14rem 0.55rem",
-    fontSize: "0.66rem",
+    padding: "0.12rem 0.5rem",
+    fontSize: "0.64rem",
     fontFamily: "monospace",
     letterSpacing: "0.03em",
     cursor: "pointer",
@@ -195,14 +201,14 @@ export function initialisiereHimmelsKompass() {
     schalter.style.color = _ringeSichtbar ? "#9ec4ff" : "#6f82a3";
   });
 
+  infoZeile.appendChild(anzeige);
+  infoZeile.appendChild(schalter);
   container.appendChild(gehaeuse);
-  container.appendChild(anzeige);
-  container.appendChild(schalter);
+  container.appendChild(infoZeile);
   document.body.appendChild(container);
 
   _kompassRingEl = ring;
   _anzeigeEl = anzeige;
-  _netzSchalterEl = schalter;
 }
 
 /**
