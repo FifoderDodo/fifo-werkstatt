@@ -52,8 +52,8 @@ export function erzeugeDezentenNebel(szene) {
   geometrie.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
 
   const material = new THREE.ShaderMaterial({
-    vertexShader: `attribute vec3 color; varying vec3 vCol; void main(){ vCol = color; vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = clamp(180.0 / max(-mv.z, 10.0), 1.5, 5.0); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `varying vec3 vCol; void main(){ vec2 uv = gl_PointCoord - 0.5; float d = length(uv) * 2.0; if(d > 1.0) discard; float a = exp(-d * d * 5.0) * (1.0 - d) * 0.32; gl_FragColor = vec4(vCol * a, a); }`,
+    vertexShader: `attribute vec3 color; varying vec3 vCol; void main(){ vCol = color; vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = clamp(210.0 / max(-mv.z, 10.0), 1.5, 5.5); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying vec3 vCol; void main(){ vec2 uv = gl_PointCoord - 0.5; float d = length(uv) * 2.0; if(d > 1.0) discard; float a = exp(-d * d * 5.0) * (1.0 - d) * 0.42; gl_FragColor = vec4(vCol * a, a); }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
 
