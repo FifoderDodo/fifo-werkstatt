@@ -123,22 +123,18 @@
   const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Punktgrößen-Anpassung für organische Leuchtpunkte
+  // Politur: Sichtbarkeit repariert – Exposure und Kamera-Distanz für klare Sternen-Sicht
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.5;
+  renderer.toneMappingExposure = 2.5;
   
-  // Kamera für vollen Kuppel-Überblick
-  kamera.position.set(0, 0, 100);
+  // Kamera-Distanz angepasst für optimale Sicht auf das Sternenfeld (Radius 20-50)
+  kamera.position.set(0, 0, 70);
   kamera.lookAt(0, 0, 0);
   
-  // Politur: Shader-Uniforms finalisiert, tote Imports entfernt, UI harmonisiert, Sterne klarer sichtbar
-  // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene – animiereKamera entfernt, zwei Fokus-Rahmen, FOV-basierte Kameradistanz
-  
   initialisiereHimmel(szene);
+  // Erzeuge sichtbare Sterne als Punkte-System statt InstancedMesh
   const sternMesh = erzeugeSternenfeld(szene, 2500);
   szene.add(sternMesh);
-  aktiviereSternFunkeln(sternMesh);
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const sternPositionen = gibSternPositionen();
@@ -148,12 +144,10 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  // Politur: Sterne präzise & leuchtend – Kern 1.15, Halo weicher 0.35, Kontrast 2.2, Bloom 0.45 für mehr Tiefe
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 2.5 });
-  aktiviereSpektralFarben(true);
-  justiereClusterHalo({ weichheit: 0.5, kernKontrast: 1.5 });
-  konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.8 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.3, staerke: 0.8, radius: 0.4 });
+  
+  // Sichtbarkeit sicherstellen
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.1, leuchtStaerke: 2.0 });
+  renderer.toneMappingExposure = 1.5;
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
