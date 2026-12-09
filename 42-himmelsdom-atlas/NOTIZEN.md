@@ -680,3 +680,16 @@ Habe einen Politur-Meilenstein in PLAN.md eingefügt und die Basislogik für den
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 76 (09.12.2026 16:22)
+Vorher verstanden: Dieser Schritt konsolidiert die Linien-Wachstum-Shader und entfernt redundante Kamera-Animations-Callbacks, indem die Logik direkt in `regionenWachstum.js` zentralisiert und die `starteLinienWachstum`-Funktion für Mehrfach-Aufrufe (für den Vergleichsmodus) angepasst wird. Dabei kann bei Fehlern in der `scene.remove`-Logik Speicher (Geometry/Material) nicht korrekt freigegeben werden oder die Anima
+
+Die `starteLinienWachstum`-Logik in `regionenWachstum.js` wurde für die parallele Verwaltung mehrerer Linien refactored (unterstützt nun ein Array oder Map an aktiven Linien). In `index.html` wurde die `animiereKamera`-Logik von `requestAnimationFrame` entkoppelt und der Animations-Callback sauberer in die zentrale `los()`-Schleife integriert, um doppelte Berechnungen zu vermeiden. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: regionenWachstum.js (ALT-Text nicht genau einmal gefunden: 'let _aktiveLinie = null;\nlet _versteckteOriginalLinie = null;\nlet _sternbilderRe'), regionenWachstum.js (ALT-Text nicht genau einmal gefunden: 'const segmente = [];\n  for (const [a, b] of sternbild.indices || []) {\n    segme').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
