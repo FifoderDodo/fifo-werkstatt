@@ -381,3 +381,12 @@ In PLAN.md vier neue Meilensteine (M22–M25) für Version 24 eingetragen und M2
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 43 (09.12.2026 02:18, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde entfernt toten Nebel- und CSS-Code, verfeinert den Stern-Shader sowie das Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung und harmonisiert die Katalog- und HUD-Darstellung; dabei muss die Bloom-Balance stabil bleiben, damit Sterne nicht überstrahlen oder klumpen.
+
+In PLAN.md den Politur-Meilenstein vor M23 eingetragen und umgesetzt: ungenutzte `erzeugeNebelschwaden`/`bereinigeNebelschwaden` und tote `#katalog`-CSS-Regel entfernt, Stern-Geometrie (`SphereGeometry(0.24, 16, 16)`) und Funkel-Shader (`pow(d, 22.0)` Kern) geschärft, `erzeugeDezentenNebel` um ein geneigtes Milchstraßen-Staubband erweitert, Sternbild-Linien auf Opazität 0.21 angehoben sowie Katalo
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
