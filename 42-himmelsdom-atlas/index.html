@@ -8,7 +8,7 @@
 
   /* M29: Himmels-Ruhe-Modus Weicher Ausblend-Effekt */
   #hint, #zeitKontrolle, #sternen-reise-ui, #tooltip, #infoKarte, [id*="katalog"], [class*="katalog"], [id*="kompass"], .kompass-hud {
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   body.ruhe-modus #hint,
   body.ruhe-modus #zeitKontrolle,
@@ -20,16 +20,19 @@
   body.ruhe-modus [id*="kompass"],
   body.ruhe-modus .kompass-hud {
     opacity: 0 !important;
+    transform: scale(0.97);
     pointer-events: none !important;
   }
   body.ruhe-modus #ruheKnopf {
-    opacity: 0.38;
-    background: rgba(8, 12, 28, 0.65);
-    border-color: rgba(255, 204, 102, 0.4);
+    opacity: 0.28;
+    background: rgba(8, 12, 28, 0.45);
+    border-color: rgba(255, 204, 102, 0.3);
     color: #ffcc66;
+    box-shadow: none;
   }
   body.ruhe-modus #ruheKnopf:hover {
     opacity: 1.0;
+    background: rgba(14, 21, 44, 0.92);
   }
 </style>
 <body>
