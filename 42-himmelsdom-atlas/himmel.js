@@ -3,6 +3,7 @@
 
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
+let _sternMesh = null;        // Referenz auf den InstancedMesh der Sterne
 
 let _sternMeshRef = null;
 let _sternPositionenRef = null;
@@ -165,8 +166,19 @@ export function erzeugeSternenfeld(szene, anzahl) {
     
     szene.add(sternMesh);
     
+    // Referenz im Modul speichern für gibSternMesh()
+    _sternMesh = sternMesh;
+    
     // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
     return sternMesh;
+}
+
+/**
+ * Gibt den erzeugten Sternen-InstancedMesh zurück (für Shader, Raycasting, Highlighting)
+ * @returns {THREE.InstancedMesh|null} Der Sternen-Mesh
+ */
+export function gibSternMesh() {
+    return _sternMesh;
 }
 
 /**
