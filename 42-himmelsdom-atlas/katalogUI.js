@@ -47,7 +47,7 @@ function initialisiereStil() {
 
   const stil = document.createElement("style");
   stil.id = "katalog-stil";
-  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(268px, calc(100vw - 2rem)); max-height: min(312px, calc(100vh - 8rem)); display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(16, 24, 50, 0.78), rgba(8, 12, 28, 0.86)); border: 1px solid rgba(140, 185, 255, 0.24); border-radius: 12px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
+  stil.textContent = `#sternbild-katalog { position: fixed; top: 1rem; left: 1rem; width: min(260px, calc(100vw - 2rem)); max-height: min(270px, calc(100vh - 9rem)); display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(14, 21, 44, 0.72), rgba(8, 12, 28, 0.80)); border: 1px solid rgba(140, 185, 255, 0.22); border-radius: 12px; color: #eef3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); z-index: 20; overflow: hidden; transition: width 0.2s ease, max-height 0.2s ease; }
     #sternbild-katalog.eingeklappt {
       max-height: 44px;
       width: fit-content;
@@ -203,8 +203,8 @@ function initialisiereStil() {
       text-overflow: ellipsis;
     }
     .katalog-latein {
-      font: 0.7rem monospace;
-      color: #93a7ce;
+      font: 0.75rem monospace;
+      color: #9bb0d6;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
