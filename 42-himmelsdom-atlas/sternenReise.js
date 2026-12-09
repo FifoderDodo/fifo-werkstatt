@@ -81,15 +81,15 @@ function erstelleReiseUI() {
   button.type = "button";
   button.textContent = "✨ Sternen-Reise starten";
   Object.assign(button.style, {
-    background: "rgba(14, 20, 46, 0.85)",
-    color: "#e6f0ff",
-    border: "1px solid rgba(136, 204, 255, 0.45)",
+    background: "rgba(10, 16, 36, 0.72)",
+    color: "#d8e8ff",
+    border: "1px solid rgba(136, 204, 255, 0.32)",
     borderRadius: "8px",
-    padding: "0.55rem 0.9rem",
-    fontSize: "0.88rem",
+    padding: "0.42rem 0.78rem",
+    fontSize: "0.78rem",
     fontFamily: "inherit",
     cursor: "pointer",
-    backdropFilter: "blur(6px)",
+    backdropFilter: "blur(8px)",
     transition: "background 0.2s, border-color 0.2s"
   });
 
