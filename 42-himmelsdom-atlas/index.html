@@ -99,7 +99,7 @@
     aktualisiereSternschnuppen
   } from "./nebelKorrektur.js";
   import { STERNBILDER } from "./katalogDaten.js";
-  import { initialisiereKatalog, markiereKatalogEintrag, aktualisiereFilter } from "./katalogUI.js";
+  import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
   import {
     gruppiereInHimmelssektoren,
     erfasseSternbilderGruppe,
@@ -122,17 +122,17 @@
   const { szene, kamera, renderer, los } = buehne(0x000205);
   const ziel = steuerung(kamera, renderer);
   
-  renderer.toneMapping = THREE.NoToneMapping;
-  kamera.far = 10000;
-  kamera.position.set(0, 0, 200);
+  renderer.toneMapping = THREE.LinearToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  kamera.far = 5000;
+  kamera.position.set(0, 0, 160);
   kamera.lookAt(0, 0, 0);
 
-  // Sicherheitsnetz: Kamera-Reset bei Totalausfall (leere Szene, NaN-Position)
+  // Sicherheitsnetz: Kamera-Reset bei Totalausfall
   function resetKamera() {
     kamera.position.set(0, 0, 160);
     kamera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
-    kamera.updateProjectionMatrix();
   }
   // Prüfung pro Frame: unsichtbare Szene → Reset
   let _leereFrames = 0;
@@ -148,12 +148,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 4000);
   sternMesh.frustumCulled = false;
-  sternMesh.visible = true;
-  if (sternMesh.material) {
-    sternMesh.material.color.setHex(0xffffff);
-    sternMesh.material.transparent = false;
-    sternMesh.material.depthWrite = true;
-  }
+  sternMesh.material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
   szene.add(sternMesh);
   setzeSternMeshRef(sternMesh, gibSternPositionen(), findeSternbildZuStern);
 
@@ -172,9 +167,9 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom – Pipeline aktivieren & präzise Sterne
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.55, staerke: 0.8, radius: 1.35 });
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.55, leuchtStaerke: 0.8 });
+  // Bloom – Pipeline aktivieren
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.3, staerke: 0.8, radius: 0.4 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.3, leuchtStaerke: 0.8 });
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -249,7 +244,7 @@
   // SternMesh-Referenz für 3D-Highlighting übergeben
   setzeSternMeshRef(sternMesh, sternPositionen, findeSternbildZuStern);
   
-  // Globale Callback für 3D-Highlighting aus Katalog-Filter (highlightSternbilderIn3D in himmel.js)
+  // Globale Callback für 3D-Highlighting aus Katalog-Filter
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
     if (window.himmelsdomHighlight3D) window.himmelsdomHighlight3D(gefilterteSternbilder);
   };
@@ -264,55 +259,42 @@
       vergleichsModusAktiv = true;
       anzeige.style.display = 'flex';
       namenEl.textContent = `⚖ ${vergleichsListe[0].name} ↔ ${vergleichsListe[1].name}`;
-      // Beide Sternbilder simultan highlighten
       if (window.himmelsdomHighlightFilter) {
         window.himmelsdomHighlightFilter(vergleichsListe);
       }
-      // Kamera so positionieren, dass beide vollständig im Sichtfeld sind
       const z1 = berechneSternbildZentrum(vergleichsListe[0]);
       const z2 = berechneSternbildZentrum(vergleichsListe[1]);
       const mitte = new THREE.Vector3().addVectors(z1, z2).multiplyScalar(0.5);
       const dist = z1.distanceTo(z2);
-      
-      // Radius jedes Sternbilds ermitteln für korrekte Distanz
       const r1 = berechneSternbildRadius(vergleichsListe[0], z1);
       const r2 = berechneSternbildRadius(vergleichsListe[1], z2);
       const benoetigterRadius = Math.max(r1, r2) + dist * 0.5;
-      
       const richtung = mitte.lengthSq() > 0.001 ? mitte.clone().normalize() : new THREE.Vector3(0, 0, 1);
-      // FOV-basierte Distanz: Kamera so weit weg, dass beide Sternbilder in den Sichtkegel passen
       const fovRad = THREE.MathUtils.degToRad(kamera.fov);
       const abstand = Math.max(40, benoetigterRadius / Math.tan(fovRad * 0.5) * 1.3);
       const kameraEnde = mitte.clone().addScaledVector(richtung, abstand);
-      
       const startKamera = kamera.position.clone();
       const startZiel = ziel.clone();
       const dauer = 1.4;
       const startZeit = performance.now() / 1000;
-      
-      // Zwei Fokus-Rahmen positionieren
       const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
       const weltZ1 = z1.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
       const weltZ2 = z2.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-      
       fokusRahmen.position.copy(weltZ1);
       fokusRahmen.scale.setScalar(r1 * 1.18);
       fokusRahmen.lookAt(kameraEnde);
       fokusRahmen.visible = true;
-      
       fokusRahmen2.position.copy(weltZ2);
       fokusRahmen2.scale.setScalar(r2 * 1.18);
       fokusRahmen2.lookAt(kameraEnde);
       fokusRahmen2.visible = true;
       fokusRahmen2.material.color.setHex(vergleichsListe[1].farbe || 0x88ccff);
-      
       kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: mitte, dauer, startZeit, sternbild: null, vergleichsModus: true };
     } else {
       vergleichsModusAktiv = false;
       anzeige.style.display = 'none';
       fokusRahmen.visible = false;
       fokusRahmen2.visible = false;
-      // Highlight zurücksetzen
       if (window.himmelsdomHighlightFilter) {
         window.himmelsdomHighlightFilter([]);
       }
@@ -340,12 +322,8 @@
   }
   
   document.getElementById('vergleichsBeenden')?.addEventListener('click', beendeVergleichsModus);
-  
-  // Escape-Taste beendet Vergleichsmodus
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && vergleichsModusAktiv) {
-      beendeVergleichsModus();
-    }
+    if (e.key === 'Escape' && vergleichsModusAktiv) beendeVergleichsModus();
   });
   
   const katalogContainer = document.getElementById('katalogContainer');
@@ -361,12 +339,10 @@
 
   initialisiereHimmelsKompass();
 
-  // Raycasting für Klick auf Sterne (InstancedMesh)
   const raycaster = new THREE.Raycaster();
   const maus = new THREE.Vector2();
-  let animiereKamera = null;
+  let hintTimer = null;
 
-  // Dezenter 3D-Fokus-Rahmen um das ausgewählte Sternbild-Zentrum (M24)
   const fokusPunkte = [];
   for (let i = 0; i < 64; i++) {
     const w = (i / 64) * Math.PI * 2;
@@ -378,11 +354,7 @@
   fokusRahmen.visible = false;
   szene.add(fokusRahmen);
 
-  // Kamera-Animationszustand: nur das Nötigste, keine redundanten Callbacks
   let kameraAnim = null;
-  let hintTimer = null;
-
-  // Gemeinsame Easing-Funktion für Kamera & Highlights (konsolidiert)
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   function berechneFokusDaten(sternbild, basisZentrum) {
@@ -399,12 +371,10 @@
         }
       }
     }
-    // Fokus auf Pol/Zenit erzwingt festen, sicheren Abstand
     const istPolOderZenit = basisZentrum.lengthSq() < 0.1 || Math.abs(basisZentrum.y) > 30;
     const richtung = istPolOderZenit 
       ? new THREE.Vector3(0, 1, 0) 
       : (weltZentrum.lengthSq() > 0.001 ? weltZentrum.clone().normalize() : new THREE.Vector3(0, 0, 1));
-      
     const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
     const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
     const rahmenRadius = Math.max(3.2, Math.min(14, maxRadius * 1.18));
@@ -417,7 +387,6 @@
     raycaster.setFromCamera(maus, kamera);
     const treffer = raycaster.intersectObject(sternMesh);
     const tooltip = document.getElementById('tooltip');
-
     if (treffer.length > 0) {
       const idx = treffer[0].instanceId;
       const sb = findeSternbildZuStern(idx);
@@ -449,13 +418,8 @@
   }
   
   function starteKameraAnimation(steuerZiel, zielPosition, sternbild, ausTour = false, vergleichsModus = false) {
-    if (!ausTour && istSternenReiseAktiv()) {
-      stoppeSternenReise();
-    }
-
-    // Vergleichslogik: Max 2 Sternbilder halten
+    if (!ausTour && istSternenReiseAktiv()) stoppeSternenReise();
     if (vergleichsModus) {
-      // Prüfen ob schon in Liste
       const schonDrin = vergleichsListe.some(sb => sb && sb.name === sternbild.name);
       if (!schonDrin) {
         vergleichsListe.push(sternbild);
@@ -466,28 +430,22 @@
       vergleichsListe.length = 0;
       if (vergleichsModusAktiv) aktualisiereVergleichsUI();
     }
-
     const { weltZentrum, kameraEnde, rahmenRadius, maxRadius } = berechneFokusDaten(sternbild, zielPosition);
     const startKamera = kamera.position.clone();
     const startZiel = steuerZiel.clone();
     const dauer = 1.55;
     const startZeit = performance.now() / 1000;
-    
     schliesseInfoKarte();
     markiereKatalogEintrag(sternbild);
     starteLinienWachstum(szene, sternbild, sternPositionen, sternbilderGruppe);
-
     fokusMat.color.setHex(sternbild.farbe || 0x88ccff);
     fokusMat.opacity = 0.0;
     fokusRahmen.position.copy(weltZentrum);
     fokusRahmen.scale.setScalar(rahmenRadius);
     fokusRahmen.lookAt(kameraEnde);
     fokusRahmen.visible = true;
-    fokusRahmen2.visible = false; // Zweiten Rahmen im Normalmodus ausblenden
-
+    fokusRahmen2.visible = false;
     kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false, maxRadius };
-    
-    // Visuelles Feedback: kurz den Sternnamen anzeigen (Toast-Style, besser lesbar)
     const hint = document.getElementById('hint');
     if (hintTimer) clearTimeout(hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin…`;
@@ -497,13 +455,11 @@
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
   
-  // Politur: Easing konsolidiert, Opazität geklampt, toter Code raus (animierte Kamera-Variable, doppelte Imports)
-  // Shader-Uniforms final: Bloom 0.62/0.45, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
+  // Shader-Uniforms final: Bloom 0.65/0.65, Halo 0.35/2.2, LOD 10/280/0.7, Spektralfarben an
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
   justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
   aktiviereSpektralFarben(true);
   
-  // Zweiter Fokus-Rahmen für Vergleichsmodus (eigenes Material für eigene Farbe)
   const fokusRahmen2 = fokusRahmen.clone();
   fokusRahmen2.material = fokusRahmen.material.clone();
   fokusRahmen2.visible = false;
@@ -511,8 +467,6 @@
 
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
-    
-    // Idle-Pulsing für sichtbare Fokus-Rahmen (Normal- & Vergleichsmodus)
     if (fokusRahmen.visible && !kameraAnim) {
       const basisOpazitaet = 0.35;
       const puls = 0.08 * Math.sin(jetzt * Math.PI * 1.8);
@@ -520,60 +474,37 @@
       if (fokusRahmen2.visible) fokusRahmen2.material.opacity = fokusMat.opacity;
     }
     if (!kameraAnim) return;
-    
     const fortschritt = Math.min((jetzt - kameraAnim.startZeit) / kameraAnim.dauer, 1);
     const eased = easeInOutCubic(fortschritt);
-    
     ziel.lerpVectors(kameraAnim.startZiel, kameraAnim.endeZiel, eased);
-
     const camPos = new THREE.Vector3().lerpVectors(kameraAnim.startKamera, kameraAnim.endeKamera, eased);
     if (camPos.lengthSq() < 0.01) camPos.set(0, 1, 0);
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
-
-    // Fokus-Rahmen Opazität während Animation
     if (kameraAnim.vergleichsModus) {
-      // Beide Rahmen einblenden
       fokusMat.opacity = 0.35 * eased;
       fokusRahmen2.material.opacity = 0.35 * eased;
     } else {
       fokusMat.opacity = 0.35 * eased;
     }
-    
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
       kameraAnim = null;
-      if (!kameraAnim?.vergleichsModus) {
-        zeigeInfoKarte(zielSternbild);
-      }
+      if (zielSternbild && !kameraAnim?.vergleichsModus) zeigeInfoKarte(zielSternbild);
     }
   }
 
-  renderer.domElement.addEventListener('wheel', () => { /* Kamera-Interaktion bricht Animation ab – wird via kameraAnim=null gehandhabt */ }, { passive: true });
-  renderer.domElement.addEventListener('pointermove', (e) => {
-    if (e.buttons > 0) { /* Kamera-Interaktion */ }
-  });
-  // Klick außerhalb schließt Vergleichsmodus nicht, nur Escape oder Button
+  renderer.domElement.addEventListener('wheel', () => {}, { passive: true });
+  renderer.domElement.addEventListener('pointermove', (e) => { if (e.buttons > 0) {} });
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
 
-  // Top-Bar Glass-Effekte finalisieren: Vergleichsanzeige & Ruhe-Knopf nutzen jetzt inline Glass-Styles
-  // (bereits im HTML/CSS definiert – keine JS-Änderung nötig)
-
-  // M31: Schnell-Fokus Logik
   document.getElementById('polFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 40, 0), { name: "Himmels-Nordpol", farbe: 0xffcc66, indices: [] });
   });
-  
   document.getElementById('zenitFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff, indices: [] });
   });
-
-  // M32: Vergleichsmodus – Shift+Klick im Katalog oder auf Stern fügt zur Vergleichsliste hinzu (max 2)
-  // Orion ist schon in meinem Sternenbuch (Seite 4) - gut für den Vergleichstest.
-
-  // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene abgeschlossen – zwei Fokus-Rahmen, FOV-basierte Distanz, toter Code entfernt
-  // Politur: Sichtbarkeit & Shader-Harmonie – Kamera 180, Exposure 1.4, Bloom 0.55/0.8, LOD 0.6, Halo 0.45; ungenutzte Imports bereinigt
 
   los(() => {
     aktualisiereKameraAnimation();
@@ -584,7 +515,5 @@
     aktualisiereDezentenNebel(dezenterNebel);
     aktualisiereSternschnuppen(sternschnuppen);
   });
-  
-  // Cleanup: Highlight-Animation via window-Callback in himmel.js
 </script>
 </body>
