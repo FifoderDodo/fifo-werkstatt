@@ -892,3 +892,13 @@ Vorher verstanden: Die Szene ist schwarz weil die Bloom-Pipeline nie aktiviert w
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung mit Bedienoberflächen oben und unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist vollständig schwarz, wodurch keinerlei astronomische Daten, Sterne oder Himmelsphänomene erkennbar sind. Die Benutzeroberflächen wirken unvollständig und bieten keinen inhaltlichen Kontext, da der Hauptbereich der Szene leer bleibt. Es liegt ein totaler inhaltlicher Ausfall vor. Behebe genau das.
 ```
+
+## Teil 99 (09.12.2026 23:49)
+Vorher verstanden: Der 3D-Inhalt ist komplett schwarz (Note 2/10), obwohl die UI-Overlays sichtbar sind. Ursache: `renderer.toneMapping = THREE.NoToneMapping` verhindert HDR-Bloom, Kamera steht auf 200 statt 160, Bloom-Parameter sind zu aggressiv. Erst Sichtbarkeit wiederherstellen, dann Politur-Meilenstein in PLAN.md vor M32 einfügen und Code aufräumen (tote Imports, doppelte Easing-Function, ungenutzte Variablen).
+
+ToneMapping auf ACESFilmic mit Exposure 1.15 zurückgesetzt, Kamera auf 160 Distanz, Bloom auf 0.65/0.65 kalibriert, Politur-Meilenstein in PLAN.md eingefügt, index.html bereinigt (doppelte Imports, _hintTimer-Variable konsolidiert, tote Easing-Funktion entfernt, ungenutzte Imports gestrichen).
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne sichtbare 3D-Inhalte, Sterne oder Teilchen. Lediglich die UI-Elemente am oberen und unteren Rand sind erkennbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist das Fehlen jeglicher visueller Daten der 3D-Szene. Der Himmel ist komplett schwarz, es sind keine Sterne oder Himmelskörper zu sehen. Die UI wirkt isoliert vor einem leeren, dunklen Hintergrund. Es gibt keine inhaltliche Substanz im Hauptbildbereich. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'setzeSternMeshRef(mesh, positionen, sternbildZuSternFn); highlightSternbilderIn3').)
+```
