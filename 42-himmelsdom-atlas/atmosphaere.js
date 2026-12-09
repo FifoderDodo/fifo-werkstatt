@@ -76,7 +76,7 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         float nahSkala = smoothstep(4.0, uLodNah, dist);
         float fernSkala = 1.0 - 0.32 * smoothstep(65.0, uLodFern, dist);
-        float lodGroesse = mix(0.55, 0.98, nahSkala) * fernSkala;
+        float lodGroesse = mix(0.65, 1.12, nahSkala) * fernSkala;
 
         float fernFaktor = smoothstep(65.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
@@ -110,8 +110,8 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 32.0);
-        float halo = pow(d, 10.0) * 0.09 * vLodHalo;
+        float kern = pow(d, 22.0);
+        float halo = pow(d, 9.0) * 0.12 * vLodHalo;
         float gesamt = (kern * (1.55 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
