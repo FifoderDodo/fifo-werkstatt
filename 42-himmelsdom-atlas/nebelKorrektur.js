@@ -1,43 +1,50 @@
-// Korrigiert übergroße weiße Nebel-Blobs und ersetzt sie durch dezenten Sternenstaub
+// Dezenter Sternenstaub und ein feines Milchstraßen-Band für atmosphärische Tiefe
 
-export function bereinigeNebelschwaden(szene, erzeugeNebelFn) {
-  const vorher = new Set(szene.children);
-  erzeugeNebelFn(szene);
-
-  for (const objekt of [...szene.children]) {
-    if (!vorher.has(objekt)) {
-      szene.remove(objekt);
-    }
-  }
-
-  return erzeugeDezentenNebel(szene);
-}
-
-function erzeugeDezentenNebel(szene) {
-  const anzahl = 280;
+export function erzeugeDezentenNebel(szene) {
+  const anzahl = 900;
   const positionen = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
   const palette = [
-    new THREE.Color(0x3a4f99),
-    new THREE.Color(0x554488),
-    new THREE.Color(0x2b4b7e)
+    new THREE.Color(0x2d488a),
+    new THREE.Color(0x443b7a),
+    new THREE.Color(0x234475),
+    new THREE.Color(0x3a5b9c)
   ];
 
-  for (let i = 0; i < anzahl; i++) {
-    const u = Math.random();
-    const v = Math.random();
-    const theta = u * Math.PI * 2;
-    const phi = Math.acos(2 * v - 1);
-    const radius = 85 + Math.random() * 30;
+  // Leicht geneigte galaktische Ebene (~32 Grad)
+  const neigung = new THREE.Euler(0.56, 0.28, -0.35);
+  const punkt = new THREE.Vector3();
 
-    positionen[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-    positionen[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    positionen[i * 3 + 2] = radius * Math.cos(phi);
+  for (let i = 0; i < anzahl; i++) {
+    const istBand = i < 650;
+    const theta = Math.random() * Math.PI * 2;
+    const radius = 78 + Math.random() * 34;
+
+    if (istBand) {
+      // Konzentration entlang der galaktischen Ebene (weiche Streuung um Äquator)
+      const streuung = (Math.random() + Math.random() - 1.0) * 0.28;
+      const y = Math.sin(streuung) * radius;
+      const rEbene = Math.cos(streuung) * radius;
+      punkt.set(Math.cos(theta) * rEbene, y, Math.sin(theta) * rEbene);
+      punkt.applyEuler(neigung);
+    } else {
+      const phi = Math.acos(2 * Math.random() - 1);
+      punkt.set(
+        radius * Math.sin(phi) * Math.cos(theta),
+        radius * Math.sin(phi) * Math.sin(theta),
+        radius * Math.cos(phi)
+      );
+    }
+
+    positionen[i * 3] = punkt.x;
+    positionen[i * 3 + 1] = punkt.y;
+    positionen[i * 3 + 2] = punkt.z;
 
     const farbe = palette[i % palette.length];
-    farben[i * 3] = farbe.r;
-    farben[i * 3 + 1] = farbe.g;
-    farben[i * 3 + 2] = farbe.b;
+    const helligkeit = istBand ? 0.75 + Math.random() * 0.45 : 0.45 + Math.random() * 0.3;
+    farben[i * 3] = farbe.r * helligkeit;
+    farben[i * 3 + 1] = farbe.g * helligkeit;
+    farben[i * 3 + 2] = farbe.b * helligkeit;
   }
 
   const geometrie = new THREE.BufferGeometry();
@@ -45,11 +52,11 @@ function erzeugeDezentenNebel(szene) {
   geometrie.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
 
   const material = new THREE.PointsMaterial({
-    size: 0.5,
+    size: 0.65,
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.2,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
