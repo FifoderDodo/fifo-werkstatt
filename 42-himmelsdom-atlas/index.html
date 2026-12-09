@@ -4,7 +4,6 @@
 <style>
   body{margin:0;background:#050a14;overflow:hidden;font-family:system-ui,sans-serif}
   canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
-  #katalog{position:fixed;top:20px;left:20px;width:240px;max-height:80vh;overflow-y:auto;background:rgba(8,12,28,0.8);border:1px solid rgba(140,185,255,0.2);border-radius:12px;padding:10px;z-index:5;backdrop-filter:blur(8px)}
   #hint { position:fixed; bottom:0.9rem; left:50%; transform:translateX(-50%); color:#b8cdf0; font:0.78rem/1.3 system-ui, -apple-system, sans-serif; letter-spacing:0.02em; pointer-events:none; background:linear-gradient(180deg, rgba(16,24,50,0.78), rgba(8,12,28,0.86)); padding:6px 16px; border-radius:999px; border:1px solid rgba(140,185,255,0.22); box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08); backdrop-filter:blur(10px); z-index:10; }
 </style>
 <body>
@@ -31,14 +30,13 @@
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
     aktiviereSternFunkeln,
-    erzeugeNebelschwaden,
     verfeinereClusterLeuchten,
     konfiguriereBloomUniforms,
     konfiguriereSternLOD,
     aktualisiereAtmosphaere
   } from "./atmosphaere.js";
   import {
-    bereinigeNebelschwaden,
+    erzeugeDezentenNebel,
     aktualisiereDezentenNebel,
     aktiviereBloomPipeline
   } from "./nebelKorrektur.js";
@@ -63,7 +61,7 @@
   } from "./himmelsKompass.js";
 
   // Fifos Himmelsdom - Politur: Feine Sternpunkte, saubere UI-Anordnung
-  const { szene, kamera, renderer, los } = buehne(0x0a1024);
+  const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
   // Klarer Nachthimmel: Reinhard-Tone-Mapping mit ausgewogener Belichtung
@@ -74,14 +72,11 @@
   kamera.position.set(0, 0, 80);
   kamera.lookAt(0, 0, 0);
   
-  // Hintergrund tiefblau-schwarz
-  szene.background = new THREE.Color(0x050a14);
-  
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
   aktiviereSternFunkeln(sternMesh);
   konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
-  const dezenterNebel = bereinigeNebelschwaden(szene, erzeugeNebelschwaden);
+  const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternPositionen = gibSternPositionen();
 
   gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
@@ -181,11 +176,12 @@
     
     // Visuelles Feedback: kurz den Sternnamen anzeigen
     const hint = document.getElementById('hint');
+    if (window._hintTimer) clearTimeout(window._hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin...`;
     hint.style.color = '#ffcc66';
-    setTimeout(() => {
+    window._hintTimer = setTimeout(() => {
       hint.textContent = 'Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum';
-      hint.style.color = '#a0b2d6';
+      hint.style.color = '#b8cdf0';
     }, 2000);
   }
   
