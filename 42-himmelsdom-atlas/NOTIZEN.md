@@ -947,3 +947,12 @@ Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Stern-Radius 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 105 (10.12.2026 00:36, von Fifos KI)
+Vorher verstanden: Dieser Politur-Schritt verkleinert das Kompass-HUD (64 px, Anzeige und Gradnetz-Schalter nebeneinander) für einen freien Blick auf die Nord-Krone, vertieft dezent das Milchstraßen-Staubband und entfernt doppelten bzw. toten Code in index.html, himmel.js und himmelsKompass.js; dabei darf die bestehende Kompass-Rotation, die Kamera-Animation oder das Highlighting nicht gestört werden.
+
+Kompass-HUD auf 64 px kompaktiert und Anzeige sowie Gradnetz-Schalter nebeneinander gesetzt, Milchstraßen-Staubband leicht vertieft, doppelten Kamera-Reset/Keydown-Listener in index.html zusammengeführt sowie toten Code (_netzSchalterEl, _sternPositionenRef, maxRadius, redundante Highlight-Farbzuweisung) entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
