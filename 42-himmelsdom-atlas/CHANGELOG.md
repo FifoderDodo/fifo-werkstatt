@@ -79,3 +79,7 @@
 ## Version 20 – 09.12.2026
 - Meilenstein: M19: Dynamische LOD für Sterne – Distanz-basierte Größen/Opazitäts-Skalierung, damit ferne Sterne nicht klumpen.
 - Dynamische LOD für Sterne (`konfiguriereSternLOD` und distanzbasierte Größen-, Halo- und Opazitäts-Skalierung im Stern- sowie Cluster-Shader in `atmosphaere.js`) ergänzt, in `index.html` aktiviert und M19 in `PLAN.md` abgehakt; im Browser-Test sind nahe Sterne klar und ferne Sterne fein abgedämpft ohne Klumpenbildung oder Konsolenfehler. Den Fehler gleich repariert.
+
+## Version 21 – 09.12.2026
+- Meilenstein: Politur: Sternfarben im Funkel-Shader aktiviert, Stern-Halo & Linien-Opazität (0.38) ausbalanciert, toten Code/Imports in katalogUI.js & index.html entfernt und Katalog-Listenrand geglättet.
+- Sternfarben über `attribute vec3 color` im Funkel-Shader in `atmosphaere.js` aktiviert und Kern/Halo-Exponenten mit reduzierter Linien-Opazität (`0.38` in `himmel.js`) ausbalanciert, tote Filter-Variablen sowie fehlende `sternbild`-Referenz in `katalogUI.js` und doppelten `himmel.js`-Import in `index.html` bereinigt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
