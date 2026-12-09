@@ -87,7 +87,7 @@ function starteHighlightAnimation(highlightIndices) {
   animate();
 }
 
-export function stoppeHighlightAnimation() {
+function stoppeHighlightAnimation() {
   if (_highlightAnimFrame) {
     cancelAnimationFrame(_highlightAnimFrame);
     _highlightAnimFrame = null;
@@ -101,7 +101,7 @@ export function stoppeHighlightAnimation() {
 
 export function erzeugeSternenfeld(szene, anzahl) {
     // Eine gemeinsame Geometrie für alle Sterne (kompakt für feine Lichtpunkte)
-    const sternGeo = new THREE.SphereGeometry(0.18, 16, 16);
+    const sternGeo = new THREE.SphereGeometry(0.14, 16, 16);
     
     // Material mit Vertex-Farben für per-Instanz-Farbe
     const sternMat = new THREE.MeshBasicMaterial({ 
