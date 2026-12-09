@@ -837,3 +837,13 @@ Kamera-Distanz auf 160 gesetzt, Exposure auf 1.15 korrigiert, Bloom-Uniforms auf
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm ohne erkennbare Sterne, Himmelsobjekte oder 3D-Inhalte, lediglich die Benutzeroberfläche am oberen und unteren Rand ist sichtb). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Hauptinhalt (der Sternenhimmel) ist nicht vorhanden oder nicht gerendert; das Bild besteht fast ausschließlich aus leerem schwarzen Raum; die visuelle Darstellung der Szene ist komplett ausgefallen. Behebe genau das.
 ```
+
+## Teil 93 (09.12.2026 21:32)
+Vorher verstanden: Der Bildschirm ist komplett schwarz, weil die manuelle Stern-Erstellung (einfaches PointsMaterial) nicht mit den Shader-basierten Atmosphäre-Modulen (verfeinereClusterLeuchten, aktiviereSternFunkeln) kompatibel ist – diese erwarten ein InstancedMesh mit Custom-Shadern aus himmel.js. Die Kamera steht richtig, aber die Sterne werden nicht gerendert, da das falsche Mesh im Szene-Graphen liegt.
+
+Ersetze die manuelle Stern-Erstellung durch den Modul-Aufruf `erzeugeSternenfeld`, hole das korrekte Mesh via `gibSternMesh`, setze Renderer-Exposure leicht an für mehr Helligkeit, und stelle sicher, dass alle Atmosphäre-Funktionen das korrekte Mesh erhalten.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der jedoch keine Sterne oder astronomische Objekte anzeigt, sondern nur einen komplett schwarzen Hintergrund und eine UI-Steueru). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt (leerer schwarzer Bildschirm). Die UI-Elemente wirken isoliert, und es findet keine Darstellung der astronomischen Daten statt. Aufgrund des Fehlens jeglichen Inhalts ist das Ziel der Anwendung nicht erfüllt. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js.)
+```
