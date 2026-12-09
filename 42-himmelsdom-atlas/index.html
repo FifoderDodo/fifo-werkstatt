@@ -8,10 +8,10 @@
 </style>
 <body>
   <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
-  <div id="tooltip" style="position:fixed; pointer-events:none; background:linear-gradient(180deg, rgba(14,21,44,0.82), rgba(8,12,28,0.9)); border:1px solid rgba(140,185,255,0.28); box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08); color:#eef3ff; padding:7px 11px; border-radius:8px; font:12px system-ui; display:none; z-index:100; backdrop-filter:blur(10px);"></div>
-  <div id="zeitKontrolle" style="position:fixed; bottom:0.9rem; right:1rem; z-index:20; background:linear-gradient(180deg, rgba(14,21,44,0.72), rgba(8,12,28,0.80)); padding:8px 13px; border-radius:12px; border:1px solid rgba(140,185,255,0.22); box-shadow:0 8px 24px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08); backdrop-filter:blur(10px);">
-    <label style="color:#a8c2eb; font:0.68rem/1.2 sans-serif; letter-spacing:0.05em; text-transform:uppercase; display:block; margin-bottom:5px;">Zeit-Reise</label>
-    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:120px; accent-color:#88bbee; cursor:pointer; display:block;">
+  <div id="tooltip" style="position:fixed; pointer-events:none; background:linear-gradient(180deg, rgba(14,21,44,0.85), rgba(8,12,28,0.92)); border:1px solid rgba(140,185,255,0.22); box-shadow:0 6px 18px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06); color:#eef3ff; padding:6px 10px; border-radius:7px; font:11px system-ui; display:none; z-index:100; backdrop-filter:blur(8px);"></div>
+  <div id="zeitKontrolle" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; background:linear-gradient(180deg, rgba(14,21,44,0.78), rgba(8,12,28,0.85)); padding:6px 10px; border-radius:10px; border:1px solid rgba(140,185,255,0.18); box-shadow:0 6px 18px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06); backdrop-filter:blur(8px);">
+    <label style="color:#a8c2eb; font:0.62rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase; display:block; margin-bottom:4px;">Zeit-Reise</label>
+    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:110px; accent-color:#88bbee; cursor:pointer; display:block;">
   </div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
@@ -77,7 +77,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
   aktiviereSternFunkeln(sternMesh);
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 300.0, minOpazitaet: 0.85 });
+  konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 250.0, minOpazitaet: 0.35 });
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const sternPositionen = gibSternPositionen();
@@ -87,8 +87,8 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  konfiguriereBloomUniforms({ bloomSchwelle: 1.15, leuchtStaerke: 1.35 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.45, radius: 0.85 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 1.25, leuchtStaerke: 1.1 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 1.2, staerke: 0.25, radius: 0.4 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
