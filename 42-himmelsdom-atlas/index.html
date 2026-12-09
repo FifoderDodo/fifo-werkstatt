@@ -61,12 +61,12 @@
   <!-- Katalog-Container (links) -->
   <div id="katalogContainer" style="position:fixed; top:4rem; left:0.75rem; z-index:20; max-height:70vh; width:220px;"></div>
   
-  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px;">
+  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px; color:#c0d4f0;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:0.55rem; opacity:0.6; letter-spacing:0.05em;">ZEIT</span>
+      <span style="font-size:0.55rem; opacity:0.75; letter-spacing:0.05em;">ZEIT</span>
       <button id="jetztKnopf" class="nav-knopf" style="padding:0 4px; font-size:0.55rem;">Jetzt</button>
     </div>
-    <div id="zeitAnzeige" style="color:#e0eeff; font:0.65rem monospace; text-align:center;">21. Mär (00:00)</div>
+    <div id="zeitAnzeige" style="color:#e0eeff; font:0.65rem monospace; text-align:center;">21. Mär · Frühling (00:00)</div>
     <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#6699cc; height:2px; cursor:pointer;">
   </div>
 <script type="module">
@@ -75,7 +75,6 @@
     initialisiereHimmel, 
     erzeugeSternenfeld, 
     gibSternPositionen, 
-    gibSternMesh,
     rotiereHimmel,
     findeSternbildZuStern,
     berechneSternbildZentrum,
@@ -103,7 +102,6 @@
   import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
   import {
     gruppiereInHimmelssektoren,
-    erfasseSternbilderGruppe,
     starteLinienWachstum,
     aktualisiereLinienWachstum
   } from "./regionenWachstum.js";
@@ -238,9 +236,6 @@
     }
   });
 
-  // SternMesh-Referenz für 3D-Highlighting übergeben
-  setzeSternMeshRef(sternMesh, sternPositionen, findeSternbildZuStern);
-  
   // Globale Callback für 3D-Highlighting aus Katalog-Filter
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
     if (window.himmelsdomHighlight3D) window.himmelsdomHighlight3D(gefilterteSternbilder);
@@ -486,13 +481,12 @@
     }
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
+      const warVergleich = kameraAnim.vergleichsModus;
       kameraAnim = null;
-      if (zielSternbild && !kameraAnim?.vergleichsModus) zeigeInfoKarte(zielSternbild);
+      if (zielSternbild && !warVergleich) zeigeInfoKarte(zielSternbild);
     }
   }
 
-  renderer.domElement.addEventListener('wheel', () => {}, { passive: true });
-  renderer.domElement.addEventListener('pointermove', (e) => { if (e.buttons > 0) {} });
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
 
