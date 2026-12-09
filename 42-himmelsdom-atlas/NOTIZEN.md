@@ -883,3 +883,12 @@ Kamera auf z=300 gezogen, Exposure 1.3, Bloom-Schwelle 0.62/Stärke 0.45 für pr
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der aktuell nur einen leeren, schwarzen Hintergrund zeigt, inklusive einer kleinen Steuerungseinheit am unteren rechten Bildrand). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an astronomischen Inhalten; es werden keine Sterne, Konstellationen oder Himmelskörper angezeigt. Die Szene ist leer, was die Kernfunktion unbrauchbar macht. Das UI-Element am unteren Rand ist zwar funktionsfähig, kann aber nicht kompensieren, dass die eigentl Behebe genau das.
 ```
+
+## Teil 98 (09.12.2026 23:00)
+Vorher verstanden: Die Szene ist schwarz weil die Bloom-Pipeline nie aktiviert wird (Import vorhanden, Aufruf fehlt) und die Stern-Sichtbarkeit durch fehlende Post-Processing-Einrichtung leidet; zuerst Bloom aktivieren, Exposure/Shader-Werte für sichtbare Sterne justieren, Kamera-Reset als Sicherheitsnetz einbauen, dann den Politur-Meilenstein vor M32 in PLAN.md einfügen.
+
+`aktiviereBloomPipeline(renderer, szene, kamera)` aufgerufen, Bloom-Uniforms auf 0.55/0.8 geschärft, Exposure auf 1.4 erhöht, Kamera-Reset-Funktion `resetKamera()` hinzugefügt, Politur-Meilenstein in PLAN.md vor M32 eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung mit Bedienoberflächen oben und unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist vollständig schwarz, wodurch keinerlei astronomische Daten, Sterne oder Himmelsphänomene erkennbar sind. Die Benutzeroberflächen wirken unvollständig und bieten keinen inhaltlichen Kontext, da der Hauptbereich der Szene leer bleibt. Es liegt ein totaler inhaltlicher Ausfall vor. Behebe genau das.
+```
