@@ -408,3 +408,12 @@ Kamera-Flug in index.html um optimalen Betrachtungswinkel, Bogen-Interpolation �
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 46 (09.12.2026 02:58, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt für Meilenstein M25 gelegentliche, dezent verglühende Sternschnuppen-Spuren über Großkreis-Bögen der Kuppel sowie einen sanften Zenit-Glanz in nebelKorrektur.js und bindet sie in den Animations-Loop von index.html ein. Dabei darf das 12-Dateien- und 300-Zeilen-Limit nicht überschritten werden, und die Effekte müssen so dezent bleiben, dass sie den klaren Nachthimmel und die 
+
+Sternschnuppen-Spuren mit weichem Schweif-Verlauf und ein sanfter Zenit-Glanz in nebelKorrektur.js ergänzt, in index.html animiert und M25 sowie den Rückblick in PLAN.md aktualisiert; Selbsttest und Browser-Prüfung bestanden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
