@@ -390,3 +390,12 @@ In PLAN.md den Politur-Meilenstein vor M23 eingetragen und umgesetzt: ungenutzte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 44 (09.12.2026 02:43, von Fifos KI)
+Vorher verstanden: Die Info-Karte in infokarte.js wird für Meilenstein M23 um drei umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), eine persistierte Kapitel-Fortschrittsanzeige und einen optionalen Web-Audio-Klanghinweis erweitert; dabei muss das Modul unter 300 Zeilen bleiben und AudioContext-Aufrufe dürfen im Headless-Browser ohne Audio-Hardware keine Fehler werfen.
+
+Info-Karte in infokarte.js um 3 umschaltbare Kapitel-Tabs, localStorage-gesicherten Kapitel-Fortschritt (1/3 bis 3/3) und optionales Web-Audio-Flüstern erweitert sowie M23 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
