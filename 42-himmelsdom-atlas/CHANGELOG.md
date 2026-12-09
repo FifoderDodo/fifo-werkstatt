@@ -187,3 +187,7 @@
 ## Version 47 – 10.12.2026
 - Meilenstein: Politur: Präzisere Sternpunkte (Radius 0.14, Kern-Exponent 36, Bloom 0.68/0.42), luftigeres HUD (Kompass-Abstand, kompaktere Overlays) und toten/doppelten Code in index.html & himmel.js bereinigen.
 - Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Stern-Radius auf `0.14`, Shader-Kern auf `pow(d, 36.0)`, Cluster-Stärke auf `0.055` und Bloom auf `0.68/0.42` geschärft, Kompass-Abstand (`top: 2.85rem`), `.hud-glas`, Katalogbreite (`184px`) und Reise-Knopf dezenter gestaltet sowie doppelten/toten Code (`findeSternbildZuStern`-Parameter, `stoppeHighlightAnimation`-Export, doppelte
+
+## Version 48 – 10.12.2026
+- Meilenstein: Politur: Kompass-HUD kompakter (64px, Anzeige & Gradnetz nebeneinander) für freieren Nordhimmel, Milchstraßen-Staubband dezenter vertieft, doppelten Kamera-Reset/Keydown-Listener & toten Code (maxRadius, redundante Highlight-Farbzuweisung, _netzSchalterEl) entfernt.
+- Kompass-HUD auf 64 px kompaktiert und Anzeige sowie Gradnetz-Schalter nebeneinander gesetzt, Milchstraßen-Staubband leicht vertieft, doppelten Kamera-Reset/Keydown-Listener in index.html zusammengeführt sowie toten Code (_netzSchalterEl, _sternPositionenRef, maxRadius, redundante Highlight-Farbzuweisung) entfernt.
