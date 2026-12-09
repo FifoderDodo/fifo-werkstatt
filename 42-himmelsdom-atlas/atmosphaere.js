@@ -52,6 +52,7 @@ export function aktiviereSternFunkeln(sternMesh) {
       attribute float aPhase;
       attribute float aTempo;
       attribute float aIntensitaet;
+      attribute vec3 color;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
@@ -61,11 +62,7 @@ export function aktiviereSternFunkeln(sternMesh) {
       varying vec3 vViewDir;
 
       void main() {
-        #ifdef USE_INSTANCING_COLOR
-          vFarbe = instanceColor;
-        #else
-          vFarbe = vec3(0.95, 0.97, 1.0);
-        #endif
+        vFarbe = color;
 
         float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
         float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
@@ -87,7 +84,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
         vLodHalo = mix(1.0, 0.30, fernFaktor);
 
-        vec3 lokal = position * (0.72 + 0.18 * vFunkeln) * lodGroesse;
+        vec3 lokal = position * (0.78 + 0.18 * vFunkeln) * lodGroesse;
         vec4 mvPosition = vec4(lokal, 1.0);
         vec3 instNormal = normal;
 
@@ -114,11 +111,11 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 22.0);
-        float halo = pow(d, 7.0) * 0.10 * vLodHalo;
-        float gesamt = (kern * (1.05 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float kern = pow(d, 10.0);
+        float halo = pow(d, 4.0) * 0.20 * vLodHalo;
+        float gesamt = (kern * (1.1 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         vec3 leuchten = mix(vFarbe, vec3(1.0), min(kern, 1.0) * 0.35) * gesamt;
-        float alpha = clamp((kern * 1.1 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
+        float alpha = clamp((kern * 1.15 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
     `,
