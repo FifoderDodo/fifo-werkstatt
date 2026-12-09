@@ -499,3 +499,12 @@ Regionenzuordnung (Nord-Krone, Äquator-Band, Süd-Krone) und 12 Sektornamen in 
 Uncaught SyntaxError: Identifier 'SEKTOR_NAMEN' has already been declared
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: '// Sektor-Konstanten für den Katalog-Filter\nconst SEKTOR_NAMEN = ["Nord-Krone", ').)
 ```
+
+## Teil 56 (09.12.2026 09:44)
+Vorher verstanden: Dieser Schritt baut den Meilenstein M27 aus, indem der Sektor-Filter im Katalog die Himmelsregionen (Nord-Krone, Äquator-Band, Süd-Krone) korrekt auf die 12 Sektoren mappt und gefilterte Sternbilder in 3D hervorhebt. Es darf keine doppelten Variablendeklarationen oder fehlerhaften String-Vergleiche geben.
+
+Katalog-Sektorfilter für Nord-Krone, Äquator-Band und Süd-Krone an Sektor-Indizes angepasst, Sektor-Name im Katalog-Eintrag ergänzt und PLAN.md aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
