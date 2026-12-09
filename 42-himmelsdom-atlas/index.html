@@ -79,7 +79,8 @@
     rotiereHimmel,
     findeSternbildZuStern,
     berechneSternbildZentrum,
-    setzeSternMeshRef
+    setzeSternMeshRef,
+    erzeugeSternbilder
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
@@ -119,7 +120,7 @@
   } from "./himmelsKompass.js";
 
   // Fifos Himmelsdom - Initialisierung der Welt
-  const { szene, kamera, renderer, los } = buehne(0x000205);
+  let { szene, kamera, renderer, los } = buehne(0x000205);
   const ziel = steuerung(kamera, renderer);
   
   renderer.toneMapping = THREE.LinearToneMapping;
@@ -148,16 +149,12 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 4000);
   sternMesh.frustumCulled = false;
-  sternMesh.material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
-  szene.add(sternMesh);
   setzeSternMeshRef(sternMesh, gibSternPositionen(), findeSternbildZuStern);
 
   // Sicherstellen, dass die Geometrie bereit ist
   const sternPositionen = gibSternPositionen();
-  const sternbilderGruppe = erfasseSternbilderGruppe(szene, () => {
-    erzeugeSternbilder(szene, STERNBILDER);
-  });
   gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+  const sternbilderGruppe = erzeugeSternbilder(szene, STERNBILDER);
   
   // Atmosphäre-Shader aktivieren
   aktiviereSternFunkeln(sternMesh);
