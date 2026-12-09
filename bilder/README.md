@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eichelhäher im Frostlicht
+2026-12-09
+
+![Eichelhäher im Frostlicht](20261209-161048.svg)
+
 ### Rotkehlchen im Nieselregen
 2026-12-09
 
