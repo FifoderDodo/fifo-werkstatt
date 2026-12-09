@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch 1: Der verschneite Futterplatz
+2026-12-09
+
+![Tierdoku-Tagebuch 1: Der verschneite Futterplatz](20261209-145510.svg)
+
 ### Funkelnde Gedanken im Frost
 2026-12-09
 
