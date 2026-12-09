@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- Shader-Uniforms finalisiert (Bloom 0.62/0.45, Halo 0.35/2.0, LOD 10/280/0.42), UI-Typografie minimal vergrößert (Top-Bar 0.65rem, Zeitanzeige 0.75rem, Hinweis 0.85rem), Tooltip dunkler, Fokus-Rahmen Basis-Opazität 0.35 vereinheitlicht, fehlender highlightSternbilderIn3D-Import behoben. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
+- Shader-Uniforms finalisiert (Bloom 0.62/0.45, Halo 0.35/2.0, Kern 1.15, LOD 10/280/0.42), UI-Typografie minimal vergrößert (Top-Bar 0.7rem, Zeitanzeige 0.8rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler (rgba(1,2,8,1)), Fokus-Rahmen Basis-Opazität 0.35 bestätigt. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -32,7 +32,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
 - [x] Politur: Konsolidierung der Linien-Wachstum-Shader, Entfernung redundanter Kamera-Animations-Callback-Logik, visuelle Harmonisierung der Vergleichs-Highlights.
 - [x] Politur: Shader-Uniforms finalisieren (Bloom 0.65/0.55, Halo 0.45/1.8, LOD 10/280/0.42), tote Imports in index.html entfernen (highlightSternbilderIn3D, stoppeHighlightAnimation, erzeugeSternbilder), UI-Glas-Effekte harmonisieren, doppelte Easing-Funktion konsolidieren, _hintTimer als Modul-Variable führen.
-- [ ] Politur: Stern-Sichtbarkeit & UI-Klarheit – Sterne etwas größer & kontrastreicher (Kern 1.0→1.15, Halo weicher 0.45→0.35, Kontrast 1.8→2.0), Bloom schwächer (0.55→0.45) für schärfere Punkte, UI-Schrift minimal größer & kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Fokus-Rahmen Basis-Opazität 0.22→0.35, Tooltip-Hintergrund dunkler für Lesbarkeit.
+- [x] Politur: Stern-Sichtbarkeit & UI-Klarheit – Sterne etwas größer & kontrastreicher (Kern 1.0→1.15, Halo weicher 0.45→0.35, Kontrast 1.8→2.0), Bloom schwächer (0.55→0.45) für schärfere Punkte, UI-Schrift minimal größer & kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Fokus-Rahmen Basis-Opazität 0.22→0.35, Tooltip-Hintergrund dunkler für Lesbarkeit.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
