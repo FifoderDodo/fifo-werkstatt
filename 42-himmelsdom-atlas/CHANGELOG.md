@@ -107,3 +107,7 @@
 ## Version 27 – 09.12.2026
 - Meilenstein: M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
 - Kamera-Flug in index.html um optimalen Betrachtungswinkel, Bogen-Interpolation über die Kugelschale, Abbruch bei manueller Steuerung sowie einen dezenten 3D-Fokus-Ring erweitert und M24 in PLAN.md abgehakt.
+
+## Version 28 – 09.12.2026
+- Meilenstein: M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
+- Sternschnuppen-Spuren mit weichem Schweif-Verlauf und ein sanfter Zenit-Glanz in nebelKorrektur.js ergänzt, in index.html animiert und M25 sowie den Rückblick in PLAN.md aktualisiert; Selbsttest und Browser-Prüfung bestanden. Den Fehler gleich repariert.
