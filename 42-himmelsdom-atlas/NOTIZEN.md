@@ -553,3 +553,12 @@ M29 im PLAN.md abgehakt, Rückblick aktualisiert und Sternen-Tone-Mapping sowie 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 62 (09.12.2026 11:56)
+Vorher verstanden: Wir definieren im PLAN.md die neuen Meilensteine M30 bis M33 für Version 33 und setzen M30 zur Steigerung der Sternbild-Lesbarkeit um. Dabei werden die Linien-Opazitäten angehoben, die Leitstern-Sichtbarkeit im Funkel-Shader verstärkt und die LOD-Grenzen für gestochen scharfe Konstellationen optimiert.
+
+Meilensteine M30-M33 in PLAN.md dokumentiert und M30 umgesetzt: Sternbild-Linien-Opazität erhöht, Leitsterne im Shader akzentuiert und LOD-Minimalopazität angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
