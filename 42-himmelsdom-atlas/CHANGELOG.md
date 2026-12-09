@@ -179,3 +179,7 @@
 ## Version 45 – 10.12.2026
 - Meilenstein: Politur: Toten Code (erfasseSternbilderGruppe) und doppelte Radius-Berechnung entfernt, Shader-Uniforms gebündelt, Stern-Brillanz (Bloom 0.62/0.95, Kern-Exponent 22) und Sternbild-Linien (Opazität 0.44) verfeinert.
 - In `PLAN.md` einen Politur-Meilenstein vor `M32` eingetragen und abgehakt, die ungenutzte Funktion `erfasseSternbilderGruppe` aus `regionenWachstum.js` entfernt, `berechneFokusDaten` in `index.html` auf `berechneSternbildRadius` umgestellt, die Shader-Uniforms in `index.html` gebündelt (`bloomSchwelle: 0.62`, `leuchtStaerke: 0.95`) sowie in `atmosphaere.js` (Kern-Exponent 22, Halo 0.12, größere LO
+
+## Version 46 – 10.12.2026
+- Meilenstein: Politur: Katalog-Seitenleiste verschlankt (192px, weicher Ausblend-Verlauf), Stern-Kern & Cluster-Halo gegen Verwaschenheit geschärft (Bloom 0.56/0.55, Halo 0.75/2.4), toten Code in himmel.js entfernt.
+- Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Katalog-Seitenleiste in `index.html` und `katalogUI.js` auf 192px verschlankt und mit weichem Ausblend-Verlauf versehen, Stern-Kern und Cluster-Halo in `atmosphaere.js` und `index.html` geschärft (Bloom 0.56/0.55, Halo 0.75/2.4) sowie ungenutzten Code (`_sternMesh`, `gibSternMesh`, `_sternbildZuSternRef`) aus `himmel.js` entfernt.
