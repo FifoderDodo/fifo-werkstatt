@@ -79,11 +79,11 @@ export function baueNachthimmel(szene) {
   geo.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 0.75,
+    size: 0.38,
     map: sternTextur,
     vertexColors: true,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.85,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
@@ -97,7 +97,7 @@ export function baueNachthimmel(szene) {
     new THREE.MeshStandardMaterial({
       map: erstelleMondTextur(),
       emissive: 0xffdf9e,
-      emissiveIntensity: 0.35,
+      emissiveIntensity: 0.1,
       roughness: 0.9
     })
   );
@@ -115,7 +115,8 @@ export function baueNachthimmel(szene) {
     })
   );
   mondHof.position.copy(mond.position);
-  mondHof.scale.set(7, 7, 1);
+  mondHof.material.opacity = 0.2;
+  mondHof.scale.set(4.5, 4.5, 1);
   gruppe.add(mondHof);
 
   szene.add(gruppe);
@@ -123,8 +124,9 @@ export function baueNachthimmel(szene) {
 }
 
 // Daten für alle Dodo-Sternbilder am Nachthimmel
-const STERNBILDER = {
+export const STERNBILDER = {
   dodo: {
+    mythos: "Der Große Dodo war der erste Wächter des Himmels. Sein Schnabel zeigt stets nach Norden, um verlorene Wanderer sicher nach Hause zu führen.",
     sterne: [
       [-11, 14.5, -38],  // Schnabelspitze
       [-7, 16.5, -37],   // Kopf oben
@@ -140,6 +142,7 @@ const STERNBILDER = {
     farbe: 0xffd48a
   },
   ei: {
+    mythos: "Dieses goldene Ei fiel in der Ur-Nacht vom Mond. Als es zerbrach, entstanden daraus alle Inseln und der erste Dodo.",
     sterne: [
       [0, 19, -36],      // Spitze oben
       [-4, 16, -36],     // Links oben
@@ -154,6 +157,7 @@ const STERNBILDER = {
     farbe: 0xffe599
   },
   feder: {
+    mythos: "Eine Feder vom Flügel des Himmels-Dodos. Sie ist so leicht, dass sie am Firmament schwebt und uns Träume von fernen Welten schickt.",
     sterne: [
       [-8, 8.5, -34],    // Kiel unten
       [-4, 11, -35],     // Schaft 1
@@ -169,6 +173,7 @@ const STERNBILDER = {
     farbe: 0x9ad8ff
   },
   nest: {
+    mythos: "Im Sternennest ruhen die Lichtfunken, bevor sie zu echten Sternen werden. Es ist der sicherste Ort im gesamten Kosmos.",
     sterne: [
       [-9, 13.5, -36],   // Rand links
       [-6, 10, -34],     // Mulde links
@@ -197,9 +202,9 @@ export function baueSternbild(szene, schluessel) {
   sternGeo.setAttribute("position", new THREE.Float32BufferAttribute(sternPos, 3));
 
   const sternMat = new THREE.PointsMaterial({
-    size: 1.6,
+    size: 0.85,
     map: sternTextur,
-    color: 0xfff8e7,
+    color: 0xfffef0,
     transparent: true,
     opacity: 1.0,
     sizeAttenuation: true,
@@ -212,7 +217,7 @@ export function baueSternbild(szene, schluessel) {
   const glowGeo = new THREE.BufferGeometry();
   glowGeo.setAttribute("position", new THREE.Float32BufferAttribute(sternPos, 3));
   const glowMat = new THREE.PointsMaterial({
-    size: 3.4,
+    size: 2.1,
     map: sternTextur,
     color: daten.farbe,
     transparent: true,
@@ -245,11 +250,10 @@ export function baueSternbild(szene, schluessel) {
   return gruppe;
 }
 
-// Platzhalter für sanfte Bewegung / Funkeln am Himmel
-let hinweisGezeigt = false;
+// Sanftes Funkeln der Hintergrundsterne
 export function aktualisiereHimmel(gruppe, zeit) {
-  if (!hinweisGezeigt) {
-    console.log("kommt noch: aktualisiereHimmel");
-    hinweisGezeigt = true;
+  const sterne = gruppe.children[0];
+  if (sterne && sterne.material) {
+    sterne.material.opacity = 0.65 + Math.sin(zeit * 1.8) * 0.25;
   }
 }
