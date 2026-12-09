@@ -729,3 +729,12 @@ Habe die Stern-Größe (Point-Size) im Shader-Kontext harmonisiert, Bloom-Werte 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 81 (09.12.2026 17:12)
+Vorher verstanden: Politur-Meilenstein vor M32 in PLAN.md einfügen und Code bereinigen: tote Imports entfernen, Shader-Uniforms finalisieren, UI-Harmonisierung, doppelte Logik konsolidieren. Risiko: unbeabsichtigte Side-Effects bei Import-Entfernung, da window-Callbacks genutzt werden.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M32; index.html bereinigt (ungenutzte Imports entfernt, Shader-Werte finalisiert, UI-Struktur gestrafft, doppelte Variablen konsolidiert).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
