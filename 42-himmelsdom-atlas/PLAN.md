@@ -30,6 +30,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Shader-Tiefe & Sternenlicht-Verfeinerung – Spektralfarben im Funkel-Shader aktivieren, Bloom-Schwelle für helle Sterne schärfen, Cluster-Halo sanfter abstufen, toten Import-Code in index.html entfernen.
 - [x] Politur: Kamera-Distanz 160 für vollen Kuppel-Überblick, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65 für präzise Sterne, Top-Bar minimal, Hinweis-Toast bedarfsweise, toter Code (_hintTimer doppelt, ungenutzte Imports) entfernt.
 - [x] M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
+- [ ] Politur: Konsolidierung der Linien-Wachstum-Shader, Entfernung redundanter Kamera-Animations-Callback-Logik, visuelle Harmonisierung der Vergleichs-Highlights.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
