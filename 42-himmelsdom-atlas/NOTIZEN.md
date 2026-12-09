@@ -801,3 +801,12 @@ Politur-Meilenstein in PLAN.md eingefügt, animiereKamera entfernt, Vergleichsmo
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Interface ist extrem reduziert und nutzt die verfügbare Bildschirmfläche sehr ineffizient, was zu einem stark unausgeglichenen Layout führt. Der zentrale Bereich ist fast vollständig leer, die Sternbilder sind sehr klein und wirken im großen dunklen Raum verloren. Die Menüelemente sind in den Ec Behebe genau das.
 ```
+
+## Teil 89 (09.12.2026 20:23)
+Vorher verstanden: Der Regression-Test zeigt, dass das Interface stark reduziert ist – der linke Katalog/Navigations-Panel fehlt komplett, wodurch Sternbilder nicht mehr auswählbar sind und der Vergleichsmodus (M32) unbenutzbar wird. Erst muss die Katalog-UI wieder sichtbar und funktionsfähig gemacht werden, dann der Politur-Meilenstein in PLAN.md eingefügt und der Vergleichsmodus finalisiert werden.
+
+Katalog-Container in index.html ergänzt, katalogUI.js initialisiert nun korrekt in den Container, Vergleichsmodus-Logik bereinigt und zwei Fokus-Rahmen funktionsfähig gemacht, Politur-Meilenstein vor M32 in PLAN.md eingetragen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild, das eine 3D-Szene darstellen soll. Lediglich am oberen Rand befinden sich drei kleine Navigationsschaltflächen und am unteren recht). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der gesamte Bildbereich, in dem die astronomischen Daten oder die 3D-Szene zu sehen sein sollten, ist völlig schwarz und leer. Es sind weder Sterne, noch Planeten oder sonstige astronomische Objekte erkennbar. Die Szene ist funktional nicht existent. Behebe genau das.
+```
