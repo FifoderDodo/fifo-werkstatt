@@ -598,3 +598,12 @@ Meilenstein-Plan für Politur und M31 erweitert; UI-Buttons für Schnell-Nav ges
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle 3D-Sternenkarte mit Konstellationslinien in der Mitte und einem umfangreichen Bedienpanel links sowie Infoboxen am Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das linke Menü verdeckt einen großen Teil der Ansicht. Die Sterne sind nur feine Punkte, die Szene wirkt leer und funktional statt atmosphärisch. Behebe genau das.
 ```
+
+## Teil 67 (09.12.2026 13:20)
+Vorher verstanden: Dieser Schritt soll die Politur-Runde vor M31 einleiten: UI-Layout straffen (linkes Panel verkleinern), Kamera weiter zurück für vollen Kuppelüberblick, Sternen-Shader und Bloom so justieren, dass Konstellationen kräftig und atmosphärisch leuchten – ohne Überbelichtung. Risiko: Zu hohe Bloom-Werte erzeugen Lichtklumpen, zu weit gezogene Kamera lässt Sterne zu klein wirken; das linke Panel liegt in
+
+PLAN.md um Politur-Meilenstein vor M31 erweitert; index.html: Kamera auf 110 Distanz, Exposure 1.35, Bloom-Schwelle 0.52/Stärke 0.68/Radius 0.75, Stern-LOD minOpazität 0.92, Nahdistanz 10; CSS-Regel für linkes Panel (max 22% Breite) hinzugefügt; M31-Schnellfokus-Buttons funktionsfähig gehalten. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI wirkt funktional und etwas überladen mit Menüs und Overlays. Die Szene fehlt es an ästhetischem Schliff und wirkt steril. Behebe genau das.
+```
