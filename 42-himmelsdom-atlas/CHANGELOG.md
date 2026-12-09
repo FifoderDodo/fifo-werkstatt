@@ -155,3 +155,7 @@
 ## Version 39 – 09.12.2026
 - Meilenstein: Politur: Konsolidierung der Linien-Wachstum-Shader, Entfernung redundanter Kamera-Animations-Callback-Logik, visuelle Harmonisierung der Vergleichs-Highlights.
 - Kamera-Animation auf essenzielle Properties reduziert (start/ende Position, Ziel, Dauer), _hintTimer als Modul-Variable geführt, Vergleichs-Highlights nutzen nun shared Easing mit 1.8Hz für sanfteres Pulsing.
+
+## Version 40 – 09.12.2026
+- Meilenstein: Politur: Shader-Uniforms finalisieren (Bloom 0.65/0.55, Halo 0.45/1.8, LOD 10/280/0.42), tote Imports in index.html entfernen (highlightSternbilderIn3D, stoppeHighlightAnimation, erzeugeSternbilder), UI-Glas-Effekte harmonisieren, doppelte Easing-Funktion konsolidieren, _hintTimer als Modul-Variable führen.
+- Politur-Meilenstein in PLAN.md eingefügt vor M32; index.html bereinigt (ungenutzte Imports entfernt, Shader-Werte finalisiert, UI-Struktur gestrafft, doppelte Variablen konsolidiert).
