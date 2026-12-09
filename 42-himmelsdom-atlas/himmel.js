@@ -16,9 +16,6 @@ export function initialisiereHimmel(szene) {
     // Sehr dezentes Umgebungslicht, damit Sterne nicht ausbrennen
     const licht = new THREE.AmbientLight(0xffffff, 0.25);
     szene.add(licht);
-    
-    // Die Szene bekommt eine sichtbare Nachtblau-Farbe (nicht zu dunkel)
-    szene.background = new THREE.Color(0x1a1a3a);
 }
 
 export function setzeSternMeshRef(mesh, positionen, sternbildZuSternFn) {
@@ -127,8 +124,8 @@ export function stoppeHighlightAnimation() {
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
-    // Eine gemeinsame Geometrie für alle Sterne (kompakt für feine Lichtpunkte)
-    const sternGeo = new THREE.SphereGeometry(0.28, 12, 12);
+    // Eine gemeinsame Geometrie für alle Sterne (weiche Kugel für glatte Shader-Normalen)
+    const sternGeo = new THREE.SphereGeometry(0.24, 16, 16);
     
     // Material mit Vertex-Farben für per-Instanz-Farbe
     const sternMat = new THREE.MeshBasicMaterial({ 
@@ -172,7 +169,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
         dummy.position.set(x, y, z);
         
         // Feine Sternpunkte statt großer Klumpen
-        const skale = 0.35 + Math.random() * 0.75;
+        const skale = 0.30 + Math.random() * 0.65;
         dummy.scale.set(skale, skale, skale);
         
         dummy.updateMatrix();
@@ -285,7 +282,7 @@ export function erzeugeSternbilder(szene, sternbilder) {
         const linienMat = new THREE.LineBasicMaterial({ 
             color: sb.farbe || 0x88aaff, 
             transparent: true, 
-            opacity: 0.14,
+            opacity: 0.21,
             blending: THREE.NormalBlending,
             depthWrite: false
         });
