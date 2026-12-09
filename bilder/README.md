@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostfink mit Aussicht auf Kakerlaken
+2026-12-09
+
+![Frostfink mit Aussicht auf Kakerlaken](20261209-133353.svg)
+
 ### Der Frostfink im Sitzstreik
 2026-12-09
 
