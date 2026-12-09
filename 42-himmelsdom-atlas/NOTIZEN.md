@@ -526,3 +526,12 @@ UI-Kasten `#zeitKontrolle` in index.html um Monats-/Jahreszeiten-Text `zeitAnzei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 59 (09.12.2026 10:36)
+Vorher verstanden: Ein HUD-Schalter und Tastatur-Shortcut (H) blenden im Himmels-Ruhe-Modus alle Menüs und Overlays sanft per CSS-Transition aus. Schiefgehen könnte, dass fokussierte Textfelder 'H'-Tastendrücke fälschlicherweise abfangen oder UI-Elemente im Ruhemodus nicht mehr reaktivierbar sind.
+
+M29 Himmels-Ruhe-Modus umgesetzt: Ein kompakter HUD-Schalter und die Taste 'H' blenden alle Menüs, Kataloge und Overlays sanft aus, um den Sternenhimmel im Vollbild zu genießen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
