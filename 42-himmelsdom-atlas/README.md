@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 91 von etwa 9999
+Stand: in Arbeit, Teil 92 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 91 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild mit einer kleinen UI-Leiste oben und einem Zeit-Regler unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und dunkel, es sind keine astronomischen Objekte, Sterne oder Teilchen erkennbar. Das Interface ist minimal und verdeckt kaum etwas, aber der eigentliche Inhalt (der Himmelsdom) fehlt komplett oder wird nicht gerendert. Behebe genau das.
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm ohne erkennbare Sterne, Himmelsobjekte oder 3D-Inhalte, lediglich die Benutzeroberfläche am oberen und unteren Rand ist sichtb). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Hauptinhalt (der Sternenhimmel) ist nicht vorhanden oder nicht gerendert; das Bild besteht fast ausschließlich aus leerem schwarzen Raum; die visuelle Darstellung der Szene ist komplett ausgefallen. Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
