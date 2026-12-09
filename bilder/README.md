@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotkehlchen im Nieselregen
+2026-12-09
+
+![Rotkehlchen im Nieselregen](20261209-155025.svg)
+
 ### Der verfangene Dodo-Glücksbringer
 2026-12-09
 
