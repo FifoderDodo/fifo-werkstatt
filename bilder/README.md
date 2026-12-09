@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Euphorisches Schneegestoer
+2026-12-09
+
+![Euphorisches Schneegestoer](20261209-100353.svg)
+
 ### Frostiger Schnecken-Spaziergang
 2026-12-09
 
