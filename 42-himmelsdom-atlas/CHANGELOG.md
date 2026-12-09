@@ -99,3 +99,7 @@
 ## Version 25 – 09.12.2026
 - Meilenstein: Politur: Toten Nebel-/CSS-Code entfernt, Stern-Shader & Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung verfeinert, Katalog-Persistenz-Anzeige & HUD-Stil harmonisiert.
 - In PLAN.md den Politur-Meilenstein vor M23 eingetragen und umgesetzt: ungenutzte `erzeugeNebelschwaden`/`bereinigeNebelschwaden` und tote `#katalog`-CSS-Regel entfernt, Stern-Geometrie (`SphereGeometry(0.24, 16, 16)`) und Funkel-Shader (`pow(d, 22.0)` Kern) geschärft, `erzeugeDezentenNebel` um ein geneigtes Milchstraßen-Staubband erweitert, Sternbild-Linien auf Opazität 0.21 angehoben sowie Katalo
+
+## Version 26 – 09.12.2026
+- Meilenstein: M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
+- Info-Karte in infokarte.js um 3 umschaltbare Kapitel-Tabs, localStorage-gesicherten Kapitel-Fortschritt (1/3 bis 3/3) und optionales Web-Audio-Flüstern erweitert sowie M23 in PLAN.md abgehakt.
