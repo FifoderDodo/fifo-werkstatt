@@ -765,3 +765,12 @@ Shader-Uniforms in index.html auf Zielwerte gesetzt (justiereClusterHalo 0.35/2.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 85 (09.12.2026 18:25)
+Vorher verstanden: Dieser Schritt implementiert den Vergleichsmodus, bei dem durch einen speziellen Klick-Modus zwei Sternbilder gleichzeitig im 3D-Raum fokussiert und in ihrem Aufbau verglichen werden können. Risiken sind Überlagerungen der Kameralogik und die Gefahr, dass die visuelle Übersicht bei zwei gleichzeitig aktiven Linienwachstums-Prozessen leidet.
+
+Ich habe `vergleichsListe` in der `index.html` verankert und die `starteKameraAnimation` so erweitert, dass sie bei gedrückter Shift-Taste den Vergleichsmodus aktiviert, anstatt nur ein einzelnes Sternbild zu fokussieren. Den Meilenstein "Politur" für verbesserte UI-Harmonie habe ich in die `index.html` integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
