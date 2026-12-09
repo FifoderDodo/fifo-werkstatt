@@ -616,3 +616,12 @@ Politur-Meilenstein in PLAN.md eingefügt; Stern-Shader um Spektralklassen-Farbe
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Die Ansicht besteht fast ausschließlich aus einem schwarzen Hintergrund mit einigen kleinen UI-Elementen an den Rändern. Der versprochene Sternenhimmel oder 3D-). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Keine Sterne oder Teilchen sind zu sehen; die Szene ist leer und dunkel. Es gibt keine Überladung oder Überbelichtung, aber der Inhalt fehlt weitgehend. Behebe genau das.
 ```
+
+## Teil 69 (09.12.2026 13:58)
+Vorher verstanden: Dieser Schritt veredelt die visuelle Darstellung durch feinere Sternpunkt-LOD-Einstellungen und einen hochwertigeren Glas-Effekt für das HUD, um die Immersion vor dem nächsten großen Feature zu maximieren. Schiefgehen könnte eine zu starke Bloom-Einstellung, die die feinen Sternbilder überstrahlt und unleserlich macht.
+
+Ich habe die HUD-Styles für einen tieferen Glas-Effekt optimiert, die Stern-LOD-Parameter für schärfere Distanzdarstellung angepasst und den Fokus-Rahmen während der Animation sanft pulsieren lassen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne ist minimalistisch und wirkt sehr abstrakt durch die linienbasierte Gruppierung, was die Übersicht erschwert. Es gibt keine ausgeprägten Mängel wie Überlappungen oder Abschneidungen, jedoch wirkt das Interface sehr 'leer' und technisch kühl. Die feinen Linien sind zwar sau Behebe genau das.
+```
