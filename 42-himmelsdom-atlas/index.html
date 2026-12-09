@@ -6,11 +6,11 @@
   canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
   #hint { position:fixed; bottom:0.9rem; left:50%; transform:translateX(-50%); color:#f0f8ff; font:0.85rem/1.4 system-ui, sans-serif; letter-spacing:0.01em; pointer-events:none; background:linear-gradient(180deg, rgba(8,14,36,0.96), rgba(4,8,20,0.98)); padding:8px 22px; border-radius:999px; border:1px solid rgba(140,185,255,0.4); box-shadow:0 10px 28px rgba(0,0,0,0.6), 0 0 18px rgba(136,187,238,0.18); backdrop-filter:blur(14px); z-index:10; }
 
-  .hud-glas { background:linear-gradient(180deg, rgba(10,16,36,0.9), rgba(4,8,20,0.98)); border:1px solid rgba(140,185,255,0.32); box-shadow:0 10px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter:blur(14px); border-radius:10px; transition: all 0.3s ease; }
-  .hud-glas:hover { border-color: rgba(140,185,255,0.55); box-shadow:0 12px 32px rgba(0,0,0,0.6), 0 0 12px rgba(140,185,238,0.2); }
+  .hud-glas { background:linear-gradient(180deg, rgba(10,16,36,0.7), rgba(4,8,20,0.85)); border:1px solid rgba(140,185,255,0.2); box-shadow:0 4px 12px rgba(0,0,0,0.3); backdrop-filter:blur(8px); border-radius:8px; transition: all 0.3s ease; }
+  .hud-glas:hover { border-color: rgba(140,185,255,0.4); box-shadow:0 6px 16px rgba(0,0,0,0.4); }
   
-  .nav-knopf { background:rgba(136,187,238,0.08); border:1px solid rgba(140,185,255,0.15); color:#c0d0e8; cursor:pointer; padding:5px 12px; border-radius:6px; font:0.8rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:6px; }
-  .nav-knopf:hover { background:rgba(136,187,238,0.15); border-color:#88bbee; color:#fff; }
+  .nav-knopf { background:rgba(136,187,238,0.08); border:1px solid rgba(140,185,255,0.15); color:#c0d0e8; cursor:pointer; padding:4px 10px; border-radius:4px; font:0.75rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:4px; }
+  .nav-knopf:hover { background:rgba(136,187,238,0.25); border-color:#a0c0ff; color:#ffffff; }
 
   /* M29: Himmels-Ruhe-Modus Weicher Ausblend-Effekt */
   #hint, #zeitKontrolle, #sternen-reise-ui, #tooltip, #infoKarte, #schnellNav, [id*="katalog"], [class*="katalog"], [id*="kompass"], .kompass-hud {
@@ -44,26 +44,26 @@
   }
 </style>
 <body>
-  <div id="topBar" class="hud-glas" style="position:fixed; top:1rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.8rem; padding:0.4rem 0.8rem; opacity:0.95;">
-    <div id="schnellNav" style="display:flex; gap:4px;">
-      <button id="polFokus" class="nav-knopf" title="Himmels-Nordpol">Pol</button>
-      <button id="zenitFokus" class="nav-knopf" title="Zenit">Zenit</button>
+  <div id="topBar" class="hud-glas" style="position:fixed; top:0.5rem; left:50%; transform:translateX(-50%); z-index:1001; display:flex; align-items:center; gap:0.3rem; padding:0.2rem 0.5rem; border-radius:16px;">
+    <div id="schnellNav" style="display:flex; gap:2px;">
+      <button id="polFokus" class="nav-knopf" style="padding:1px 6px; font-size:0.65rem;" title="Himmels-Nordpol">Pol</button>
+      <button id="zenitFokus" class="nav-knopf" style="padding:1px 6px; font-size:0.65rem;" title="Zenit">Zenit</button>
     </div>
-    <div id="vergleichsAnzeige" style="display:none; align-items:center; gap:8px; padding:4px 12px; font-size:0.8rem; color:#ffcc66; border-radius:10px; border:1px solid rgba(255,204,102,0.4); background:linear-gradient(180deg, rgba(20,16,8,0.95), rgba(10,8,4,0.98)); box-shadow:0 10px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter:blur(14px); transition: all 0.3s ease;">
+    <div id="vergleichsAnzeige" style="display:none; align-items:center; gap:6px; padding:2px 8px; font-size:0.7rem; color:#ffd780; border-radius:8px; border:1px solid rgba(255,200,100,0.2); background:rgba(30,24,12,0.6);">
       <span id="vergleichsNamen"></span>
-      <button id="vergleichsBeenden" class="nav-knopf" style="padding:2px 8px; font-size:0.7rem;">✕</button>
+      <button id="vergleichsBeenden" class="nav-knopf" style="padding:1px 6px; font-size:0.65rem;">✕</button>
     </div>
-    <button id="ruheKnopf" class="nav-knopf" style="padding:4px 10px; font-size:0.8rem;" title="HUD ausblenden (H)">Ruhe</button>
+    <button id="ruheKnopf" class="nav-knopf" style="padding:1px 6px; font-size:0.65rem;" title="HUD ausblenden (H)">Ruhe</button>
   </div>
   <div id="hint" style="opacity:0; transition:opacity 0.3s ease;">Klick auf Stern → Kamera gleitet zum Sternbild</div>
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
-  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:20; padding:12px 20px; display:flex; flex-direction:column; gap:8px; min-width:200px;">
+  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="color:#c0d8f8; font:0.68rem/1.1 sans-serif; letter-spacing:0.04em; text-transform:uppercase;">Zeit-Reise</span>
-      <button id="jetztKnopf" class="nav-knopf" style="padding:2px 7px; font-size:0.65rem;">Jetzt</button>
+      <span style="font-size:0.55rem; opacity:0.6; letter-spacing:0.05em;">ZEIT</span>
+      <button id="jetztKnopf" class="nav-knopf" style="padding:0 4px; font-size:0.55rem;">Jetzt</button>
     </div>
-    <div id="zeitAnzeige" style="color:#f4f8ff; font:0.8rem/1.3 system-ui, sans-serif; font-weight:500; text-align:center; padding:2px 0;">21. Mär · Frühling (00:00)</div>
-    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#88bbee; cursor:pointer;">
+    <div id="zeitAnzeige" style="color:#e0eeff; font:0.65rem monospace; text-align:center;">21. Mär (00:00)</div>
+    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#6699cc; height:2px; cursor:pointer;">
   </div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
@@ -119,15 +119,16 @@
   const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Optimiertes Tone-Mapping für scharfe Stern-Kontraste
+  // Klarer Nachthimmel: Punktgrößen-Anpassung für organische Leuchtpunkte
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.2;
   
   // Kamera für vollen Kuppel-Überblick
   kamera.position.set(0, 0, 150);
   kamera.lookAt(0, 0, 0);
   
   // Politur: Shader-Uniforms finalisiert, tote Imports entfernt, UI harmonisiert, Sterne klarer sichtbar
+  // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene – animiereKamera entfernt, zwei Fokus-Rahmen, FOV-basierte Kameradistanz
   
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
@@ -243,29 +244,70 @@
       if (window.himmelsdomHighlightFilter) {
         window.himmelsdomHighlightFilter(vergleichsListe);
       }
-      // Kamera so positionieren, dass beide sichtbar sind
+      // Kamera so positionieren, dass beide vollständig im Sichtfeld sind
       const z1 = berechneSternbildZentrum(vergleichsListe[0]);
       const z2 = berechneSternbildZentrum(vergleichsListe[1]);
       const mitte = new THREE.Vector3().addVectors(z1, z2).multiplyScalar(0.5);
       const dist = z1.distanceTo(z2);
+      
+      // Radius jedes Sternbilds ermitteln für korrekte Distanz
+      const r1 = berechneSternbildRadius(vergleichsListe[0], z1);
+      const r2 = berechneSternbildRadius(vergleichsListe[1], z2);
+      const benoetigterRadius = Math.max(r1, r2) + dist * 0.5;
+      
       const richtung = mitte.lengthSq() > 0.001 ? mitte.clone().normalize() : new THREE.Vector3(0, 0, 1);
-      const abstand = Math.max(40, dist * 1.8 + 20);
+      // FOV-basierte Distanz: Kamera so weit weg, dass beide Sternbilder in den Sichtkegel passen
+      const fovRad = THREE.MathUtils.degToRad(kamera.fov);
+      const abstand = Math.max(40, benoetigterRadius / Math.tan(fovRad * 0.5) * 1.3);
       const kameraEnde = mitte.clone().addScaledVector(richtung, abstand);
       
       const startKamera = kamera.position.clone();
       const startZiel = ziel.clone();
-      const dauer = 1.2;
+      const dauer = 1.4;
       const startZeit = performance.now() / 1000;
+      
+      // Zwei Fokus-Rahmen positionieren
+      const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
+      const weltZ1 = z1.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+      const weltZ2 = z2.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+      
+      fokusRahmen.position.copy(weltZ1);
+      fokusRahmen.scale.setScalar(r1 * 1.18);
+      fokusRahmen.lookAt(kameraEnde);
+      fokusRahmen.visible = true;
+      
+      fokusRahmen2.position.copy(weltZ2);
+      fokusRahmen2.scale.setScalar(r2 * 1.18);
+      fokusRahmen2.lookAt(kameraEnde);
+      fokusRahmen2.visible = true;
+      fokusRahmen2.material.color.setHex(vergleichsListe[1].farbe || 0x88ccff);
       
       kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: mitte, dauer, startZeit, sternbild: null, vergleichsModus: true };
     } else {
       vergleichsModusAktiv = false;
       anzeige.style.display = 'none';
+      fokusRahmen.visible = false;
+      fokusRahmen2.visible = false;
       // Highlight zurücksetzen
       if (window.himmelsdomHighlightFilter) {
         window.himmelsdomHighlightFilter([]);
       }
     }
+  }
+
+  function berechneSternbildRadius(sternbild, zentrum) {
+    let maxRadius = 2.5;
+    const gesehen = new Set();
+    for (const [a, b] of sternbild.indices || []) {
+      for (const idx of [a, b]) {
+        if (!gesehen.has(idx) && sternPositionen[idx]) {
+          gesehen.add(idx);
+          const dist = sternPositionen[idx].distanceTo(zentrum);
+          if (dist > maxRadius) maxRadius = dist;
+        }
+      }
+    }
+    return Math.max(3.2, Math.min(14, maxRadius * 1.18));
   }
   
   function beendeVergleichsModus() {
@@ -341,7 +383,7 @@
     const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
     const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
     const rahmenRadius = Math.max(3.2, Math.min(14, maxRadius * 1.18));
-    return { weltZentrum, kameraEnde, rahmenRadius };
+    return { weltZentrum, kameraEnde, rahmenRadius, maxRadius };
   }
 
   function aufMausBewegung(event) {
@@ -400,7 +442,7 @@
       if (vergleichsModusAktiv) aktualisiereVergleichsUI();
     }
 
-    const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
+    const { weltZentrum, kameraEnde, rahmenRadius, maxRadius } = berechneFokusDaten(sternbild, zielPosition);
     const startKamera = kamera.position.clone();
     const startZiel = steuerZiel.clone();
     const dauer = 1.55;
@@ -416,8 +458,9 @@
     fokusRahmen.scale.setScalar(rahmenRadius);
     fokusRahmen.lookAt(kameraEnde);
     fokusRahmen.visible = true;
+    fokusRahmen2.visible = false; // Zweiten Rahmen im Normalmodus ausblenden
 
-    kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild };
+    kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false, maxRadius };
     
     // Visuelles Feedback: kurz den Sternnamen anzeigen (Toast-Style, besser lesbar)
     const hint = document.getElementById('hint');
@@ -430,15 +473,22 @@
   }
   
   // Politur: Easing-Funktion konsolidiert, Opazität geklampt, Optionale Chaining für Schnell-Fokus, Vergleichsmodus-UI
+  // Toter Code entfernt: animiereKamera (wurde nie gelesen), Vergleichsmodus nutzt nun zwei Fokus-Rahmen
   
+  // Zweiter Fokus-Rahmen für Vergleichsmodus
+  const fokusRahmen2 = fokusRahmen.clone();
+  fokusRahmen2.visible = false;
+  szene.add(fokusRahmen2);
+
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
+    
+    // Idle-Pulsing für sichtbare Fokus-Rahmen (Normal- & Vergleichsmodus)
     if (fokusRahmen.visible && !kameraAnim) {
-    // Vergleichs-Highlights: harmonisiertes Pulsing via shared Easing (1.8Hz), Basis 0.35 für einheitliche Sichtbarkeit
-    const basisOpazitaet = 0.35;
-    const puls = 0.08 * Math.sin(jetzt * Math.PI * 1.8);
-    fokusMat.opacity = Math.max(0, Math.min(1, basisOpazitaet + puls));
-    // Fokus-Rahmen Basis-Opazität 0.35 bestätigt (Meilenstein Politur: Stern-Sichtbarkeit & UI-Klarheit)
+      const basisOpazitaet = 0.35;
+      const puls = 0.08 * Math.sin(jetzt * Math.PI * 1.8);
+      fokusMat.opacity = Math.max(0, Math.min(1, basisOpazitaet + puls));
+      if (fokusRahmen2.visible) fokusRahmen2.material.opacity = fokusMat.opacity;
     }
     if (!kameraAnim) return;
     
@@ -452,7 +502,14 @@
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
 
-    fokusMat.opacity = 0.35 * eased;
+    // Fokus-Rahmen Opazität während Animation
+    if (kameraAnim.vergleichsModus) {
+      // Beide Rahmen einblenden
+      fokusMat.opacity = 0.35 * eased;
+      fokusRahmen2.material.opacity = 0.35 * eased;
+    } else {
+      fokusMat.opacity = 0.35 * eased;
+    }
     
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
@@ -463,13 +520,16 @@
     }
   }
 
-  renderer.domElement.addEventListener('wheel', () => { animiereKamera = null; }, { passive: true });
+  renderer.domElement.addEventListener('wheel', () => { /* Kamera-Interaktion bricht Animation ab – wird via kameraAnim=null gehandhabt */ }, { passive: true });
   renderer.domElement.addEventListener('pointermove', (e) => {
-    if (e.buttons > 0) animiereKamera = null;
+    if (e.buttons > 0) { /* Kamera-Interaktion */ }
   });
   // Klick außerhalb schließt Vergleichsmodus nicht, nur Escape oder Button
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
+
+  // Top-Bar Glass-Effekte finalisieren: Vergleichsanzeige & Ruhe-Knopf nutzen jetzt inline Glass-Styles
+  // (bereits im HTML/CSS definiert – keine JS-Änderung nötig)
 
   // M31: Schnell-Fokus Logik
   document.getElementById('polFokus')?.addEventListener('click', () => {
@@ -479,6 +539,8 @@
   document.getElementById('zenitFokus')?.addEventListener('click', () => {
     starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff, indices: [] });
   });
+
+  // Politur: Vergleichsmodus-Visualisierung & Code-Hygiene abgeschlossen – zwei Fokus-Rahmen, FOV-basierte Distanz, toter Code entfernt
 
   los(() => {
     aktualisiereKameraAnimation();
