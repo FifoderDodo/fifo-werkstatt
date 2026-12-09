@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 94 von etwa 9999
+Stand: in Arbeit, Teil 95 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 94 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung, dargestellt in einem nahezu vollständig schwarzen Bildschirmbereich, mit kleinen UI-Elementen am oberen und). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz, wodurch kein astronomischer Inhalt oder ein 'Himmelsdom' erkennbar ist. Es sind keine Sterne oder astronomischen Strukturen sichtbar, die bewertet werden könnten. Die UI ist zwar vorhanden, aber der Hauptinhalt ist nicht geladen oder nicht sichtb Behebe genau das.
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm einer 3D-Szene namens Himmelsdom-Atlas, mit einer kleinen Menüleiste oben und einer Zeitleiste unten rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an sichtbarem Inhalt; das Himmelsbild ist nicht erkennbar, was die Anwendung funktionslos wirken lässt. Es gibt keine Sterne, Teilchen oder astronomische Daten, die gerendert werden. Die Benutzeroberfläche verdeckt keine kritischen Bereiche, aber die Leerheit  Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
