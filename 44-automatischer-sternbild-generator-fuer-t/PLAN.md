@@ -9,6 +9,7 @@
 - [x] Verbindungslinien zwischen den Hauptsternen eines Sternbilds
 - [x] Animiertes „Einblenden“ der Sterne beim Laden
 - [x] Benutzeroberfläche mit Titel und Bedienhinweis verfeinern (Polishing)
+- [x] Sterne mit weichem Leuchten, 3D-Hintergrund-Sternenfeld und sauberer Kamerarahmung veredeln
 
 **Das Projekt ist fertig! Alle Sterne funkeln wie geplant.**
 
