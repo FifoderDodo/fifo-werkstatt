@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 93 von etwa 9999
+Stand: in Arbeit, Teil 94 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,8 +13,7 @@ Stand: in Arbeit, Teil 93 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der jedoch keine Sterne oder astronomische Objekte anzeigt, sondern nur einen komplett schwarzen Hintergrund und eine UI-Steueru). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt (leerer schwarzer Bildschirm). Die UI-Elemente wirken isoliert, und es findet keine Darstellung der astronomischen Daten statt. Aufgrund des Fehlens jeglichen Inhalts ist das Ziel der Anwendung nicht erfüllt. Behebe genau das.
-Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js.)
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas in einer 3D-Umgebung, dargestellt in einem nahezu vollständig schwarzen Bildschirmbereich, mit kleinen UI-Elementen am oberen und). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz, wodurch kein astronomischer Inhalt oder ein 'Himmelsdom' erkennbar ist. Es sind keine Sterne oder astronomischen Strukturen sichtbar, die bewertet werden könnten. Die UI ist zwar vorhanden, aber der Hauptinhalt ist nicht geladen oder nicht sichtb Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
