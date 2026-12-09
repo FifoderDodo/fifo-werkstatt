@@ -792,3 +792,12 @@ Imports bereinigt (stoppeHighlightAnimation, doppeltes erzeugeSternbilder entfer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 88 (09.12.2026 19:03)
+Vorher verstanden: Einen Politur-Meilenstein vor M32 in PLAN.md einfügen und umsetzen – toten Code (animiereKamera) entfernen, Vergleichsmodus visuell verbessern (doppelte Fokus-Rahmen, beide Sternbild-Zentren im Sichtfeld), Kamera-Animation für Vergleichsmodus verfeinern, Top-Bar Glass-Effekte finalisieren.
+
+Politur-Meilenstein in PLAN.md eingefügt, animiereKamera entfernt, Vergleichsmodus zeigt nun zwei Fokus-Rahmen und positioniert Kamera so dass beide Sternbilder vollständig sichtbar sind, Top-Bar Glass-Styles bereinigt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Interface ist extrem reduziert und nutzt die verfügbare Bildschirmfläche sehr ineffizient, was zu einem stark unausgeglichenen Layout führt. Der zentrale Bereich ist fast vollständig leer, die Sternbilder sind sehr klein und wirken im großen dunklen Raum verloren. Die Menüelemente sind in den Ec Behebe genau das.
+```
