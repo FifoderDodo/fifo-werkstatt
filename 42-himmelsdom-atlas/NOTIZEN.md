@@ -426,3 +426,12 @@ Vier neue Hauptversions-Meilensteine (M26–M29) in PLAN.md ergänzt und M26 umg
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das UI ist sehr dominant und überlagert große Teile des Sichtfeldes. Die Schriftart im Seitenmenü ist teilweise zu klein oder wirkt überladen. Die grafischen Symbole für die Sternbilder (linienbasierte Formen) sind teils sehr dünn und im Kontrast zu den helleren UI-Elementen schwerer zu erfassen. Di Behebe genau das.
 ```
+
+## Teil 48 (09.12.2026 03:46, von Fifos KI)
+Vorher verstanden: Dieser Schritt trägt die nächsten großen Meilensteine (M26–M29) in PLAN.md ein und setzt M26 um, indem die Sternbild-Linien für bessere Lesbarkeit auf Opazität 0.36 erhöht, der doppelte Inline-Stil vom unteren Hinweis entfernt und das Katalog-Panel etwas kompakter gestaltet wird; schiefgehen könnte dabei, dass ein zu schmales Panel die Kopfzeilen-Knöpfe überlappt oder zu helle Linien den Nachthimm
+
+In PLAN.md wurden die vier neuen Meilensteine M26–M29 für Version 29 eingetragen und M26 abgeschlossen: Sternbild-Linien sind mit Opazität 0.36 klarer erkennbar, das Katalog-Panel und der untere Hinweis wirken schlanker und lassen dem Sternenhimmel mehr Raum. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
