@@ -756,3 +756,12 @@ Fehlenden Import für highlightSternbilderIn3D in index.html hinzugefügt, UI-Ty
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 84 (09.12.2026 17:42)
+Vorher verstanden: Dieser Schritt finalisiert die Shader-Uniforms für Stern-Sichtbarkeit (Kern 1.15, Halo-Weichheit 0.35, Kontrast 2.0) und dämpft den Bloom auf 0.45 für schärfere Punkte; parallel werden UI-Schriften minimal vergrößert und kontrastreicher (Top-Bar, Zeitanzeige, Hinweis), Tooltip-Hintergrund dunkler, Fokus-Rahmen Basis-Opazität auf 0.35 vereinheitlicht. Risiko: Zu starke Bloom-Änderung lässt Sterne f
+
+Shader-Uniforms in index.html auf Zielwerte gesetzt (justiereClusterHalo 0.35/2.0, konfiguriereBloomUniforms 0.62/1.15, aktiviereBloomPipeline 0.62/0.45), UI-Typografie in CSS/HTML vergrößert (Top-Bar 0.7rem, Zeitanzeige 0.8rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler (rgba(2,4,12,0.99)→rgba(1,2,8,1)), Fokus-Rahmen Basis-Opazität 0.35 bestätigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
