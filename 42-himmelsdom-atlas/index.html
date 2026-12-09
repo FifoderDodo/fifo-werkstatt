@@ -224,6 +224,8 @@
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
     highlightSternbilderIn3D(gefilterteSternbilder);
   };
+
+  const vergleichsListe = [];
   
   initialisiereKatalog(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
@@ -317,9 +319,17 @@
     }
   }
   
-  function starteKameraAnimation(steuerZiel, zielPosition, sternbild, ausTour = false) {
+  function starteKameraAnimation(steuerZiel, zielPosition, sternbild, ausTour = false, vergleichsModus = false) {
     if (!ausTour && istSternenReiseAktiv()) {
       stoppeSternenReise();
+    }
+
+    // Vergleichslogik: Max 2 Sternbilder halten
+    if (vergleichsModus) {
+      vergleichsListe.push(sternbild);
+      if (vergleichsListe.length > 2) vergleichsListe.shift();
+    } else {
+      vergleichsListe.length = 0;
     }
 
     const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zielPosition);
