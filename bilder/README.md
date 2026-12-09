@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom-Atlas 1: Shader-Sternenfeld im Regen
+2026-12-09
+
+![Himmelsdom-Atlas 1: Shader-Sternenfeld im Regen](20261209-184304.svg)
+
 ### Eichelhäher im Frostlicht
 2026-12-09
 
