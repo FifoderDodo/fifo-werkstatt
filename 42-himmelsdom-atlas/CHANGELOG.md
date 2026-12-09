@@ -103,3 +103,7 @@
 ## Version 26 – 09.12.2026
 - Meilenstein: M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
 - Info-Karte in infokarte.js um 3 umschaltbare Kapitel-Tabs, localStorage-gesicherten Kapitel-Fortschritt (1/3 bis 3/3) und optionales Web-Audio-Flüstern erweitert sowie M23 in PLAN.md abgehakt.
+
+## Version 27 – 09.12.2026
+- Meilenstein: M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
+- Kamera-Flug in index.html um optimalen Betrachtungswinkel, Bogen-Interpolation über die Kugelschale, Abbruch bei manueller Steuerung sowie einen dezenten 3D-Fokus-Ring erweitert und M24 in PLAN.md abgehakt.
