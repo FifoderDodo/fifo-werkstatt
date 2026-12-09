@@ -938,3 +938,12 @@ Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Katalog-Seite
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 104 (10.12.2026 00:30, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde schärft die Sternpunkte gegen unscharfe Lichtflecken, entzerrt und verschlankt das HUD zugunsten des Nachthimmels und entfernt toten/doppelten Code in `index.html` und `himmel.js`; schiefgehen könnte dabei, dass Sterne durch zu starken Bloom-Cutoff zu dunkel werden oder HUD-Abstände auf kleinen Fenstern klemmen, was im Browser-Test geprüft wurde.
+
+Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Stern-Radius auf `0.14`, Shader-Kern auf `pow(d, 36.0)`, Cluster-Stärke auf `0.055` und Bloom auf `0.68/0.42` geschärft, Kompass-Abstand (`top: 2.85rem`), `.hud-glas`, Katalogbreite (`184px`) und Reise-Knopf dezenter gestaltet sowie doppelten/toten Code (`findeSternbildZuStern`-Parameter, `stoppeHighlightAnimation`-Export, doppelte
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
