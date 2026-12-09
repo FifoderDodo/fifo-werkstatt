@@ -71,3 +71,12 @@ Die ungenutzte Variable `groesse` wurde aus der index.html entfernt. Der Plan is
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 9 (09.12.2026 02:04, von Fifos KI)
+Vorher verstanden: Die Sterne sollen von groben Kugeln zu feinen, leuchtenden Lichtkernen mit weichem Halo-Schein veredelt werden, ergänzt durch ein 3D-Hintergrund-Sternenfeld, korrigierte Kamerarahmung vor steuerung() und eine aufgeräumte Glas-UI; schiefgehen könnte, dass Halos beim Einblenden nicht mitfaden oder zu stark überstrahlen.
+
+Sterne haben jetzt feine leuchtende Kerne mit additiven Farb-Halos, ein 3D-Hintergrund-Sternenfeld sorgt für Tiefenwirkung, die Kamera wird sauber vor steuerung() ausgerichtet und die UI-Elemente sind als dezente Glas-Karten gestaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
