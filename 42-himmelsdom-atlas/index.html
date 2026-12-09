@@ -118,12 +118,12 @@
   const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Reinhard-Tone-Mapping, Exposure erhöht für sichtbare Sterne (Fix)
+  // Klarer Nachthimmel: Optimiertes Tone-Mapping für scharfe Stern-Kontraste
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.15;
   
-  // Kamera weiter zurück für vollen Kuppel-Überblick (Politur)
-  kamera.position.set(0, 0, 160);
+  // Kamera für vollen Kuppel-Überblick
+  kamera.position.set(0, 0, 150);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
@@ -139,12 +139,11 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  // Fix: Bloom-Schwelle deutlich niedriger, damit Sterne durchkommen
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.35 });
+  // Schärfere Sterne durch höhere Bloom-Schwelle und subtilere Halo-Werte
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 1.0 });
   aktiviereSpektralFarben(true);
-  justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.15 });
-  // Fix: Post-Processing Bloom-Schwelle niedriger für sichtbare Sterne
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.35, staerke: 0.75, radius: 0.65 });
+  justiereClusterHalo({ weichheit: 0.45, kernKontrast: 1.8 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.55, radius: 0.35 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
