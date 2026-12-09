@@ -22,8 +22,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M24 abgeschlossen: Die Kameraposition gleitet nun auf einem sanften Bogen in einen optimalen Betrachtungswinkel und Abstand zum Sternbild-Zentrum, eingerahmt von einem dezenten 3D-Fokus-Ring.
-- Beim nächsten Meilenstein (M25) die Sternschnuppen-Spuren in ein eigenes kleines Modul oder sauber in den Animations-Loop integrieren und darauf achten, dass sie dezent bleiben und den klaren Nachthimmel nicht überstrahlen.
+- M25 abgeschlossen: Gelegentliche, über Großkreis-Bögen der Kuppel verglühende Sternschnuppen-Spuren und ein sanfter Zenit-Glanz ergänzen den Nachthimmel unaufdringlich.
+- Da nun alle Meilensteine bis M25 erreicht sind, beim nächsten Schritt den gesamten Himmelsdom-Atlas auf Feinschliff und ruhige Immersion prüfen.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
@@ -39,4 +39,4 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Toten Nebel-/CSS-Code entfernt, Stern-Shader & Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung verfeinert, Katalog-Persistenz-Anzeige & HUD-Stil harmonisiert.
 - [x] M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
 - [x] M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
-- [ ] M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
+- [x] M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
