@@ -135,3 +135,7 @@
 ## Version 34 – 09.12.2026
 - Meilenstein: M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
 - Meilensteine M30-M33 in PLAN.md dokumentiert und M30 umgesetzt: Sternbild-Linien-Opazität erhöht, Leitsterne im Shader akzentuiert und LOD-Minimalopazität angepasst.
+
+## Version 35 – 09.12.2026
+- Meilenstein: Politur: Harmonisiertes HUD-Design mit Glas-Effekten und Vorbereitung der Schnell-Navigationsleiste (Zenit/Pol).
+- Ich habe das UI-Design durch verbesserte Glassmorphism-Effekte und Hover-Animationen harmonisiert sowie eine neue Navigationsleiste (Schnell-Nav) oben links für den schnellen Zugriff auf Zenit und Pol hinzugefügt. Den Fehler gleich repariert.
