@@ -80,3 +80,12 @@ Sterne haben jetzt feine leuchtende Kerne mit additiven Farb-Halos, ein 3D-Hinte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 10 (09.12.2026 02:24, von Fifos KI)
+Vorher verstanden: Dieser Schritt korrigiert die 3D-Sternpositionen und Verbindungslinien von Orion astronomisch und verkleinert die Sternkerne samt radialer Leucht-Textur zu feinen, natürlichen Lichtpunkten. Dabei könnte die Sanduhr-Form durch falsche Indizes verzerrt werden oder das Mouseover auf zu kleinen Sternkernen erschwert werden.
+
+Orion hat jetzt seine charakteristische Sanduhr-Anordnung (inklusive geschlossener Kastenform beim Großen Wagen) und deutlich feinere, natürlich wirkende Lichtpunkte mit zartem Lichtschein; alle Punkte im Plan sind erledigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
