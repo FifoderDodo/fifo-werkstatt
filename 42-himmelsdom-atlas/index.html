@@ -268,10 +268,13 @@
         }
       }
     }
-    const richtung = weltZentrum.lengthSq() > 0.001
-      ? weltZentrum.clone().normalize()
-      : new THREE.Vector3(0, 0, 1);
-    const optimalerAbstand = Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
+    // Fokus auf Pol/Zenit erzwingt festen, sicheren Abstand
+    const istPolOderZenit = basisZentrum.lengthSq() < 0.1 || Math.abs(basisZentrum.y) > 30;
+    const richtung = istPolOderZenit 
+      ? new THREE.Vector3(0, 1, 0) 
+      : (weltZentrum.lengthSq() > 0.001 ? weltZentrum.clone().normalize() : new THREE.Vector3(0, 0, 1));
+      
+    const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
     const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
     const rahmenRadius = Math.max(3.2, Math.min(14, maxRadius * 1.18));
     return { weltZentrum, kameraEnde, rahmenRadius };
@@ -388,15 +391,13 @@
   window.addEventListener('click', aufKlick);
   window.addEventListener('mousemove', aufMausBewegung);
 
-  // Politur: Schnell-Fokus Logik (M31)
+  // M31: Schnell-Fokus Logik
   document.getElementById('polFokus').addEventListener('click', () => {
-    // Fokus auf die Himmelsachse (Norden)
-    starteKameraAnimation(ziel, new THREE.Vector3(0, 15, 0), { name: "Himmels-Nordpol", farbe: 0xffcc66 });
+    starteKameraAnimation(ziel, new THREE.Vector3(0, 40, 0), { name: "Himmels-Nordpol", farbe: 0xffcc66, indices: [] });
   });
   
   document.getElementById('zenitFokus').addEventListener('click', () => {
-    // Fokus direkt nach oben (Zenit)
-    starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff });
+    starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff, indices: [] });
   });
 
   los(() => {
