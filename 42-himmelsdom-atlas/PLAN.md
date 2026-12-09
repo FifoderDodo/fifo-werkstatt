@@ -38,6 +38,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Top-Bar & Kompass entzerrt, ZEIT-Label lesbar gemacht, doppelten setzeSternMeshRef-Aufruf, ungenutzte Imports (gibSternMesh, erfasseSternbilderGruppe) & No-Op-Listener in index.html entfernt, Kamera-Vergleichs-Check korrigiert.
 - [x] Politur: Toten Code (erfasseSternbilderGruppe) und doppelte Radius-Berechnung entfernt, Shader-Uniforms gebündelt, Stern-Brillanz (Bloom 0.62/0.95, Kern-Exponent 22) und Sternbild-Linien (Opazität 0.44) verfeinert.
 - [x] Politur: Katalog-Seitenleiste verschlankt (192px, weicher Ausblend-Verlauf), Stern-Kern & Cluster-Halo gegen Verwaschenheit geschärft (Bloom 0.56/0.55, Halo 0.75/2.4), toten Code in himmel.js entfernt.
+- [x] Politur: Präzisere Sternpunkte (Radius 0.14, Kern-Exponent 36, Bloom 0.68/0.42), luftigeres HUD (Kompass-Abstand, kompaktere Overlays) und toten/doppelten Code in index.html & himmel.js bereinigen.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
