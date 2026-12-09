@@ -774,3 +774,12 @@ Ich habe `vergleichsListe` in der `index.html` verankert und die `starteKameraAn
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 86 (09.12.2026 18:35)
+Vorher verstanden: Ich implementiere den Sternbild-Vergleichsmodus (M32), indem ich die bestehende `vergleichsListe` nutze, um beide ausgewählten Sternbilder simultan im 3D-Raum hervorzuheben (via `highlightSternbilderIn3D`), einen UI-Indikator für den Vergleichsmodus einblende und die Kamera so positioniere, dass beide Sternbilder sichtbar sind. Risiko: Kamera-Positionierung bei weit auseinanderliegenden Sternbilde
+
+Vergleichsmodus-Logik in index.html ergänzt: Highlighting beider Sternbilder via `himmelsdomHighlightFilter`, UI-Indikator in der Top-Bar, Kamera-Framing für beide Sternbilder, Escape/Click zum Beenden. Politur-Meilenstein in PLAN.md eingefügt vor M32. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
