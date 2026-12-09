@@ -147,3 +147,7 @@
 ## Version 37 – 09.12.2026
 - Meilenstein: Politur: Kamera-Distanz 160 für vollen Kuppel-Überblick, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65 für präzise Sterne, Top-Bar minimal, Hinweis-Toast bedarfsweise, toter Code (_hintTimer doppelt, ungenutzte Imports) entfernt.
 - Kamera auf 160 Distanz, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65, Top-Bar noch kompakter, Hinweis-Toast nur bei Bedarf, doppelte _hintTimer-Zeile und ungenutzte Imports bereinigt, PLAN.md um Politur-Meilenstein ergänzt.
+
+## Version 38 – 09.12.2026
+- Meilenstein: M31: Zenit- & Pol-Schnellfokus – Automatische Kameraausrichtung auf Polarstern (Nordpol) und Zenit per Schnellauswahl.
+- Ich habe die Schnell-Fokus-Logik in index.html ergänzt und die `berechneFokusDaten`-Funktion für den Pol und Zenit mit expliziten Ziel-Vektoren robust gemacht. Zusätzlich wurde eine kleine Politur für den UI-Abstand der Buttons vorgenommen.
