@@ -653,3 +653,12 @@ M31 (Zenit- & Pol-Schnellfokus) in PLAN.md ergänzt und abgehakt, Schnell-Button
 Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle 3D-Sternkarte mit sichtbaren Sternbildern als Liniennetz und einem Seitenmenü mit Objektlisten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '').)
 ```
+
+## Teil 73 (09.12.2026 15:16)
+Vorher verstanden: Politur-Runde vor M31: Kamera weiter zurück für vollen Kuppel-Überblick, Tone-Mapping/Exposure für klare Sterne statt Grauschleier, Bloom-Schwelle schärfer für präzise Punkte, UI-Schatten/Transparenz harmonisieren, toten Code (doppelte _hintTimer-Def, ungenutzte Imports) entfernen – alles messbar am Screenshot.
+
+Kamera auf 160 Distanz, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65, Top-Bar noch kompakter, Hinweis-Toast nur bei Bedarf, doppelte _hintTimer-Zeile und ungenutzte Imports bereinigt, PLAN.md um Politur-Meilenstein ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
