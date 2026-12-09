@@ -662,3 +662,12 @@ Kamera auf 160 Distanz, Exposure 1.15, Bloom-Schwelle 0.68/Stärke 0.65, Top-Bar
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 74 (09.12.2026 15:36)
+Vorher verstanden: Dieser Schritt implementiert die automatische Kamera-Ausrichtung auf den Himmels-Nordpol und den Zenit durch neue Ziel-Vektoren in der Kamera-Animationslogik. Dabei muss sichergestellt werden, dass die Kamera bei diesen speziellen Ausrichtungen nicht in einen "Gimbal-Lock" oder undefinierten Zustand gerät, indem ich die Ausrichtung sauber via lookAt erzwinge.
+
+Ich habe die Schnell-Fokus-Logik in index.html ergänzt und die `berechneFokusDaten`-Funktion für den Pol und Zenit mit expliziten Ziel-Vektoren robust gemacht. Zusätzlich wurde eine kleine Politur für den UI-Abstand der Buttons vorgenommen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
