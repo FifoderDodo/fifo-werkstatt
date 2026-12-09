@@ -738,3 +738,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M32; index.html bereinigt (ungenut
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 82 (09.12.2026 17:22)
+Vorher verstanden: Politur-Meilenstein vor M32 in PLAN.md einfügen und visuelle Verbesserungen umsetzen: Sterne besser sichtbar machen (Größe, Kontrast, Halo), UI lesbarer gestalten (Typografie, Hierarchie, Kontraste), Bloom/Shader-Werte feinjustieren für präzise aber leuchtende Sterne – alles messbar am Bildschirm, nicht nur heller sondern schöner.
+
+In PLAN.md Politur-Meilenstein vor M32 eingefügt; in index.html Shader-Uniforms für Stern-Sichtbarkeit optimiert (Größe, Kern, Halo, Bloom), UI-Typografie und Kontraste gestärkt, Top-Bar etwas prominenter, Hinweis-Toast besser lesbar, Fokus-Rahmen sichtbarer.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
