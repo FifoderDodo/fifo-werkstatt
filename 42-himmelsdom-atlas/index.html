@@ -9,9 +9,13 @@
 <body>
   <div id="hint">Klick auf einen Stern → Kamera gleitet zum Sternbild-Zentrum</div>
   <div id="tooltip" style="position:fixed; pointer-events:none; background:linear-gradient(180deg, rgba(14,21,44,0.85), rgba(8,12,28,0.92)); border:1px solid rgba(140,185,255,0.22); box-shadow:0 6px 18px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06); color:#eef3ff; padding:6px 10px; border-radius:7px; font:11px system-ui; display:none; z-index:100; backdrop-filter:blur(8px);"></div>
-  <div id="zeitKontrolle" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; background:linear-gradient(180deg, rgba(14,21,44,0.78), rgba(8,12,28,0.85)); padding:6px 10px; border-radius:10px; border:1px solid rgba(140,185,255,0.18); box-shadow:0 6px 18px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06); backdrop-filter:blur(8px);">
-    <label style="color:#a8c2eb; font:0.62rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase; display:block; margin-bottom:4px;">Zeit-Reise</label>
-    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:110px; accent-color:#88bbee; cursor:pointer; display:block;">
+  <div id="zeitKontrolle" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; background:linear-gradient(180deg, rgba(14,21,44,0.78), rgba(8,12,28,0.85)); padding:8px 12px; border-radius:10px; border:1px solid rgba(140,185,255,0.18); box-shadow:0 6px 18px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06); backdrop-filter:blur(8px); display:flex; flex-direction:column; gap:4px; min-width:145px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="color:#a8c2eb; font:0.62rem/1.1 sans-serif; letter-spacing:0.05em; text-transform:uppercase;">Zeit-Reise</span>
+      <button id="jetztKnopf" style="background:rgba(136,187,238,0.15); border:1px solid rgba(140,185,255,0.3); color:#88bbee; font:0.6rem sans-serif; padding:1px 6px; border-radius:4px; cursor:pointer; transition:all 0.2s;">Jetzt</button>
+    </div>
+    <div id="zeitAnzeige" style="color:#eef3ff; font:0.68rem/1.2 system-ui, sans-serif; font-weight:500; text-align:center; padding:1px 0;">21. Mär · Frühling (00:00)</div>
+    <input type="range" id="zeitSlider" min="0" max="6.28" step="0.01" value="0" style="width:100%; accent-color:#88bbee; cursor:pointer; display:block; margin:0;">
   </div>
 <script type="module">
   import { buehne, steuerung } from "./buehne.js";
@@ -93,11 +97,48 @@
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
   const zeitSlider = document.getElementById('zeitSlider');
-  zeitSlider.addEventListener('input', (e) => {
-    const winkel = parseFloat(e.target.value);
+  const zeitAnzeige = document.getElementById('zeitAnzeige');
+  const jetztKnopf = document.getElementById('jetztKnopf');
+
+  const MONATE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+  const MONAT_TAGE = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  function formatierteZeit(winkel) {
+    const anteil = (winkel % (2 * Math.PI)) / (2 * Math.PI);
+    let tagDesJahres = Math.floor(anteil * 365) + 80;
+    if (tagDesJahres >= 365) tagDesJahres -= 365;
+
+    let mIdx = 0, t = tagDesJahres;
+    while (mIdx < 12 && t >= MONAT_TAGE[mIdx]) {
+      t -= MONAT_TAGE[mIdx];
+      mIdx++;
+    }
+    const tag = t + 1;
+    const monat = MONATE[mIdx % 12];
+
+    let jahreszeit = "Frühling";
+    if (tagDesJahres >= 172 && tagDesJahres < 264) jahreszeit = "Sommer";
+    else if (tagDesJahres >= 264 && tagDesJahres < 355) jahreszeit = "Herbst";
+    else if (tagDesJahres >= 355 || tagDesJahres < 80) jahreszeit = "Winter";
+
+    const std = String(Math.floor(anteil * 24)).padStart(2, '0');
+    return `${tag}. ${monat} · ${jahreszeit} (${std}:00)`;
+  }
+
+  function aktualisiereZeit(winkel) {
     rotiereHimmel(sternbilderGruppe, winkel);
     rotiereHimmel(sternMesh, winkel);
     rotiereHimmel(himmelsRinge, winkel);
+    if (zeitAnzeige) zeitAnzeige.textContent = formatierteZeit(winkel);
+  }
+
+  zeitSlider.addEventListener('input', (e) => {
+    aktualisiereZeit(parseFloat(e.target.value));
+  });
+
+  jetztKnopf.addEventListener('click', () => {
+    zeitSlider.value = 0;
+    aktualisiereZeit(0);
   });
 
   // SternMesh-Referenz für 3D-Highlighting übergeben
