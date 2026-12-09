@@ -75,6 +75,7 @@
     initialisiereHimmel, 
     erzeugeSternenfeld, 
     gibSternPositionen, 
+    gibSternMesh,
     erzeugeSternbilder,
     rotiereHimmel,
     findeSternbildZuStern,
@@ -123,25 +124,18 @@
   const { szene, kamera, renderer, los } = buehne(0x0a1630);
   const ziel = steuerung(kamera, renderer);
   
-  // Politur: Renderer – Einfache Einstellungen zur Sicherstellung der Sichtbarkeit
-  renderer.toneMapping = THREE.NoToneMapping;
-  kamera.far = 2000;
-  kamera.updateProjectionMatrix();
-  
-  // Kamera auf weiten Wert gesetzt
-  kamera.position.set(0, 50, 150);
+  // Politur: Renderer-Setup für optimale Sichtbarkeit der Sterne
+  renderer.toneMapping = THREE.ReinhardToneMapping;
+  renderer.toneMappingExposure = 1.5;
+  kamera.far = 3000;
+  kamera.position.set(0, 20, 100);
   kamera.lookAt(0, 0, 0);
   
   initialisiereHimmel(szene);
   
-  // Erzeuge sichtbare Sterne als einfache Punkte
-  const geometry = new THREE.BufferGeometry();
-  const positions = new Float32Array(5000 * 3);
-  for (let i = 0; i < 5000 * 3; i++) positions[i] = (Math.random() - 0.5) * 500;
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const material = new THREE.PointsMaterial({ color: 0xffffff, size: 2.0 });
-  const sternMesh = new THREE.Points(geometry, material);
-  szene.add(sternMesh);
+  // Erzeuge Sternenfeld über Modul (InstancedMesh mit Shader für Funkel/Cluster)
+  erzeugeSternenfeld(szene, 5000);
+  const sternMesh = gibSternMesh();
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const sternPositionen = gibSternPositionen();
@@ -152,10 +146,14 @@
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
   
-  // Bloom – Werte für präzises Leuchten bei dunklem Himmel
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.2 });
+  // Bloom – Werte für präzises Leuchten bei dunklem Himmel (aus Politur finalisiert)
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 0.85 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
+  
+  // Atmosphäre-Shader auf das korrekte Stern-Mesh anwenden
+  aktiviereSternFunkeln(sternMesh);
+  verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
