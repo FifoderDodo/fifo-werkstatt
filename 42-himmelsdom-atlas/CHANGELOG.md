@@ -183,3 +183,7 @@
 ## Version 46 – 10.12.2026
 - Meilenstein: Politur: Katalog-Seitenleiste verschlankt (192px, weicher Ausblend-Verlauf), Stern-Kern & Cluster-Halo gegen Verwaschenheit geschärft (Bloom 0.56/0.55, Halo 0.75/2.4), toten Code in himmel.js entfernt.
 - Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Katalog-Seitenleiste in `index.html` und `katalogUI.js` auf 192px verschlankt und mit weichem Ausblend-Verlauf versehen, Stern-Kern und Cluster-Halo in `atmosphaere.js` und `index.html` geschärft (Bloom 0.56/0.55, Halo 0.75/2.4) sowie ungenutzten Code (`_sternMesh`, `gibSternMesh`, `_sternbildZuSternRef`) aus `himmel.js` entfernt.
+
+## Version 47 – 10.12.2026
+- Meilenstein: Politur: Präzisere Sternpunkte (Radius 0.14, Kern-Exponent 36, Bloom 0.68/0.42), luftigeres HUD (Kompass-Abstand, kompaktere Overlays) und toten/doppelten Code in index.html & himmel.js bereinigen.
+- Politur-Meilenstein vor M32 in `PLAN.md` eingetragen und abgehakt, Stern-Radius auf `0.14`, Shader-Kern auf `pow(d, 36.0)`, Cluster-Stärke auf `0.055` und Bloom auf `0.68/0.42` geschärft, Kompass-Abstand (`top: 2.85rem`), `.hud-glas`, Katalogbreite (`184px`) und Reise-Knopf dezenter gestaltet sowie doppelten/toten Code (`findeSternbildZuStern`-Parameter, `stoppeHighlightAnimation`-Export, doppelte
