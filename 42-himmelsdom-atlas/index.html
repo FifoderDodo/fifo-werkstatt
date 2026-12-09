@@ -118,9 +118,9 @@
   const { szene, kamera, renderer, los } = buehne(0x050a14);
   const ziel = steuerung(kamera, renderer);
   
-  // Klarer Nachthimmel: Reinhard-Tone-Mapping, Exposure reduziert für kontrastreiche Sterne (Politur)
+  // Klarer Nachthimmel: Reinhard-Tone-Mapping, Exposure erhöht für sichtbare Sterne (Fix)
   renderer.toneMapping = THREE.ReinhardToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.35;
   
   // Kamera weiter zurück für vollen Kuppel-Überblick (Politur)
   kamera.position.set(0, 0, 160);
@@ -139,11 +139,12 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 1.25 });
+  // Fix: Bloom-Schwelle deutlich niedriger, damit Sterne durchkommen
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.35 });
   aktiviereSpektralFarben(true);
   justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.15 });
-  // Politur: Bloom-Schwelle höher, Stärke niedriger für präzise Sterne ohne Klumpen
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.68, staerke: 0.65, radius: 0.55 });
+  // Fix: Post-Processing Bloom-Schwelle niedriger für sichtbare Sterne
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.35, staerke: 0.75, radius: 0.65 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -367,7 +368,9 @@
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
     if (fokusRahmen.visible && !animiereKamera) {
-      fokusMat.opacity = 0.24 + 0.1 * Math.sin(jetzt * 2.2);
+      // Vergleichs-Highlights: sanfter Puls bei zwei Sternbildern
+      const basisOpazitaet = vergleichsListe.length === 2 ? 0.32 : 0.24;
+      fokusMat.opacity = basisOpazitaet + 0.08 * Math.sin(jetzt * 2.2);
     }
     if (!animiereKamera) return;
     
