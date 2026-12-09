@@ -13,12 +13,23 @@ export function getSternbild(name) {
         { name: "Alnitak", x: -0.85, y: -0.45, z: 0.4, mag: 1.8, farbe: 0x99ccff }, // Gürtel links
         { name: "Saiph", x: -1.7, y: -3.4, z: -0.8, mag: 2.1, farbe: 0x88bbff },    // linker Fuß
         { name: "Meissa", x: -0.15, y: 4.1, z: 0.3, mag: 3.3, farbe: 0xbbd4ff },    // Kopf
+        { name: "Orionnebel (M42)", x: 0.05, y: -1.05, z: 0.2, mag: 3.8, farbe: 0xe899ff, nebel: true }, // Schwert Mitte
+        { name: "Hatysa", x: 0.12, y: -1.8, z: 0.3, mag: 2.8, farbe: 0x99ccff },     // Schwertspitze
+        { name: "π¹ Orionis", x: 3.25, y: 2.65, z: 0.45, mag: 4.6, farbe: 0xc8dcff }, // Bogen oben
+        { name: "Tabit (π³ Ori)", x: 3.6, y: 1.55, z: 0.15, mag: 3.2, farbe: 0xfff0cc }, // Bogen Mitte
+        { name: "π⁴ Orionis", x: 3.5, y: 0.45, z: -0.15, mag: 3.7, farbe: 0xaaccff }, // Bogen unten
+        { name: "π⁵ Orionis", x: 3.05, y: -0.6, z: -0.35, mag: 3.7, farbe: 0x99bbff }, // Bogen Ende
+        { name: "χ¹ Orionis", x: -2.35, y: 4.65, z: -0.45, mag: 4.4, farbe: 0xffe4b5 }, // Keule Spitze
+        { name: "ξ Orionis", x: -1.85, y: 3.65, z: -0.7, mag: 4.2, farbe: 0xaaccff },  // Keule Griff
       ],
       verbindungen: [
         [5, 4], [4, 3],                   // Gürtel (Alnitak - Alnilam - Mintaka)
         [0, 5], [2, 3], [0, 2],           // Schultern & Oberkörper
         [7, 0], [7, 2],                   // Kopf zu Schultern
         [5, 6], [3, 1], [6, 1],           // Beine & Füße
+        [4, 8], [8, 9],                   // Schwert des Orion
+        [2, 11], [10, 11], [11, 12], [12, 13], // Bogen / Schild
+        [0, 15], [15, 14],                // Erhobene Keule
       ]
     },
     grosserwagen: {
