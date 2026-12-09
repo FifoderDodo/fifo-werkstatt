@@ -126,7 +126,7 @@
   initialisiereHimmel(szene);
   const sternMesh = erzeugeSternenfeld(szene, 2500);
   aktiviereSternFunkeln(sternMesh);
-  konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.85 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.42 });
   const dezenterNebel = erzeugeDezentenNebel(szene);
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const sternPositionen = gibSternPositionen();
@@ -136,8 +136,8 @@
     erzeugeSternbilder(szene, STERNBILDER);
   });
   verfeinereClusterLeuchten(sternbilderGruppe, sternMesh, STERNBILDER, sternPositionen);
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.85, leuchtStaerke: 1.6 });
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.55, radius: 0.6 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 1.35 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.62, staerke: 0.52, radius: 0.55 });
   
   const himmelsRinge = erzeugeHimmelsRinge(szene);
 
@@ -223,6 +223,9 @@
     const zentrum = berechneSternbildZentrum(sternbild);
     starteKameraAnimation(ziel, zentrum, sternbild);
   });
+  
+  // Politur: Unbenutzte Variable _hintTimer nur einmal definieren
+  window._hintTimer = null;
 
   initialisiereSternenReise(STERNBILDER, (sternbild) => {
     const zentrum = berechneSternbildZentrum(sternbild);
@@ -389,9 +392,8 @@
   });
   
   document.getElementById('zenitFokus').addEventListener('click', () => {
-    // Fokus direkt nach oben
+    // Fokus direkt nach oben (Zenit)
     starteKameraAnimation(ziel, new THREE.Vector3(0, 0, 0), { name: "Zenit", farbe: 0x88ccff });
-    kamera.position.set(0, 70, 1); // Subtiler Offset für LookAt
   });
 
   los(() => {
