@@ -372,3 +372,12 @@ Neue Datei infokarte.js für erweiterte Kapitel-Geschichten mit Audio-Hinweisen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 42 (09.12.2026 02:10, von Fifos KI)
+Vorher verstanden: Ich trage 4 neue, messbare Meilensteine für Version 24 in PLAN.md ein und setze den ersten (M22: Himmels-Äquator, 23,4°-Ekliptik mit 30°-Markierungen und Meridian samt HUD-Schalter) um; schiefgehen könnte dabei, dass der HUD-Schalter Klicks an das 3D-Raycasting durchlässt oder die Ringe die Sterne überstrahlen, weshalb sie halbtransparent außerhalb der Sternkugel liegen und stopPropagation nutzen.
+
+In PLAN.md vier neue Meilensteine (M22–M25) für Version 24 eingetragen und M22 in himmelsKompass.js sowie index.html umgesetzt (Himmelsäquator, 23,44°-Ekliptik, Meridian, Zeit-Reise-Drehung und Gradnetz-Schalter unter dem Kompass). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
