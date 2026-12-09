@@ -471,3 +471,12 @@ Bloom-Parameter in index.html drastisch reduziert (Schwelle 1.2, Stärke 0.25, R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 53 (09.12.2026 08:29)
+Vorher verstanden: Dieser Schritt ergänzt die Katalog-UI um eine Sektoren-Filterung, bei der durch die Auswahl eines Himmelsbereichs (z.B. Nord-Krone) gezielt nur die darin liegenden Sternbilder in der 3D-Ansicht hervorgehoben werden. Risiken sind logische Diskrepanzen zwischen den Sektor-IDs in `katalogDaten.js` und der Gruppierungslogik in `regionenWachstum.js`, die die visuelle Filterung instabil machen könnten.
+
+Habe die Filterlogik in `katalogUI.js` um die Sektoren-Kategorisierung erweitert und `window.himmelsdomHighlightFilter` als Brücke für die 3D-Hervorhebung integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
