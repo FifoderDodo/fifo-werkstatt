@@ -53,3 +53,12 @@ Ich habe die Funktionen `erzeugeSternschnuppe` und `updateSternschnuppen` implem
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (09.12.2026 03:23, von Fifos KI)
+Vorher verstanden: Die Sterne werden durch eine prozedurale runde Leucht-Textur und zwei Größenschichten statt grober Quadrate dargestellt, während die Kamera ins Zentrum des Himmelsdoms rückt und Sternbilder sowie tangentiale Sternschnuppen klar sichtbar werden; schiefgehen könnte dabei, dass Textur oder Tangentialbewegung bei falscher Skalierung unsichtbar bleiben.
+
+Ich habe eine weiche, runde Stern-Textur per Canvas erzeugt, das ungenutzte size-Attribut entfernt, die Kamera ins Zentrum des Himmelsdoms gesetzt, vier Sternbilder sauber auf der sichtbaren Hemisphäre platziert und die Sternschnuppen tangential über den Himmel ziehen lassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
