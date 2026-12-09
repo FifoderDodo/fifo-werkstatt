@@ -5,7 +5,6 @@ let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
 let _sternMeshRef = null;
-let _sternPositionenRef = null;
 let _highlightAnimFrame = null;
 let _highlightZeit = 0;
 let _originalFarben = null;
@@ -16,9 +15,8 @@ export function initialisiereHimmel(szene) {
     szene.add(licht);
 }
 
-export function setzeSternMeshRef(mesh, positionen) {
+export function setzeSternMeshRef(mesh) {
   _sternMeshRef = mesh;
-  _sternPositionenRef = positionen;
   
   // Original-Farben speichern für Reset
   if (mesh && mesh.geometry && mesh.geometry.attributes.color) {
@@ -32,7 +30,7 @@ export function setzeSternMeshRef(mesh, positionen) {
 }
 
 function highlightSternbilderIn3D(sternbilder) {
-  if (!_sternMeshRef || !_sternPositionenRef) return;
+  if (!_sternMeshRef || !_sternPositionen) return;
 
   if (!sternbilder || sternbilder.length === 0 || (_sternbilderDaten && sternbilder.length >= _sternbilderDaten.length)) {
     stoppeHighlightAnimation();
@@ -52,14 +50,6 @@ function highlightSternbilderIn3D(sternbilder) {
       highlightIndices.add(b);
     }
   }
-
-  const highlightColor = new THREE.Color(0xffcc66);
-  for (const idx of highlightIndices) {
-    if (idx < _sternMeshRef.count) {
-      colors.setXYZ(idx, highlightColor.r, highlightColor.g, highlightColor.b);
-    }
-  }
-  colors.needsUpdate = true;
 
   starteHighlightAnimation(highlightIndices);
 }
