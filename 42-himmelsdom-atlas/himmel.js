@@ -143,8 +143,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
         
         dummy.position.set(x, y, z);
         
-        // Feine Sternpunkte statt großer Klumpen
-        const skale = 0.30 + Math.random() * 0.65;
+        // Deutlichere Sternpunkte für bessere Sichtbarkeit
+        const skale = 0.8 + Math.random() * 1.2;
         dummy.scale.set(skale, skale, skale);
         
         dummy.updateMatrix();
