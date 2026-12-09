@@ -22,8 +22,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- M21 abgeschlossen: Erweiterte Sternbild-Geschichten mit 3 Kapiteln (Mythos, Astronomie, Guide), interaktiver Tab- & Button-Navigation, synthetisierten Audio-Hinweisen (Web Audio/Speech) und Kapitel-Fortschritts-Tracking in der Info-Karte integriert.
-- Beim nächsten Meilenstein (M22) verbleibende Interaktions-Details verfeinern und die visuelle Harmonie abrunden.
+- M23 abgeschlossen: Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), persistierten Kapitel-Fortschritt und optionales Web-Audio-Flüstern erweitert; alles fügt sich kompakt ins HUD ein.
+- Beim nächsten Meilenstein (M24) die Kamerafahrt so erweitern, dass neben dem Orbit-Ziel auch die Kameraposition sanft in einen optimalen Blickwinkel zum Sternbild gleitet.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
@@ -37,6 +37,6 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 ## Meilensteine Version 24 (nächste Hauptversion)
 - [x] M22: Himmels-Äquator & Ekliptik-Ringe – Feine, halbtransparente Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik mit 30°-Markierungen, Meridian) mit HUD-Schalter, die sich bei Zeit-Reise mitdrehen.
 - [x] Politur: Toten Nebel-/CSS-Code entfernt, Stern-Shader & Milchstraßen-Staubband für schärfere Sterne und mehr Tiefenwirkung verfeinert, Katalog-Persistenz-Anzeige & HUD-Stil harmonisiert.
-- [ ] M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
+- [x] M23: Sternbild-Kapitel & Audio-Flüstern – Info-Karte um 3 umschaltbare Kapitel (Mythos, Astronomie, Beobachtung), Kapitel-Fortschritt und optionalen Web-Audio-Klanghinweis erweitern.
 - [ ] M24: Sanfter Kamera-Flug & Fokus-Rahmen – Beim Auswählen eines Sternbilds gleitet auch die Kameraposition sanft in einen optimalen Betrachtungswinkel zum Sternbild-Zentrum.
 - [ ] M25: Sternschnuppen & Zenit-Glanz – Gelegentliche, dezent verglühende Sternschnuppen-Spuren über der Kuppel für lebendige Nachthimmel-Tiefe.
