@@ -435,3 +435,12 @@ In PLAN.md wurden die vier neuen Meilensteine M26–M29 für Version 29 eingetra
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 49 (09.12.2026 04:00, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde harmonisiert den HUD-Glasstil von Zeit-Reise-Regler und Tooltip, versieht den unteren Katalog-Listenrand mit einem weichen Ausblend-Verlauf und bereinigt doppelte Highlight-Logik sowie ungenutzten Code in himmel.js und katalogUI.js; schiefgehen könnte dabei das Brechen von Klick-Events oder Referenzfehler beim Entfernen alter Variablen.
+
+In katalogUI.js wurde ein weicher Ausblend-Verlauf am unteren Listenrand ergänzt und das CSS unter 300 Zeilen gestrafft, in index.html wurden #zeitKontrolle und #tooltip stilistisch und in der Randausrichtung an das übrige HUD angeglichen, und in himmel.js wurden _sternMesh sowie doppelte Highlight-Schleifen entfernt (SELBSTTEST OK und BROWSER OK ohne Konsolenfehler).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
