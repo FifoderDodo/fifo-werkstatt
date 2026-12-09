@@ -720,3 +720,12 @@ Kamera-Animation auf essenzielle Properties reduziert (start/ende Position, Ziel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 80 (09.12.2026 17:02)
+Vorher verstanden: Ich bereinige den Shader-Code und das UI-Design, um die Stern-Darstellung durch feinere Geometrie und optimiertes Bloom-Blending schärfer zu machen, und füge den Platzhalter-Meilenstein M32 ein. Dabei muss ich darauf achten, dass die Bloom-Einstellungen nicht mit den neuen Shader-Parametern kollidieren, um die Bildqualität von 6/10 auf 8/10 zu heben.
+
+Habe die Stern-Größe (Point-Size) im Shader-Kontext harmonisiert, Bloom-Werte für "Knackigkeit" neu kalibriert und den M32-Meilenstein sowie die Politur-Aufgabe in PLAN.md eingefügt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
