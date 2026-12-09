@@ -399,3 +399,12 @@ Info-Karte in infokarte.js um 3 umschaltbare Kapitel-Tabs, localStorage-gesicher
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 45 (09.12.2026 02:48, von Fifos KI)
+Vorher verstanden: Bei Auswahl eines Sternbilds soll neben dem Orbit-Ziel auch die Kameraposition sanft auf einem Bogen in einen optimalen Betrachtungswinkel und Abstand zum Sternbild-Zentrum gleiten, begleitet von einem dezenten 3D-Fokus-Ring; schiefgehen kann dabei, dass die Kamera bei gegenüberliegenden Sternbildern durch das Kuppelzentrum fliegt oder bei manueller Maussteuerung weiterkämpft.
+
+Kamera-Flug in index.html um optimalen Betrachtungswinkel, Bogen-Interpolation über die Kugelschale, Abbruch bei manueller Steuerung sowie einen dezenten 3D-Fokus-Ring erweitert und M24 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
