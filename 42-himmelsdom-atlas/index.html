@@ -8,6 +8,8 @@
 
   .hud-glas { background:linear-gradient(180deg, rgba(12,20,48,0.78), rgba(6,12,28,0.88)); border:1px solid rgba(160,205,255,0.38); box-shadow:0 6px 20px rgba(0,10,35,0.55), inset 0 1px 1px rgba(255,255,255,0.2); backdrop-filter:blur(12px); border-radius:10px; transition: all 0.3s ease; }
   .hud-glas:hover { border-color: rgba(180,220,255,0.6); box-shadow:0 8px 24px rgba(0,20,60,0.65), 0 0 12px rgba(140,185,255,0.25); }
+
+  .kompass-hud { position:fixed; top:1rem; right:1rem; z-index:1000; }
   
   .nav-knopf { background:linear-gradient(180deg, rgba(136,187,238,0.14), rgba(100,150,220,0.08)); border:1px solid rgba(150,200,255,0.3); color:#d8e8ff; cursor:pointer; padding:5px 12px; border-radius:6px; font:600 0.78rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
   .nav-knopf:hover { background:linear-gradient(180deg, rgba(136,187,238,0.32), rgba(100,150,220,0.2)); border-color:#b0d5ff; color:#ffffff; box-shadow:0 0 10px rgba(140,190,255,0.35); transform:translateY(-1px); }
@@ -171,7 +173,7 @@
   aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.78, staerke: 0.45, radius: 0.12 });
 
   // Shader-Uniforms für nadelscharfe Sterne & ausgewogene Himmels-Klarheit
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.58, leuchtStaerke: 0.48 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.58, leuchtStaerke: 0.48, kernExponent: 42 });
   konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.38 });
   justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
   aktiviereSpektralFarben(true);
