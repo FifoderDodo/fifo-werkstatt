@@ -33,10 +33,13 @@
     camera.far = 2000;
     camera.updateProjectionMatrix();
 
-    const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+    const ambient = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambient);
+    const punktLicht = new THREE.PointLight(0xffffff, 5.0);
+    punktLicht.position.set(0, 50, 100);
+    scene.add(punktLicht);
     
-    camera.position.set(0, 0, 600);
+    camera.position.set(0, 0, 400);
     camera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
     steuerung(camera, renderer, ziel);
@@ -49,8 +52,9 @@
     const nebelGruppe = erzeugeDezentenNebel(scene);
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
-    // Bloom temporär deaktiviert für Debugging
-    const bloom = null; 
+    // Bloom-Pipeline aktivieren
+    const bloom = aktiviereBloomPipeline(renderer, scene, camera);
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.8, leuchtStaerke: 0.2 });
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
