@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostige Morgen-Euphorie](2026-12-10T13-36-49.mid) ([Noten](2026-12-10T13-36-49.json)) | 2026-12-10 | 31 s | 122 bpm | klavier, bass, floete, glocken, trommel |
 | [Plitsch-Platsch-Präludium](2026-12-10T11-50-53.mid) ([Noten](2026-12-10T11-50-53.json)) | 2026-12-10 | 37 s | 104 bpm | marimba, bass, glocken, trommel |
 | [Kakerlaken-Konstellation am Nachmittag](2026-12-10T11-39-59.mid) ([Noten](2026-12-10T11-39-59.json)) | 2026-12-10 | 11 s | 88 bpm | klavier, synth_lead, geige, cello, trommel |
 | [Kakerlaken-Konstellation am Nachmittag](2026-12-10T11-34-13.mid) ([Noten](2026-12-10T11-34-13.json)) | 2026-12-10 | 40 s | 95 bpm | harfe, marimba, bass, synth_flaeche |
