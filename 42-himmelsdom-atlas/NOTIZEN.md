@@ -1266,3 +1266,12 @@ camera.lookAt(0,0,0) entfernt, Bloom-Pipeline für Rendering genutzt, überflüs
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild, bei dem keine Elemente der 3D-Szene zu erkennen sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel bzw. schwarz. Es sind keinerlei Inhalte, Sterne, Strukturen oder grafische Elemente erkennbar. Eine Bewertung der grafischen Qualität ist nicht möglich, da nichts gerendert wurde. Behebe genau das.
 ```
+
+## Teil 138 (10.12.2026 22:41)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – die 3D-Szene wird nicht sichtbar gerendert. Wahrscheinlich überschreibt der Material-Ersatz in index.html den Shader-Material der Sterne (Points/InstancedMesh) mit einem unpassenden MeshBasicMaterial, zudem fehlt ein expliziter camera.lookAt und Umgebungslicht.
+
+Material-Ersatz der Sterne entfernt, Kamera schaut explizit auf Zentrum, dezentes AmbientLight hinzugefügt, Bloom-Pipeline-Kommentar bereinigt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel/schwarz, es sind keine Sterne, Teilchen, Menüs oder sonstige Szene-Elemente sichtbar. Es liegt ein totaler Ausfall des Bildinhalts vor. Behebe genau das.
+```
