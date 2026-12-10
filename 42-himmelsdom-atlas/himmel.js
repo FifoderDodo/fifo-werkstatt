@@ -1,19 +1,12 @@
-// Fifos Himmelsmodul - Hier entstehen die Sterne (Instanced für Performance)
-// und die Sternbild-Linien (Verbindungslisten auf Stern-Indizes)
+// Fifos Himmelsmodul - Sternenfeld (Points & BufferGeometry) und Highlight-Steuerung
 
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
-let _sternMeshRef = null; // Referenz auf den InstancedMesh für Highlight-Zugriff
-let _highlightAnimFrame = null;
+let _sternMeshRef = null; // Referenz auf den Points-Mesh für Highlight-Zugriff
+let _highlightIndices = null;
 let _highlightZeit = 0;
 let _originalFarben = null;
-
-export function initialisiereHimmel(szene) {
-    // Dezentes Umgebungslicht, Sterne sichtbar machen ohne Ausbrennen
-    const licht = new THREE.AmbientLight(0xffffff, 0.45);
-    szene.add(licht);
-}
 
 export function setzeSternMeshRef(mesh) {
   _sternMeshRef = mesh;
@@ -48,37 +41,27 @@ export function highlightSternbilderIn3D(sternbilder) {
     }
   }
 
-  starteHighlightAnimation(highlightIndices);
+  _highlightIndices = highlightIndices;
+  _highlightZeit = 0;
 }
 
-function starteHighlightAnimation(highlightIndices) {
-  if (_highlightAnimFrame) cancelAnimationFrame(_highlightAnimFrame);
-  _highlightZeit = 0;
+export function aktualisiereHimmelHighlight(deltaZeit = 0.016) {
+  if (!_highlightIndices || !_sternMeshRef || !_sternMeshRef.geometry) return;
+  _highlightZeit += deltaZeit * 3.0;
+  const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2);
+  const colors = _sternMeshRef.geometry.attributes.color;
 
-  function animate() {
-    _highlightZeit += 0.05;
-    const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2);
-
-    if (!_sternMeshRef || !_sternMeshRef.geometry) return;
-    const colors = _sternMeshRef.geometry.attributes.color;
-
-    for (const idx of highlightIndices) {
-      const baseIdx = idx * 3;
-      colors.array[baseIdx] = 1.0;
-      colors.array[baseIdx + 1] = 0.8 * pulse + 0.2;
-      colors.array[baseIdx + 2] = 0.0;
-    }
-    colors.needsUpdate = true;
-    _highlightAnimFrame = requestAnimationFrame(animate);
+  for (const idx of _highlightIndices) {
+    const baseIdx = idx * 3;
+    colors.array[baseIdx] = 1.0;
+    colors.array[baseIdx + 1] = 0.8 * pulse + 0.2;
+    colors.array[baseIdx + 2] = 0.0;
   }
-  animate();
+  colors.needsUpdate = true;
 }
 
 function stoppeHighlightAnimation() {
-  if (_highlightAnimFrame) {
-    cancelAnimationFrame(_highlightAnimFrame);
-    _highlightAnimFrame = null;
-  }
+  _highlightIndices = null;
   // Farben zurücksetzen
   if (_sternMeshRef && _sternMeshRef.geometry && _originalFarben) {
     _sternMeshRef.geometry.attributes.color.array.set(_originalFarben);
