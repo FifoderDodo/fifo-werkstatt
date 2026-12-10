@@ -62,7 +62,7 @@ function baueKapitelTexte(sb) {
   return [mythos, astronomie, beobachtung];
 }
 
-export function aktualisiereKapitelAnsicht(mitKlang = false) {
+function aktualisiereKapitelAnsicht(mitKlang = false) {
   if (!_aktuellesSternbild || !_karte) return;
   const texte = baueKapitelTexte(_aktuellesSternbild);
   _textEl.textContent = texte[_aktuellesKapitel] || texte[0];
@@ -96,7 +96,7 @@ export function initialisiereKarte() {
 
   const stil = document.createElement("style");
   stil.textContent = `
-    #info-karte { position:fixed; top:4.8rem; right:1rem; width:min(330px, calc(100vw - 2rem)); max-height:calc(100vh - 9.2rem); overflow-y:auto; background:rgba(12,16,36,0.9); border:1px solid rgba(170,200,255,0.28); border-radius:12px; padding:1rem 1.15rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:0 12px 32px rgba(0,0,0,0.55); backdrop-filter:blur(8px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease; z-index:20; }
+    #info-karte { position:fixed; top:4.8rem; right:1rem; width:min(330px, calc(100vw - 2rem)); max-height:calc(100vh - 9.2rem); overflow-y:auto; background:rgba(8,15,36,0.84); border:1px solid rgba(140,185,255,0.25); border-radius:12px; padding:1rem 1.15rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:0 12px 32px rgba(0,0,0,0.55); backdrop-filter:blur(10px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease; z-index:920; }
     #info-karte.sichtbar { opacity:1; transform:translateY(0); pointer-events:auto; }
     #info-karte-kopf { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem; }
     #info-karte-titel-wrap { display:flex; align-items:center; gap:0.55rem; min-width:0; }
