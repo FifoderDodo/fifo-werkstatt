@@ -1329,3 +1329,12 @@ Das doppelte Inline-Skript in index.html wurde durch main.js ersetzt, alle fehle
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 145 (11.12.2026 00:09, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde vereinheitlicht den toten InstancedMesh-Funkelshader in atmosphaere.js auf den genutzten THREE.Points-Radial-Shader, bindet Cluster-Leuchten, Spektralfarben sowie den Tour-Abbruch bei manueller Auswahl ein und verbessert den Linienkontrast sowie die Katalog-Breite. Dabei darf kein ungültiges `sternMesh.count` auf `THREE.Points` zugreifen oder der Highlight-Reset die eingefärbte
+
+In atmosphaere.js wurde `aktiviereSternFunkeln` auf `THREE.Points` umgestellt und `verfeinereClusterLeuchten`, `aktiviereSpektralFarben`, `konfiguriereBloomUniforms` sowie `justiereClusterHalo` sauber in main.js eingebunden, sodass alle ungenutzten Exporte aktiv sind. Zudem wurden die Sternbild-Linien nach Prominenz (Opazität 0.42–0.60) kontrastiert, die Katalog-Breite auf 206px gegen abgeschnitte
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
