@@ -1193,3 +1193,12 @@ Ersetze index.html durch einen kompletten, funktionsfähigen Einstieg, der alle 
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
 ```
+
+## Teil 130 (10.12.2026 19:34)
+Vorher verstanden: Der Import-Fehler für 'groesse' aus buehne.js wird behoben, indem der Import entfernt und das Resize-Handling direkt per Three.js (camera.aspect, renderer.setSize) in index.html implementiert wird; gleichzeitig wird der ungenutzte Import 'los' bereinigt und ein Politur-Meilenstein in PLAN.md vor M34 eingefügt.
+
+Import 'groesse' und 'los' aus buehne.js entfernt, Resize-Event auf natives Three.js-Handling umgestellt, Politur-Meilenstein für Import-Bereinigung und Struktur-Ordnung in PLAN.md eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzes Bild, das den Inhalt der 3D-Szene nicht wiedergibt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt der Szene, keine Sterne, keine Partikel und keine Benutzeroberfläche. Es ist vollkommen schwarz und somit unbrauchbar. Behebe genau das.
+```
