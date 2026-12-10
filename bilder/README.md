@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenstaub-Niesel: Der leuchtende Dodo
+2026-12-10
+
+![Sternenstaub-Niesel: Der leuchtende Dodo](20261210-095927.svg)
+
 ### Sternenstaub im Nieselregen
 2026-12-10
 
