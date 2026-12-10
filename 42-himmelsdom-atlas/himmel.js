@@ -229,3 +229,12 @@ export function berechneSternbildZentrum(sternbild) {
     }
     return zentrum;
 }
+
+/**
+ * Per-Frame-Update für den Himmel (aktuell keine laufende Animation nötig,
+ * da Sterne über rotiereHimmel im Hauptloop gedreht werden).
+ * Exportiert für Kompatibilität mit index.html.
+ */
+export function animate() {
+    // Platzhalter für zukünftige Himmels-Updates pro Frame
+}
