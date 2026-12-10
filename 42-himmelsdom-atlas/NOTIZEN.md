@@ -1010,3 +1010,12 @@ Kamera auf z=300 gesetzt, Exposure auf 1.6 erhöht, Background leicht aufgehellt
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Sterne sind feine Punkte, keine Klumpen. Keine überstrahlten Flächen. Menüs verdecken weniger als ein Drittel; die Szene wirkt funktional, aber nicht besonders ästhetisch. Behebe genau das.
 ```
+
+## Teil 112 (10.12.2026 10:23)
+Vorher verstanden: Dieser Schritt poliert den bereits halb implementierten Sternbild-Vergleichsmodus (M32) – totes/dupliziertes Import- und Callback-Chaos in index.html bereinigen, Shader-Uniforms für präzisere Sterne schärfen, Vergleichs-UI optisch harmonisieren und einen Politur-Meilenstein vor M32 in PLAN.md eintragen.
+
+In PLAN.md einen Politur-Meilenstein vor M32 eingefügt; in index.html ungenutzte Imports (highlightSternbilderIn3D, stoppeHighlightAnimation, erzeugeSternbilder, gibSternMesh, erfasseSternbilderGruppe), doppelten setzeSternMeshRef-Aufruf, doppelte Easing-Funktion, toten _hintTimer/No-Op-Listener entfernt; Shader-Uniforms für Bloom/Halo/Kern/LOD nachjustiert (Bloom 0.62/0.95, Halo 0.35/2.4, Kern-Ex Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
