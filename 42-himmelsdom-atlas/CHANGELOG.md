@@ -231,3 +231,7 @@
 ## Version 58 – 11.12.2026
 - Meilenstein: Politur: Hintergrundsterne mit Spektralfarben (Gold, Weiß, Blau) beleben, Sternbild-Linienkontrast (0.28–0.42) & Sternkern (uKernExponent 18) schärfen, HUD-Glasstil in sternenReise.js & himmelsKompass.js vereinheitlichen.
 - Hintergrundsterne in himmel.js mit Spektralfarben (Gold, Weiß, Blau) versehen, Sternbild-Linienkontrast (0.28–0.42) und Sternkern (uKernExponent 18.0, Bloom 1.12/1.32) abgestimmt, Koordinatenringe in himmelsKompass.js dezenter gesetzt und das Reise-HUD in sternenReise.js auf .hud-glas mit klaren Symbolen (✦ / ❚❚) vereinheitlicht sowie den Politur-Meilenstein in PLAN.md vor M34 ergänzt und abgehakt
+
+## Version 59 – 11.12.2026
+- Meilenstein: Politur: Himmelsringe (Radius 66.4–67.2) um die Sternbild-Schale legen, Milchstraßen-Staubband (520 Partikel) vertiefen, Info-Karte an .hud-glas angleichen und ungenutzten Export aktualisiereKapitelAnsicht in infokarte.js entfernen.
+- Himmelsringe in `himmelsKompass.js` auf Radius 66.4–67.2 um die Sternbild-Schale gelegt, Milchstraßen-Staubband in `atmosphaere.js` auf 520 Partikel vertieft, Info-Karte in `infokarte.js` optisch an `.hud-glas` angeglichen, ungenutzten Export `aktualisiereKapitelAnsicht` entfernt und den Politur-Meilenstein in `PLAN.md` vor M34 eingetragen. Den Fehler gleich repariert.
