@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sturmtanz im Morgen](2026-12-10T18-37-23.mid) ([Noten](2026-12-10T18-37-23.json)) | 2026-12-10 | 18 s | 126 bpm | klavier, bass, glocken, trommel, geige |
 | [Regentropfen-Rapport](2026-12-10T18-26-37.mid) ([Noten](2026-12-10T18-26-37.json)) | 2026-12-10 | 40 s | 96 bpm | klavier, cello, synth_lead, trommel |
 | [Sternenregen-PrÃ¤ludium](2026-12-10T15-43-55.mid) ([Noten](2026-12-10T15-43-55.json)) | 2026-12-10 | 18 s | 132 bpm | klavier, bass, glocken, trommel, floete |
 | [Sternenregen-PrÃ¤ludium](2026-12-10T15-34-20.mid) ([Noten](2026-12-10T15-34-20.json)) | 2026-12-10 | 13 s | 108 bpm | klavier, bass, glocken, trommel |
