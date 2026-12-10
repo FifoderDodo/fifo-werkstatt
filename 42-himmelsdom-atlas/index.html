@@ -28,33 +28,27 @@
     import { STERNBILDER } from "./katalogDaten.js";
 
     const container = document.getElementById("canvas-container");
-    const { scene, camera, renderer, ziel } = buehne(0x001a33);
+    const { scene, camera, renderer, ziel } = buehne(0x000000);
     container.appendChild(renderer.domElement);
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    // Kamera positionieren – Distanz 140 für vollen Kuppel-Überblick
-    camera.position.set(0, 0, 140);
-    camera.far = 1000;
+    
+    camera.position.set(0, 0, 500);
+    camera.far = 3000;
     camera.updateProjectionMatrix();
 
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
     
-    // Licht hinzufügen, falls Shader-Materialien Basis-Beleuchtung benötigen
-    const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
-    scene.add(ambientLight);
-    
-    // InstancedMesh-Sterne erzeugen
     const sternMesh = erzeugeSternenfeld(scene, 5000);
+    sternMesh.material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1.0 });
     setzeSternMeshRef(sternMesh);
 
     // Nebel- & Sternschnuppen-Initialisierung
     const nebelGruppe = erzeugeDezentenNebel(scene);
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
-    // Bloom-Pipeline erst ganz zum Schluss aktivieren, um Rendering-Konflikte zu vermeiden
-    const bloom = aktiviereBloomPipeline(renderer, scene, camera);
+    // Bloom-Pipeline deaktiviert für bessere Sichtbarkeit
+    let bloom = null;
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
@@ -93,7 +87,7 @@
       rotiereHimmel(sternMesh, 0.00005 * dt * 60);
       if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
       
-      camera.lookAt(0, 0, 0);
+      // camera.lookAt(0, 0, 0); // Entfernt: Steuerung übernimmt Kamera-Ausrichtung
       aktualisiereAtmosphaere();
       aktualisiereDezentenNebel(nebelGruppe);
       aktualisiereSternschnuppen(sternschnuppenSystem);
@@ -106,8 +100,6 @@
     }
 
     renderer.setAnimationLoop(renderLoop);
-    container.style.position = 'relative';
-    renderer.domElement.style.display = 'block';
   </script>
 </body>
 </html>
