@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Leuchtkäfer: Sternstunde vor Morgen
 2026-12-10
 
-![Leuchtkäfer: Sternstunde vor Morgen](20261210-221204.svg)
+![Leuchtkäfer: Sternstunde vor Morgen](20261210-221756.svg)
 
 ### Schnecken-Post im Nieselregen
 2026-12-10
