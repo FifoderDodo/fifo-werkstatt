@@ -20,13 +20,15 @@ export const _clusterUniforms = {
 let _clusterLeuchten = null;
 
 /**
- * Rüstet das vorhandene Sternen-InstancedMesh mit einem individuellen Funkel-Shader aus.
- * Das Raycasting auf die Instanz-Geometrie bleibt dabei vollständig erhalten.
+ * Rüstet das vorhandene Sternen-Points-Mesh mit einem individuellen Funkel-Radial-Shader aus.
  */
 export function aktiviereSternFunkeln(sternMesh) {
   if (!sternMesh || !sternMesh.geometry) return;
 
-  const anzahl = sternMesh.count;
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahl = posAttr ? posAttr.count : 0;
+  if (anzahl === 0) return;
+
   const phasen = new Float32Array(anzahl);
   const tempi = new Float32Array(anzahl);
   const intensitaeten = new Float32Array(anzahl);
@@ -34,12 +36,12 @@ export function aktiviereSternFunkeln(sternMesh) {
   for (let i = 0; i < anzahl; i++) {
     phasen[i] = Math.random() * Math.PI * 2;
     tempi[i] = 1.1 + Math.random() * 1.8;
-    intensitaeten[i] = 0.8 + Math.random() * 0.3;
+    intensitaeten[i] = 0.72 + Math.random() * 0.32;
   }
 
-  sternMesh.geometry.setAttribute("aPhase", new THREE.InstancedBufferAttribute(phasen, 1));
-  sternMesh.geometry.setAttribute("aTempo", new THREE.InstancedBufferAttribute(tempi, 1));
-  sternMesh.geometry.setAttribute("aIntensitaet", new THREE.InstancedBufferAttribute(intensitaeten, 1));
+  sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
+  sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
+  sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
 
   const funkelMaterial = new THREE.ShaderMaterial({
     uniforms: _funkelUniforms,
@@ -56,69 +58,45 @@ export function aktiviereSternFunkeln(sternMesh) {
       varying float vFunkeln;
       varying float vIntensitaet;
       varying float vLodOpazitaet;
-      varying float vLodHalo;
-      varying vec3 vViewNormal;
-      varying vec3 vViewDir;
 
       void main() {
         vFarbe = color;
 
         float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
         float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
-        vFunkeln = 0.55 + 0.45 * (0.7 * welle + 0.3 * mikro);
+        vFunkeln = 0.76 + 0.24 * (0.7 * welle + 0.3 * mikro);
         vIntensitaet = aIntensitaet;
 
-        vec4 mvZentrum = vec4(0.0, 0.0, 0.0, 1.0);
-        #ifdef USE_INSTANCING
-          mvZentrum = instanceMatrix * mvZentrum;
-        #endif
-        mvZentrum = modelViewMatrix * mvZentrum;
-        float dist = length(mvZentrum.xyz);
-
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        float dist = length(mvPosition.xyz);
         float nahSkala = smoothstep(4.0, uLodNah, dist);
-        float fernSkala = 1.0 - 0.32 * smoothstep(65.0, uLodFern, dist);
-        float lodGroesse = mix(0.65, 1.12, nahSkala) * fernSkala;
-
-        float fernFaktor = smoothstep(65.0, uLodFern, dist);
+        float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
-        vLodHalo = mix(1.0, 0.35, fernFaktor);
 
-        vec3 lokal = position * (0.88 + 0.16 * vFunkeln) * lodGroesse;
-        vec4 mvPosition = vec4(lokal, 1.0);
-        vec3 instNormal = normal;
-
-        #ifdef USE_INSTANCING
-          mvPosition = instanceMatrix * mvPosition;
-          instNormal = mat3(instanceMatrix) * instNormal;
-        #endif
-
-        mvPosition = modelViewMatrix * mvPosition;
-        vViewNormal = normalize(normalMatrix * instNormal);
-        vViewDir = normalize(-mvPosition.xyz);
+        float basisGroesse = 270.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.75, 1.18, nahSkala) * (0.85 + 0.25 * aIntensitaet);
+        gl_PointSize = clamp(sterngroesse, 1.8, 6.2);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
     fragmentShader: `
       uniform float uBloomSchwelle;
-      uniform float uKernExponent;
       uniform float uSpektralModulation;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
       varying float vLodOpazitaet;
-      varying float vLodHalo;
-      varying vec3 vViewNormal;
-      varying vec3 vViewDir;
 
       void main() {
-        float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, uKernExponent);
-        float halo = pow(d, uKernExponent * 0.5) * 0.04 * vLodHalo;
-        float gesamt = (kern * (1.85 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+        if (d > 1.0) discard;
+        float kern = exp(-d * d * 8.2);
+        float halo = exp(-d * d * 2.2) * 0.46;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
-        float alpha = clamp((kern * 1.4 + halo) * min(vIntensitaet, 1.25) * vLodOpazitaet, 0.0, 1.0);
-        gl_FragColor = vec4(leuchten, alpha);
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.2, 1.0) * 0.65);
+        float staerke = (kern * 1.15 + halo) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float alpha = clamp(staerke, 0.0, 1.0);
+        gl_FragColor = vec4(leuchten * (0.88 + 0.45 * kern), alpha);
       }
     `,
     transparent: true,
@@ -140,9 +118,11 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
 
   const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
-  const anzahlSterne = sternMesh.count;
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahlSterne = posAttr ? posAttr.count : 0;
+  if (anzahlSterne === 0) return null;
   const sternClusterFaktor = new Float32Array(anzahlSterne);
-  sternClusterFaktor.fill(0.68);
+  sternClusterFaktor.fill(0.62);
 
   const clusterPos = [];
   const clusterFarben = [];
