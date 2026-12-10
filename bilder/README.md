@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blauer Punkt-Punkt-Baum
+2026-12-10
+
+![Blauer Punkt-Punkt-Baum](20261210-123149.svg)
+
 ### Himmelsdom 1: Dodo im Sternenregen
 2026-12-10
 
