@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 22.0 },
+  uKernExponent: { value: 18.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
   uLodMinOpazitaet: { value: 0.50 },
