@@ -117,21 +117,27 @@
     erzeugeHimmelsRinge
   } from "./himmelsKompass.js";
 
+  const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
   // Fifos Himmelsdom - Initialisierung der Welt
-  let { szene, kamera, renderer, los } = buehne(0x000205);
+  let { szene, kamera, renderer, los } = buehne(0x1a2a4a);
   const ziel = steuerung(kamera, renderer);
   
   renderer.toneMapping = THREE.LinearToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.3;
   kamera.far = 5000;
 
-  // Sicherheitsnetz: Kamera-Reset bei Totalausfall
+  // Kamera fest auf Kuppel-Überblick positionieren
+  kamera.position.set(0, 0, 220);
+  kamera.lookAt(0, 0, 0);
+  ziel.set(0, 0, 0);
+
+  // Sicherheitsnetz: Kamera-Reset bei Totalausfall (nutzt dieselbe Distanz)
   function resetKamera() {
-    kamera.position.set(0, 0, 160);
+    kamera.position.set(0, 0, 220);
     kamera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
   }
-  resetKamera();
   // Prüfung pro Frame: unsichtbare Szene → Reset
   let _leereFrames = 0;
   const _ursprungsLos = los;
@@ -161,8 +167,14 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom – Pipeline aktivieren
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.68, staerke: 0.42, radius: 0.35 });
+  // Bloom – Pipeline aktivieren (niedrigere Schwelle, mehr Stärke für klar sichtbares Sternenleuchten)
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.45, staerke: 0.85, radius: 0.5 });
+
+  // Shader-Uniforms gebündelt: Bloom 0.45/0.85 für kräftiges Leuchten, Halo 0.85/2.0 für klare Kerne, LOD 10/280/1.0 für volle Opazität, Spektralfarben an
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 0.85 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 1.0 });
+  justiereClusterHalo({ weichheit: 0.85, kernKontrast: 2.0 });
+  aktiviereSpektralFarben(true);
 
   const zeitSlider = document.getElementById('zeitSlider');
   const zeitAnzeige = document.getElementById('zeitAnzeige');
@@ -238,6 +250,8 @@
     }
   });
 
+  let hintTimer = null;
+
   // Globale Callback für 3D-Highlighting aus Katalog-Filter
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
     if (window.himmelsdomHighlight3D) window.himmelsdomHighlight3D(gefilterteSternbilder);
@@ -278,10 +292,12 @@
       fokusRahmen.scale.setScalar(r1 * 1.18);
       fokusRahmen.lookAt(kameraEnde);
       fokusRahmen.visible = true;
+      fokusRahmen.material.opacity = 0.35;
       fokusRahmen2.position.copy(weltZ2);
       fokusRahmen2.scale.setScalar(r2 * 1.18);
       fokusRahmen2.lookAt(kameraEnde);
       fokusRahmen2.visible = true;
+      fokusRahmen2.material.opacity = 0.35;
       fokusRahmen2.material.color.setHex(vergleichsListe[1].farbe || 0x88ccff);
       kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: mitte, dauer, startZeit, sternbild: null, vergleichsModus: true };
     } else {
@@ -332,8 +348,6 @@
 
   const raycaster = new THREE.Raycaster();
   const maus = new THREE.Vector2();
-  let hintTimer = null;
-
   const fokusPunkte = [];
   for (let i = 0; i < 64; i++) {
     const w = (i / 64) * Math.PI * 2;
@@ -346,7 +360,7 @@
   szene.add(fokusRahmen);
 
   let kameraAnim = null;
-  const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // easeInOutCubic bereits auf Modul-Ebene definiert
 
   function berechneFokusDaten(sternbild, basisZentrum) {
     const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
@@ -427,21 +441,15 @@
     fokusRahmen.visible = true;
     fokusRahmen2.visible = false;
     kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false };
-    const hint = document.getElementById('hint');
-    if (hintTimer) clearTimeout(hintTimer);
+  const hint = document.getElementById('hint');
+  if (hintTimer) clearTimeout(hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin…`;
     hint.style.color = '#ffe080';
     hint.style.opacity = '1';
     hint.style.fontWeight = '500';
     hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
-  
-  // Shader-Uniforms gebündelt: Bloom 0.78/0.45, Halo 0.75/2.4, LOD 10/280/0.7, Spektralfarben an
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 0.45 });
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.7 });
-  justiereClusterHalo({ weichheit: 0.75, kernKontrast: 2.4 });
-  aktiviereSpektralFarben(true);
-  
+
   const fokusRahmen2 = fokusRahmen.clone();
   fokusRahmen2.material = fokusRahmen.material.clone();
   fokusRahmen2.visible = false;
