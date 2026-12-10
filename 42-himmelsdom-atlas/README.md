@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 123 von etwa 9999
+Stand: in Arbeit, Teil 124 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,11 +13,11 @@ Stand: in Arbeit, Teil 123 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Ve').)
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidier').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidier').)
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
-Deine Reparatur ließ sich nicht anwenden.
-Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidier').)
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
