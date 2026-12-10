@@ -248,27 +248,27 @@ export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe.name = "HimmelsRinge";
 
   // 1. Himmelsäquator (XZ-Ebene, kühles Blau)
-  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.5));
-  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false });
+  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.0));
+  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.11, blending: THREE.AdditiveBlending, depthWrite: false });
   _ringeGruppe.add(new THREE.Line(aequatorGeo, aequatorMat));
-  _ringeGruppe.add(teilstriche(54.5, 24, 1.3, 0x6699dd, 0.18));
+  _ringeGruppe.add(teilstriche(58.0, 24, 1.1, 0x6699dd, 0.12));
 
   // 2. Ekliptik (23.44° Neigung, warmes Gold)
   const ekliptikGruppe = new THREE.Group();
   ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
-  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.8));
-  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.4));
+  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false });
   ekliptikGruppe.add(new THREE.Line(ekliptikGeo, ekliptikMat));
-  ekliptikGruppe.add(teilstriche(54.8, 12, 1.5, 0xd8a855, 0.22));
+  ekliptikGruppe.add(teilstriche(58.4, 12, 1.3, 0xd8a855, 0.14));
   _ringeGruppe.add(ekliptikGruppe);
 
   // 3. Lokaler Meridian (YZ-Ebene, dezentes Silberblau)
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "HimmelsMeridian";
-  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.2));
+  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(57.6));
   const meridianRing = new THREE.Line(
     meridianGeo,
-    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   meridianRing.rotation.z = Math.PI / 2;
   _meridianGruppe.add(meridianRing);
