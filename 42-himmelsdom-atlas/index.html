@@ -18,8 +18,8 @@
     <script type="module">
     import { buehne, steuerung, drehen } from "./buehne.js";
     import { initialisiereHimmel, erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, animate as animateHimmel, rotiereHimmel } from "./himmel.js";
-    import { _funkelUniforms, _clusterUniforms, aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
-    import { erzeugeDezentenNebel, aktualisiereDezentenNebel, aktiviereBloomPipeline, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
+    import { konfiguriereBloomUniforms, konfiguriereSternLOD, aktualisiereAtmosphaere } from "./atmosphaere.js";
+    import { erzeugeDezentenNebel, aktualisiereDezentenNebel, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
     import { initialisiereHimmelsKompass, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
     import { initialisiereKarte, zeigeInfoKarte, schliesseInfoKarte, aktualisiereKapitelAnsicht } from "./infokarte.js";
     import { initialisiereKatalog, markiereKatalogEintrag, zeichneListe } from "./katalogUI.js";
@@ -28,15 +28,16 @@
     import { STERNBILDER } from "./katalogDaten.js";
     import { Store } from "./store.js";
 
-    const { scene, camera, renderer, ziel } = buehne(0x000011);
+    const { scene, camera, renderer, ziel } = buehne(0x001122);
     
-    const ambient = new THREE.AmbientLight(0xffffff, 2.5);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambient);
-    const punktLicht = new THREE.PointLight(0xffffff, 500.0);
-    punktLicht.position.set(0, 0, 400);
-    scene.add(punktLicht);
+    const directional = new THREE.DirectionalLight(0xffffff, 1.5);
+    directional.position.set(10, 10, 10);
+    scene.add(directional);
     
-    camera.position.set(0, 0, 600);
+    camera.position.set(0, 50, 150);
+    camera.lookAt(0, 0, 0);
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
@@ -44,13 +45,6 @@
     const sternMesh = erzeugeSternenfeld(scene, 1000);
     scene.add(sternMesh);
     setzeSternMeshRef(sternMesh);
-
-    const nebelGruppe = erzeugeDezentenNebel(scene);
-    const sternschnuppenSystem = erzeugeSternschnuppen(scene);
-
-    // Bloom-Pipeline deaktiviert für Debugging der Basis-Sichtbarkeit
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.1, leuchtStaerke: 0.1 });
-    konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 1000.0, minOpazitaet: 0.8 });
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
