@@ -983,3 +983,12 @@ Fokus-Sucher mit Doppelring und Fadenkreuz für das Suchsystem gebaut, Top-Bar-N
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne sind feine Punkte, nicht verklumpt. Menüs verdecken deutlich weniger als ein Drittel. Keine Überlappungen, Ausschnitte oder Überstrahlungen erkennbar. Behebe genau das.
 ```
+
+## Teil 109 (10.12.2026 09:21)
+Vorher verstanden: Ich verbessere die Shader-Parameter in `atmosphaere.js`, um die Sternpunkte heller, aber nicht verklumpt wirken zu lassen, was durch eine feinere Abstimmung von Bloom und Halo erreicht werden muss. Ein Fehler wäre, wenn die neue Einstellung die Sichtbarkeit oder die vorhandene Animation stört.
+
+Die Shader-Konfigurationen in `atmosphaere.js` wurden angepasst, um eine höhere Kernschärfe und eine sanftere Halo-Abstufung zu erzielen.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne sind als feine Punkte dargestellt, nicht als Klumpen. Menüs verdecken weniger als ein Drittel. Keine Überladungen oder Überstrahlungen. Die Listenbox links ist am unteren Rand leicht abgeschnitten. Behebe genau das.
+```
