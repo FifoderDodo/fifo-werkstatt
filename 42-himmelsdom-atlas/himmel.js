@@ -24,9 +24,6 @@ export function setzeSternMeshRef(mesh) {
     _originalFarben = new Float32Array(colors.array.length);
     _originalFarben.set(colors.array);
   }
-  
-  // Globale Referenz für Highlight-Callback aus index.html
-  window.himmelsdomHighlight3D = highlightSternbilderIn3D;
 }
 
 export function highlightSternbilderIn3D(sternbilder) {
@@ -132,23 +129,6 @@ export function setzeSternbilderDaten(sternbilder) {
 }
 
 /**
- * Findet das Sternbild, zu dem ein gegebener Stern-Index gehört.
- * @param {number} sternIndex - Index des Sterns
- * @returns {Object|null} Sternbild-Definition oder null
- */
-export function findeSternbildZuStern(sternIndex) {
-    if (!_sternbilderDaten) return null;
-    for (const sb of _sternbilderDaten) {
-        for (const paar of sb.indices) {
-            if (paar[0] === sternIndex || paar[1] === sternIndex) {
-                return sb;
-            }
-        }
-    }
-    return null;
-}
-
-/**
  * Rotiert ein Objekt (Gruppe oder Mesh) um die Y-Achse.
  * @param {THREE.Object3D} objekt 
  * @param {number} rotation 
@@ -158,41 +138,3 @@ export function rotiereHimmel(objekt, rotation) {
         objekt.rotation.y = rotation;
     }
 }
-
-/**
- * Berechnet das Zentrum eines Sternbilds aus seinen Stern-Indizes.
- * @param {Object} sternbild - Sternbild-Definition mit indices
- * @returns {THREE.Vector3} Zentrumsposition
- */
-export function berechneSternbildZentrum(sternbild) {
-    const zentrum = new THREE.Vector3();
-    let anzahl = 0;
-    const geseheneIndizes = new Set();
-    
-    for (const paar of sternbild.indices) {
-        for (const idx of paar) {
-            if (!geseheneIndizes.has(idx) && _sternPositionen[idx]) {
-                zentrum.add(_sternPositionen[idx]);
-                geseheneIndizes.add(idx);
-                anzahl++;
-            }
-        }
-    }
-    
-    if (anzahl > 0) {
-        zentrum.divideScalar(anzahl);
-    }
-    return zentrum;
-}
-
-/**
- * Per-Frame-Update für den Himmel (aktuell keine laufende Animation nötig,
- * da Sterne über rotiereHimmel im Hauptloop gedreht werden).
- * Exportiert für Kompatibilität mit index.html.
- */
-export function animate() {
-    // Platzhalter für zukünftige Himmels-Updates pro Frame
-}
-
-// Nicht mehr verwendete Exports entfernt: erzeugeSternbilder, gibSternMesh, erfasseSternbilderGruppe, berechneSternbildZentrum, findeSternbildZuStern
-// (waren in index.html als tote Imports gelandet oder nie aufgerufen)
