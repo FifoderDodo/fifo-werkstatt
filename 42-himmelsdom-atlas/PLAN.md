@@ -42,7 +42,7 @@ Die nadelscharfen Sterne harmonieren jetzt perfekt mit dem dezenten HUD; die Erh
 - [x] Politur: Stern-Schärfe & UI-Ränder – Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42, LOD 12/300/0.38 für feinste Punkte; Kompass 8px weiter vom Rand, Katalog 180px Breite, toter Export `erzeugeSternbilder` aus himmel.js entfernt; FRAGE: Wintergoldhähnchen-Referenztextur für Partikel.
 - [x] Politur: Architektur-Glättung – `setzeSternbilderDaten` integriert, Fokus-Pulsing organischer gestaltet und UI-Transitions (Ruhe-Modus) harmonisiert.
 - [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidiert und Shader-Brillanz (Kern-Exponent 48) für nadelscharfe Sterne finalisiert.
-- [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
+- [x] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
 ## Meilensteine Version 17 (nächste Hauptversion)
