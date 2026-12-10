@@ -29,23 +29,28 @@
 
     const { scene, camera, renderer, ziel } = buehne(0x000000);
     
-    const ambient = new THREE.AmbientLight(0xffffff, 1.0);
+    camera.near = 0.1;
+    camera.far = 2000;
+    camera.updateProjectionMatrix();
+
+    const ambient = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambient);
     
-    camera.position.set(0, 0, 300);
+    camera.position.set(0, 0, 600);
+    camera.lookAt(0, 0, 0);
+    ziel.set(0, 0, 0);
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
     
     const sternMesh = erzeugeSternenfeld(scene, 5000);
-    // Originales Shader-Material behalten (Funkeln, Bloom, LOD)
     setzeSternMeshRef(sternMesh);
 
-    // Nebel- & Sternschnuppen-Initialisierung
     const nebelGruppe = erzeugeDezentenNebel(scene);
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
-    let bloom = null;
+    // Bloom temporär deaktiviert für Debugging
+    const bloom = null; 
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
@@ -63,17 +68,10 @@
     const sternPositionen = gibSternPositionen();
     gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
 
-    // Shader-Uniforms für maximale Helligkeit & Sichtbarkeit nachjustieren
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 0.8 });
-    konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 400.0, minOpazitaet: 0.8 });
-    justiereClusterHalo({ weichheit: 0.6, kernKontrast: 1.5 });
-    aktiviereSpektralFarben(true);
-
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      if (bloom && bloom.aktualisiereGroesse) bloom.aktualisiereGroesse();
     });
 
     let letzteZeit = performance.now();
@@ -84,7 +82,6 @@
       rotiereHimmel(sternMesh, 0.00005 * dt * 60);
       if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
       
-      // camera.lookAt(0, 0, 0); // Entfernt: Steuerung übernimmt Kamera-Ausrichtung
       aktualisiereAtmosphaere();
       aktualisiereDezentenNebel(nebelGruppe);
       aktualisiereSternschnuppen(sternschnuppenSystem);
