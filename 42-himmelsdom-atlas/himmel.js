@@ -111,10 +111,10 @@ export function erzeugeSternenfeld(szene, anzahl) {
     // Farb-Array für Instanzen (RGB pro Stern)
     const farbArray = new Float32Array(anzahl * 3);
     const farbPalette = [
-        new THREE.Color(0xffffff), // Weiß
-        new THREE.Color(0xfffaee), // Gelblich
-        new THREE.Color(0xdaeef2), // Bläulich
-        new THREE.Color(0xffd1a1)  // Orange
+        new THREE.Color(0xffffff), // Reinweiß
+        new THREE.Color(0xfff8e7), // Warmgelb
+        new THREE.Color(0xc8e0ff), // Klarblau
+        new THREE.Color(0xffcc88)  // Orange
     ];
     
     // Positionen speichern für spätere Sternbild-Linien
@@ -245,10 +245,10 @@ export function erzeugeSternbilder(szene, sternbilder) {
     sternbilder.forEach(sb => {
         // Linien-Material für dieses Sternbild
         const linienMat = new THREE.LineBasicMaterial({ 
-            color: sb.farbe || 0x88aaff, 
+            color: sb.farbe || 0x88ccff, 
             transparent: true, 
-            opacity: 0.44,
-            blending: THREE.NormalBlending,
+            opacity: 0.55,
+            blending: THREE.AdditiveBlending,
             depthWrite: false
         });
         
