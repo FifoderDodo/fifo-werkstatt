@@ -203,3 +203,7 @@
 ## Version 51 – 10.12.2026
 - Meilenstein: Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidiert und Shader-Brillanz (Kern-Exponent 48) für nadelscharfe Sterne finalisiert.
 - Shader-Kern auf Exponent 48 erhöht, Vergleichs-UI mit goldenem Glow veredelt und Fokus-Management in der Animations-Schleife gestrafft.
+
+## Version 52 – 10.12.2026
+- Meilenstein: M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
+- Politur-Meilenstein vor M32 in PLAN.md eingefügt; Vergleichs-HUD mit stärkerem Gold-Glow, Retikel-Pulsing synchronisiert, ungenutzten `window.himmelsdomHighlightFilter` und toten Import `highlightSternbilderIn3D` entfernt, Kamera-Animations-Logik für Vergleichsmodus bereinigt. Den Fehler gleich repariert.
