@@ -1347,3 +1347,12 @@ Die oberen HUD-Elemente (Katalog, Kompass, Sternen-Reise) sind jetzt bündig auf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 147 (11.12.2026 00:30, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde direkt vor M34 verbessert die Sternen-Brillanz und Leitstern-Lesbarkeit im Shader, legt die Himmelsringe sauber um die Sternbild-Kuppel, entfernt den doppelten requestAnimationFrame-Loop sowie totes AmbientLight aus himmel.js und harmonisiert den HUD-Glasstil; schiefgehen könnten Shader-Ausfransungen oder abgeschnittene HUD-Elemente, was im Browser-Test geprüft wird.
+
+Sternkern-Exponent auf 14.0 und PointSize bis 7.2 verfeinert, Spektralfarben sowie Bloom-Uniforms (1.05/1.25) gestärkt, Himmelsringe auf Radius 64.5 nach außen versetzt, doppelten rAF-Loop und totes AmbientLight in himmel.js durch aktualisiereHimmelHighlight im Haupt-Loop ersetzt sowie Kompass-/Reise-HUD im Glasstil angeglichen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
