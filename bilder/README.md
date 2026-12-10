@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schnecken-Glück im Abendregen
+2026-12-10
+
+![Schnecken-Glück im Abendregen](20261210-175151.svg)
+
 ### Prüfung im Sternenniesel
 2026-12-10
 
