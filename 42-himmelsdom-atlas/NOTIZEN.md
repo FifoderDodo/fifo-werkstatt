@@ -1064,3 +1064,12 @@ Die Vergleichs-Anzeige hat nun einen konsistenten Glas-Stil erhalten, und die Sh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 118 (10.12.2026 12:19)
+Vorher verstanden: In diesem Schritt veredele ich das visuelle Feedback im Vergleichsmodus und schärfe die Stern-Shader durch einen Kern-Exponenten von 48 für maximale Brillanz. Dabei konsolidiere ich die Steuerung der Fokus-Retikel, um unnötige Zustandsprüfungen in der Animations-Schleife zu vermeiden.
+
+Shader-Kern auf Exponent 48 erhöht, Vergleichs-UI mit goldenem Glow veredelt und Fokus-Management in der Animations-Schleife gestrafft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
