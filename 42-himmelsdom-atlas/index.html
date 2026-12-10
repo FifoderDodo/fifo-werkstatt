@@ -15,8 +15,8 @@
 <body>
   <div id="canvas-container"></div>
 
-  <script type="module">
-    import { buehne, groesse, los, steuerung, drehen } from "./buehne.js";
+    <script type="module">
+    import { buehne, steuerung, drehen } from "./buehne.js";
     import { initialisiereHimmel, erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, animate as animateHimmel, rotiereHimmel } from "./himmel.js";
     import { _funkelUniforms, _clusterUniforms, aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
     import { erzeugeDezentenNebel, aktualisiereDezentenNebel, aktiviereBloomPipeline, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
@@ -70,7 +70,9 @@
     gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
 
     window.addEventListener("resize", () => {
-      groesse();
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
       if (bloom && bloom.aktualisiereGroesse) bloom.aktualisiereGroesse();
     });
 
