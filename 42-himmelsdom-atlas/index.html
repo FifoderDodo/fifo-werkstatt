@@ -34,29 +34,34 @@
     const container = document.getElementById("canvas-container");
     const { scene, camera, renderer, ziel } = buehne(0x000510);
     container.appendChild(renderer.domElement);
+    renderer.setSize(window.innerWidth, window.innerHeight);
 
-    // Kamera positionieren für vollen Überblick
-    camera.position.set(0, 0, 600);
-    camera.far = 3000;
+    // Licht für Sichtbarkeit anderer Objekte
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+    scene.add(ambientLight);
+
+    // Kamera positionieren
+    camera.position.set(0, 0, 500);
+    camera.far = 5000;
     camera.updateProjectionMatrix();
-    camera.lookAt(0, 0, 0);
 
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
     
     const sternGeometrie = new THREE.BufferGeometry();
-    const anzahl = 6000;
+    const anzahl = 8000;
     const pos = new Float32Array(anzahl * 3);
-    for (let i = 0; i < anzahl * 3; i++) pos[i] = (Math.random() - 0.5) * 400;
+    for (let i = 0; i < anzahl * 3; i++) pos[i] = (Math.random() - 0.5) * 800;
     sternGeometrie.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     
     const sternMaterial = new THREE.PointsMaterial({ 
         color: 0xffffff, 
-        size: 4.0, 
+        size: 2.0, 
         sizeAttenuation: true,
         transparent: true,
-        opacity: 0.9
+        opacity: 0.8,
+        depthWrite: false
     });
     const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
     scene.add(sternMesh);
@@ -105,7 +110,8 @@
 
       rotiereHimmel(sternMesh, 0.00005 * dt * 60);
       if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
-
+      
+      camera.lookAt(0, 0, 0);
       aktualisiereAtmosphaere();
       aktualisiereDezentenNebel(nebelGruppe);
       aktualisiereSternschnuppen(sternschnuppenSystem);
@@ -118,6 +124,9 @@
     }
 
     renderer.setAnimationLoop(renderLoop);
+    // Sicherstellen, dass das Canvas im DOM landet
+    container.style.position = 'relative';
+    renderer.domElement.style.display = 'block';
   </script>
 </body>
 </html>
