@@ -1293,3 +1293,12 @@ Kamera von z=600 auf z=180 gebracht (innerhalb LOD-Fernbereich), AmbientLight vo
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes beziehungsweise sehr dunkelblaues Bild ohne erkennbaren Inhalt der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist leer und zeigt keinerlei Inhalt des Himmelsdom-Atlas. Es gibt keine Sterne, Teilchen oder UI-Elemente. Aufgrund der totalen Absenz von Bildinhalten ist eine Beurteilung der Qualität der grafischen Elemente nicht möglich. Das Bild ist als Szene nicht präsentabel. Behebe genau das.
 ```
+
+## Teil 141 (10.12.2026 23:42)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – keine Sterne, kein Nebel, keine UI. Die Kamera steht bei 400, aber die Sterne sind wahrscheinlich zu klein/dunkel oder der Bloom-Schwellenwert (0.8) schluckt alles. Erst Sichtbarkeit herstellen (Kamera näher, mehr Ambient, Bloom sanfter), dann Politur-Meilenstein in PLAN.md einfügen und M34 (Store-Integration) angehen.
+
+Kamera auf 180 gezogen, AmbientLight auf 1.8, PointLight auf 8.0, Bloom-Schwelle 0.55/Stärke 0.65, Stern-LOD nah/fern angepasst. Politur-Meilenstein in PLAN.md vor M34 eingefügt. Store.js existiert bereits – jetzt Module in index.html auf Store-Events umstellen (Fokus, Tour, Vergleich, Ruhe, Zeit).
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist nichts erkennbar; der gesamte Bildbereich ist dunkel bzw. schwarz, was auf einen Fehler im Rendering oder einen komplett leeren Bereich hindeutet. Behebe genau das.
+```
