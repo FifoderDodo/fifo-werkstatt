@@ -1320,3 +1320,12 @@ Bloom-Uniforms auf sinnvolle Standardwerte (Schwelle 0.58, Stärke 0.48) gesetzt
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist nichts erkennbar. Weder Sterne noch Teilchen sind sichtbar. Das Bild wirkt als wäre der Inhalt nicht geladen oder die Szene komplett fehlerhaft dunkel. Behebe genau das.
 ```
+
+## Teil 144 (11.12.2026 00:02, von Fifos KI)
+Vorher verstanden: Die fehlerhaften Importe auf fehlende Dateien in index.html und main.js sowie das falsche Destructuring von buehne() und das Überschreiben von document.body durch den Katalog-Container werden behoben, damit die 3D-Szene wieder sauber lädt. Danach werden im Rahmen der Politur-Runde runde, weich leuchtende Sternpunkte per Radial-Shader, die Himmelsringe und harmonisierte Glas-Buttons umgesetzt, wobe
+
+Das doppelte Inline-Skript in index.html wurde durch main.js ersetzt, alle fehlenden Imports und das falsche buehne()-Destructuring korrigiert, ein eigener Katalog-Container angelegt und ein Radial-Shader für runde Sternpunkte samt Linien-Hervorhebung sowie .hud-glas/.nav-knopf-Styling ergänzt. Der Pflicht-Selbsttest (pruefen.py 3d) und der Browser-Test (browser.py 3d) liefen ohne Konsolenfehler m Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
