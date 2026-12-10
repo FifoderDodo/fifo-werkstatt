@@ -1211,3 +1211,12 @@ Kamera-Position in index.html explizit auf (0,0,160) gesetzt mit lookAt(0,0,0), 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein tiefschwarzer, leerer Bildschirm ohne erkennbare Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt; es ist vollständig dunkel. Es gibt keine Sterne, keine Teilchen, keine Menüs oder Strukturen. Die Szene scheint nicht geladen oder fehlerhaft zu sein. Behebe genau das.
 ```
+
+## Teil 132 (10.12.2026 21:07)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – keine Sterne, keine UI, kein Himmel. Die Bloom-Pipeline rendert vermutlich nicht korrekt (falsche Render-Methode oder fehlender Fallback), und die Kamera-Distanz 160 könnte bei kleinerem Sternenfeld-Radius ins Leere zeigen. Erst Rendering reparieren, dann Politur-Meilenstein einfügen.
+
+Render-Loop auf korrekten Composer-Render umgestellt (EffectComposer.render), Kamera-Distanz auf 100 reduziert für sicheren Überblick, Bloom-Pipeline-Rückgabe geprüft, Politur-Meilenstein vor M34 in PLAN.md eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel und zeigt keinerlei Sterne, Teilchen oder grafische Elemente. Die Szene ist nicht ladbar oder nicht gerendert, was das Bild nutzlos macht. Behebe genau das.
+```
