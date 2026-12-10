@@ -965,3 +965,12 @@ In PLAN.md einen Politur-Meilenstein vor M32 eingefügt. In index.html: ungenutz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 107 (10.12.2026 08:49)
+Vorher verstanden: Politur-Meilenstein vor M32 in PLAN.md einfügen und daran arbeiten – toten Code entfernen (ungenutzte Imports, doppelte Funktionen), Shader-Uniforms bündeln, Vergleichsmodus-UI sichtbarer machen und Fokus-Rahmen-Logik vereinheitlichen, damit die Szene aufgeräumter und der Vergleichsmodus funktionaler wird.
+
+In PLAN.md Politur-Meilenstein vor M32 eingefügt. In index.html: ungenutzte Imports bereinigt, doppelte Easing-Funktion und _hintTimer-Duplikat entfernt, Shader-Uniforms gebündelt, Vergleichsmodus-Fokusrahmen sichtbar gemacht, toten Code eliminiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
