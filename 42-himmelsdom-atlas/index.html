@@ -59,7 +59,7 @@
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
   
   <!-- Katalog-Container (links) -->
-  <div id="katalogContainer" style="position:fixed; top:3.2rem; left:0.5rem; z-index:20; max-height:40vh; width:142px;"></div>
+  <div id="katalogContainer" style="position:fixed; top:3.6rem; left:1rem; z-index:20; max-height:46vh; width:145px; box-sizing:border-box;"></div>
   
   <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.5rem; right:0.5rem; z-index:20; padding:4px 8px; display:flex; flex-direction:column; gap:2px; width:118px; border-radius:8px; color:#c0d4f0;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -121,21 +121,21 @@
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   // Fifos Himmelsdom - Initialisierung der Welt
-  let { szene, kamera, renderer, los } = buehne(0x040716);
+  let { szene, kamera, renderer, los } = buehne(0x060a22);
   const ziel = steuerung(kamera, renderer);
   
   renderer.toneMapping = THREE.LinearToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.35;
   kamera.far = 5000;
 
-  // Kamera fest auf Kuppel-Überblick positionieren (z=160 für optimale Übersicht)
-  kamera.position.set(0, 0, 160);
+  // Kamera fest auf Kuppel-Überblick positionieren (z=210 für vollzähligen Himmels-Überblick)
+  kamera.position.set(0, 0, 210);
   kamera.lookAt(0, 0, 0);
   ziel.set(0, 0, 0);
 
   // Sicherheitsnetz: Kamera-Reset bei Totalausfall (nutzt dieselbe Distanz)
   function resetKamera() {
-    kamera.position.set(0, 0, 160);
+    kamera.position.set(0, 0, 210);
     kamera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
   }
@@ -168,13 +168,13 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom-Pipeline für leuchtende, gut erkennbare Sterne mit edlem Glanz
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.45, staerke: 0.65, radius: 0.38 });
+  // Bloom-Pipeline für strahlende Sternpunkte mit sanfter Korona
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.40, staerke: 0.95, radius: 0.45 });
 
-  // Shader-Uniforms für strahlende Sterne & klare Himmels-Präsenz
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 1.45 });
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 320.0, minOpazitaet: 0.62 });
-  justiereClusterHalo({ weichheit: 0.72, kernKontrast: 1.45 });
+  // Shader-Uniforms für brillante Sterne & ausgewogene Himmels-Klarheit
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.40, leuchtStaerke: 1.60 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 400.0, minOpazitaet: 0.75 });
+  justiereClusterHalo({ weichheit: 0.65, kernKontrast: 1.50 });
   aktiviereSpektralFarben(true);
 
   const zeitSlider = document.getElementById('zeitSlider');
