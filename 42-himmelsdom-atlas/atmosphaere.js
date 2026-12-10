@@ -1,6 +1,6 @@
 // Modul für visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden
 
-const _funkelUniforms = {
+export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
   uKernExponent: { value: 36.0 },
@@ -10,7 +10,7 @@ const _funkelUniforms = {
   uSpektralModulation: { value: 0.0 }
 };
 
-const _clusterUniforms = {
+export const _clusterUniforms = {
   uZeit: { value: 0 },
   uLeuchtStaerke: { value: 1.0 },
   uHaloWeichheit: { value: 0.85 },
