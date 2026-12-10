@@ -1284,3 +1284,12 @@ Kamera-Position von 300 auf 250 reduziert, camera.lookAt(0,0,0) explizit gesetzt
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinen Inhalt. Es sind weder Sterne, Teilchen, Menüs noch irgendwelche Gestaltungselemente zu sehen. Es ist unmöglich, den Himmelsdom-Atlas zu beurteilen, da die Darstellung vollständig fehlt. Behebe genau das.
 ```
+
+## Teil 140 (10.12.2026 23:32)
+Vorher verstanden: Der Bildschirm ist schwarz, weil die Kamera auf 600 Einheiten zurückgezogen wurde, während die Stern-LOD in den letzten Politur-Schritten auf Fern-Distanz ~300 begrenzt wurde – Sterne sind damit unsichtbar. Erst Kamera und Licht reparieren, dann zentrale State-Maschine (Store) für M34 bauen und PLAN.md um einen Politur-Meilenstein vor M34 ergänzen.
+
+Kamera von z=600 auf z=180 gebracht (innerhalb LOD-Fernbereich), AmbientLight von 1.5 auf 2.0 erhöht, Bloom-Placeholder entfernt damit Shader-Uniforms greifen. Neuer store.js als zentrale State-Machine angelegt. PLAN.md um „Politur: Render-Sichtbarkeit & Shader-Stabilität“ vor M34 erweitert und M34 auf „in Arbeit“ gesetzt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes beziehungsweise sehr dunkelblaues Bild ohne erkennbaren Inhalt der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist leer und zeigt keinerlei Inhalt des Himmelsdom-Atlas. Es gibt keine Sterne, Teilchen oder UI-Elemente. Aufgrund der totalen Absenz von Bildinhalten ist eine Beurteilung der Qualität der grafischen Elemente nicht möglich. Das Bild ist als Szene nicht präsentabel. Behebe genau das.
+```
