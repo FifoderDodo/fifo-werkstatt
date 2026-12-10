@@ -6,11 +6,11 @@
   canvas{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;}
   #hint { position:fixed; bottom:0.9rem; left:50%; transform:translateX(-50%); color:#f0f8ff; font:0.85rem/1.4 system-ui, sans-serif; letter-spacing:0.01em; pointer-events:none; background:linear-gradient(180deg, rgba(8,14,36,0.96), rgba(4,8,20,0.98)); padding:8px 22px; border-radius:999px; border:1px solid rgba(140,185,255,0.4); box-shadow:0 10px 28px rgba(0,0,0,0.6), 0 0 18px rgba(136,187,238,0.18); backdrop-filter:blur(14px); z-index:10; }
 
-  .hud-glas { background:linear-gradient(180deg, rgba(8,14,32,0.58), rgba(4,8,20,0.74)); border:1px solid rgba(140,185,255,0.18); box-shadow:0 4px 12px rgba(0,0,0,0.28); backdrop-filter:blur(8px); border-radius:8px; transition: all 0.3s ease; }
-  .hud-glas:hover { border-color: rgba(140,185,255,0.35); box-shadow:0 6px 16px rgba(0,0,0,0.38); }
+  .hud-glas { background:linear-gradient(180deg, rgba(12,20,48,0.78), rgba(6,12,28,0.88)); border:1px solid rgba(160,205,255,0.38); box-shadow:0 6px 20px rgba(0,10,35,0.55), inset 0 1px 1px rgba(255,255,255,0.2); backdrop-filter:blur(12px); border-radius:10px; transition: all 0.3s ease; }
+  .hud-glas:hover { border-color: rgba(180,220,255,0.6); box-shadow:0 8px 24px rgba(0,20,60,0.65), 0 0 12px rgba(140,185,255,0.25); }
   
-  .nav-knopf { background:rgba(136,187,238,0.08); border:1px solid rgba(140,185,255,0.15); color:#c0d0e8; cursor:pointer; padding:4px 10px; border-radius:4px; font:0.75rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:4px; }
-  .nav-knopf:hover { background:rgba(136,187,238,0.25); border-color:#a0c0ff; color:#ffffff; }
+  .nav-knopf { background:linear-gradient(180deg, rgba(136,187,238,0.14), rgba(100,150,220,0.08)); border:1px solid rgba(150,200,255,0.3); color:#d8e8ff; cursor:pointer; padding:5px 12px; border-radius:6px; font:600 0.78rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+  .nav-knopf:hover { background:linear-gradient(180deg, rgba(136,187,238,0.32), rgba(100,150,220,0.2)); border-color:#b0d5ff; color:#ffffff; box-shadow:0 0 10px rgba(140,190,255,0.35); transform:translateY(-1px); }
 
   /* M29: Himmels-Ruhe-Modus Weicher Ausblend-Effekt */
   #hint, #zeitKontrolle, #sternen-reise-ui, #tooltip, #infoKarte, #schnellNav, [id*="katalog"], [class*="katalog"], [id*="kompass"], .kompass-hud {
@@ -59,9 +59,9 @@
   <div id="tooltip" style="position:fixed; pointer-events:none; color:#f0f8ff; padding:6px 11px; font:11px system-ui; display:none; z-index:100; background:linear-gradient(180deg, rgba(1,2,8,1), rgba(2,4,12,1)); border:1px solid rgba(140,185,255,0.4); border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,0.5); backdrop-filter:blur(14px);"></div>
   
   <!-- Katalog-Container (links) -->
-  <div id="katalogContainer" style="position:fixed; top:3.5rem; left:0.65rem; z-index:20; max-height:52vh; width:184px;"></div>
+  <div id="katalogContainer" style="position:fixed; top:3.2rem; left:0.5rem; z-index:20; max-height:40vh; width:142px;"></div>
   
-  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.75rem; right:0.75rem; z-index:20; padding:6px 10px; display:flex; flex-direction:column; gap:2px; width:140px; border-radius:8px; color:#c0d4f0;">
+  <div id="zeitKontrolle" class="hud-glas" style="position:fixed; bottom:0.5rem; right:0.5rem; z-index:20; padding:4px 8px; display:flex; flex-direction:column; gap:2px; width:118px; border-radius:8px; color:#c0d4f0;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span style="font-size:0.55rem; opacity:0.75; letter-spacing:0.05em;">ZEIT</span>
       <button id="jetztKnopf" class="nav-knopf" style="padding:0 4px; font-size:0.55rem;">Jetzt</button>
@@ -121,11 +121,11 @@
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   // Fifos Himmelsdom - Initialisierung der Welt
-  let { szene, kamera, renderer, los } = buehne(0x1a2a4a);
+  let { szene, kamera, renderer, los } = buehne(0x040716);
   const ziel = steuerung(kamera, renderer);
   
   renderer.toneMapping = THREE.LinearToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.25;
   kamera.far = 5000;
 
   // Kamera fest auf Kuppel-Überblick positionieren (z=160 für optimale Übersicht)
@@ -168,13 +168,13 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom – Pipeline aktivieren (niedrigere Schwelle, mehr Stärke für klar sichtbares Sternenleuchten)
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.45, staerke: 0.85, radius: 0.5 });
+  // Bloom-Pipeline für leuchtende, gut erkennbare Sterne mit edlem Glanz
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.45, staerke: 0.65, radius: 0.38 });
 
-  // Shader-Uniforms angepasst für höhere Brillanz und deutlichere Linien
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.25 });
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 1.0 });
-  justiereClusterHalo({ weichheit: 0.65, kernKontrast: 2.5 });
+  // Shader-Uniforms für strahlende Sterne & klare Himmels-Präsenz
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 1.45 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 320.0, minOpazitaet: 0.62 });
+  justiereClusterHalo({ weichheit: 0.72, kernKontrast: 1.45 });
   aktiviereSpektralFarben(true);
 
   const zeitSlider = document.getElementById('zeitSlider');
@@ -497,8 +497,8 @@
     if (camPos.lengthSq() < 0.01) camPos.set(0, 1, 0);
     kamera.position.copy(camPos);
     kamera.lookAt(ziel);
-    fokusRahmen.materialRef.opacity = 0.55 * eased;
-    if (kameraAnim.vergleichsModus) fokusRahmen2.materialRef.opacity = 0.55 * eased;
+    fokusRahmen.materialRef.opacity = 0.85 * eased;
+    if (kameraAnim.vergleichsModus) fokusRahmen2.materialRef.opacity = 0.85 * eased;
     if (fortschritt >= 1) {
       const zielSternbild = kameraAnim.sternbild;
       const warVergleich = kameraAnim.vergleichsModus;
