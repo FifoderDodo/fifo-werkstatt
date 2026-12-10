@@ -1184,3 +1184,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr'), buehne.js (ALT-Text nicht genau einmal gefunden: 'camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight,').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr').)
 ```
+
+## Teil 129 (10.12.2026 19:26)
+Vorher verstanden: Der schwarze Bildschirm entsteht, weil index.html unvollständig ist und keine Initialisierung der 3D-Szene, kein Rendern und keine Aktivierung der Shader/Post-Processing-Pipelines stattfindet. Alle Aktivierungsfunktionen (Bloom, Funkeln, Spektralfarben, Atmosphäre, Nebel, Kompass) werden nie aufgerufen.
+
+Ersetze index.html durch einen kompletten, funktionsfähigen Einstieg, der alle Module lädt, die Szene aufbaut, alle Aktivierungsfunktionen aufruft und einen Render-Loop mit Updates startet.
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
+```
