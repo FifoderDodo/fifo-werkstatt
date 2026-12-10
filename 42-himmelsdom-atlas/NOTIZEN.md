@@ -1365,3 +1365,12 @@ Hintergrundsterne in himmel.js mit Spektralfarben (Gold, Weiß, Blau) versehen, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 149 (11.12.2026 00:51, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde rahmt die Sternbild-Schale sauber mit den Himmelsringen (Radius 66.4–67.2 statt 54.2–54.8), vertieft das Milchstraßen-Staubband leicht, gleicht die Info-Karte an den `.hud-glas`-Stil an und entfernt einen ungenutzten Export in `infokarte.js`. Dabei darf keine Überlappung der HUD-Elemente entstehen und alle bestehenden Interaktionen müssen fehlerfrei weiterlaufen.
+
+Himmelsringe in `himmelsKompass.js` auf Radius 66.4–67.2 um die Sternbild-Schale gelegt, Milchstraßen-Staubband in `atmosphaere.js` auf 520 Partikel vertieft, Info-Karte in `infokarte.js` optisch an `.hud-glas` angeglichen, ungenutzten Export `aktualisiereKapitelAnsicht` entfernt und den Politur-Meilenstein in `PLAN.md` vor M34 eingetragen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
