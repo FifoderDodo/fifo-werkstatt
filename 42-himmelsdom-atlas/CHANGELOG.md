@@ -211,3 +211,7 @@
 ## Version 53 – 10.12.2026
 - Meilenstein: M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 - Meilensteine in PLAN.md synchronisiert, M32 abgehakt und M33 sauber hinzugefügt, um die Konsistenz des Projektes zu wahren.
+
+## Version 54 – 11.12.2026
+- Meilenstein: Politur: Doppeltes Inline-Skript aus index.html in main.js überführt, tote Imports entfernt, runde leuchtende Sternpunkte per Radial-Shader statt harter Quadrate, Katalog-Buttons (.nav-knopf) im dunklen Glas-Stil harmonisiert und Himmelsringe eingebunden.
+- Das doppelte Inline-Skript in index.html wurde durch main.js ersetzt, alle fehlenden Imports und das falsche buehne()-Destructuring korrigiert, ein eigener Katalog-Container angelegt und ein Radial-Shader für runde Sternpunkte samt Linien-Hervorhebung sowie .hud-glas/.nav-knopf-Styling ergänzt. Der Pflicht-Selbsttest (pruefen.py 3d) und der Browser-Test (browser.py 3d) liefen ohne Konsolenfehler m Den Fehler gleich repariert.
