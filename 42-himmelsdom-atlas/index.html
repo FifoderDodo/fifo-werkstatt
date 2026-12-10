@@ -26,6 +26,7 @@
     import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv } from "./sternenReise.js";
     import { gruppiereInHimmelssektoren, starteLinienWachstum, aktualisiereLinienWachstum } from "./regionenWachstum.js";
     import { STERNBILDER } from "./katalogDaten.js";
+    import { Store } from "./store.js";
 
     const { scene, camera, renderer, ziel } = buehne(0x000000);
     
@@ -33,20 +34,21 @@
     camera.far = 2000;
     camera.updateProjectionMatrix();
 
-    const ambient = new THREE.AmbientLight(0xffffff, 1.2);
+    const ambient = new THREE.AmbientLight(0xffffff, 1.8);
     scene.add(ambient);
-    const punktLicht = new THREE.PointLight(0xffffff, 5.0);
+    const punktLicht = new THREE.PointLight(0xffffff, 8.0);
     punktLicht.position.set(0, 50, 100);
     scene.add(punktLicht);
     
-    camera.position.set(0, 0, 400);
+    camera.position.set(0, 0, 200);
     camera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
     
-    const sternMesh = erzeugeSternenfeld(scene, 5000);
+    const sternMesh = erzeugeSternenfeld(scene, 1000);
+    scene.add(sternMesh);
     setzeSternMeshRef(sternMesh);
 
     const nebelGruppe = erzeugeDezentenNebel(scene);
@@ -54,18 +56,42 @@
 
     // Bloom-Pipeline aktivieren
     const bloom = aktiviereBloomPipeline(renderer, scene, camera);
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.8, leuchtStaerke: 0.2 });
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.55, leuchtStaerke: 0.65 });
+    konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 320.0, minOpazitaet: 0.35 });
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
+    // Store-Events abonnieren
+    Store.on('fokus:change', ({ sternbild, aktiv }) => {
+      if (aktiv && sternbild) {
+        zeigeInfoKarte(sternbild);
+        markiereKatalogEintrag(sternbild);
+      } else {
+        schliesseInfoKarte();
+      }
+    });
+
+    Store.on('tour:change', ({ current, aktiv }) => {
+      if (aktiv && current) {
+        zeigeInfoKarte(current);
+        markiereKatalogEintrag(current);
+      }
+    });
+
+    Store.on('vergleich:change', ({ liste, aktiv }) => {
+      // Vergleichs-UI wird in katalogUI.js über Store-Events reagieren
+    });
+
+    Store.on('ruhe:change', ({ aktiv }) => {
+      document.body.classList.toggle('ruhe-modus', aktiv);
+    });
+
     initialisiereKatalog(STERNBILDER, (sternbild) => {
-      zeigeInfoKarte(sternbild);
-      markiereKatalogEintrag(sternbild);
+      Store.setFokus(sternbild, true);
     }, document.body);
 
     initialisiereSternenReise(STERNBILDER, (sternbild) => {
-      zeigeInfoKarte(sternbild);
-      markiereKatalogEintrag(sternbild);
+      Store.setFokus(sternbild, true);
     });
 
     setzeSternbilderDaten(STERNBILDER);
@@ -93,6 +119,13 @@
       aktualisiereLinienWachstum();
       aktualisiereSternenReise();
       animateHimmel();
+
+      // Ruhe-Modus: HUD ausblenden
+      if (Store.getState().ruheModus) {
+        document.querySelectorAll('#katalogContainer, #himmelsKompass, #zeitKontrolle, #hinweisToast').forEach(el => {
+          if (el) el.style.opacity = '0';
+        });
+      }
 
       renderer.render(scene, camera);
     }
