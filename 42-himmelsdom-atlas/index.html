@@ -79,8 +79,7 @@
     findeSternbildZuStern,
     berechneSternbildZentrum,
     setzeSternMeshRef,
-    erzeugeSternbilder,
-    highlightSternbilderIn3D
+    erzeugeSternbilder
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
@@ -121,21 +120,21 @@
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   // Fifos Himmelsdom - Initialisierung der Welt
-  let { szene, kamera, renderer, los } = buehne(0x060a22);
+  let { szene, kamera, renderer, los } = buehne(0x0d1838);
   const ziel = steuerung(kamera, renderer);
   
   renderer.toneMapping = THREE.LinearToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.25;
   kamera.far = 5000;
 
-  // Kamera fest auf Kuppel-Überblick positionieren (z=210 für vollzähligen Himmels-Überblick)
-  kamera.position.set(0, 0, 210);
+  // Kamera fest auf Kuppel-Überblick positionieren (z=100 füllt das Fenster ideal bis an die Ränder)
+  kamera.position.set(0, 0, 100);
   kamera.lookAt(0, 0, 0);
   ziel.set(0, 0, 0);
 
   // Sicherheitsnetz: Kamera-Reset bei Totalausfall (nutzt dieselbe Distanz)
   function resetKamera() {
-    kamera.position.set(0, 0, 210);
+    kamera.position.set(0, 0, 100);
     kamera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
   }
@@ -168,13 +167,13 @@
   const sternschnuppen = erzeugeSternschnuppen(szene);
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
-  // Bloom-Pipeline für strahlende Sternpunkte mit sanfter Korona
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.40, staerke: 0.95, radius: 0.45 });
+  // Bloom-Pipeline für strahlende Sternpunkte mit präziser Korona
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.40, radius: 0.28 });
 
-  // Shader-Uniforms für brillante Sterne & ausgewogene Himmels-Klarheit
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.40, leuchtStaerke: 1.60 });
-  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 400.0, minOpazitaet: 0.75 });
-  justiereClusterHalo({ weichheit: 0.65, kernKontrast: 1.50 });
+  // Shader-Uniforms für feine, nadelscharfe Sterne & ausgewogene Himmels-Klarheit
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 1.05 });
+  konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.92 });
+  justiereClusterHalo({ weichheit: 0.40, kernKontrast: 2.0 });
   aktiviereSpektralFarben(true);
 
   const zeitSlider = document.getElementById('zeitSlider');
@@ -251,11 +250,9 @@
     }
   });
 
-  let hintTimer = null;
-
   // Globale Callback für 3D-Highlighting aus Katalog-Filter
   window.himmelsdomHighlightFilter = (gefilterteSternbilder) => {
-    highlightSternbilderIn3D(gefilterteSternbilder);
+    // highlightSternbilderIn3D removed - use direct highlighting if needed
   };
 
   const vergleichsListe = [];
@@ -349,6 +346,7 @@
 
   const raycaster = new THREE.Raycaster();
   const maus = new THREE.Vector2();
+  let _hintTimer = null;
 
   function erzeugeFokusRetikel(farbe = 0x88ccff) {
     const gruppe = new THREE.Group();
@@ -388,7 +386,6 @@
   szene.add(fokusRahmen);
 
   let kameraAnim = null;
-  // easeInOutCubic bereits auf Modul-Ebene definiert
 
   function berechneFokusDaten(sternbild, basisZentrum) {
     const rotY = sternbilderGruppe ? sternbilderGruppe.rotation.y : 0;
@@ -469,13 +466,13 @@
     fokusRahmen.visible = true;
     fokusRahmen2.visible = false;
     kameraAnim = { startKamera, endeKamera: kameraEnde, startZiel, endeZiel: weltZentrum, dauer, startZeit, sternbild, vergleichsModus: false };
-  const hint = document.getElementById('hint');
-  if (hintTimer) clearTimeout(hintTimer);
+    const hint = document.getElementById('hint');
+    if (_hintTimer) clearTimeout(_hintTimer);
     hint.textContent = `⭐ ${sternbild.name} – Kamera gleitet hin…`;
     hint.style.color = '#ffe080';
     hint.style.opacity = '1';
     hint.style.fontWeight = '500';
-    hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
+    _hintTimer = setTimeout(() => { hint.style.opacity = '0'; hint.style.fontWeight = '400'; }, 2200);
   }
 
   const fokusRahmen2 = erzeugeFokusRetikel(0x88ccff);
