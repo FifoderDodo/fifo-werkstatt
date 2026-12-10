@@ -11,7 +11,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 12 von etwa 12 |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
 | [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 122 von etwa 9999 |
-| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 7 von etwa 7 |
+| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 8 von etwa 7 |
 | [Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
