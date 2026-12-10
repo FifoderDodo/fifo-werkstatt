@@ -270,8 +270,8 @@
     const namenEl = document.getElementById('vergleichsNamen');
     if (vergleichsListe.length === 2) {
       vergleichsModusAktiv = true;
-      anzeige.style.display = 'flex';
-      namenEl.textContent = `${vergleichsListe[0].name} ↔ ${vergleichsListe[1].name}`;
+      if (anzeige) anzeige.style.display = 'flex';
+      if (namenEl) namenEl.textContent = `${vergleichsListe[0].name} ↔ ${vergleichsListe[1].name}`;
       
       const z1 = berechneSternbildZentrum(vergleichsListe[0]);
       const z2 = berechneSternbildZentrum(vergleichsListe[1]);
@@ -293,13 +293,13 @@
       fokusRahmen.scale.setScalar(r1);
       fokusRahmen.lookAt(kameraEnde);
       fokusRahmen.visible = true;
-      fokusRahmen.materialRef.color.setHex(vergleichsListe[0].farbe || 0x88ccff);
+      if (fokusRahmen.materialRef) fokusRahmen.materialRef.color.setHex(vergleichsListe[0].farbe || 0x88ccff);
       
       fokusRahmen2.position.copy(weltZ2);
       fokusRahmen2.scale.setScalar(r2);
       fokusRahmen2.lookAt(kameraEnde);
       fokusRahmen2.visible = true;
-      fokusRahmen2.materialRef.color.setHex(vergleichsListe[1].farbe || 0xffcc66);
+      if (fokusRahmen2.materialRef) fokusRahmen2.materialRef.color.setHex(vergleichsListe[1].farbe || 0xffcc66);
       
       kameraAnim = { 
         startKamera: kamera.position.clone(), 
@@ -313,7 +313,7 @@
       };
     } else {
       vergleichsModusAktiv = false;
-      anzeige.style.display = 'none';
+      if (anzeige) anzeige.style.display = 'none';
       fokusRahmen.visible = false;
       fokusRahmen2.visible = false;
       if (window.himmelsdomHighlightFilter) {
