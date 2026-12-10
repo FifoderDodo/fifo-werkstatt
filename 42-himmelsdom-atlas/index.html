@@ -7,117 +7,14 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { overflow: hidden; font-family: system-ui, sans-serif; background: #001122; }
-    #canvas-container { width: 100vw; height: 100vh; }
     button { font-family: inherit; }
     input[type="range"] { width: 100%; }
+    .hud-glas { background: rgba(10, 16, 36, 0.78); border: 1px solid rgba(140, 185, 255, 0.24); border-radius: 10px; backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+    .nav-knopf { background: rgba(20, 32, 68, 0.72); color: #cde0ff; border: 1px solid rgba(140, 185, 255, 0.28); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .nav-knopf:hover { background: rgba(45, 72, 130, 0.85); border-color: rgba(140, 185, 255, 0.55); }
   </style>
 </head>
 <body>
-  <div id="canvas-container"></div>
-
-    <script type="module">
-    import { buehne, steuerung, drehen } from "./buehne.js";
-    import { initialisiereHimmel, erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, animate as animateHimmel, rotiereHimmel } from "./himmel.js";
-    import { konfiguriereBloomUniforms, konfiguriereSternLOD, aktualisiereAtmosphaere } from "./atmosphaere.js";
-    import { erzeugeDezentenNebel, aktualisiereDezentenNebel, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
-    import { initialisiereHimmelsKompass, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
-    import { initialisiereKarte, zeigeInfoKarte, schliesseInfoKarte, aktualisiereKapitelAnsicht } from "./infokarte.js";
-    import { initialisiereKatalog, markiereKatalogEintrag, zeichneListe } from "./katalogUI.js";
-    import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv } from "./sternenReise.js";
-    import { gruppiereInHimmelssektoren, starteLinienWachstum, aktualisiereLinienWachstum } from "./regionenWachstum.js";
-    import { STERNBILDER } from "./katalogDaten.js";
-    import { Store } from "./store.js";
-
-    const { scene, camera, renderer, ziel } = buehne(0x001122);
-    
-    const ambient = new THREE.AmbientLight(0xffffff, 0.8);
-    scene.add(ambient);
-    const directional = new THREE.DirectionalLight(0xffffff, 1.5);
-    directional.position.set(10, 10, 10);
-    scene.add(directional);
-    
-    camera.position.set(0, 50, 150);
-    camera.lookAt(0, 0, 0);
-    steuerung(camera, renderer, ziel);
-
-    initialisiereHimmel(scene);
-    
-    const sternMesh = erzeugeSternenfeld(scene, 1000);
-    scene.add(sternMesh);
-    setzeSternMeshRef(sternMesh);
-
-    initialisiereHimmelsKompass(scene);
-    initialisiereKarte();
-    // Store-Events abonnieren
-    Store.on('fokus:change', ({ sternbild, aktiv }) => {
-      if (aktiv && sternbild) {
-        zeigeInfoKarte(sternbild);
-        markiereKatalogEintrag(sternbild);
-      } else {
-        schliesseInfoKarte();
-      }
-    });
-
-    Store.on('tour:change', ({ current, aktiv }) => {
-      if (aktiv && current) {
-        zeigeInfoKarte(current);
-        markiereKatalogEintrag(current);
-      }
-    });
-
-    Store.on('vergleich:change', ({ liste, aktiv }) => {
-      // Vergleichs-UI wird in katalogUI.js über Store-Events reagieren
-    });
-
-    Store.on('ruhe:change', ({ aktiv }) => {
-      document.body.classList.toggle('ruhe-modus', aktiv);
-    });
-
-    initialisiereKatalog(STERNBILDER, (sternbild) => {
-      Store.setFokus(sternbild, true);
-    }, document.body);
-
-    initialisiereSternenReise(STERNBILDER, (sternbild) => {
-      Store.setFokus(sternbild, true);
-    });
-
-    setzeSternbilderDaten(STERNBILDER);
-    const sternPositionen = gibSternPositionen();
-    gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
-
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    let letzteZeit = performance.now();
-    function renderLoop(zeit) {
-      const dt = Math.min((zeit - letzteZeit) / 1000, 0.1);
-      letzteZeit = zeit;
-
-      rotiereHimmel(sternMesh, 0.00005 * dt * 60);
-      if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
-      
-      aktualisiereAtmosphaere();
-      aktualisiereDezentenNebel(nebelGruppe);
-      aktualisiereSternschnuppen(sternschnuppenSystem);
-      aktualisiereHimmelsKompass(camera);
-      aktualisiereLinienWachstum();
-      aktualisiereSternenReise();
-      animateHimmel();
-
-      // Ruhe-Modus: HUD ausblenden
-      if (Store.getState().ruheModus) {
-        document.querySelectorAll('#katalogContainer, #himmelsKompass, #zeitKontrolle, #hinweisToast').forEach(el => {
-          if (el) el.style.opacity = '0';
-        });
-      }
-
-      renderer.render(scene, camera);
-    }
-
-    renderer.setAnimationLoop(renderLoop);
-  </script>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
