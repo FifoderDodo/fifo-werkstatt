@@ -80,7 +80,8 @@
     rotiereHimmel,
     findeSternbildZuStern,
     berechneSternbildZentrum,
-    setzeSternMeshRef
+    setzeSternMeshRef,
+    setzeSternbilderDaten
   } from "./himmel.js";
   import { zeigeInfoKarte, schliesseInfoKarte } from "./infokarte.js";
   import {
@@ -156,7 +157,8 @@
   sternMesh.frustumCulled = false;
   setzeSternMeshRef(sternMesh);
 
-  // Sicherstellen, dass die Geometrie bereit ist
+  // Datenbindung & Sektorierung
+  setzeSternbilderDaten(STERNBILDER);
   const sternPositionen = gibSternPositionen();
   gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
   const sternbilderGruppe = erzeugeSternbilderLokal(szene, STERNBILDER, sternPositionen);
@@ -517,9 +519,10 @@
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
     if (fokusRahmen.visible && !kameraAnim) {
-      const basisOpazitaet = 0.35;
-      const puls = 0.08 * Math.sin(jetzt * Math.PI * 1.8);
-      fokusRahmen.materialRef.opacity = Math.max(0, Math.min(1, basisOpazitaet + puls));
+      const basisOpazitaet = 0.32;
+      // Organisches Atmen durch zwei überlagerte Wellen
+      const puls = 0.06 * Math.sin(jetzt * 1.4) + 0.03 * Math.sin(jetzt * 3.8);
+      fokusRahmen.materialRef.opacity = Math.max(0.1, Math.min(0.6, basisOpazitaet + puls));
       if (fokusRahmen2.visible) fokusRahmen2.materialRef.opacity = fokusRahmen.materialRef.opacity;
     }
     if (!kameraAnim) return;
