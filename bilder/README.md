@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternen-Shader 2: Goldene Spirale
+2026-12-10
+
+![Sternen-Shader 2: Goldene Spirale](20261210-143042.svg)
+
 ### Blauer Punkt-Punkt-Baum
 2026-12-10
 
