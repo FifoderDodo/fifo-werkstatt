@@ -29,7 +29,7 @@ export function setzeSternMeshRef(mesh) {
   window.himmelsdomHighlight3D = highlightSternbilderIn3D;
 }
 
-function highlightSternbilderIn3D(sternbilder) {
+export function highlightSternbilderIn3D(sternbilder) {
   if (!_sternMeshRef || !_sternPositionen) return;
 
   if (!sternbilder || sternbilder.length === 0 || (_sternbilderDaten && sternbilder.length >= _sternbilderDaten.length)) {
