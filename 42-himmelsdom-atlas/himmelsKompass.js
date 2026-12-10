@@ -88,10 +88,10 @@ export function initialisiereHimmelsKompass() {
     width: "64px",
     height: "64px",
     borderRadius: "50%",
-    background: "rgba(12, 18, 40, 0.78)",
-    border: "1px solid rgba(140, 185, 255, 0.24)",
+    background: "rgba(6, 12, 28, 0.44)",
+    border: "1px solid rgba(140, 185, 255, 0.16)",
     backdropFilter: "blur(10px)",
-    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+    boxShadow: "0 4px 18px rgba(0, 0, 0, 0.25)"
   });
 
   const zeiger = document.createElement("div");
@@ -166,12 +166,13 @@ export function initialisiereHimmelsKompass() {
   const anzeige = document.createElement("div");
   anzeige.textContent = "N · 0° (+0°)";
   Object.assign(anzeige.style, {
-    background: "rgba(10, 14, 34, 0.75)",
+    background: "rgba(6, 12, 28, 0.44)",
     color: "#cfe4ff",
-    border: "1px solid rgba(136, 204, 255, 0.28)",
+    border: "1px solid rgba(140, 185, 255, 0.14)",
     borderRadius: "999px",
+    backdropFilter: "blur(10px)",
     padding: "0.12rem 0.5rem",
-    fontSize: "0.68rem",
+    fontSize: "0.64rem",
     letterSpacing: "0.03em",
     whiteSpace: "nowrap"
   });
@@ -181,12 +182,13 @@ export function initialisiereHimmelsKompass() {
   schalter.id = "gradnetz-schalter";
   schalter.textContent = "Gradnetz: An";
   Object.assign(schalter.style, {
-    background: "rgba(10, 14, 34, 0.72)",
+    background: "rgba(6, 12, 28, 0.44)",
     color: "#9ec4ff",
-    border: "1px solid rgba(136, 204, 255, 0.28)",
+    border: "1px solid rgba(140, 185, 255, 0.14)",
     borderRadius: "999px",
+    backdropFilter: "blur(10px)",
     padding: "0.12rem 0.5rem",
-    fontSize: "0.64rem",
+    fontSize: "0.62rem",
     fontFamily: "monospace",
     letterSpacing: "0.03em",
     cursor: "pointer",
@@ -246,27 +248,27 @@ export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe.name = "HimmelsRinge";
 
   // 1. Himmelsäquator (XZ-Ebene, kühles Blau)
-  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.5));
-  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.22, depthWrite: false });
+  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.5));
+  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
   _ringeGruppe.add(new THREE.Line(aequatorGeo, aequatorMat));
-  _ringeGruppe.add(teilstriche(51.5, 24, 1.3, 0x6699dd, 0.28));
+  _ringeGruppe.add(teilstriche(54.5, 24, 1.3, 0x6699dd, 0.22));
 
   // 2. Ekliptik (23.44° Neigung, warmes Gold)
   const ekliptikGruppe = new THREE.Group();
   ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
-  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.8));
-  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.25, depthWrite: false });
+  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.8));
+  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false });
   ekliptikGruppe.add(new THREE.Line(ekliptikGeo, ekliptikMat));
-  ekliptikGruppe.add(teilstriche(51.8, 12, 1.6, 0xd8a855, 0.32));
+  ekliptikGruppe.add(teilstriche(54.8, 12, 1.5, 0xd8a855, 0.25));
   _ringeGruppe.add(ekliptikGruppe);
 
   // 3. Lokaler Meridian (YZ-Ebene, dezentes Silberblau)
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "HimmelsMeridian";
-  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(51.2));
+  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(54.2));
   const meridianRing = new THREE.Line(
     meridianGeo,
-    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.14, depthWrite: false })
+    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   meridianRing.rotation.z = Math.PI / 2;
   _meridianGruppe.add(meridianRing);
