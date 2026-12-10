@@ -191,3 +191,7 @@
 ## Version 48 – 10.12.2026
 - Meilenstein: Politur: Kompass-HUD kompakter (64px, Anzeige & Gradnetz nebeneinander) für freieren Nordhimmel, Milchstraßen-Staubband dezenter vertieft, doppelten Kamera-Reset/Keydown-Listener & toten Code (maxRadius, redundante Highlight-Farbzuweisung, _netzSchalterEl) entfernt.
 - Kompass-HUD auf 64 px kompaktiert und Anzeige sowie Gradnetz-Schalter nebeneinander gesetzt, Milchstraßen-Staubband leicht vertieft, doppelten Kamera-Reset/Keydown-Listener in index.html zusammengeführt sowie toten Code (_netzSchalterEl, _sternPositionenRef, maxRadius, redundante Highlight-Farbzuweisung) entfernt.
+
+## Version 49 – 10.12.2026
+- Meilenstein: Politur: Stern-Schärfe & UI-Ränder – Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42, LOD 12/300/0.38 für feinste Punkte; Kompass 8px weiter vom Rand, Katalog 180px Breite, toter Export `erzeugeSternbilder` aus himmel.js entfernt; FRAGE: Wintergoldhähnchen-Referenztextur für Partikel.
+- Shader-Uniforms für Bloom (0.58/0.48), Halo (0.30/2.6) und LOD (12/300/0.38) angepasst; Kompass-HUD-Abstand auf 1.5rem erhöht; Meilenstein in PLAN.md abgehakt.
