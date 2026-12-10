@@ -84,7 +84,10 @@ export function erzeugeSternenfeld(szene, anzahl) {
         const z = r * Math.cos(phi);
         pos.set([x, y, z], i * 3);
         _sternPositionen[i] = new THREE.Vector3(x, y, z);
-        col.set([0.9, 0.9, 1.0], i * 3);
+        const w = (i * 37) % 10;
+        if (w < 2) col.set([1.0, 0.88, 0.68], i * 3);
+        else if (w < 6) col.set([0.94, 0.96, 1.0], i * 3);
+        else col.set([0.72, 0.86, 1.0], i * 3);
     }
 
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
