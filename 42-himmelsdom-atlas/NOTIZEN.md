@@ -1073,3 +1073,12 @@ Shader-Kern auf Exponent 48 erhöht, Vergleichs-UI mit goldenem Glow veredelt un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 119 (10.12.2026 13:09)
+Vorher verstanden: Den M32 Sternbild-Vergleichsmodus visuell polieren – Vergleichs-UI kontrastreicher, Fokus-Retikel klarer unterscheidbar, toten Code (Highlight-Callback, doppelte Imports) entfernen und Shader-Brillanz für beide Sternbilder im Vergleich sichern.
+
+Politur-Meilenstein vor M32 in PLAN.md eingefügt; Vergleichs-HUD mit stärkerem Gold-Glow, Retikel-Pulsing synchronisiert, ungenutzten `window.himmelsdomHighlightFilter` und toten Import `highlightSternbilderIn3D` entfernt, Kamera-Animations-Logik für Vergleichsmodus bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
