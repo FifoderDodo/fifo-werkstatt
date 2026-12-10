@@ -1338,3 +1338,12 @@ In atmosphaere.js wurde `aktiviereSternFunkeln` auf `THREE.Points` umgestellt un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 146 (11.12.2026 00:20, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde richtet die drei oberen HUD-Elemente bündig auf 14px aus, holt die Kamera für einen volleren Himmelsdom-Überblick etwas näher heran (Z=118), bindet das bisher ungenutzte Shader-Uniform `uKernExponent` für schärfere Sternkerne ein und entfernt tote Exporte sowie globale `window`-Hooks. Dabei muss darauf geachtet werden, dass keine genutzten Importe brechen und die HUD-Elemente s
+
+Die oberen HUD-Elemente (Katalog, Kompass, Sternen-Reise) sind jetzt bündig auf 14px ausgerichtet, die Kamera steht näher am Himmelsdom (0, 24, 118) und `uKernExponent` (10.5) steuert nun direkt den Sternkern-Shader; zudem wurden tote Exporte (`findeSternbildZuStern`, `berechneSternbildZentrum`, leeres `animate`) und ungenutzte `window.himmelsdomHighlight*`-Hooks entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
