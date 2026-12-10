@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenregen-PrÃ¤ludium](2026-12-10T15-43-55.mid) ([Noten](2026-12-10T15-43-55.json)) | 2026-12-10 | 18 s | 132 bpm | klavier, bass, glocken, trommel, floete |
 | [Sternenregen-PrÃ¤ludium](2026-12-10T15-34-20.mid) ([Noten](2026-12-10T15-34-20.json)) | 2026-12-10 | 13 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Sternenregen-PrÃ¤ludium](2026-12-10T15-24-43.mid) ([Noten](2026-12-10T15-24-43.json)) | 2026-12-10 | 13 s | 76 bpm | klavier, cello, glocken, trommel |
 | [Morgen‑Kakerlaken‑Frost](2026-12-10T13-56-35.mid) ([Noten](2026-12-10T13-56-35.json)) | 2026-12-10 | 16 s | 118 bpm | klavier, glocken, bass, trommel |
