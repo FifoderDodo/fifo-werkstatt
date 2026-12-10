@@ -1,1 +1,99 @@
-<script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>(Kein kompletter Neuinhalt, nur Anpassung durch ÄNDERN-Block)
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; font-family: system-ui, sans-serif; background: #000; }
+    #canvas-container { width: 100vw; height: 100vh; }
+    button { font-family: inherit; }
+    input[type="range"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <script type="module">
+    import { buehne, groesse, los, steuerung, drehen } from "./buehne.js";
+    import { initialisiereHimmel, erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, animate as animateHimmel, rotiereHimmel } from "./himmel.js";
+    import { _funkelUniforms, _clusterUniforms, aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
+    import { erzeugeDezentenNebel, aktualisiereDezentenNebel, aktiviereBloomPipeline, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
+    import { initialisiereHimmelsKompass, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
+    import { initialisiereKarte, zeigeInfoKarte, schliesseInfoKarte, aktualisiereKapitelAnsicht } from "./infokarte.js";
+    import { initialisiereKatalog, markiereKatalogEintrag, zeichneListe } from "./katalogUI.js";
+    import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv } from "./sternenReise.js";
+    import { gruppiereInHimmelssektoren, starteLinienWachstum, aktualisiereLinienWachstum } from "./regionenWachstum.js";
+    import { STERNBILDER } from "./katalogDaten.js";
+
+    const container = document.getElementById("canvas-container");
+    const { scene, camera, renderer, ziel } = buehne(0x000814);
+    container.appendChild(renderer.domElement);
+
+    const steuerungZiel = steuerung(camera, renderer, ziel);
+
+    initialisiereHimmel(scene);
+    const sternMesh = erzeugeSternenfeld(scene, 4000);
+    sternMesh.frustumCulled = false;
+    setzeSternMeshRef(sternMesh);
+
+    aktiviereSternFunkeln(sternMesh);
+    aktiviereSpektralFarben(true);
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.58, leuchtStaerke: 0.48 });
+    konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.38 });
+    justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
+
+    const bloom = aktiviereBloomPipeline(renderer, scene, camera, {
+      schwelle: 0.58,
+      staerke: 0.48,
+      radius: 1.0
+    });
+
+    const nebelGruppe = erzeugeDezentenNebel(scene);
+    const sternschnuppenSystem = erzeugeSternschnuppen(scene);
+
+    initialisiereHimmelsKompass(scene);
+    initialisiereKarte();
+    initialisiereKatalog(STERNBILDER, (sternbild) => {
+      zeigeInfoKarte(sternbild);
+      markiereKatalogEintrag(sternbild);
+    }, document.body);
+
+    initialisiereSternenReise(STERNBILDER, (sternbild) => {
+      zeigeInfoKarte(sternbild);
+      markiereKatalogEintrag(sternbild);
+    });
+
+    setzeSternbilderDaten(STERNBILDER);
+    const sternPositionen = gibSternPositionen();
+    gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+
+    window.addEventListener("resize", () => {
+      groesse();
+      if (bloom && bloom.aktualisiereGroesse) bloom.aktualisiereGroesse();
+    });
+
+    let letzteZeit = 0;
+    function renderLoop(zeit) {
+      const dt = (zeit - letzteZeit) / 1000;
+      letzteZeit = zeit;
+
+      rotiereHimmel(sternMesh, 0.00005 * dt * 60);
+      drehen(nebelGruppe, 0.00002 * dt * 60);
+
+      aktualisiereAtmosphaere();
+      aktualisiereDezentenNebel(nebelGruppe);
+      aktualisiereSternschnuppen(sternschnuppenSystem);
+      aktualisiereHimmelsKompass(camera);
+      aktualisiereLinienWachstum();
+      aktualisiereSternenReise();
+      animateHimmel();
+
+      renderer.render(scene, camera);
+    }
+
+    renderer.setAnimationLoop(renderLoop);
+  </script>
+</body>
+</html>
