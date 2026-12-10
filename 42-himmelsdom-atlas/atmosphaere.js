@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 28.0 },
+  uKernExponent: { value: 22.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
   uLodMinOpazitaet: { value: 0.50 },
@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 270.0 / max(10.0, -mvPosition.z);
+        float basisGroesse = 320.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(0.75, 1.18, nahSkala) * (0.85 + 0.25 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 1.6, 5.2);
+        gl_PointSize = clamp(sterngroesse, 1.8, 6.2);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -92,12 +92,12 @@ export function aktiviereSternFunkeln(sternMesh) {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
         float kern = exp(-d * d * uKernExponent);
-        float halo = exp(-d * d * 2.2) * 0.46;
+        float halo = exp(-d * d * 3.2) * 0.44;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.2, 1.0) * 0.65);
-        float staerke = (kern * 1.15 + halo) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.3, 1.0) * 0.7);
+        float staerke = (kern * 1.35 + halo) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
-        gl_FragColor = vec4(leuchten * (0.88 + 0.45 * kern), alpha);
+        gl_FragColor = vec4(leuchten * (0.95 + 0.5 * kern), alpha);
       }
     `,
     transparent: true,
@@ -161,7 +161,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.032 * clusterIntensitaet);
+      clusterStaerke.push(0.095 * clusterIntensitaet);
     }
   });
 
@@ -193,9 +193,9 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         float atmen = 0.9 + 0.1 * sin(uZeit * 0.45 + position.x * 0.12 + position.z * 0.12);
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPosition.xyz);
-        float clusterLod = 1.0 - 0.65 * smoothstep(55.0, 128.0, dist);
+        float clusterLod = 1.0 - 0.55 * smoothstep(55.0, 128.0, dist);
         vStaerke = aStaerke * atmen * clusterLod;
-        gl_PointSize = clamp(520.0 / max(-mvPosition.z, 10.0), 8.0, 36.0);
+        gl_PointSize = clamp(720.0 / max(-mvPosition.z, 10.0), 12.0, 64.0);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -210,10 +210,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         vec2 uv = gl_PointCoord - vec2(0.5);
         float dist = length(uv) * 2.0;
         if (dist > 1.0) discard;
-        float gauss = exp(-dist * dist * (8.5 * uHaloWeichheit)) * (1.0 - dist);
+        float gauss = exp(-dist * dist * (7.2 * uHaloWeichheit)) * (1.0 - dist);
         float kern = pow(1.0 - dist, uKernKontrast);
-        vec3 farbe = vFarbe * (gauss + kern * 0.15) * vStaerke * uLeuchtStaerke;
-        gl_FragColor = vec4(farbe, (gauss + kern * 0.1) * vStaerke);
+        vec3 farbe = vFarbe * (gauss + kern * 0.18) * vStaerke * uLeuchtStaerke;
+        gl_FragColor = vec4(farbe, (gauss + kern * 0.12) * vStaerke);
       }
     `,
     transparent: true,
@@ -224,13 +224,60 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   _clusterLeuchten = new THREE.Points(geo, mat);
   _clusterLeuchten.frustumCulled = false;
   zielGruppe.add(_clusterLeuchten);
+
+  // Feines Milchstraßen-Staubband für räumliche Kuppel-Tiefe
+  const staubAnzahl = 380;
+  const staubPos = new Float32Array(staubAnzahl * 3);
+  const staubCol = new Float32Array(staubAnzahl * 3);
+  for (let i = 0; i < staubAnzahl; i++) {
+    const w = (i / staubAnzahl) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+    const r = 68 + Math.random() * 18;
+    const streuY = (Math.random() - 0.5) * 14;
+    const x = Math.cos(w) * r;
+    const z = Math.sin(w) * r;
+    const y = streuY + Math.sin(w * 2.0 + 0.5) * 18;
+    staubPos.set([x, y, z], i * 3);
+    const hell = 0.25 + Math.random() * 0.35;
+    staubCol.set([0.32 * hell, 0.52 * hell, 0.95 * hell], i * 3);
+  }
+  const staubGeo = new THREE.BufferGeometry();
+  staubGeo.setAttribute("position", new THREE.BufferAttribute(staubPos, 3));
+  staubGeo.setAttribute("color", new THREE.BufferAttribute(staubCol, 3));
+  const staubMat = new THREE.ShaderMaterial({
+    vertexShader: `
+      attribute vec3 color;
+      varying vec3 vFarbe;
+      void main() {
+        vFarbe = color;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(240.0 / max(10.0, -mvPosition.z), 1.5, 5.5);
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vFarbe;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+        if (d > 1.0) discard;
+        float weich = exp(-d * d * 4.5);
+        gl_FragColor = vec4(vFarbe, weich * 0.34);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const staubPunkte = new THREE.Points(staubGeo, staubMat);
+  staubPunkte.frustumCulled = false;
+  zielGruppe.add(staubPunkte);
+
   return _clusterLeuchten;
 }
 
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.60, leuchtStaerke = 1.15 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.48, leuchtStaerke = 1.45 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
