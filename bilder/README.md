@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenstaub im Nieselregen
+2026-12-10
+
+![Sternenstaub im Nieselregen](20261210-094542.svg)
+
 ### Gimpel im Frostlicht
 2026-12-10
 
