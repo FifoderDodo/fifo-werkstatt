@@ -37,7 +37,7 @@ sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 1.05, leuchtStaerke: 1.25 });
+konfiguriereBloomUniforms({ bloomSchwelle: 1.12, leuchtStaerke: 1.32 });
 justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.25 });
 
 const sternPositionen = gibSternPositionen();
@@ -120,7 +120,7 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.36 : (idx % 3 === 0 ? 0.28 : 0.22);
+    const basisOpazitaet = idx < 12 ? 0.42 : (idx % 3 === 0 ? 0.34 : 0.28);
     const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xc8dcff), 0.32);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
@@ -152,7 +152,7 @@ function waehleSternbild(sternbild) {
   markiereKatalogEintrag(sternbild);
   highlightSternbilderIn3D([sternbild]);
   for (const [name, linien] of _linienProSternbild.entries()) {
-    const basis = linien.userData.basisOpazitaet || 0.44;
+    const basis = linien.userData.basisOpazitaet || 0.28;
     linien.material.opacity = name === sternbild.name ? 0.92 : basis * 0.32;
   }
 }
