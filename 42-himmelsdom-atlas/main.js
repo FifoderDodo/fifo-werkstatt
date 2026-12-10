@@ -19,17 +19,17 @@ container.appendChild(renderer.domElement);
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 
-camera.position.set(0, 30, 80);
+camera.position.set(0, 0, 150);
 camera.lookAt(0, 0, 0);
 ziel.set(0, 0, 0);
 
 const steuerungZiel = steuerung(camera, renderer, ziel);
 
 initialisiereHimmel(scene);
-const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+const ambientLight = new THREE.AmbientLight(0xffffff, 2.5);
 scene.add(ambientLight);
-const dirLight = new THREE.DirectionalLight(0x88aaff, 0.3);
-dirLight.position.set(50, 100, 50);
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+dirLight.position.set(50, 50, 50);
 scene.add(dirLight);
 
 const anzahl = 6000;
@@ -37,7 +37,7 @@ const sternGeometrie = new THREE.BufferGeometry();
 const pos = new Float32Array(anzahl * 3);
 for (let i = 0; i < anzahl * 3; i++) pos[i] = (Math.random() - 0.5) * 400;
 sternGeometrie.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-const sternMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 3.0, sizeAttenuation: true, transparent: true, opacity: 0.95 });
+const sternMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 2.0, sizeAttenuation: true, transparent: true, opacity: 0.8 });
 const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
 sternMesh.frustumCulled = false;
 scene.add(sternMesh);
