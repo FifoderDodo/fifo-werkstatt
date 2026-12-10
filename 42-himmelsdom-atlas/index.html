@@ -14,7 +14,7 @@
   .nav-knopf { background:linear-gradient(180deg, rgba(136,187,238,0.14), rgba(100,150,220,0.08)); border:1px solid rgba(150,200,255,0.3); color:#d8e8ff; cursor:pointer; padding:5px 12px; border-radius:6px; font:600 0.78rem system-ui; transition:all 0.2s; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
   .nav-knopf:hover { background:linear-gradient(180deg, rgba(136,187,238,0.32), rgba(100,150,220,0.2)); border-color:#b0d5ff; color:#ffffff; box-shadow:0 0 10px rgba(140,190,255,0.35); transform:translateY(-1px); }
 
-  .vergleichs-hud { display:none; align-items:center; gap:8px; padding:3px 12px; font-size:0.72rem; color:#ffe080; border-radius:12px; border:1px solid rgba(255,210,80,0.4); background:linear-gradient(180deg, rgba(28,20,10,0.92), rgba(18,12,6,0.96)); box-shadow:0 6px 20px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,220,120,0.15); letter-spacing:0.02em; }
+  .vergleichs-hud { display:none; align-items:center; gap:8px; padding:3px 12px; font-size:0.72rem; color:#ffe080; border-radius:12px; border:1px solid rgba(255,210,80,0.5); background:linear-gradient(180deg, rgba(34,26,12,0.95), rgba(20,14,6,0.98)); box-shadow:0 8px 28px rgba(0,0,0,0.7), 0 0 15px rgba(255,210,80,0.15), inset 0 1px 1px rgba(255,220,120,0.2); letter-spacing:0.02em; text-shadow:0 0 8px rgba(255,200,50,0.4); }
 
   /* M29: Himmels-Ruhe-Modus Weicher Ausblend-Effekt */
   #hint, #zeitKontrolle, #sternen-reise-ui, #tooltip, #infoKarte, #schnellNav, [id*="katalog"], [class*="katalog"], [id*="kompass"], .kompass-hud {
@@ -175,10 +175,10 @@
   const himmelsRinge = erzeugeHimmelsRinge(szene);
   
   // Bloom-Pipeline für strahlende Sternpunkte mit präziser Korona
-  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.62, staerke: 0.44, radius: 0.10 });
+  aktiviereBloomPipeline(renderer, szene, kamera, { schwelle: 0.65, staerke: 0.48, radius: 0.12 });
 
   // Shader-Uniforms für nadelscharfe Sterne & ausgewogene Himmels-Klarheit
-  konfiguriereBloomUniforms({ bloomSchwelle: 0.62, leuchtStaerke: 0.44, kernExponent: 48 });
+  konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 0.48, kernExponent: 48.0 });
   konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 280.0, minOpazitaet: 0.35 });
   justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
   aktiviereSpektralFarben(true);
@@ -527,13 +527,15 @@
 
   function aktualisiereKameraAnimation() {
     const jetzt = performance.now() / 1000;
-    if (fokusRahmen.visible && !kameraAnim) {
-      const basisOpazitaet = 0.32;
-      // Organisches Atmen durch zwei überlagerte Wellen
+    
+    // Konsolidierte Fokus-Retikel-Atmung
+    if (!kameraAnim && (fokusRahmen.visible || fokusRahmen2.visible)) {
       const puls = 0.06 * Math.sin(jetzt * 1.4) + 0.03 * Math.sin(jetzt * 3.8);
-      fokusRahmen.materialRef.opacity = Math.max(0.1, Math.min(0.6, basisOpazitaet + puls));
-      if (fokusRahmen2.visible) fokusRahmen2.materialRef.opacity = fokusRahmen.materialRef.opacity;
+      const opazitaet = Math.max(0.1, Math.min(0.6, 0.35 + puls));
+      if (fokusRahmen.visible) fokusRahmen.materialRef.opacity = opazitaet;
+      if (fokusRahmen2.visible) fokusRahmen2.materialRef.opacity = opazitaet;
     }
+
     if (!kameraAnim) return;
     const fortschritt = Math.min((jetzt - kameraAnim.startZeit) / kameraAnim.dauer, 1);
     const eased = easeInOutCubic(fortschritt);
