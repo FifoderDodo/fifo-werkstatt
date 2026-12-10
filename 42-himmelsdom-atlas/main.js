@@ -7,8 +7,7 @@ import {
   setzeSternbilderDaten,
   gibSternPositionen,
   highlightSternbilderIn3D,
-  rotiereHimmel,
-  animate as animateHimmel
+  rotiereHimmel
 } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -39,7 +38,7 @@ sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.96, leuchtStaerke: 1.05 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.92, leuchtStaerke: 0.95 });
 justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.25 });
 
 const sternPositionen = gibSternPositionen();
@@ -121,7 +120,7 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.60 : (idx % 3 === 0 ? 0.50 : 0.42);
+    const basisOpazitaet = idx < 12 ? 0.44 : (idx % 3 === 0 ? 0.36 : 0.30);
     const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xd8e8ff), 0.22);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
@@ -163,7 +162,7 @@ Object.assign(katalogEl.style, {
   position: "fixed",
   top: "14px",
   left: "14px",
-  width: "206px",
+  width: "186px",
   zIndex: "900"
 });
 document.body.appendChild(katalogEl);
@@ -184,5 +183,4 @@ los(() => {
   aktualisiereAtmosphaere();
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
-  animateHimmel();
 });
