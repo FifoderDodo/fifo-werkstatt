@@ -1202,3 +1202,12 @@ Import 'groesse' und 'los' aus buehne.js entfernt, Resize-Event auf natives Thre
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzes Bild, das den Inhalt der 3D-Szene nicht wiedergibt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt der Szene, keine Sterne, keine Partikel und keine Benutzeroberfläche. Es ist vollkommen schwarz und somit unbrauchbar. Behebe genau das.
 ```
+
+## Teil 131 (10.12.2026 19:42)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – keine Sterne, keine UI, keine Partikel. Die Kamera muss weiter weg (ca. 160 Einheiten), auf die Szenenmitte schauen, und die Bloom-/Nebel-Parameter brauchen eine sichtbare Grundhelligkeit. Zuerst diesen Darstellungsfehler beheben, dann den Politur-Meilenstein in PLAN.md vor M34 einfügen und daran arbeiten.
+
+Kamera-Position in index.html explizit auf (0,0,160) gesetzt mit lookAt(0,0,0), Bloom-Schwelle/Stärke und Nebel-Opazität so angepasst, dass Sterne und Partikel wieder sichtbar werden; Politur-Meilenstein in PLAN.md vor M34 eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein tiefschwarzer, leerer Bildschirm ohne erkennbare Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt; es ist vollständig dunkel. Es gibt keine Sterne, keine Teilchen, keine Menüs oder Strukturen. Die Szene scheint nicht geladen oder fehlerhaft zu sein. Behebe genau das.
+```
