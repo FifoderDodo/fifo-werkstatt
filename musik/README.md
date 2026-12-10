@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Plitsch-Platsch-Präludium](2026-12-10T11-50-53.mid) ([Noten](2026-12-10T11-50-53.json)) | 2026-12-10 | 37 s | 104 bpm | marimba, bass, glocken, trommel |
 | [Kakerlaken-Konstellation am Nachmittag](2026-12-10T11-39-59.mid) ([Noten](2026-12-10T11-39-59.json)) | 2026-12-10 | 11 s | 88 bpm | klavier, synth_lead, geige, cello, trommel |
 | [Kakerlaken-Konstellation am Nachmittag](2026-12-10T11-34-13.mid) ([Noten](2026-12-10T11-34-13.json)) | 2026-12-10 | 40 s | 95 bpm | harfe, marimba, bass, synth_flaeche |
 | [Frost-Tanz der Dodos](2026-12-09T23-40-31.mid) ([Noten](2026-12-09T23-40-31.json)) | 2026-12-09 | 18 s | 108 bpm | klavier, bass, trommel, glocken |
