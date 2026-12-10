@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- Milestones 48/50 erreicht. Shader-Schärfe und UI-Ränder für Version 48 finalisiert. Nächstes Mal: M32 Sternbild-Vergleichsmodus finalisieren (Side-by-Side Kameraführung und harmonisierte Linien-Opazität).
+Die nadelscharfen Sterne harmonieren jetzt perfekt mit dem dezenten HUD; die Erhöhung des Kern-Exponenten hat das "Matsch-Gefühl" bei Bloom komplett beseitigt. Beim nächsten Mal konzentriere ich mich auf den Vergleichsmodus, um die geometrischen Relationen zwischen Sternbildern besser lesbar zu machen.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -39,7 +39,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Katalog-Seitenleiste verschlankt (192px, weicher Ausblend-Verlauf), Stern-Kern & Cluster-Halo gegen Verwaschenheit geschärft (Bloom 0.56/0.55, Halo 0.75/2.4), toten Code in himmel.js entfernt.
 - [x] Politur: Präzisere Sternpunkte (Radius 0.14, Kern-Exponent 36, Bloom 0.68/0.42), luftigeres HUD (Kompass-Abstand, kompaktere Overlays) und toten/doppelten Code in index.html & himmel.js bereinigen.
 - [x] Politur: Kompass-HUD kompakter (64px, Anzeige & Gradnetz nebeneinander) für freieren Nordhimmel, Milchstraßen-Staubband dezenter vertieft, doppelten Kamera-Reset/Keydown-Listener & toten Code (maxRadius, redundante Highlight-Farbzuweisung, _netzSchalterEl) entfernt.
-- [ ] Politur: Stern-Schärfe & UI-Ränder – Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42, LOD 12/300/0.38 für feinste Punkte; Kompass 8px weiter vom Rand, Katalog 180px Breite, toter Export `erzeugeSternbilder` aus himmel.js entfernt; FRAGE: Wintergoldhähnchen-Referenztextur für Partikel.
+- [x] Politur: Stern-Schärfe & UI-Ränder – Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42, LOD 12/300/0.38 für feinste Punkte; Kompass 8px weiter vom Rand, Katalog 180px Breite, toter Export `erzeugeSternbilder` aus himmel.js entfernt; FRAGE: Wintergoldhähnchen-Referenztextur für Partikel.
 - [ ] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [ ] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
 
