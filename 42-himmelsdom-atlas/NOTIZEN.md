@@ -1356,3 +1356,12 @@ Sternkern-Exponent auf 14.0 und PointSize bis 7.2 verfeinert, Spektralfarben sow
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 148 (11.12.2026 00:46, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde belebt die Hintergrundsterne mit natürlichen Spektralfarben, schärft Sternbild-Linien und Sternkerne für bessere Lesbarkeit und vereinheitlicht den Glas-Stil aller HUD-Elemente; schiefgehen könnten dabei ausgewaschene Farben oder inkonsistente Button-Rahmen, was wir im Browser prüfen.
+
+Hintergrundsterne in himmel.js mit Spektralfarben (Gold, Weiß, Blau) versehen, Sternbild-Linienkontrast (0.28–0.42) und Sternkern (uKernExponent 18.0, Bloom 1.12/1.32) abgestimmt, Koordinatenringe in himmelsKompass.js dezenter gesetzt und das Reise-HUD in sternenReise.js auf .hud-glas mit klaren Symbolen (✦ / ❚❚) vereinheitlicht sowie den Politur-Meilenstein in PLAN.md vor M34 ergänzt und abgehakt
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
