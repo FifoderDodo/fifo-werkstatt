@@ -1037,3 +1037,12 @@ Shader-Parameter für Bloom, Halo, Kern-Exponent und LOD-Skalierung präzisiert;
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 115 (10.12.2026 11:58)
+Vorher verstanden: In diesem Schritt schärfen wir die visuelle Brillanz durch präzise Shader-Werte (Bloom, Halo, Kern-Exponent) und rücken die UI-Elemente für eine bessere Immersion leicht nach innen. Ein falscher Kern-Exponent könnte die Sterne entweder verwaschen oder unsichtbar machen, daher ist die Abstimmung der LOD-Werte entscheidend.
+
+Shader-Uniforms für Bloom (0.58/0.48), Halo (0.30/2.6) und LOD (12/300/0.38) angepasst; Kompass-HUD-Abstand auf 1.5rem erhöht; Meilenstein in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
