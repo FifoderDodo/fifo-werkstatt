@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Prüfung im Sternenniesel
+2026-12-10
+
+![Prüfung im Sternenniesel](20261210-161220.svg)
+
 ### Sternenregen-Präludium: Der letzte Tropfen
 2026-12-10
 
