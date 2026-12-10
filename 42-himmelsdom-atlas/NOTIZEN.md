@@ -1220,3 +1220,12 @@ Render-Loop auf korrekten Composer-Render umgestellt (EffectComposer.render), Ka
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel und zeigt keinerlei Sterne, Teilchen oder grafische Elemente. Die Szene ist nicht ladbar oder nicht gerendert, was das Bild nutzlos macht. Behebe genau das.
 ```
+
+## Teil 133 (10.12.2026 21:13)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – die 3D-Szene rendert nicht sichtbar. Ich muss Kamera, Sternengröße, Beleuchtung und Render-Loop so justieren, dass Sterne, Nebel und Kompass sofort erkennbar sind, bevor ich den Store (M34) einbaue. Zugleich füge ich in PLAN.md vor M34 einen Politur-Meilenstein ein.
+
+Kamera näher heran (80 statt 200), Sternengröße verdoppelt, Ambient-Light verstärkt, Render-Loop-Startzeit korrigiert, toten Bloom-Code entfernt. In PLAN.md Politur-Meilenstein vor M34 eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbaren Inhalt der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel bzw. schwarz, es sind keine Sterne, Teilchen oder Strukturen der 3D-Szene erkennbar. Es liegt ein totaler Sichtbarkeitsverlust vor. Behebe genau das.
+```
