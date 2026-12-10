@@ -195,3 +195,7 @@
 ## Version 49 – 10.12.2026
 - Meilenstein: Politur: Stern-Schärfe & UI-Ränder – Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42, LOD 12/300/0.38 für feinste Punkte; Kompass 8px weiter vom Rand, Katalog 180px Breite, toter Export `erzeugeSternbilder` aus himmel.js entfernt; FRAGE: Wintergoldhähnchen-Referenztextur für Partikel.
 - Shader-Uniforms für Bloom (0.58/0.48), Halo (0.30/2.6) und LOD (12/300/0.38) angepasst; Kompass-HUD-Abstand auf 1.5rem erhöht; Meilenstein in PLAN.md abgehakt.
+
+## Version 50 – 10.12.2026
+- Meilenstein: Politur: Architektur-Glättung – `setzeSternbilderDaten` integriert, Fokus-Pulsing organischer gestaltet und UI-Transitions (Ruhe-Modus) harmonisiert.
+- In `index.html` wird nun `setzeSternbilderDaten` aufgerufen, was die Sternsuche stabilisiert; zudem wurde das Pulsieren der Fokus-Retikel organischer gestaltet und der CSS-Übergang für den Ruhe-Modus optimiert. Im `PLAN.md` wurde der Meilenstein für die Politur ordnungsgemäß eingetragen.
