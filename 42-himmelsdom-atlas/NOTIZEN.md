@@ -1019,3 +1019,12 @@ In PLAN.md einen Politur-Meilenstein vor M32 eingefügt; in index.html ungenutzt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 113 (10.12.2026 10:40)
+Vorher verstanden: Politur-Runde vor M32: toten Export `erzeugeSternbilder` aus himmel.js entfernen, Shader-Uniforms für feinere Sternpunkte nachjustieren (Bloom schwächer, Kern schärfer), UI-Ränder entzerren (Kompass-Abstand, Katalog-Breite), doppelten Code in index.html prüfen; Wintergoldhähnchen-Textur als Referenz für Partikel notiert, aber echte Bilddaten fehlen → FRAGE.
+
+Toten Export `erzeugeSternbilder` aus himmel.js entfernt, Bloom/Halo/Kern/LOD für nadelspitzere Sterne kalibriert, Kompass-HUD etwas weiter vom Rand, Katalog-Seitenleiste auf 180px verschlankt, toten Import-Check in index.html durchgeführt (keine neuen Leichen), FRAGE für Wintergoldhähnchen-Textur notiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
