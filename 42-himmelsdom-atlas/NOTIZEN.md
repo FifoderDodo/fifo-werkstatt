@@ -992,3 +992,12 @@ Die Shader-Konfigurationen in `atmosphaere.js` wurden angepasst, um eine höhere
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne sind als feine Punkte dargestellt, nicht als Klumpen. Menüs verdecken weniger als ein Drittel. Keine Überladungen oder Überstrahlungen. Die Listenbox links ist am unteren Rand leicht abgeschnitten. Behebe genau das.
 ```
+
+## Teil 110 (10.12.2026 09:36)
+Vorher verstanden: In diesem Schritt wird die linke Katalog-Listenbox entzerrt und in ihrer Maximalhöhe sowie dem unteren Randbereich angepasst, damit Eintragsbox und Rahmen am unteren Bildschirmrand sauber abschließen und nicht abgeschnitten wirken. Wenn die Höhe zu groß gewählt wird, könnte die Liste mit der Zeitanzeige rechts oder unteren Navigationselementen kollidieren, weshalb max-height präzise tariert wird.
+
+Die Höhe des Katalog-Containers links wurde von 40vh auf 48vh erweitert und mit sauberen Box-Dimensionen versehen, damit die Sternbild-Liste am unteren Rand ohne Abschneidung dargestellt wird.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle Sternkarten-Oberfläche mit Sternbildern, Seitenmenü links und Zeitanzeige rechts unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Keine großen weißen Flächen oder Überlappungen sichtbar. Die Sterne sind als feine Punkte dargestellt. Die Bedienoberfläche wirkt funktional, aber etwas sparsam gestaltet. Behebe genau das.
+```
