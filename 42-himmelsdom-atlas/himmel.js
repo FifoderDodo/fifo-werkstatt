@@ -10,8 +10,8 @@ let _highlightZeit = 0;
 let _originalFarben = null;
 
 export function initialisiereHimmel(szene) {
-    // Sehr dezentes Umgebungslicht, damit Sterne nicht ausbrennen
-    const licht = new THREE.AmbientLight(0xffffff, 0.25);
+    // Dezentes Umgebungslicht, Sterne sichtbar machen ohne Ausbrennen
+    const licht = new THREE.AmbientLight(0xffffff, 0.45);
     szene.add(licht);
 }
 
