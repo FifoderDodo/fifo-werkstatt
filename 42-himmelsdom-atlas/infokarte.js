@@ -62,7 +62,7 @@ function baueKapitelTexte(sb) {
   return [mythos, astronomie, beobachtung];
 }
 
-function aktualisiereKapitelAnsicht(mitKlang = false) {
+export function aktualisiereKapitelAnsicht(mitKlang = false) {
   if (!_aktuellesSternbild || !_karte) return;
   const texte = baueKapitelTexte(_aktuellesSternbild);
   _textEl.textContent = texte[_aktuellesKapitel] || texte[0];
