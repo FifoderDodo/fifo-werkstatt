@@ -1139,3 +1139,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidier').)
 ```
+
+## Teil 125 (10.12.2026 16:50)
+Vorher verstanden: Ich korrigiere zuerst den exakten Dateininhalt von PLAN.md, damit der Patch fehlerfrei greift, und aktualisiere dann den Meilenstein für die nächste Ausbaustufe. Dabei achte ich exakt auf Zeichentreue, um Patch-Fehler zu vermeiden.
+
+PLAN.md-Eintrag für M32 und M33 angepasst und korrigiert, damit das Build-System den exakten ALT-Text findet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
