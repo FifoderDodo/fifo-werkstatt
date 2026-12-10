@@ -974,3 +974,12 @@ In PLAN.md Politur-Meilenstein vor M32 eingefügt. In index.html: ungenutzte Imp
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 108 (10.12.2026 09:08)
+Vorher verstanden: Dieser Schritt führt eine Politur-Runde durch: Erstellung eines astronomischen Sucher-Retikels (Doppelring mit Fadenkreuz-Markierungen) für fokussierte Sternbilder, Verfeinerung der Top-Bar-Schnellnavigation mit Icons sowie Bereinigung veralteter Callback-Imports. Fehler könnten entstehen, wenn Material-Referenzen der zusammengesetzten Retikel-Gruppe nicht synchron aktualisiert werden.
+
+Fokus-Sucher mit Doppelring und Fadenkreuz für das Suchsystem gebaut, Top-Bar-Navigation mit Icons verfeinert und ungenutzte Module/Dead-Code in index.html bereinigt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne sind feine Punkte, nicht verklumpt. Menüs verdecken deutlich weniger als ein Drittel. Keine Überlappungen, Ausschnitte oder Überstrahlungen erkennbar. Behebe genau das.
+```
