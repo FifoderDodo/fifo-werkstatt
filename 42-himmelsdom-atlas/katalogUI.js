@@ -73,17 +73,13 @@ export function zeichneListe() {
     const istAktiv = _aktivName === sb.name;
     const istBesucht = _besucht.has(sb.name);
     const farbeHex = "#" + ((sb.farbe || 0x88ccff) >>> 0).toString(16).padStart(6, "0");
-    zeile.style.cssText = `width:100%; text-align:left; display:flex; align-items:center; gap:6px; padding:4px 6px; border-radius:6px; border:1px solid ${istAktiv ? "rgba(140,185,255,0.45)" : "transparent"}; background:${istAktiv ? "rgba(100,150,230,0.18)" : "transparent"}; color:#e6f0ff; cursor:pointer; font:0.71rem/1.2 system-ui,sans-serif;`;
-    zeile.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:${farbeHex};box-shadow:0 0 5px ${farbeHex};"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;">${sb.name}</strong><span style="font-size:0.6rem;opacity:0.6;">${sb.latein || ""}${sb.sektorName ? " · " + sb.sektorName : ""}</span></span><span style="font-size:0.68rem;color:#7ee0a0;opacity:${istBesucht ? 1 : 0};">✓</span>`;
+    zeile.style.cssText = `width:100%; text-align:left; display:flex; align-items:center; gap:6px; padding:3px 5px; border-radius:5px; border:1px solid ${istAktiv ? "rgba(140,185,255,0.45)" : "transparent"}; background:${istAktiv ? "rgba(100,150,230,0.18)" : "transparent"}; color:#dce8ff; cursor:pointer; font:0.69rem/1.15 system-ui,sans-serif;`;
+    zeile.innerHTML = `<span style="width:5px;height:5px;border-radius:50%;flex:0 0 auto;background:${farbeHex};opacity:0.85;"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;">${sb.name}</strong><span style="font-size:0.58rem;opacity:0.48;">${sb.latein || ""}</span></span><span style="font-size:0.65rem;color:#7ee0a0;opacity:${istBesucht ? 1 : 0};">✓</span>`;
     zeile.addEventListener("click", () => {
       if (_beiAuswahl) _beiAuswahl(sb);
     });
     _listeEl.appendChild(zeile);
   });
-  if (window.himmelsdomHighlightFilter) {
-    const hatFilter = (_sucheEl?.value || "").trim() !== "" || (_sektorEl?.value || "alle") !== "alle";
-    window.himmelsdomHighlightFilter(hatFilter ? treffer : []);
-  }
 }
 
 export function markiereKatalogEintrag(sternbild) {
@@ -135,13 +131,14 @@ export function initialisiereKatalog(sternbilder, beiAuswahl, container) {
   const klappBtn = document.createElement("button");
   klappBtn.type = "button";
   klappBtn.className = "nav-knopf";
-  klappBtn.textContent = "−";
+  klappBtn.textContent = "+";
+  klappBtn.title = "Sternbild-Katalog öffnen/schließen";
   klappBtn.style.cssText = "margin-left:auto;padding:1px 6px;font-size:0.68rem;";
 
   kopf.append(_zaehlerEl, resetBtn, klappBtn);
 
   const inhalt = document.createElement("div");
-  inhalt.style.cssText = "display:flex;flex-direction:column;gap:5px;min-height:0;";
+  inhalt.style.cssText = "display:none;flex-direction:column;gap:5px;min-height:0;";
 
   _sucheEl = document.createElement("input");
   _sucheEl.type = "search";
@@ -152,12 +149,12 @@ export function initialisiereKatalog(sternbilder, beiAuswahl, container) {
   _sektorEl = document.createElement("select");
   _sektorEl.style.cssText = "width:100%;box-sizing:border-box;padding:3px 5px;border-radius:6px;border:1px solid rgba(140,185,255,0.25);background:rgba(6,10,24,0.92);color:#d8e6ff;font:0.68rem system-ui,sans-serif;outline:none;";
   const sektoren = [...new Set(_sternbilder.map((s) => s.sektorName).filter(Boolean))];
-  _sektorEl.innerHTML = `<option value="alle">Alle Regionen (${sektoren.length || 12} Sektoren)</option><option value="nord">Nord-Krone</option><option value="aequator">Äquator-Band</option><option value="sued">Süd-Krone</option>` +
+  _sektorEl.innerHTML = `<option value="alle">Alle Regionen (${sektoren.length || 12})</option><option value="nord">Nord-Krone</option><option value="aequator">Äquator-Band</option><option value="sued">Süd-Krone</option>` +
     sektoren.map((n) => `<option value="sektor:${n}">${n}</option>`).join("");
   _sektorEl.addEventListener("change", zeichneListe);
 
   _listeEl = document.createElement("div");
-  _listeEl.style.cssText = "overflow-y:auto;max-height:32vh;display:flex;flex-direction:column;gap:1px;padding-right:2px;-webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%);mask-image:linear-gradient(to bottom,black 84%,transparent 100%);";
+  _listeEl.style.cssText = "overflow-y:auto;max-height:26vh;display:flex;flex-direction:column;gap:1px;padding-right:2px;-webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%);mask-image:linear-gradient(to bottom,black 84%,transparent 100%);";
 
   klappBtn.addEventListener("click", () => {
     const zu = inhalt.style.display !== "none";
