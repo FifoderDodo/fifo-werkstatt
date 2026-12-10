@@ -223,3 +223,7 @@
 ## Version 56 – 11.12.2026
 - Meilenstein: Politur: HUD-Ausrichtung oben bündig (14px), Kamera-Nähe (118) für volleren Himmelsdom, Shader-Uniform uKernExponent anbinden & tote Exporte/Global-Hooks entfernen.
 - Die oberen HUD-Elemente (Katalog, Kompass, Sternen-Reise) sind jetzt bündig auf 14px ausgerichtet, die Kamera steht näher am Himmelsdom (0, 24, 118) und `uKernExponent` (10.5) steuert nun direkt den Sternkern-Shader; zudem wurden tote Exporte (`findeSternbildZuStern`, `berechneSternbildZentrum`, leeres `animate`) und ungenutzte `window.himmelsdomHighlight*`-Hooks entfernt. Den Fehler gleich repariert.
+
+## Version 57 – 11.12.2026
+- Meilenstein: Politur: Sternen-Brillanz & Leitstern-Kontrast (uKernExponent 14, PointSize bis 7.2), Himmelsringe um Kuppel (Radius 64.5), doppelten rAF-Loop & totes AmbientLight in himmel.js entfernen, HUD-Glasstil harmonisieren.
+- Sternkern-Exponent auf 14.0 und PointSize bis 7.2 verfeinert, Spektralfarben sowie Bloom-Uniforms (1.05/1.25) gestärkt, Himmelsringe auf Radius 64.5 nach außen versetzt, doppelten rAF-Loop und totes AmbientLight in himmel.js durch aktualisiereHimmelHighlight im Haupt-Loop ersetzt sowie Kompass-/Reise-HUD im Glasstil angeglichen. Den Fehler gleich repariert.
