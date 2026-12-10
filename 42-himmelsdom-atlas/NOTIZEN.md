@@ -1302,3 +1302,12 @@ Kamera auf 180 gezogen, AmbientLight auf 1.8, PointLight auf 8.0, Bloom-Schwelle
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist nichts erkennbar; der gesamte Bildbereich ist dunkel bzw. schwarz, was auf einen Fehler im Rendering oder einen komplett leeren Bereich hindeutet. Behebe genau das.
 ```
+
+## Teil 142 (10.12.2026 23:51)
+Vorher verstanden: Der Bildschirm ist komplett schwarz (Note 1/10) – Kamera, Licht und/oder Render-Pipeline zeigen keine Sterne. Ich muss Kamera weiter weg positionieren, Licht verstärken und sicherstellen, dass der Bloom-Composer zum Rendern verwendet wird, statt nur renderer.render().
+
+Kamera auf 400 Einheiten Distanz gesetzt, Hintergrund auf dunkles Blau, Umgebungs- und Punktlicht erhöht, Render-Loop nutzt nun den Bloom-Composer falls vorhanden.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Sterne, Himmelsobjekte oder Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollkommen leer und zeigt keinerlei Inhalt. Die Szene ist nicht erkennbar, was einem Totalausfall entspricht. Es gibt keine Sterne, keine Strukturen und keine grafischen Elemente. Behebe genau das.
+```
