@@ -1257,3 +1257,12 @@ Manuelle Sterne in index.html entfernt, `erzeugeSternenfeld(szene, 5000)` aufger
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes beziehungsweise dunkelblaues Bild ohne erkennbare Sterne, Himmelsobjekte oder UI-Elemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt der 3D-Szene. Es ist keine Orientierung möglich, Sterne oder andere Himmelskörper sind nicht vorhanden oder nicht sichtbar. Es handelt sich um einen Totalausfall der visuellen Darstellung. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'animate(); stoppeHighlightAnimation(); erzeugeSternenfeld(szene, anzahl); gibSte'), himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenfeld(szene, anzahl) {\n  const geo = new THREE.Sphe').)
 ```
+
+## Teil 137 (10.12.2026 22:33)
+Vorher verstanden: Der Bildschirm ist komplett schwarz, weil camera.lookAt(0,0,0) im Render-Loop die OrbitControls überschreibt, die Bloom-Pipeline nicht zum Rendern verwendet wird und ein überflüssiges AmbientLight (Intensity 2.0) die MeshBasicMaterial-Sterne nicht beeinflusst, aber Konflikte schafft. Kamera-Distanz wird auf 160 erhöht wie im Plan vorgesehen.
+
+camera.lookAt(0,0,0) entfernt, Bloom-Pipeline für Rendering genutzt, überflüssiges AmbientLight entfernt, Kamera auf 160 Distanz gesetzt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild, bei dem keine Elemente der 3D-Szene zu erkennen sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel bzw. schwarz. Es sind keinerlei Inhalte, Sterne, Strukturen oder grafische Elemente erkennbar. Eine Bewertung der grafischen Qualität ist nicht möglich, da nichts gerendert wurde. Behebe genau das.
+```
