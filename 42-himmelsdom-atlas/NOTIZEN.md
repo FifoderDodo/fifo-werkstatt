@@ -956,3 +956,12 @@ Kompass-HUD auf 64 px kompaktiert und Anzeige sowie Gradnetz-Schalter nebeneinan
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 106 (10.12.2026 08:16)
+Vorher verstanden: Dieser Schritt fügt einen Politur-Meilenstein vor M32 in PLAN.md ein und führt ihn aus: toten/duplizierten Code entfernen, Shader-Uniforms bündeln, Vergleichsmodus-Vorbereitung aufräumen, visuelle Konsistenz verbessern (Fokus-Rahmen, Tooltip, Sterne), damit die Basis für M32 sauber ist.
+
+In PLAN.md einen Politur-Meilenstein vor M32 eingefügt. In index.html: ungenutzte Imports bereinigt, doppelte Radius-Berechnung entfernt, Shader-Uniforms gebündelt, Fokus-Rahmen-Logik vereinheitlicht, Vergleichsmodus-Vorbereitung strukturiert, toten Code (_hintTimer-Duplikat, redundante Variablen) entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
