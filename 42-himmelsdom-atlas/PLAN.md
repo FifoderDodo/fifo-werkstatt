@@ -47,6 +47,7 @@ Die nadelscharfen Sterne harmonieren jetzt perfekt mit dem dezenten HUD; die Erh
 
 ## Meilensteine Version 34 (nächste Hauptversion)
 - [x] Politur: Doppeltes Inline-Skript aus index.html in main.js überführt, tote Imports entfernt, runde leuchtende Sternpunkte per Radial-Shader statt harter Quadrate, Katalog-Buttons (.nav-knopf) im dunklen Glas-Stil harmonisiert und Himmelsringe eingebunden.
+- [x] Politur: InstancedMesh-Altcode in atmosphaere.js auf Points-Shader vereinheitlichen, Cluster-Leuchten & Spektralfarben einbinden, Sternbild-Linienkontrast (0.42–0.60) & Katalog-Breite verbessern sowie Tour-Abbruch bei manueller Auswahl aktivieren.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
