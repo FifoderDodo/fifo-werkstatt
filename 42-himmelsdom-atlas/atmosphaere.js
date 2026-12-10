@@ -3,6 +3,7 @@
 const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
+  uKernExponent: { value: 36.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
   uLodMinOpazitaet: { value: 0.50 },
@@ -99,6 +100,7 @@ export function aktiviereSternFunkeln(sternMesh) {
     `,
     fragmentShader: `
       uniform float uBloomSchwelle;
+      uniform float uKernExponent;
       uniform float uSpektralModulation;
       varying vec3 vFarbe;
       varying float vFunkeln;
@@ -110,8 +112,8 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       void main() {
         float d = max(dot(normalize(vViewNormal), normalize(vViewDir)), 0.0);
-        float kern = pow(d, 36.0);
-        float halo = pow(d, 18.0) * 0.04 * vLodHalo;
+        float kern = pow(d, uKernExponent);
+        float halo = pow(d, uKernExponent * 0.5) * 0.04 * vLodHalo;
         float gesamt = (kern * (1.85 + 0.45 * vFunkeln) + halo * vFunkeln) * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.4, 1.0) * 0.85) * gesamt;
