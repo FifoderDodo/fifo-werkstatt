@@ -207,3 +207,7 @@
 ## Version 52 – 10.12.2026
 - Meilenstein: M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - Politur-Meilenstein vor M32 in PLAN.md eingefügt; Vergleichs-HUD mit stärkerem Gold-Glow, Retikel-Pulsing synchronisiert, ungenutzten `window.himmelsdomHighlightFilter` und toten Import `highlightSternbilderIn3D` entfernt, Kamera-Animations-Logik für Vergleichsmodus bereinigt. Den Fehler gleich repariert.
+
+## Version 53 – 10.12.2026
+- Meilenstein: M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
+- Meilensteine in PLAN.md synchronisiert, M32 abgehakt und M33 sauber hinzugefügt, um die Konsistenz des Projektes zu wahren.
