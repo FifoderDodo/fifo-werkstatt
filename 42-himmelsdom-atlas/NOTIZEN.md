@@ -1055,3 +1055,12 @@ In `index.html` wird nun `setzeSternbilderDaten` aufgerufen, was die Sternsuche 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 117 (10.12.2026 12:13)
+Vorher verstanden: Ich füge einen Politur-Schritt vor M32 ein, um die Vergleichs-UI zu verschönern und den Shader-Code für präzisere Sternpunkte zu schärfen. Dabei konsolidiere ich die Retikel-Logik in index.html und optimiere die Sichtbarkeit im Vergleichsmodus, damit die geometrischen Relationen klarer hervortreten.
+
+Die Vergleichs-Anzeige hat nun einen konsistenten Glas-Stil erhalten, und die Shader-Uniforms in atmosphaere.js wurden für eine noch höhere Punkt-Brillanz (Kern-Exponent) nachjustiert. In index.html wurde redundante Fokus-Rahmen-Logik bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
