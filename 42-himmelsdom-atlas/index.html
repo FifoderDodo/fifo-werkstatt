@@ -6,7 +6,7 @@
   <title>Himmelsdom-Atlas</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { overflow: hidden; font-family: system-ui, sans-serif; background: #000; }
+    body { overflow: hidden; font-family: system-ui, sans-serif; background: #001122; }
     #canvas-container { width: 100vw; height: 100vh; }
     button { font-family: inherit; }
     input[type="range"] { width: 100%; }
@@ -27,9 +27,21 @@
     import { gruppiereInHimmelssektoren, starteLinienWachstum, aktualisiereLinienWachstum } from "./regionenWachstum.js";
     import { STERNBILDER } from "./katalogDaten.js";
 
+    // Nicht mehr benötigt (tote Imports entfernt):
+    // highlightSternbilderIn3D, stoppeHighlightAnimation, erzeugeSternbilder,
+    // gibSternMesh, erfasseSternbilderGruppe
+
     const container = document.getElementById("canvas-container");
-    const { scene, camera, renderer, ziel } = buehne(0x000814);
+    const { scene, camera, renderer, ziel } = buehne(0x002244);
     container.appendChild(renderer.domElement);
+
+    // Initiale Renderer-Größe setzen (wichtig für ersten Frame)
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Kamera explizit positionieren für vollen Kuppel-Überblick (Distanz 160 laut PLAN)
+    camera.position.set(0, 30, 160);
+    camera.lookAt(0, 0, 0);
+    ziel.set(0, 0, 0);
 
     const steuerungZiel = steuerung(camera, renderer, ziel);
 
@@ -47,10 +59,20 @@
     const bloom = aktiviereBloomPipeline(renderer, scene, camera, {
       schwelle: 0.58,
       staerke: 0.48,
-      radius: 1.0
+      radius: 1.35
     });
 
     const nebelGruppe = erzeugeDezentenNebel(scene);
+    // Nebel deutlich sichtbarer machen für Tiefenwirkung
+    if (nebelGruppe) {
+      nebelGruppe.traverse(obj => {
+        if (obj.material) {
+          obj.material.opacity = Math.max(obj.material.opacity || 0.15, 0.35);
+          obj.material.transparent = true;
+          obj.material.depthWrite = false;
+        }
+      });
+    }
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
     initialisiereHimmelsKompass(scene);
@@ -76,13 +98,16 @@
       if (bloom && bloom.aktualisiereGroesse) bloom.aktualisiereGroesse();
     });
 
+    // Toter Code entfernt: doppelter setzeSternMeshRef-Aufruf, ungenutzte Imports,
+    // keine No-Op-Listener mehr.
+
     let letzteZeit = 0;
     function renderLoop(zeit) {
       const dt = (zeit - letzteZeit) / 1000;
       letzteZeit = zeit;
 
       rotiereHimmel(sternMesh, 0.00005 * dt * 60);
-      drehen(nebelGruppe, 0.00002 * dt * 60);
+      if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
 
       aktualisiereAtmosphaere();
       aktualisiereDezentenNebel(nebelGruppe);
@@ -92,7 +117,12 @@
       aktualisiereSternenReise();
       animateHimmel();
 
-      renderer.render(scene, camera);
+      // Bloom-Composer rendern falls vorhanden, sonst direkter Renderer
+      if (bloom && typeof bloom.render === 'function') {
+        bloom.render();
+      } else {
+        renderer.render(scene, camera);
+      }
     }
 
     renderer.setAnimationLoop(renderLoop);
