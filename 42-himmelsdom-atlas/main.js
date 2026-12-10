@@ -1,124 +1,198 @@
-// main.js – Einstiegspunkt für Himmelsdom-Atlas (ersetzt Inline-Script in index.html)
-// Lädt Module, verkabelt Store-Events, startet Render-Loop
-
-import { buehne, steuerung, drehen } from "./buehne.js";
-import { initialisiereHimmel, erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, animate as animateHimmel, rotiereHimmel } from "./himmel.js";
-import { _funkelUniforms, _clusterUniforms, aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
-import { erzeugeDezentenNebel, aktualisiereDezentenNebel, aktiviereBloomPipeline, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./nebelKorrektur.js";
-import { initialisiereHimmelsKompass, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
-import { initialisiereKarte, zeigeInfoKarte, schliesseInfoKarte, aktualisiereKapitelAnsicht } from "./infokarte.js";
-import { initialisiereKatalog, markiereKatalogEintrag, zeichneListe } from "./katalogUI.js";
-import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv } from "./sternenReise.js";
-import { gruppiereInHimmelssektoren, starteLinienWachstum, aktualisiereLinienWachstum } from "./regionenWachstum.js";
+// main.js – Einstiegspunkt für Himmelsdom-Atlas
+import { buehne, steuerung } from "./buehne.js";
+import {
+  initialisiereHimmel,
+  erzeugeSternenfeld,
+  setzeSternMeshRef,
+  setzeSternbilderDaten,
+  gibSternPositionen,
+  highlightSternbilderIn3D,
+  rotiereHimmel,
+  animate as animateHimmel
+} from "./himmel.js";
+import { _funkelUniforms, konfiguriereSternLOD, aktualisiereAtmosphaere } from "./atmosphaere.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
+import { initialisiereKarte, zeigeInfoKarte } from "./infokarte.js";
+import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
+import { initialisiereSternenReise, aktualisiereSternenReise } from "./sternenReise.js";
 import { STERNBILDER } from "./katalogDaten.js";
-import Store from "./store.js";
 
-const container = document.getElementById("canvas-container");
-const { scene, camera, renderer, ziel } = buehne(0x002244);
-container.appendChild(renderer.domElement);
+const { szene, kamera, renderer, los } = buehne(0x050d1e);
 
-renderer.setSize(window.innerWidth, window.innerHeight);
+kamera.position.set(0, 32, 145);
+kamera.lookAt(0, 0, 0);
+steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-camera.position.set(0, 0, 150);
-camera.lookAt(0, 0, 0);
-ziel.set(0, 0, 0);
+initialisiereHimmel(szene);
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 280.0, minOpazitaet: 0.45 });
 
-const steuerungZiel = steuerung(camera, renderer, ziel);
-
-initialisiereHimmel(scene);
-const ambientLight = new THREE.AmbientLight(0xffffff, 2.5);
-scene.add(ambientLight);
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
-dirLight.position.set(50, 50, 50);
-scene.add(dirLight);
-
-const anzahl = 6000;
-const sternGeometrie = new THREE.BufferGeometry();
-const pos = new Float32Array(anzahl * 3);
-for (let i = 0; i < anzahl * 3; i++) pos[i] = (Math.random() - 0.5) * 400;
-sternGeometrie.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-const sternMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 2.0, sizeAttenuation: true, transparent: true, opacity: 0.8 });
-const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
+const sternMesh = erzeugeSternenfeld(szene, 1600);
 sternMesh.frustumCulled = false;
-scene.add(sternMesh);
-setzeSternMeshRef(sternMesh);
 
-const nebelGruppe = erzeugeDezentenNebel(scene);
-if (nebelGruppe) {
-  nebelGruppe.traverse(obj => {
-    if (obj.material) {
-      obj.material.opacity = Math.max(obj.material.opacity || 0.15, 0.35);
-      obj.material.transparent = true;
-      obj.material.depthWrite = false;
+// Runde, weich leuchtende Sternpunkte per Radial-Shader statt harter Quadrate
+sternMesh.material = new THREE.ShaderMaterial({
+  uniforms: { uZeit: _funkelUniforms.uZeit },
+  vertexShader: `
+    attribute vec3 color;
+    varying vec3 vColor;
+    varying float vPhase;
+    void main() {
+      vColor = color;
+      vPhase = fract(sin(dot(position.xyz, vec3(12.9898, 78.233, 37.719))) * 43758.5453) * 6.2831;
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = clamp(260.0 / max(10.0, -mvPosition.z), 1.8, 5.2);
+      gl_Position = projectionMatrix * mvPosition;
     }
-  });
-}
-const sternschnuppenSystem = erzeugeSternschnuppen(scene);
-
-initialisiereHimmelsKompass(scene);
-initialisiereKarte();
-initialisiereKatalog(STERNBILDER, (sternbild) => {
-  zeigeInfoKarte(sternbild);
-  markiereKatalogEintrag(sternbild);
-  Store.setFokus(sternbild, true);
-}, document.body);
-
-initialisiereSternenReise(STERNBILDER, (sternbild) => {
-  zeigeInfoKarte(sternbild);
-  markiereKatalogEintrag(sternbild);
-  Store.setFokus(sternbild, true);
+  `,
+  fragmentShader: `
+    uniform float uZeit;
+    varying vec3 vColor;
+    varying float vPhase;
+    void main() {
+      float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+      if (d > 1.0) discard;
+      float kern = exp(-d * d * 7.5);
+      float halo = exp(-d * d * 2.2) * 0.45;
+      float funkel = 0.82 + 0.18 * sin(uZeit * 2.1 + vPhase);
+      float alpha = clamp((kern + halo) * funkel, 0.0, 1.0);
+      gl_FragColor = vec4(vColor * (0.9 + 0.4 * kern), alpha);
+    }
+  `,
+  transparent: true,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
 });
 
+setzeSternMeshRef(sternMesh);
 setzeSternbilderDaten(STERNBILDER);
+
 const sternPositionen = gibSternPositionen();
-gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+const _linienProSternbild = new Map();
 
-// Store-Events verkabeln
-Store.on('fokus:change', ({ sternbild, aktiv }) => {
-  if (aktiv && sternbild) {
-    zeigeInfoKarte(sternbild);
-    markiereKatalogEintrag(sternbild);
-  } else {
-    schliesseInfoKarte();
+// Sternbilder auf eigene, kompakte Himmelssektoren verteilen (verhindert Linien-Chaos über den ganzen Himmel)
+function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
+  if (!positionen || !mesh || !mesh.geometry) return;
+  const posAttr = mesh.geometry.attributes.position;
+  const belegt = new Set();
+  let ersatzIdx = 500;
+  const N = sternbilder.length;
+
+  for (let i = 0; i < N; i++) {
+    const sb = sternbilder[i];
+    if (!sb.indices) continue;
+
+    const y = 0.88 - (i / Math.max(1, N - 1)) * 1.76;
+    const rXZ = Math.sqrt(Math.max(0, 1 - y * y));
+    const phi = i * 2.399963229728653;
+    const normal = new THREE.Vector3(Math.cos(phi) * rXZ, y, Math.sin(phi) * rXZ).normalize();
+    const zentrum = normal.clone().multiplyScalar(62);
+
+    const ref = Math.abs(normal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+    const tangent = new THREE.Vector3().crossVectors(normal, ref).normalize();
+    const bitangent = new THREE.Vector3().crossVectors(normal, tangent).normalize();
+
+    const ummap = new Map();
+    for (const paar of sb.indices) {
+      for (let k = 0; k < 2; k++) {
+        const alt = paar[k];
+        if (!ummap.has(alt)) {
+          let neu = alt;
+          if (belegt.has(neu)) {
+            while (belegt.has(ersatzIdx) && ersatzIdx < positionen.length - 1) ersatzIdx++;
+            neu = ersatzIdx;
+          }
+          belegt.add(neu);
+          ummap.set(alt, neu);
+        }
+        paar[k] = ummap.get(alt);
+      }
+    }
+
+    const sterne = [...ummap.values()];
+    sterne.forEach((idx, sIdx) => {
+      const winkel = (sIdx / Math.max(1, sterne.length)) * Math.PI * 2 + (i % 5) * 0.4;
+      const radius = 2.8 + ((sIdx * 17 + i * 7) % 10) * 0.55;
+      const p = zentrum.clone()
+        .addScaledVector(tangent, Math.cos(winkel) * radius)
+        .addScaledVector(bitangent, Math.sin(winkel) * radius);
+      positionen[idx].copy(p);
+      posAttr.setXYZ(idx, p.x, p.y, p.z);
+    });
   }
-});
-Store.on('tour:change', ({ liste, index, aktiv }) => {
-  // SternenReise-Modul reagiert intern auf eigene Events; hier nur Logging
-  console.log('[Store] Tour:', aktiv ? `Station ${index + 1}/${liste.length}` : 'inaktiv');
-});
-Store.on('vergleich:change', ({ sternbilder, aktiv }) => {
-  console.log('[Store] Vergleich:', aktiv ? sternbilder.map(s => s?.name).join(' vs ') : 'aus');
-});
-Store.on('ruhe:change', ({ aktiv }) => {
-  document.body.classList.toggle('ruhe-modus', aktiv);
-});
-Store.on('zeit:change', ({ zeit }) => {
-  console.log('[Store] Zeit:', zeit);
-});
+  posAttr.needsUpdate = true;
+}
 
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+
+// Sternbild-Verbindungslinien aus Katalogdaten erzeugen
+function erzeugeSternbildLinien(sternbilder, positionen) {
+  const gruppe = new THREE.Group();
+  gruppe.name = "SternbildLinien";
+
+  for (const sb of sternbilder) {
+    if (!sb.indices || !positionen) continue;
+    const punkte = [];
+    for (const [a, b] of sb.indices) {
+      const pA = positionen[a];
+      const pB = positionen[b];
+      if (pA && pB) punkte.push(pA, pB);
+    }
+    if (punkte.length === 0) continue;
+    const geo = new THREE.BufferGeometry().setFromPoints(punkte);
+    const mat = new THREE.LineBasicMaterial({
+      color: sb.farbe || 0x66aaff,
+      transparent: true,
+      opacity: 0.34,
+      depthWrite: false
+    });
+    const linien = new THREE.LineSegments(geo, mat);
+    _linienProSternbild.set(sb.name, linien);
+    gruppe.add(linien);
+  }
+
+  szene.add(gruppe);
+  return gruppe;
+}
+
+const sternbildLinienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen);
+
+initialisiereHimmelsKompass();
+const himmelsRinge = erzeugeHimmelsRinge(szene);
+initialisiereKarte();
+
+function waehleSternbild(sternbild) {
+  if (!sternbild) return;
+  zeigeInfoKarte(sternbild);
+  markiereKatalogEintrag(sternbild);
+  highlightSternbilderIn3D([sternbild]);
+  for (const [name, linien] of _linienProSternbild.entries()) {
+    linien.material.opacity = name === sternbild.name ? 0.85 : 0.12;
+  }
+}
+
+const katalogEl = document.createElement("div");
+katalogEl.id = "katalogContainer";
+Object.assign(katalogEl.style, {
+  position: "fixed",
+  top: "14px",
+  left: "14px",
+  width: "185px",
+  zIndex: "900"
 });
+document.body.appendChild(katalogEl);
 
-let letzteZeit = performance.now();
-function renderLoop(zeit) {
-  const dt = Math.min((zeit - letzteZeit) / 1000, 0.1);
-  letzteZeit = zeit;
+initialisiereKatalog(STERNBILDER, waehleSternbild, katalogEl);
+initialisiereSternenReise(STERNBILDER, waehleSternbild);
 
-  rotiereHimmel(sternMesh, 0.00005 * dt * 60);
-  if (nebelGruppe) drehen(nebelGruppe, 0.00002 * dt * 60);
+let himmelWinkel = 0;
+los(() => {
+  himmelWinkel += 0.00025;
+  rotiereHimmel(sternMesh, himmelWinkel);
+  rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
+  if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
 
   aktualisiereAtmosphaere();
-  aktualisiereDezentenNebel(nebelGruppe);
-  aktualisiereSternschnuppen(sternschnuppenSystem);
-  aktualisiereHimmelsKompass(camera);
-  aktualisiereLinienWachstum();
+  aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
   animateHimmel();
-
-  renderer.render(scene, camera);
-}
-
-renderer.setAnimationLoop(renderLoop);
+});
