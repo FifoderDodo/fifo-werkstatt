@@ -199,3 +199,7 @@
 ## Version 50 – 10.12.2026
 - Meilenstein: Politur: Architektur-Glättung – `setzeSternbilderDaten` integriert, Fokus-Pulsing organischer gestaltet und UI-Transitions (Ruhe-Modus) harmonisiert.
 - In `index.html` wird nun `setzeSternbilderDaten` aufgerufen, was die Sternsuche stabilisiert; zudem wurde das Pulsieren der Fokus-Retikel organischer gestaltet und der CSS-Übergang für den Ruhe-Modus optimiert. Im `PLAN.md` wurde der Meilenstein für die Politur ordnungsgemäß eingetragen.
+
+## Version 51 – 10.12.2026
+- Meilenstein: Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidiert und Shader-Brillanz (Kern-Exponent 48) für nadelscharfe Sterne finalisiert.
+- Shader-Kern auf Exponent 48 erhöht, Vergleichs-UI mit goldenem Glow veredelt und Fokus-Management in der Animations-Schleife gestrafft.
