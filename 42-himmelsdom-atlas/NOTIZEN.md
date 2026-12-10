@@ -1001,3 +1001,12 @@ Die Höhe des Katalog-Containers links wurde von 40vh auf 48vh erweitert und mit
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine dunkle Sternkarten-Oberfläche mit Sternbildern, Seitenmenü links und Zeitanzeige rechts unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Keine großen weißen Flächen oder Überlappungen sichtbar. Die Sterne sind als feine Punkte dargestellt. Die Bedienoberfläche wirkt funktional, aber etwas sparsam gestaltet. Behebe genau das.
 ```
+
+## Teil 111 (10.12.2026 10:09)
+Vorher verstanden: Die Szene ist zu dunkel und kaum sichtbar (Note 7 statt 9) – Kamera weiter zurück, mehr Licht/Exposure, kräftigere Sterne und Bloom; zusätzlich einen Politur-Meilenstein vor M32 in PLAN.md einfügen und daran arbeiten (toter Code entfernen, Struktur ordnen, Optik messbar verbessern).
+
+Kamera auf z=300 gesetzt, Exposure auf 1.6 erhöht, Background leicht aufgehellt, Bloom-Schwelle 0.55/Stärke 0.7 für präzisere Punkte, Stern-LOD minOpazitaet 0.85, Cluster-Halo geschärft, toter Import-Code in index.html bereinigt, Politur-Meilenstein in PLAN.md vor M32 eingefügt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Sterne sind feine Punkte, keine Klumpen. Keine überstrahlten Flächen. Menüs verdecken weniger als ein Drittel; die Szene wirkt funktional, aber nicht besonders ästhetisch. Behebe genau das.
+```
