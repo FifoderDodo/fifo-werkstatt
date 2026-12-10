@@ -1028,3 +1028,12 @@ Toten Export `erzeugeSternbilder` aus himmel.js entfernt, Bloom/Halo/Kern/LOD f�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 114 (10.12.2026 10:49)
+Vorher verstanden: In diesem Schritt schärfen wir die visuelle Brillanz der Sterne durch präzise Shader-Uniforms und entzerren das UI, indem wir den Kompass-Abstand vergrößern und verwaisten Code entfernen. Dabei darf die Verschiebung des Kompass-HUDs keine Überlappungen mit dem Katalog oder anderen interaktiven Elementen verursachen.
+
+Shader-Parameter für Bloom, Halo, Kern-Exponent und LOD-Skalierung präzisiert; Kompass-HUD-Positionierung im CSS verankert und toten Code in himmel.js entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
