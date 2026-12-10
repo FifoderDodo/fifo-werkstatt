@@ -1311,3 +1311,12 @@ Kamera auf 400 Einheiten Distanz gesetzt, Hintergrund auf dunkles Blau, Umgebung
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Sterne, Himmelsobjekte oder Inhalte der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollkommen leer und zeigt keinerlei Inhalt. Die Szene ist nicht erkennbar, was einem Totalausfall entspricht. Es gibt keine Sterne, keine Strukturen und keine grafischen Elemente. Behebe genau das.
 ```
+
+## Teil 143 (10.12.2026 23:59)
+Vorher verstanden: Der Bildschirm ist komplett schwarz – keine Sterne, keine Objekte sichtbar. Die Kamera steht auf z=600, aber Bloom-Schwelle (0.1) und Stärke (0.1) sind viel zu niedrig, LOD nahDistanz=1.0 lässt Sterne bei Distanz 600 fast verschwinden. Erst Sichtbarkeit wiederherstellen, dann Politur-Meilenstein vor M34 einfügen und daran arbeiten.
+
+Bloom-Uniforms auf sinnvolle Standardwerte (Schwelle 0.58, Stärke 0.48) gesetzt, LOD auf nahDistanz=12, fernDistanz=300, minOpazitaet=0.38 korrigiert, Kamera-Ziel auf (0,0,0) zentriert, Umgebungslicht leicht erhöht. Politur-Meilenstein vor M34 eingefügt und erste Aufräum-Arbeiten (tote Imports, doppelter Code) erledigt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist nichts erkennbar. Weder Sterne noch Teilchen sind sichtbar. Das Bild wirkt als wäre der Inhalt nicht geladen oder die Szene komplett fehlerhaft dunkel. Behebe genau das.
+```
