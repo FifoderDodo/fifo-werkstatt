@@ -81,15 +81,16 @@ function erstelleReiseUI() {
   button.type = "button";
   button.textContent = "✨ Sternen-Reise starten";
   Object.assign(button.style, {
-    background: "rgba(10, 16, 36, 0.72)",
+    background: "rgba(6, 12, 28, 0.44)",
     color: "#d8e8ff",
-    border: "1px solid rgba(136, 204, 255, 0.32)",
-    borderRadius: "8px",
-    padding: "0.42rem 0.78rem",
-    fontSize: "0.78rem",
+    border: "1px solid rgba(140, 185, 255, 0.16)",
+    borderRadius: "10px",
+    padding: "0.4rem 0.78rem",
+    fontSize: "0.76rem",
     fontFamily: "inherit",
     cursor: "pointer",
-    backdropFilter: "blur(8px)",
+    backdropFilter: "blur(10px)",
+    boxShadow: "0 4px 18px rgba(0, 0, 0, 0.25)",
     transition: "background 0.2s, border-color 0.2s"
   });
 
@@ -130,8 +131,8 @@ function aktualisiereUI() {
     _statusEl.style.display = "block";
   } else {
     _buttonEl.textContent = "✨ Sternen-Reise starten";
-    _buttonEl.style.borderColor = "rgba(136, 204, 255, 0.45)";
-    _buttonEl.style.background = "rgba(14, 20, 46, 0.85)";
+    _buttonEl.style.borderColor = "rgba(140, 185, 255, 0.16)";
+    _buttonEl.style.background = "rgba(6, 12, 28, 0.44)";
     _statusEl.style.display = "none";
   }
 }
