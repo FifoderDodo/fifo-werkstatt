@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 36.0 },
+  uKernExponent: { value: 28.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
   uLodMinOpazitaet: { value: 0.50 },
@@ -75,12 +75,13 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         float basisGroesse = 270.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(0.75, 1.18, nahSkala) * (0.85 + 0.25 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 1.8, 6.2);
+        gl_PointSize = clamp(sterngroesse, 1.6, 5.2);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
     fragmentShader: `
       uniform float uBloomSchwelle;
+      uniform float uKernExponent;
       uniform float uSpektralModulation;
       varying vec3 vFarbe;
       varying float vFunkeln;
@@ -90,7 +91,7 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 8.2);
+        float kern = exp(-d * d * uKernExponent);
         float halo = exp(-d * d * 2.2) * 0.46;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.2, 1.0) * 0.65);
@@ -160,7 +161,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.055 * clusterIntensitaet);
+      clusterStaerke.push(0.032 * clusterIntensitaet);
     }
   });
 
