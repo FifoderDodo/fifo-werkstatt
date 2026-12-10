@@ -215,3 +215,7 @@
 ## Version 54 – 11.12.2026
 - Meilenstein: Politur: Doppeltes Inline-Skript aus index.html in main.js überführt, tote Imports entfernt, runde leuchtende Sternpunkte per Radial-Shader statt harter Quadrate, Katalog-Buttons (.nav-knopf) im dunklen Glas-Stil harmonisiert und Himmelsringe eingebunden.
 - Das doppelte Inline-Skript in index.html wurde durch main.js ersetzt, alle fehlenden Imports und das falsche buehne()-Destructuring korrigiert, ein eigener Katalog-Container angelegt und ein Radial-Shader für runde Sternpunkte samt Linien-Hervorhebung sowie .hud-glas/.nav-knopf-Styling ergänzt. Der Pflicht-Selbsttest (pruefen.py 3d) und der Browser-Test (browser.py 3d) liefen ohne Konsolenfehler m Den Fehler gleich repariert.
+
+## Version 55 – 11.12.2026
+- Meilenstein: Politur: InstancedMesh-Altcode in atmosphaere.js auf Points-Shader vereinheitlichen, Cluster-Leuchten & Spektralfarben einbinden, Sternbild-Linienkontrast (0.42–0.60) & Katalog-Breite verbessern sowie Tour-Abbruch bei manueller Auswahl aktivieren.
+- In atmosphaere.js wurde `aktiviereSternFunkeln` auf `THREE.Points` umgestellt und `verfeinereClusterLeuchten`, `aktiviereSpektralFarben`, `konfiguriereBloomUniforms` sowie `justiereClusterHalo` sauber in main.js eingebunden, sodass alle ungenutzten Exporte aktiv sind. Zudem wurden die Sternbild-Linien nach Prominenz (Opazität 0.42–0.60) kontrastiert, die Katalog-Breite auf 206px gegen abgeschnitte
