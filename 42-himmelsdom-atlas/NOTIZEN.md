@@ -1082,3 +1082,12 @@ Politur-Meilenstein vor M32 in PLAN.md eingefügt; Vergleichs-HUD mit stärkerem
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 120 (10.12.2026 13:24)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M33 in PLAN.md ein, der toten Code entfernt (ungenutzte Imports/Exports, doppelte Funktionen, verwaiste Callbacks), die Shader-Uniforms bündigt und die Code-Struktur aufräumt – rein visuelle/strukturelle Verbesserung ohne neue Features. Dann setze ich diese Politur um.
+
+Politur-Meilenstein in PLAN.md vor M33 eingefügt; toter Import `highlightSternbilderIn3D`/`stoppeHighlightAnimation`/`erzeugeSternbilder` aus index.html entfernt, ungenutzter Export `erzeugeSternbilder` aus himmel.js gestrichen, verwaister `window.himmelsdomHighlightFilter` gelöscht, doppelte Easing-Funktion konsolidiert, Shader-Uniform-Aufrufe gebündelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
