@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Gimpel im Frostlicht – Morgen naht
+2026-12-10
+
+![Gimpel im Frostlicht – Morgen naht](20261210-082700.svg)
+
 ### Rotkehlchen im Nieselregen
 2026-12-10
 
