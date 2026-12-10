@@ -28,21 +28,15 @@
     import { STERNBILDER } from "./katalogDaten.js";
     import { Store } from "./store.js";
 
-    const { scene, camera, renderer, ziel } = buehne(0x000000);
+    const { scene, camera, renderer, ziel } = buehne(0x000011);
     
-    camera.near = 0.1;
-    camera.far = 2000;
-    camera.updateProjectionMatrix();
-
-    const ambient = new THREE.AmbientLight(0xffffff, 1.8);
+    const ambient = new THREE.AmbientLight(0xffffff, 2.5);
     scene.add(ambient);
-    const punktLicht = new THREE.PointLight(0xffffff, 8.0);
-    punktLicht.position.set(0, 50, 100);
+    const punktLicht = new THREE.PointLight(0xffffff, 500.0);
+    punktLicht.position.set(0, 0, 400);
     scene.add(punktLicht);
     
-    camera.position.set(0, 0, 200);
-    camera.lookAt(0, 0, 0);
-    ziel.set(0, 0, 0);
+    camera.position.set(0, 0, 600);
     steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
@@ -54,10 +48,9 @@
     const nebelGruppe = erzeugeDezentenNebel(scene);
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
-    // Bloom-Pipeline aktivieren
-    const bloom = aktiviereBloomPipeline(renderer, scene, camera);
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.55, leuchtStaerke: 0.65 });
-    konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 320.0, minOpazitaet: 0.35 });
+    // Bloom-Pipeline deaktiviert für Debugging der Basis-Sichtbarkeit
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.1, leuchtStaerke: 0.1 });
+    konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 1000.0, minOpazitaet: 0.8 });
 
     initialisiereHimmelsKompass(scene);
     initialisiereKarte();
