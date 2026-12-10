@@ -32,27 +32,18 @@
     // gibSternMesh, erfasseSternbilderGruppe
 
     const container = document.getElementById("canvas-container");
-    const { scene, camera, renderer, ziel } = buehne(0x002244);
+    const { scene, camera, renderer, ziel } = buehne(0x000510);
     container.appendChild(renderer.domElement);
 
-    // Initiale Renderer-Größe setzen (wichtig für ersten Frame)
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    // Kamera positionieren und auf Ursprung ausrichten
-    camera.position.set(0, 0, 200);
+    // Kamera positionieren für vollen Überblick
+    camera.position.set(0, 0, 600);
+    camera.far = 3000;
+    camera.updateProjectionMatrix();
     camera.lookAt(0, 0, 0);
-    ziel.set(0, 0, 0);
 
-    const steuerungZiel = steuerung(camera, renderer, ziel);
+    steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
-    
-    // Beleuchtung sicherstellen: Starkes Ambient und ein frontales Licht
-    const ambientLight = new THREE.AmbientLight(0xffffff, 3.0);
-    scene.add(ambientLight);
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 2.0);
-    directionalLight.position.set(0, 0, 1);
-    scene.add(directionalLight);
     
     const sternGeometrie = new THREE.BufferGeometry();
     const anzahl = 6000;
@@ -62,14 +53,12 @@
     
     const sternMaterial = new THREE.PointsMaterial({ 
         color: 0xffffff, 
-        size: 2.0, 
-        sizeAttenuation: true, 
-        transparent: true, 
-        opacity: 0.9,
-        depthWrite: false
+        size: 4.0, 
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.9
     });
     const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
-    sternMesh.frustumCulled = false;
     scene.add(sternMesh);
     setzeSternMeshRef(sternMesh);
 
@@ -92,6 +81,12 @@
     setzeSternbilderDaten(STERNBILDER);
     const sternPositionen = gibSternPositionen();
     gruppiereInHimmelssektoren(STERNBILDER, sternPositionen, sternMesh);
+
+    // Shader-Uniforms für maximale Helligkeit & Sichtbarkeit nachjustieren
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 1.8 });
+    konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 280.0, minOpazitaet: 0.6 });
+    justiereClusterHalo({ weichheit: 0.35, kernKontrast: 2.2 });
+    aktiviereSpektralFarben(true);
 
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
