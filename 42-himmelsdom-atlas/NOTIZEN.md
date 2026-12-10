@@ -1247,3 +1247,13 @@ Hintergrundfarbe in buehne() auf 0x001133 angehoben (sichtbares Dunkelblau), Kam
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu vollständiger schwarzer Bildschirm ohne erkennbare Inhalte. Es sind keine Sterne, Menüs oder Szenelemente sichtbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Die Szene ist komplett dunkel oder nicht geladen. Keine Sterne oder Teilchen sind als Punkte oder Klumpen erkennbar. Es ist nichts zu sehen, was gezeigt werden könnte. Behebe genau das.
 ```
+
+## Teil 136 (10.12.2026 22:25)
+Vorher verstanden: Die Szene ist schwarz, weil `erzeugeSternenfeld` (InstancedMesh-Sterne bei Radius 20–50) nie aufgerufen wird, stattdessen ein manuelles `Points`-Feld mit 8000 Sternen über 800 Einheiten Radius erstellt wird – bei Kamera-z=500 und `size:2` sind die Punkte unsichtbar klein. Zudem fehlt die Bloom-Pipeline-Aktivierung. Erst Sichtbarkeit herstellen (Kamera näher, richtige Sterne, Bloom an), dann Politu
+
+Manuelle Sterne in index.html entfernt, `erzeugeSternenfeld(szene, 5000)` aufgerufen, Bloom-Pipeline aktiviert, Kamera auf 140 Distanz gesetzt, toten Import-Code und doppelten `setzeSternMeshRef` bereinigt, Politur-Meilenstein vor M34 in PLAN.md eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes beziehungsweise dunkelblaues Bild ohne erkennbare Sterne, Himmelsobjekte oder UI-Elemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild zeigt keinerlei Inhalt der 3D-Szene. Es ist keine Orientierung möglich, Sterne oder andere Himmelskörper sind nicht vorhanden oder nicht sichtbar. Es handelt sich um einen Totalausfall der visuellen Darstellung. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'animate(); stoppeHighlightAnimation(); erzeugeSternenfeld(szene, anzahl); gibSte'), himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenfeld(szene, anzahl) {\n  const geo = new THREE.Sphe').)
+```
