@@ -22,8 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-- Shader-Uniforms finalisiert (Bloom 0.62/0.45, Halo 0.35/2.0, Kern 1.15, LOD 10/280/0.42), UI-Typografie minimal vergrößert (Top-Bar 0.7rem, Zeitanzeige 0.8rem, Hinweis 0.85rem), Tooltip-Hintergrund dunkler (rgba(1,2,8,1)), Fokus-Rahmen Basis-Opazität 0.35 bestätigt. Nächstes Mal: M32 Sternbild-Vergleichsmodus mit Side-by-Side-Darstellung und harmonisierter Linien-Opazität.
-- Top-Bar Glas-Effekte vereinheitlicht (nested hud-glas entfernt), ungenutzte Imports (stoppeHighlightAnimation, doppeltes erzeugeSternbilder) bereinigt, Fokus-Rahmen Animations-Opazität auf 0.35 angehoben, Tooltip ohne hud-glas-Klasse für solidere Lesbarkeit. Nächstes Mal: M32 Vergleichsmodus Side-by-Side finalisieren.
+- Milestones 48/50 erreicht. Shader-Schärfe und UI-Ränder für Version 48 finalisiert. Nächstes Mal: M32 Sternbild-Vergleichsmodus finalisieren (Side-by-Side Kameraführung und harmonisierte Linien-Opazität).
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
