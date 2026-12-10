@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 6 von etwa 12
+Stand: in Arbeit, Teil 7 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -29,3 +29,7 @@ Stand: in Arbeit, Teil 6 von etwa 12
 ## 6. Sternenregen-Präludium: Der letzte Tropfen
 
 ![Sternenregen-Präludium: Der letzte Tropfen](bild-06.svg)
+
+## 7. Schnecken-Post im Nieselregen
+
+![Schnecken-Post im Nieselregen](bild-07.svg)
