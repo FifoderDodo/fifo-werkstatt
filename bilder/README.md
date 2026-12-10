@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom 1: Dodo im Sternenregen
+2026-12-10
+
+![Himmelsdom 1: Dodo im Sternenregen](20261210-105740.svg)
+
 ### Sternenstaub-Niesel: Der leuchtende Dodo
 2026-12-10
 
