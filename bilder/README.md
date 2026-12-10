@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Gimpel im Frostlicht
+2026-12-10
+
+![Gimpel im Frostlicht](20261210-083827.svg)
+
 ### Gimpel im Frostlicht – Morgen naht
 2026-12-10
 
