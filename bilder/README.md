@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenregen-Präludium: Der letzte Tropfen
+2026-12-10
+
+![Sternenregen-Präludium: Der letzte Tropfen](20261210-155727.svg)
+
 ### Sternen-Shader 2: Goldene Spirale
 2026-12-10
 
