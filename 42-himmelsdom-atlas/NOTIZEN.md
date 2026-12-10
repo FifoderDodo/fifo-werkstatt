@@ -1238,3 +1238,12 @@ Kamera-Position von 200 auf 250 erhöht, AmbientLight 3.0→4.5, DirectionalLigh
 ```
 Auf dem Bild ist kaum etwas zu erkennen (ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen der 3D-Szene). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel/schwarz. Es sind keine Sterne, Himmelskörper, UI-Elemente oder 3D-Objekte sichtbar. Die Szene ist in diesem Zustand völlig funktionslos und der Inhalt nicht beurteilbar. Behebe genau das.
 ```
+
+## Teil 135 (10.12.2026 21:29)
+Vorher verstanden: Die Szene ist komplett schwarz weil der Hintergrund (0x000510) fast schwarz ist, die Kamera bei 600 Units zu weit weg für die Sternengröße 4.0 mit sizeAttenuation, und das Umgebungslicht (0.25) zu schwach für sichtbare Sterne – ich muss Hintergrund aufhellen, Kamera näher ran, Sternengröße erhöhen und Licht etwas anheben.
+
+Hintergrundfarbe in buehne() auf 0x001133 angehoben (sichtbares Dunkelblau), Kamera auf z=350 gebracht für bessere Sternen-Sichtbarkeit, Sternengröße auf 6.0 erhöht, AmbientLight in himmel.js auf 0.45 verdoppelt für bessere Ausleuchtung.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu vollständiger schwarzer Bildschirm ohne erkennbare Inhalte. Es sind keine Sterne, Menüs oder Szenelemente sichtbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Die Szene ist komplett dunkel oder nicht geladen. Keine Sterne oder Teilchen sind als Punkte oder Klumpen erkennbar. Es ist nichts zu sehen, was gezeigt werden könnte. Behebe genau das.
+```
