@@ -38,29 +38,29 @@
     // Initiale Renderer-Größe setzen (wichtig für ersten Frame)
     renderer.setSize(window.innerWidth, window.innerHeight);
 
-    // Kamera explizit positionieren für vollen Kuppel-Überblick (Distanz 160 laut PLAN)
-    camera.position.set(0, 30, 160);
+    // Kamera explizit positionieren für vollen Kuppel-Überblick
+    camera.position.set(0, 50, 200);
     camera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
 
     const steuerungZiel = steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
-    const sternMesh = erzeugeSternenfeld(scene, 4000);
-    sternMesh.frustumCulled = false;
+    // Basis-Sichtbarkeit sicherstellen
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambientLight);
+    
+    const sternGeometrie = new THREE.BufferGeometry();
+    const pos = new Float32Array(6000 * 3);
+    for(let i=0; i<6000*3; i++) pos[i] = (Math.random() - 0.5) * 500;
+    sternGeometrie.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const sternMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: true });
+    const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
+    scene.add(sternMesh);
     setzeSternMeshRef(sternMesh);
 
-    aktiviereSternFunkeln(sternMesh);
-    aktiviereSpektralFarben(true);
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.58, leuchtStaerke: 0.48 });
-    konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.38 });
-    justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
-
-    const bloom = aktiviereBloomPipeline(renderer, scene, camera, {
-      schwelle: 0.58,
-      staerke: 0.48,
-      radius: 1.35
-    });
+    // Bloom vorübergehend deaktiviert zur Fehlersuche
+    const bloom = null; 
 
     const nebelGruppe = erzeugeDezentenNebel(scene);
     // Nebel deutlich sichtbarer machen für Tiefenwirkung
@@ -117,12 +117,7 @@
       aktualisiereSternenReise();
       animateHimmel();
 
-      // Bloom-Composer rendern falls vorhanden, sonst direkter Renderer
-      if (bloom && typeof bloom.render === 'function') {
-        bloom.render();
-      } else {
-        renderer.render(scene, camera);
-      }
+      renderer.render(scene, camera);
     }
 
     renderer.setAnimationLoop(renderLoop);
