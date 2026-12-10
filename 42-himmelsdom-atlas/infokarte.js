@@ -90,7 +90,7 @@ function aktualisiereAudioKnopf() {
   _audioBtn.title = _audioAktiv ? "Audio-Flüstern deaktivieren" : "Audio-Flüstern aktivieren";
 }
 
-function initialisiereKarte() {
+export function initialisiereKarte() {
   if (_karte) return;
   ladeKapitelStatus();
 
