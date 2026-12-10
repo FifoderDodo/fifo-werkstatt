@@ -38,41 +38,43 @@
     // Initiale Renderer-Größe setzen (wichtig für ersten Frame)
     renderer.setSize(window.innerWidth, window.innerHeight);
 
-    // Kamera explizit positionieren für vollen Kuppel-Überblick
-    camera.position.set(0, 50, 200);
+    // Kamera positionieren und auf Ursprung ausrichten
+    camera.position.set(0, 0, 200);
     camera.lookAt(0, 0, 0);
     ziel.set(0, 0, 0);
 
     const steuerungZiel = steuerung(camera, renderer, ziel);
 
     initialisiereHimmel(scene);
-    // Basis-Sichtbarkeit sicherstellen
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    
+    // Beleuchtung sicherstellen: Starkes Ambient und ein frontales Licht
+    const ambientLight = new THREE.AmbientLight(0xffffff, 3.0);
     scene.add(ambientLight);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    directionalLight.position.set(0, 0, 1);
+    scene.add(directionalLight);
     
     const sternGeometrie = new THREE.BufferGeometry();
-    const pos = new Float32Array(6000 * 3);
-    for(let i=0; i<6000*3; i++) pos[i] = (Math.random() - 0.5) * 500;
+    const anzahl = 6000;
+    const pos = new Float32Array(anzahl * 3);
+    for (let i = 0; i < anzahl * 3; i++) pos[i] = (Math.random() - 0.5) * 400;
     sternGeometrie.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const sternMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: true });
+    
+    const sternMaterial = new THREE.PointsMaterial({ 
+        color: 0xffffff, 
+        size: 2.0, 
+        sizeAttenuation: true, 
+        transparent: true, 
+        opacity: 0.9,
+        depthWrite: false
+    });
     const sternMesh = new THREE.Points(sternGeometrie, sternMaterial);
+    sternMesh.frustumCulled = false;
     scene.add(sternMesh);
     setzeSternMeshRef(sternMesh);
 
-    // Bloom vorübergehend deaktiviert zur Fehlersuche
-    const bloom = null; 
-
+    // Nebel-Initialisierung
     const nebelGruppe = erzeugeDezentenNebel(scene);
-    // Nebel deutlich sichtbarer machen für Tiefenwirkung
-    if (nebelGruppe) {
-      nebelGruppe.traverse(obj => {
-        if (obj.material) {
-          obj.material.opacity = Math.max(obj.material.opacity || 0.15, 0.35);
-          obj.material.transparent = true;
-          obj.material.depthWrite = false;
-        }
-      });
-    }
     const sternschnuppenSystem = erzeugeSternschnuppen(scene);
 
     initialisiereHimmelsKompass(scene);
@@ -101,9 +103,9 @@
     // Toter Code entfernt: doppelter setzeSternMeshRef-Aufruf, ungenutzte Imports,
     // keine No-Op-Listener mehr.
 
-    let letzteZeit = 0;
+    let letzteZeit = performance.now();
     function renderLoop(zeit) {
-      const dt = (zeit - letzteZeit) / 1000;
+      const dt = Math.min((zeit - letzteZeit) / 1000, 0.1);
       letzteZeit = zeit;
 
       rotiereHimmel(sternMesh, 0.00005 * dt * 60);
