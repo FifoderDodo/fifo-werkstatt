@@ -1046,3 +1046,12 @@ Shader-Uniforms für Bloom (0.58/0.48), Halo (0.30/2.6) und LOD (12/300/0.38) an
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 116 (10.12.2026 12:06)
+Vorher verstanden: Ich füge vor dem Vergleichsmodus einen Polierschritt in den Plan ein, um die Code-Struktur zu festigen. Ich ergänze den fehlenden Aufruf für die Sternbild-Datenzuordnung, verfeinere das Pulsieren der Fokus-Rahmen für mehr Immersion und bereinige die Importe in der index.html.
+
+In `index.html` wird nun `setzeSternbilderDaten` aufgerufen, was die Sternsuche stabilisiert; zudem wurde das Pulsieren der Fokus-Retikel organischer gestaltet und der CSS-Übergang für den Ruhe-Modus optimiert. Im `PLAN.md` wurde der Meilenstein für die Politur ordnungsgemäß eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
