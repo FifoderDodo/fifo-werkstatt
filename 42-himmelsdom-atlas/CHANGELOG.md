@@ -219,3 +219,7 @@
 ## Version 55 – 11.12.2026
 - Meilenstein: Politur: InstancedMesh-Altcode in atmosphaere.js auf Points-Shader vereinheitlichen, Cluster-Leuchten & Spektralfarben einbinden, Sternbild-Linienkontrast (0.42–0.60) & Katalog-Breite verbessern sowie Tour-Abbruch bei manueller Auswahl aktivieren.
 - In atmosphaere.js wurde `aktiviereSternFunkeln` auf `THREE.Points` umgestellt und `verfeinereClusterLeuchten`, `aktiviereSpektralFarben`, `konfiguriereBloomUniforms` sowie `justiereClusterHalo` sauber in main.js eingebunden, sodass alle ungenutzten Exporte aktiv sind. Zudem wurden die Sternbild-Linien nach Prominenz (Opazität 0.42–0.60) kontrastiert, die Katalog-Breite auf 206px gegen abgeschnitte
+
+## Version 56 – 11.12.2026
+- Meilenstein: Politur: HUD-Ausrichtung oben bündig (14px), Kamera-Nähe (118) für volleren Himmelsdom, Shader-Uniform uKernExponent anbinden & tote Exporte/Global-Hooks entfernen.
+- Die oberen HUD-Elemente (Katalog, Kompass, Sternen-Reise) sind jetzt bündig auf 14px ausgerichtet, die Kamera steht näher am Himmelsdom (0, 24, 118) und `uKernExponent` (10.5) steuert nun direkt den Sternkern-Shader; zudem wurden tote Exporte (`findeSternbildZuStern`, `berechneSternbildZentrum`, leeres `animate`) und ungenutzte `window.himmelsdomHighlight*`-Hooks entfernt. Den Fehler gleich repariert.
