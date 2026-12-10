@@ -4,7 +4,7 @@
 let _sternPositionen = null; // Interner Speicher für Sternpositionen (Vector3[])
 let _sternbilderDaten = null; // Speichern der Sternbild-Definitionen für Zuordnung Stern -> Sternbild
 
-let _sternMeshRef = null;
+let _sternMeshRef = null; // Referenz auf den InstancedMesh für Highlight-Zugriff
 let _highlightAnimFrame = null;
 let _highlightZeit = 0;
 let _originalFarben = null;
