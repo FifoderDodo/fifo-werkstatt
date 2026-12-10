@@ -63,7 +63,7 @@ function gefilterteListe() {
   });
 }
 
-function zeichneListe() {
+export function zeichneListe() {
   if (!_listeEl) return;
   const treffer = gefilterteListe();
   _listeEl.innerHTML = "";
