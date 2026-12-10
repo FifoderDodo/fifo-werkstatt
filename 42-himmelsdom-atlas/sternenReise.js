@@ -67,8 +67,8 @@ function erstelleReiseUI() {
   container.id = "sternen-reise-ui";
   Object.assign(container.style, {
     position: "fixed",
-    top: "1rem",
-    right: "1rem",
+    top: "14px",
+    right: "14px",
     zIndex: "1000",
     display: "flex",
     flexDirection: "column",
