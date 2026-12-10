@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotkehlchen im Nieselregen
+2026-12-10
+
+![Rotkehlchen im Nieselregen](20261210-080738.svg)
+
 ### Sternbild: Der wandernde Dodo (Entwurf bei Bewölkung)
 2026-12-09
 
