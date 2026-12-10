@@ -79,18 +79,14 @@ function erstelleReiseUI() {
 
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "✨ Sternen-Reise starten";
+  button.className = "hud-glas";
+  button.textContent = "✦ Sternen-Reise starten";
   Object.assign(button.style, {
-    background: "rgba(6, 12, 28, 0.44)",
     color: "#d8e8ff",
-    border: "1px solid rgba(140, 185, 255, 0.16)",
-    borderRadius: "10px",
     padding: "0.4rem 0.78rem",
     fontSize: "0.76rem",
     fontFamily: "inherit",
     cursor: "pointer",
-    backdropFilter: "blur(10px)",
-    boxShadow: "0 4px 18px rgba(0, 0, 0, 0.25)",
     transition: "background 0.2s, border-color 0.2s"
   });
 
@@ -100,14 +96,13 @@ function erstelleReiseUI() {
   });
 
   const status = document.createElement("div");
+  status.className = "hud-glas";
   status.textContent = "";
   Object.assign(status.style, {
-    background: "rgba(10, 14, 34, 0.78)",
     color: "#ffcc66",
-    border: "1px solid rgba(255, 204, 102, 0.3)",
-    borderRadius: "6px",
-    padding: "0.3rem 0.65rem",
-    fontSize: "0.78rem",
+    borderColor: "rgba(255, 204, 102, 0.32)",
+    padding: "0.28rem 0.65rem",
+    fontSize: "0.76rem",
     display: "none"
   });
 
@@ -124,15 +119,15 @@ function aktualisiereUI() {
 
   if (_aktiv && _tourListe.length > 0) {
     const aktuell = _tourListe[_aktuellerIndex];
-    _buttonEl.textContent = "⏸ Sternen-Reise stoppen";
+    _buttonEl.textContent = "❚❚ Sternen-Reise stoppen";
     _buttonEl.style.borderColor = "rgba(255, 204, 102, 0.7)";
-    _buttonEl.style.background = "rgba(32, 26, 56, 0.9)";
+    _buttonEl.style.background = "rgba(32, 26, 56, 0.88)";
     _statusEl.textContent = `Station ${_aktuellerIndex + 1}/${_tourListe.length}: ${aktuell.name}`;
     _statusEl.style.display = "block";
   } else {
-    _buttonEl.textContent = "✨ Sternen-Reise starten";
-    _buttonEl.style.borderColor = "rgba(140, 185, 255, 0.16)";
-    _buttonEl.style.background = "rgba(6, 12, 28, 0.44)";
+    _buttonEl.textContent = "✦ Sternen-Reise starten";
+    _buttonEl.style.borderColor = "";
+    _buttonEl.style.background = "";
     _statusEl.style.display = "none";
   }
 }
