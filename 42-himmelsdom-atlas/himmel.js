@@ -194,5 +194,5 @@ export function animate() {
     // Platzhalter für zukünftige Himmels-Updates pro Frame
 }
 
-// Nicht mehr verwendete Exports entfernt: erzeugeSternbilder, gibSternMesh, erfasseSternbilderGruppe
-// (waren in index.html als tote Imports gelandet)
+// Nicht mehr verwendete Exports entfernt: erzeugeSternbilder, gibSternMesh, erfasseSternbilderGruppe, berechneSternbildZentrum, findeSternbildZuStern
+// (waren in index.html als tote Imports gelandet oder nie aufgerufen)
