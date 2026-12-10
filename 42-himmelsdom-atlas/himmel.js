@@ -90,74 +90,29 @@ function stoppeHighlightAnimation() {
 }
 
 export function erzeugeSternenfeld(szene, anzahl) {
-    // Eine gemeinsame Geometrie für alle Sterne (kompakt für feine Lichtpunkte)
-    const sternGeo = new THREE.SphereGeometry(0.14, 16, 16);
-    
-    // Material mit Vertex-Farben für per-Instanz-Farbe
-    const sternMat = new THREE.MeshBasicMaterial({ 
-        vertexColors: true,
-        transparent: true,
-        opacity: 1.0,
-        depthWrite: true
-    });
-    
-    // InstancedMesh: ein Draw-Call für alle Sterne
-    const sternMesh = new THREE.InstancedMesh(sternGeo, sternMat, anzahl);
-    sternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    // Wichtig für Raycasting auf InstancedMesh
-    sternMesh.count = anzahl;
-    sternMesh.frustumCulled = false;
-    
-    // Farb-Array für Instanzen (RGB pro Stern)
-    const farbArray = new Float32Array(anzahl * 3);
-    const farbPalette = [
-        new THREE.Color(0xffffff), // Reinweiß
-        new THREE.Color(0xfff8e7), // Warmgelb
-        new THREE.Color(0xc8e0ff), // Klarblau
-        new THREE.Color(0xffcc88)  // Orange
-    ];
-    
-    // Positionen speichern für spätere Sternbild-Linien
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(anzahl * 3);
+    const col = new Float32Array(anzahl * 3);
     _sternPositionen = new Array(anzahl);
-    
-    const dummy = new THREE.Object3D();
-    
+
     for (let i = 0; i < anzahl; i++) {
-        // Position auf Himmelskugel (Radius 20-50, näher für bessere Sichtbarkeit)
-        const radius = 20 + Math.random() * 30;
+        const r = 40 + Math.random() * 60;
         const phi = Math.acos(2 * Math.random() - 1);
         const theta = 2 * Math.PI * Math.random();
-        
-        const x = radius * Math.sin(phi) * Math.cos(theta);
-        const y = radius * Math.sin(phi) * Math.sin(theta);
-        const z = radius * Math.cos(phi);
-        
-        dummy.position.set(x, y, z);
-        
-        // Deutlichere Sternpunkte für bessere Sichtbarkeit
-        const skale = 0.8 + Math.random() * 1.2;
-        dummy.scale.set(skale, skale, skale);
-        
-        dummy.updateMatrix();
-        sternMesh.setMatrixAt(i, dummy.matrix);
-        
-        // Position merken (für Sternbild-Linien)
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.sin(phi) * Math.sin(theta);
+        const z = r * Math.cos(phi);
+        pos.set([x, y, z], i * 3);
         _sternPositionen[i] = new THREE.Vector3(x, y, z);
-        
-        // Farbe zuweisen
-        const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
-        farbArray[i * 3] = farbe.r;
-        farbArray[i * 3 + 1] = farbe.g;
-        farbArray[i * 3 + 2] = farbe.b;
+        col.set([0.9, 0.9, 1.0], i * 3);
     }
-    
-    // InstancedBufferAttribute für Farben (muss 'color' heißen für vertexColors)
-    sternGeo.setAttribute('color', new THREE.InstancedBufferAttribute(farbArray, 3));
-    
-    szene.add(sternMesh);
-    
-    // Referenz zurückgeben für spätere Interaktion (Raycasting etc.)
-    return sternMesh;
+
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({ size: 1.5, vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+    const points = new THREE.Points(geo, mat);
+    szene.add(points);
+    return points;
 }
 
 /**
