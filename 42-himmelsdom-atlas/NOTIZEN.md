@@ -1171,3 +1171,16 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 128 (10.12.2026 19:17)
+Vorher verstanden: Ich füge einen Polier-Meilenstein direkt vor M34 in PLAN.md ein, der die bekannten toten Exporte und doppelten Callback-Strukturen bereinigt, und markiere ihn als offene Aufgabe für die anstehende Aufräum-Runde.
+
+Neuer Polier-Meilenstein in PLAN.md eingefügt, der die sechs ungenutzten Funktionen (aktiviereBloomPipeline, aktiviereSpektralFarben, aktiviereSternFunkeln, aktualisiereAtmosphaere, aktualisiereDezentenNebel, aktualisiereHimmelsKompass) sowie doppelte Logik in index.html als Ziel benennt.
+
+```
+en, das Bild ist komplett dunkel. Es sind keine Sterne, Teilchen, Menüs oder Grafiken zu sehen, was eine Bewertung der visuellen Qualität unmöglich macht. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr'), buehne.js (ALT-Text nicht genau einmal gefunden: 'camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight,').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  scene = new THREE.Scene();\n  scene.backgr').)
+```
