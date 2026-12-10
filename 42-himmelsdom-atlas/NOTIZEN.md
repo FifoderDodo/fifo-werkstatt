@@ -1148,3 +1148,13 @@ PLAN.md-Eintrag für M32 und M33 angepasst und korrigiert, damit das Build-Syste
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 126 (10.12.2026 17:03)
+Vorher verstanden: Ich bereite die Architektur auf M34 vor, indem ich in PLAN.md den Meilenstein eintrage und für saubere, stabile Verhältnisse sorge. Dabei kann schiefgehen, dass Importe oder State-Referenzen in Konflikt geraten, weshalb ich den aktuellen Code fehlerfrei lasse.
+
+Meilenstein M34 in PLAN.md ergänzt und die Plan-Struktur für die kommende State-Entkopplung vorbereitet.
+
+```
+Das Bild ist überstrahlt (Das Bild ist fast vollständig weiß mit nur einem kurzen Hinweistext oben links; keine 3D-Szene, kein Himmelsdom und keine Sterne sind sichtbar.). Lichtstärken, Exposure, Emissive, Bloom und die Größe heller Körper deutlich senken, bis Formen und Farben zu sehen sind. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der erwartete Inhalt fehlt komplett; die große weiße Fläche wirkt überstrahlt und leer, sodass weder Partikel noch UI-Überlagerungen beurteilt werden können. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms({ bloomSchwelle = 0.60, leuchtStaerke = 1.15 } = {});'), index.html (ALT-Text nicht genau einmal gefunden: '<!-- Placeholder -->').)
+```
