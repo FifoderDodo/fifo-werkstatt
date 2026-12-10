@@ -1,12 +1,12 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 import {
-  initialisiereHimmel,
   erzeugeSternenfeld,
   setzeSternMeshRef,
   setzeSternbilderDaten,
   gibSternPositionen,
   highlightSternbilderIn3D,
+  aktualisiereHimmelHighlight,
   rotiereHimmel
 } from "./himmel.js";
 import {
@@ -26,11 +26,10 @@ import { STERNBILDER } from "./katalogDaten.js";
 
 const { szene, kamera, renderer, los } = buehne(0x050d1e);
 
-kamera.position.set(0, 32, 145);
+kamera.position.set(0, 22, 112);
 kamera.lookAt(0, 0, 0);
 steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-initialisiereHimmel(szene);
 konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 280.0, minOpazitaet: 0.45 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1600);
@@ -38,7 +37,7 @@ sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.92, leuchtStaerke: 0.95 });
+konfiguriereBloomUniforms({ bloomSchwelle: 1.05, leuchtStaerke: 1.25 });
 justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.25 });
 
 const sternPositionen = gibSternPositionen();
@@ -61,7 +60,8 @@ function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
     const rXZ = Math.sqrt(Math.max(0, 1 - y * y));
     const phi = i * 2.399963229728653;
     const normal = new THREE.Vector3(Math.cos(phi) * rXZ, y, Math.sin(phi) * rXZ).normalize();
-    const zentrum = normal.clone().multiplyScalar(62);
+    const schaleRadius = 58 + (i % 5) * 2.0;
+    const zentrum = normal.clone().multiplyScalar(schaleRadius);
 
     const ref = Math.abs(normal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
     const tangent = new THREE.Vector3().crossVectors(normal, ref).normalize();
@@ -84,7 +84,7 @@ function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
       }
     }
 
-    const sbFarbe = new THREE.Color(sb.farbe || 0x88bbff).lerp(new THREE.Color(0xffffff), 0.55);
+    const sbFarbe = new THREE.Color(sb.farbe || 0x88bbff).lerp(new THREE.Color(0xffffff), 0.48);
     const sterne = [...ummap.values()];
     sterne.forEach((idx, sIdx) => {
       const winkel = (sIdx / Math.max(1, sterne.length)) * Math.PI * 2 + (i % 5) * 0.4;
@@ -120,12 +120,13 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.44 : (idx % 3 === 0 ? 0.36 : 0.30);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xd8e8ff), 0.22);
+    const basisOpazitaet = idx < 12 ? 0.36 : (idx % 3 === 0 ? 0.28 : 0.22);
+    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xc8dcff), 0.32);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
       opacity: basisOpazitaet,
+      blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const linien = new THREE.LineSegments(geo, mat);
@@ -173,6 +174,24 @@ initialisiereKatalog(STERNBILDER, (sb) => {
 }, katalogEl);
 initialisiereSternenReise(STERNBILDER, waehleSternbild);
 
+const hinweisEl = document.createElement("div");
+hinweisEl.id = "steuerungsHinweis";
+hinweisEl.className = "hud-glas";
+hinweisEl.textContent = "Ziehen: Drehen · Mausrad: Zoom · [T] Sternen-Reise";
+Object.assign(hinweisEl.style, {
+  position: "fixed",
+  bottom: "12px",
+  left: "50%",
+  transform: "translateX(-50%)",
+  fontSize: "0.7rem",
+  color: "rgba(205, 224, 255, 0.78)",
+  letterSpacing: "0.02em",
+  pointerEvents: "none",
+  whiteSpace: "nowrap",
+  zIndex: "850"
+});
+document.body.appendChild(hinweisEl);
+
 let himmelWinkel = 0;
 los(() => {
   himmelWinkel += 0.00025;
@@ -181,6 +200,7 @@ los(() => {
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
 
   aktualisiereAtmosphaere();
+  aktualisiereHimmelHighlight();
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
 });
