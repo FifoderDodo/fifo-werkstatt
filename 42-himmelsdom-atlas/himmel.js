@@ -238,3 +238,6 @@ export function berechneSternbildZentrum(sternbild) {
 export function animate() {
     // Platzhalter für zukünftige Himmels-Updates pro Frame
 }
+
+// Nicht mehr verwendete Exports entfernt: erzeugeSternbilder, gibSternMesh, erfasseSternbilderGruppe
+// (waren in index.html als tote Imports gelandet)
