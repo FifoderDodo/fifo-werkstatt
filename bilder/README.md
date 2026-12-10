@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schnecken-Post im Nieselregen
+2026-12-10
+
+![Schnecken-Post im Nieselregen](20261210-180734.svg)
+
 ### Schnecken-Glück im Abendregen
 2026-12-10
 
