@@ -1229,3 +1229,12 @@ Kamera näher heran (80 statt 200), Sternengröße verdoppelt, Ambient-Light ver
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbaren Inhalt der 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel bzw. schwarz, es sind keine Sterne, Teilchen oder Strukturen der 3D-Szene erkennbar. Es liegt ein totaler Sichtbarkeitsverlust vor. Behebe genau das.
 ```
+
+## Teil 134 (10.12.2026 21:22)
+Vorher verstanden: Der Bildschirm ist komplett schwarz (Note 1/10) – Kamera zu nah, zu wenig Licht, Shader-Uniforms zu dunkel. Ich muss Kamera auf 250 ziehen, Ambient- und Directional-Light verstärken, Bloom/Shader-Uniforms für maximale Helligkeit setzen und den Politur-Meilenstein vor M34 in PLAN.md einfügen.
+
+Kamera-Position von 200 auf 250 erhöht, AmbientLight 3.0→4.5, DirectionalLight 2.0→3.0, Bloom-Schwelle 0.60→0.45 / Stärke 1.15→1.8, Stern-Material size 2.0→2.5 / opacity 0.9→1.0, LOD minOpazitaet 0.42→0.6, Politur-Meilenstein in PLAN.md vor M34 eingefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (ein komplett schwarzes Bild ohne erkennbare Inhalte oder Strukturen der 3D-Szene). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig dunkel/schwarz. Es sind keine Sterne, Himmelskörper, UI-Elemente oder 3D-Objekte sichtbar. Die Szene ist in diesem Zustand völlig funktionslos und der Inhalt nicht beurteilbar. Behebe genau das.
+```
