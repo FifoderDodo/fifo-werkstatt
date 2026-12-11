@@ -1538,3 +1538,12 @@ Importpfad von store.js auf stateMachine.js korrigiert, doppelten katalogContain
 ```
 Uncaught ReferenceError: _retikelAktiv is not defined
 ```
+
+## Teil 168 (11.12.2026 14:09)
+Vorher verstanden: Dieser Schritt führt eine Politur-Runde durch, um die visuelle Brillanz der Sterne (Pinpoint-Schärfe) zu erhöhen und die UI-Typografie für bessere Lesbarkeit auf dunklem Glas zu optimieren. Dabei wird redundanter Code zur Hinweis-Anzeige in main.js entfernt, um die Struktur zu bereinigen und die "6/10" Bewertung zu verbessern.
+
+Ich habe die Shader-Parameter für Bloom und Stern-LOD geschärft, die Typografie-Glättung im CSS verfeinert und den doppelten Code für die Steuerungshinweise in main.js gelöscht. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der aktuell nur einen leeren, schwarzen Bildschirm ohne sichtbare Sternbilder anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Das Hauptproblem ist das Fehlen der eigentlichen Inhalte; es sind keine Sterne oder astronomischen Objekte erkennbar. Der Bildschirm ist fast vollständig leer und dunkel. Da die Applikation funktional nicht das anzeigt, was sie verspricht, ist sie in diesem Zustand nicht nutzbar. Behebe genau das.
+```
