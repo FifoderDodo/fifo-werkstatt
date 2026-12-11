@@ -1509,3 +1509,12 @@ Stern-Shader mit geschmeidigem Kern-Halo-Abfall und sauberer Mindestgröße vers
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 165 (11.12.2026 12:48)
+Vorher verstanden: In dieser Politur-Runde schärfen wir die UI-Typografie durch Wechsel auf antialiased-Schriftdarstellung und optimieren die Bloom-/LOD-Parameter in `atmosphaere.js`, um unschöne Stern-Klumpen zu vermeiden. Ein Risiko besteht darin, dass zu schwacher Bloom die Sterne verblasst wirken lässt, weshalb Bloom-Schwelle und Leuchtstärke fein aufeinander abgestimmt werden.
+
+UI-Font-Rendering auf `antialiased` umgestellt, Glaseffekt-Kontraste in CSS nachgeschärft und Bloom-Brillanz der Sternpunkte in `atmosphaere.js` optimiert; Politur-Meilenstein in `PLAN.md` getrackt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
