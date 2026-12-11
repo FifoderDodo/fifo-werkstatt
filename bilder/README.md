@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo-Selbstkritik
+2026-12-11
+
+![Dodo-Selbstkritik](20261211-180733.svg)
+
 ### Der Himmlische Nusssammler
 2026-12-11
 
