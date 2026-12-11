@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Bänderschnecke im Wintergras - Orion wacht
+2026-12-11
+
+![Bänderschnecke im Wintergras - Orion wacht](20261211-194804.svg)
+
 ### Orion Funkeln V3: Winterfrost-Pointillismus
 2026-12-11
 
