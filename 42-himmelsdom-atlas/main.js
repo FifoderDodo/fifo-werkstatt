@@ -31,14 +31,14 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.48 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.44, leuchtStaerke: 1.55 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.42, leuchtStaerke: 1.68 });
 justiereClusterHalo({ weichheit: 0.40, kernKontrast: 2.10 });
 
 const sternPositionen = gibSternPositionen();
@@ -238,6 +238,15 @@ document.body.appendChild(katalogEl);
 initialisiereKatalog(STERNBILDER, null, katalogEl);
 initialisiereSternenReise(STERNBILDER, null);
 
+// Globale Steuerung für Ruhe-Modus
+window.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "h") {
+    const aktuell = Store.get("ruhe.aktiv") || false;
+    Store.set("ruhe.aktiv", !aktuell);
+    Store.emit(!aktuell ? "ruhe:an" : "ruhe:aus");
+  }
+});
+
 // Store-Event-Subscriptions für Kamera-Fokus & Modi
 Store.subscribe("fokus:wechsel", (payload) => {
   if (payload && payload.sternbild) {
@@ -264,11 +273,18 @@ Store.subscribe("vergleich:stop", () => {
 });
 
 Store.subscribe("ruhe:an", () => {
-  // UI ausblenden wird in Modulen gehandhabt
+  document.querySelectorAll(".hud-glas, .hinweis-box, #sternen-reise-ui, #katalogContainer").forEach(el => {
+    el.style.opacity = "0";
+    el.style.pointerEvents = "none";
+    el.style.transition = "opacity 0.6s ease";
+  });
 });
 
 Store.subscribe("ruhe:aus", () => {
-  // UI einblenden wird in Modulen gehandhabt
+  document.querySelectorAll(".hud-glas, .hinweis-box, #sternen-reise-ui, #katalogContainer").forEach(el => {
+    el.style.opacity = "1";
+    el.style.pointerEvents = "auto";
+  });
 });
 
 const hinweisEl = document.createElement("div");
