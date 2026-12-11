@@ -116,11 +116,22 @@ function aktualisiereUI() {
     _buttonEl.style.background = "rgba(32, 26, 56, 0.88)";
     _statusEl.textContent = `Station ${_aktuellerIndex + 1}/${_tourListe.length}: ${aktuell.name}`;
     _statusEl.style.display = "block";
+    // Visuelles Feedback im 3D-Raum: Retikel-Ring an aktueller Station
+    if (!_retikelAktiv) {
+      Store.emit("tour:fokus", { sternbild: aktuell, index: _aktuellerIndex, gesamt: _tourListe.length });
+      _retikelAktiv = true;
+    } else {
+      Store.emit("tour:fokus", { sternbild: aktuell, index: _aktuellerIndex, gesamt: _tourListe.length });
+    }
   } else {
     _buttonEl.textContent = "✦ Sternen-Reise starten";
     _buttonEl.style.borderColor = "";
     _buttonEl.style.background = "";
     _statusEl.style.display = "none";
+    if (_retikelAktiv) {
+      Store.emit("tour:fokus", { sternbild: null, index: -1, gesamt: 0 });
+      _retikelAktiv = false;
+    }
   }
 }
 
@@ -193,5 +204,9 @@ export function aktualisiereSternenReise() {
     _letzterWechsel = jetzt;
     aktualisiereUI();
     _beiStationWechsel(_tourListe[_aktuellerIndex]);
+  }
+  // Retikel-Puls aktualisieren (läuft über Store-Event in himmel.js)
+  if (_retikelAktiv && _tourListe.length > 0) {
+    Store.emit("tour:puls", { zeit: jetzt, index: _aktuellerIndex });
   }
 }
