@@ -1428,3 +1428,12 @@ Glas-HUD-Stil für Atlas-Button vereinheitlicht, CSS-Klasse .hud-knopf für inte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 156 (11.12.2026 09:50)
+Vorher verstanden: In dieser Politur-Runde schärfen wir die Punkt-Brillanz und Grund-Opazität der Sterne im Shader und überarbeiten die Unterseite der Benutzeroberfläche (Hinweis-Toast), damit die Sterne deutlicher hervorstechen und mehr freies Blickfeld auf den Himmelsdom entsteht. Schiefgehen kann dabei ein Zuviel an Leuchtkraft, weshalb Bloom-Schwellenwert und Leuchtstärke aufeinander abgestimmt bleiben müssen.
+
+Die minimal wirksame Sternen-Opazität wurde angehoben, die Leuchtstärke feingetunt und der untere Hinweis-Toast kompakter im Glas-Stil eingefasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
