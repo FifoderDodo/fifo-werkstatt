@@ -1638,3 +1638,12 @@ In `atmosphaere.js` Cluster-Halo-Weichheit und Kern-Kontrast für sanftere Licht
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 179 (11.12.2026 19:17)
+Vorher verstanden: M35 erfordert die Synchronisation von „Besucht“-Status und Notizen zwischen Katalog und Info-Karte über zentrale Store-Events, damit Änderungen in Echtzeit in beiden UI-Komponenten sichtbar werden.
+
+Neue Store-Events „besucht:änderung“ und „notiz:änderung“ in stateMachine.js definiert; katalogUI.js und infokarte.js abonnieren diese Events und aktualisieren ihre Anzeige reaktiv; beim Fokuswechsel wird der Besucht-Status über den Store gesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
