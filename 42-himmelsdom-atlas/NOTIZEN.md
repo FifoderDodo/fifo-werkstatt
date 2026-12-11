@@ -1584,3 +1584,12 @@ Stern-LOD auf 0.55 angehoben, Zwillinge zur Tour-Liste hinzugefügt, Ruhe-Modus-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 173 (11.12.2026 16:14)
+Vorher verstanden: Dieser Schritt führt eine zentrale State-Maschine im `Store` ein, um die Modulkommunikation über Events statt über direkte Callback-Ketten zu vereinheitlichen. Dabei kann es zu Synchronisationsfehlern kommen, wenn alte Referenzen nicht sauber durch das neue Store-Event-System ersetzt werden.
+
+Umstrukturierung auf das zentrale Store-Event-Modell: `waehleSternbild` in `main.js` und `sternenReise.js` nutzen nun `Store.emit` und `Store.subscribe`.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
