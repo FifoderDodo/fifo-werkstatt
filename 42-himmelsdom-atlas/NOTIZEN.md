@@ -1697,3 +1697,13 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 185 (11.12.2026 21:21)
+Vorher verstanden: Ich muss infokarte.js so anpassen, dass es die Events-Konstanten aus stateMachine.js verwendet (statt String-Literale), damit die Subscriptions für "besucht:änderung" und "notiz:änderung" korrekt auf die vom Katalog ausgesendeten Events reagieren. Zudem fehlt in katalogUI.js die eigentliche Subscription-Registrierung für diese Events.
+
+In infokarte.js Events importieren und die zwei Store.subscribe-Aufrufe auf Events.BESUCHT_AENDERUNG / Events.NOTIZ_AENDERUNG umstellen. In katalogUI.js (Initialisierung) Subscriptions für dieselben Events hinzufügen, die _aufBesuchtAenderung/_aufNotizAenderung aufrufen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der jedoch keine Sterne, Planeten oder astronomische Inhalte anzeigt, sondern lediglich eine leere, schwarze Fläche mit einer UI). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett unsichtbar oder nicht geladen. Das Bild besteht fast nur aus leerem, schwarzem Raum. Trotz der funktionierenden UI-Elemente ist der Kernnutzen der App nicht vorhanden. Es ist ein totaler Ausfall der Visualisierung. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternenfeld(szene, anzahl);\n  gibSternPositionen();\n  setzeSternbilderDat'), main.js (ALT-Text nicht genau einmal gefunden: "import { buehne, steuerung, los } from './buehne.js';\nimport { erzeugeSternenfel").)
+```
