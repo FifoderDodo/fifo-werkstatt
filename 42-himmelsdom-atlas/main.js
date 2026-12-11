@@ -1,5 +1,7 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
+
+const { szene, kamera, renderer, los } = buehne(0x040a1c);
 import {
   erzeugeSternenfeld,
   setzeSternMeshRef,
@@ -25,8 +27,6 @@ import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
 import { STERNBILDER } from "./katalogDaten.js";
 import { Store } from "./stateMachine.js";
-
-const { szene, kamera, renderer, los } = buehne(0x040a1c);
 
 kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
