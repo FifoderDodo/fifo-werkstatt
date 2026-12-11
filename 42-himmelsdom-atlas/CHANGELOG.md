@@ -251,3 +251,7 @@
 ## Version 63 – 11.12.2026
 - Meilenstein: Politur: Glas-HUD-Stil auf den Atlas-Button übertragen und einheitliche CSS-Klasse (.hud-knopf) für interaktive UI-Elemente definieren.
 - Glas-HUD-Stil für Atlas-Button vereinheitlicht, CSS-Klasse .hud-knopf für interaktive UI-Elemente ergänzt und Meilenstein in PLAN.md eingetragen.
+
+## Version 64 – 11.12.2026
+- Meilenstein: Politur: Sternen-Präsenz & Shader-Brillanz schärfen (LOD-Min-Opazität 0.50, Bloom-Stärke 1.65) und Hinweis-Toast komprimieren für freien Blick auf die Sternbilder.
+- Die minimal wirksame Sternen-Opazität wurde angehoben, die Leuchtstärke feingetunt und der untere Hinweis-Toast kompakter im Glas-Stil eingefasst.
