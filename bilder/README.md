@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion Funkeln V2: Sternbild-Geometrie
 2026-12-11
 
-![Orion Funkeln V2: Sternbild-Geometrie](20261211-144753.svg)
+![Orion Funkeln V2: Sternbild-Geometrie](20261211-145238.svg)
 
 ### Orion Funkeln V3: Sternbild-Präzision
 2026-12-11
