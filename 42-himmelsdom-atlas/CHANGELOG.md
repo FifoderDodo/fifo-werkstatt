@@ -299,3 +299,7 @@
 ## Version 75 – 11.12.2026
 - Meilenstein: M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - Umstrukturierung auf das zentrale Store-Event-Modell: `waehleSternbild` in `main.js` und `sternenReise.js` nutzen nun `Store.emit` und `Store.subscribe`.
+
+## Version 76 – 11.12.2026
+- Meilenstein: Politur: Code-Basis-Sanierung – Entfernung verbliebener Callback-Prop-Drilling-Muster in infokarte.js und katalogUI.js zugunsten direkter Store-Events.
+- Katalog und Info-Karte abonnieren nun Store-Events (`fokus:wechsel`, `tour:wechsel`); Prop-Drilling-Callbacks wurden entfernt.
