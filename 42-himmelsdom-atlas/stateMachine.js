@@ -64,5 +64,7 @@ export const Events = {
   VERGLEICH_STOP: "vergleich:stop",
   RUHE_AN: "ruhe:an",
   RUHE_AUS: "ruhe:aus",
-  ZEIT_AENDERUNG: "zeit:aenderung"
+  ZEIT_AENDERUNG: "zeit:aenderung",
+  BESUCHT_AENDERUNG: "besucht:änderung",
+  NOTIZ_AENDERUNG: "notiz:änderung"
 };
