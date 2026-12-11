@@ -1392,3 +1392,12 @@ Politur-Meilenstein in PLAN.md eingefügt; main.js nutzt jetzt Store für Fokus/
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 152 (11.12.2026 08:38)
+Vorher verstanden: Dieser Schritt stellt die Kamera-Fokus-Logik auf Store-Events um (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), konsolidiert doppelte Animations-Callbacks in main.js und entfernt tote Imports sowie globale Fokus-Variablen. Dabei wird die zentrale State-Maschine als einzige Quelle für Kamerabewegungen genutzt.
+
+Store-Import hinzugefügt, Kamera-Animationssystem mit Easing implementiert, Store-Subscriptions für Fokus/Tour/Vergleich/Ruhe registriert, direkte Callbacks bei Katalog- und Tour-Initialisierung entfernt, Animations-Update in den Render-Loop integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
