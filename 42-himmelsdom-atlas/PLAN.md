@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-Kamera-Fokus-Logik läuft jetzt sauber über Store-Events (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Callbacks in main.js sind konsolidiert, tote Imports entfernt. Die Übergänge sind sichtbar flüssiger. Beim nächsten Mal kümmere ich mich um die zentrale State-Maschine (M34) für Zeit, Fokus, Tour, Vergleich und Ruhe als einzige Quelle der Wahrheit.
+HUD-Glasstil, Atlas-Button und Anweisungsboxen sauber im Layout positioniert sowie ungenutzte CSS-Regeln bereinigt. Beim nächsten Schritt wird die zentrale State-Maschine (Store M34) für Fokus, Tour, Vergleich, Ruhe und Zeit als einzige Quelle der Wahrheit ausgebaut.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -54,7 +54,7 @@ Kamera-Fokus-Logik läuft jetzt sauber über Store-Events (fokus:wechsel, tour:w
 - [x] Politur: Hintergrundsterne mit Spektralfarben (Gold, Weiß, Blau) beleben, Sternbild-Linienkontrast (0.28–0.42) & Sternkern (uKernExponent 18) schärfen, HUD-Glasstil in sternenReise.js & himmelsKompass.js vereinheitlichen.
 - [x] Politur: Himmelsringe (Radius 66.4–67.2) um die Sternbild-Schale legen, Milchstraßen-Staubband (520 Partikel) vertiefen, Info-Karte an .hud-glas angleichen und ungenutzten Export aktualisiereKapitelAnsicht in infokarte.js entfernen.
 - [x] Politur: Tote Event-Listener in main.js (doppelter Kamera-Reset, Keydown) konsolidiert, Shader-Uniforms gebündelt (Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42), Kompass 8px weiter vom Rand, Katalog 180px Breite für freieren Himmelsblick.
-- [ ] Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
+- [x] Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
