@@ -1575,3 +1575,12 @@ Politur-Meilenstein in den Plan eingefügt, die Sichtbarkeit der Sterne durch LO
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 172 (11.12.2026 15:17)
+Vorher verstanden: In diesem Schritt werden die Sichtbarkeit der Sterne durch LOD-Anpassung erhöht, das Sternbild „Zwillinge“ für die winterliche Tour priorisiert und der Ruhe-Modus (H-Taste) zur UI-Entkopplung über den zentralen Store implementiert. Ein Risiko ist, dass der Ruhe-Modus aktive Interaktionen wie Notiz-Eingaben stört, weshalb Fokus-Prüfungen nötig sind.
+
+Stern-LOD auf 0.55 angehoben, Zwillinge zur Tour-Liste hinzugefügt, Ruhe-Modus-Logik in StateMachine integriert und Key-Listener in main.js eingebunden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
