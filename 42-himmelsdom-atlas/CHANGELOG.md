@@ -255,3 +255,7 @@
 ## Version 64 – 11.12.2026
 - Meilenstein: Politur: Sternen-Präsenz & Shader-Brillanz schärfen (LOD-Min-Opazität 0.50, Bloom-Stärke 1.65) und Hinweis-Toast komprimieren für freien Blick auf die Sternbilder.
 - Die minimal wirksame Sternen-Opazität wurde angehoben, die Leuchtstärke feingetunt und der untere Hinweis-Toast kompakter im Glas-Stil eingefasst.
+
+## Version 65 – 11.12.2026
+- Meilenstein: Politur: Sternen-Klarheit & Rand-Glättung verfeinern (LOD minOpazitaet 0.48, Bloom-Schwelle 0.44), Sternenlicht-Glanz schärfen und HUD-Glas-Reflexionen anpassen.
+- Politur-Meilenstein vor M34 eingetragen und umgesetzt. Sternen-LOD-Min-Opazität und Bloom-Schwelle in atmosphaere.js nachjustiert für präzisere Gestirne im Nachthimmel.
