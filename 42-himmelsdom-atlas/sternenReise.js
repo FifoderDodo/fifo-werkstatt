@@ -8,7 +8,8 @@ const BEVORZUGTE_NAMEN = [
   "Skorpion",
   "Leier",
   "Löwe",
-  "Stier"
+  "Stier",
+  "Zwillinge"
 ];
 
 const MINDEST_STATIONEN = 6;
