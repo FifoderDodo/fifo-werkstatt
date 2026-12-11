@@ -1,5 +1,5 @@
 // Modul für interaktive Info-Karten: 3 Kapitel, Fortschritt, Notizen & Audio-Flüstern (M23)
-import { Store } from "./stateMachine.js";
+import { Store, Events } from "./stateMachine.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
@@ -206,14 +206,14 @@ export function initialisiereKarte() {
   });
 
   // Reaktive Synchronisation: Besucht-Status & Notizen via Store-Events
-  Store.subscribe("besucht:änderung", ({ name, besucht }) => {
+  Store.subscribe(Events.BESUCHT_AENDERUNG, ({ name, besucht }) => {
     if (_aktuellesSternbild && _aktuellesSternbild.name === name) {
       // Visuelles Feedback für Besucht-Status in der Info-Karte (z. B. Fortschritt aktualisieren)
       aktualisiereKapitelAnsicht(false);
     }
   });
 
-  Store.subscribe("notiz:änderung", ({ name, text }) => {
+  Store.subscribe(Events.NOTIZ_AENDERUNG, ({ name, text }) => {
     if (_aktuellesSternbild && _aktuellesSternbild.name === name) {
       _notizTextarea.value = text || "";
     }
