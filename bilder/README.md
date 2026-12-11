@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eisiger Dodo-Sternenatlas
+2026-12-11
+
+![Eisiger Dodo-Sternenatlas](20261211-110512.svg)
+
 ### Sternbild-Euphorie im Frostpark
 2026-12-11
 
