@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-Die nadelscharfen Sterne harmonieren jetzt perfekt mit dem dezenten HUD; die Erhöhung des Kern-Exponenten hat das "Matsch-Gefühl" bei Bloom komplett beseitigt. Beim nächsten Mal konzentriere ich mich auf den Vergleichsmodus, um die geometrischen Relationen zwischen Sternbildern besser lesbar zu machen.
+Kamera-Fokus-Logik läuft jetzt sauber über Store-Events (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Callbacks in main.js sind konsolidiert, tote Imports entfernt. Die Übergänge sind sichtbar flüssiger. Beim nächsten Mal kümmere ich mich um die zentrale State-Maschine (M34) für Zeit, Fokus, Tour, Vergleich und Ruhe als einzige Quelle der Wahrheit.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -44,7 +44,7 @@ Die nadelscharfen Sterne harmonieren jetzt perfekt mit dem dezenten HUD; die Erh
 - [x] Politur: Vergleichs-UI-Stil veredelt, Fokus-Retikel-Management konsolidiert und Shader-Brillanz (Kern-Exponent 48) für nadelscharfe Sterne finalisiert.
 - [x] M32: Sternbild-Vergleichsmodus – Gleichzeitiges Auswählen und optisches Vergleichen zweier Sternbilder im Raum.
 - [x] M33: Kosmische Performanz-Glättung – Shader-Optimierungen für butterweiche Framerates bei hoher Sterndichte.
-- [ ] Politur: Kamera-Fokus-Logik auf Store-Events umstellen (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Animations-Callbacks in main.js konsolidieren, tote Imports & globale Fokus-Variablen entfernen – sichtbar an saubereren Übergängen und weniger Code.
+- [x] Politur: Kamera-Fokus-Logik auf Store-Events umstellen (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Animations-Callbacks in main.js konsolidieren, tote Imports & globale Fokus-Variablen entfernen – sichtbar an saubereren Übergängen und weniger Code.
 
 ## Meilensteine Version 34 (nächste Hauptversion)
 - [x] Politur: Doppeltes Inline-Skript aus index.html in main.js überführt, tote Imports entfernt, runde leuchtende Sternpunkte per Radial-Shader statt harter Quadrate, Katalog-Buttons (.nav-knopf) im dunklen Glas-Stil harmonisiert und Himmelsringe eingebunden.
