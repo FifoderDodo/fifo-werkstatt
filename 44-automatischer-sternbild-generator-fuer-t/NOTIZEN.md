@@ -107,3 +107,12 @@ Unnötigen Kommentar in index.html entfernt. Das Projekt ist nun vollständig ab
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 13 (11.12.2026 11:31)
+Vorher verstanden: In diesem Schritt wird ein einfacher Zustandsautomat (State‑Machine) eingeführt, der das Laden von Sternbild‑Daten per JSON‑Fetch steuert (Zustände: idle, loading, ready, error). Dabei kann es scheitern, wenn das Fetch‑Promise fehlschlägt oder das JSON‑Format nicht den Erwartungen entspricht.
+
+Ich habe eine neue Datei `stateMachine.js` mit einer kleinen State‑Machine‑Klasse hinzugefügt und die Logik im `index.html` angepasst, sodass das Sternbild nun über `loadSternbild(name)` dynamisch per Fetch geladen wird.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
