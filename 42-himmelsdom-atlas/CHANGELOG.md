@@ -291,3 +291,7 @@
 ## Version 73 – 11.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz geschärft (Kern 2.1, Bloom 0.44/1.55), HUD-Glaseffekte harmonisiert und zentrale Store-Integration stabilisiert (Fix _retikelAktiv).
 - `PLAN.md` um Politur-Punkt ergänzt, Store-Pfade in `main.js` korrigiert, `sternenReise.js` neu angelegt (Fehlerbehebung) und Shader-Parameter nachjustiert. Den Fehler gleich repariert.
+
+## Version 74 – 11.12.2026
+- Meilenstein: Politur: Winter-Brillanz & Architektur-Schnitt – Sternpunkt-Größe für bessere Sichtbarkeit (LOD 0.55) justiert, „Zwillinge“ in Tour aufgenommen und Ruhe-Modus (Taste H) über Store vorbereitet.
+- Stern-LOD auf 0.55 angehoben, Zwillinge zur Tour-Liste hinzugefügt, Ruhe-Modus-Logik in StateMachine integriert und Key-Listener in main.js eingebunden.
