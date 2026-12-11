@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M37 (Kosmische Partikel-Dynamik) mit interaktivem Sternenstaub und Kamera-Turbulenz-Reaktion in himmel.js lief kompakt und fehlerfrei durch den Browser-Test. Beim nächsten Meilenstein achte ich weiterhin darauf, größere Module wie main.js bei Erweiterungen schlank zu halten.
+M39 (Sternschnuppen-Schauer & Zenit-Schimmer) ließ sich kompakt in `himmel.js` ergänzen, sodass die 3 periodischen Spuren und der atmende Zenit-Schimmer nahtlos im Render-Loop laufen. Beim nächsten Meilenstein (M40: Stern-Hover-Tooltip) achte ich auf eine ruhige Platzierung nahe dem Mauszeiger ohne Sichtfeld-Verdeckung.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -100,6 +100,6 @@ M37 (Kosmische Partikel-Dynamik) mit interaktivem Sternenstaub und Kamera-Turbul
 ## Meilensteine Version 81 (nächste Hauptversion)
 - [x] M38: Sternen-Klick & Organisches Linien-Wachstum – Direkte 3D-Auswahl von Sternbildern per Klick/Tap auf Sterne (Raycasting) sowie animiertes Herauswachsen der Verbindungslinien über ~0,85 s beim Fokussieren.
 - [x] Politur: Stern-Kern-Schärfe (uKernExponent 13,5) & Größenkontrast, klarere Sternbild-Linien (0,31–0,46), feineres Milchstraßen-Band & Himmelsringe sowie toten `.ruhe-modus`-CSS-Code in index.html entfernt.
-- [ ] M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
+- [x] M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
 - [ ] M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
 - [ ] M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
