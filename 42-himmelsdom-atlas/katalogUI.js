@@ -1,9 +1,10 @@
 // Katalog-Seitenleiste: Suche, Sektoren-Filter, Entdecker-Archiv & Notizen
+import { Store } from "./stateMachine.js";
+
 const STORAGE_BESUCHT = "himmelsdom-besucht";
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
 
 let _sternbilder = [];
-let _beiAuswahl = null;
 let _besucht = new Set();
 let _notizen = {};
 let _aktivName = null;
@@ -76,7 +77,7 @@ export function zeichneListe() {
     zeile.style.cssText = `width:100%; text-align:left; display:flex; align-items:center; gap:6px; padding:3px 5px; border-radius:5px; border:1px solid ${istAktiv ? "rgba(140,185,255,0.45)" : "transparent"}; background:${istAktiv ? "rgba(100,150,230,0.18)" : "transparent"}; color:#dce8ff; cursor:pointer; font:0.69rem/1.15 system-ui,sans-serif;`;
     zeile.innerHTML = `<span style="width:5px;height:5px;border-radius:50%;flex:0 0 auto;background:${farbeHex};opacity:0.85;"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;">${sb.name}</strong><span style="font-size:0.58rem;opacity:0.48;">${sb.latein || ""}</span></span><span style="font-size:0.65rem;color:#7ee0a0;opacity:${istBesucht ? 1 : 0};">✓</span>`;
     zeile.addEventListener("click", () => {
-      if (_beiAuswahl) _beiAuswahl(sb);
+      Store.emit("fokus:wechsel", sb);
     });
     _listeEl.appendChild(zeile);
   });
@@ -93,9 +94,8 @@ export function markiereKatalogEintrag(sternbild) {
   zeichneListe();
 }
 
-export function initialisiereKatalog(sternbilder, beiAuswahl, container) {
+export function initialisiereKatalog(sternbilder, container) {
   _sternbilder = sternbilder || [];
-  _beiAuswahl = beiAuswahl;
   ladeSpeicher();
 
   const zielEl = container || document.getElementById("katalogContainer");
@@ -165,4 +165,8 @@ export function initialisiereKatalog(sternbilder, beiAuswahl, container) {
   inhalt.append(_sucheEl, _sektorEl, _listeEl);
   zielEl.replaceChildren(kopf, inhalt);
   zeichneListe();
+
+  // Reaktiv auf Änderungen im Store reagieren
+  Store.subscribe("fokus:wechsel", (sb) => markiereKatalogEintrag(sb));
+  Store.subscribe("tour:wechsel", (data) => markiereKatalogEintrag(data?.sternbild));
 }
