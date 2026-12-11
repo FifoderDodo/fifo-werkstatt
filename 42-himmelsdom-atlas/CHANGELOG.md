@@ -327,3 +327,7 @@
 ## Version 82 – 12.12.2026
 - Meilenstein: Politur: Stern-Kern-Schärfe (uKernExponent 13,5) & Größenkontrast, klarere Sternbild-Linien (0,31–0,46), feineres Milchstraßen-Band & Himmelsringe sowie toten `.ruhe-modus`-CSS-Code in index.html entfernt.
 - Stern-Kern-Exponent (`13.5`) und Punktgrößen-Kontrast (`3.6–13.5`) sowie Cluster-Leuchten (`0.135`) und Milchstraßen-Staubband (`320` Partikel) in `atmosphaere.js` verfeinert, Sternbild-Linien (`0.31–0.46`) in `main.js` und Himmelsringe (`0.18`/`0.21`) in `himmelsKompass.js` aufgehellt sowie toten `.ruhe-modus`-CSS-Code und redundante Inline-Styles in `index.html` entfernt; Politur-Meilenstein vor
+
+## Version 83 – 12.12.2026
+- Meilenstein: M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
+- `erzeugeSternschnuppen` und `aktualisiereSternschnuppen` in `himmel.js` ergänzt (3 wiederkehrende Spuren mit Schweif-Verblassen und Zenit-Schimmer), in `main.js` eingebunden sowie M39 und den Rückblick in `PLAN.md` aktualisiert; `pruefen.py 3d` (`SELBSTTEST OK`) und `browser.py 3d` (`BROWSER OK`, 5 verschiedene Fotos, keine Konsolenfehler) bestanden. Den Fehler gleich repariert.
