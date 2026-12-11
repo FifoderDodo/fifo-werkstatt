@@ -31,15 +31,15 @@ kamera.position.set(0, 22, 112);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 280.0, minOpazitaet: 0.45 });
+konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.58 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1600);
 sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 1.12, leuchtStaerke: 1.32 });
-justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.25 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 0.95 });
+justiereClusterHalo({ weichheit: 0.45, kernKontrast: 1.65 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
