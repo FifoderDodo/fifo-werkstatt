@@ -212,9 +212,11 @@ function waehleSternbild(sternbild) {
   if (!sternbild) return;
   highlightSternbilderIn3D([sternbild]);
   for (const [name, linien] of _linienProSternbild.entries()) {
-    const basis = linien.userData.basisOpazitaet || 0.28;
-    linien.material.opacity = name === sternbild.name ? 0.92 : basis * 0.32;
+    const basis = linien.userData.basisOpazitaet || 0.42;
+    linien.material.opacity = name === sternbild.name ? 0.95 : basis * 0.25;
   }
+  // Fortschritt im Store markieren
+  Store.dispatch(Events.KONSTELLATION_BESUCHT, sternbild.name);
   // Kamera-Fokus über Store-Event auslösen
   const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
