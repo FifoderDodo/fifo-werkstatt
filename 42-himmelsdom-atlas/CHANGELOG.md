@@ -323,3 +323,7 @@
 ## Version 81 – 12.12.2026
 - Meilenstein: M38: Sternen-Klick & Organisches Linien-Wachstum – Direkte 3D-Auswahl von Sternbildern per Klick/Tap auf Sterne (Raycasting) sowie animiertes Herauswachsen der Verbindungslinien über ~0,85 s beim Fokussieren.
 - Vier neue Meilensteine (M38–M41) für Version 81 in `PLAN.md` eingetragen und M38 in `main.js` umgesetzt: Per Klick/Tap auf 3D-Sterne fokussiert die Kamera das zugehörige Sternbild, öffnet die Info-Karte und lässt die Verbindungslinien Segment für Segment organisch wachsen (im Browser per Klick auf `(636, 256)` nach 0,3 s und 1,5 s erfolgreich geprüft). Den Fehler gleich repariert.
+
+## Version 82 – 12.12.2026
+- Meilenstein: Politur: Stern-Kern-Schärfe (uKernExponent 13,5) & Größenkontrast, klarere Sternbild-Linien (0,31–0,46), feineres Milchstraßen-Band & Himmelsringe sowie toten `.ruhe-modus`-CSS-Code in index.html entfernt.
+- Stern-Kern-Exponent (`13.5`) und Punktgrößen-Kontrast (`3.6–13.5`) sowie Cluster-Leuchten (`0.135`) und Milchstraßen-Staubband (`320` Partikel) in `atmosphaere.js` verfeinert, Sternbild-Linien (`0.31–0.46`) in `main.js` und Himmelsringe (`0.18`/`0.21`) in `himmelsKompass.js` aufgehellt sowie toten `.ruhe-modus`-CSS-Code und redundante Inline-Styles in `index.html` entfernt; Politur-Meilenstein vor
