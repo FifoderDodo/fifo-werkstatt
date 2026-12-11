@@ -1455,3 +1455,12 @@ Politur-Meilenstein direkt vor M34 in PLAN.md eingetragen und als erledigt marki
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 159 (11.12.2026 10:26)
+Vorher verstanden: In diesem Schritt schärfen wir die Sternpunkte im Shader zu feinen Pinpoints ohne Pixelklumpen und erhöhen die HUD-Typografie-Lesbarkeit durch besseren Glaskontrast. Dabei muss die Minimalgröße der Sterne im LOD-Bereich ausbalanciert sein, um ein Flimmern in der Fernsicht zu vermeiden.
+
+Stern-Radial-Shader auf Exponent 45 geschärft und Point-Size auf 2.2–5.4px begrenzt; HUD-Glaskontrast und Lesbarkeit in index.html optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
