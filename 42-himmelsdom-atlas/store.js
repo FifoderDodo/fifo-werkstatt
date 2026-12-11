@@ -216,7 +216,6 @@ export const Store = {
   },
 
   // ----- HILFSFUNKTIONEN -----
-  // Komfort: alle relevanten States auf einmal (für Debug/Initialisierung)
   getSnapshot() {
     return {
       fokus: _state.fokus.sternbild,
@@ -230,5 +229,4 @@ export const Store = {
   }
 };
 
-// Export für direkte Imports: Store.on, Store.setFokus, ...
 export default Store;
