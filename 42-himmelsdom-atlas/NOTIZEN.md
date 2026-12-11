@@ -1727,3 +1727,12 @@ Ersetze `Store.dispatch(Events.KONSTELLATION_BESUCHT, ...)` durch `Store.emit(Ev
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 188 (11.12.2026 22:10)
+Vorher verstanden: Die Info-Karte lauscht auf falsche Event-Namen („besucht:änderung“, „notiz:änderung“) statt auf die im Store definierten Events (BESUCHT_AENDERUNG, NOTIZ_AENDERUNG), weshalb Besucht-Status und Notizen nicht in Echtzeit synchronisiert werden.
+
+Import von Events in infokarte.js hinzugefügt und Subscriptions auf die korrekten Event-Konstanten umgestellt; damit reagiert die Info-Karte nun sofort auf Besucht-/Notiz-Änderungen aus Katalog oder Hauptsteuerung. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
