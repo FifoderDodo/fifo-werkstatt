@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orions Funkelzauber](2026-12-11T12-35-17.mid) ([Noten](2026-12-11T12-35-17.json)) | 2026-12-11 | 37 s | 104 bpm | floete, glocken, harfe, cello |
 | [Eislicht der Zwillinge](2026-12-11T09-22-36.mid) ([Noten](2026-12-11T09-22-36.json)) | 2026-12-11 | 17 s | 116 bpm | synth_lead, glocken, bass, trommel |
 | [Frostsymphonie der Glühwürmchen](2026-12-11T08-31-01.mid) ([Noten](2026-12-11T08-31-01.json)) | 2026-12-11 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Cassiopeias Nasses Leuchten](2026-12-10T20-02-43.mid) ([Noten](2026-12-10T20-02-43.json)) | 2026-12-10 | 62 s | 62 bpm | klavier, cello, synth_flaeche, glocken, trommel |
