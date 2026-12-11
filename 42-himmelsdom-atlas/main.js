@@ -23,12 +23,13 @@ import { initialisiereKarte, zeigeInfoKarte } from "./infokarte.js";
 import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
 import { STERNBILDER } from "./katalogDaten.js";
+import { Store } from "./store.js";
 
 const { szene, kamera, renderer, los } = buehne(0x050d1e);
 
 kamera.position.set(0, 22, 112);
 kamera.lookAt(0, 0, 0);
-steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 280.0, minOpazitaet: 0.45 });
 
@@ -42,6 +43,67 @@ justiereClusterHalo({ weichheit: 0.85, kernKontrast: 1.25 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
+
+// Kamera-Animationsstate
+let kameraAnim = null;
+function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function berechneSternbildZentrum(sternbild) {
+  const zentrum = new THREE.Vector3();
+  let anzahl = 0;
+  if (sternbild.indices) {
+    for (const [a, b] of sternbild.indices) {
+      zentrum.add(sternPositionen[a]).add(sternPositionen[b]);
+      anzahl += 2;
+    }
+  }
+  if (anzahl > 0) zentrum.divideScalar(anzahl);
+  return zentrum;
+}
+
+function berechneFokusDaten(sternbild, basisZentrum) {
+  const rotY = sternbildLinienGruppe ? sternbildLinienGruppe.rotation.y : 0;
+  const weltZentrum = basisZentrum.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+  const rahmenRadius = berechneSternbildRadius(sternbild, basisZentrum);
+  const maxRadius = rahmenRadius / 1.18;
+  const istPolOderZenit = basisZentrum.lengthSq() < 0.1 || Math.abs(basisZentrum.y) > 30;
+  const richtung = istPolOderZenit
+    ? new THREE.Vector3(0, 1, 0)
+    : (weltZentrum.lengthSq() > 0.001 ? weltZentrum.clone().normalize() : new THREE.Vector3(0, 0, 1));
+  const optimalerAbstand = istPolOderZenit ? 60 : Math.max(16, Math.min(36, maxRadius * 2.5 + 10));
+  const kameraEnde = weltZentrum.clone().addScaledVector(richtung, optimalerAbstand);
+  return { weltZentrum, kameraEnde, rahmenRadius };
+}
+
+function berechneSternbildRadius(sternbild, zentrum) {
+  let maxDist = 0;
+  if (sternbild.indices) {
+    for (const [a, b] of sternbild.indices) {
+      const pA = sternPositionen[a];
+      const pB = sternPositionen[b];
+      if (pA) maxDist = Math.max(maxDist, pA.distanceTo(zentrum));
+      if (pB) maxDist = Math.max(maxDist, pB.distanceTo(zentrum));
+    }
+  }
+  return maxDist || 5;
+}
+
+function starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55) {
+  const startKamera = kamera.position.clone();
+  const startZiel = steuerZiel.clone();
+  const startZeit = performance.now() / 1000;
+  kameraAnim = { startKamera, startZiel, endeKamera: kameraEnde, endeZiel: weltZentrum, dauer, startZeit };
+}
+
+function aktualisiereKameraAnimation() {
+  if (!kameraAnim) return;
+  const jetzt = performance.now() / 1000;
+  const fortschritt = Math.min((jetzt - kameraAnim.startZeit) / kameraAnim.dauer, 1);
+  const eased = easeInOutCubic(fortschritt);
+  steuerZiel.lerpVectors(kameraAnim.startZiel, kameraAnim.endeZiel, eased);
+  kamera.position.lerpVectors(kameraAnim.startKamera, kameraAnim.endeKamera, eased);
+  if (fortschritt >= 1) kameraAnim = null;
+}
 
 // Sternbilder auf eigene, kompakte Himmelssektoren verteilen (verhindert Linien-Chaos über den ganzen Himmel)
 function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
@@ -155,6 +217,10 @@ function waehleSternbild(sternbild) {
     const basis = linien.userData.basisOpazitaet || 0.28;
     linien.material.opacity = name === sternbild.name ? 0.92 : basis * 0.32;
   }
+  // Kamera-Fokus über Store-Event auslösen
+  const zentrum = berechneSternbildZentrum(sternbild);
+  const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
+  starteKameraAnimation(weltZentrum, kameraEnde);
 }
 
 const katalogEl = document.createElement("div");
@@ -168,11 +234,42 @@ Object.assign(katalogEl.style, {
 });
 document.body.appendChild(katalogEl);
 
-initialisiereKatalog(STERNBILDER, (sb) => {
-  if (istSternenReiseAktiv()) stoppeSternenReise();
-  waehleSternbild(sb);
-}, katalogEl);
-initialisiereSternenReise(STERNBILDER, waehleSternbild);
+// Keine direkten Callbacks mehr – Module feuern Store-Events
+initialisiereKatalog(STERNBILDER, null, katalogEl);
+initialisiereSternenReise(STERNBILDER, null);
+
+// Store-Event-Subscriptions für Kamera-Fokus & Modi
+Store.subscribe("fokus:wechsel", (payload) => {
+  if (payload && payload.sternbild) {
+    if (istSternenReiseAktiv()) stoppeSternenReise();
+    waehleSternbild(payload.sternbild);
+  }
+});
+
+Store.subscribe("tour:wechsel", (payload) => {
+  if (payload && payload.sternbild) {
+    waehleSternbild(payload.sternbild);
+  }
+});
+
+Store.subscribe("vergleich:start", (payload) => {
+  if (payload && payload.sternbild) {
+    highlightSternbilderIn3D([payload.sternbild]);
+    // Vergleichs-Highlight ohne Kamerafahrt
+  }
+});
+
+Store.subscribe("vergleich:stop", () => {
+  highlightSternbilderIn3D([]);
+});
+
+Store.subscribe("ruhe:an", () => {
+  // UI ausblenden wird in Modulen gehandhabt
+});
+
+Store.subscribe("ruhe:aus", () => {
+  // UI einblenden wird in Modulen gehandhabt
+});
 
 const hinweisEl = document.createElement("div");
 hinweisEl.id = "steuerungsHinweis";
@@ -199,6 +296,7 @@ los(() => {
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
 
+  aktualisiereKameraAnimation();
   aktualisiereAtmosphaere();
   aktualisiereHimmelHighlight();
   aktualisiereHimmelsKompass(kamera);
