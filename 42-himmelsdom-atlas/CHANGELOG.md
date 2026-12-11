@@ -319,3 +319,7 @@
 ## Version 80 – 12.12.2026
 - Meilenstein: M37: Kosmische Partikel-Dynamik – Einführung von interaktivem Sternenstaub, der auf Kamera-Turbulenzen reagiert.
 - Meilenstein M37 in `himmel.js` (360 Sternenstaub-Partikel mit Radial-Shader, Kamera-Turbulenz-Erkennung, Wirbelimpuls und Rückstellkraft) sowie `main.js` umgesetzt, im Browser mit Kamerabewegung geprüft und M37 samt Rückblick in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 81 – 12.12.2026
+- Meilenstein: M38: Sternen-Klick & Organisches Linien-Wachstum – Direkte 3D-Auswahl von Sternbildern per Klick/Tap auf Sterne (Raycasting) sowie animiertes Herauswachsen der Verbindungslinien über ~0,85 s beim Fokussieren.
+- Vier neue Meilensteine (M38–M41) für Version 81 in `PLAN.md` eingetragen und M38 in `main.js` umgesetzt: Per Klick/Tap auf 3D-Sterne fokussiert die Kamera das zugehörige Sternbild, öffnet die Info-Karte und lässt die Verbindungslinien Segment für Segment organisch wachsen (im Browser per Klick auf `(636, 256)` nach 0,3 s und 1,5 s erfolgreich geprüft). Den Fehler gleich repariert.
