@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kassiopeias Kakerlaken-Blues](2026-12-11T21-05-22.mid) ([Noten](2026-12-11T21-05-22.json)) | 2026-12-11 | 13 s | 72 bpm | klavier, bass, trommel, glocken |
 | [Orion und das Ungeziefer-Morgen](2026-12-11T20-25-43.mid) ([Noten](2026-12-11T20-25-43.json)) | 2026-12-11 | 40 s | 96 bpm | klavier, bass, glocken, trommel |
 | [Sternbild-Frost und Kakerlaken-Morgen](2026-12-11T20-06-15.mid) ([Noten](2026-12-11T20-06-15.json)) | 2026-12-11 | 27 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Glanz bei Mondlicht](2026-12-11T19-55-16.mid) ([Noten](2026-12-11T19-55-16.json)) | 2026-12-11 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
