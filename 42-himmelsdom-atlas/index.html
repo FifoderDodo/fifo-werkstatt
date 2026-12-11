@@ -9,9 +9,13 @@
     body { overflow: hidden; font-family: system-ui, sans-serif; background: #050d1e; height: 100vh; width: 100vw; }
     canvas { display: block; }
     button { font-family: inherit; }
-    .hud-glas { background: rgba(8, 15, 36, 0.58); border: 1px solid rgba(140, 185, 255, 0.22); border-radius: 10px; backdrop-filter: blur(10px); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3); padding: 6px 10px; }
-    .nav-knopf { background: rgba(20, 34, 72, 0.48); color: #d6e6ff; border: 1px solid rgba(140, 185, 255, 0.22); border-radius: 6px; cursor: pointer; padding: 2px 8px; }
-    .nav-knopf:hover { background: rgba(45, 72, 130, 0.65); }
+    .hud-glas { background: rgba(8, 15, 36, 0.62); border: 1px solid rgba(140, 185, 255, 0.18); border-radius: 12px; backdrop-filter: blur(12px); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35); padding: 8px 12px; }
+    .nav-knopf { background: rgba(12, 22, 52, 0.55); color: #d6e6ff; border: 1px solid rgba(140, 185, 255, 0.18); border-radius: 8px; cursor: pointer; padding: 4px 10px; font-size: 0.85rem; transition: background 0.15s ease, border-color 0.15s ease; }
+    .nav-knopf:hover { background: rgba(35, 58, 110, 0.7); border-color: rgba(140, 185, 255, 0.35); }
+    .nav-knopf:focus-visible { outline: 2px solid rgba(140, 185, 255, 0.5); outline-offset: 2px; }
+    #katalogContainer { position: fixed; top: 14px; left: 14px; width: min(186px, 90vw); max-height: calc(100vh - 28px); overflow-y: auto; z-index: 900; }
+    .atlas-btn { position: fixed; top: 14px; right: 14px; z-index: 950; }
+    .hinweis-box { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); max-width: 90vw; z-index: 900; text-align: center; }
   </style>
 </head>
 <body>
