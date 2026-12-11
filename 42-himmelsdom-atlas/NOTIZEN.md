@@ -1473,3 +1473,12 @@ CSS-Typografie für HUD und Knöpfe kontrastreich geschärft sowie Sternen-Bloom
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 161 (11.12.2026 10:46)
+Vorher verstanden: In diesem Schritt werden die Punktlicht-Parameter für Bloom, LOD und Halo in der Atmosphäre feinjustiert, um Klumpenbildung bei Sternpunkten zu verhindern, sowie Weichzeichnungs-Schatten in den HUD-CSS-Stilen für gestochen scharfe Schriftkontraste entfernt. Dabei könnte bei zu hoher Bloom-Schwelle die Leuchtkraft lichtschwächerer Sterne verloren gehen, was durch exakt balancierte Werte verhindert 
+
+Punktlicht- und Halo-Parameter in index.html nachgeschärft sowie text-shadow-Schatten im HUD-CSS für knackige Textlesbarkeit entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
