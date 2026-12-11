@@ -1482,3 +1482,12 @@ Punktlicht- und Halo-Parameter in index.html nachgeschärft sowie text-shadow-Sc
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 162 (11.12.2026 11:37)
+Vorher verstanden: Dieser Schritt fügt einen Politur-Meilenstein vor M34 in PLAN.md ein und implementiert visuelle Rückmeldung im 3D-Raum für den Tour-Modus (pulsierender Fokus-Ring/Retikel um das aktuell besuchte Sternbild), damit man auf einen Blick sieht, wo die Reise gerade steht – plus Bereinigung toter Imports und doppelter Logik.
+
+Politur-Meilenstein in PLAN.md eingefügt; sternenReise.js löst Store-Event für Tour-Fokus aus; himmel.js zeigt pulsierenden Retikel-Ring am aktuellen Tour-Sternbild; index.html: tote Imports entfernt; main.js: doppelte Kamera-Reset-Listener bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
