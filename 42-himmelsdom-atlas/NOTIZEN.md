@@ -1754,3 +1754,12 @@ Vorher verstanden: M36 (Sound-Vignette & Tiefen-Ambiente) umsetzen: subtiles rä
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 191 (11.12.2026 23:43)
+Vorher verstanden: Erstelle klanglandschaft.js für räumliches Ambiente-Rauschen und Fokus-Vignetten, binde es über Store-Events an fokus:wechsel an, konsolidiere den Render-Loop in main.js mit Shader-Fehlerbehandlung und entferne doppelten Loop aus index.html.
+
+Neue Datei klanglandschaft.js mit AudioContext-Lazy-Start, rosa Rauschen via AudioWorklet/ScriptProcessor-Fallback, Vignette-Töne aus Sternbild-Hash; Render-Loop in main.js neu initialisiert mit try/catch bei Shader-Kompilierung und renderer.compile(); index.html bereinigt (Inline-Loop entfernt, klanglandschaft importiert); M36 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
