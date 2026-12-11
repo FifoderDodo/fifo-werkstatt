@@ -54,6 +54,7 @@ Kamera-Fokus-Logik läuft jetzt sauber über Store-Events (fokus:wechsel, tour:w
 - [x] Politur: Hintergrundsterne mit Spektralfarben (Gold, Weiß, Blau) beleben, Sternbild-Linienkontrast (0.28–0.42) & Sternkern (uKernExponent 18) schärfen, HUD-Glasstil in sternenReise.js & himmelsKompass.js vereinheitlichen.
 - [x] Politur: Himmelsringe (Radius 66.4–67.2) um die Sternbild-Schale legen, Milchstraßen-Staubband (520 Partikel) vertiefen, Info-Karte an .hud-glas angleichen und ungenutzten Export aktualisiereKapitelAnsicht in infokarte.js entfernen.
 - [x] Politur: Tote Event-Listener in main.js (doppelter Kamera-Reset, Keydown) konsolidiert, Shader-Uniforms gebündelt (Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42), Kompass 8px weiter vom Rand, Katalog 180px Breite für freieren Himmelsblick.
+- [ ] Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
