@@ -23,7 +23,7 @@ def fehlschlag(daten):
     # Erste Runde: KI fragen, egal welcher Fehler
     if "ki_antwort" not in daten:
         return {
-            "frage_an_ki": f"Render-Problem gemeldet: '{meldung}'. Soll ich die Instanz 'neustarten' oder lieber 'warten'?"
+            "frage_an_ki": f"Render-Problem bei {daten['aktion']} gemeldet: '{meldung}'. Soll ich 'neustarten' oder 'warten'?"
         }
     
     # Zweite Runde: Mit KI-Antwort entscheiden
