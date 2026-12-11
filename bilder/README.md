@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Krummer Frostbeute grüßt den Morgen
 2026-12-11
 
-![Krummer Frostbeute grüßt den Morgen](20261211-213836.svg)
+![Krummer Frostbeute grüßt den Morgen](20261211-222611.svg)
 
 ### Orion Funkeln V4: Krummer Frost & Stadtlicht
 2026-12-11
