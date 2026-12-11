@@ -1491,3 +1491,12 @@ Politur-Meilenstein in PLAN.md eingefügt; sternenReise.js löst Store-Event fü
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 163 (11.12.2026 12:14)
+Vorher verstanden: In diesem Politur-Schritt harmonisieren wir die Stern-Partikelgröße und Bloom-Parameter, um die Punkte nadelscharf und ohne Flimmern darzustellen, und entfernen das doppelte KonfigurationsSkript aus index.html. Dabei könnte durch falsche Size-Parameter Subpixel-Flimmern entstehen, was wir durch eine gewählte Partikelgröße von 3.2px und abgestimmte Halo-Werte verhindern.
+
+Die Sternen-Partikelgröße wurde auf 3.2px geglättet und die doppelten Shader-Konfigurationen zwischen index.html und main.js konsolidiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
