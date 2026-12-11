@@ -1,4 +1,4 @@
-// Katalog-Seitenleiste: Suche, Sektoren-Filter, Entdecker-Archiv & Notizen
+// katalogUI.js – Katalog-Seitenleiste: Liste, Suche, Filter, Besucht-Markierung
 import { Store, Events } from "./stateMachine.js";
 
 const STORAGE_BESUCHT = "himmelsdom-besucht";
