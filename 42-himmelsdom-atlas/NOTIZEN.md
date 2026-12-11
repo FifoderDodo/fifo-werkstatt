@@ -1745,3 +1745,12 @@ Neue Datei klanglandschaft.js erstellt für räumliches Ambiente (weißes/rosa R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 190 (11.12.2026 23:14)
+Vorher verstanden: M36 (Sound-Vignette & Tiefen-Ambiente) umsetzen: subtiles räumliches Hintergrundrauschen (weiß/rosa Rauschen) als permanente Atmosphäre plus sanfte Audio-Bestätigung (Klangvignette) beim Fokuswechsel auf ein Sternbild, alles über den zentralen Store (Event `fokus:wechsel`) entkoppelt. Risiko: AudioContext-Policy erfordert Nutzerinteraktion vor Start, zu lautes Rauschen stört die Immersion, Doppel-
+
+`klanglandschaft.js` neu angelegt mit `AudioContext`-Lazy-Start, `startAmbient()` (gedämpftes rosa Rauschen per `ScriptProcessorNode`/`AudioWorklet`-Fallback), `spieleVignette(sternbildName)` (kurzer, harmonischer Ton aus Hash des Namens), Store-Subscription auf `fokus:wechsel` triggert Vignette; `index.html` um Import + Initialisierung erweitert; `infokarte.js` alte `spieleKlanghinweis` belassen  Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
