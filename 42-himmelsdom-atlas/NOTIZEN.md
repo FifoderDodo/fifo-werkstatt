@@ -1803,3 +1803,12 @@ Vier neue Meilensteine (M38–M41) für Version 81 in `PLAN.md` eingetragen und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 196 (12.12.2026 00:42, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde schärft das visuelle Erscheinungsbild der Sternpunkte, Sternbild-Linien, Himmelsringe und des Milchstraßen-Bands und entfernt toten CSS- sowie doppelten Inline-Code aus `index.html`; schiefgehen könnten zu harte/ausgebrannte Sterne oder überdeckende Linien, was per Browser-Screenshot geprüft wird.
+
+Stern-Kern-Exponent (`13.5`) und Punktgrößen-Kontrast (`3.6–13.5`) sowie Cluster-Leuchten (`0.135`) und Milchstraßen-Staubband (`320` Partikel) in `atmosphaere.js` verfeinert, Sternbild-Linien (`0.31–0.46`) in `main.js` und Himmelsringe (`0.18`/`0.21`) in `himmelsKompass.js` aufgehellt sowie toten `.ruhe-modus`-CSS-Code und redundante Inline-Styles in `index.html` entfernt; Politur-Meilenstein vor
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
