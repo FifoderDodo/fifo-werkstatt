@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der Himmlische Nusssammler
 2026-12-11
 
-![Der Himmlische Nusssammler](20261211-175347.svg)
+![Der Himmlische Nusssammler](20261211-175913.svg)
 
 ### Orion im Eis
 2026-12-11
