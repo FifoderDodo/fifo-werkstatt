@@ -234,9 +234,9 @@ Object.assign(katalogEl.style, {
 });
 document.body.appendChild(katalogEl);
 
-// Keine direkten Callbacks mehr – Module feuern Store-Events
-initialisiereKatalog(STERNBILDER, null, katalogEl);
-initialisiereSternenReise(STERNBILDER, null);
+// Store-Event-basierte Initialisierung
+initialisiereKatalog(STERNBILDER, (sb) => Store.emit("fokus:wechsel", { sternbild: sb }), katalogEl);
+initialisiereSternenReise(STERNBILDER, (sb) => Store.emit("tour:wechsel", { sternbild: sb }));
 
 // Globale Steuerung für Ruhe-Modus
 window.addEventListener("keydown", (e) => {
