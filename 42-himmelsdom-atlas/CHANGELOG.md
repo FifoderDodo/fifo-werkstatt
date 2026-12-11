@@ -279,3 +279,7 @@
 ## Version 70 – 11.12.2026
 - Meilenstein: Politur: Stern-Brillanz & Punktlicht-Feinzeichnung – Stern-Partikelgröße (3.2px) und Bloom-Parameter harmonisieren, doppelte Konfigurationen in index.html und main.js bereinigen.
 - Die Sternen-Partikelgröße wurde auf 3.2px geglättet und die doppelten Shader-Konfigurationen zwischen index.html und main.js konsolidiert.
+
+## Version 71 – 11.12.2026
+- Meilenstein: Politur: Sternpunkt-Radianten mit weichem Subpixel-Abfall (smoothstep) gegen Klumpenbildung verfeinern, HUD-Typografie für gestochen scharfe Menüs nachschärfen und ungenutzte Shader-Altlasten bereinigen.
+- Stern-Shader mit geschmeidigem Kern-Halo-Abfall und sauberer Mindestgröße versehen, UI-Typografie mit scharfem System-Font und optimiertem Antialiasing verfeinert, PLAN.md aktualisiert.
