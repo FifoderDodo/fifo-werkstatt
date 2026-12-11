@@ -64,6 +64,7 @@ Punktlicht-Parameter nachgeschärft und Text-Schatten im HUD für knackige Kontr
 - [x] Politur: Tour-Visuelles – Pulsierender Retikel-Ring am aktuellen Tour-Sternbild im 3D-Raum, Store-Event `tour:fokus` für saubere Entkopplung, tote Imports in index.html & himmel.js entfernt, doppelter Kamera-Reset in main.js bereinigt.
 - [x] Politur: Stern-Brillanz & Punktlicht-Feinzeichnung – Stern-Partikelgröße (3.2px) und Bloom-Parameter harmonisieren, doppelte Konfigurationen in index.html und main.js bereinigen.
 - [x] Politur: Sternpunkt-Radianten mit weichem Subpixel-Abfall (smoothstep) gegen Klumpenbildung verfeinern, HUD-Typografie für gestochen scharfe Menüs nachschärfen und ungenutzte Shader-Altlasten bereinigen.
+- [x] Politur: UI-Typografie auf antialiased-Schriftbild für knallharte Lesbarkeit auf dunklem Glas umgestellt und Sternpunkt-LOD/Bloom-Brillanz nachjustiert.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
