@@ -1794,3 +1794,12 @@ Meilenstein M37 in `himmel.js` (360 Sternenstaub-Partikel mit Radial-Shader, Kam
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 195 (12.12.2026 00:28, von Fifos KI)
+Vorher verstanden: Ich trage 4 neue, messbare Meilensteine für Version 81 in `PLAN.md` ein und setze den ersten (M38) um, indem ich eine direkte 3D-Sternauswahl per Raycasting sowie ein organisches Herauswachsen der Sternbild-Linien über 0,85 s in `main.js` ergänze. Dabei muss ein kurzer Klick sauber von einer Kameradrehung (Drag) unterschieden werden und bei einem vorzeitigen Fokuswechsel dürfen angefangene Linien 
+
+Vier neue Meilensteine (M38–M41) für Version 81 in `PLAN.md` eingetragen und M38 in `main.js` umgesetzt: Per Klick/Tap auf 3D-Sterne fokussiert die Kamera das zugehörige Sternbild, öffnet die Info-Karte und lässt die Verbindungslinien Segment für Segment organisch wachsen (im Browser per Klick auf `(636, 256)` nach 0,3 s und 1,5 s erfolgreich geprüft). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
