@@ -1547,3 +1547,13 @@ Ich habe die Shader-Parameter für Bloom und Stern-LOD geschärft, die Typografi
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der aktuell nur einen leeren, schwarzen Bildschirm ohne sichtbare Sternbilder anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Das Hauptproblem ist das Fehlen der eigentlichen Inhalte; es sind keine Sterne oder astronomischen Objekte erkennbar. Der Bildschirm ist fast vollständig leer und dunkel. Da die Applikation funktional nicht das anzeigt, was sie verspricht, ist sie in diesem Zustand nicht nutzbar. Behebe genau das.
 ```
+
+## Teil 169 (11.12.2026 14:31)
+Vorher verstanden: Dieser Schritt behebt die fehlende Sichtbarkeit der Sterne (schwarzer Bildschirm), indem der fehlerhafte Modul-Import korrigiert und die Kamera-Distanz auf 165 für einen besseren Überblick erhöht wird. Zudem werden Bloom-Schwelle und Halo-Parameter für brillante, klare Lichtpunkte nachgeschärft und die Store-Interaktion auf die korrekte API (.on()) umgestellt.
+
+Importpfad von store.js auf stateMachine.js korrigiert und Kamera-Setup auf Distanz 165 optimiert. Bloom-Schwelle gesenkt und Stern-Halo für bessere Sichtbarkeit verstärkt, sowie den Politur-Meilenstein im Plan dokumentiert und doppelten Code entfernt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: _retikelAktiv is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'let _weltZentrum = new THREE.Vector3(0, 0, 0);\nlet _fokusZiel = null;').)
+```
