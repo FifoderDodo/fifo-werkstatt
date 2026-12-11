@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-HUD-Glasstil, Atlas-Button und Anweisungsboxen sauber im Layout positioniert sowie ungenutzte CSS-Regeln bereinigt. Beim nächsten Schritt wird die zentrale State-Maschine (Store M34) für Fokus, Tour, Vergleich, Ruhe und Zeit als einzige Quelle der Wahrheit ausgebaut.
+Punktlicht-Parameter nachgeschärft und Text-Schatten im HUD für knackige Kontraste ohne Weichzeichnung entfernt. Beim nächsten Meilenstein wird die zentrale State-Maschine (Store M34) als einzige Quelle der Wahrheit für Fokus, Tour, Vergleich, Ruhe und Zeit ausgebaut.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -60,7 +60,7 @@ HUD-Glasstil, Atlas-Button und Anweisungsboxen sauber im Layout positioniert sow
 - [x] Politur: Sternen-Klarheit & Rand-Glättung verfeinern (LOD minOpazitaet 0.48, Bloom-Schwelle 0.44), Sternenlicht-Glanz schärfen und HUD-Glas-Reflexionen anpassen.
 - [x] Politur: Stern-Schärfe & Radial-Shader-Glättung (uKernExponent 28, crispere Lichtpunkte, geschärfte HUD-Typografie), Kassiopeia-Akzentuierung und Säuberung redundanter Shader-Uniforms.
 - [x] Politur: Stern-Brillanz & Pinpoint-Schärfe – Point-Size (2.2–5.2px), geschärfter Kern (Exponent 45), feinerer Cluster-Halo und kristallklare HUD-Lesbarkeit.
-- [ ] Politur: Stern-Brillanz & UI-Schärfe – Exaktere Punktlicht-Parameter gegen Klumpenbildung, knackige Schriftkontraste ohne Weichzeichnungs-Schatten im HUD.
+- [x] Politur: Stern-Brillanz & UI-Schärfe – Exaktere Punktlicht-Parameter gegen Klumpenbildung, knackige Schriftkontraste ohne Weichzeichnungs-Schatten im HUD.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
