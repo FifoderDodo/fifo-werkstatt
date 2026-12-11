@@ -226,6 +226,11 @@ export const Store = {
       zeit: _state.zeit.datum,
       tempo: _state.zeit.tempo
     };
+  },
+
+  // Alias für on() – kompatibel zu Code, der subscribe() nutzt
+  subscribe(eventName, callback) {
+    return this.on(eventName, callback);
   }
 };
 
