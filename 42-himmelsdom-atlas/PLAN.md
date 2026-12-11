@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-Punktlicht-Parameter nachgeschärft und Text-Schatten im HUD für knackige Kontraste ohne Weichzeichnung entfernt. Beim nächsten Meilenstein wird die zentrale State-Maschine (Store M34) als einzige Quelle der Wahrheit für Fokus, Tour, Vergleich, Ruhe und Zeit ausgebaut.
+Winter-LOD (0.55) sorgt für stabilere Sternpunkte; Ruhe-Modus (H) ist nun sauber über den Store entkoppelt. Im nächsten Schritt wird der Store zur finalen "Single Source of Truth" für Zeit-Simulation und Vergleichs-Status ausgebaut.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -66,7 +66,7 @@ Punktlicht-Parameter nachgeschärft und Text-Schatten im HUD für knackige Kontr
 - [x] Politur: Sternpunkt-Radianten mit weichem Subpixel-Abfall (smoothstep) gegen Klumpenbildung verfeinern, HUD-Typografie für gestochen scharfe Menüs nachschärfen und ungenutzte Shader-Altlasten bereinigen.
 - [x] Politur: UI-Typografie auf antialiased-Schriftbild für knallharte Lesbarkeit auf dunklem Glas umgestellt und Sternpunkt-LOD/Bloom-Brillanz nachjustiert.
 - [x] Politur: Sternpunkt-Brillanz geschärft (Kern 2.1, Bloom 0.44/1.55), HUD-Glaseffekte harmonisiert und zentrale Store-Integration stabilisiert (Fix _retikelAktiv).
-- [ ] Politur: Winter-Brillanz & Architektur-Schnitt – Sternpunkt-Größe für bessere Sichtbarkeit (LOD 0.55) justiert, „Zwillinge“ in Tour aufgenommen und Ruhe-Modus (Taste H) über Store vorbereitet.
+- [x] Politur: Winter-Brillanz & Architektur-Schnitt – Sternpunkt-Größe für bessere Sichtbarkeit (LOD 0.55) justiert, „Zwillinge“ in Tour aufgenommen und Ruhe-Modus (Taste H) über Store vorbereitet.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
