@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 380.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.82, 1.18, nahSkala) * (0.85 + 0.25 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 2.2, 5.4);
+        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.92, 1.35, nahSkala) * (0.95 + 0.35 * aIntensitaet);
+        gl_PointSize = clamp(sterngroesse, 3.2, 8.2);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
