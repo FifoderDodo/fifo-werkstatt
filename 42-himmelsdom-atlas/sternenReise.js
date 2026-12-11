@@ -17,6 +17,7 @@ const VERWEILZEIT_SEKUNDEN = 6.0;
 let _tourListe = [];
 let _beiStationWechsel = null;
 let _aktiv = false;
+let _retikelAktiv = false;
 let _aktuellerIndex = 0;
 let _letzterWechsel = 0;
 
