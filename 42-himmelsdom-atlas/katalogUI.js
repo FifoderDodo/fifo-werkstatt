@@ -111,9 +111,9 @@ function _aufBesuchtAenderung({ name, besucht }) {
 
 function _aufNotizAenderung({ name, text }) {
   if (!name) return;
-  if (text) _notizen[name] = text;
+  if (text && text.trim()) _notizen[name] = text;
   else delete _notizen[name];
-  // Liste neu zeichnen falls Notiz-Indikator gewünscht
+  // Liste neu zeichnen für Notiz-Indikator
   zeichneListe();
 }
 
