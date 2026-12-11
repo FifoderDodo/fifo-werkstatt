@@ -23,23 +23,23 @@ import { initialisiereKarte, zeigeInfoKarte } from "./infokarte.js";
 import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
 import { STERNBILDER } from "./katalogDaten.js";
-import { Store } from "./store.js";
+import { Store } from "./stateMachine.js";
 
-const { szene, kamera, renderer, los } = buehne(0x050d1e);
+const { szene, kamera, renderer, los } = buehne(0x040a1c);
 
-kamera.position.set(0, 22, 112);
+kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 290.0, minOpazitaet: 0.52 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.48 });
 
-const sternMesh = erzeugeSternenfeld(szene, 1600);
+const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.60, leuchtStaerke: 0.85 });
-justiereClusterHalo({ weichheit: 0.55, kernKontrast: 1.45 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.44, leuchtStaerke: 1.55 });
+justiereClusterHalo({ weichheit: 0.40, kernKontrast: 2.10 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
