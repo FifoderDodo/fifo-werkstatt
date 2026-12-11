@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion und das Ungeziefer-Morgen](2026-12-11T20-25-43.mid) ([Noten](2026-12-11T20-25-43.json)) | 2026-12-11 | 40 s | 96 bpm | klavier, bass, glocken, trommel |
 | [Sternbild-Frost und Kakerlaken-Morgen](2026-12-11T20-06-15.mid) ([Noten](2026-12-11T20-06-15.json)) | 2026-12-11 | 27 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Glanz bei Mondlicht](2026-12-11T19-55-16.mid) ([Noten](2026-12-11T19-55-16.json)) | 2026-12-11 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Pfützen-Jazz im Gussregen](2026-12-11T17-03-10.mid) ([Noten](2026-12-11T17-03-10.json)) | 2026-12-11 | 19 s | 126 bpm | klavier, bass, floete, trommel, glocken |
