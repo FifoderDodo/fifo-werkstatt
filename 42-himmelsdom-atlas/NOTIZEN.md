@@ -1437,3 +1437,12 @@ Die minimal wirksame Sternen-Opazität wurde angehoben, die Leuchtstärke feinge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 157 (11.12.2026 09:58)
+Vorher verstanden: In diesem Schritt schieben wir vor M34 einen Politur-Meilenstein in PLAN.md ein und setzen ihn direkt um. Wir verfeinern die Sternen-Shader-Parameter (LOD-Mindest-Opazität und Bloom-Schwelle) für klarere, ruhiger leuchtende Sternpunkte ohne Subpixel-Flimmern und gleichen die HUD-Optik an.
+
+Politur-Meilenstein vor M34 eingetragen und umgesetzt. Sternen-LOD-Min-Opazität und Bloom-Schwelle in atmosphaere.js nachjustiert für präzisere Gestirne im Nachthimmel.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
