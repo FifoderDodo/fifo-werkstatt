@@ -124,3 +124,127 @@ export function rotiereHimmel(objekt, rotation) {
         objekt.rotation.y = rotation;
     }
 }
+
+let _staubMesh = null;
+let _staubHeimat = null;
+let _staubTempo = null;
+let _staubPhase = null;
+let _staubUniforms = { uZeit: { value: 0 }, uTurbulenz: { value: 0 } };
+let _letzteKameraPos = null;
+let _letzteKameraDir = null;
+let _staubTurbulenz = 0;
+
+export function erzeugeSternenstaub(szene, anzahl = 360) {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(anzahl * 3);
+    const col = new Float32Array(anzahl * 3);
+    _staubHeimat = new Float32Array(anzahl * 3);
+    _staubTempo = new Float32Array(anzahl * 3);
+    _staubPhase = new Float32Array(anzahl);
+
+    for (let i = 0; i < anzahl; i++) {
+        const r = 24 + Math.random() * 68;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const theta = 2 * Math.PI * Math.random();
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.sin(phi) * Math.sin(theta);
+        const z = r * Math.cos(phi);
+        pos.set([x, y, z], i * 3);
+        _staubHeimat.set([x, y, z], i * 3);
+        _staubPhase[i] = Math.random() * Math.PI * 2;
+
+        const typ = i % 3;
+        if (typ === 0) col.set([0.55, 0.82, 1.0], i * 3);
+        else if (typ === 1) col.set([1.0, 0.86, 0.62], i * 3);
+        else col.set([0.74, 0.70, 1.0], i * 3);
+    }
+
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.ShaderMaterial({
+        uniforms: _staubUniforms,
+        vertexShader: `
+            uniform float uTurbulenz;
+            attribute vec3 color;
+            varying vec3 vFarbe;
+            void main() {
+                vFarbe = color;
+                vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                float groesse = (380.0 / max(8.0, -mvPosition.z)) * (1.0 + uTurbulenz * 0.35);
+                gl_PointSize = clamp(groesse, 2.8, 10.0);
+                gl_Position = projectionMatrix * mvPosition;
+            }
+        `,
+        fragmentShader: `
+            uniform float uTurbulenz;
+            varying vec3 vFarbe;
+            void main() {
+                float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+                if (d > 1.0) discard;
+                float weich = exp(-d * d * 4.5) * (1.0 - d);
+                float alpha = weich * (0.45 + 0.35 * min(uTurbulenz, 1.0));
+                gl_FragColor = vec4(vFarbe * (1.0 + uTurbulenz * 0.3), alpha);
+            }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    _staubMesh = new THREE.Points(geo, mat);
+    _staubMesh.frustumCulled = false;
+    szene.add(_staubMesh);
+    return _staubMesh;
+}
+
+export function aktualisiereSternenstaub(kamera) {
+    if (!_staubMesh || !kamera) return;
+    const zeit = performance.now() * 0.001;
+    _staubUniforms.uZeit.value = zeit;
+
+    const aktDir = new THREE.Vector3();
+    kamera.getWorldDirection(aktDir);
+    if (!_letzteKameraPos) {
+        _letzteKameraPos = kamera.position.clone();
+        _letzteKameraDir = aktDir.clone();
+    }
+
+    const dx = kamera.position.x - _letzteKameraPos.x;
+    const dy = kamera.position.y - _letzteKameraPos.y;
+    const dz = kamera.position.z - _letzteKameraPos.z;
+    const dirDelta = aktDir.distanceTo(_letzteKameraDir);
+    const rohTurb = Math.min(3.0, Math.hypot(dx, dy, dz) * 0.6 + dirDelta * 12.0);
+    _staubTurbulenz = _staubTurbulenz * 0.88 + rohTurb * 0.12;
+    _staubUniforms.uTurbulenz.value = _staubTurbulenz;
+
+    _letzteKameraPos.copy(kamera.position);
+    _letzteKameraDir.copy(aktDir);
+
+    const posAttr = _staubMesh.geometry.attributes.position;
+    const pos = posAttr.array;
+    const anzahl = _staubPhase.length;
+
+    for (let i = 0; i < anzahl; i++) {
+        const idx = i * 3;
+        const ph = _staubPhase[i];
+        if (rohTurb > 0.005) {
+            const wirbel = 0.04 * rohTurb;
+            _staubTempo[idx] += (-dz * 0.08 + Math.sin(zeit * 2.0 + ph) * wirbel);
+            _staubTempo[idx + 1] += (dy * 0.05 + Math.cos(zeit * 1.7 + ph) * wirbel);
+            _staubTempo[idx + 2] += (dx * 0.08 + Math.sin(zeit * 2.3 + ph * 1.3) * wirbel);
+        }
+
+        _staubTempo[idx] += Math.sin(zeit * 0.45 + ph) * 0.002 + (_staubHeimat[idx] - pos[idx]) * 0.015;
+        _staubTempo[idx + 1] += Math.cos(zeit * 0.38 + ph) * 0.002 + (_staubHeimat[idx + 1] - pos[idx + 1]) * 0.015;
+        _staubTempo[idx + 2] += Math.sin(zeit * 0.52 + ph * 1.4) * 0.002 + (_staubHeimat[idx + 2] - pos[idx + 2]) * 0.015;
+
+        _staubTempo[idx] *= 0.93;
+        _staubTempo[idx + 1] *= 0.93;
+        _staubTempo[idx + 2] *= 0.93;
+
+        pos[idx] += _staubTempo[idx];
+        pos[idx + 1] += _staubTempo[idx + 1];
+        pos[idx + 2] += _staubTempo[idx + 2];
+    }
+    posAttr.needsUpdate = true;
+}
