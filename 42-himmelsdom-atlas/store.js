@@ -1,47 +1,58 @@
-// store.js – Zentrale State-Maschine für Himmelsdom-Atlas (M34)
+// Zentrale State-Maschine (Store) für Himmelsdom-Atlas
 // Einzige Quelle der Wahrheit für Fokus, Tour, Vergleich, Ruhe, Zeit
-// Module abonnieren Events, statt sich gegenseitig aufzurufen
-
-const _state = {
-  // Fokus
-  fokusSternbild: null,
-  fokusAktiv: false,
-  
-  // Tour / Sternenreise
-  tourListe: [],
-  tourIndex: 0,
-  tourAktiv: false,
-  
-  // Vergleichsmodus
-  vergleichsListe: [],
-  vergleichsModusAktiv: false,
-  
-  // Ruhe-Modus (HUD ausblenden)
-  ruheModus: false,
-  
-  // Zeit-Simulation
-  simulierteZeit: null,  // Date-Objekt oder null = Echtzeit
-  zeitFaktor: 1,         // 1 = Echtzeit, >1 = Zeitraffer, <0 = rückwärts
-  
-  // UI-Zustand
-  katalogOffen: true,
-  kompassSichtbar: true,
-  infoKarteOffen: false,
-  
-  // Intern
-  _version: 0
-};
+// Module kommunizieren ausschließlich über Events/Subscriptions
 
 const _listeners = new Map();
+let _version = 0;
+
+const _state = {
+  // Fokus: aktuell ausgewähltes Sternbild (oder null)
+  fokus: {
+    sternbild: null,
+    istAktiv: false,
+    uebergangLaufend: false
+  },
+
+  // Tour: geführte Sternenreise
+  tour: {
+    aktiv: false,
+    liste: [],
+    aktuellerIndex: -1,
+    autoWechsel: true,
+    wechselIntervall: 30 // Sekunden
+  },
+
+  // Vergleich: zwei Sternbilder nebeneinander
+  vergleich: {
+    aktiv: false,
+    links: null,
+    rechts: null
+  },
+
+  // Ruhe-Modus: UI ausgeblendet für reines Sternen-Erlebnis
+  ruhe: {
+    aktiv: false,
+    vorherigerZustand: null
+  },
+
+  // Zeit-Simulation
+  zeit: {
+    datum: new Date(),
+    tempo: 1, // 1 = Echtzeit, 0 = pausiert, >1 = Zeitraffer
+    folgen: true // Kamera folgt Himmelsrotation
+  },
+
+  // Intern: Versionszähler für Debug/Reactivity
+  _version: 0
+};
 
 function _emit(eventName, payload) {
   const set = _listeners.get(eventName);
   if (set) set.forEach(cb => cb(payload));
-  _state._version++;
+  _state._version = ++_version;
 }
 
 function _set(path, value) {
-  // Einfacher Pfad-Setter: "tour.liste" -> _state.tour.liste = value
   const keys = path.split('.');
   let obj = _state;
   for (let i = 0; i < keys.length - 1; i++) obj = obj[keys[i]];
@@ -54,14 +65,14 @@ export const Store = {
   getState() {
     return JSON.parse(JSON.stringify(_state));
   },
-  
+
   // Generisches Subscribe
   on(eventName, callback) {
     if (!_listeners.has(eventName)) _listeners.set(eventName, new Set());
     _listeners.get(eventName).add(callback);
     return () => _listeners.get(eventName).delete(callback); // Unsubscribe-Fn
   },
-  
+
   once(eventName, callback) {
     const off = this.on(eventName, (payload) => {
       callback(payload);
@@ -71,115 +82,153 @@ export const Store = {
   },
 
   // ----- FOKUS -----
-  setFokus(sternbild, aktiv = true) {
-    _state.fokusSternbild = sternbild;
-    _state.fokusAktiv = aktiv;
-    _emit('fokus:change', { sternbild, aktiv });
-  },
-  clearFokus() {
-    _state.fokusSternbild = null;
-    _state.fokusAktiv = false;
-    _emit('fokus:clear', {});
+  setFokus(sternbild) {
+    const vorher = _state.fokus.sternbild;
+    _set('fokus.sternbild', sternbild);
+    _set('fokus.istAktiv', !!sternbild);
+    _emit('fokus:wechsel', { sternbild, vorher });
   },
 
-  // ----- TOUR / STERNENREISE -----
-  setTour(liste, startIndex = 0) {
-    _state.tourListe = liste;
-    _state.tourIndex = Math.max(0, Math.min(startIndex, liste.length - 1));
-    _state.tourAktiv = liste.length > 0;
-    _emit('tour:change', { 
-      liste, 
-      index: _state.tourIndex, 
-      aktiv: _state.tourAktiv,
-      current: liste[_state.tourIndex] 
-    });
+  setFokusUebergang(laufend) {
+    _set('fokus.uebergangLaufend', laufend);
+    _emit('fokus:uebergang', { laufend });
   },
-  nextTourStation() {
-    if (!_state.tourAktiv || _state.tourListe.length === 0) return;
-    _state.tourIndex = (_state.tourIndex + 1) % _state.tourListe.length;
-    _emit('tour:change', { 
-      liste: _state.tourListe, 
-      index: _state.tourIndex, 
-      aktiv: true,
-      current: _state.tourListe[_state.tourIndex] 
-    });
+
+  klarFokus() {
+    this.setFokus(null);
   },
-  prevTourStation() {
-    if (!_state.tourAktiv || _state.tourListe.length === 0) return;
-    _state.tourIndex = (_state.tourIndex - 1 + _state.tourListe.length) % _state.tourListe.length;
-    _emit('tour:change', { 
-      liste: _state.tourListe, 
-      index: _state.tourIndex, 
-      aktiv: true,
-      current: _state.tourListe[_state.tourIndex] 
-    });
+
+  // ----- TOUR -----
+  setTourListe(liste) {
+    _set('tour.liste', liste || []);
+    _set('tour.aktuellerIndex', 0);
+    _emit('tour:liste', { liste: _state.tour.liste });
   },
-  stopTour() {
-    _state.tourAktiv = false;
-    _emit('tour:stop', {});
+
+  starteTour() {
+    if (_state.tour.liste.length === 0) return;
+    _set('tour.aktiv', true);
+    _set('tour.aktuellerIndex', 0);
+    _emit('tour:start', { index: 0, sternbild: _state.tour.liste[0] });
+  },
+
+  stoppeTour() {
+    _set('tour.aktiv', false);
+    _emit('tour:stop', { index: _state.tour.aktuellerIndex });
+  },
+
+  umschalteTour() {
+    if (_state.tour.aktiv) this.stoppeTour();
+    else this.starteTour();
+  },
+
+  naechsteStation() {
+    if (!_state.tour.aktiv || _state.tour.liste.length === 0) return;
+    const neu = (_state.tour.aktuellerIndex + 1) % _state.tour.liste.length;
+    _set('tour.aktuellerIndex', neu);
+    _emit('tour:wechsel', { index: neu, sternbild: _state.tour.liste[neu] });
+  },
+
+  vorherigeStation() {
+    if (!_state.tour.aktiv || _state.tour.liste.length === 0) return;
+    const neu = (_state.tour.aktuellerIndex - 1 + _state.tour.liste.length) % _state.tour.liste.length;
+    _set('tour.aktuellerIndex', neu);
+    _emit('tour:wechsel', { index: neu, sternbild: _state.tour.liste[neu] });
+  },
+
+  setzeStation(index) {
+    if (index < 0 || index >= _state.tour.liste.length) return;
+    _set('tour.aktuellerIndex', index);
+    _emit('tour:wechsel', { index, sternbild: _state.tour.liste[index] });
+  },
+
+  setAutoWechsel(an) {
+    _set('tour.autoWechsel', an);
+    _emit('tour:auto', { an });
   },
 
   // ----- VERGLEICH -----
-  toggleVergleich(sternbild) {
-    const idx = _state.vergleichsListe.findIndex(s => s && s.name === sternbild.name);
-    if (idx >= 0) {
-      _state.vergleichsListe.splice(idx, 1);
-    } else {
-      _state.vergleichsListe.push(sternbild);
-      if (_state.vergleichsListe.length > 2) _state.vergleichsListe.shift();
-    }
-    _state.vergleichsModusAktiv = _state.vergleichsListe.length > 0;
-    _emit('vergleich:change', { 
-      liste: _state.vergleichsListe, 
-      aktiv: _state.vergleichsModusAktiv 
-    });
-  },
-  clearVergleich() {
-    _state.vergleichsListe.length = 0;
-    _state.vergleichsModusAktiv = false;
-    _emit('vergleich:clear', {});
+  starteVergleich(links, rechts) {
+    _set('vergleich.aktiv', true);
+    _set('vergleich.links', links);
+    _set('vergleich.rechts', rechts);
+    _emit('vergleich:start', { links, rechts });
   },
 
-  // ----- RUHE-MODUS -----
-  setRuheModus(an) {
-    _state.ruheModus = an;
-    _emit('ruhe:change', { aktiv: an });
+  stoppeVergleich() {
+    _set('vergleich.aktiv', false);
+    _set('vergleich.links', null);
+    _set('vergleich.rechts', null);
+    _emit('vergleich:stop', {});
   },
-  toggleRuheModus() {
-    this.setRuheModus(!_state.ruheModus);
+
+  setzeVergleichSeite(seite, sternbild) {
+    if (seite === 'links' || seite === 'rechts') {
+      _set(`vergleich.${seite}`, sternbild);
+      _emit('vergleich:seite', { seite, sternbild });
+    }
+  },
+
+  // ----- RUHE -----
+  aktiviereRuhe() {
+    if (_state.ruhe.aktiv) return;
+    _set('ruhe.aktiv', true);
+    _set('ruhe.vorgaengerZustand', {
+      fokus: _state.fokus.sternbild,
+      tour: _state.tour.aktiv,
+      vergleich: _state.vergleich.aktiv
+    });
+    _emit('ruhe:an', {});
+  },
+
+  deaktiviereRuhe() {
+    if (!_state.ruhe.aktiv) return;
+    const vor = _state.ruhe.vorgaengerZustand;
+    _set('ruhe.aktiv', false);
+    _set('ruhe.vorgaengerZustand', null);
+    _emit('ruhe:aus', { vorgaenger: vor });
+  },
+
+  umschalteRuhe() {
+    if (_state.ruhe.aktiv) this.deaktiviereRuhe();
+    else this.aktiviereRuhe();
   },
 
   // ----- ZEIT -----
-  setZeit(dateOrNull, faktor = 1) {
-    _state.simulierteZeit = dateOrNull;
-    _state.zeitFaktor = faktor;
-    _emit('zeit:change', { zeit: dateOrNull, faktor });
-  },
-  setZeitFaktor(faktor) {
-    _state.zeitFaktor = faktor;
-    _emit('zeit:faktor', { faktor });
+  setZeit(datum) {
+    const alt = _state.zeit.datum;
+    _set('zeit.datum', datum instanceof Date ? datum : new Date(datum));
+    _emit('zeit:wechsel', { datum: _state.zeit.datum, alt });
   },
 
-  // ----- UI-ZUSTAND -----
-  setKatalogOffen(an) {
-    _state.katalogOffen = an;
-    _emit('ui:katalog', { offen: an });
-  },
-  setKompassSichtbar(an) {
-    _state.kompassSichtbar = an;
-    _emit('ui:kompass', { sichtbar: an });
-  },
-  setInfoKarteOffen(an, sternbild = null) {
-    _state.infoKarteOffen = an;
-    _emit('ui:infokarte', { offen: an, sternbild });
+  setTempo(tempo) {
+    _set('zeit.tempo', Math.max(0, tempo));
+    _emit('zeit:tempo', { tempo: _state.zeit.tempo });
   },
 
-  // Hilfsgetter für häufige Abfragen
-  get fokus() { return { sternbild: _state.fokusSternbild, aktiv: _state.fokusAktiv }; },
-  get tour() { return { liste: _state.tourListe, index: _state.tourIndex, aktiv: _state.tourAktiv, current: _state.tourListe[_state.tourIndex] }; },
-  get vergleich() { return { liste: _state.vergleichsListe, aktiv: _state.vergleichsModusAktiv }; },
-  get ruhe() { return _state.ruheModus; },
-  get zeit() { return { zeit: _state.simulierteZeit, faktor: _state.zeitFaktor }; }
+  setFolgeHimmel(an) {
+    _set('zeit.folgen', an);
+    _emit('zeit:folge', { an });
+  },
+
+  jetzt() {
+    this.setZeit(new Date());
+  },
+
+  // ----- HILFSFUNKTIONEN -----
+  // Komfort: alle relevanten States auf einmal (für Debug/Initialisierung)
+  getSnapshot() {
+    return {
+      fokus: _state.fokus.sternbild,
+      tourAktiv: _state.tour.aktiv,
+      tourIndex: _state.tour.aktuellerIndex,
+      vergleichAktiv: _state.vergleich.aktiv,
+      ruheAktiv: _state.ruhe.aktiv,
+      zeit: _state.zeit.datum,
+      tempo: _state.zeit.tempo
+    };
+  }
 };
 
+// Export für direkte Imports: Store.on, Store.setFokus, ...
 export default Store;
