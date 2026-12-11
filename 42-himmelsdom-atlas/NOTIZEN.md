@@ -1529,3 +1529,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 167 (11.12.2026 13:52)
+Vorher verstanden: Der Bildschirm war schwarz, weil main.js versuchte './store.js' statt './stateMachine.js' zu importieren, was die gesamte Ausführung blockierte. Wir beheben den falschen Import und entfernen redundante DOM-Knoten in main.js, damit Sterne und HUD sofort sichtbar sind.
+
+Importpfad von store.js auf stateMachine.js korrigiert, doppelten katalogContainer-Knoten in main.js bereinigt und Politur-Meilenstein im Plan abgehakt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: _retikelAktiv is not defined
+```
