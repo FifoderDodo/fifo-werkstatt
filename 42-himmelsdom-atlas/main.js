@@ -16,7 +16,8 @@ import {
   konfiguriereSternLOD,
   aktiviereSpektralFarben,
   justiereClusterHalo,
-  aktualisiereAtmosphaere
+  aktualisiereAtmosphaere,
+  justiereSternbildLichtstreuung
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte, zeigeInfoKarte } from "./infokarte.js";
