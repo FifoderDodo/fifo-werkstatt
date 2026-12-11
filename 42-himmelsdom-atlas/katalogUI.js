@@ -41,7 +41,7 @@ export function setzeNotiz(name, text) {
   else delete _notizen[name];
   try {
     localStorage.setItem(STORAGE_NOTIZEN, JSON.stringify(_notizen));
-    Store.dispatch(Events.NOTIZ_AENDERUNG, { name, text: _notizen[name] });
+    Store.emit(Events.NOTIZ_AENDERUNG, { name, text: _notizen[name] || "" });
   } catch (e) { /* Speicher optional */ }
 }
 
@@ -94,7 +94,7 @@ export function markiereKatalogEintrag(sternbild) {
     _besucht.add(sternbild.name);
     speichereBesucht();
     Store.set("besucht", _besucht);
-    Store.dispatch(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
+    Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
     aktualisiereZaehler();
   }
   zeichneListe();
@@ -151,8 +151,8 @@ export function initialisiereKatalog(sternbilder, container) {
     localStorage.removeItem(STORAGE_NOTIZEN);
     Store.set("besucht", _besucht);
     Store.set("notizen", _notizen);
-    Store.dispatch(Events.BESUCHT_AENDERUNG, { name: null, besucht: false });
-    Store.dispatch(Events.NOTIZ_AENDERUNG, { name: null, text: "" });
+    Store.emit(Events.BESUCHT_AENDERUNG, { name: null, besucht: false });
+    Store.emit(Events.NOTIZ_AENDERUNG, { name: null, text: "" });
     aktualisiereZaehler();
     zeichneListe();
   });
