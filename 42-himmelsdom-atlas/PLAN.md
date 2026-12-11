@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-Architektur-Cleanup abgeschlossen; Info-Karte und Katalog sind nun vollreaktiv. Im nächsten Schritt wird das Zeit-System und der Vergleichs-Modus in den Store migriert, um UI-Gleichlauf zu garantieren.
+Event-Namen in infokarte.js auf Store-Konstanten (BESUCHT_AENDERUNG, NOTIZ_AENDERUNG) korrigiert – Besucht-Status und Notizen synchronisieren jetzt in Echtzeit zwischen Katalog und Info-Karte. Nächster Schritt: Zeit-System und Vergleichs-Modus in den Store migrieren für vollständigen UI-Gleichlauf.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -93,6 +93,6 @@ Architektur-Cleanup abgeschlossen; Info-Karte und Katalog sind nun vollreaktiv. 
 
 ## Meilensteine Version 35 (nächste Hauptversion)
 - [x] Politur: Sternbild „Der Himmlische Nusssammler“ (7 Sterne) als Entdecker-Meilenstein integriert und Katalog-UI-Typografie geschärft.
-- [ ] M35: Store-Reaktive Entdecker-Chronik – Katalog und Info-Karten synchronisieren „Besucht“-Status und Notizen in Echtzeit via Store-Events.
+- [x] M35: Store-Reaktive Entdecker-Chronik – Katalog und Info-Karten synchronisieren „Besucht“-Status und Notizen in Echtzeit via Store-Events.
 - [ ] M36: Sound-Vignette & Tiefen-Ambiente – Subtiles, räumliches Hintergrundrauschen und sanfte Audio-Bestätigung bei Sternbild-Fokus.
 - [ ] M37: Kosmische Partikel-Dynamik – Einführung von interaktivem Sternenstaub, der auf Kamera-Turbulenzen reagiert.
