@@ -235,3 +235,7 @@
 ## Version 59 – 11.12.2026
 - Meilenstein: Politur: Himmelsringe (Radius 66.4–67.2) um die Sternbild-Schale legen, Milchstraßen-Staubband (520 Partikel) vertiefen, Info-Karte an .hud-glas angleichen und ungenutzten Export aktualisiereKapitelAnsicht in infokarte.js entfernen.
 - Himmelsringe in `himmelsKompass.js` auf Radius 66.4–67.2 um die Sternbild-Schale gelegt, Milchstraßen-Staubband in `atmosphaere.js` auf 520 Partikel vertieft, Info-Karte in `infokarte.js` optisch an `.hud-glas` angeglichen, ungenutzten Export `aktualisiereKapitelAnsicht` entfernt und den Politur-Meilenstein in `PLAN.md` vor M34 eingetragen. Den Fehler gleich repariert.
+
+## Version 60 – 11.12.2026
+- Meilenstein: Politur: Tote Event-Listener in main.js (doppelter Kamera-Reset, Keydown) konsolidiert, Shader-Uniforms gebündelt (Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42), Kompass 8px weiter vom Rand, Katalog 180px Breite für freieren Himmelsblick.
+- Politur-Meilenstein in PLAN.md eingefügt und store.js mit State, Subscriptions, Events für alle fünf Modi erstellt.
