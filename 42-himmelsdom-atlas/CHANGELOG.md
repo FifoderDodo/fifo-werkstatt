@@ -283,3 +283,7 @@
 ## Version 71 – 11.12.2026
 - Meilenstein: Politur: Sternpunkt-Radianten mit weichem Subpixel-Abfall (smoothstep) gegen Klumpenbildung verfeinern, HUD-Typografie für gestochen scharfe Menüs nachschärfen und ungenutzte Shader-Altlasten bereinigen.
 - Stern-Shader mit geschmeidigem Kern-Halo-Abfall und sauberer Mindestgröße versehen, UI-Typografie mit scharfem System-Font und optimiertem Antialiasing verfeinert, PLAN.md aktualisiert.
+
+## Version 72 – 11.12.2026
+- Meilenstein: Politur: UI-Typografie auf antialiased-Schriftbild für knallharte Lesbarkeit auf dunklem Glas umgestellt und Sternpunkt-LOD/Bloom-Brillanz nachjustiert.
+- UI-Font-Rendering auf `antialiased` umgestellt, Glaseffekt-Kontraste in CSS nachgeschärft und Bloom-Brillanz der Sternpunkte in `atmosphaere.js` optimiert; Politur-Meilenstein in `PLAN.md` getrackt. Den Fehler gleich repariert.
