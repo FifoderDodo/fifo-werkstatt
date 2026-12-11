@@ -248,3 +248,65 @@ export function aktualisiereSternenstaub(kamera) {
     }
     posAttr.needsUpdate = true;
 }
+
+export function erzeugeSternschnuppen(szene) {
+    const gruppe = new THREE.Group();
+    gruppe.name = "SternschnuppenUndZenit";
+    const zenitMat = new THREE.ShaderMaterial({
+        uniforms: { uZeit: { value: 0 } },
+        vertexShader: `void main(){ gl_PointSize = 360.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform float uZeit; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if(d > 1.0) discard; float g = exp(-d * d * 4.5) * (1.0 - d) * (0.08 + 0.025 * sin(uZeit * 0.45)); gl_FragColor = vec4(0.20, 0.42, 0.82, g); }`,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const zenit = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([0, 88, 0, 18, 82, -28], 3)), zenitMat);
+    zenit.frustumCulled = false;
+    gruppe.add(zenit);
+
+    const spuren = [];
+    const segmente = 10;
+    for (let i = 0; i < 3; i++) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array((segmente + 1) * 3), 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array((segmente + 1) * 3), 3));
+        const linie = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        linie.frustumCulled = false;
+        linie.visible = false;
+        gruppe.add(linie);
+        spuren.push({ linie, segmente, aktiv: false, warte: i === 0 ? 0.6 : 4.0 + i * 5.0, fortschritt: 0, tempo: 0.8, radius: 84, bogen: 0.3, schweiLen: 0.22, start: new THREE.Vector3(), dir: new THREE.Vector3() });
+    }
+    szene.add(gruppe);
+    return { gruppe, zenitMat, spuren };
+}
+
+export function aktualisiereSternschnuppen(sys, dt = 0.016) {
+    if (!sys) return;
+    sys.zenitMat.uniforms.uZeit.value = performance.now() * 0.001;
+    const hilfs = new THREE.Vector3();
+    for (const s of sys.spuren) {
+        if (!s.aktiv) {
+            if ((s.warte -= dt) <= 0) {
+                s.aktiv = true; s.fortschritt = 0; s.tempo = 0.72 + Math.random() * 0.38;
+                s.radius = 78 + Math.random() * 14; s.bogen = 0.25 + Math.random() * 0.16; s.schweiLen = 0.18 + Math.random() * 0.08;
+                const theta = Math.random() * Math.PI * 2, phi = 0.25 + Math.random() * 0.95;
+                s.start.set(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)).normalize();
+                hilfs.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+                s.dir.crossVectors(s.start, hilfs).normalize();
+                s.linie.visible = true;
+            }
+            continue;
+        }
+        s.fortschritt += dt * s.tempo;
+        if (s.fortschritt >= 1.0 + s.schweiLen) { s.aktiv = false; s.linie.visible = false; s.warte = 5.0 + Math.random() * 10.0; continue; }
+        const glanz = Math.sin(Math.min(1, s.fortschritt / (1.0 + s.schweiLen)) * Math.PI);
+        const pos = s.linie.geometry.attributes.position.array, col = s.linie.geometry.attributes.color.array;
+        for (let j = 0; j <= s.segmente; j++) {
+            const u = j / s.segmente, t = Math.max(0, Math.min(1, s.fortschritt - (1 - u) * s.schweiLen)), w = t * s.bogen;
+            const c = Math.cos(w) * s.radius, sn = Math.sin(w) * s.radius, idx = j * 3;
+            pos[idx] = s.start.x * c + s.dir.x * sn; pos[idx + 1] = s.start.y * c + s.dir.y * sn; pos[idx + 2] = s.start.z * c + s.dir.z * sn;
+            const h = u * u * glanz;
+            col[idx] = 0.88 * h; col[idx + 1] = 0.95 * h; col[idx + 2] = 1.0 * h;
+        }
+        s.linie.geometry.attributes.position.needsUpdate = true;
+        s.linie.geometry.attributes.color.needsUpdate = true;
+    }
+}
