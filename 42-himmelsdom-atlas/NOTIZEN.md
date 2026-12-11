@@ -1593,3 +1593,12 @@ Umstrukturierung auf das zentrale Store-Event-Modell: `waehleSternbild` in `main
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 174 (11.12.2026 16:30)
+Vorher verstanden: Der Fokus liegt auf der konsequenten Umsetzung des State-Machine-Musters (Store), um veraltete Callback-Funktionen (Prop-Drilling) zu entfernen. Dabei werden UI-Module wie der Katalog und die Infokarte zu eigenständigen "Listenern", die direkt auf Store-Events reagieren, anstatt von der Hauptlogik manuell angesteuert zu werden, was die Code-Basis robuster und modularer macht.
+
+Callback-Muster in `sternenReise.js`, `katalogUI.js` und `infokarte.js` entfernt; UI-Komponenten abonnieren nun direkt `fokus:wechsel` und `tour:wechsel` Events.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
