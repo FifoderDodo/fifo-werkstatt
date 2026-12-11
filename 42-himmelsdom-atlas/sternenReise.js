@@ -118,13 +118,9 @@ function aktualisiereUI() {
     _buttonEl.style.background = "rgba(32, 26, 56, 0.88)";
     _statusEl.textContent = `Station ${_aktuellerIndex + 1}/${_tourListe.length}: ${aktuell.name}`;
     _statusEl.style.display = "block";
-    // Visuelles Feedback im 3D-Raum: Retikel-Ring an aktueller Station
-    if (!_retikelAktiv) {
-      Store.emit("tour:fokus", { sternbild: aktuell, index: _aktuellerIndex, gesamt: _tourListe.length });
-      _retikelAktiv = true;
-    } else {
-      Store.emit("tour:fokus", { sternbild: aktuell, index: _aktuellerIndex, gesamt: _tourListe.length });
-    }
+    
+    // Tour-Fortschritt via Store kommunizieren
+    Store.emit("tour:fokus", { sternbild: aktuell, index: _aktuellerIndex });
   } else {
     _buttonEl.textContent = "✦ Sternen-Reise starten";
     _buttonEl.style.borderColor = "";
