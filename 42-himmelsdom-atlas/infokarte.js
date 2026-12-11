@@ -204,6 +204,20 @@ export function initialisiereKarte() {
   Store.subscribe("tour:wechsel", (data) => {
     if (data?.sternbild) zeigeInfoKarte(data.sternbild);
   });
+
+  // Reaktive Synchronisation: Besucht-Status & Notizen via Store-Events
+  Store.subscribe("besucht:änderung", ({ name, besucht }) => {
+    if (_aktuellesSternbild && _aktuellesSternbild.name === name) {
+      // Visuelles Feedback für Besucht-Status in der Info-Karte (z. B. Fortschritt aktualisieren)
+      aktualisiereKapitelAnsicht(false);
+    }
+  });
+
+  Store.subscribe("notiz:änderung", ({ name, text }) => {
+    if (_aktuellesSternbild && _aktuellesSternbild.name === name) {
+      _notizTextarea.value = text || "";
+    }
+  });
 }
 
 export function zeigeInfoKarte(sternbild) {
