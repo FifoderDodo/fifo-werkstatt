@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion Funkeln
+2026-12-11
+
+![Orion Funkeln](20261211-133319.svg)
+
 ### Eisiger Dodo-Sternenatlas
 2026-12-11
 
