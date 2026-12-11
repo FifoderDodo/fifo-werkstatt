@@ -12,3 +12,15 @@ Hinweis: Dein Werkzeug fragt die KI nie. Nutze frage_an_ki für sein Urteil stat
 2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} -> {"notiz": "Keine automatische Aktion definiert oder KI riet zum Warten.", "plan": []}
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 2 (11.12.2026 16:24)
+Vorher verstanden: Ich implementiere die Funktion `handle_restart`, um den Neustart von Render-Prozessen zu simulieren, und stelle sicher, dass `fehlschlag` die KI vor jeder Entscheidung um Rat fragt. Dabei muss ich aufpassen, dass die Simulation aussagekräftig genug ist, um echte Prozess-Steuerung abzubilden, ohne externe Bibliotheken zu nutzen.
+
+Ich habe die `handle_restart`-Funktion mit einer Stop/Start-Simulation befüllt und die `fehlschlag`-Logik so angepasst, dass sie immer erst die KI fragt, bevor sie handelt.
+
+```
+Test mit 2 Beispielen:
+1. {"aktion": "schrott_suchen", "meldung": "Du stöberst eine Weile herum, (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+tests.py: alle asserts bestanden.
+```
