@@ -311,3 +311,7 @@
 ## Version 78 – 11.12.2026
 - Meilenstein: M35: Store-Reaktive Entdecker-Chronik – Katalog und Info-Karten synchronisieren „Besucht“-Status und Notizen in Echtzeit via Store-Events.
 - Import von Events in infokarte.js hinzugefügt und Subscriptions auf die korrekten Event-Konstanten umgestellt; damit reagiert die Info-Karte nun sofort auf Besucht-/Notiz-Änderungen aus Katalog oder Hauptsteuerung. Den Fehler gleich repariert.
+
+## Version 79 – 12.12.2026
+- Meilenstein: M36: Sound-Vignette & Tiefen-Ambiente – Subtiles, räumliches Hintergrundrauschen und sanfte Audio-Bestätigung bei Sternbild-Fokus.
+- M36 in infokarte.js umgesetzt (gefiltertes Tiefen-Ambiente mit StereoPannerNode, räumlicher Fokus-Klanghinweis und Ambiente-Schalter unten rechts) sowie Store.emit/Events-Import, Payload-Auspacken und #katalogContainer-Wiederverwendung repariert und M36 in PLAN.md abgehakt.
