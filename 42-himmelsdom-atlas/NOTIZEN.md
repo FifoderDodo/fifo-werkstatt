@@ -1464,3 +1464,12 @@ Stern-Radial-Shader auf Exponent 45 geschärft und Point-Size auf 2.2–5.4px be
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 160 (11.12.2026 10:36)
+Vorher verstanden: Ich schärfe die Menü-Typografie ohne verwaschenen Textschatten und kalibriere die Sternen-Shader-Parameter nach, um pixelige Klumpen durch feine, kristallklare Lichtpunkte zu ersetzen; schiefgehen könnte ein Verschieben der HUD-Elemente oder zu dunkle Sterne.
+
+CSS-Typografie für HUD und Knöpfe kontrastreich geschärft sowie Sternen-Bloom und Kernkontrast per Shader-Parametern feiner abgestimmt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
