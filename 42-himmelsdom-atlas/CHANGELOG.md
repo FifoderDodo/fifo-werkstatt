@@ -267,3 +267,7 @@
 ## Version 67 – 11.12.2026
 - Meilenstein: Politur: Stern-Brillanz & Pinpoint-Schärfe – Point-Size (2.2–5.2px), geschärfter Kern (Exponent 45), feinerer Cluster-Halo und kristallklare HUD-Lesbarkeit.
 - Stern-Radial-Shader auf Exponent 45 geschärft und Point-Size auf 2.2–5.4px begrenzt; HUD-Glaskontrast und Lesbarkeit in index.html optimiert.
+
+## Version 68 – 11.12.2026
+- Meilenstein: Politur: Stern-Brillanz & UI-Schärfe – Exaktere Punktlicht-Parameter gegen Klumpenbildung, knackige Schriftkontraste ohne Weichzeichnungs-Schatten im HUD.
+- Punktlicht- und Halo-Parameter in index.html nachgeschärft sowie text-shadow-Schatten im HUD-CSS für knackige Textlesbarkeit entfernt.
