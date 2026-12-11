@@ -215,8 +215,8 @@ function waehleSternbild(sternbild) {
     const basis = linien.userData.basisOpazitaet || 0.42;
     linien.material.opacity = name === sternbild.name ? 0.95 : basis * 0.25;
   }
-  // Fortschritt im Store markieren
-  Store.dispatch(Events.KONSTELLATION_BESUCHT, sternbild.name);
+  // Fortschritt im Store markieren (Besucht-Event)
+  Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
   // Kamera-Fokus über Store-Event auslösen
   const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
