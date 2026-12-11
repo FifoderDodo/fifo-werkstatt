@@ -249,8 +249,8 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.38 : (idx % 3 === 0 ? 0.30 : 0.24);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.42);
+    const basisOpazitaet = idx < 12 ? 0.46 : (idx % 3 === 0 ? 0.38 : 0.31);
+    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.52);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
