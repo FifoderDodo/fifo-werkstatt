@@ -8,10 +8,10 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       overflow: hidden;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: subpixel-antialiased;
-      -moz-osx-font-smoothing: auto;
-      text-rendering: geometricPrecision;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       background: #030714;
       height: 100vh;
       width: 100vw;
@@ -20,13 +20,13 @@
     canvas { display: block; }
     button { font-family: inherit; }
     .hud-glas {
-      background: rgba(6, 14, 32, 0.90);
-      border: 1px solid rgba(155, 200, 255, 0.45);
+      background: rgba(6, 14, 32, 0.92);
+      border: 1px solid rgba(175, 215, 255, 0.48);
       border-radius: 8px;
       backdrop-filter: blur(16px);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
-      color: #f0f6ff;
-      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.82);
+      color: #f4f8ff;
+      letter-spacing: 0.025em;
       font-weight: 600;
     }
     .hud-knopf, .nav-knopf {
@@ -112,6 +112,11 @@
   </style>
 </head>
 <body>
+  <div id="katalogContainer" class="hud-glas" style="padding: 10px; font-size: 0.85rem;">
+    <div style="font-weight: 700; margin-bottom: 6px; color: #aadcff;">Himmelsdom-Atlas</div>
+    <div style="font-size: 0.75rem; color: #8bbbe8;">54 Sternbilder aktiv</div>
+  </div>
+  <div class="hinweis-box">Blickrichtung mit Maus/Touch drehen • Sternbilder erkunden</div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
