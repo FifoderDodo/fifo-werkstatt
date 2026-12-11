@@ -303,3 +303,7 @@
 ## Version 76 – 11.12.2026
 - Meilenstein: Politur: Code-Basis-Sanierung – Entfernung verbliebener Callback-Prop-Drilling-Muster in infokarte.js und katalogUI.js zugunsten direkter Store-Events.
 - Katalog und Info-Karte abonnieren nun Store-Events (`fokus:wechsel`, `tour:wechsel`); Prop-Drilling-Callbacks wurden entfernt.
+
+## Version 77 – 11.12.2026
+- Meilenstein: Politur: Sternbild „Der Himmlische Nusssammler“ (7 Sterne) als Entdecker-Meilenstein integriert und Katalog-UI-Typografie geschärft.
+- In `atmosphaere.js` Cluster-Halo-Weichheit und Kern-Kontrast für sanftere Lichtstreuung angepasst; in `katalogUI.js` Typografie (font-weight, letter-spacing, Zeilenhöhe) für Zähler und Einträge geschärft; in `katalogDaten.js` das Sternbild „Der Himmlische Nusssammler“ mit 7 Sternen-Verbindungen ergänzt.
