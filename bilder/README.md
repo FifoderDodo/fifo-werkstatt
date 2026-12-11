@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion Funkeln V3: Sternbild-Präzision
+2026-12-11
+
+![Orion Funkeln V3: Sternbild-Präzision](20261211-135915.svg)
+
 ### Orion Funkeln
 2026-12-11
 
