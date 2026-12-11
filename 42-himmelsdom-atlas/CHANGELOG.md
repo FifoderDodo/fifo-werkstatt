@@ -271,3 +271,7 @@
 ## Version 68 – 11.12.2026
 - Meilenstein: Politur: Stern-Brillanz & UI-Schärfe – Exaktere Punktlicht-Parameter gegen Klumpenbildung, knackige Schriftkontraste ohne Weichzeichnungs-Schatten im HUD.
 - Punktlicht- und Halo-Parameter in index.html nachgeschärft sowie text-shadow-Schatten im HUD-CSS für knackige Textlesbarkeit entfernt.
+
+## Version 69 – 11.12.2026
+- Meilenstein: Politur: Tour-Visuelles – Pulsierender Retikel-Ring am aktuellen Tour-Sternbild im 3D-Raum, Store-Event `tour:fokus` für saubere Entkopplung, tote Imports in index.html & himmel.js entfernt, doppelter Kamera-Reset in main.js bereinigt.
+- Politur-Meilenstein in PLAN.md eingefügt; sternenReise.js löst Store-Event für Tour-Fokus aus; himmel.js zeigt pulsierenden Retikel-Ring am aktuellen Tour-Sternbild; index.html: tote Imports entfernt; main.js: doppelte Kamera-Reset-Listener bereinigt.
