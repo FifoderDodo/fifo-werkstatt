@@ -1,6 +1,6 @@
 Am Ende kann man damit eine Render-Instanz überwachen und bei Inaktivität einen Neustart auslösen.
 - [x] Zeit-Überwachung für Herzschlag-Signale implementiert.
-- [ ] Prozess-Handling für Render-Instanzen (Start/Stop-Simulation).
+- [x] Prozess-Handling für Render-Instanzen (Start/Stop-Simulation).
 - [ ] KI-Entscheidungshilfe bei hartnäckigen Render-Fehlern integriert.
 - [ ] Status-Bericht-Generator für die Render-Pipeline erstellt.
 
