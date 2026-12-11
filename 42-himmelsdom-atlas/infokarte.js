@@ -11,6 +11,7 @@ let _notizTextarea = null, _tabsEl = null, _fortschrittText = null, _fortschritt
 let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _audioCtx = null;
 let _gelesen = new Map();
 let _audioAktiv = false;
+let _ambienteAktiv = false, _ambienteGain = null, _ambientePan = null, _ambienteQuellen = [];
 
 function ladeKapitelStatus() {
   try {
@@ -26,26 +27,110 @@ function speichereKapitelStatus() {
   } catch (e) { /* Speicherzugriff optional */ }
 }
 
+function berechneKlangPan(sternbild) {
+  const hash = (sternbild?.name || "Himmel").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  return ((hash % 15) - 7) / 10; // Bereich -0.7 bis +0.7
+}
+
+function sicherAudioCtx() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!_audioCtx) _audioCtx = new Ctx();
+  if (_audioCtx.state === "suspended") _audioCtx.resume();
+  return _audioCtx;
+}
+
+function starteTiefenAmbiente() {
+  if (!_audioAktiv || _ambienteAktiv) return;
+  try {
+    const ctx = sicherAudioCtx();
+    if (!ctx) return;
+    const jetzt = ctx.currentTime;
+    const bufLen = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+    const daten = buf.getChannelData(0);
+    let letzter = 0;
+    for (let i = 0; i < bufLen; i++) {
+      letzter = (letzter + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+      daten[i] = letzter * 2.5;
+    }
+    const rauschen = ctx.createBufferSource();
+    rauschen.buffer = buf;
+    rauschen.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(210, jetzt);
+
+    const drone = ctx.createOscillator();
+    drone.type = "sine";
+    drone.frequency.setValueAtTime(55, jetzt);
+    const droneGain = ctx.createGain();
+    droneGain.gain.setValueAtTime(0.18, jetzt);
+
+    _ambientePan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    _ambienteGain = ctx.createGain();
+    _ambienteGain.gain.setValueAtTime(0.0001, jetzt);
+    _ambienteGain.gain.exponentialRampToValueAtTime(0.026, jetzt + 1.2);
+
+    rauschen.connect(filter);
+    drone.connect(droneGain);
+    droneGain.connect(filter);
+    if (_ambientePan) {
+      filter.connect(_ambientePan);
+      _ambientePan.connect(_ambienteGain);
+    } else {
+      filter.connect(_ambienteGain);
+    }
+    _ambienteGain.connect(ctx.destination);
+    rauschen.start(jetzt);
+    drone.start(jetzt);
+    _ambienteQuellen = [rauschen, drone];
+    _ambienteAktiv = true;
+  } catch (e) { /* Audio optional */ }
+}
+
+function stoppeTiefenAmbiente() {
+  if (!_ambienteAktiv || !_audioCtx) return;
+  try {
+    const jetzt = _audioCtx.currentTime;
+    if (_ambienteGain) {
+      _ambienteGain.gain.setValueAtTime(Math.max(0.0001, _ambienteGain.gain.value), jetzt);
+      _ambienteGain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 0.25);
+    }
+    const quellen = _ambienteQuellen;
+    _ambienteQuellen = [];
+    _ambienteAktiv = false;
+    setTimeout(() => quellen.forEach((q) => { try { q.stop(); } catch (e) { /* ok */ } }), 280);
+  } catch (e) { _ambienteAktiv = false; }
+}
+
 function spieleKlanghinweis(sternbild, kapitelIdx) {
   if (!_audioAktiv) return;
   try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    if (!_audioCtx) _audioCtx = new Ctx();
-    if (_audioCtx.state === "suspended") _audioCtx.resume();
-    const jetzt = _audioCtx.currentTime;
+    const ctx = sicherAudioCtx();
+    if (!ctx) return;
+    starteTiefenAmbiente();
+    const jetzt = ctx.currentTime;
+    const panWert = berechneKlangPan(sternbild);
+    if (_ambientePan) _ambientePan.pan.setTargetAtTime(panWert, jetzt, 0.35);
     const hash = (sternbild?.name || "Himmel").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
     const basis = 261.63 * Math.pow(2, ((hash % 12) + kapitelIdx * 4) / 12);
+    const panNode = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (panNode) {
+      panNode.pan.setValueAtTime(panWert, jetzt);
+      panNode.connect(ctx.destination);
+    }
     [1, 1.5].forEach((faktor, idx) => {
-      const osc = _audioCtx.createOscillator();
-      const gain = _audioCtx.createGain();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = idx === 0 ? "sine" : "triangle";
       osc.frequency.setValueAtTime(basis * faktor, jetzt);
       gain.gain.setValueAtTime(0.0001, jetzt);
-      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.045 : 0.018, jetzt + 0.08);
+      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.042 : 0.016, jetzt + 0.08);
       gain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 0.75);
       osc.connect(gain);
-      gain.connect(_audioCtx.destination);
+      gain.connect(panNode || ctx.destination);
       osc.start(jetzt);
       osc.stop(jetzt + 0.8);
     });
@@ -167,13 +252,37 @@ export function initialisiereKarte() {
     e.stopPropagation();
     schliesseInfoKarte();
   });
-  _audioBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
+  const umschalteAudio = () => {
     _audioAktiv = !_audioAktiv;
     try { localStorage.setItem(STORAGE_AUDIO, _audioAktiv ? "1" : "0"); } catch (err) { /* optional */ }
     aktualisiereAudioKnopf();
-    if (_audioAktiv) spieleKlanghinweis(_aktuellesSternbild, _aktuellesKapitel);
+    if (globalAudioBtn) {
+      globalAudioBtn.textContent = _audioAktiv ? "🔊 Ambiente" : "🔇 Ambiente";
+      globalAudioBtn.style.borderColor = _audioAktiv ? "rgba(140,210,255,0.65)" : "";
+    }
+    if (_audioAktiv) {
+      starteTiefenAmbiente();
+      if (_aktuellesSternbild) spieleKlanghinweis(_aktuellesSternbild, _aktuellesKapitel);
+    } else {
+      stoppeTiefenAmbiente();
+    }
+  };
+
+  const globalAudioBtn = document.createElement("button");
+  globalAudioBtn.id = "himmelsdom-audio-btn";
+  globalAudioBtn.type = "button";
+  globalAudioBtn.className = "hud-glas hud-knopf";
+  globalAudioBtn.textContent = _audioAktiv ? "🔊 Ambiente" : "🔇 Ambiente";
+  Object.assign(globalAudioBtn.style, {
+    position: "fixed", bottom: "12px", right: "14px", zIndex: "900",
+    fontSize: "0.72rem", padding: "5px 10px"
   });
+  globalAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
+  document.body.appendChild(globalAudioBtn);
+
+  _audioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
+  window.addEventListener("pointerdown", () => { if (_audioAktiv) starteTiefenAmbiente(); }, { once: true });
+
   _tabsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".info-tab");
     if (!btn) return;
@@ -196,8 +305,9 @@ export function initialisiereKarte() {
   });
 
   // Zentrale Store-Anbindung für automatische Anzeige bei Auswahl
-  Store.subscribe("fokus:wechsel", (sb) => {
-    if (sb) zeigeInfoKarte(sb);
+  Store.subscribe("fokus:wechsel", (payload) => {
+    const sb = payload?.sternbild || payload;
+    if (sb && sb.name) zeigeInfoKarte(sb);
     else schliesseInfoKarte();
   });
 
