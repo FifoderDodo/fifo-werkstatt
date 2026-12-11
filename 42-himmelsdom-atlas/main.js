@@ -210,8 +210,6 @@ initialisiereKarte();
 
 function waehleSternbild(sternbild) {
   if (!sternbild) return;
-  zeigeInfoKarte(sternbild);
-  markiereKatalogEintrag(sternbild);
   highlightSternbilderIn3D([sternbild]);
   for (const [name, linien] of _linienProSternbild.entries()) {
     const basis = linien.userData.basisOpazitaet || 0.28;
@@ -235,8 +233,8 @@ Object.assign(katalogEl.style, {
 document.body.appendChild(katalogEl);
 
 // Store-Event-basierte Initialisierung
-initialisiereKatalog(STERNBILDER, (sb) => Store.emit("fokus:wechsel", { sternbild: sb }), katalogEl);
-initialisiereSternenReise(STERNBILDER, (sb) => Store.emit("tour:wechsel", { sternbild: sb }));
+initialisiereKatalog(STERNBILDER, katalogEl);
+initialisiereSternenReise(STERNBILDER);
 
 // Globale Steuerung für Ruhe-Modus
 window.addEventListener("keydown", (e) => {
