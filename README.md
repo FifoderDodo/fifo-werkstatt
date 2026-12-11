@@ -7,7 +7,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Render-Wächter](46-render-waechter/) | Werkzeug | in Arbeit, Teil 1 von etwa 6 |
+| [Render-Wächter](46-render-waechter/) | Werkzeug | in Arbeit, Teil 2 von etwa 6 |
 | [5: Ein interaktives 3D-Modell des Nachthimmels für den Browser](45-5-ein-interaktives-3d-modell-des-nachthi/) | 3D-Szene | fertig |
 | [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | fertig |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
