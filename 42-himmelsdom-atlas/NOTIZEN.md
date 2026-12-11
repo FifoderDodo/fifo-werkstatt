@@ -1675,3 +1675,12 @@ infokarte.js importiert jetzt Events aus stateMachine.js und nutzt Events.BESUCH
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Design wirkt funktional, aber technisch etwas spartanisch. Die Sternpunkte sind sehr klein und auf dunklem Hintergrund schwer differenzierbar. Der schwarze Rand am unteren Bildbereich wirkt störend. Die grafischen Elemente sind sehr stark an den Rändern zentriert, was den zentralen Raum leer wir Behebe genau das.
 ```
+
+## Teil 183 (11.12.2026 20:41)
+Vorher verstanden: Milestone M35 verlangt, dass Katalog und Info-Karte ihren „Besucht“-Status und Notizen in Echtzeit über Store-Events synchron halten. Der Katalog (katalogUI.js) hört derzeit nicht auf Store-Events, sondern nur die Info-Karte; beim Ändern von Notizen im Katalog oder Besucht-Status von außen bleibt die Katalog-UI veraltet.
+
+Store-Subscriptions in katalogUI.js für BESUCHT_AENDERUNG und NOTIZ_AENDERUNG ergänzt, Handler _aufBesuchtAenderung implementiert, damit die Liste bei externen Änderungen neu gezeichnet wird. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
