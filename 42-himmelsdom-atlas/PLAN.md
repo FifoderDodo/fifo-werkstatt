@@ -99,6 +99,7 @@ M37 (Kosmische Partikel-Dynamik) mit interaktivem Sternenstaub und Kamera-Turbul
 
 ## Meilensteine Version 81 (nächste Hauptversion)
 - [x] M38: Sternen-Klick & Organisches Linien-Wachstum – Direkte 3D-Auswahl von Sternbildern per Klick/Tap auf Sterne (Raycasting) sowie animiertes Herauswachsen der Verbindungslinien über ~0,85 s beim Fokussieren.
+- [x] Politur: Stern-Kern-Schärfe (uKernExponent 13,5) & Größenkontrast, klarere Sternbild-Linien (0,31–0,46), feineres Milchstraßen-Band & Himmelsringe sowie toten `.ruhe-modus`-CSS-Code in index.html entfernt.
 - [ ] M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
 - [ ] M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
 - [ ] M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
