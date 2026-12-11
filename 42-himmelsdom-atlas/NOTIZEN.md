@@ -1446,3 +1446,12 @@ Politur-Meilenstein vor M34 eingetragen und umgesetzt. Sternen-LOD-Min-Opazität
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 158 (11.12.2026 10:23)
+Vorher verstanden: Dieser Schritt führt eine Politur-Runde vor M34 durch, verfeinert die Stern-Schärfe im Radial-Shader (uKernExponent 28.0) für nadelscharfe Lichtpunkte und schärft die HUD-Typografie für optimale Lesbarkeit. Schiefgehen könnte, dass ein zu steiler Exponentialkern bei kleinen Sternpunkten zu leichtem Subpixel-Flimmern führt, weshalb die Punktgrößen-Grenzen genau abgestimmt werden.
+
+Politur-Meilenstein direkt vor M34 in PLAN.md eingetragen und als erledigt markiert. Sternen-Shader in atmosphaere.js für nadelscharfe Sterne ohne Pixelklumpen verfeinert, HUD-Typografie geglättet und Kassiopeia-Akzentuierung im Nordhimmel vorbereitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
