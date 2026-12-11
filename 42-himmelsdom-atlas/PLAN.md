@@ -58,6 +58,7 @@ HUD-Glasstil, Atlas-Button und Anweisungsboxen sauber im Layout positioniert sow
 - [x] Politur: Glas-HUD-Stil auf den Atlas-Button übertragen und einheitliche CSS-Klasse (.hud-knopf) für interaktive UI-Elemente definieren.
 - [x] Politur: Sternen-Präsenz & Shader-Brillanz schärfen (LOD-Min-Opazität 0.50, Bloom-Stärke 1.65) und Hinweis-Toast komprimieren für freien Blick auf die Sternbilder.
 - [x] Politur: Sternen-Klarheit & Rand-Glättung verfeinern (LOD minOpazitaet 0.48, Bloom-Schwelle 0.44), Sternenlicht-Glanz schärfen und HUD-Glas-Reflexionen anpassen.
+- [x] Politur: Stern-Schärfe & Radial-Shader-Glättung (uKernExponent 28, crispere Lichtpunkte, geschärfte HUD-Typografie), Kassiopeia-Akzentuierung und Säuberung redundanter Shader-Uniforms.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
