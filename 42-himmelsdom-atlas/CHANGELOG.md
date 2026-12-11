@@ -263,3 +263,7 @@
 ## Version 66 – 11.12.2026
 - Meilenstein: Politur: Stern-Schärfe & Radial-Shader-Glättung (uKernExponent 28, crispere Lichtpunkte, geschärfte HUD-Typografie), Kassiopeia-Akzentuierung und Säuberung redundanter Shader-Uniforms.
 - Politur-Meilenstein direkt vor M34 in PLAN.md eingetragen und als erledigt markiert. Sternen-Shader in atmosphaere.js für nadelscharfe Sterne ohne Pixelklumpen verfeinert, HUD-Typografie geglättet und Kassiopeia-Akzentuierung im Nordhimmel vorbereitet.
+
+## Version 67 – 11.12.2026
+- Meilenstein: Politur: Stern-Brillanz & Pinpoint-Schärfe – Point-Size (2.2–5.2px), geschärfter Kern (Exponent 45), feinerer Cluster-Halo und kristallklare HUD-Lesbarkeit.
+- Stern-Radial-Shader auf Exponent 45 geschärft und Point-Size auf 2.2–5.4px begrenzt; HUD-Glaskontrast und Lesbarkeit in index.html optimiert.
