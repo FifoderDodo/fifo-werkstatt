@@ -1666,3 +1666,12 @@ Habe in `katalogUI.js` und `infokarte.js` die Synchronisation über `Store.emit`
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler 3D-Himmelsdom-Atlas, der jedoch keine astronomischen Inhalte oder Sterne anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz. Es sind keinerlei Sterne oder astronomische Objekte erkennbar, was den Kernzweck der Anwendung verfehlt. Die Benutzeroberfläche besteht nur aus zwei kleinen Infoboxen, während der gesamte zentrale Bereich, der für den Atlas bestimmt sein sollte,  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 182 (11.12.2026 20:34)
+Vorher verstanden: Die Info-Karte (infokarte.js) nutzt String-Literale für Store-Events ("besucht:änderung", "notiz:änderung"), während katalogUI.js die Events-Konstanten aus stateMachine.js verwendet. Das bricht die Echtzeit-Synchronisation von Besucht-Status und Notizen zwischen Katalog und Info-Karte. Ich muss infokarte.js auf die gleichen Events-Konstanten umstellen.
+
+infokarte.js importiert jetzt Events aus stateMachine.js und nutzt Events.BESUCHT_AENDERUNG / Events.NOTIZ_AENDERUNG statt String-Literale. Auch FOKUS_WECHSEL und TOUR_WECHSEL wurden vereinheitlicht. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Design wirkt funktional, aber technisch etwas spartanisch. Die Sternpunkte sind sehr klein und auf dunklem Hintergrund schwer differenzierbar. Der schwarze Rand am unteren Bildbereich wirkt störend. Die grafischen Elemente sind sehr stark an den Rändern zentriert, was den zentralen Raum leer wir Behebe genau das.
+```
