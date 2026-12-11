@@ -1410,3 +1410,12 @@ Polier-Meilenstein in PLAN.md vor M34 eingefügt; index.html: CSS bereinigt (.hu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 154 (11.12.2026 09:15)
+Vorher verstanden: In diesem Schritt vereinheitlichen wir den HUD-Glasstil in index.html, rücken den Atlas-Button sowie die Hinweisbox harmonisch ins Layout und gestalten den Katalog-Container responsive. Ein Risiko wäre eine Überlappung bei sehr kleinen Bildschirmen, was wir durch `max-width` und adaptive Positionierung verhindern.
+
+Die CSS-Stile für Glas-Overlays, Navigationsbuttons und Hinweise wurden im Layout feinjustiert sowie ungenutzte Regeln bereinigt. Der Meilenstein wurde in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
