@@ -113,12 +113,5 @@
 </head>
 <body>
   <script type="module" src="./main.js"></script>
-  <script type="module">
-    import { konfiguriereBloomUniforms, konfiguriereSternLOD, justiereClusterHalo } from "./atmosphaere.js";
-    // Sanftere, nadelfeine Sternpunkte ohne verwaschene Klumpen
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.66, leuchtStaerke: 0.80 });
-    konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.58 });
-    justiereClusterHalo({ weichheit: 0.32, kernKontrast: 1.80 });
-  </script>
 </body>
 </html>
