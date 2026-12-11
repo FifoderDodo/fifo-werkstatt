@@ -1707,3 +1707,14 @@ In infokarte.js Events importieren und die zwei Store.subscribe-Aufrufe auf Even
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der jedoch keine Sterne, Planeten oder astronomische Inhalte anzeigt, sondern lediglich eine leere, schwarze Fläche mit einer UI). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett unsichtbar oder nicht geladen. Das Bild besteht fast nur aus leerem, schwarzem Raum. Trotz der funktionierenden UI-Elemente ist der Kernnutzen der App nicht vorhanden. Es ist ein totaler Ausfall der Visualisierung. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternenfeld(szene, anzahl);\n  gibSternPositionen();\n  setzeSternbilderDat'), main.js (ALT-Text nicht genau einmal gefunden: "import { buehne, steuerung, los } from './buehne.js';\nimport { erzeugeSternenfel").)
 ```
+
+## Teil 186 (11.12.2026 21:45)
+Vorher verstanden: Code-Review der Events in infokarte.js für M35 – Prüfen, ob „Besucht“-Status und Notizen zwischen Katalog und Info-Karte über Store-Events sauber synchronisiert sind, und Inkonsistenzen (String-Literals vs. Events-Konstanten) beheben.
+
+infokarte.js nutzt String-Literals ("besucht:änderung", "notiz:änderung") statt der Events-Konstanten aus stateMachine.js; zusätzlich fehlt in der Info-Karte ein sichtbares „Besucht“-Badge. Beides wird korrigiert für echte Echtzeit-Synchronisation. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected reserved word
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'export function waehleSternbild(sternbild) {\n const { basisZentrum } = berechneS').)
+Deine Reparatur ließ sich nicht anwenden.
+```
