@@ -9,7 +9,9 @@ import {
   gibSternPositionen,
   highlightSternbilderIn3D,
   aktualisiereHimmelHighlight,
-  rotiereHimmel
+  rotiereHimmel,
+  erzeugeSternenstaub,
+  aktualisiereSternenstaub
 } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -32,15 +34,16 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
+erzeugeSternenstaub(szene, 360);
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.42, leuchtStaerke: 1.68 });
-justiereClusterHalo({ weichheit: 0.40, kernKontrast: 2.10 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 2.05 });
+justiereClusterHalo({ weichheit: 0.45, kernKontrast: 1.95 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
@@ -183,8 +186,8 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.36 : (idx % 3 === 0 ? 0.26 : 0.20);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xc8dcff), 0.32);
+    const basisOpazitaet = idx < 12 ? 0.54 : (idx % 3 === 0 ? 0.44 : 0.36);
+    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.42);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
@@ -324,6 +327,7 @@ los(() => {
   aktualisiereKameraAnimation();
   aktualisiereAtmosphaere();
   aktualisiereHimmelHighlight();
+  aktualisiereSternenstaub(kamera);
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
 });
