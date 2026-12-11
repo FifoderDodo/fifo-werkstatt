@@ -1374,3 +1374,12 @@ Himmelsringe in `himmelsKompass.js` auf Radius 66.4–67.2 um die Sternbild-Scha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 150 (11.12.2026 08:08)
+Vorher verstanden: Ich baue eine zentrale State-Maschine (store.js) als einzige Quelle der Wahrheit für Fokus, Tour, Vergleich, Ruhe-Modus und Zeit, damit Module über Events entkoppelt kommunizieren statt über verstreute Callbacks und Globals. Dabei füge ich zuerst einen Politur-Meilenstein in PLAN.md vor M34 ein.
+
+Politur-Meilenstein in PLAN.md eingefügt und store.js mit State, Subscriptions, Events für alle fünf Modi erstellt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
