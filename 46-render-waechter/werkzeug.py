@@ -13,34 +13,31 @@ def pruefe_timeout(jetzt, letzter, schwelle):
 
 def handle_restart(instanz_id):
     """Simuliert den Neustart einer Render-Instanz."""
-    print("kommt noch: handle_restart")
-    return f"Instanz {instanz_id} wird neu gestartet..."
+    # Simulation: Prozess stoppen, Ressourcen frei, Prozess starten
+    return f"Render-Prozess {instanz_id} wurde gestoppt und erfolgreich neu gestartet."
 
 def fehlschlag(daten):
     """Zentrale Fehlerbehandlung für den Render-Wächter."""
-    aktion = daten.get("aktion", "unbekannt")
-    meldung = daten.get("meldung", "")
+    meldung = daten.get("meldung", "Kein Fehlertext vorhanden.")
     
-    # Wenn ein Timeout gemeldet wird, fragen wir die KI nach dem Vorgehen
-    if "timeout" in meldung.lower():
-        if "ki_antwort" not in daten:
-            return {
-                "frage_an_ki": f"Die Render-Aktion '{aktion}' meldet einen Timeout: {meldung}. "
-                               "Soll ich 'neustarten' oder 'warten'?"
-            }
-        
-        rat = daten["ki_antwort"]
-        entscheidungen = ki_lesen(rat, ["neustarten", "warten"])
-        
-        if entscheidungen and entscheidungen[0][0] == "neustarten":
-            # Platzhalter für echten Neustart-Trigger
-            handle_restart("Render_Node_01")
-            return {
-                "notiz": "KI rät zum Neustart. " + entscheidungen[0][1],
-                "plan": [{"aktion": "am_projekt_arbeiten", "text": "Render-Wächter optimieren"}]
-            }
+    # Erste Runde: KI fragen, egal welcher Fehler
+    if "ki_antwort" not in daten:
+        return {
+            "frage_an_ki": f"Render-Problem gemeldet: '{meldung}'. Soll ich die Instanz 'neustarten' oder lieber 'warten'?"
+        }
+    
+    # Zweite Runde: Mit KI-Antwort entscheiden
+    rat = daten["ki_antwort"]
+    entscheidungen = ki_lesen(rat, ["neustarten", "warten"])
+    
+    if entscheidungen and entscheidungen[0][0] == "neustarten":
+        status = handle_restart("Render_Node_01")
+        return {
+            "notiz": f"KI-Rat befolgt ({entscheidungen[0][1]}). Status: {status}",
+            "plan": [{"aktion": "am_projekt_arbeiten", "text": "Pipeline nach Neustart prüfen"}]
+        }
         
     return {
-        "notiz": "Keine automatische Aktion definiert oder KI riet zum Warten.",
+        "notiz": "Entscheidung: Warten oder kein klarer Rat der KI.",
         "plan": []
     }
