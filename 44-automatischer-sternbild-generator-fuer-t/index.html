@@ -1,6 +1,7 @@
 <!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050515}canvas{display:block}</style><body><script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
+import { erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
+import { loadSternbild } from "./stateMachine.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
 // Kamera vor steuerung() positionieren, damit Abstand und Winkel übernommen werden
