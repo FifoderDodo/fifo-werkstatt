@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild-Euphorie im Frostpark
+2026-12-11
+
+![Sternbild-Euphorie im Frostpark](20261211-100513.svg)
+
 ### Frostige Geminiden-Nacht
 2026-12-11
 
