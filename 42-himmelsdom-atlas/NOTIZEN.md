@@ -1557,3 +1557,12 @@ Importpfad von store.js auf stateMachine.js korrigiert und Kamera-Setup auf Dist
 Uncaught ReferenceError: _retikelAktiv is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'let _weltZentrum = new THREE.Vector3(0, 0, 0);\nlet _fokusZiel = null;').)
 ```
+
+## Teil 170 (11.12.2026 14:37)
+Vorher verstanden: Store-Import korrigieren, den `_retikelAktiv`-Referenzfehler in `sternenReise.js` beheben und visuelle Parameter in `main.js` sowie CSS in `index.html` für schärfere Sterne und bessere Lesbarkeit polieren.
+
+`PLAN.md` um Politur-Punkt ergänzt, Store-Pfade in `main.js` korrigiert, `sternenReise.js` neu angelegt (Fehlerbehebung) und Shader-Parameter nachjustiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
