@@ -221,6 +221,11 @@ function waehleSternbild(sternbild) {
   const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
   starteKameraAnimation(weltZentrum, kameraEnde);
+
+  // Spezielle Lichtstreuung für Entdecker-Meilenstein „Der Himmlische Nusssammler“
+  if (sternbild.name === "Der Himmlische Nusssammler" && typeof justiereSternbildLichtstreuung === "function") {
+    justiereSternbildLichtstreuung(sternbild.name);
+  }
 }
 
 const katalogEl = document.createElement("div");
