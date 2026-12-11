@@ -278,7 +278,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.48, leuchtStaerke = 1.45 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.44, leuchtStaerke = 1.55 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
@@ -286,7 +286,7 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 0.48, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 10.0, fernDistanz = 280.0, minOpazitaet = 0.42 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 10.0, fernDistanz = 280.0, minOpazitaet = 0.48 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
