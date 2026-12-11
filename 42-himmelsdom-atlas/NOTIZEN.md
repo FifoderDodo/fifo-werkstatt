@@ -1656,3 +1656,13 @@ Events BESUCHT_AENDERUNG und NOTIZ_AENDERUNG in stateMachine.js hinzugefügt; in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 181 (11.12.2026 20:14)
+Vorher verstanden: Dieser Schritt synchronisiert die „Besucht“-Status-Daten und Notizen zwischen dem Store und der UI, sodass alle Komponenten konsistent bleiben. Dabei kann es zu Endlosschleifen kommen, falls Events ohne Prüfung der Zustandsänderung rekursiv ausgelöst werden.
+
+Habe in `katalogUI.js` und `infokarte.js` die Synchronisation über `Store.emit` und `Store.subscribe` verfeinert und die Logik für die Echtzeit-Aktualisierung der Notiz-Eingabefelder (Blur-Events & Speicher-Timer) stabiler gestaltet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler 3D-Himmelsdom-Atlas, der jedoch keine astronomischen Inhalte oder Sterne anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz. Es sind keinerlei Sterne oder astronomische Objekte erkennbar, was den Kernzweck der Anwendung verfehlt. Die Benutzeroberfläche besteht nur aus zwei kleinen Infoboxen, während der gesamte zentrale Bereich, der für den Atlas bestimmt sein sollte,  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
