@@ -1401,3 +1401,12 @@ Store-Import hinzugefügt, Kamera-Animationssystem mit Easing implementiert, Sto
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 153 (11.12.2026 08:52)
+Vorher verstanden: Einen Politur-Meilenstein vor M34 in PLAN.md einfügen und daran arbeiten: HUD-Glasstil vereinheitlichen, Atlas-Button/Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen – sichtbar an aufgeräumterem Overlay.
+
+Polier-Meilenstein in PLAN.md vor M34 eingefügt; index.html: CSS bereinigt (.hud-glas, .nav-knopf vereinheitlicht, ungenutzte Selektoren entfernt), Katalog-Container responsive gemacht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
