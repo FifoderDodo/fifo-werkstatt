@@ -1647,3 +1647,12 @@ Neue Store-Events „besucht:änderung“ und „notiz:änderung“ in stateMach
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 180 (11.12.2026 19:26)
+Vorher verstanden: M35 erfordert, dass die Store-Events für "besucht:änderung" und "notiz:änderung" in stateMachine.js definiert werden und sowohl katalogUI.js als auch infokarte.js diese Events abonnieren, um Besucht-Status und Notizen in Echtzeit zu synchronisieren. Aktuell fehlen die Event-Konstanten im Store, und infokarte.js hört nicht auf diese Events.
+
+Events BESUCHT_AENDERUNG und NOTIZ_AENDERUNG in stateMachine.js hinzugefügt; infokarte.js abonniert nun beide Events und aktualisiert Notiz-Feld sowie Fortschritt reaktiv; katalogUI.js nutzt bereits die korrekten Event-Namen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
