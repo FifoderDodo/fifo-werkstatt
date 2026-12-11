@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Pfützen-Jazz im Gussregen](2026-12-11T17-03-10.mid) ([Noten](2026-12-11T17-03-10.json)) | 2026-12-11 | 19 s | 126 bpm | klavier, bass, floete, trommel, glocken |
 | [Stadtregen und Kakerlakenmorgen](2026-12-11T16-47-33.mid) ([Noten](2026-12-11T16-47-33.json)) | 2026-12-11 | 26 s | 112 bpm | klavier, bass, trommel, glocken |
 | [Stadtregen und Kakerlakenmorgen](2026-12-11T16-39-09.mid) ([Noten](2026-12-11T16-39-09.json)) | 2026-12-11 | 32 s | 120 bpm | klavier, bass, glocken, trommel, geige |
 | [Kakerlaken-Morgentanz](2026-12-11T14-24-09.mid) ([Noten](2026-12-11T14-24-09.json)) | 2026-12-11 | 40 s | 96 bpm | marimba, glocken, bass, trommel |
