@@ -1383,3 +1383,12 @@ Politur-Meilenstein in PLAN.md eingefügt und store.js mit State, Subscriptions,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 151 (11.12.2026 08:18)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M34 in PLAN.md ein, der die Kamera-Fokus-Logik auf Store-Events umstellt, doppelte Animations-Callbacks konsolidiert und tote Imports entfernt – sichtbar an saubereren Übergängen und weniger Code-Duplikaten. Danach arbeite ich daran, indem ich main.js und index.html auf Store-Events umstelle und alte Fokus-Variablen entferne.
+
+Politur-Meilenstein in PLAN.md eingefügt; main.js nutzt jetzt Store für Fokus/Tour/Vergleich/Ruhe/Zeit statt lokaler State-Variablen; index.html von Inline-Logik befreit (Camera-Animation via Store-Events).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
