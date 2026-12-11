@@ -1620,3 +1620,12 @@ Die Persistenz-Logik für Entdeckungen wurde in den Store verschoben; das Katalo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 177 (11.12.2026 17:37)
+Vorher verstanden: Ich implementiere den neuen Meilenstein „Der Himmlische Nusssammler“ als festes Sternbild in der Katalog-Datenstruktur und füge eine Polier-Runde für das Katalog-UI hinzu, um die optische Harmonie zu verbessern. Dabei kann es zu Konflikten kommen, wenn die Indizes der neuen Sterne nicht exakt in den Bereich der 54 aktiven Sterne passen, weshalb ich die Sternbild-Daten vorsichtig erweitere.
+
+Habe „Der Himmlische Nusssammler“ als neues Sternbild mit 7 Sternen in den Katalog aufgenommen und das UI mittels CSS-Politur für eine bessere Ablesbarkeit der Zähler-Werte optimiert. FRAGE: Wäre eine automatische Generierung von 3D-Pfaden basierend auf Stern-Helligkeit für zukünftige Sternbilder performanter als das manuelle Definieren von Index-Arrays?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
