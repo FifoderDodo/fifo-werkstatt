@@ -1,4 +1,5 @@
 // Modul für interaktive Info-Karten: 3 Kapitel, Fortschritt, Notizen & Audio-Flüstern (M23)
+import { Store } from "./stateMachine.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
@@ -192,6 +193,16 @@ export function initialisiereKarte() {
   });
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") schliesseInfoKarte();
+  });
+
+  // Zentrale Store-Anbindung für automatische Anzeige bei Auswahl
+  Store.subscribe("fokus:wechsel", (sb) => {
+    if (sb) zeigeInfoKarte(sb);
+    else schliesseInfoKarte();
+  });
+
+  Store.subscribe("tour:wechsel", (data) => {
+    if (data?.sternbild) zeigeInfoKarte(data.sternbild);
   });
 }
 
