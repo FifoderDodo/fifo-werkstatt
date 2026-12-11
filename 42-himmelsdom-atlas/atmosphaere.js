@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 9.5 },
+  uKernExponent: { value: 13.5 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
   uLodMinOpazitaet: { value: 0.62 },
@@ -75,7 +75,7 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         float basisGroesse = 760.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(0.95, 1.45, nahSkala) * (0.95 + 0.4 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 4.8, 13.5);
+        gl_PointSize = clamp(sterngroesse, 3.6, 13.5);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -93,7 +93,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, 0.10, d);
         float kern = exp(-d * d * uKernExponent);
-        float halo = exp(-d * d * 4.2) * 0.44;
+        float halo = exp(-d * d * 3.8) * 0.48;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
         vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.25, 1.0) * 0.65);
         float staerke = (kern * 1.85 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
@@ -162,7 +162,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.095 * clusterIntensitaet);
+      clusterStaerke.push(0.135 * clusterIntensitaet);
     }
   });
 
@@ -227,7 +227,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   zielGruppe.add(_clusterLeuchten);
 
   // Feines Milchstraßen-Staubband für räumliche Kuppel-Tiefe (weiche Nebelpuffs ohne Pixelrauschen)
-  const staubAnzahl = 220;
+  const staubAnzahl = 320;
   const staubPos = new Float32Array(staubAnzahl * 3);
   const staubCol = new Float32Array(staubAnzahl * 3);
   for (let i = 0; i < staubAnzahl; i++) {
@@ -261,7 +261,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
         float weich = exp(-d * d * 3.5) * (1.0 - d);
-        gl_FragColor = vec4(vFarbe, weich * 0.16);
+        gl_FragColor = vec4(vFarbe, weich * 0.22);
       }
     `,
     transparent: true,
