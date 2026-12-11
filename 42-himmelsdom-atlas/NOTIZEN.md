@@ -1763,3 +1763,16 @@ Neue Datei klanglandschaft.js mit AudioContext-Lazy-Start, rosa Rauschen via Aud
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 192 (11.12.2026 23:51)
+Vorher verstanden: Implementiere M36 (Sound-Vignette & Tiefen-Ambiente) mit subtiler räumlicher Hintergrundatmosphäre (rosa/braunes Rauschen) und sanften Audio-Bestätigungen beim Fokussieren von Sternbildern, gekoppelt an die Store-Events (fokus:wechsel, tour:wechsel). AudioContext erst nach User-Geste starten, Lautstärke niedrig, keine Störung der 3D-Performance.
+
+Neue Datei klanglandschaft.js erstellt mit AudioContext-Lazy-Init, Pink-Noise über AudioWorklet (Fallback ScriptProcessor), Vignette-Töne bei Sternbild-Fokus via Store-Events; main.js um Audio-Initialisierung und -Integration erweitert; PLAN.md M36 abgehakt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// main.js – Einstiegspunkt für Himmelsdom-Atlas\nimport { buehne, steuerung } fr'), main.js (ALT-Text nicht genau einmal gefunden: ''), PLAN.md (ALT-Text nicht genau einmal gefunden: ''), PLAN.md (ALT-Text nicht genau einmal gefunden: '').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// main.js – Einstiegspunkt für Himmelsdom-Atlas\nimport { buehne, steuerung } fr').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { buehne, steuerung } fr').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// main.js – Einstiegspunkt für Himmelsdom-Atlas\nimport { buehne, steuerung } fr').)
+```
