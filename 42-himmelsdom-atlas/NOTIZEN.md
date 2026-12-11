@@ -1500,3 +1500,12 @@ Die Sternen-Partikelgröße wurde auf 3.2px geglättet und die doppelten Shader-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 164 (11.12.2026 12:21)
+Vorher verstanden: Vor Meilenstein M34 fügen wir einen Politur-Schritt ein, der die visuelle Sternen-Klarheit verbessert (keine pixeligen Klumpen, sondern seidig weich abfallende Lichtpunkte mit sanftem radialem Verlauf via Fragment-Shader-Gauß/Smoothstep), den UI-Schriftkontrast und die Typografie schärft sowie redundante Imports bereinigt. Es muss darauf geachtet werden, dass die Shader-Uniforms und Textdarstellun
+
+Stern-Shader mit geschmeidigem Kern-Halo-Abfall und sauberer Mindestgröße versehen, UI-Typografie mit scharfem System-Font und optimiertem Antialiasing verfeinert, PLAN.md aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
