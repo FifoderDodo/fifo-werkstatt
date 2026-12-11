@@ -1684,3 +1684,16 @@ Store-Subscriptions in katalogUI.js für BESUCHT_AENDERUNG und NOTIZ_AENDERUNG e
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 184 (11.12.2026 20:48)
+Vorher verstanden: Dieser Schritt soll die Info-Karte (infokarte.js) reaktiv auf Store-Events für BESUCHT_AENDERUNG und NOTIZ_AENDERUNG abonnieren, damit Besuchs-Status und Notizen in Echtzeit mit dem Katalog synchron bleiben. Dabei kann schiefgehen, dass die Imports fehlen oder die Handler nicht korrekt an die vorhandenen UI-Elemente binden.
+
+In infokarte.js Store und Events importiert, Subscriptions für BESUCHT_AENDERUNG und NOTIZ_AENDERUNG in initialisiereKarte() hinzugefügt, Handler _aufBesuchtAenderung und _aufNotizAenderung implementieren die UI-Aktualisierung der besuchten Markierung und des Notiz-Feldes. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: '// infokarte.js – Info-Karte mit Kapiteln, Audio-Hinweisen, Fortschritt\nimport {'), infokarte.js (ALT-Text nicht genau einmal gefunden: 'export function initialisiereKarte() {\n  _containerEl = document.createElement("'), infokarte.js (ALT-Text nicht genau einmal gefunden: 'export function schliesseInfoKarte() {\n  if (_containerEl) _containerEl.style.di'), infokarte.js (ALT-Text nicht genau einmal gefunden: 'export function zeigeInfoKarte(sternbild) {\n  if (!sternbild) return;\n  _sternbi').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
