@@ -2,6 +2,8 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040a1c);
+renderer.domElement.style.position = "fixed";
+renderer.domElement.style.inset = "0";
 import {
   erzeugeSternenfeld,
   setzeSternMeshRef,
@@ -11,7 +13,9 @@ import {
   aktualisiereHimmelHighlight,
   rotiereHimmel,
   erzeugeSternenstaub,
-  aktualisiereSternenstaub
+  aktualisiereSternenstaub,
+  erzeugeSternschnuppen,
+  aktualisiereSternschnuppen
 } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -39,6 +43,7 @@ konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
 erzeugeSternenstaub(szene, 360);
+const sternSchnuppen = erzeugeSternschnuppen(szene);
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
@@ -249,7 +254,7 @@ function erzeugeSternbildLinien(sternbilder, positionen) {
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.46 : (idx % 3 === 0 ? 0.38 : 0.31);
+    const basisOpazitaet = idx < 12 ? 0.35 : (idx % 3 === 0 ? 0.28 : 0.22);
     const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.52);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
@@ -397,6 +402,9 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 let himmelWinkel = 0;
 let _letzteFrameZeit = performance.now() / 1000;
 los(() => {
+  if (renderer.domElement.clientWidth !== window.innerWidth || renderer.domElement.clientHeight !== window.innerHeight) {
+    window.dispatchEvent(new Event("resize"));
+  }
   const jetzt = performance.now() / 1000;
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
@@ -411,6 +419,7 @@ los(() => {
   aktualisiereAtmosphaere();
   aktualisiereHimmelHighlight();
   aktualisiereSternenstaub(kamera);
+  aktualisiereSternschnuppen(sternSchnuppen, dt);
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
 });
