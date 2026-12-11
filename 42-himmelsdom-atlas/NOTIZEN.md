@@ -1602,3 +1602,12 @@ Callback-Muster in `sternenReise.js`, `katalogUI.js` und `infokarte.js` entfernt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 175 (11.12.2026 17:21)
+Vorher verstanden: Dieser Schritt entkoppelt die Info-Karte und den Katalog von Callback-Mustern, indem er sie direkt an den zentralen Store anbindet; schiefgehen könnte eine Inkonsistenz mit den Event-Payloads zwischen manueller Wahl und Tour-Modus.
+
+Katalog und Info-Karte abonnieren nun Store-Events (`fokus:wechsel`, `tour:wechsel`); Prop-Drilling-Callbacks wurden entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
