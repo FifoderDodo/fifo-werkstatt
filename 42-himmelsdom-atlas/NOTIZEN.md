@@ -1518,3 +1518,14 @@ UI-Font-Rendering auf `antialiased` umgestellt, Glaseffekt-Kontraste in CSS nach
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 166 (11.12.2026 13:00)
+Weitergebastelt. (Versuch verworfen)
+
+```
+e, fast leere Fläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptproblem ist das völlige Fehlen des eigentlichen Inhalts; es sind keine Sterne oder Himmelskörper zu sehen. Die Anzeige wirkt wie ein schwarzes Loch oder ein Ladefehler. Es gibt keine visuelle Information, die den Zweck der Anwendung erfüllt. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'steuerung(kamera, renderer, ziel = new THREE.Vector3(0, 0.5, 0); setzen(); drehe'), main.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55); aktualisiereKamera').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
