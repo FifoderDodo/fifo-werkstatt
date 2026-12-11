@@ -1776,3 +1776,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// main.js – Einstiegspunkt für Himmelsdom-Atlas\nimport { buehne, steuerung } fr').)
 ```
+
+## Teil 193 (12.12.2026 00:01, von Fifos KI)
+Vorher verstanden: Ich implementiere M36 (Sound-Vignette & Tiefen-Ambiente) mit einem räumlichen Web-Audio-Hintergrundrauschen und einer Stereo-Audio-Bestätigung beim Sternbild-Fokus und behebe dabei den fehlenden Store.emit-Aufruf in katalogUI.js, den fehlenden Events-Import in main.js sowie die doppelte #katalogContainer-Box; schiefgehen kann dabei ein nicht initialisierter AudioContext vor Nutzerinteraktion oder 
+
+M36 in infokarte.js umgesetzt (gefiltertes Tiefen-Ambiente mit StereoPannerNode, räumlicher Fokus-Klanghinweis und Ambiente-Schalter unten rechts) sowie Store.emit/Events-Import, Payload-Auspacken und #katalogContainer-Wiederverwendung repariert und M36 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
