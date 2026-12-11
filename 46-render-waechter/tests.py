@@ -1,4 +1,4 @@
-from werkzeug import pruefe_timeout, ki_lesen, handle_restart
+from werkzeug import pruefe_timeout, ki_lesen, handle_restart, fehlschlag
 
 # Test der Prozess-Simulation
 assert "gestoppt" in handle_restart("Node_01")
@@ -13,5 +13,27 @@ beispiel_rat = "Ich würde neustarten, weil der Prozess hängt. Warten bringt hi
 ergebnis = ki_lesen(beispiel_rat, ["neustarten", "warten"])
 assert ergebnis[0][0] == "neustarten"
 assert "weil der Prozess hängt" in ergebnis[0][1]
+
+# Test fehlschlag: 1. Runde -> KI-Frage
+daten1 = {"aktion": "render_frame", "meldung": "GPU memory full"}
+antwort1 = fehlschlag(daten1)
+assert "frage_an_ki" in antwort1
+assert "render_frame" in antwort1["frage_an_ki"]
+assert "GPU memory full" in antwort1["frage_an_ki"]
+
+# Test fehlschlag: 2. Runde mit 'neustarten' -> Restart + Plan
+daten2 = {"aktion": "render_frame", "meldung": "GPU memory full", "ki_antwort": "Lieber neustarten, der Speicher ist voll."}
+antwort2 = fehlschlag(daten2)
+assert "notiz" in antwort2
+assert "plan" in antwort2
+assert len(antwort2["plan"]) == 1
+assert antwort2["plan"][0]["aktion"] == "am_projekt_arbeiten"
+assert "neu gestartet" in antwort2["notiz"]
+
+# Test fehlschlag: 2. Runde mit 'warten' -> Warten, leerer Plan
+daten3 = {"aktion": "render_frame", "meldung": "Short timeout", "ki_antwort": "Einfach warten, das regelt sich."}
+antwort3 = fehlschlag(daten3)
+assert "Warten" in antwort3["notiz"]
+assert antwort3["plan"] == []
 
 print("tests ok")
