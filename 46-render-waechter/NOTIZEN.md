@@ -36,3 +36,15 @@ Test mit 2 Beispielen:
 2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 4 (11.12.2026 19:09)
+Vorher verstanden: Implementiere einen Status-Bericht-Generator für die Render-Pipeline und ersetze die KI-Abhängigkeit in fehlschlag durch einen deterministischen Fallback (bei leerer ki_antwort: Timeout-Prüfung oder Fehler-Schlüsselwörter entscheiden über Neustart), damit das Tool autark läuft.
+
+Neue Funktion generiere_status_bericht hinzugefügt, fehlschlag um Fallback-Logik erweitert (Prüfung auf Timeout-Schwelle und kritische Schlüsselwörter), Tests für beide ergänzt, PLAN.md Punkt 4 abgehakt.
+
+```
+Test mit 2 Beispielen:
+1. {"aktion": "schrott_suchen", "meldung": "Du stöberst eine Weile herum, (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+tests.py: alle asserts bestanden.
+```
