@@ -56,6 +56,7 @@ HUD-Glasstil, Atlas-Button und Anweisungsboxen sauber im Layout positioniert sow
 - [x] Politur: Tote Event-Listener in main.js (doppelter Kamera-Reset, Keydown) konsolidiert, Shader-Uniforms gebündelt (Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42), Kompass 8px weiter vom Rand, Katalog 180px Breite für freieren Himmelsblick.
 - [x] Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
 - [x] Politur: Glas-HUD-Stil auf den Atlas-Button übertragen und einheitliche CSS-Klasse (.hud-knopf) für interaktive UI-Elemente definieren.
+- [x] Politur: Sternen-Präsenz & Shader-Brillanz schärfen (LOD-Min-Opazität 0.50, Bloom-Stärke 1.65) und Hinweis-Toast komprimieren für freien Blick auf die Sternbilder.
 - [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
