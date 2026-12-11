@@ -305,9 +305,20 @@ export function aktiviereSpektralFarben(aktiv = true) {
 /**
  * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
  */
-export function justiereClusterHalo({ weichheit = 0.85, kernKontrast = 1.15 } = {}) {
+export function justiereClusterHalo({ weichheit = 0.72, kernKontrast = 1.05 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
+}
+
+/**
+ * Feinjustiert die Lichtstreuung für ein spezifisches Sternbild (z. B. „Der Himmlische Nusssammler“).
+ * Weichere Halo-Übergänge und reduzierter Kern-Kontrast für 7-Sterne-Gruppierungen.
+ */
+export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.65, kernKontrast = 0.95, bloomFaktor = 0.88 } = {}) {
+  if (sternbildName !== "Der Himmlische Nusssammler") return;
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
+  if (_funkelUniforms.uBloomStaerke) _funkelUniforms.uBloomStaerke.value *= bloomFaktor;
 }
 
 /**
