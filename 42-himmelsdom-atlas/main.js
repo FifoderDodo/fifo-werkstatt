@@ -26,7 +26,7 @@ import { initialisiereKarte, zeigeInfoKarte } from "./infokarte.js";
 import { initialisiereKatalog, markiereKatalogEintrag } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
 import { STERNBILDER } from "./katalogDaten.js";
-import { Store } from "./stateMachine.js";
+import { Store, Events } from "./stateMachine.js";
 
 kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
@@ -229,16 +229,19 @@ function waehleSternbild(sternbild) {
   }
 }
 
-const katalogEl = document.createElement("div");
-katalogEl.id = "katalogContainer";
+let katalogEl = document.getElementById("katalogContainer");
+if (!katalogEl) {
+  katalogEl = document.createElement("div");
+  katalogEl.id = "katalogContainer";
+  document.body.appendChild(katalogEl);
+}
 Object.assign(katalogEl.style, {
   position: "fixed",
   top: "14px",
   left: "14px",
-  width: "186px",
+  width: "212px",
   zIndex: "900"
 });
-document.body.appendChild(katalogEl);
 
 // Store-Event-basierte Initialisierung
 initialisiereKatalog(STERNBILDER, katalogEl);
