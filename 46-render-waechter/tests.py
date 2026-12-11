@@ -1,4 +1,8 @@
-from werkzeug import pruefe_timeout, ki_lesen
+from werkzeug import pruefe_timeout, ki_lesen, handle_restart
+
+# Test der Prozess-Simulation
+assert "gestoppt" in handle_restart("Node_01")
+assert "neu gestartet" in handle_restart("Node_01")
 
 # Test der Timeout-Logik
 assert pruefe_timeout(100, 80, 10) is True  # 20 > 10
