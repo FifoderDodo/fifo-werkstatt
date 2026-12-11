@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion Funkeln V3: Winterfrost-Pointillismus
+2026-12-11
+
+![Orion Funkeln V3: Winterfrost-Pointillismus](20261211-193225.svg)
+
 ### Dodo-Selbstkritik
 2026-12-11
 
