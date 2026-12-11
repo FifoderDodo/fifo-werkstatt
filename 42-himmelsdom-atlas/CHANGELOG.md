@@ -247,3 +247,7 @@
 ## Version 62 – 11.12.2026
 - Meilenstein: Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
 - Die CSS-Stile für Glas-Overlays, Navigationsbuttons und Hinweise wurden im Layout feinjustiert sowie ungenutzte Regeln bereinigt. Der Meilenstein wurde in PLAN.md abgehakt.
+
+## Version 63 – 11.12.2026
+- Meilenstein: Politur: Glas-HUD-Stil auf den Atlas-Button übertragen und einheitliche CSS-Klasse (.hud-knopf) für interaktive UI-Elemente definieren.
+- Glas-HUD-Stil für Atlas-Button vereinheitlicht, CSS-Klasse .hud-knopf für interaktive UI-Elemente ergänzt und Meilenstein in PLAN.md eingetragen.
