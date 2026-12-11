@@ -2,6 +2,16 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Krummer Frostbeute grüßt den Morgen
+2026-12-11
+
+![Krummer Frostbeute grüßt den Morgen](20261211-213236.svg)
+
+### Orion Funkeln V4: Krummer Frost & Stadtlicht
+2026-12-11
+
+![Orion Funkeln V4: Krummer Frost & Stadtlicht](20261211-205524.svg)
+
 ### Bänderschnecke im Wintergras - Orion wacht
 2026-12-11
 
