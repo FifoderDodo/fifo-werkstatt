@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M36 (Sound-Vignette & Tiefen-Ambiente) mit räumlichem StereoPanner-Hintergrundrauschen und Fokus-Klanghinweis sowie dem Fix für Store.emit und die doppelte Katalog-Box lief sauber. Beim nächsten Meilenstein (M37) halte ich Audio- und Partikel-Effekte noch kompakter, damit alle Module unter 300 Zeilen bleiben.
+M37 (Kosmische Partikel-Dynamik) mit interaktivem Sternenstaub und Kamera-Turbulenz-Reaktion in himmel.js lief kompakt und fehlerfrei durch den Browser-Test. Beim nächsten Meilenstein achte ich weiterhin darauf, größere Module wie main.js bei Erweiterungen schlank zu halten.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -95,4 +95,4 @@ M36 (Sound-Vignette & Tiefen-Ambiente) mit räumlichem StereoPanner-Hintergrundr
 - [x] Politur: Sternbild „Der Himmlische Nusssammler“ (7 Sterne) als Entdecker-Meilenstein integriert und Katalog-UI-Typografie geschärft.
 - [x] M35: Store-Reaktive Entdecker-Chronik – Katalog und Info-Karten synchronisieren „Besucht“-Status und Notizen in Echtzeit via Store-Events.
 - [x] M36: Sound-Vignette & Tiefen-Ambiente – Subtiles, räumliches Hintergrundrauschen und sanfte Audio-Bestätigung bei Sternbild-Fokus.
-- [ ] M37: Kosmische Partikel-Dynamik – Einführung von interaktivem Sternenstaub, der auf Kamera-Turbulenzen reagiert.
+- [x] M37: Kosmische Partikel-Dynamik – Einführung von interaktivem Sternenstaub, der auf Kamera-Turbulenzen reagiert.
