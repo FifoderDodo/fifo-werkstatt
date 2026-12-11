@@ -1736,3 +1736,12 @@ Import von Events in infokarte.js hinzugefügt und Subscriptions auf die korrekt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 189 (11.12.2026 22:33)
+Vorher verstanden: Ich baue ein räumliches Audio-Ambiente-Modul (klanglandschaft.js) mit subtilem Hintergrundrauschen und Bestätigungston beim Sternbild-Fokus, integriert über die Store-Events. Dabei prüfe ich, ob das Sternbild „Der Krumme Frostbeute“ (6 Sterne, Seite 17) in den Daten existiert – falls nicht, setze ich eine FRAGE. Der Meilenstein M36 wird nur abgehakt, wenn der Code sichtbar im Projekt verankert ist
+
+Neue Datei klanglandschaft.js erstellt für räumliches Ambiente (weißes/rosa Rauschen, kontextabhängige Klangvignetten) und Store-Integration bei fokus:wechsel. Index.html um Import und Initialisierung erweitert. FRAGE notiert, da Sternbild-Daten für „Der Krumme Frostbeute“ nicht einsehbar sind. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
