@@ -79,16 +79,8 @@ function erstelleReiseUI() {
 
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "hud-glas";
+  button.className = "hud-glas hud-knopf atlas-btn";
   button.textContent = "✦ Sternen-Reise starten";
-  Object.assign(button.style, {
-    color: "#d8e8ff",
-    padding: "0.4rem 0.78rem",
-    fontSize: "0.76rem",
-    fontFamily: "inherit",
-    cursor: "pointer",
-    transition: "background 0.2s, border-color 0.2s"
-  });
 
   button.addEventListener("click", (event) => {
     event.stopPropagation();
