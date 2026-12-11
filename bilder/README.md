@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion im Eis
+2026-12-11
+
+![Orion im Eis](20261211-150628.svg)
+
 ### Orion Funkeln V2: Sternbild-Geometrie
 2026-12-11
 
