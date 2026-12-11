@@ -45,7 +45,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      text-shadow: none;
     }
     .hud-knopf:hover, .nav-knopf:hover {
       background: rgba(40, 72, 145, 0.95);
@@ -106,7 +106,7 @@
       border-radius: 20px;
       backdrop-filter: blur(12px);
       pointer-events: none;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      text-shadow: none;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
     }
   </style>
@@ -116,9 +116,9 @@
   <script type="module">
     import { konfiguriereBloomUniforms, konfiguriereSternLOD, justiereClusterHalo } from "./atmosphaere.js";
     // Sanftere, nadelfeine Sternpunkte ohne verwaschene Klumpen
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.58, leuchtStaerke: 1.10 });
-    konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 260.0, minOpazitaet: 0.52 });
-    justiereClusterHalo({ weichheit: 0.55, kernKontrast: 1.45 });
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.66, leuchtStaerke: 0.80 });
+    konfiguriereSternLOD({ nahDistanz: 15.0, fernDistanz: 300.0, minOpazitaet: 0.58 });
+    justiereClusterHalo({ weichheit: 0.32, kernKontrast: 1.80 });
   </script>
 </body>
 </html>
