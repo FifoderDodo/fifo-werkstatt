@@ -1566,3 +1566,12 @@ Vorher verstanden: Store-Import korrigieren, den `_retikelAktiv`-Referenzfehler 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 171 (11.12.2026 14:59)
+Vorher verstanden: Der Fokus liegt auf der visuellen Sichtbarkeit der Sterne (Winter-Brillanz) und der Vorbereitung des Architektur-Schnitts durch die State-Maschine. Dabei werden saisonale Winter-Highlights (Zwillinge) integriert und der Ruhe-Modus (UI-Ausblenden) funktional entkoppelt.
+
+Politur-Meilenstein in den Plan eingefügt, die Sichtbarkeit der Sterne durch LOD- und Bloom-Anpassung erhöht, die „Zwillinge“ in die Tour-Liste aufgenommen und die Tastatursteuerung für den Ruhe-Modus (H) implementiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
