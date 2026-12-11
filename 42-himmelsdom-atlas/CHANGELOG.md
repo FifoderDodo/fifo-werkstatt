@@ -287,3 +287,7 @@
 ## Version 72 – 11.12.2026
 - Meilenstein: Politur: UI-Typografie auf antialiased-Schriftbild für knallharte Lesbarkeit auf dunklem Glas umgestellt und Sternpunkt-LOD/Bloom-Brillanz nachjustiert.
 - UI-Font-Rendering auf `antialiased` umgestellt, Glaseffekt-Kontraste in CSS nachgeschärft und Bloom-Brillanz der Sternpunkte in `atmosphaere.js` optimiert; Politur-Meilenstein in `PLAN.md` getrackt. Den Fehler gleich repariert.
+
+## Version 73 – 11.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz geschärft (Kern 2.1, Bloom 0.44/1.55), HUD-Glaseffekte harmonisiert und zentrale Store-Integration stabilisiert (Fix _retikelAktiv).
+- `PLAN.md` um Politur-Punkt ergänzt, Store-Pfade in `main.js` korrigiert, `sternenReise.js` neu angelegt (Fehlerbehebung) und Shader-Parameter nachjustiert. Den Fehler gleich repariert.
