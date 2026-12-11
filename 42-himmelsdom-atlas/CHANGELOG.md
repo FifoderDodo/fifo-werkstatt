@@ -275,3 +275,7 @@
 ## Version 69 – 11.12.2026
 - Meilenstein: Politur: Tour-Visuelles – Pulsierender Retikel-Ring am aktuellen Tour-Sternbild im 3D-Raum, Store-Event `tour:fokus` für saubere Entkopplung, tote Imports in index.html & himmel.js entfernt, doppelter Kamera-Reset in main.js bereinigt.
 - Politur-Meilenstein in PLAN.md eingefügt; sternenReise.js löst Store-Event für Tour-Fokus aus; himmel.js zeigt pulsierenden Retikel-Ring am aktuellen Tour-Sternbild; index.html: tote Imports entfernt; main.js: doppelte Kamera-Reset-Listener bereinigt.
+
+## Version 70 – 11.12.2026
+- Meilenstein: Politur: Stern-Brillanz & Punktlicht-Feinzeichnung – Stern-Partikelgröße (3.2px) und Bloom-Parameter harmonisieren, doppelte Konfigurationen in index.html und main.js bereinigen.
+- Die Sternen-Partikelgröße wurde auf 3.2px geglättet und die doppelten Shader-Konfigurationen zwischen index.html und main.js konsolidiert.
