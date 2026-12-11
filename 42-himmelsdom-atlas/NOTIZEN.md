@@ -1611,3 +1611,12 @@ Katalog und Info-Karte abonnieren nun Store-Events (`fokus:wechsel`, `tour:wechs
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 176 (11.12.2026 17:31)
+Vorher verstanden: Verknüpfung der „Besucht“-Markierungen und Notizen mit dem zentralen Store, damit das Katalog-UI reaktiv auf Entdeckungen in der 3D-Welt reagiert. Visuelle Aufwertung der Sternen-Brillanz und Linien-Präsenz, um die 6/10-Bewertung (zu abstrakt/kontrastarm) zu korrigieren.
+
+Die Persistenz-Logik für Entdeckungen wurde in den Store verschoben; das Katalog-UI abonniert nun Zustandsänderungen. Die Shader-Parameter wurden für ein kristallklareres Sternenlicht nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
