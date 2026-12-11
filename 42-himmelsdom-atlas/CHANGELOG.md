@@ -239,3 +239,7 @@
 ## Version 60 – 11.12.2026
 - Meilenstein: Politur: Tote Event-Listener in main.js (doppelter Kamera-Reset, Keydown) konsolidiert, Shader-Uniforms gebündelt (Bloom 0.58/0.48, Halo 0.30/2.6, Kern-Exponent 42), Kompass 8px weiter vom Rand, Katalog 180px Breite für freieren Himmelsblick.
 - Politur-Meilenstein in PLAN.md eingefügt und store.js mit State, Subscriptions, Events für alle fünf Modi erstellt.
+
+## Version 61 – 11.12.2026
+- Meilenstein: Politur: Kamera-Fokus-Logik auf Store-Events umstellen (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Animations-Callbacks in main.js konsolidieren, tote Imports & globale Fokus-Variablen entfernen – sichtbar an saubereren Übergängen und weniger Code.
+- Store-Import hinzugefügt, Kamera-Animationssystem mit Easing implementiert, Store-Subscriptions für Fokus/Tour/Vergleich/Ruhe registriert, direkte Callbacks bei Katalog- und Tour-Initialisierung entfernt, Animations-Update in den Render-Loop integriert. Den Fehler gleich repariert.
