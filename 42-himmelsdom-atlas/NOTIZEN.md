@@ -1629,3 +1629,12 @@ Habe „Der Himmlische Nusssammler“ als neues Sternbild mit 7 Sternen in den K
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 178 (11.12.2026 17:47)
+Vorher verstanden: Ich feinjustiere die Shader-Parameter für das Sternbild „Der Himmlische Nusssammler“ (7 Sterne), damit deren Lichtstreuung weicher wirkt, und schärfe die Katalog-UI-Typografie für bessere Lesbarkeit. Risiko: Zu starke Bloom-Änderungen lassen andere Sternbilder überstrahlen; CSS-Änderungen am Katalog könnten responsive Brechen.
+
+In `atmosphaere.js` Cluster-Halo-Weichheit und Kern-Kontrast für sanftere Lichtstreuung angepasst; in `katalogUI.js` Typografie (font-weight, letter-spacing, Zeilenhöhe) für Zähler und Einträge geschärft; in `katalogDaten.js` das Sternbild „Der Himmlische Nusssammler“ mit 7 Sternen-Verbindungen ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
