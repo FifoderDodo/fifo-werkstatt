@@ -1718,3 +1718,12 @@ Uncaught SyntaxError: Unexpected reserved word
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'export function waehleSternbild(sternbild) {\n const { basisZentrum } = berechneS').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 187 (11.12.2026 21:53)
+Vorher verstanden: Dieser Schritt behebt den Absturz durch `Store.dispatch` (existiert nicht) in main.js und die referenzierte Uniform `uBloomStaerke` (existiert nicht) in atmosphaere.js, dann verbindet Katalog und Info-Karte reaktiv mit den Store-Events `besucht:änderung` und `notiz:änderung` für M35.
+
+Ersetze `Store.dispatch(Events.KONSTELLATION_BESUCHT, ...)` durch `Store.emit(Events.BESUCHT_AENDERUNG, {name, besucht:true})` in main.js; entferne ungültige `_funkelUniforms.uBloomStaerke` in atmosphaere.js; füge in katalogUI.js Store-Subscriptions für Besucht/Notiz-Events hinzu, die `zeichneListe()` und Notiz-Anzeige aktualisieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
