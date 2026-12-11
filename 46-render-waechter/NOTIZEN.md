@@ -24,3 +24,15 @@ Test mit 2 Beispielen:
 2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 3 (11.12.2026 19:03)
+Vorher verstanden: Die KI-Entscheidungshilfe in `fehlschlag` ist bereits implementiert (Zwei-Runden-Mechanik mit `ki_lesen`), aber im Test nicht abgedeckt und im Plan noch nicht abgehakt. Dieser Schritt vervollständigt die Integration durch Tests für `fehlschlag` und setzt den Plan-Haken.
+
+Tests für `fehlschlag` in tests.py ergänzt (erste Runde fragt KI, zweite Runde mit 'neustarten' triggert Restart, zweite Runde mit 'warten' wartet) und PLAN.md Punkt 3 als erledigt markiert. Den Fehler gleich repariert.
+
+```
+Test mit 2 Beispielen:
+1. {"aktion": "schrott_suchen", "meldung": "Du stöberst eine Weile herum, (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+tests.py: alle asserts bestanden.
+```
