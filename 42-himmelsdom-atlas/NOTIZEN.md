@@ -1419,3 +1419,12 @@ Die CSS-Stile für Glas-Overlays, Navigationsbuttons und Hinweise wurden im Layo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 155 (11.12.2026 09:31)
+Vorher verstanden: In diesem Schritt übertragen wir den Glas-HUD-Stil auf den Atlas-Button und führen mit `.hud-knopf` eine einheitliche CSS-Klasse für alle interaktiven UI-Elemente ein. Schiefgehen könnte, dass starre Inline-Styles den neuen Klasseneffekt überdecken oder Button-Zustände im UI uneinheitlich dargestellt werden.
+
+Glas-HUD-Stil für Atlas-Button vereinheitlicht, CSS-Klasse .hud-knopf für interaktive UI-Elemente ergänzt und Meilenstein in PLAN.md eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
