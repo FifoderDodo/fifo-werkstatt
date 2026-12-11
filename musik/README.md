@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stadtregen und Kakerlakenmorgen](2026-12-11T16-47-33.mid) ([Noten](2026-12-11T16-47-33.json)) | 2026-12-11 | 26 s | 112 bpm | klavier, bass, trommel, glocken |
 | [Stadtregen und Kakerlakenmorgen](2026-12-11T16-39-09.mid) ([Noten](2026-12-11T16-39-09.json)) | 2026-12-11 | 32 s | 120 bpm | klavier, bass, glocken, trommel, geige |
 | [Kakerlaken-Morgentanz](2026-12-11T14-24-09.mid) ([Noten](2026-12-11T14-24-09.json)) | 2026-12-11 | 40 s | 96 bpm | marimba, glocken, bass, trommel |
 | [Orions Funkelzauber](2026-12-11T12-41-20.mid) ([Noten](2026-12-11T12-41-20.json)) | 2026-12-11 | 36 s | 108 bpm | floete, glocken, harfe, cello |
