@@ -1785,3 +1785,12 @@ M36 in infokarte.js umgesetzt (gefiltertes Tiefen-Ambiente mit StereoPannerNode,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 194 (12.12.2026 00:08, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M37 um, indem er ein interaktives Sternenstaub-Partikelsystem (`erzeugeSternenstaub` und `aktualisiereSternenstaub`) in `himmel.js` ergänzt und in `main.js` einbindet, sodass feine Partikel auf Kamera-Bewegungen und -Drehungen mit Wirbel-Dynamik und Leucht-Modulation reagieren; schiefgehen könnten überstrahlende Partikel-Blobs oder fehlende Kamera-Initialisierung i
+
+Meilenstein M37 in `himmel.js` (360 Sternenstaub-Partikel mit Radial-Shader, Kamera-Turbulenz-Erkennung, Wirbelimpuls und Rückstellkraft) sowie `main.js` umgesetzt, im Browser mit Kamerabewegung geprüft und M37 samt Rückblick in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
