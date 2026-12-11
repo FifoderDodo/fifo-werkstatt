@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostige Geminiden-Nacht
 2026-12-11
 
-![Frostige Geminiden-Nacht](20261211-093827.svg)
+![Frostige Geminiden-Nacht](20261211-094405.svg)
 
 ### Leuchtkäfer: Sternstunde vor Morgen
 2026-12-10
