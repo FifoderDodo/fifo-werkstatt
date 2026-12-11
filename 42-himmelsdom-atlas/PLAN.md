@@ -67,7 +67,8 @@ Winter-LOD (0.55) sorgt für stabilere Sternpunkte; Ruhe-Modus (H) ist nun saube
 - [x] Politur: UI-Typografie auf antialiased-Schriftbild für knallharte Lesbarkeit auf dunklem Glas umgestellt und Sternpunkt-LOD/Bloom-Brillanz nachjustiert.
 - [x] Politur: Sternpunkt-Brillanz geschärft (Kern 2.1, Bloom 0.44/1.55), HUD-Glaseffekte harmonisiert und zentrale Store-Integration stabilisiert (Fix _retikelAktiv).
 - [x] Politur: Winter-Brillanz & Architektur-Schnitt – Sternpunkt-Größe für bessere Sichtbarkeit (LOD 0.55) justiert, „Zwillinge“ in Tour aufgenommen und Ruhe-Modus (Taste H) über Store vorbereitet.
-- [ ] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
+- [x] M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
+- [ ] Politur: Code-Basis-Sanierung – Entfernung verbliebener Callback-Prop-Drilling-Muster in infokarte.js und katalogUI.js zugunsten direkter Store-Events.
 - [x] Politur: Weich leuchtende Sternpunkte per Radial-Shader statt harter Kugeln, toten Material-Code entfernt, Zeit-Slider nach unten rechts verschoben und Katalog-Leiste verschlankt.
 - [x] M17: Sternencluster-Lichtintensität verfeinern – additives Blending, Bloom-Vorbereitung, cluster-spezifische Intensität für sanftes Galaxien-Leuchten.
 - [x] M18: Bloom/Post-Processing-Pipeline – UnrealBloomPass oder Custom Shader für weiches Leuchten um helle Sterne/Cluster.
