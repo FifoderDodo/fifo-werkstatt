@@ -3,10 +3,10 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 45.0 },
+  uKernExponent: { value: 16.0 },
   uLodNah: { value: 18.0 },
   uLodFern: { value: 135.0 },
-  uLodMinOpazitaet: { value: 0.50 },
+  uLodMinOpazitaet: { value: 0.62 },
   uSpektralModulation: { value: 1.0 }
 };
 
@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.92, 1.35, nahSkala) * (0.95 + 0.35 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 3.2, 8.2);
+        float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.95, 1.45, nahSkala) * (0.95 + 0.4 * aIntensitaet);
+        gl_PointSize = clamp(sterngroesse, 4.2, 11.0);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -91,14 +91,14 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, 0.12, d);
+        float randWeich = smoothstep(1.0, 0.10, d);
         float kern = exp(-d * d * uKernExponent);
-        float halo = exp(-d * d * 7.5) * 0.18;
+        float halo = exp(-d * d * 4.8) * 0.34;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.35, 1.0) * 0.70);
-        float staerke = (kern * 1.6 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.25, 1.0) * 0.65);
+        float staerke = (kern * 1.85 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
-        gl_FragColor = vec4(leuchten * (0.95 + 0.45 * kern), alpha);
+        gl_FragColor = vec4(leuchten * (1.0 + 0.5 * kern), alpha);
       }
     `,
     transparent: true,
