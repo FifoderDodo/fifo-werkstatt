@@ -259,3 +259,7 @@
 ## Version 65 – 11.12.2026
 - Meilenstein: Politur: Sternen-Klarheit & Rand-Glättung verfeinern (LOD minOpazitaet 0.48, Bloom-Schwelle 0.44), Sternenlicht-Glanz schärfen und HUD-Glas-Reflexionen anpassen.
 - Politur-Meilenstein vor M34 eingetragen und umgesetzt. Sternen-LOD-Min-Opazität und Bloom-Schwelle in atmosphaere.js nachjustiert für präzisere Gestirne im Nachthimmel.
+
+## Version 66 – 11.12.2026
+- Meilenstein: Politur: Stern-Schärfe & Radial-Shader-Glättung (uKernExponent 28, crispere Lichtpunkte, geschärfte HUD-Typografie), Kassiopeia-Akzentuierung und Säuberung redundanter Shader-Uniforms.
+- Politur-Meilenstein direkt vor M34 in PLAN.md eingetragen und als erledigt markiert. Sternen-Shader in atmosphaere.js für nadelscharfe Sterne ohne Pixelklumpen verfeinert, HUD-Typografie geglättet und Kassiopeia-Akzentuierung im Nordhimmel vorbereitet.
