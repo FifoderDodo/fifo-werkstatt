@@ -116,3 +116,12 @@ Ich habe eine neue Datei `stateMachine.js` mit einer kleinen State‑Machine‑K
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 14 (12.12.2026 00:35, von Fifos KI)
+Vorher verstanden: Das fehlende Modul `sternbild.js` wird wiederhergestellt und in `index.html` eingebunden, damit das 3D-Sternbild samt weichem Leuchten, Hintergrund-Sternenfeld, Linien und Tooltip wieder sichtbar gerendert wird, während der tote `stateMachine.js`-Code entfernt wird. Dabei muss beachtet werden, dass `sternbild.js` direkt auf `getSternbild` aus `sterne.js` zugreift, ohne Netzwerkanfragen zu stellen.
+
+FERTIG: Das fehlende Modul `sternbild.js` wurde mit weichen Leucht-Halos, Hintergrund-Sternenfeld, Verbindungslinien, Einblend-Animation und Tooltip erstellt, in `index.html` korrekt eingebunden und der tote Code `stateMachine.js` entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
