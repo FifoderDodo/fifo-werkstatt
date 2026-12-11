@@ -295,3 +295,7 @@
 ## Version 74 – 11.12.2026
 - Meilenstein: Politur: Winter-Brillanz & Architektur-Schnitt – Sternpunkt-Größe für bessere Sichtbarkeit (LOD 0.55) justiert, „Zwillinge“ in Tour aufgenommen und Ruhe-Modus (Taste H) über Store vorbereitet.
 - Stern-LOD auf 0.55 angehoben, Zwillinge zur Tour-Liste hinzugefügt, Ruhe-Modus-Logik in StateMachine integriert und Key-Listener in main.js eingebunden.
+
+## Version 75 – 11.12.2026
+- Meilenstein: M34: Zentrale State-Maschine (Store) für Fokus, Tour, Vergleich, Ruhe und Zeit einführen, um Module über Events sauber zu entkoppeln.
+- Umstrukturierung auf das zentrale Store-Event-Modell: `waehleSternbild` in `main.js` und `sternenReise.js` nutzen nun `Store.emit` und `Store.subscribe`.
