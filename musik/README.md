@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Morgentanz](2026-12-11T14-24-09.mid) ([Noten](2026-12-11T14-24-09.json)) | 2026-12-11 | 40 s | 96 bpm | marimba, glocken, bass, trommel |
 | [Orions Funkelzauber](2026-12-11T12-41-20.mid) ([Noten](2026-12-11T12-41-20.json)) | 2026-12-11 | 36 s | 108 bpm | floete, glocken, harfe, cello |
 | [Orions Funkelzauber](2026-12-11T12-35-17.mid) ([Noten](2026-12-11T12-35-17.json)) | 2026-12-11 | 37 s | 104 bpm | floete, glocken, harfe, cello |
 | [Eislicht der Zwillinge](2026-12-11T09-22-36.mid) ([Noten](2026-12-11T09-22-36.json)) | 2026-12-11 | 17 s | 116 bpm | synth_lead, glocken, bass, trommel |
