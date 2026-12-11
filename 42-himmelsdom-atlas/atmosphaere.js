@@ -278,7 +278,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.52, leuchtStaerke = 1.35 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.65 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
@@ -286,7 +286,7 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 0.52, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 10.0, fernDistanz = 280.0, minOpazitaet = 0.48 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.55 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
@@ -318,7 +318,7 @@ export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.65
   if (sternbildName !== "Der Himmlische Nusssammler") return;
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uBloomStaerke) _funkelUniforms.uBloomStaerke.value *= bloomFaktor;
+  if (_clusterUniforms.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value *= bloomFaktor;
 }
 
 /**
