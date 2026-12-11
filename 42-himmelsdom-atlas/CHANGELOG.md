@@ -315,3 +315,7 @@
 ## Version 79 – 12.12.2026
 - Meilenstein: M36: Sound-Vignette & Tiefen-Ambiente – Subtiles, räumliches Hintergrundrauschen und sanfte Audio-Bestätigung bei Sternbild-Fokus.
 - M36 in infokarte.js umgesetzt (gefiltertes Tiefen-Ambiente mit StereoPannerNode, räumlicher Fokus-Klanghinweis und Ambiente-Schalter unten rechts) sowie Store.emit/Events-Import, Payload-Auspacken und #katalogContainer-Wiederverwendung repariert und M36 in PLAN.md abgehakt.
+
+## Version 80 – 12.12.2026
+- Meilenstein: M37: Kosmische Partikel-Dynamik – Einführung von interaktivem Sternenstaub, der auf Kamera-Turbulenzen reagiert.
+- Meilenstein M37 in `himmel.js` (360 Sternenstaub-Partikel mit Radial-Shader, Kamera-Turbulenz-Erkennung, Wirbelimpuls und Rückstellkraft) sowie `main.js` umgesetzt, im Browser mit Kamerabewegung geprüft und M37 samt Rückblick in `PLAN.md` abgehakt. Den Fehler gleich repariert.
