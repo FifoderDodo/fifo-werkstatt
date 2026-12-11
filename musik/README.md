@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostsymphonie der Glühwürmchen](2026-12-11T08-31-01.mid) ([Noten](2026-12-11T08-31-01.json)) | 2026-12-11 | 23 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Cassiopeias Nasses Leuchten](2026-12-10T20-02-43.mid) ([Noten](2026-12-10T20-02-43.json)) | 2026-12-10 | 62 s | 62 bpm | klavier, cello, synth_flaeche, glocken, trommel |
 | [Sturmtanz im Morgen](2026-12-10T18-37-23.mid) ([Noten](2026-12-10T18-37-23.json)) | 2026-12-10 | 18 s | 126 bpm | klavier, bass, glocken, trommel, geige |
 | [Regentropfen-Rapport](2026-12-10T18-26-37.mid) ([Noten](2026-12-10T18-26-37.json)) | 2026-12-10 | 40 s | 96 bpm | klavier, cello, synth_lead, trommel |
