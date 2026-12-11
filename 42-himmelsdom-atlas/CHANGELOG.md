@@ -243,3 +243,7 @@
 ## Version 61 – 11.12.2026
 - Meilenstein: Politur: Kamera-Fokus-Logik auf Store-Events umstellen (fokus:wechsel, tour:wechsel, vergleich:start/stop, ruhe:an/aus), doppelte Animations-Callbacks in main.js konsolidieren, tote Imports & globale Fokus-Variablen entfernen – sichtbar an saubereren Übergängen und weniger Code.
 - Store-Import hinzugefügt, Kamera-Animationssystem mit Easing implementiert, Store-Subscriptions für Fokus/Tour/Vergleich/Ruhe registriert, direkte Callbacks bei Katalog- und Tour-Initialisierung entfernt, Animations-Update in den Render-Loop integriert. Den Fehler gleich repariert.
+
+## Version 62 – 11.12.2026
+- Meilenstein: Politur: HUD-Glasstil vereinheitlichen, Atlas-Button & Anweisungsboxen ins Layout rücken, tote CSS-Regeln entfernen, Katalog-Container responsive machen.
+- Die CSS-Stile für Glas-Overlays, Navigationsbuttons und Hinweise wurden im Layout feinjustiert sowie ungenutzte Regeln bereinigt. Der Meilenstein wurde in PLAN.md abgehakt.
