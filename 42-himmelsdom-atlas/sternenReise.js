@@ -1,4 +1,5 @@
 // Sternen-Reise-Modus (Auto-Tour) durch ausgewählte Sternbilder
+import { Store } from "./stateMachine.js";
 
 const BEVORZUGTE_NAMEN = [
   "Orion",
@@ -16,7 +17,6 @@ const MINDEST_STATIONEN = 6;
 const VERWEILZEIT_SEKUNDEN = 6.0;
 
 let _tourListe = [];
-let _beiStationWechsel = null;
 let _aktiv = false;
 let _retikelAktiv = false;
 let _aktuellerIndex = 0;
@@ -134,11 +134,10 @@ function aktualisiereUI() {
 }
 
 /**
- * Initialisiert den Sternen-Reise-Modus mit Katalogdaten und Kamera-Callback.
+ * Initialisiert den Sternen-Reise-Modus mit Katalogdaten.
  */
-export function initialisiereSternenReise(sternbilder, beiStationWechsel) {
+export function initialisiereSternenReise(sternbilder) {
   _tourListe = waehleTourSternbilder(sternbilder);
-  _beiStationWechsel = beiStationWechsel;
   erstelleReiseUI();
   aktualisiereUI();
 
@@ -153,14 +152,14 @@ export function initialisiereSternenReise(sternbilder, beiStationWechsel) {
  * Startet die geführte Rundreise bei der aktuellen Station.
  */
 export function starteSternenReise() {
-  if (_tourListe.length === 0 || typeof _beiStationWechsel !== "function") return;
+  if (_tourListe.length === 0) return;
 
   _aktiv = true;
   _aktuellerIndex = 0;
   _letzterWechsel = performance.now() / 1000;
 
   aktualisiereUI();
-  _beiStationWechsel(_tourListe[_aktuellerIndex]);
+  Store.emit("tour:wechsel", { sternbild: _tourListe[_aktuellerIndex] });
 }
 
 /**
@@ -194,14 +193,14 @@ export function istSternenReiseAktiv() {
  * Prüft im Animations-Loop, ob zur nächsten Station weitergeflogen werden soll.
  */
 export function aktualisiereSternenReise() {
-  if (!_aktiv || _tourListe.length === 0 || typeof _beiStationWechsel !== "function") return;
+  if (!_aktiv || _tourListe.length === 0) return;
 
   const jetzt = performance.now() / 1000;
   if (jetzt - _letzterWechsel >= VERWEILZEIT_SEKUNDEN) {
     _aktuellerIndex = (_aktuellerIndex + 1) % _tourListe.length;
     _letzterWechsel = jetzt;
     aktualisiereUI();
-    _beiStationWechsel(_tourListe[_aktuellerIndex]);
+    Store.emit("tour:wechsel", { sternbild: _tourListe[_aktuellerIndex] });
   }
   // Retikel-Puls aktualisieren (läuft über Store-Event in himmel.js)
   if (_retikelAktiv && _tourListe.length > 0) {
