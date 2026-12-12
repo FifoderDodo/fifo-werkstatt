@@ -12,10 +12,10 @@ export function initHimmel() {
   szene = new THREE.Scene();
   szene.background = new THREE.Color(0x020510);
 
-  // Kamera im Zentrum des Himmelsdoms (Radius 400), Blick in den Sternenhimmel
+  // Kamera im Zentrum des Himmelsdoms (Radius 400), leicht nach oben gerichtet für tiefen Horizont
   kamera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
   kamera.position.set(0, 0, 0);
-  kamera.lookAt(0, 0, -1);
+  kamera.lookAt(0, 0.04, -1);
 
   // Renderer füllt ganzes Fenster, wächst mit
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -30,17 +30,54 @@ export function initHimmel() {
   himmelGruppe = new THREE.Group();
   szene.add(himmelGruppe);
 
-  // Sterne erzeugen - 3000 Partikel auf Kugeloberfläche
-  const sterne = erzeugeSterne(3000);
+  // Sterne erzeugen - 6500 Partikel inkl. Milchstraßen-Band auf Kugeloberfläche
+  const sterne = erzeugeSterne(6500);
   himmelGruppe.add(sterne);
 
-  // Sternbilder erzeugen - 5 bekannte Sternbilder
+  // Sternbilder erzeugen - 4 bekannte Sternbilder
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
+
+  // Tiefer Horizont bleibt fest, während der Himmel darüber rotiert
+  szene.add(erzeugeHorizont());
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
 
   return { szene, kamera, renderer, himmelGruppe };
+}
+
+// Erzeugt einen tiefen, weichen Horizont-Verlauf mit dezentem Nachtleuchten
+function erzeugeHorizont() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 4;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 128);
+  grad.addColorStop(0.0, "rgba(12, 32, 68, 0)");
+  grad.addColorStop(0.5, "rgba(16, 42, 86, 0.16)");
+  grad.addColorStop(0.85, "rgba(10, 26, 56, 0.24)");
+  grad.addColorStop(1.0, "rgba(4, 10, 24, 0.35)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 4, 128);
+  const glowTextur = new THREE.CanvasTexture(canvas);
+
+  const glowGeo = new THREE.SphereGeometry(
+    345,
+    64,
+    24,
+    0,
+    Math.PI * 2,
+    Math.PI * 0.55,
+    Math.PI * 0.16
+  );
+  const glowMat = new THREE.MeshBasicMaterial({
+    map: glowTextur,
+    side: THREE.BackSide,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  return new THREE.Mesh(glowGeo, glowMat);
 }
 
 // Fenstergröße ändern -> Kamera & Renderer anpassen
