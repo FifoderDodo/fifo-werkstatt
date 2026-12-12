@@ -420,3 +420,7 @@
 ## Version 105 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Präsenz & Galaktische Kern-Aura – Stern-Opazität geschärft, Nebel-Zentrum verdichtet und Shader-Altlasten bereinigt.
 - Ich habe die Stern-Opazität und -Größe in `himmel.js` erhöht, die Nebel-Schichten um einen leuchtenden Kern-Layer erweitert und die Bloom- sowie LOD-Standards in `atmosphaere.js` für eine brillantere Darstellung geschärft. Zudem wurde der Meilenstein in der `PLAN.md` ergänzt und abgehakt.
+
+## Version 106 – 12.12.2026
+- Meilenstein: Politur: Stern-Brillanz & Galaktische Tiefenschärfe – Duplikate im Sternenstaub entfernt, Shader-Kern geschärft (Exponent 82) und HUD-Lesbarkeit für filigrane Sternbilder optimiert.
+- Redundanten Staub-Code in atmosphaere.js entfernt (Konsolidierung in himmel.js), Shader-Kern auf 82.0 geschärft für nadelstichartige Sterne und UI-Schriftgrößen für bessere Lesbarkeit auf dem Dom leicht erhöht.
