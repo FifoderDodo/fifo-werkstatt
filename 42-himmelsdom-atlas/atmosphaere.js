@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.46 },
-  uKernExponent: { value: 92.0 }, // Maximale Pinpoint-Schärfe gegen Halo-Klumpen
+  uKernExponent: { value: 115.0 }, // Erhöhte Pinpoint-Schärfe gegen Halo-Klumpenbildung
   uLodNah: { value: 10.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 540.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.85, 1.35, nahSkala) * (0.88 + 0.52 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 2.0, 7.8); // Filigranere Punkte für höhere Realitätstreue
+        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.80, 1.25, nahSkala) * (0.85 + 0.45 * aIntensitaet);
+        gl_PointSize = clamp(sterngroesse, 1.8, 6.2); // Noch filigranere Punkte für höhere Realitätstreue
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
