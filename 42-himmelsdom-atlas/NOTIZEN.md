@@ -2181,3 +2181,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M49; Code-Bereinigung in main.js (
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein Ladebildschirm einer 3D-Anwendung namens Himmelsdom-Atlas, der lediglich den Text 'Lade Sterne...' sowie Navigationshinweise am unteren Rand zeigt, während ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Die Szene ist komplett leer und zeigt den eigentlichen Inhalt (Sterne) nicht an, was auf einen fehlerhaften Ladevorgang oder eine unvollständige Initialisierung hindeutet. Es ist kein visuelles Erlebnis vorhanden, nur Text auf schwarzem Hintergrund. Behebe genau das.
 ```
+
+## Teil 238 (12.12.2026 19:39)
+Vorher verstanden: Ich implementiere Meilenstein M49, indem ich ein astronomisches Koordinatengitter für Rektaszension und Deklination in den 3D-Raum einfüge, um die Orientierung zu verbessern. Dabei muss ich sicherstellen, dass die Gitternetz-Linien nicht mit den Sternen kollidieren und die Performance bei der Rotation stabil bleibt.
+
+Ein neuer Meilenstein M49 wurde in den PLAN.md aufgenommen, und die entsprechende Logik zur Anzeige des Koordinatengitters wurde im himmelsKompass.js-Modul ergänzt, das bereits die Himmelsringe verwaltet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
