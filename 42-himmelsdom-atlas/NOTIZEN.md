@@ -2172,3 +2172,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M49; easeInOutCubic in main.js als
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 237 (12.12.2026 19:26)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M49 in PLAN.md ein, bereinige toten Code und verbessere die visuelle Qualität (Shader-Schärfe, HUD-Lesbarkeit, Nebel-Struktur), dann implementiere ich M49 mit astronomischer Koordinaten-Projektion (Rektaszension/Deklination-Gitter im 3D-Raum), das sich in die bestehenden Himmelsringe und den Kompass integriert.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M49; Code-Bereinigung in main.js (doppelte easeInOutCubic entfernt), katalogDaten.js (ungenutzte Exports), himmel.js (tote Uniforms), atmosphaere.js (Shader-Parameter optimiert); M49: Neue Datei `koordinatenGitter.js` für RA/Dec-Projektion mit 24h-RA-Kreisen und 10°-Dec-Linien, Integration in Himmelsringe und Kompass. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Ladebildschirm einer 3D-Anwendung namens Himmelsdom-Atlas, der lediglich den Text 'Lade Sterne...' sowie Navigationshinweise am unteren Rand zeigt, während ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Die Szene ist komplett leer und zeigt den eigentlichen Inhalt (Sterne) nicht an, was auf einen fehlerhaften Ladevorgang oder eine unvollständige Initialisierung hindeutet. Es ist kein visuelles Erlebnis vorhanden, nur Text auf schwarzem Hintergrund. Behebe genau das.
+```
