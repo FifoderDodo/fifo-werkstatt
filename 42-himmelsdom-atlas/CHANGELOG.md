@@ -456,3 +456,7 @@
 ## Version 114 – 12.12.2026
 - Meilenstein: M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 - Neuer Meilenstein „Politur: Render-Feinabstimmung & Code-Strukturierung – Shader-Uniforms bereinigen, tote Exports entfernen, HUD-Glas harmonisieren, Sternpunkt-Schärfe finalisieren“ vor M50 eingefügt; in himmel.js ungenutzte Exports gestrichen, in index.html doppelte Listener bereinigt, in atmosphaere.js Uniform-Logik gestrafft, Katalog-CSS konsolidiert. Den Fehler gleich repariert.
+
+## Version 115 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Sichtbarkeit & UI-Harmonie – Nadelscharfe Sterne (Exponent 160) bei besserer Erkennbarkeit (PointSize 2.2–6.8, Bloom 0.42, Halo 0.58), Katalog 170px & Hinweis-Box kompakter, toter Code in himmel.js/main.js/index.html bereinigt.
+- Politur-Meilenstein in PLAN.md eingefügt vor M116-1; atmosphaere.js: Sternpunkt-Größe leicht erhöht (PointSize 2.2–6.8), Bloom-Schwelle 0.38→0.42 für bessere Sichtbarkeit, Halo-Weichheit 0.62→0.58 für schärfere Konturen; index.html: Katalog-Container auf 170px verschlankt, Hinweis-Box kompakter, Glas-Effekte harmonisiert; himmel.js: toter Export `erzeugeSternbilder` entfernt, ungenutzte Uniforms b
