@@ -339,3 +339,7 @@
 ## Version 85 – 12.12.2026
 - Meilenstein: M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
 - Retikel-Ausrichtung auf Quaternion-Copy der Kamera umgestellt (sauberes Billboarding ohne Zenit-Singularität), Puls/Rotation in View-Raum beibehalten; PLAN.md: M41 abgehakt, nächstes Mal notiert.
+
+## Version 86 – 12.12.2026
+- Meilenstein: M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
+- `main.js` aktualisiert: `aktualisiereFokusRetikel` verwendet nun `quaternion.copy(kamera.quaternion)` in Kombination mit `rotateZ`, um eine blickfeldparallele Billboard-Ausrichtung ohne Pol-Verzerrungen zu garantieren. `PLAN.md` wurde um die Meilensteine für Version 86 erweitert und M42 als abgeschlossen markiert.
