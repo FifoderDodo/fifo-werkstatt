@@ -2,13 +2,13 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 160.0 }, // Eisige Klarheit: nadelscharfe Kernpunkte gegen jede Klumpenbildung
-  uLodNah: { value: 10.0 },
-  uLodFern: { value: 280.0 },
+  uBloomSchwelle: { value: 0.42 },
+  uKernExponent: { value: 160.0 },
+  uLodNah: { value: 12.0 },
+  uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
   uSpektralModulation: { value: 1.0 },
-  uSpektralAktiv: { value: 1.0 } // 1.0 = an, 0.0 = aus (UI-Schalter)
+  uSpektralAktiv: { value: 1.0 }
 };
 
 export const _clusterUniforms = {
