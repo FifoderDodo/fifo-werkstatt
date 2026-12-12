@@ -42,7 +42,8 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Sternpunkt-Feinzeichnung & HUD-Dekompression – Nadelscharfe Sterne (Exponent 140) und entzerrte UI-Menüs für maximale Himmels-Klarheit.
 - [x] Politur: Code-Strukturierung & Modul-Kapselung der Nebel-Logik
 - [x] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
-- [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
+- [ ] Politur: Koordinatengitter-Opazität und Linien-Feinheit für subtile Integration verfeinern.
+- [x] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
