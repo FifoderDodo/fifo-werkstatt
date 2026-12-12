@@ -119,7 +119,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         vec3 spektralFarbe = mix(vFarbe, spektralBerechnet, uSpektralAktiv);
         spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
 
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.5);
+        // Subtile Farbtrennung bei hellen Sternen: weißer Kern, spektral betonte Korona
+        float kernMix = kern * (0.45 + 0.25 * hellFaktor);
+        vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.35);
+        vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
         float staerke = (kern * 1.45 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
