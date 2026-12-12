@@ -1,13 +1,14 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x040a1c);
+const { szene, kamera, renderer, los } = buehne(0x050d24);
 import { erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
   konfiguriereBloomUniforms,
   konfiguriereSternLOD,
+  konfiguriereTemporalStabilitaet,
   aktiviereSpektralFarben,
   justiereClusterHalo,
   aktualisiereAtmosphaere,
@@ -24,7 +25,8 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.62 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.85 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -39,8 +41,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.38, leuchtStaerke: 1.25 });
-justiereClusterHalo({ weichheit: 0.58, kernKontrast: 1.65 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.62, leuchtStaerke: 1.45 });
+justiereClusterHalo({ weichheit: 0.48, kernKontrast: 1.55 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
@@ -390,9 +392,9 @@ if (!katalogEl) {
 }
 Object.assign(katalogEl.style, {
   position: "fixed",
-  top: "14px",
-  left: "14px",
-  width: "212px",
+  top: "18px",
+  left: "18px",
+  width: "228px",
   zIndex: "900"
 });
 
@@ -617,7 +619,7 @@ los(() => {
   aktualisiereKameraAnimation();
   aktualisiereTouchGesten(dt);
   aktualisiereLinienWachstum(dt);
-  aktualisiereAtmosphaere();
+  aktualisiereAtmosphaere(kamera, dt);
   aktualisiereHimmelHighlight();
   aktualisiereSternenstaub(kamera);
   aktualisiereSternschnuppen(sternSchnuppen, dt);
