@@ -295,13 +295,13 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.42 : (idx % 3 === 0 ? 0.34 : 0.28);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xe0f0ff), 0.55);
+    const basisOpazitaet = idx < 12 ? 0.52 : (idx % 3 === 0 ? 0.42 : 0.36);
+    const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0xe6f4ff), 0.58);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
-      opacity: basisOpazitaet * 0.92,
-      blending: THREE.NormalBlending,
+      opacity: basisOpazitaet,
+      blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     const linien = new THREE.LineSegments(geo, mat);
