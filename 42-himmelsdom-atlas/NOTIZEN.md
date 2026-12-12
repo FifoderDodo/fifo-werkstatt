@@ -2321,3 +2321,12 @@ Im Funkel-Shader von `atmosphaere.js` eine subtile Farbtrennung bei hellen Stern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 253 (13.12.2026 00:24, von Fifos KI)
+Vorher verstanden: Für Meilenstein M116-3 erweitere ich den Funkel-Shader in `atmosphaere.js` um distanz- und bewegungsabhängige Punktgrößen/Opazität sowie eine bandbegrenzte Temporal-Anti-Aliasing-Filterung, gespeist durch das Kamera-Bewegungstempo aus `aktualisiereAtmosphaere(kamera, dt)`. Dabei kann schiefgehen, dass kleine Sterne im Stillstand unscharf werden oder während schneller Kameraschwenks flimmern, wenn 
+
+In `atmosphaere.js` und `main.js` bewegungsabhängige LOD-Skalierung (Mindestgröße, Opazität, Funkel-Dämpfung) sowie Temporal Anti-Aliasing über `konfiguriereTemporalStabilitaet` und `aktualisiereAtmosphaere(kamera, dt)` umgesetzt und M116-3 in `PLAN.md` abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Kamerafahrt per `ArrowUp` (BROWSER OK, 4 verschiedene Screenshots ohne Konsole Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
