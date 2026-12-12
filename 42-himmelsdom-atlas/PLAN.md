@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M41 abgeschlossen: Retikel nutzt jetzt kamerabasiertes Billboarding (Quaternion-Copy), bleibt bei Zenit/Pol präzise lesbar, Puls/Rotation laufen stabil im View-Raum. Hinweis-Box auf bottom: 84px fixiert, keine Überlappungen. Nächster Schritt: M42 – Feinschliff der Sternbild-Linien bei Randfällen (Polnähe, Überlappungen) und Performance-Check bei 1800 Sternen + Staub + Ringe.
+M43 abgeschlossen: Mehrschichtige Deep-Space-Nebelschichten (Indigo, Violett, Cyan) mit weichem additiven Radial-Shader und dynamischem Parallax-Versatz bei Maus-/Kamerabewegung integriert. Nächster Schritt: M44 – Interaktives Sternbild-Audio-Klangbild mit generativer Klangsynthese.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -107,6 +107,6 @@ M41 abgeschlossen: Retikel nutzt jetzt kamerabasiertes Billboarding (Quaternion-
 ## Meilensteine Version 86 (nächste Hauptversion)
 - [x] M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
 - [x] Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
-- [ ] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
+- [x] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
 - [ ] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
 - [ ] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
