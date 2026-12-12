@@ -218,14 +218,51 @@ export function aktualisiereLinienWachstum(dt) {
   if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
 }
 
+export function generiereAutomatischeVerbindungen(sternIndices, positionen, maxDistanz = 35.0, maxProStern = 2) {
+  const paare = [];
+  const verknuepft = new Set();
+  for (let i = 0; i < sternIndices.length; i++) {
+    const idxA = sternIndices[i];
+    const pA = positionen[idxA];
+    if (!pA) continue;
+    const kandidaten = [];
+    for (let j = 0; j < sternIndices.length; j++) {
+      if (i === j) continue;
+      const idxB = sternIndices[j];
+      const pB = positionen[idxB];
+      if (!pB) continue;
+      const dist = pA.distanceTo(pB);
+      if (dist <= maxDistanz) kandidaten.push({ idxB, dist });
+    }
+    kandidaten.sort((a, b) => a.dist - b.dist);
+    let anzahl = 0;
+    for (const k of kandidaten) {
+      if (anzahl >= maxProStern) break;
+      const key = idxA < k.idxB ? `${idxA}-${k.idxB}` : `${k.idxB}-${idxA}`;
+      if (!verknuepft.has(key)) {
+        verknuepft.add(key);
+        paare.push([idxA, k.idxB]);
+      }
+      anzahl++;
+    }
+  }
+  return paare;
+}
+
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
 
   sternbilder.forEach((sb, idx) => {
-    if (!sb.indices || !positionen) return;
+    if (!positionen) return;
+    let verbindungen = sb.indices;
+    if ((!verbindungen || verbindungen.length === 0) && sb.sternIndices) {
+      verbindungen = generiereAutomatischeVerbindungen(sb.sternIndices, positionen);
+    }
+    if (!verbindungen) return;
+
     const punkte = [];
-    for (const [a, b] of sb.indices) {
+    for (const [a, b] of verbindungen) {
       const pA = positionen[a];
       const pB = positionen[b];
       if (pA && pB) punkte.push(pA, pB);
