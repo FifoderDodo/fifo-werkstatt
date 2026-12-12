@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom 2: Tanzender Orion
+2026-12-12
+
+![Himmelsdom 2: Tanzender Orion](20261212-100045.svg)
+
 ### Serie Sternbild-Spuren: Die Ameise unter dem eiskalten Orion
 2026-12-12
 
