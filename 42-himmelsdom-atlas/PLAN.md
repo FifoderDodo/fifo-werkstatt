@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M41 (Konstellations-Fokus-Retikel & HUD-Feinschliff) ist implementiert: Der animierte Zielring (Retikel) umrahmt das fokussierte Sternbild präzise per berechnetem Radius, pulsiert und rotiert dezent, folgt der Himmelsrotation und blendet sauber ein/aus. Die Hinweis-Box wurde nach oben versetzt (bottom: 84px), blendet nur bei Inaktivität ein und wird bei Interaktion/Ruhe-Modus zuverlässig ausgeblendet – keine Überlappungen mehr. Beim nächsten Meilenstein prüfe ich, ob der Retikel bei extremen Kamerawinkeln (Zenit/Pol) noch lesbar bleibt.
+M41 abgeschlossen: Retikel nutzt jetzt kamerabasiertes Billboarding (Quaternion-Copy), bleibt bei Zenit/Pol präzise lesbar, Puls/Rotation laufen stabil im View-Raum. Hinweis-Box auf bottom: 84px fixiert, keine Überlappungen. Nächster Schritt: M42 – Feinschliff der Sternbild-Linien bei Randfällen (Polnähe, Überlappungen) und Performance-Check bei 1800 Sternen + Staub + Ringe.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -102,4 +102,4 @@ M41 (Konstellations-Fokus-Retikel & HUD-Feinschliff) ist implementiert: Der anim
 - [x] Politur: Stern-Kern-Schärfe (uKernExponent 13,5) & Größenkontrast, klarere Sternbild-Linien (0,31–0,46), feineres Milchstraßen-Band & Himmelsringe sowie toten `.ruhe-modus`-CSS-Code in index.html entfernt.
 - [x] M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
 - [x] M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
-- [ ] M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
+- [x] M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
