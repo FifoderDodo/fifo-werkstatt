@@ -1902,3 +1902,12 @@ Generatives Sternbild-Klangbild mit harmonischen Resonanz-Akkorden, Stereo-Panni
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 207 (12.12.2026 10:41)
+Vorher verstanden: In diesem Schritt implementieren wir die Touch- & Gesten-Optimierung mit butterweichem Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte. Bei fehlender Gesten-Entkopplung oder unzureichender Touch-Event-Verarbeitung könnten Standard-Browser-Gesten (wie inverses Scrollen) das 3D-Kamera-Verhalten blockieren.
+
+Multi-Touch Pointer-Handling mit geglättetem Pinch-to-Zoom und Zwei-Finger-Kameraverschiebung in `main.js` integriert, Stern-LOD-Min-Opazität für verbesserte Stern-Präsenz angehoben und M45 im Plan abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
