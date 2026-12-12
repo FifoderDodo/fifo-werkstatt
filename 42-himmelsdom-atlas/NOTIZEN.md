@@ -2064,3 +2064,12 @@ Die Nebel-Shader in `himmel.js` wurden um eine Zentrum-Attraktion ergänzt, um d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 225 (12.12.2026 15:51)
+Vorher verstanden: In diesem Schritt wird die Sichtbarkeit der Sternpunkte erhöht, um die Lesbarkeit am Himmelsdom zu verbessern, und das galaktische Zentrum wird durch zusätzliche Nebel-Layer visuell verdichtet. Dabei werden auch Shader-Parameter in der Atmosphäre nachjustiert, um eine „knackigere“ Lichtzeichnung zu erreichen und den Plan für M48 vorzubereiten.
+
+Ich habe die Stern-Opazität und -Größe in `himmel.js` erhöht, die Nebel-Schichten um einen leuchtenden Kern-Layer erweitert und die Bloom- sowie LOD-Standards in `atmosphaere.js` für eine brillantere Darstellung geschärft. Zudem wurde der Meilenstein in der `PLAN.md` ergänzt und abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
