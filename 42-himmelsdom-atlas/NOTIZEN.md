@@ -2127,3 +2127,12 @@ Shader-Parameter für nadelscharfe Sterne (Exponent 140) und Bloom-Schwellenwert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 232 (12.12.2026 17:55)
+Vorher verstanden: Dieser Schritt soll die HUD-Entzerrung (Dekompression) für maximale Himmels-Klarheit vorantreiben: UI-Menüs atmender gestalten, Typografie schärfen, visuelle Hierarchie beruhigen – während die Sternpunkt-Schärfe (Exponent 140) bereits in atmosphaere.js aktiv ist. Risiko: Zu aggressive Reduktion macht Bedienung schwerer; Balance zwischen „freier Himmel“ und „nutzbares HUD“.
+
+Katalog-Container verschlankt (180px), weicherer Ausblend-Verlauf, Hinweis-Box kompakter und höher positioniert, Typografie auf subpixel-antialiased für knackige Lesbarkeit auf dunklem Glas geschärft, HUD-Glas-Effekte harmonisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
