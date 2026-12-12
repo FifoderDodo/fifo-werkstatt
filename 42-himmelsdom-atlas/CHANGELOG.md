@@ -335,3 +335,7 @@
 ## Version 84 – 12.12.2026
 - Meilenstein: M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
 - In `katalogUI.js`, `katalogDaten.js` und `main.js` sind der kompakte `.hud-glas`-Tooltip mit Name, Latein, Sektor (`sektorName`) und Spektral-Daten sowie das gedrosselte `pointermove`-Raycasting vollständig vorhanden; nach erfolgreichem Browser- und Selbsttest (`SELBSTTEST OK`, `BROWSER OK`, Konsole leer) wurde M40 in `PLAN.md` abgehakt.
+
+## Version 85 – 12.12.2026
+- Meilenstein: M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
+- Retikel-Ausrichtung auf Quaternion-Copy der Kamera umgestellt (sauberes Billboarding ohne Zenit-Singularität), Puls/Rotation in View-Raum beibehalten; PLAN.md: M41 abgehakt, nächstes Mal notiert.
