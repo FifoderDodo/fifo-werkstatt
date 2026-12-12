@@ -7,7 +7,8 @@ export const _funkelUniforms = {
   uLodNah: { value: 10.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.55 },
-  uSpektralModulation: { value: 1.0 }
+  uSpektralModulation: { value: 1.0 },
+  uSpektralAktiv: { value: 1.0 } // 1.0 = an, 0.0 = aus (UI-Schalter)
 };
 
 export const _clusterUniforms = {
@@ -53,14 +54,17 @@ export function aktiviereSternFunkeln(sternMesh) {
       attribute float aPhase;
       attribute float aTempo;
       attribute float aIntensitaet;
+      attribute float aSpektral;
       attribute vec3 color;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
       varying float vLodOpazitaet;
+      varying float vSpektral;
 
       void main() {
         vFarbe = color;
+        vSpektral = aSpektral;
 
         float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
         float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
@@ -83,20 +87,39 @@ export function aktiviereSternFunkeln(sternMesh) {
       uniform float uBloomSchwelle;
       uniform float uKernExponent;
       uniform float uSpektralModulation;
+      uniform float uSpektralAktiv;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
       varying float vLodOpazitaet;
+      varying float vSpektral;
+
+      // Black-Body-Farben für Spektralklassen O B A F G K M (approximiert)
+      vec3 spektralFarbeAusKlasse(float klasse) {
+        // O: blau, B: blau-weiß, A: weiß, F: gelb-weiß, G: gelb, K: orange, M: rot
+        if (klasse < 0.5) return vec3(0.60, 0.65, 1.00);       // O ~42000K
+        else if (klasse < 1.5) return vec3(0.72, 0.78, 1.00);   // B ~20000K
+        else if (klasse < 2.5) return vec3(0.95, 0.97, 1.00);   // A ~8500K
+        else if (klasse < 3.5) return vec3(1.00, 0.96, 0.88);   // F ~6750K
+        else if (klasse < 4.5) return vec3(1.00, 0.92, 0.72);   // G ~5600K (Sonne)
+        else if (klasse < 5.5) return vec3(1.00, 0.72, 0.42);   // K ~4450K
+        else return vec3(1.00, 0.48, 0.28);                     // M ~3000K
+      }
 
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, 0.2, d);
-      float kern = exp(-d * d * (uKernExponent * 0.5));
-      float halo = exp(-d * d * 0.8) * 0.15;
-      vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-      vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.4);
-      float staerke = (kern * 1.2 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float kern = exp(-d * d * (uKernExponent * 0.5));
+        float halo = exp(-d * d * 0.8) * 0.15;
+
+        // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
+        vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
+        vec3 spektralFarbe = mix(vFarbe, spektralBerechnet, uSpektralAktiv);
+        spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
+
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.4);
+        float staerke = (kern * 1.2 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -249,11 +272,15 @@ export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, m
 
 /**
  * Aktiviert spektrale Farbvarianz im Funkel-Shader basierend auf Stern-Temperatur.
- * Erwartet uSpektralModulation Uniform im Shader.
+ * uSpektralAktiv: 1.0 = Spektralfarben an (O–M), 0.0 = Vertex-Farben nutzen
+ * uSpektralModulation: Stärke der Farbsättigung (1.0 = voll, 0.0 = weiß)
  */
 export function aktiviereSpektralFarben(aktiv = true) {
+  if (_funkelUniforms.uSpektralAktiv) {
+    _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
+  }
   if (_funkelUniforms.uSpektralModulation) {
-    _funkelUniforms.uSpektralModulation.value = aktiv ? 1.0 : 0.0;
+    _funkelUniforms.uSpektralModulation.value = 1.0; // Sättigung immer voll, ein/aus über uSpektralAktiv
   }
 }
 
