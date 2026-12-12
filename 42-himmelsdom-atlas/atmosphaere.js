@@ -77,9 +77,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-      float basisGroesse = 560.0 / max(10.0, -mvPosition.z);
-      float sterngroesse = basisGroesse * mix(0.82, 1.28, nahSkala) * (0.88 + 0.48 * aIntensitaet);
-      gl_PointSize = clamp(sterngroesse, 2.2, 6.8); // Bessere Erkennbarkeit bei nadelscharfer Schärfe
+      float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
+      float sterngroesse = basisGroesse * mix(0.84, 1.24, nahSkala) * (0.88 + 0.42 * aIntensitaet);
+      gl_PointSize = clamp(sterngroesse, 1.8, 5.4); // Feine, punktförmige Lichtquellen
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -109,17 +109,18 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, 0.2, d);
-        float kern = exp(-d * d * (uKernExponent * 0.5));
-        float halo = exp(-d * d * 0.8) * 0.15;
+        float randWeich = smoothstep(1.0, 0.25, d);
+        float kern = exp(-d * d * (uKernExponent * 0.25));
+        float hellFaktor = smoothstep(0.75, 1.45, vIntensitaet);
+        float halo = exp(-d * d * 4.5) * (0.16 + 0.10 * hellFaktor);
 
         // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
         vec3 spektralFarbe = mix(vFarbe, spektralBerechnet, uSpektralAktiv);
         spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
 
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.4);
-        float staerke = (kern * 1.2 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.5);
+        float staerke = (kern * 1.45 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
