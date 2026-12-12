@@ -29,10 +29,13 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Sternbild-Linienleuchten & Geometrie-Synthese verfeinert, katalogDaten.js unter 280 Zeilen gestrafft und HUD-Glas-Lesbarkeit geschärft.
 - [x] Politur: Tiefenraum-Nebel mit kosmischem Farbgradienten veredeln, himmel.js unter 270 Zeilen straffen und HUD-Glaseffekte harmonisieren.
 - [x] Politur: Nebel-Texturierung durch Shader-Glättung verfeinern, galaktische Dichte-Zonen integrieren und tote Shader-Parameter in himmel.js entfernen.
-- [ ] Politur: Nebel-Struktur & Galaktische Dynamik verfeinern, Shader-Logik in himmel.js straffen und tote Uniforms bereinigen.
+- [x] Politur: Nebel-Struktur & Galaktische Dynamik verfeinern, Shader-Logik in himmel.js straffen und tote Uniforms bereinigen.
 - [ ] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
+
+## Nächstes Mal
+Die galaktische Ausrichtung der Nebelwolken verleiht dem Himmelsdom spürbare räumliche Tiefe und die Shader-Uniforms laufen synchron. Beim galaktischen Kern (M48) modulieren wir nun zentrale Nebelfarben und Wolkendichten über das Zentrum.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
