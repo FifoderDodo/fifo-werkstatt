@@ -2294,3 +2294,12 @@ aSpektral-Attribut in erzeugeSternenfeld generiert, spektrale Farbverteilung rea
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 250 (12.12.2026 23:55)
+Vorher verstanden: M116-2 soll temperature-basierte Spektralfarben (O–M) im Funkel-Shader über das aSpektral-Attribut realisieren, mit subtiler Farbtrennung bei hellen Sternen und UI-Abschaltung. Risiko: Shader nutzt aSpektral noch nicht korrekt für Black-Body-Farben, oder UI-Toggle ist nicht verdrahtet.
+
+Funkel-Shader in atmosphaere.js um Black-Body-Farbberechnung aus aSpektral erweitert, Spektral-Toggle in katalogUI.js an Store-Event SPEKTRAL_TOGGLE angebunden, main.js lauscht darauf und steuert atmosphaere.aktiviereSpektralFarben. PLAN.md: M116-2 abgehakt, Nächstes Mal auf M116-3 gesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
