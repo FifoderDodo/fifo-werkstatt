@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.80, 1.25, nahSkala) * (0.85 + 0.45 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 1.8, 6.2); // Noch filigranere Punkte für höhere Realitätstreue
+      float basisGroesse = 560.0 / max(10.0, -mvPosition.z);
+      float sterngroesse = basisGroesse * mix(0.82, 1.28, nahSkala) * (0.88 + 0.48 * aIntensitaet);
+      gl_PointSize = clamp(sterngroesse, 2.2, 6.8); // Bessere Erkennbarkeit bei nadelscharfer Schärfe
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -233,7 +233,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.25 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.3 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
