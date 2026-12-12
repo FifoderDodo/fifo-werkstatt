@@ -305,7 +305,7 @@ export function aktiviereSpektralFarben(aktiv = true) {
 /**
  * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
  */
-export function justiereClusterHalo({ weichheit = 0.72, kernKontrast = 1.05 } = {}) {
+export function justiereClusterHalo({ weichheit = 0.76, kernKontrast = 1.12 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
 }
