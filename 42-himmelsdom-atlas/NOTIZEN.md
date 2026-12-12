@@ -2267,3 +2267,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M116-1; atmosphaere.js: Sternpunkt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 247 (12.12.2026 22:44)
+Vorher verstanden: Prüfen ob die messbaren Kriterien für M116-1 (Kern-Exponent ≥160, Bloom-Schwelle ≤0.38, Halo-Weichheit ≤0.62) im Code bereits erfüllt sind und den Meilenstein abhaken; dann einen knappen Rückblick für „Nächstes Mal“ formulieren.
+
+Die Uniforms in atmosphaere.js zeigen bereits uKernExponent=160.0, uBloomSchwelle=0.38, uHaloWeichheit=0.62 – alle Zielwerte sind im Code präsent. Meilenstein M116-1 in PLAN.md abgehakt und Rückblick ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
