@@ -132,12 +132,27 @@ export function initialisiereKatalog(sternbilder, container) {
   zielEl.style.color = "#e6f0ff";
 
   const kopf = document.createElement("div");
-  kopf.style.cssText = "display:flex;align-items:center;gap:5px;font-size:0.72rem;";
+  kopf.style.cssText = "display:flex;align-items:center;gap:5px;font-size:0.72rem;flex-wrap:wrap;";
   kopf.innerHTML = `<strong style="font-weight:600;">Atlas</strong><span style="opacity:0.6;font-size:0.65rem;">(${_sternbilder.length})</span>`;
 
   _zaehlerEl = document.createElement("span");
   _zaehlerEl.style.cssText = "font-size:0.62rem;padding:1px 5px;border-radius:4px;background:rgba(100,220,150,0.14);color:#8be8ad;border:1px solid rgba(100,220,150,0.28);";
   aktualisiereZaehler();
+
+  const spektralBtn = document.createElement("button");
+  spektralBtn.type = "button";
+  spektralBtn.className = "nav-knopf";
+  spektralBtn.textContent = "⬤ Spektral";
+  spektralBtn.title = "Spektrale Sternfarben (O–M) ein/ausschalten";
+  spektralBtn.style.cssText = "padding:1px 6px;font-size:0.6rem;color:#b8d8ff;border-color:rgba(180,215,255,0.35);";
+  let spektralAktiv = true;
+  spektralBtn.addEventListener("click", () => {
+    spektralAktiv = !spektralAktiv;
+    spektralBtn.textContent = spektralAktiv ? "⬤ Spektral" : "○ Spektral";
+    spektralBtn.style.color = spektralAktiv ? "#b8d8ff" : "#88aacc";
+    spektralBtn.style.borderColor = spektralAktiv ? "rgba(180,215,255,0.35)" : "rgba(130,170,200,0.35)";
+    Store.emit(Events.SPEKTRAL_TOGGLE, { aktiv: spektralAktiv });
+  });
 
   const resetBtn = document.createElement("button");
   resetBtn.type = "button";
@@ -164,7 +179,7 @@ export function initialisiereKatalog(sternbilder, container) {
   klappBtn.title = "Sternbild-Katalog öffnen/schließen";
   klappBtn.style.cssText = "margin-left:auto;padding:1px 6px;font-size:0.68rem;";
 
-  kopf.append(_zaehlerEl, resetBtn, klappBtn);
+  kopf.append(_zaehlerEl, spektralBtn, resetBtn, klappBtn);
 
   const inhalt = document.createElement("div");
   inhalt.style.cssText = "display:none;flex-direction:column;gap:5px;min-height:0;";
