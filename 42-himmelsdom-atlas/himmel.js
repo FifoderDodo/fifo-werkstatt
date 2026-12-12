@@ -202,9 +202,10 @@ let _nebelSchichten = [];
 
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
-    { n: 160, r: 135, farbe: new THREE.Color(0x162c5c), pf: 0.06, groesse: 52.0, opa: 0.25 },
-    { n: 120, r: 175, farbe: new THREE.Color(0x2d164d), pf: 0.14, groesse: 72.0, opa: 0.20 },
-    { n: 90,  r: 215, farbe: new THREE.Color(0x0e3652), pf: 0.24, groesse: 92.0, opa: 0.16 }
+    { n: 140, r: 110, farbe: new THREE.Color(0x1a3a7a), pf: 0.03, groesse: 120.0, opa: 0.12 }, // Galaktisches Zentrum
+    { n: 160, r: 135, farbe: new THREE.Color(0x162c5c), pf: 0.06, groesse: 52.0, opa: 0.22 },
+    { n: 120, r: 175, farbe: new THREE.Color(0x2d164d), pf: 0.14, groesse: 72.0, opa: 0.18 },
+    { n: 90,  r: 215, farbe: new THREE.Color(0x0e3652), pf: 0.24, groesse: 92.0, opa: 0.14 }
   ];
   const gruppe = new THREE.Group();
   gruppe.name = "deepSpaceNebel";
@@ -230,22 +231,28 @@ export function erzeugeDeepSpaceNebel(szene) {
         attribute float aSkalierung;
         uniform float uGroesse, uZeit;
         varying float vAlpha;
+        varying float vS;
         void main() {
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = uGroesse * aSkalierung * (180.0 / -mvPos.z);
+          float puls = 0.9 + 0.1 * sin(uZeit * 0.4 + position.y * 0.05);
+          gl_PointSize = uGroesse * aSkalierung * puls * (200.0 / -mvPos.z);
           gl_Position = projectionMatrix * mvPos;
-          vAlpha = 0.55 + 0.45 * sin(uZeit * 0.7 + position.x * 0.04);
+          vAlpha = 0.4 + 0.6 * sin(uZeit * 0.6 + position.x * 0.03 + position.z * 0.02);
+          vS = aSkalierung;
         }
       `,
       fragmentShader: `
         uniform vec3 uFarbe;
         uniform float uOpazitaet;
         varying float vAlpha;
+        varying float vS;
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float halo = smoothstep(0.5, 0.0, d);
-          gl_FragColor = vec4(uFarbe, pow(halo, 2.2) * uOpazitaet * vAlpha);
+          float g = smoothstep(0.5, 0.0, d);
+          float k = pow(g, 2.8) * 1.5;
+          float h = pow(g, 1.4) * 0.5;
+          gl_FragColor = vec4(uFarbe * (0.9 + 0.3 * vS), (k + h) * uOpazitaet * vAlpha);
         }
       `,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
