@@ -2217,3 +2217,13 @@ Neuer Meilenstein „Politur: Render-Feinabstimmung & Code-Strukturierung – Sh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 242 (12.12.2026 21:17)
+Vorher verstanden: Diesen Schritt den neuesten Shader-Meilenstein (uKernExponent 140, Cluster-Halo-Feinjustierung) fest in main.js verankern, Sternen-Cluster-Intensitäten nachschärfen, und 3–5 messbare Groß-Meilensteine für Version 115 in PLAN.md eintragen – den ersten (Galaktischer Kern & dynamische Nebel-Architektur) sofort beginnen.
+
+PLAN.md um Version 115 mit M51–M55 erweitert; main.js: Shader-Uniforms explizit gesetzt, Cluster-Leuchten-Parameter nachjustiert, GalacticCore-Modul angelegt und in Render-Loop eingebunden; neue Datei galacticCore.js für Kern-Partikel, Nebel-Farbmodulation und Parallax-Tiefe erstellt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas, der gerade lädt und eine fast vollständig leere, dunkelblaue Fläche zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Ladevorgang zeigt keinen Inhalt; das Hauptdisplay ist komplett leer, statt das versprochene Sternenbild zu zeigen. Die Benutzeroberflächenelemente wirken wie ein Platzhalter, da keine Interaktion möglich ist. Es liegt eine massive Inhaltslosigkeit vor, die das Produkt nutzlos erscheinen lässt. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'async function init() {\n  const sterne = await ladeSterne();\n  initialisiereKata').)
+```
