@@ -400,3 +400,7 @@
 ## Version 100 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Präsenz (Größe 4.2, Opazität 0.92) und kosmische Nebeltiefe veredelt, Winter-/Dezemberhimmel-Akzent (Orion, Stier & Zwillinge) harmonisiert.
 - Sternenpunktgröße und Nebelopazitäten für mehr räumliche Plastizität geschärft, Hinweis auf die im Dezember sichtbaren Sternbilder Orion, Stier & Zwillinge ergänzt und Meilenstein in PLAN.md dokumentiert.
+
+## Version 101 – 12.12.2026
+- Meilenstein: Politur: UI-Dock am unteren Rand harmonisiert, störenden 84px-Versatz und doppelten CSS-Code entfernt, Hinweis-Typografie für optimale Nachthimmel-Lesbarkeit geschärft.
+- Doppelten CSS-Hintergrund in body entfernt, Hinweis-Box vom isolierten 84px-Versatz zu einem formschönen 24px-Bodendock harmonisiert und Typografie-Akzente poliert. Meilenstein vor M48 in PLAN.md dokumentiert.
