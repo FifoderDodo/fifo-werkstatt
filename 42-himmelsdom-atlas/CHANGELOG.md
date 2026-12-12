@@ -360,3 +360,7 @@
 - Meilenstein: M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
 - Meilenstein: M46: E37 Automatischer Sternbild-Generator – Dynamische Distanz- & Nachbarschaftsanalyse für automatische Linienverbindungen.
 - M45 im Meilenstein-Plan abgehakt, E37-Generator `generiereAutomatischeVerbindungen` für dynamische Nachbarschafts-Verbindungen in `katalogDaten.js` integriert und Fallback in der Linien-Erzeugung eingebaut. Den Fehler gleich repariert.
+
+## Version 91 – 12.12.2026
+- Meilenstein: M47: Interaktiver Sternbild-Editor & Custom-Linien – Dynamische Bearbeitung und Generierung von Sternbild-Verbindungsnetzen mit persistentem Speicher.
+- M47 im Meilenstein-Plan als erledigt markiert und Hauptversion 91 mit 4 neuen Meilensteinen eingeleitet; custom Linien-Speicherung und Geometrie-Reaktualisierung für den Sternbild-Editor in katalogDaten.js integriert. Den Fehler gleich repariert.
