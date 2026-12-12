@@ -34,101 +34,104 @@
     }
     button { font-family: inherit; }
     .hud-glas {
-      background: radial-gradient(150% 150% at 20% 20%, rgba(4, 12, 32, 0.65), rgba(2, 6, 16, 0.88));
-      border: 1px solid rgba(160, 220, 255, 0.22);
-      border-radius: 14px;
-      backdrop-filter: blur(22px);
-      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(220, 245, 255, 0.08);
+      background: radial-gradient(150% 150% at 20% 20%, rgba(4, 12, 32, 0.62), rgba(2, 6, 16, 0.86));
+      border: 1px solid rgba(160, 220, 255, 0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(220, 245, 255, 0.06);
       color: #eaf4ff;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       font-weight: 400;
     }
     .hud-knopf, .nav-knopf {
-      background: rgba(12, 24, 52, 0.55);
-      color: #c0d8ff;
-      border: 1px solid rgba(150, 200, 255, 0.3);
+      background: rgba(10, 22, 48, 0.52);
+      color: #c8dfff;
+      border: 1px solid rgba(140, 195, 255, 0.28);
       border-radius: 6px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       cursor: pointer;
-      padding: 6px 14px;
-      font-size: 0.82rem;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 600;
-      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
     }
     .hud-knopf:hover, .nav-knopf:hover {
-      background: rgba(45, 85, 175, 0.85);
-      border-color: rgba(200, 230, 255, 0.7);
+      background: rgba(40, 80, 165, 0.82);
+      border-color: rgba(190, 225, 255, 0.65);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(100, 180, 255, 0.3);
+      box-shadow: 0 0 16px rgba(95, 175, 255, 0.28);
       transform: translateY(-1px);
     }
     #katalogContainer {
       position: fixed;
-      top: 32px;
-      left: 32px;
-      width: 200px;
-      max-height: 70vh;
+      top: 28px;
+      left: 28px;
+      width: 180px;
+      max-height: 68vh;
       overflow-y: auto;
       z-index: 900;
-      padding: 12px;
-      font-size: 0.76rem;
+      padding: 10px 8px;
+      font-size: 0.74rem;
     }
     #katalogContainer::-webkit-scrollbar { width: 2px; }
     #katalogContainer::-webkit-scrollbar-thumb {
-      background: rgba(160, 205, 255, 0.4);
+      background: rgba(150, 195, 255, 0.35);
       border-radius: 4px;
     }
+    #katalogContainer::-webkit-scrollbar-track {
+      background: transparent;
+    }
     .atlas-btn {
-      background: rgba(15, 35, 75, 0.92);
-      border: 1px solid rgba(180, 220, 255, 0.6);
-      border-radius: 7px;
-      backdrop-filter: blur(14px);
+      background: rgba(12, 32, 70, 0.9);
+      border: 1px solid rgba(170, 215, 255, 0.55);
+      border-radius: 6px;
+      backdrop-filter: blur(12px);
       color: #ffffff;
-      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
       font-weight: 600;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
+      font-size: 0.84rem;
+      letter-spacing: 0.015em;
     }
     .atlas-btn:hover {
-      background: rgba(38, 70, 140, 0.94);
-      border-color: rgba(195, 225, 255, 0.8);
+      background: rgba(35, 68, 135, 0.92);
+      border-color: rgba(185, 220, 255, 0.75);
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(160, 210, 255, 0.45);
+      box-shadow: 0 0 12px rgba(150, 205, 255, 0.4);
     }
     .hinweis-box {
       position: fixed;
-      bottom: 48px;
+      bottom: 36px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 900;
       text-align: center;
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #b8d8ff;
-      background: rgba(3, 8, 22, 0.68);
-      border: 1px solid rgba(140, 200, 255, 0.22);
-      padding: 5px 22px;
-      border-radius: 22px;
-      backdrop-filter: blur(16px);
+      color: #c0dfff;
+      background: rgba(2, 6, 18, 0.62);
+      border: 1px solid rgba(130, 190, 255, 0.18);
+      padding: 4px 18px;
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
       pointer-events: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
     .hinweis-taste {
       display: inline-block;
-      padding: 1px 6px;
-      margin: 0 2px;
-      border-radius: 5px;
-      background: rgba(45, 90, 160, 0.45);
-      border: 1px solid rgba(160, 210, 255, 0.4);
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background: rgba(40, 85, 155, 0.42);
+      border: 1px solid rgba(150, 205, 255, 0.35);
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
     }
   </style>
 </head>
