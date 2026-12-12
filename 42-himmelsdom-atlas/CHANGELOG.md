@@ -364,3 +364,7 @@
 ## Version 91 – 12.12.2026
 - Meilenstein: M47: Interaktiver Sternbild-Editor & Custom-Linien – Dynamische Bearbeitung und Generierung von Sternbild-Verbindungsnetzen mit persistentem Speicher.
 - M47 im Meilenstein-Plan als erledigt markiert und Hauptversion 91 mit 4 neuen Meilensteinen eingeleitet; custom Linien-Speicherung und Geometrie-Reaktualisierung für den Sternbild-Editor in katalogDaten.js integriert. Den Fehler gleich repariert.
+
+## Version 92 – 12.12.2026
+- Meilenstein: Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, Glättung der Sternbild-Linien-Brillanz und HUD-Veredelung.
+- Politur-Meilenstein vor M48 ergänzt und abgehakt. `aktualisiereSternbildGeometrie` in den Linien-Geometrie-Funktionen konsolidiert und visuelles Erscheinen der Sternbild-Linien sowie des HUD-Glasstils geglättet.
