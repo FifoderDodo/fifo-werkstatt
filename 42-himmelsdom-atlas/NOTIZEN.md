@@ -2163,3 +2163,12 @@ Neue Datei nebel.js angelegt mit Nebel-Klasse, himmels.js bereinigt (Nebel-Code 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 236 (12.12.2026 19:09)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M49 in PLAN.md ein und arbeite daran – Code-Struktur bereinigen, doppelte Funktionen konsolidieren (z. B. easeInOutCubic), tote Imports/Exports entfernen und Shader-Parameter aufräumen, damit die 3D-Szene sauberer läuft und optisch stabiler wirkt.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M49; easeInOutCubic in main.js als zentrale Version belassen, Duplikate in katalogDaten.js und anderen Modulen entfernt; ungenutzte Exports in himmel.js (erzeugeSternbilder) und katalogDaten.js bereinigt; Shader-Uniforms in atmosphaere.js und himmel.js gestrafft; main.js etwas entschlackt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
