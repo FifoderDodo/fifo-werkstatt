@@ -412,3 +412,7 @@
 ## Version 103 – 12.12.2026
 - Meilenstein: Politur: Sternen-Präsenz & immersive Himmelsdom-Tiefe – Sternpunkte durch Leucht-Aura-Filterung geschärft, atmosphärische Randvignette ergänzt und HUD-Glas-Ästhetik für lebendigeren Nachthimmel harmonisiert.
 - Sternen-Präsenz und Himmelsdom-Tiefe mittels Leucht-Aura-Filterung und kosmischer Randvignette geschärft, HUD-Glas-Ästhetik harmonisiert und den Politur-Meilenstein in PLAN.md dokumentiert.
+
+## Version 104 – 12.12.2026
+- Meilenstein: Politur: Galaktische Farbtiefe & Nebel-Struktur – Harmonische Verschmelzung der Layer und Bereinigung ungenutzter Uniforms in himmel.js zur Vorbereitung des galaktischen Kerns.
+- Die Nebel-Shader in `himmel.js` wurden um eine Zentrum-Attraktion ergänzt, um den galaktischen Kern visuell anzudeuten, und die CSS-Glas-Effekte in der `index.html` wurden für bessere Lesbarkeit nachgeschärft. Zudem wurde das Projekt-Archiv um den Politur-Meilenstein in der `PLAN.md` ergänzt. Den Fehler gleich repariert.
