@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternen-Stakkato
+2026-12-12
+
+![Frostiges Sternen-Stakkato](20261212-194823.svg)
+
 ### Rote Ameise im Frost: Sternbild
 2026-12-12
 
