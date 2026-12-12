@@ -1830,3 +1830,12 @@ Neues Modul `hoverTooltip.js` mit kompaktem `.hud-glas`-Tooltip, Rand-Umklappen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 199 (12.12.2026 01:19, von Fifos KI)
+Vorher verstanden: Ich prüfe die Umsetzung von M40 (Stern-Hover-Tooltip & Spektral-Daten) in `katalogUI.js`, `katalogDaten.js` und `main.js` sowie im Browser und hake den Meilenstein in `PLAN.md` ab, falls alle Kriterien erfüllt sind. Dabei muss ich sicherstellen, dass Sektor-Namen, Spektral-Daten, Rand-Umklappen und gedrosseltes Raycasting ohne Konsolenfehler funktionieren.
+
+In `katalogUI.js`, `katalogDaten.js` und `main.js` sind der kompakte `.hud-glas`-Tooltip mit Name, Latein, Sektor (`sektorName`) und Spektral-Daten sowie das gedrosselte `pointermove`-Raycasting vollständig vorhanden; nach erfolgreichem Browser- und Selbsttest (`SELBSTTEST OK`, `BROWSER OK`, Konsole leer) wurde M40 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
