@@ -2199,3 +2199,12 @@ Ein Meilenstein für die Politur der Shader-Logik wurde hinzugefügt, um die vis
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 240 (12.12.2026 21:02)
+Vorher verstanden: Die Opazität und Feinheit der 3D-Koordinatenringe (Himmelsäquator, Ekliptik, Meridian-Gitter) in `himmelsKompass.js` sollen subtiler werden, damit sie den Sternhimmel nicht visuell dominieren, sondern nur als dezente Orientierung dienen; Riskio: Zu niedrige Opazität macht sie unsichtbar, zu hohe lässt sie wie Fremdkörper wirken.
+
+Opazität der Ringe und Teilstriche in `erzeugeHimmelsRinge` reduziert (Äquator 0.18→0.12, Ekliptik 0.21→0.14, Meridiane 0.08→0.05), Teilstrich-Opazität entsprechend angepasst, Linienfarben leicht entsättigt für harmonischere Einbettung in den Nachthimmel.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
