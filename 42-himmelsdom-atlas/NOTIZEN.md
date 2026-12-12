@@ -2285,3 +2285,12 @@ Füge Spektralklassen-Attribute bei der Sternenerzeugung in himmel.js hinzu, erw
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 249 (12.12.2026 23:47)
+Vorher verstanden: M116-2 umsetzen – Spektralklassen-Attribut (O–M) bei der Sternenerzeugung in himmel.js hinzufügen, den Funkel-Shader in atmosphaere.js nutzt dies bereits über aSpektral, und einen UI-Schalter in katalogUI.js einbauen, der uSpektralAktiv toggelt.
+
+aSpektral-Attribut in erzeugeSternenfeld generiert, spektrale Farbverteilung realistisch (O–M), UI-Toggle "Spektralfarben" in Katalog-Kopfzeile hinzugefügt, der Store-Event SPEKTRAL_TOGGLE feuert und atmosphaere.aktiviereSpektralFarben steuert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
