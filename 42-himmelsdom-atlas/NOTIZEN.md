@@ -2154,3 +2154,12 @@ Habe die Nebel-Logik in eine Klasse/Objekt-Struktur überführt, um die globale 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 235 (12.12.2026 18:41)
+Vorher verstanden: Die Nebel-Logik (_nebelSys, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel) liegt noch verstreut in himmel.js als globale Modul-Variablen. Ziel: Nebel in eigene Klasse/Modul kapseln, State klar trennen, Imports sauber ziehen – damit himmels.js schlanker wird und Nebel unabhängig testbar ist. Risiko: Bestehende Aufrufe in main.js/index.html brechen, Uniforms verlieren Referenzen.
+
+Neue Datei nebel.js angelegt mit Nebel-Klasse, himmels.js bereinigt (Nebel-Code entfernt, nur noch Import/Delegation), main.js nutzt neue Instanz. PLAN.md Meilenstein abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
