@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo Major: Der Sternenmaler
+2026-12-12
+
+![Dodo Major: Der Sternenmaler](20261212-182418.svg)
+
 ### Glasflügel über Herbstgras & Kakerlakensternbild
 2026-12-12
 
