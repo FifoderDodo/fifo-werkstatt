@@ -1920,3 +1920,12 @@ M45 im Meilenstein-Plan abgehakt, E37-Generator `generiereAutomatischeVerbindung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 209 (12.12.2026 11:08)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M47 (Interaktiver Sternbild-Editor & Custom-Linien) mit persistentem Speichern in local storage und erhöhter Linien-Lesbarkeit im 3D-Raum. Schiefgehen könnte, dass Geometrie-Updates alter BufferGeometry Instanzen Speicherlecks erzeugen, was durch sauberes dispose() vor der Neuzuweisung verhindert wird.
+
+M47 im Meilenstein-Plan als erledigt markiert und Hauptversion 91 mit 4 neuen Meilensteinen eingeleitet; custom Linien-Speicherung und Geometrie-Reaktualisierung für den Sternbild-Editor in katalogDaten.js integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
