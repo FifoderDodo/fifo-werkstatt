@@ -1983,3 +1983,12 @@ himmel.js gestrafft und die Deep-Space-Nebel-Shader mit organischerem Farbverlau
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 216 (12.12.2026 12:55)
+Vorher verstanden: Dieser Schritt verfeinert die visuelle Tiefe der Weltraum-Nebel durch Shader-Optimierungen (Politur), bereinigt Redundanzen in `himmel.js` und bereitet die galaktische Dynamik vor. Ein Risiko besteht darin, dass zu dichte Nebel die Übersichtlichkeit der Sternbilder beeinträchtigen.
+
+Shader-Logik für Tiefenraum-Nebel in `himmel.js` um organische Dichte-Variationen erweitert und eine zusätzliche galaktische Kern-Ebene für mehr Räumlichkeit integriert; PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
