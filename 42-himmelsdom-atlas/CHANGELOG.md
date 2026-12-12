@@ -444,3 +444,7 @@
 ## Version 111 – 12.12.2026
 - Meilenstein: Politur: Code-Strukturierung & Modul-Kapselung der Nebel-Logik
 - Neue Datei nebel.js angelegt mit Nebel-Klasse, himmels.js bereinigt (Nebel-Code entfernt, nur noch Import/Delegation), main.js nutzt neue Instanz. PLAN.md Meilenstein abgehakt. Den Fehler gleich repariert.
+
+## Version 112 – 12.12.2026
+- Meilenstein: M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
+- Ein Meilenstein für die Politur der Shader-Logik wurde hinzugefügt, um die visuelle Dominanz des Gitters zu reduzieren, und die `erzeugeHimmelsRinge`-Funktion in `himmelsKompass.js` wurde um ein Breitengrad-Netz erweitert.
