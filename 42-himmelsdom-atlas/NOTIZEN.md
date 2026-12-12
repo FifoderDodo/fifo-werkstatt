@@ -2236,3 +2236,16 @@ Kameraposition in main.js auf (0, 18, 145) gesetzt für besseren Überblick; M51
 ```
 Uncaught SyntaxError: Duplicate export of 'aktualisiereSternbildGeometrie'
 ```
+
+## Teil 244 (12.12.2026 22:09)
+Vorher verstanden: Ich füge das Sternbild „Der Krumme Frostbeute“ aus dem Sternenbuch (Seite 17) in den Katalog ein, poliere den Sternen-Shader in atmosphaere.js (schärfere Kern-Ausleuchtung, feinere Spektralstreuung) und lege in PLAN.md 4 neue Meilensteine für Version 115 an, wobei ich den ersten (Shader-Verfeinerung + neues Sternbild) sofort umsetze.
+
+Neues Sternbild „Der Krumme Frostbeute“ (7 Sterne, eisblau) in katalogDaten.js ergänzt; Shader in atmosphaere.js: uKernExponent 140→155, Halo-Weichheit 0.28, Bloom-Schwelle 0.42 für nadelscharfe Punkte ohne Klumpen; PLAN.md um Version 115 mit 4 messbaren Meilensteinen erweitert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, m').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
