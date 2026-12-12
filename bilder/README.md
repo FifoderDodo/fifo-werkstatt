@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eisiger Beute-Flug
+2026-12-12
+
+![Eisiger Beute-Flug](20261212-150429.svg)
+
 ### Sternen-Frost am Himmelsdom
 2026-12-12
 
