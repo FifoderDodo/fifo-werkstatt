@@ -2037,3 +2037,12 @@ Doppelten CSS-Hintergrund in body entfernt, Hinweis-Box vom isolierten 84px-Vers
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 222 (12.12.2026 14:45)
+Vorher verstanden: Die feinen Sternpunkte sind im 3D-Canvas teils schwer erkennbar, weshalb ihre Leuchtkraft und ihr Kontrast verstärkt werden müssen; dabei darf der Nachthimmel nicht ausgewaschen wirken.
+
+Sternpunkt-Brillanz und Himmelskontrast per Canvas-Hardware-Filterung geschärft, sanften Tiefengradienten für den Kuppel-Hintergrund ergänzt und Inline-Styles am Katalog-Container ins CSS überführt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
