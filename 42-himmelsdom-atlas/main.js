@@ -2,21 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040a1c);
-import {
-  erzeugeSternenfeld,
-  setzeSternMeshRef,
-  setzeSternbilderDaten,
-  gibSternPositionen,
-  highlightSternbilderIn3D,
-  aktualisiereHimmelHighlight,
-  rotiereHimmel,
-  erzeugeSternenstaub,
-  aktualisiereSternenstaub,
-  erzeugeSternschnuppen,
-  aktualisiereSternschnuppen,
-  erzeugeDeepSpaceNebel,
-  aktualisiereDeepSpaceNebel
-} from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
