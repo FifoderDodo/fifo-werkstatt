@@ -262,16 +262,18 @@ export function erzeugeHimmelsRinge(szene) {
   ekliptikGruppe.add(teilstriche(58.4, 12, 1.3, 0xd8a855, 0.22));
   _ringeGruppe.add(ekliptikGruppe);
 
-  // 3. Lokaler Meridian (YZ-Ebene, dezentes Silberblau)
+  // 3. Koordinatengitter (Rektaszension/Deklination-Struktur)
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "HimmelsMeridian";
-  const meridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(57.6));
-  const meridianRing = new THREE.Line(
-    meridianGeo,
-    new THREE.LineBasicMaterial({ color: 0x7799bb, transparent: true, opacity: 0.11, blending: THREE.AdditiveBlending, depthWrite: false })
-  );
-  meridianRing.rotation.z = Math.PI / 2;
-  _meridianGruppe.add(meridianRing);
+  for (let i = 1; i < 6; i++) {
+    const r = 58.0 * Math.sin((i * Math.PI) / 6);
+    const h = 58.0 * Math.cos((i * Math.PI) / 6);
+    const geo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(r));
+    const mat = new THREE.LineBasicMaterial({ color: 0x446699, transparent: true, opacity: 0.08, depthWrite: false });
+    const ring = new THREE.Line(geo, mat);
+    ring.position.y = h;
+    _meridianGruppe.add(ring);
+  }
 
   _ringeGruppe.visible = _ringeSichtbar;
   _meridianGruppe.visible = _ringeSichtbar;
