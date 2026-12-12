@@ -368,3 +368,7 @@
 ## Version 92 – 12.12.2026
 - Meilenstein: Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, Glättung der Sternbild-Linien-Brillanz und HUD-Veredelung.
 - Politur-Meilenstein vor M48 ergänzt und abgehakt. `aktualisiereSternbildGeometrie` in den Linien-Geometrie-Funktionen konsolidiert und visuelles Erscheinen der Sternbild-Linien sowie des HUD-Glasstils geglättet.
+
+## Version 93 – 12.12.2026
+- Meilenstein: Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, tote Modul-Funktionen aufräumen, Sternen-Nebelschleier sanft abstimmen und HUD-Visuals schärfen.
+- Politur-Meilenstein in PLAN.md ergänzt und erledigt. `aktualisiereSternbildGeometrie` in `speichereCustomLinien` integriert und HUD-Glaseffekte verfeinert.
