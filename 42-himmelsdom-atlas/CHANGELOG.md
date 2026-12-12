@@ -404,3 +404,7 @@
 ## Version 101 – 12.12.2026
 - Meilenstein: Politur: UI-Dock am unteren Rand harmonisiert, störenden 84px-Versatz und doppelten CSS-Code entfernt, Hinweis-Typografie für optimale Nachthimmel-Lesbarkeit geschärft.
 - Doppelten CSS-Hintergrund in body entfernt, Hinweis-Box vom isolierten 84px-Versatz zu einem formschönen 24px-Bodendock harmonisiert und Typografie-Akzente poliert. Meilenstein vor M48 in PLAN.md dokumentiert.
+
+## Version 102 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz & Leuchtkraft via Canvas-Farbverstärkung geschärft, kosmischen Himmelsdom-Tiefengradienten vertieft und Katalog-Container-Stile von Inline-Attributen ins CSS konsolidiert.
+- Sternpunkt-Brillanz und Himmelskontrast per Canvas-Hardware-Filterung geschärft, sanften Tiefengradienten für den Kuppel-Hintergrund ergänzt und Inline-Styles am Katalog-Container ins CSS überführt.
