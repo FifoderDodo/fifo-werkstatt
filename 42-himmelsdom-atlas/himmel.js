@@ -114,6 +114,8 @@ export function setzeSternbilderDaten(sternbilder) {
     _sternbilderDaten = sternbilder;
 }
 
+let _nebelSchichten = [];
+
 /**
  * Rotiert ein Objekt (Gruppe oder Mesh) um die Y-Achse.
  * @param {THREE.Object3D} objekt 
@@ -247,6 +249,98 @@ export function aktualisiereSternenstaub(kamera) {
         pos[idx + 2] += _staubTempo[idx + 2];
     }
     posAttr.needsUpdate = true;
+}
+
+export function erzeugeDeepSpaceNebel(szene) {
+  const schichtKonfig = [
+    { anzahl: 160, radius: 135, farbe: new THREE.Color(0x162954), pf: 0.06, groesse: 48.0, opazitaet: 0.24 },
+    { anzahl: 120, radius: 175, farbe: new THREE.Color(0x2a1444), pf: 0.14, groesse: 68.0, opazitaet: 0.19 },
+    { anzahl: 90,  radius: 215, farbe: new THREE.Color(0x0c3048), pf: 0.24, groesse: 88.0, opazitaet: 0.15 }
+  ];
+
+  const gruppe = new THREE.Group();
+  gruppe.name = "deepSpaceNebel";
+
+  _nebelSchichten = schichtKonfig.map(cfg => {
+    const pos = new Float32Array(cfg.anzahl * 3);
+    const scal = new Float32Array(cfg.anzahl);
+    for (let i = 0; i < cfg.anzahl; i++) {
+      const u = Math.random();
+      const v = Math.random();
+      const theta = u * Math.PI * 2;
+      const phi = Math.acos(2 * v - 1);
+      const r = cfg.radius + (Math.random() - 0.5) * 28;
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = r * Math.cos(phi);
+      scal[i] = 0.7 + Math.random() * 0.7;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSkalierung', new THREE.BufferAttribute(scal, 1));
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uFarbe: { value: cfg.farbe },
+        uOpazitaet: { value: cfg.opazitaet },
+        uGroesse: { value: cfg.groesse },
+        uZeit: { value: 0 }
+      },
+      vertexShader: `
+        attribute float aSkalierung;
+        uniform float uGroesse;
+        uniform float uZeit;
+        varying float vAlpha;
+        void main() {
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = uGroesse * aSkalierung * (180.0 / -mvPosition.z);
+          gl_Position = projectionMatrix * mvPosition;
+          vAlpha = 0.55 + 0.45 * sin(uZeit * 0.7 + position.x * 0.04);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uFarbe;
+        uniform float uOpazitaet;
+        varying float vAlpha;
+        void main() {
+          float dist = length(gl_PointCoord - vec2(0.5));
+          if (dist > 0.5) discard;
+          float halo = smoothstep(0.5, 0.0, dist);
+          float dichte = pow(halo, 2.2);
+          gl_FragColor = vec4(uFarbe, dichte * uOpazitaet * vAlpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+
+    const mesh = new THREE.Points(geo, mat);
+    mesh.userData = { parallaxFaktor: cfg.pf, basisRotY: Math.random() * Math.PI };
+    gruppe.add(mesh);
+    return mesh;
+  });
+
+  szene.add(gruppe);
+  return gruppe;
+}
+
+export function aktualisiereDeepSpaceNebel(kamera, mausOffset = { x: 0, y: 0 }, dt = 0.016) {
+  if (!_nebelSchichten || _nebelSchichten.length === 0) return;
+  const zeit = performance.now() / 1000;
+  
+  _nebelSchichten.forEach((mesh) => {
+    if (mesh.material.uniforms && mesh.material.uniforms.uZeit) {
+      mesh.material.uniforms.uZeit.value = zeit;
+    }
+    const pf = mesh.userData.parallaxFaktor || 0.1;
+    const zielRotX = (mausOffset.y || 0) * pf * 0.12 + (kamera.position.y * 0.0004 * pf);
+    const zielRotY = (mausOffset.x || 0) * pf * 0.12 + (kamera.position.x * 0.0004 * pf);
+    
+    mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, zielRotX, 0.04);
+    mesh.rotation.y = THREE.MathUtils.lerp(mesh.rotation.y, mesh.userData.basisRotY + zielRotY + zeit * 0.0015 * pf, 0.04);
+  });
 }
 
 export function erzeugeSternschnuppen(szene) {
