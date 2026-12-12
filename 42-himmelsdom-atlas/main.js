@@ -223,9 +223,14 @@ function aktualisiereFokusRetikel(dt) {
     if (fortschritt >= 1) _retikelEinblendStart = 0;
   }
 
-  // Rotation & Pulsieren
+  // Quaternion-Copy Kamera-Billboard & View-Raum Rotation/Pulsieren
   _retikelWinkel += dt * 0.35;
-  _fokusRetikel.rotation.z = _retikelWinkel * 0.5;
+  if (kamera) {
+    _fokusRetikel.quaternion.copy(kamera.quaternion);
+    _fokusRetikel.rotateZ(_retikelWinkel * 0.5);
+  } else {
+    _fokusRetikel.rotation.z = _retikelWinkel * 0.5;
+  }
 
   const puls = 1 + Math.sin(jetzt * 2.2) * 0.06;
   const basisR = _fokusRetikel.userData.basisRadius;
