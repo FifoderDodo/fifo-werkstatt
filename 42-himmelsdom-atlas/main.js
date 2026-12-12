@@ -29,9 +29,9 @@ import {
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte } from "./infokarte.js";
-import { initialisiereKatalog } from "./katalogUI.js";
+import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
-import { STERNBILDER } from "./katalogDaten.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, starteLinienWachstum, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 
 kamera.position.set(0, 22, 118);
@@ -114,64 +114,6 @@ function aktualisiereKameraAnimation() {
   if (fortschritt >= 1) kameraAnim = null;
 }
 
-// Sternbilder auf eigene, kompakte Himmelssektoren verteilen (verhindert Linien-Chaos über den ganzen Himmel)
-function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
-  if (!positionen || !mesh || !mesh.geometry) return;
-  const posAttr = mesh.geometry.attributes.position;
-  const colAttr = mesh.geometry.attributes.color;
-  const belegt = new Set();
-  let ersatzIdx = 500;
-  const N = sternbilder.length;
-
-  for (let i = 0; i < N; i++) {
-    const sb = sternbilder[i];
-    if (!sb.indices) continue;
-
-    const y = 0.88 - (i / Math.max(1, N - 1)) * 1.76;
-    const rXZ = Math.sqrt(Math.max(0, 1 - y * y));
-    const phi = i * 2.399963229728653;
-    const normal = new THREE.Vector3(Math.cos(phi) * rXZ, y, Math.sin(phi) * rXZ).normalize();
-    const schaleRadius = 58 + (i % 5) * 2.0;
-    const zentrum = normal.clone().multiplyScalar(schaleRadius);
-
-    const ref = Math.abs(normal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
-    const tangent = new THREE.Vector3().crossVectors(normal, ref).normalize();
-    const bitangent = new THREE.Vector3().crossVectors(normal, tangent).normalize();
-
-    const ummap = new Map();
-    for (const paar of sb.indices) {
-      for (let k = 0; k < 2; k++) {
-        const alt = paar[k];
-        if (!ummap.has(alt)) {
-          let neu = alt;
-          if (belegt.has(neu)) {
-            while (belegt.has(ersatzIdx) && ersatzIdx < positionen.length - 1) ersatzIdx++;
-            neu = ersatzIdx;
-          }
-          belegt.add(neu);
-          ummap.set(alt, neu);
-        }
-        paar[k] = ummap.get(alt);
-      }
-    }
-
-    const sbFarbe = new THREE.Color(sb.farbe || 0x88bbff).lerp(new THREE.Color(0xffffff), 0.48);
-    const sterne = [...ummap.values()];
-    sterne.forEach((idx, sIdx) => {
-      const winkel = (sIdx / Math.max(1, sterne.length)) * Math.PI * 2 + (i % 5) * 0.4;
-      const radius = 2.8 + ((sIdx * 17 + i * 7) % 10) * 0.55;
-      const p = zentrum.clone()
-        .addScaledVector(tangent, Math.cos(winkel) * radius)
-        .addScaledVector(bitangent, Math.sin(winkel) * radius);
-      positionen[idx].copy(p);
-      posAttr.setXYZ(idx, p.x, p.y, p.z);
-      if (colAttr) colAttr.setXYZ(idx, sbFarbe.r, sbFarbe.g, sbFarbe.b);
-    });
-  }
-  posAttr.needsUpdate = true;
-  if (colAttr) colAttr.needsUpdate = true;
-}
-
 gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
 setzeSternMeshRef(sternMesh);
 setzeSternbilderDaten(STERNBILDER);
@@ -185,97 +127,7 @@ for (const sb of STERNBILDER) {
   }
 }
 
-let _linienWachstum = null;
-
-function stelleLinienVollWiederHer(linien) {
-  const ziel = linien?.userData?.zielPunkte;
-  if (!ziel) return;
-  const posAttr = linien.geometry.attributes.position;
-  posAttr.array.set(ziel);
-  posAttr.needsUpdate = true;
-}
-
-function starteLinienWachstum(linien) {
-  if (!linien?.userData?.zielPunkte) return;
-  if (_linienWachstum && _linienWachstum.linien !== linien) {
-    stelleLinienVollWiederHer(_linienWachstum.linien);
-  }
-  const ziel = linien.userData.zielPunkte;
-  const anzahl = linien.userData.anzahlSegmente;
-  const posAttr = linien.geometry.attributes.position;
-  const arr = posAttr.array;
-  for (let s = 0; s < anzahl; s++) {
-    const b = s * 6;
-    arr[b] = arr[b + 3] = ziel[b];
-    arr[b + 1] = arr[b + 4] = ziel[b + 1];
-    arr[b + 2] = arr[b + 5] = ziel[b + 2];
-  }
-  posAttr.needsUpdate = true;
-  _linienWachstum = { linien, fortschritt: 0, dauer: 0.85 };
-}
-
-function aktualisiereLinienWachstum(dt) {
-  if (!_linienWachstum) return;
-  _linienWachstum.fortschritt = Math.min(1, _linienWachstum.fortschritt + dt / _linienWachstum.dauer);
-  const eased = easeInOutCubic(_linienWachstum.fortschritt);
-  const { linien } = _linienWachstum;
-  const ziel = linien.userData.zielPunkte;
-  const anzahl = linien.userData.anzahlSegmente;
-  const posAttr = linien.geometry.attributes.position;
-  const arr = posAttr.array;
-  const gesamt = eased * anzahl;
-
-  for (let s = 0; s < anzahl; s++) {
-    const t = Math.max(0, Math.min(1, gesamt - s));
-    const b = s * 6;
-    arr[b] = ziel[b];
-    arr[b + 1] = ziel[b + 1];
-    arr[b + 2] = ziel[b + 2];
-    arr[b + 3] = ziel[b] + (ziel[b + 3] - ziel[b]) * t;
-    arr[b + 4] = ziel[b + 1] + (ziel[b + 4] - ziel[b + 1]) * t;
-    arr[b + 5] = ziel[b + 2] + (ziel[b + 5] - ziel[b + 2]) * t;
-  }
-  posAttr.needsUpdate = true;
-  if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
-}
-
-// Sternbild-Verbindungslinien aus Katalogdaten erzeugen
-function erzeugeSternbildLinien(sternbilder, positionen) {
-  const gruppe = new THREE.Group();
-  gruppe.name = "SternbildLinien";
-
-  sternbilder.forEach((sb, idx) => {
-    if (!sb.indices || !positionen) return;
-    const punkte = [];
-    for (const [a, b] of sb.indices) {
-      const pA = positionen[a];
-      const pB = positionen[b];
-      if (pA && pB) punkte.push(pA, pB);
-    }
-    if (punkte.length === 0) return;
-    const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.35 : (idx % 3 === 0 ? 0.28 : 0.22);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.52);
-    const mat = new THREE.LineBasicMaterial({
-      color: linienFarbe,
-      transparent: true,
-      opacity: basisOpazitaet,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const linien = new THREE.LineSegments(geo, mat);
-    linien.userData.basisOpazitaet = basisOpazitaet;
-    linien.userData.zielPunkte = new Float32Array(geo.attributes.position.array);
-    linien.userData.anzahlSegmente = punkte.length / 2;
-    _linienProSternbild.set(sb.name, linien);
-    gruppe.add(linien);
-  });
-
-  szene.add(gruppe);
-  return gruppe;
-}
-
-const sternbildLinienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen);
+const sternbildLinienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, _linienProSternbild);
 verfeinereClusterLeuchten(sternbildLinienGruppe, sternMesh, STERNBILDER, sternPositionen);
 
 initialisiereHimmelsKompass();
@@ -321,6 +173,7 @@ Object.assign(katalogEl.style, {
 // Store-Event-basierte Initialisierung
 initialisiereKatalog(STERNBILDER, katalogEl);
 initialisiereSternenReise(STERNBILDER);
+initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZuSternbild: _sternZuSternbild, istZiehenAktiv: () => Boolean(_zeigerStart) });
 
 // Globale Steuerung für Ruhe-Modus
 window.addEventListener("keydown", (e) => {
