@@ -460,3 +460,7 @@
 ## Version 115 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Sichtbarkeit & UI-Harmonie – Nadelscharfe Sterne (Exponent 160) bei besserer Erkennbarkeit (PointSize 2.2–6.8, Bloom 0.42, Halo 0.58), Katalog 170px & Hinweis-Box kompakter, toter Code in himmel.js/main.js/index.html bereinigt.
 - Politur-Meilenstein in PLAN.md eingefügt vor M116-1; atmosphaere.js: Sternpunkt-Größe leicht erhöht (PointSize 2.2–6.8), Bloom-Schwelle 0.38→0.42 für bessere Sichtbarkeit, Halo-Weichheit 0.62→0.58 für schärfere Konturen; index.html: Katalog-Container auf 170px verschlankt, Hinweis-Box kompakter, Glas-Effekte harmonisiert; himmel.js: toter Export `erzeugeSternbilder` entfernt, ungenutzte Uniforms b
+
+## Version 116 – 12.12.2026
+- Meilenstein: M116-1: Sternen-Shader-Präzision & Eisige Klarheit – Nadelscharfe Kernpunkte (Exponent ≥160), gedämpfter Bloom (≤0.38), straffe Halo-Übergänge (Weichheit ≤0.62) für klare Winternacht-Ästhetik ohne Klumpenbildung.
+- Die Uniforms in atmosphaere.js zeigen bereits uKernExponent=160.0, uBloomSchwelle=0.38, uHaloWeichheit=0.62 – alle Zielwerte sind im Code präsent. Meilenstein M116-1 in PLAN.md abgehakt und Rückblick ergänzt.
