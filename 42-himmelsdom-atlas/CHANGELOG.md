@@ -388,3 +388,7 @@
 ## Version 97 – 12.12.2026
 - Meilenstein: Politur: Nebel-Texturierung durch Shader-Glättung verfeinern, galaktische Dichte-Zonen integrieren und tote Shader-Parameter in himmel.js entfernen.
 - Shader-Logik für Tiefenraum-Nebel in `himmel.js` um organische Dichte-Variationen erweitert und eine zusätzliche galaktische Kern-Ebene für mehr Räumlichkeit integriert; PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+## Version 98 – 12.12.2026
+- Meilenstein: Politur: Nebel-Struktur & Galaktische Dynamik verfeinern, Shader-Logik in himmel.js straffen und tote Uniforms bereinigen.
+- Nebelwolken um galaktische Banddichte und weichen Kern-Schimmer erweitert, ungenutzte uZeit-Uniform im Sternenstaub aktiviert und Canvas-Positionierung mit inset: 0 verankert. Den Fehler gleich repariert.
