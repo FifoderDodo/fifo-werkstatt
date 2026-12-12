@@ -2100,3 +2100,12 @@ HUD-Overlays verkleinert, Transparenzen erhöht und Shader-Parameter in atmospha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 229 (12.12.2026 17:00)
+Vorher verstanden: In diesem Schritt schärfe ich die visuelle Präsenz der Sterne durch eine Erhöhung der Punktpräzision im Shader und verfeinere die HUD-Glaselemente für eine bessere Lesbarkeit. Dabei sorge ich dafür, dass die Sternbilder filigraner wirken und die Benutzeroberfläche weniger vom eigentlichen Nachthimmel ablenkt.
+
+Stern-Kern-Exponent im Shader auf 115.0 erhöht für nadelscharfe Lichtpunkte, HUD-Kontraste in der index.html geschärft und Punktgröße für eine realitischere Sternendichte reduziert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
