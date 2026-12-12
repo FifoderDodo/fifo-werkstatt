@@ -355,3 +355,8 @@
 ## Version 89 – 12.12.2026
 - Meilenstein: M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
 - Generatives Sternbild-Klangbild mit harmonischen Resonanz-Akkorden, Stereo-Panning nach Himmelsposition und sanftem Feedback bei Fokus und Tour-Wechsel in main.js integriert und M44 in PLAN.md abgehakt.
+
+## Version 90 – 12.12.2026
+- Meilenstein: M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
+- Meilenstein: M46: E37 Automatischer Sternbild-Generator – Dynamische Distanz- & Nachbarschaftsanalyse für automatische Linienverbindungen.
+- M45 im Meilenstein-Plan abgehakt, E37-Generator `generiereAutomatischeVerbindungen` für dynamische Nachbarschafts-Verbindungen in `katalogDaten.js` integriert und Fallback in der Linien-Erzeugung eingebaut. Den Fehler gleich repariert.
