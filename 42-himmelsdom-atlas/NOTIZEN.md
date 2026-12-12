@@ -2109,3 +2109,12 @@ Stern-Kern-Exponent im Shader auf 115.0 erhöht für nadelscharfe Lichtpunkte, H
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 230 (12.12.2026 17:06)
+Vorher verstanden: In diesem Schritt füge ich einen Politur-Meilenstein hinzu, um die visuelle Präsenz der Sterne und die HUD-Konsistenz zu verbessern, bevor die komplexen Nebel-Varianten von M48 implementiert werden. Dabei korrigiere ich die Sternbild-Zählung im Interface und schärfe die Kontraste der Himmelskuppel über CSS-Filter für eine kristallklare Darstellung.
+
+Ein neuer Meilenstein zur Politur wurde in den PLAN.md eingefügt und direkt umgesetzt: Die Sternbild-Zählung wurde auf 54 vereinheitlicht, die kosmische Vignette für mehr Tiefe verstärkt und die Canvas-Filter für eine höhere Sternen-Brillanz nachjustiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch die grobe Rasterung teilweise wie pixelige Klumpen statt wie feine Lichtpunkte. Die Menüelemente sind sehr stark verteilt und wirken durch die dunkle Transparenz und die Vielzahl an Textboxen etwas überladen, auch wenn sie nicht mehr als ein Drittel des Bildsch Behebe genau das.
+```
