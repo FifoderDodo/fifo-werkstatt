@@ -2046,3 +2046,12 @@ Sternpunkt-Brillanz und Himmelskontrast per Canvas-Hardware-Filterung geschärft
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 223 (12.12.2026 14:53)
+Vorher verstanden: Vor Beginn von M48 führe ich eine Politur durch, um die Lesbarkeit der Sternpunkte durch fein abgestimmte Leucht-Filterung zu verstärken und das Interface mit einer atmosphärischen Tiefenvignette sowie veredeltem HUD-Glas immersiver zu gestalten; dabei darf kein UI-Element den Blick auf die Sternbilder behindern oder flackern.
+
+Sternen-Präsenz und Himmelsdom-Tiefe mittels Leucht-Aura-Filterung und kosmischer Randvignette geschärft, HUD-Glas-Ästhetik harmonisiert und den Politur-Meilenstein in PLAN.md dokumentiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
