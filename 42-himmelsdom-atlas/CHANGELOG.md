@@ -396,3 +396,7 @@
 ## Version 99 – 12.12.2026
 - Meilenstein: Politur: Nebel-Schleier entflecken & glätten – Diffuse Punkt-Blobs durch feine, stufenlose Radial-Überblendungen und gleichmäßigere galaktische Schichten ersetzen.
 - Diffuse Nebel-Blobs in himmel.js durch organisch ineinanderfließende, weich gedämpfte Deep-Space-Schleier ersetzt und Meilenstein in PLAN.md dokumentiert.
+
+## Version 100 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Präsenz (Größe 4.2, Opazität 0.92) und kosmische Nebeltiefe veredelt, Winter-/Dezemberhimmel-Akzent (Orion, Stier & Zwillinge) harmonisiert.
+- Sternenpunktgröße und Nebelopazitäten für mehr räumliche Plastizität geschärft, Hinweis auf die im Dezember sichtbaren Sternbilder Orion, Stier & Zwillinge ergänzt und Meilenstein in PLAN.md dokumentiert.
