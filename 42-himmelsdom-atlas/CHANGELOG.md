@@ -468,3 +468,7 @@
 ## Version 117 – 13.12.2026
 - Meilenstein: M116-2: Spektrale Sternfarben-Tiefe – Temperatur-basierte Farbmodulation (O/B/A/F/G/K/M) im Funkel-Shader mit subtiler Farbtrennung bei helle Sterne, abschaltbar über UI.
 - Im Funkel-Shader von `atmosphaere.js` eine subtile Farbtrennung bei hellen Sternen (weißer Kern, spektral betonte Korona über `hellFaktor`) ergänzt und M116-2 in `PLAN.md` als erledigt abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Klick auf „Spektral“ und Kamerabewegung (BROWSER OK, keine Konsolenfehler) bestanden.
+
+## Version 118 – 13.12.2026
+- Meilenstein: M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängige Punktgrößen/Opazität mit Temporal Anti-Aliasing für flimmerfreie Sterne bei Kameraschwenks.
+- In `atmosphaere.js` und `main.js` bewegungsabhängige LOD-Skalierung (Mindestgröße, Opazität, Funkel-Dämpfung) sowie Temporal Anti-Aliasing über `konfiguriereTemporalStabilitaet` und `aktualisiereAtmosphaere(kamera, dt)` umgesetzt und M116-3 in `PLAN.md` abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Kamerafahrt per `ArrowUp` (BROWSER OK, 4 verschiedene Screenshots ohne Konsole Den Fehler gleich repariert.
