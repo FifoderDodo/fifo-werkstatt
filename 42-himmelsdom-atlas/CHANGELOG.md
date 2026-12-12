@@ -464,3 +464,7 @@
 ## Version 116 – 12.12.2026
 - Meilenstein: M116-1: Sternen-Shader-Präzision & Eisige Klarheit – Nadelscharfe Kernpunkte (Exponent ≥160), gedämpfter Bloom (≤0.38), straffe Halo-Übergänge (Weichheit ≤0.62) für klare Winternacht-Ästhetik ohne Klumpenbildung.
 - Die Uniforms in atmosphaere.js zeigen bereits uKernExponent=160.0, uBloomSchwelle=0.38, uHaloWeichheit=0.62 – alle Zielwerte sind im Code präsent. Meilenstein M116-1 in PLAN.md abgehakt und Rückblick ergänzt.
+
+## Version 117 – 13.12.2026
+- Meilenstein: M116-2: Spektrale Sternfarben-Tiefe – Temperatur-basierte Farbmodulation (O/B/A/F/G/K/M) im Funkel-Shader mit subtiler Farbtrennung bei helle Sterne, abschaltbar über UI.
+- Im Funkel-Shader von `atmosphaere.js` eine subtile Farbtrennung bei hellen Sternen (weißer Kern, spektral betonte Korona über `hellFaktor`) ergänzt und M116-2 in `PLAN.md` als erledigt abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Klick auf „Spektral“ und Kamerabewegung (BROWSER OK, keine Konsolenfehler) bestanden.
