@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Zikaden-Chill V2
+2026-12-12
+
+![Frostiger Zikaden-Chill V2](20261212-165347.svg)
+
 ### Zikaden-Chill im Frostmoos
 2026-12-12
 
