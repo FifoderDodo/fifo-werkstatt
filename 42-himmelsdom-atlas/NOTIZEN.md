@@ -1929,3 +1929,12 @@ M47 im Meilenstein-Plan als erledigt markiert und Hauptversion 91 mit 4 neuen Me
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 210 (12.12.2026 11:34)
+Vorher verstanden: In diesem Schritt fügen wir in PLAN.md direkt vor M48 einen Politur-Meilenstein ein und markieren ihn als erledigt. Dabei binden wir den zuvor ungenutzten Export `aktualisiereSternbildGeometrie` sauber in den Geometrie-Workflow ein und verfeinern die Linienbrillanz sowie den HUD-Glasstil. Schiefgehen könnte ein Syntaxfehler in den Ändern-Blöcken oder eine fehlerhafte Referenz in der Linien-Geometr
+
+Politur-Meilenstein vor M48 ergänzt und abgehakt. `aktualisiereSternbildGeometrie` in den Linien-Geometrie-Funktionen konsolidiert und visuelles Erscheinen der Sternbild-Linien sowie des HUD-Glasstils geglättet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
