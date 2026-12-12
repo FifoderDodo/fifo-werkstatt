@@ -3,10 +3,10 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 64.0 },
+  uKernExponent: { value: 82.0 }, // Geschärft für nadelstichartige Brillanz
   uLodNah: { value: 10.0 },
-  uLodFern: { value: 250.0 },
-  uLodMinOpazitaet: { value: 0.45 },
+  uLodFern: { value: 280.0 },
+  uLodMinOpazitaet: { value: 0.52 }, // Fernere Sterne etwas präsenter
   uSpektralModulation: { value: 1.0 }
 };
 
@@ -73,9 +73,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
 
-        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.92, 1.35, nahSkala) * (0.92 + 0.36 * aIntensitaet);
-        gl_PointSize = clamp(sterngroesse, 2.2, 8.2);
+        float basisGroesse = 540.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.92, 1.45, nahSkala) * (0.92 + 0.45 * aIntensitaet);
+        gl_PointSize = clamp(sterngroesse, 2.5, 9.5); // Leicht vergrößert für besseren Kontrast
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -226,52 +226,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   _clusterLeuchten.frustumCulled = false;
   zielGruppe.add(_clusterLeuchten);
 
-  // Feines Milchstraßen-Staubband für räumliche Kuppel-Tiefe (weiche Nebelpuffs ohne Pixelrauschen)
-  const staubAnzahl = 320;
-  const staubPos = new Float32Array(staubAnzahl * 3);
-  const staubCol = new Float32Array(staubAnzahl * 3);
-  for (let i = 0; i < staubAnzahl; i++) {
-    const w = (i / staubAnzahl) * Math.PI * 2 + (Math.random() - 0.5) * 0.22;
-    const r = 69 + Math.random() * 18;
-    const streuY = (Math.random() - 0.5) * 15;
-    const x = Math.cos(w) * r;
-    const z = Math.sin(w) * r;
-    const y = streuY + Math.sin(w * 2.0 + 0.5) * 18;
-    staubPos.set([x, y, z], i * 3);
-    const hell = 0.24 + Math.random() * 0.30;
-    staubCol.set([0.32 * hell, 0.50 * hell, 0.92 * hell], i * 3);
-  }
-  const staubGeo = new THREE.BufferGeometry();
-  staubGeo.setAttribute("position", new THREE.BufferAttribute(staubPos, 3));
-  staubGeo.setAttribute("color", new THREE.BufferAttribute(staubCol, 3));
-  const staubMat = new THREE.ShaderMaterial({
-    vertexShader: `
-      attribute vec3 color;
-      varying vec3 vFarbe;
-      void main() {
-        vFarbe = color;
-        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(520.0 / max(10.0, -mvPosition.z), 6.0, 15.0);
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vFarbe;
-      void main() {
-        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
-        if (d > 1.0) discard;
-        float weich = exp(-d * d * 3.5) * (1.0 - d);
-        gl_FragColor = vec4(vFarbe, weich * 0.22);
-      }
-    `,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const staubPunkte = new THREE.Points(staubGeo, staubMat);
-  staubPunkte.frustumCulled = false;
-  zielGruppe.add(staubPunkte);
-
+  // Redundantes statisches Staubband entfernt (Logik nun zentral in himmel.js)
   return _clusterLeuchten;
 }
 
