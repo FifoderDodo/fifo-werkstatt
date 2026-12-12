@@ -372,3 +372,7 @@
 ## Version 93 – 12.12.2026
 - Meilenstein: Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, tote Modul-Funktionen aufräumen, Sternen-Nebelschleier sanft abstimmen und HUD-Visuals schärfen.
 - Politur-Meilenstein in PLAN.md ergänzt und erledigt. `aktualisiereSternbildGeometrie` in `speichereCustomLinien` integriert und HUD-Glaseffekte verfeinert.
+
+## Version 94 – 12.12.2026
+- Meilenstein: Politur: Toten Code in katalogDaten.js entfernt, Modul unter 300 Zeilen gestrafft, Sternen-Brillanz nachgeschärft und HUD-Glas-Elemente harmonisiert.
+- Politur-Meilenstein in PLAN.md aufgenommen und erledigt, ungenutzten Code in katalogDaten.js entfernt (Modul gestrafft) sowie Stern-Brillanz und HUD-Optik harmonisiert.
