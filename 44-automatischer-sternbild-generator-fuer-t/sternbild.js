@@ -130,11 +130,7 @@ export function erzeugeHintergrundSterne(szene, anzahl = 1600) {
     const sprite = new THREE.Sprite(nMat);
     const w = (i / 14) * Math.PI * 2;
     const dist = 42 + (i % 3) * 14;
-    sprite.position.set(
-      Math.cos(w) * dist,
-      Math.sin(w * 2) * 14 - 2,
-      Math.sin(w) * dist
-    );
+    sprite.position.set(Math.cos(w) * dist, Math.sin(w * 2) * 14 - 2, Math.sin(w) * dist);
     sprite.scale.setScalar(26 + (i % 4) * 8);
     gruppe.add(sprite);
   }
@@ -237,12 +233,7 @@ export function erzeugeSternbild(szene, name = "orion") {
     const stern = new THREE.Mesh(kernGeo, kernMat);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
-    stern.userData = {
-      name: s.name,
-      mag: s.mag,
-      farbe: s.farbe,
-      nebel: Boolean(s.nebel),
-    };
+    stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
     // Strahlender Stern-Glanz (bei Nebeln weiche Wolke statt Strahlen)
     const haloMat = new THREE.SpriteMaterial({
@@ -253,10 +244,10 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.78 : 0.82;
+    haloMat.userData.zielOpacity = s.nebel ? 0.65 : 0.95;
 
     const halo = new THREE.Sprite(haloMat);
-    const haloFaktor = s.nebel ? 16.5 : 8.5;
+    const haloFaktor = s.nebel ? 18.0 : 10.5;
     halo.scale.setScalar(haloFaktor);
     stern.add(halo);
 
@@ -273,16 +264,7 @@ export function erzeugeSternbild(szene, name = "orion") {
 export function zeigeTooltip(stern, position) {
   if (!tooltipEl) {
     tooltipEl = document.createElement("div");
-    tooltipEl.style.cssText = [
-      "position:fixed", "z-index:30", "pointer-events:none",
-      "padding:6px 11px", "border-radius:8px",
-      "background:rgba(10, 16, 38, 0.86)",
-      "backdrop-filter:blur(6px)",
-      "border:1px solid rgba(140, 175, 255, 0.4)",
-      "box-shadow:0 4px 14px rgba(0, 0, 0, 0.45)",
-      "color:#f0f6ff", "font-family:system-ui, -apple-system, sans-serif",
-      "font-size:13px", "white-space:nowrap", "display:none"
-    ].join(";");
+    tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:8px;background:rgba(10,16,38,0.86);backdrop-filter:blur(6px);border:1px solid rgba(140,175,255,0.4);box-shadow:0 4px 14px rgba(0,0,0,0.45);color:#f0f6ff;font-family:system-ui,sans-serif;font-size:13px;white-space:nowrap;display:none";
     document.body.appendChild(tooltipEl);
   }
 
