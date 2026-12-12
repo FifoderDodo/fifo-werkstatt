@@ -44,7 +44,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [x] Politur: Koordinatengitter-Opazität und Linien-Feinheit für subtile Integration verfeinern.
 - [x] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
-- [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
+- [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
 HUD-Dekompression gelungen: Katalog verschlankt auf 180px mit weichem Ausblend-Verlauf, Hinweis-Box kompakter und höher positioniert, Glas-Typografie auf subpixel-antialiased geschärft – der Himmelsdom atmet freier. Beim galaktischen Kern (M48) modulieren wir nun zentrale Nebelfarben und Wolkendichten über das Zentrum.
