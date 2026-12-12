@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom 3: Galaktisches Erwachen
+2026-12-12
+
+![Himmelsdom 3: Galaktisches Erwachen](20261212-153810.svg)
+
 ### Kakerlaken-Morgen in der Stadt
 2026-12-12
 
