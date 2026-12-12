@@ -98,25 +98,25 @@ export function aktualisiereSternenstaub(kamera) {
 let _nebelSchichten = [];
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
-    { n: 135, r: 105, farbe: new THREE.Color(0x1a3b82), pf: 0.03, groesse: 120.0, opa: 0.15, gal: 0.35 },
-    { n: 155, r: 130, farbe: new THREE.Color(0x182c66), pf: 0.06, groesse: 65.0,  opa: 0.22, gal: 0.55 },
-    { n: 115, r: 165, farbe: new THREE.Color(0x321855), pf: 0.12, groesse: 85.0,  opa: 0.19, gal: 0.70 },
-    { n: 85,  r: 205, farbe: new THREE.Color(0x0e3a5c), pf: 0.20, groesse: 100.0, opa: 0.16, gal: 0.40 }
+    { n: 210, r: 110, farbe: new THREE.Color(0x142b62), pf: 0.03, groesse: 140.0, opa: 0.08, gal: 0.42 },
+    { n: 240, r: 135, farbe: new THREE.Color(0x10214e), pf: 0.06, groesse: 100.0, opa: 0.09, gal: 0.60 },
+    { n: 180, r: 165, farbe: new THREE.Color(0x231442), pf: 0.10, groesse: 125.0, opa: 0.08, gal: 0.72 },
+    { n: 150, r: 200, farbe: new THREE.Color(0x0a263d), pf: 0.16, groesse: 150.0, opa: 0.07, gal: 0.48 }
   ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
   _nebelSchichten = cfg.map(c => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
     for (let i = 0; i < c.n; i++) {
-      const th = Math.random() * Math.PI * 2, neigung = Math.sin(th) * 0.32 * c.gal;
-      const phi = Math.acos(Math.max(-0.98, Math.min(0.98, (2 * Math.random() - 1) * (1.0 - c.gal * 0.45) + neigung)));
-      const rad = c.r + (Math.random() - 0.5) * 26;
+      const th = Math.random() * Math.PI * 2, neigung = Math.sin(th) * 0.28 * c.gal;
+      const phi = Math.acos(Math.max(-0.96, Math.min(0.96, (2 * Math.random() - 1) * (1.0 - c.gal * 0.5) + neigung)));
+      const rad = c.r + (Math.random() - 0.5) * 32;
       pos.set([rad * Math.sin(phi) * Math.cos(th), rad * Math.sin(phi) * Math.sin(th), rad * Math.cos(phi)], i * 3);
-      scal[i] = 0.65 + Math.random() * 0.75;
+      scal[i] = 0.8 + Math.random() * 0.6;
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aSkalierung', new THREE.BufferAttribute(scal, 1));
     const mat = new THREE.ShaderMaterial({
       uniforms: { uFarbe: { value: c.farbe }, uOpazitaet: { value: c.opa }, uGroesse: { value: c.groesse }, uZeit: { value: 0 } },
-      vertexShader: `attribute float aSkalierung; uniform float uGroesse, uZeit; varying float vAlpha, vS; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); float puls = 0.92 + 0.08 * sin(uZeit * 0.35 + position.y * 0.04); gl_PointSize = uGroesse * aSkalierung * puls * (210.0 / -mv.z); gl_Position = projectionMatrix * mv; vAlpha = 0.45 + 0.55 * sin(uZeit * 0.5 + position.x * 0.03 + position.z * 0.02); vS = aSkalierung; }`,
-      fragmentShader: `uniform vec3 uFarbe; uniform float uOpazitaet; varying float vAlpha, vS; void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; float g = smoothstep(0.5, 0.04, d); float kern = exp(-d * d * 7.5); gl_FragColor = vec4(uFarbe * (0.85 + 0.35 * vS) + vec3(0.08, 0.12, 0.22) * kern, (pow(g, 2.2) * 1.35 + kern * 0.65) * uOpazitaet * vAlpha); }`,
+      vertexShader: `attribute float aSkalierung; uniform float uGroesse, uZeit; varying float vAlpha, vS; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); float puls = 0.94 + 0.06 * sin(uZeit * 0.3 + position.y * 0.03); gl_PointSize = uGroesse * aSkalierung * puls * (190.0 / -mv.z); gl_Position = projectionMatrix * mv; vAlpha = 0.5 + 0.5 * sin(uZeit * 0.4 + position.x * 0.02 + position.z * 0.02); vS = aSkalierung; }`,
+      fragmentShader: `uniform vec3 uFarbe; uniform float uOpazitaet; varying float vAlpha, vS; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float schleier = exp(-d * d * 3.2) * (1.0 - d); gl_FragColor = vec4(uFarbe * (0.9 + 0.25 * vS), schleier * uOpazitaet * vAlpha); }`,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
     const m = new THREE.Points(geo, mat); m.userData = { pf: c.pf, bRotY: Math.random() * Math.PI }; gruppe.add(m); return m;
