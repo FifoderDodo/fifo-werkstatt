@@ -1938,3 +1938,12 @@ Politur-Meilenstein vor M48 ergänzt und abgehakt. `aktualisiereSternbildGeometr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 211 (12.12.2026 11:37)
+Vorher verstanden: In diesem Schritt tragen wir vor M48 den geforderten Politur-Meilenstein in `PLAN.md` ein und haken ihn direkt ab, indem wir die ungenutzte `aktualisiereSternbildGeometrie`-Funktion in `katalogDaten.js` fest in den Custom-Linien-Workflow einbinden und den HUD-Glasstil optisch nachschärfen. Schiefgehen könnte, dass `aktualisiereSternbildGeometrie` bei optionalen Argumenten unvollständig aufgerufen 
+
+Politur-Meilenstein in PLAN.md ergänzt und erledigt. `aktualisiereSternbildGeometrie` in `speichereCustomLinien` integriert und HUD-Glaseffekte verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
