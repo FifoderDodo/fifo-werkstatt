@@ -2249,3 +2249,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 245 (12.12.2026 22:31)
+Vorher verstanden: Version 115 verfeinert den Sternen-Shader für eisige Klarheit – Kernschärfe erhöhen, Bloom dämpfen, Halo-Weichheit straffen – und fügt 3–5 neue Meilensteine für Version 116 hinzu, wobei der erste (Shader-Präzision) sofort umgesetzt wird.
+
+PLAN.md um Version 116-Meilensteine erweitert; atmosphaere.js: uKernExponent 115→160, uBloomSchwelle 0.46→0.38, uHaloWeichheit 0.78→0.62, uKernKontrast 1.22→1.35 für nadelscharfe, kühle Sternpunkte ohne Klumpen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
