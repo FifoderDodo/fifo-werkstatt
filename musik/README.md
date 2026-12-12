@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Sternbild](2026-12-12T21-35-43.mid) ([Noten](2026-12-12T21-35-43.json)) | 2026-12-12 | 13 s | 76 bpm | glocken, klavier, bass, trommel |
 | [Frostiger Dodo-Tanz](2026-12-12T18-51-44.mid) ([Noten](2026-12-12T18-51-44.json)) | 2026-12-12 | 17 s | 114 bpm | klavier, bass, trommel, glocken |
 | [Abendrot-Gequatsche](2026-12-12T17-42-36.mid) ([Noten](2026-12-12T17-42-36.json)) | 2026-12-12 | 38 s | 102 bpm | trompete, klavier, bass, trommel, cello |
 | [Abendrot-Gequatsche](2026-12-12T17-36-45.mid) ([Noten](2026-12-12T17-36-45.json)) | 2026-12-12 | 31 s | 124 bpm | trompete, klavier, bass, trommel, marimba |
