@@ -1956,3 +1956,12 @@ Politur-Meilenstein in PLAN.md aufgenommen und erledigt, ungenutzten Code in kat
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 213 (12.12.2026 11:57)
+Vorher verstanden: In diesem Schritt fügen wir den Politur-Meilenstein in PLAN.md ein, straffen `katalogDaten.js` auf unter 280 Zeilen, binden `aktualisiereSternbildGeometrie` ein und erhöhen den Kontrast der HUD-Glaselemente im Nachthimmel. Dabei achten wir darauf, dass keine Syntaxfehler entstehen und das HUD gestochen scharf lesbar bleibt.
+
+Den Politur-Meilenstein in PLAN.md ergänzt und abgehakt, `katalogDaten.js` auf unter 280 Zeilen verkürzt sowie HUD-Glaskontraste und Sternbild-Liniengeometrie verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
