@@ -47,7 +47,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.PointsMaterial({ size: 5.5, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  const mat = new THREE.PointsMaterial({ size: 6.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p); return p;
 }
 
@@ -101,7 +101,8 @@ export function erzeugeDeepSpaceNebel(szene) {
     { n: 220, r: 110, farbe: new THREE.Color(0x18306e), pf: 0.03, groesse: 155.0, opa: 0.10, gal: 0.42 },
     { n: 250, r: 135, farbe: new THREE.Color(0x14275a), pf: 0.06, groesse: 118.0, opa: 0.11, gal: 0.60 },
     { n: 200, r: 165, farbe: new THREE.Color(0x2c1754), pf: 0.10, groesse: 142.0, opa: 0.10, gal: 0.72 },
-    { n: 160, r: 200, farbe: new THREE.Color(0x0e2c48), pf: 0.16, groesse: 165.0, opa: 0.09, gal: 0.48 }
+    { n: 160, r: 200, farbe: new THREE.Color(0x0e2c48), pf: 0.16, groesse: 165.0, opa: 0.09, gal: 0.48 },
+    { n: 120, r: 85, farbe: new THREE.Color(0x4a4a8e), pf: 0.02, groesse: 220.0, opa: 0.14, gal: 0.95 }
   ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
   _nebelSchichten = cfg.map(c => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
