@@ -2118,3 +2118,12 @@ Ein neuer Meilenstein zur Politur wurde in den PLAN.md eingefügt und direkt umg
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch die grobe Rasterung teilweise wie pixelige Klumpen statt wie feine Lichtpunkte. Die Menüelemente sind sehr stark verteilt und wirken durch die dunkle Transparenz und die Vielzahl an Textboxen etwas überladen, auch wenn sie nicht mehr als ein Drittel des Bildsch Behebe genau das.
 ```
+
+## Teil 231 (12.12.2026 17:13)
+Vorher verstanden: Dieser Schritt verfeinert die visuelle Schärfe der Sternpunkte durch Justierung der Shader-Uniforms und entzerrt die Benutzeroberfläche, um dem &quot;überladenen&quot; Eindruck entgegenzuwirken. Ein Risiko besteht darin, dass die Sterne bei zu hohem Exponenten für schwächere Displays zu dunkel werden könnten.
+
+Shader-Parameter für nadelscharfe Sterne (Exponent 140) und Bloom-Schwellenwert angepasst; HUD-Layout dekomprimiert und Typografie für bessere Lesbarkeit auf dunklem Grund geschärft. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
