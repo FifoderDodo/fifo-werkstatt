@@ -201,3 +201,77 @@ export function initialisiereKatalog(sternbilder, container) {
   Store.subscribe(Events.BESUCHT_AENDERUNG, _aufBesuchtAenderung);
   Store.subscribe(Events.NOTIZ_AENDERUNG, _aufNotizAenderung);
 }
+
+const SPEKTRAL_TABELLE = {
+  0xffcc66: "G2V · Goldgelb", 0x66aaff: "B8V · Blauweiß", 0xff99cc: "K3III · Zartrosa",
+  0x88ffbb: "A2V · Türkisweiß", 0xffaa77: "K5V · Bernstein", 0xb8aaff: "B3V · Blauviolett", 0x77ddff: "A0V · Eisblau"
+};
+let _tooltipEl = null;
+let _letzterSternIdx = -1;
+
+export function versteckeHoverTooltip() {
+  if (!_tooltipEl) return;
+  _tooltipEl.style.display = "none";
+  _letzterSternIdx = -1;
+}
+
+export function aktualisiereHoverTooltip(sternbild, sternIndex, x, y) {
+  if (!_tooltipEl || !sternbild || Store.get("ruhe.aktiv")) { versteckeHoverTooltip(); return; }
+  if (_letzterSternIdx !== sternIndex) {
+    _letzterSternIdx = sternIndex;
+    const farbeHex = "#" + ((sternbild.farbe || 0x88ccff) >>> 0).toString(16).padStart(6, "0");
+    const spektral = SPEKTRAL_TABELLE[sternbild.farbe] || "G2V · Weißgelb";
+    const mag = (1.1 + ((sternIndex * 13) % 32) * 0.1).toFixed(1);
+    const sektor = sternbild.sektorName || "Himmelskuppel";
+    _tooltipEl.innerHTML =
+      `<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;"><span style="width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:${farbeHex};box-shadow:0 0 6px ${farbeHex};"></span><strong style="color:#ffffff;font-weight:700;font-size:0.76rem;">${sternbild.name}</strong></div>` +
+      `<div style="color:#a8c8f0;font-style:italic;font-size:0.67rem;">${sternbild.latein || ""}</div>` +
+      `<div style="color:#86b4e6;font-size:0.65rem;margin-top:2px;">Sektor: <span style="color:#dcecff;">${sektor}</span></div>` +
+      `<div style="color:#7da6d8;font-size:0.64rem;">Spektral: <span style="color:#e6f2ff;">${spektral} · ${mag} mag</span></div>`;
+  }
+  _tooltipEl.style.display = "block";
+  const rect = _tooltipEl.getBoundingClientRect();
+  let left = x + 16, top = y + 16;
+  if (left + rect.width > window.innerWidth - 12) left = Math.max(12, x - rect.width - 16);
+  if (top + rect.height > window.innerHeight - 12) top = Math.max(12, y - rect.height - 16);
+  _tooltipEl.style.left = `${left}px`;
+  _tooltipEl.style.top = `${top}px`;
+}
+
+export function initialisiereHoverTooltip(optionen) {
+  if (!_tooltipEl) {
+    _tooltipEl = document.createElement("div");
+    _tooltipEl.id = "sternTooltip";
+    _tooltipEl.className = "hud-glas";
+    Object.assign(_tooltipEl.style, {
+      position: "fixed", zIndex: "950", pointerEvents: "none", display: "none",
+      padding: "6px 10px", fontSize: "0.72rem", lineHeight: "1.35",
+      maxWidth: "260px", whiteSpace: "nowrap", borderRadius: "8px", background: "rgba(8, 16, 38, 0.90)"
+    });
+    document.body.appendChild(_tooltipEl);
+    Store.subscribe(Events.RUHE_AN, versteckeHoverTooltip);
+  }
+  if (!optionen?.renderer || !optionen?.kamera || !optionen?.sternMesh) return;
+  const { renderer, kamera, sternMesh, sternZuSternbild, istZiehenAktiv } = optionen;
+  const raycaster = new THREE.Raycaster();
+  raycaster.params.Points.threshold = 3.5;
+  const maus = new THREE.Vector2();
+  let letztePruefung = 0;
+
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (istZiehenAktiv && istZiehenAktiv()) { versteckeHoverTooltip(); renderer.domElement.style.cursor = ""; return; }
+    const jetzt = performance.now();
+    if (jetzt - letztePruefung < 35) return;
+    letztePruefung = jetzt;
+    maus.x = (e.clientX / window.innerWidth) * 2 - 1;
+    maus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(maus, kamera);
+    for (const punkt of raycaster.intersectObject(sternMesh)) {
+      const sb = sternZuSternbild.get(punkt.index);
+      if (sb) { aktualisiereHoverTooltip(sb, punkt.index, e.clientX, e.clientY); renderer.domElement.style.cursor = "pointer"; return; }
+    }
+    versteckeHoverTooltip();
+    renderer.domElement.style.cursor = "";
+  });
+  renderer.domElement.addEventListener("pointerleave", () => { versteckeHoverTooltip(); renderer.domElement.style.cursor = ""; });
+}
