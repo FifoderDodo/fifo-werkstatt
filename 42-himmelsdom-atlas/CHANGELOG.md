@@ -384,3 +384,7 @@
 ## Version 96 – 12.12.2026
 - Meilenstein: Politur: Tiefenraum-Nebel mit kosmischem Farbgradienten veredeln, himmel.js unter 270 Zeilen straffen und HUD-Glaseffekte harmonisieren.
 - himmel.js gestrafft und die Deep-Space-Nebel-Shader mit organischerem Farbverlauf optimiert, HUD-Stil verfeinert und Politur-Meilenstein in PLAN.md dokumentiert.
+
+## Version 97 – 12.12.2026
+- Meilenstein: Politur: Nebel-Texturierung durch Shader-Glättung verfeinern, galaktische Dichte-Zonen integrieren und tote Shader-Parameter in himmel.js entfernen.
+- Shader-Logik für Tiefenraum-Nebel in `himmel.js` um organische Dichte-Variationen erweitert und eine zusätzliche galaktische Kern-Ebene für mehr Räumlichkeit integriert; PLAN.md aktualisiert. Den Fehler gleich repariert.
