@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rote Ameise im Frost: Sternbild
+2026-12-12
+
+![Rote Ameise im Frost: Sternbild](20261212-190222.svg)
+
 ### Dodo Major: Der Sternenmaler
 2026-12-12
 
