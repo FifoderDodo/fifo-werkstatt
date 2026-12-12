@@ -2055,3 +2055,12 @@ Sternen-Präsenz und Himmelsdom-Tiefe mittels Leucht-Aura-Filterung und kosmisch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 224 (12.12.2026 15:28)
+Vorher verstanden: Der Schritt fokussiert sich auf die visuelle Politur des Deep-Space-Nebels, um räumliche Tiefe und eine galaktische Kern-Struktur vorzubereiten. Dabei werden ungenutzte Uniforms bereinigt und die Farbmodulation für eine organischere Verschmelzung der Schichten im Himmelsdom verfeinert.
+
+Die Nebel-Shader in `himmel.js` wurden um eine Zentrum-Attraktion ergänzt, um den galaktischen Kern visuell anzudeuten, und die CSS-Glas-Effekte in der `index.html` wurden für bessere Lesbarkeit nachgeschärft. Zudem wurde das Projekt-Archiv um den Politur-Meilenstein in der `PLAN.md` ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
