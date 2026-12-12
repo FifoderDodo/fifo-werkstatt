@@ -247,29 +247,29 @@ export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe = new THREE.Group();
   _ringeGruppe.name = "HimmelsRinge";
 
-  // 1. Himmelsäquator (XZ-Ebene, kühles Blau)
+  // 1. Himmelsäquator (XZ-Ebene, kühles Blau) – dezenter
   const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.0));
-  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x6699dd, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+  const aequatorMat = new THREE.LineBasicMaterial({ color: 0x5a8ccc, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
   _ringeGruppe.add(new THREE.Line(aequatorGeo, aequatorMat));
-  _ringeGruppe.add(teilstriche(58.0, 24, 1.1, 0x6699dd, 0.19));
+  _ringeGruppe.add(teilstriche(58.0, 24, 1.1, 0x5a8ccc, 0.13));
 
-  // 2. Ekliptik (23.44° Neigung, warmes Gold)
+  // 2. Ekliptik (23.44° Neigung, warmes Gold) – dezenter
   const ekliptikGruppe = new THREE.Group();
   ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
   const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.4));
-  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xd8a855, transparent: true, opacity: 0.21, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xc4964a, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false });
   ekliptikGruppe.add(new THREE.Line(ekliptikGeo, ekliptikMat));
-  ekliptikGruppe.add(teilstriche(58.4, 12, 1.3, 0xd8a855, 0.22));
+  ekliptikGruppe.add(teilstriche(58.4, 12, 1.3, 0xc4964a, 0.15));
   _ringeGruppe.add(ekliptikGruppe);
 
-  // 3. Koordinatengitter (Rektaszension/Deklination-Struktur)
+  // 3. Koordinatengitter (Rektaszension/Deklination-Struktur) – feiner
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "HimmelsMeridian";
   for (let i = 1; i < 6; i++) {
     const r = 58.0 * Math.sin((i * Math.PI) / 6);
     const h = 58.0 * Math.cos((i * Math.PI) / 6);
     const geo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(r));
-    const mat = new THREE.LineBasicMaterial({ color: 0x446699, transparent: true, opacity: 0.08, depthWrite: false });
+    const mat = new THREE.LineBasicMaterial({ color: 0x3d5a8a, transparent: true, opacity: 0.05, depthWrite: false });
     const ring = new THREE.Line(geo, mat);
     ring.position.y = h;
     _meridianGruppe.add(ring);
