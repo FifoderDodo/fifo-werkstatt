@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M43 abgeschlossen: Mehrschichtige Deep-Space-Nebelschichten (Indigo, Violett, Cyan) mit weichem additiven Radial-Shader und dynamischem Parallax-Versatz bei Maus-/Kamerabewegung integriert. Nächster Schritt: M44 – Interaktives Sternbild-Audio-Klangbild mit generativer Klangsynthese.
+M44 abgeschlossen: Generatives Sternbild-Audio-Klangbild mit mikrotonalen Pentatonik-Resonanzen, Stereo-Panning und samtigem Feedback bei Sternbild-Fokus und Tour-Wechsel implementiert. Nächster Schritt: M45 – Touch- & Gesten-Optimierung mit Zwei-Finger-Steuerung für mobile Endgeräte.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -108,5 +108,5 @@ M43 abgeschlossen: Mehrschichtige Deep-Space-Nebelschichten (Indigo, Violett, Cy
 - [x] M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
 - [x] Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
 - [x] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
-- [ ] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
+- [x] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
 - [ ] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
