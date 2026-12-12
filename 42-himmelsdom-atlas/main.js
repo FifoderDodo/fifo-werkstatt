@@ -13,7 +13,9 @@ import {
   erzeugeSternenstaub,
   aktualisiereSternenstaub,
   erzeugeSternschnuppen,
-  aktualisiereSternschnuppen
+  aktualisiereSternschnuppen,
+  erzeugeDeepSpaceNebel,
+  aktualisiereDeepSpaceNebel
 } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -40,8 +42,14 @@ konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
+erzeugeDeepSpaceNebel(szene);
 erzeugeSternenstaub(szene, 360);
 const sternSchnuppen = erzeugeSternschnuppen(szene);
+let mausOffset = { x: 0, y: 0 };
+window.addEventListener("pointermove", (e) => {
+  mausOffset.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mausOffset.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
@@ -462,6 +470,7 @@ los(() => {
   aktualisiereHimmelHighlight();
   aktualisiereSternenstaub(kamera);
   aktualisiereSternschnuppen(sternSchnuppen, dt);
+  aktualisiereDeepSpaceNebel(kamera, mausOffset, dt);
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
   aktualisiereFokusRetikel(dt);
