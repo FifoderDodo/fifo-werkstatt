@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      overflow: hidden;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: radial-gradient(circle at 50% 48%, #06112a 0%, #030714 85%);
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      filter: contrast(1.05) brightness(1.05);
+    }
+    .kosmische-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(3, 7, 16, 0.8) 100%);
+    }
+    button { font-family: inherit; }
+    .hud-glas {
+      background: radial-gradient(150% 150% at 20% 20%, rgba(4, 12, 32, 0.62), rgba(2, 6, 16, 0.86));
+      border: 1px solid rgba(160, 220, 255, 0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(220, 245, 255, 0.06);
+      color: #eaf4ff;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+    }
+    .hud-knopf, .nav-knopf {
+      background: rgba(10, 22, 48, 0.52);
+      color: #c8dfff;
+      border: 1px solid rgba(140, 195, 255, 0.28);
+      border-radius: 6px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .hud-knopf:hover, .nav-knopf:hover {
+      background: rgba(40, 80, 165, 0.82);
+      border-color: rgba(190, 225, 255, 0.65);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(95, 175, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    #katalogContainer {
+      position: fixed;
+      top: 28px;
+      left: 28px;
+      width: 180px;
+      max-height: 68vh;
+      overflow-y: auto;
+      z-index: 900;
+      padding: 10px 8px;
+      font-size: 0.74rem;
+    }
+    #katalogContainer::-webkit-scrollbar { width: 2px; }
+    #katalogContainer::-webkit-scrollbar-thumb {
+      background: rgba(150, 195, 255, 0.35);
+      border-radius: 4px;
+    }
+    #katalogContainer::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .atlas-btn {
+      background: rgba(12, 32, 70, 0.9);
+      border: 1px solid rgba(170, 215, 255, 0.55);
+      border-radius: 6px;
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.015em;
+    }
+    .atlas-btn:hover {
+      background: rgba(35, 68, 135, 0.92);
+      border-color: rgba(185, 220, 255, 0.75);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(150, 205, 255, 0.4);
+    }
+    .hinweis-box {
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      text-align: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c0dfff;
+      background: rgba(2, 6, 18, 0.62);
+      border: 1px solid rgba(130, 190, 255, 0.18);
+      padding: 4px 18px;
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .hinweis-taste {
+      display: inline-block;
+      padding: 1px 5px;
+      margin: 0 1px;
+      border-radius: 4px;
+      background: rgba(40, 85, 155, 0.42);
+      border: 1px solid rgba(150, 205, 255, 0.35);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.68rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="kosmische-vignette"></div>
+  <div id="katalogContainer" class="hud-glas">
+    <div style="font-weight: 700; margin-bottom: 10px; color: #ffffff; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</div>
+    <div id="atlasStatus" style="font-size: 0.7rem; color: #b5daff; font-weight: 500; letter-spacing: 0.06em;">Lade Sterne...</div>
+  </div>
+  <div id="hinweisBox" class="hinweis-box" style="opacity: 0.92;">Ziehen: Drehen • Stern anklicken • Winter-Sterne: Orion, Stier & Zwillinge • <span class="hinweis-taste">H</span> Ruhe</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
