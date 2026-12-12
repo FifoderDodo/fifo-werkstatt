@@ -106,6 +106,7 @@ M41 abgeschlossen: Retikel nutzt jetzt kamerabasiertes Billboarding (Quaternion-
 
 ## Meilensteine Version 86 (nächste Hauptversion)
 - [x] M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
+- [x] Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
 - [ ] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
 - [ ] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
 - [ ] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
