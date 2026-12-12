@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.46 },
-  uKernExponent: { value: 115.0 }, // Erhöhte Pinpoint-Schärfe gegen Halo-Klumpenbildung
+  uBloomSchwelle: { value: 0.38 },
+  uKernExponent: { value: 160.0 }, // Eisige Klarheit: nadelscharfe Kernpunkte gegen jede Klumpenbildung
   uLodNah: { value: 10.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -13,8 +13,8 @@ export const _funkelUniforms = {
 export const _clusterUniforms = {
   uZeit: { value: 0 },
   uLeuchtStaerke: { value: 1.15 },
-  uHaloWeichheit: { value: 0.78 },
-  uKernKontrast: { value: 1.22 }
+  uHaloWeichheit: { value: 0.62 }, // Straffere Halo-Übergänge für klare Konturen
+  uKernKontrast: { value: 1.35 }   // Höherer Kontrast für eisige Brillanz
 };
 
 let _clusterLeuchten = null;
@@ -259,18 +259,20 @@ export function aktiviereSpektralFarben(aktiv = true) {
 
 /**
  * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
+ * Standardwerte auf eisige Klarheit kalibriert (v115).
  */
-export function justiereClusterHalo({ weichheit = 0.82, kernKontrast = 1.25 } = {}) {
+export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 140.0;
+  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 160.0;
 }
 
 /**
  * Feinjustiert die Lichtstreuung für ein spezifisches Sternbild (z. B. „Der Himmlische Nusssammler“).
  * Weichere Halo-Übergänge und reduzierter Kern-Kontrast für 7-Sterne-Gruppierungen.
+ * Basis-Werte v115: weichheit 0.62, kernKontrast 1.35.
  */
-export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.65, kernKontrast = 0.95, bloomFaktor = 0.88 } = {}) {
+export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.62, kernKontrast = 1.35, bloomFaktor = 0.88 } = {}) {
   if (sternbildName !== "Der Himmlische Nusssammler") return;
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
