@@ -2303,3 +2303,12 @@ Funkel-Shader in atmosphaere.js um Black-Body-Farbberechnung aus aSpektral erwei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 251 (13.12.2026 00:03, von Fifos KI)
+Vorher verstanden: Die fehlende Verdrahtung des Spektral-Toggles (`Events.SPEKTRAL_TOGGLE`) zwischen `katalogUI.js`, `stateMachine.js` und `main.js` wird geschlossen und die spektrale Farbtrennung bei hellen Sternen im Funkel-Shader in `atmosphaere.js` verfeinert, damit M116-2 vollständig messbar und per UI umschaltbar funktioniert.
+
+`Events.SPEKTRAL_TOGGLE` in `stateMachine.js` ergänzt und in `main.js` an `aktiviereSpektralFarben` gebunden, den Funkel-Shader in `atmosphaere.js` für subtile spektrale Farbtrennung bei hellen Sternen (`vIntensitaet`) verfeinert und `PLAN.md` unter „Nächstes Mal“ aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
