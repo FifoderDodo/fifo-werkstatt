@@ -103,3 +103,9 @@ M41 abgeschlossen: Retikel nutzt jetzt kamerabasiertes Billboarding (Quaternion-
 - [x] M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
 - [x] M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
 - [x] M41: Konstellations-Fokus-Retikel & HUD-Feinschliff – Ein feiner, animierter Zielring um das fokussierte Sternbild im 3D-Raum sowie Beseitigung überlappender Hinweis-Banner am unteren Bildschirmrand.
+
+## Meilensteine Version 86 (nächste Hauptversion)
+- [x] M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
+- [ ] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
+- [ ] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
+- [ ] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
