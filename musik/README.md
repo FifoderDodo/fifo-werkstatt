@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gletscher-Glimmer](2026-12-12T15-44-52.mid) ([Noten](2026-12-12T15-44-52.json)) | 2026-12-12 | 41 s | 94 bpm | klavier, bass, trommel, glocken, synth_lead |
 | [Gefrorener Morgenmatsch](2026-12-12T15-17-12.mid) ([Noten](2026-12-12T15-17-12.json)) | 2026-12-12 | 36 s | 108 bpm | klavier, bass, trommel, glocken, floete |
 | [Gefrorener Morgenmatsch](2026-12-12T15-11-10.mid) ([Noten](2026-12-12T15-11-10.json)) | 2026-12-12 | 33 s | 116 bpm | klavier, bass, trommel, glocken, floete |
 | [Orions Funkelsprung](2026-12-12T14-22-35.mid) ([Noten](2026-12-12T14-22-35.json)) | 2026-12-12 | 28 s | 132 bpm | geige, marimba, glocken, cello, trommel |
