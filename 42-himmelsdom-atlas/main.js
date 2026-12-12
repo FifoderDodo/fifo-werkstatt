@@ -114,6 +114,166 @@ function aktualisiereKameraAnimation() {
   if (fortschritt >= 1) kameraAnim = null;
 }
 
+// --- Fokus-Retikel (animierter Zielring) ---
+let _fokusRetikel = null;
+let _retikelSternbild = null;
+let _retikelWinkel = 0;
+
+function erzeugeFokusRetikel(radius, farbe = 0x88ccff) {
+  const gruppe = new THREE.Group();
+  const mat = new THREE.LineBasicMaterial({
+    color: farbe,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const segmente = 64;
+  // Äußerer Ring
+  const aussenPunkte = [];
+  for (let i = 0; i <= segmente; i++) {
+    const w = (i / segmente) * Math.PI * 2;
+    aussenPunkte.push(new THREE.Vector3(Math.cos(w) * radius, Math.sin(w) * radius, 0));
+  }
+  const aussenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(aussenPunkte), mat);
+  gruppe.add(aussenRing);
+
+  // Innerer Ring (etwas kleiner)
+  const innenPunkte = [];
+  for (let i = 0; i <= segmente; i++) {
+    const w = (i / segmente) * Math.PI * 2;
+    innenPunkte.push(new THREE.Vector3(Math.cos(w) * radius * 0.72, Math.sin(w) * radius * 0.72, 0));
+  }
+  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innenPunkte), mat.clone());
+  gruppe.add(innenRing);
+
+  // Vier Markierungspunkte (N/S/O/W)
+  const markMat = new THREE.LineBasicMaterial({
+    color: farbe,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const marken = new THREE.Group();
+  for (let m = 0; m < 4; m++) {
+    const w = (m / 4) * Math.PI * 2;
+    const r = radius * 1.05;
+    const punkte = [
+      new THREE.Vector3(Math.cos(w) * r * 0.9, Math.sin(w) * r * 0.9, 0),
+      new THREE.Vector3(Math.cos(w) * r * 1.15, Math.sin(w) * r * 1.15, 0)
+    ];
+    const linie = new THREE.Line(new THREE.BufferGeometry().setFromPoints(punkte), markMat.clone());
+    marken.add(linie);
+  }
+  gruppe.add(marken);
+
+  gruppe.userData = { aussenRing, innenRing, marken, basisRadius: radius, farbe };
+  return gruppe;
+}
+
+function zeigeFokusRetikel(sternbild, radius) {
+  if (_fokusRetikel) {
+    szene.remove(_fokusRetikel);
+    _fokusRetikel.userData.aussenRing.geometry.dispose();
+    _fokusRetikel.userData.innenRing.geometry.dispose();
+    _fokusRetikel.userData.marken.children.forEach(m => m.geometry.dispose());
+  }
+  _fokusRetikel = erzeugeFokusRetikel(radius, sternbild.farbe || 0x88ccff);
+  // Positioniere auf Sternbild-Zentrum (in Weltkoordinaten mit Rotation)
+  const rotY = sternbildLinienGruppe ? sternbildLinienGruppe.rotation.y : 0;
+  const zentrumWelt = berechneSternbildZentrum(sternbild).clone()
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+  _fokusRetikel.position.copy(zentrumWelt);
+  // Ausrichtung: Ring steht senkrecht zur Blickrichtung (flach zur Kamera)
+  _fokusRetikel.lookAt(kamera.position);
+  _fokusRetikel.rotateX(Math.PI / 2);
+  szene.add(_fokusRetikel);
+  _retikelSternbild = sternbild;
+  _retikelWinkel = 0;
+
+  // Einblenden mit Animation
+  const mats = [
+    _fokusRetikel.userData.aussenRing.material,
+    _fokusRetikel.userData.innenRing.material,
+    ..._fokusRetikel.userData.marken.children.map(m => m.material)
+  ];
+  mats.forEach(mat => { mat.opacity = 0; });
+  _retikelEinblendStart = performance.now() / 1000;
+}
+
+let _retikelEinblendStart = 0;
+const _retikelEinblendDauer = 0.6;
+
+function aktualisiereFokusRetikel(dt) {
+  if (!_fokusRetikel || !_retikelSternbild) return;
+
+  const jetzt = performance.now() / 1000;
+
+  // Einblend-Animation
+  if (_retikelEinblendStart > 0) {
+    const fortschritt = Math.min(1, (jetzt - _retikelEinblendStart) / _retikelEinblendDauer);
+    const eased = easeInOutCubic(fortschritt);
+    const mats = [
+      _fokusRetikel.userData.aussenRing.material,
+      _fokusRetikel.userData.innenRing.material,
+      ..._fokusRetikel.userData.marken.children.map(m => m.material)
+    ];
+    mats.forEach(mat => { mat.opacity = eased * 0.85; });
+    if (fortschritt >= 1) _retikelEinblendStart = 0;
+  }
+
+  // Rotation & Pulsieren
+  _retikelWinkel += dt * 0.35;
+  _fokusRetikel.rotation.z = _retikelWinkel * 0.5;
+
+  const puls = 1 + Math.sin(jetzt * 2.2) * 0.06;
+  const basisR = _fokusRetikel.userData.basisRadius;
+  _fokusRetikel.userData.aussenRing.scale.setScalar(puls);
+  _fokusRetikel.userData.innenRing.scale.setScalar(puls * 0.92);
+  _fokusRetikel.userData.marken.scale.setScalar(puls);
+
+  // Retikel folgt der Himmelsrotation (mitdrehen mit Sternbild-Gruppe)
+  if (sternbildLinienGruppe) {
+    const rotY = sternbildLinienGruppe.rotation.y;
+    const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).clone()
+      .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    _fokusRetikel.position.lerp(zentrumWelt, 0.1);
+    // Immer zur Kamera ausgerichtet (billboard-artig)
+    _fokusRetikel.lookAt(kamera.position);
+    _fokusRetikel.rotateX(Math.PI / 2);
+  }
+}
+
+function entferneFokusRetikel() {
+  if (!_fokusRetikel) return;
+  // Ausblenden
+  const mats = [
+    _fokusRetikel.userData.aussenRing.material,
+    _fokusRetikel.userData.innenRing.material,
+    ..._fokusRetikel.userData.marken.children.map(m => m.material)
+  ];
+  const start = performance.now() / 1000;
+  const dauer = 0.35;
+  const ausblenden = () => {
+    const jetzt = performance.now() / 1000;
+    const fortschritt = Math.min(1, (jetzt - start) / dauer);
+    const eased = 1 - easeInOutCubic(fortschritt);
+    mats.forEach(mat => { mat.opacity = eased * 0.85; });
+    if (fortschritt < 1) requestAnimationFrame(ausblenden);
+    else {
+      szene.remove(_fokusRetikel);
+      _fokusRetikel.userData.aussenRing.geometry.dispose();
+      _fokusRetikel.userData.innenRing.geometry.dispose();
+      _fokusRetikel.userData.marken.children.forEach(m => m.geometry.dispose());
+      _fokusRetikel = null;
+      _retikelSternbild = null;
+    }
+  };
+  ausblenden();
+}
+
 gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
 setzeSternMeshRef(sternMesh);
 setzeSternbilderDaten(STERNBILDER);
@@ -147,8 +307,12 @@ function waehleSternbild(sternbild) {
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
   // Kamera-Fokus über Store-Event auslösen
   const zentrum = berechneSternbildZentrum(sternbild);
-  const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
+  const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zentrum);
   starteKameraAnimation(weltZentrum, kameraEnde);
+
+  // Fokus-Retikel anzeigen
+  const retikelRadius = Math.max(rahmenRadius * 1.15, 4.5);
+  zeigeFokusRetikel(sternbild, retikelRadius);
 
   // Spezielle Lichtstreuung für Entdecker-Meilenstein „Der Himmlische Nusssammler“
   if (sternbild.name === "Der Himmlische Nusssammler" && typeof justiereSternbildLichtstreuung === "function") {
@@ -175,6 +339,26 @@ initialisiereKatalog(STERNBILDER, katalogEl);
 initialisiereSternenReise(STERNBILDER);
 initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZuSternbild: _sternZuSternbild, istZiehenAktiv: () => Boolean(_zeigerStart) });
 
+// Hinweis-Box: nach kurzer Zeit einblenden, bei Interaktion ausblenden
+let _hinweisTimer = null;
+const hinweisBox = document.getElementById("hinweisBox");
+function zeigeHinweisBox() {
+  if (!hinweisBox || Store.get("ruhe.aktiv")) return;
+  hinweisBox.style.transition = "opacity 0.5s ease";
+  hinweisBox.style.opacity = "0.85";
+}
+function versteckeHinweisBox() {
+  if (!hinweisBox) return;
+  hinweisBox.style.transition = "opacity 0.4s ease";
+  hinweisBox.style.opacity = "0";
+}
+function hinweisBoxZuruecksetzen() {
+  if (_hinweisTimer) clearTimeout(_hinweisTimer);
+  _hinweisTimer = setTimeout(() => {
+    if (!Store.get("ruhe.aktiv")) zeigeHinweisBox();
+  }, 4000);
+}
+
 // Globale Steuerung für Ruhe-Modus
 window.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "h") {
@@ -182,7 +366,12 @@ window.addEventListener("keydown", (e) => {
     Store.set("ruhe.aktiv", !aktuell);
     Store.emit(!aktuell ? "ruhe:an" : "ruhe:aus");
   }
+  hinweisBoxZuruecksetzen();
 });
+
+// Maus/Touch-Interaktion blendet Hinweis aus
+renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
+renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
 
 // Store-Event-Subscriptions für Kamera-Fokus & Modi
 Store.subscribe("fokus:wechsel", (payload) => {
@@ -190,12 +379,14 @@ Store.subscribe("fokus:wechsel", (payload) => {
     if (istSternenReiseAktiv()) stoppeSternenReise();
     waehleSternbild(payload.sternbild);
   }
+  hinweisBoxZuruecksetzen();
 });
 
 Store.subscribe("tour:wechsel", (payload) => {
   if (payload && payload.sternbild) {
     waehleSternbild(payload.sternbild);
   }
+  hinweisBoxZuruecksetzen();
 });
 
 Store.subscribe("vergleich:start", (payload) => {
@@ -203,25 +394,29 @@ Store.subscribe("vergleich:start", (payload) => {
     highlightSternbilderIn3D([payload.sternbild]);
     // Vergleichs-Highlight ohne Kamerafahrt
   }
+  hinweisBoxZuruecksetzen();
 });
 
 Store.subscribe("vergleich:stop", () => {
   highlightSternbilderIn3D([]);
+  hinweisBoxZuruecksetzen();
 });
 
 Store.subscribe("ruhe:an", () => {
-  document.querySelectorAll(".hud-glas, .hinweis-box, #sternen-reise-ui, #katalogContainer").forEach(el => {
+  document.querySelectorAll(".hud-glas, #hinweisBox, #sternen-reise-ui, #katalogContainer").forEach(el => {
     el.style.opacity = "0";
     el.style.pointerEvents = "none";
     el.style.transition = "opacity 0.6s ease";
   });
+  if (_fokusRetikel) entferneFokusRetikel();
 });
 
 Store.subscribe("ruhe:aus", () => {
-  document.querySelectorAll(".hud-glas, .hinweis-box, #sternen-reise-ui, #katalogContainer").forEach(el => {
+  document.querySelectorAll(".hud-glas, #hinweisBox, #sternen-reise-ui, #katalogContainer").forEach(el => {
     el.style.opacity = "1";
     el.style.pointerEvents = "auto";
   });
+  hinweisBoxZuruecksetzen();
 });
 
 const _raycaster = new THREE.Raycaster();
@@ -231,6 +426,7 @@ let _zeigerStart = null;
 
 renderer.domElement.addEventListener("pointerdown", (e) => {
   if (e.button === 0) _zeigerStart = { x: e.clientX, y: e.clientY };
+  hinweisBoxZuruecksetzen();
 });
 
 renderer.domElement.addEventListener("pointerup", (e) => {
@@ -250,10 +446,14 @@ renderer.domElement.addEventListener("pointerup", (e) => {
       break;
     }
   }
+  hinweisBoxZuruecksetzen();
 });
 
 let himmelWinkel = 0;
 let _letzteFrameZeit = performance.now() / 1000;
+// Initiale Hinweis-Box anzeigen
+hinweisBoxZuruecksetzen();
+
 los(() => {
   if (renderer.domElement.clientWidth !== window.innerWidth || renderer.domElement.clientHeight !== window.innerHeight) {
     window.dispatchEvent(new Event("resize"));
@@ -275,4 +475,5 @@ los(() => {
   aktualisiereSternschnuppen(sternSchnuppen, dt);
   aktualisiereHimmelsKompass(kamera);
   aktualisiereSternenReise();
+  aktualisiereFokusRetikel(dt);
 });
