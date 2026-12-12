@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Sternbild-Spuren: Die Ameise unter dem eiskalten Orion
+2026-12-12
+
+![Serie Sternbild-Spuren: Die Ameise unter dem eiskalten Orion](20261212-091730.svg)
+
 ### Tierdoku-Tagebuch: Der Krumme Frostbeutel als Sternenkonstellation über dem Park
 2026-12-12
 
