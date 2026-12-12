@@ -1821,3 +1821,12 @@ Vorher verstanden: Für Meilenstein M39 werden in `himmel.js` periodische, über
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 198 (12.12.2026 01:01, von Fifos KI)
+Vorher verstanden: Für Meilenstein M40 soll beim Überfahren eines Sternbild-Sterns mit der Maus ein kompakter Glas-Tooltip mit Sternbild-Name, Latein, Sektor und Spektral-Daten erscheinen, ohne die Sicht zu verdecken; schiefgehen können fehlende Sektor-Namen an den Sternbildern, zu häufiges Raycasting bei Mausbewegung oder ein Abschneiden des Tooltips am Bildschirmrand.
+
+Neues Modul `hoverTooltip.js` mit kompaktem `.hud-glas`-Tooltip, Rand-Umklappen und Spektral-Daten angelegt, in `main.js` Sektor-Namen (`Nord-Krone`, `Äquator-Band`, `Süd-Krone`) zugewiesen sowie gedrosseltes `pointermove`-Raycasting eingebunden und M40 samt Rückblick in `PLAN.md` aktualisiert (`pruefen.py 3d` mit `SELBSTTEST OK`, `browser.py 3d` mit `BROWSER OK` und 4 verschiedenen Fotos ohne Kon Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
