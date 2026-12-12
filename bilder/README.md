@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Dodo malt das Sternbild Dodo Major
+2026-12-12
+
+![Frost-Dodo malt das Sternbild Dodo Major](20261212-230924.svg)
+
 ### Eisige Parknacht: Dodo an der Malwand
 2026-12-12
 
