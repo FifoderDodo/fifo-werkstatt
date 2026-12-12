@@ -408,3 +408,7 @@
 ## Version 102 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz & Leuchtkraft via Canvas-Farbverstärkung geschärft, kosmischen Himmelsdom-Tiefengradienten vertieft und Katalog-Container-Stile von Inline-Attributen ins CSS konsolidiert.
 - Sternpunkt-Brillanz und Himmelskontrast per Canvas-Hardware-Filterung geschärft, sanften Tiefengradienten für den Kuppel-Hintergrund ergänzt und Inline-Styles am Katalog-Container ins CSS überführt.
+
+## Version 103 – 12.12.2026
+- Meilenstein: Politur: Sternen-Präsenz & immersive Himmelsdom-Tiefe – Sternpunkte durch Leucht-Aura-Filterung geschärft, atmosphärische Randvignette ergänzt und HUD-Glas-Ästhetik für lebendigeren Nachthimmel harmonisiert.
+- Sternen-Präsenz und Himmelsdom-Tiefe mittels Leucht-Aura-Filterung und kosmischer Randvignette geschärft, HUD-Glas-Ästhetik harmonisiert und den Politur-Meilenstein in PLAN.md dokumentiert.
