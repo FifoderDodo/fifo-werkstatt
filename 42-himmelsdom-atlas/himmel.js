@@ -352,7 +352,9 @@ export function erzeugeSternschnuppen(szene) {
         fragmentShader: `uniform float uZeit; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if(d > 1.0) discard; float g = exp(-d * d * 4.5) * (1.0 - d) * (0.08 + 0.025 * sin(uZeit * 0.45)); gl_FragColor = vec4(0.20, 0.42, 0.82, g); }`,
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
-    const zenit = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([0, 88, 0, 18, 82, -28], 3)), zenitMat);
+    const zenitGeo = new THREE.BufferGeometry();
+    zenitGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, 88, 0, 18, 82, -28], 3));
+    const zenit = new THREE.Points(zenitGeo, zenitMat);
     zenit.frustumCulled = false;
     gruppe.add(zenit);
 
