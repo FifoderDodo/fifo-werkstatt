@@ -36,6 +36,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Sternpunkt-Brillanz & Leuchtkraft via Canvas-Farbverstärkung geschärft, kosmischen Himmelsdom-Tiefengradienten vertieft und Katalog-Container-Stile von Inline-Attributen ins CSS konsolidiert.
 - [x] Politur: Sternen-Präsenz & immersive Himmelsdom-Tiefe – Sternpunkte durch Leucht-Aura-Filterung geschärft, atmosphärische Randvignette ergänzt und HUD-Glas-Ästhetik für lebendigeren Nachthimmel harmonisiert.
 - [x] Politur: Galaktische Farbtiefe & Nebel-Struktur – Harmonische Verschmelzung der Layer und Bereinigung ungenutzter Uniforms in himmel.js zur Vorbereitung des galaktischen Kerns.
+- [x] Politur: Sternpunkt-Präsenz & Galaktische Kern-Aura – Stern-Opazität geschärft, Nebel-Zentrum verdichtet und Shader-Altlasten bereinigt.
 - [ ] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
