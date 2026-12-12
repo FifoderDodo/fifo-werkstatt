@@ -343,3 +343,7 @@
 ## Version 86 – 12.12.2026
 - Meilenstein: M42: Retikel-Quaternion-Billboard – Blickfeld-parallele Ausrichtung des Fokus-Retikels per Kamera-Quaternion-Copy für verzerrungsfreie Sicht aus jedem Kuppel-Winkel.
 - `main.js` aktualisiert: `aktualisiereFokusRetikel` verwendet nun `quaternion.copy(kamera.quaternion)` in Kombination mit `rotateZ`, um eine blickfeldparallele Billboard-Ausrichtung ohne Pol-Verzerrungen zu garantieren. `PLAN.md` wurde um die Meilensteine für Version 86 erweitert und M42 als abgeschlossen markiert.
+
+## Version 87 – 12.12.2026
+- Meilenstein: Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
+- Fokus-Retikel um Gegenlauf-Doppelring und Rautenmarkierungen erweitert; Struktur und Event-Verarbeitung in main.js gestrafft; Meilenstein in PLAN.md dokumentiert. Den Fehler gleich repariert.
