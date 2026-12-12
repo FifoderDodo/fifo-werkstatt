@@ -281,7 +281,7 @@ export function erzeugeHimmelsRinge(szene) {
 }
 
 /**
- * Dreht den Kompass im Animations-Loop passend zur aktuellen Kamerablickrichtung.
+ * Aktualisiert den Himmelskompass basierend auf der aktuellen Kameraausrichtung.
  */
 export function aktualisiereHimmelsKompass(kamera) {
   if (!kamera || !_kompassRingEl || !_anzeigeEl) return;
