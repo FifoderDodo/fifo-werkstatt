@@ -2227,3 +2227,12 @@ PLAN.md um Version 115 mit M51–M55 erweitert; main.js: Shader-Uniforms explizi
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas, der gerade lädt und eine fast vollständig leere, dunkelblaue Fläche zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Ladevorgang zeigt keinen Inhalt; das Hauptdisplay ist komplett leer, statt das versprochene Sternenbild zu zeigen. Die Benutzeroberflächenelemente wirken wie ein Platzhalter, da keine Interaktion möglich ist. Es liegt eine massive Inhaltslosigkeit vor, die das Produkt nutzlos erscheinen lässt. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'async function init() {\n  const sterne = await ladeSterne();\n  initialisiereKata').)
 ```
+
+## Teil 243 (12.12.2026 21:25)
+Vorher verstanden: Dieser Schritt fügt die Messier-Objekte M51–M55 (Whirlpool-Galaxie, offener Sternhaufen, drei Kugelsternhaufen) als neue Deep-Space-Einträge in den Sternbildkatalog ein, korrigiert die Kameraposition für bessere Himmelsdom-Sicht und definiert 5 neue Hauptmeilensteine für Version 115, wobei der erste (M51-Integration) sofort begonnen wird.
+
+Kameraposition in main.js auf (0, 18, 145) gesetzt für besseren Überblick; M51–M55 als Deep-Space-Objekte mit Metadaten in katalogDaten.js ergänzt; PLAN.md um Version 115 mit 5 neuen Meilensteinen erweitert; erste Implementierung der Messier-Objekte mit Shader-Markierung gestartet. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Duplicate export of 'aktualisiereSternbildGeometrie'
+```
