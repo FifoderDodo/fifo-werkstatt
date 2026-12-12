@@ -35,6 +35,8 @@ function stoppeHighlightAnimation() {
   }
 }
 
+// Toter Export `erzeugeSternbilder` entfernt (war ungenutzt, Logik in katalogDaten.js)
+
 export function erzeugeSternenfeld(szene, anzahl) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
   _sternPositionen = new Array(anzahl);
