@@ -376,3 +376,7 @@
 ## Version 94 – 12.12.2026
 - Meilenstein: Politur: Toten Code in katalogDaten.js entfernt, Modul unter 300 Zeilen gestrafft, Sternen-Brillanz nachgeschärft und HUD-Glas-Elemente harmonisiert.
 - Politur-Meilenstein in PLAN.md aufgenommen und erledigt, ungenutzten Code in katalogDaten.js entfernt (Modul gestrafft) sowie Stern-Brillanz und HUD-Optik harmonisiert.
+
+## Version 95 – 12.12.2026
+- Meilenstein: Politur: Sternbild-Linienleuchten & Geometrie-Synthese verfeinert, katalogDaten.js unter 280 Zeilen gestrafft und HUD-Glas-Lesbarkeit geschärft.
+- Den Politur-Meilenstein in PLAN.md ergänzt und abgehakt, `katalogDaten.js` auf unter 280 Zeilen verkürzt sowie HUD-Glaskontraste und Sternbild-Liniengeometrie verfeinert.
