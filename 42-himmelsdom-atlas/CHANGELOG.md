@@ -436,3 +436,7 @@
 ## Version 109 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Feinzeichnung & HUD-Dekompression – Nadelscharfe Sterne (Exponent 140) und entzerrte UI-Menüs für maximale Himmels-Klarheit.
 - Katalog-Container verschlankt (180px), weicherer Ausblend-Verlauf, Hinweis-Box kompakter und höher positioniert, Typografie auf subpixel-antialiased für knackige Lesbarkeit auf dunklem Glas geschärft, HUD-Glas-Effekte harmonisiert.
+
+## Version 110 – 12.12.2026
+- Meilenstein: M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
+- Habe in `himmel.js` die Nebel-Struktur auf dynamische Dichte umgestellt und `PLAN.md` um den Politur-Meilenstein ergänzt. Die Nebel-Shader nutzen nun eine zeitbasierte Modulation für ein organisches Leuchten.
