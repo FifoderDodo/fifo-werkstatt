@@ -8,7 +8,10 @@ export const _funkelUniforms = {
   uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
   uSpektralModulation: { value: 1.0 },
-  uSpektralAktiv: { value: 1.0 }
+  uSpektralAktiv: { value: 1.0 },
+  uBewegungsFaktor: { value: 0.0 },
+  uTaaAktiv: { value: 1.0 },
+  uTaaStaerke: { value: 0.85 }
 };
 
 export const _clusterUniforms = {
@@ -19,6 +22,9 @@ export const _clusterUniforms = {
 };
 
 let _clusterLeuchten = null;
+let _vorigeKameraPos = null;
+let _vorigeKameraQuat = null;
+let _geglaetteteBewegung = 0.0;
 
 /**
  * Rüstet das vorhandene Sternen-Points-Mesh mit einem individuellen Funkel-Radial-Shader aus.
@@ -51,6 +57,8 @@ export function aktiviereSternFunkeln(sternMesh) {
       uniform float uLodNah;
       uniform float uLodFern;
       uniform float uLodMinOpazitaet;
+      uniform float uBewegungsFaktor;
+      uniform float uTaaAktiv;
       attribute float aPhase;
       attribute float aTempo;
       attribute float aIntensitaet;
@@ -61,25 +69,33 @@ export function aktiviereSternFunkeln(sternMesh) {
       varying float vIntensitaet;
       varying float vLodOpazitaet;
       varying float vSpektral;
+      varying float vPointSize;
+      varying float vBewegungsStabil;
 
       void main() {
         vFarbe = color;
         vSpektral = aSpektral;
 
+        float bewegung = uBewegungsFaktor * uTaaAktiv;
+        vBewegungsStabil = bewegung;
+
         float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
         float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
-        vFunkeln = 0.86 + 0.14 * (0.7 * welle + 0.3 * mikro);
+        float rohFunkeln = 0.86 + 0.14 * (0.7 * welle + 0.3 * mikro);
+        vFunkeln = mix(rohFunkeln, 0.94, bewegung * 0.72);
         vIntensitaet = aIntensitaet;
 
         vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPosition.xyz);
         float nahSkala = smoothstep(4.0, uLodNah, dist);
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
-        vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor);
+        vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-      float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
-      float sterngroesse = basisGroesse * mix(0.84, 1.24, nahSkala) * (0.88 + 0.42 * aIntensitaet);
-      gl_PointSize = clamp(sterngroesse, 1.8, 5.4); // Feine, punktförmige Lichtquellen
+        float basisGroesse = 480.0 / max(12.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(0.9, 1.3, nahSkala) * (0.8 + 0.5 * aIntensitaet);
+        float minGroesse = 2.4;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 5.5);
+        vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
@@ -88,31 +104,36 @@ export function aktiviereSternFunkeln(sternMesh) {
       uniform float uKernExponent;
       uniform float uSpektralModulation;
       uniform float uSpektralAktiv;
+      uniform float uTaaStaerke;
       varying vec3 vFarbe;
       varying float vFunkeln;
       varying float vIntensitaet;
       varying float vLodOpazitaet;
       varying float vSpektral;
+      varying float vPointSize;
+      varying float vBewegungsStabil;
 
       // Black-Body-Farben für Spektralklassen O B A F G K M (approximiert)
       vec3 spektralFarbeAusKlasse(float klasse) {
         // O: blau, B: blau-weiß, A: weiß, F: gelb-weiß, G: gelb, K: orange, M: rot
-        if (klasse < 0.5) return vec3(0.60, 0.65, 1.00);       // O ~42000K
-        else if (klasse < 1.5) return vec3(0.72, 0.78, 1.00);   // B ~20000K
-        else if (klasse < 2.5) return vec3(0.95, 0.97, 1.00);   // A ~8500K
-        else if (klasse < 3.5) return vec3(1.00, 0.96, 0.88);   // F ~6750K
-        else if (klasse < 4.5) return vec3(1.00, 0.92, 0.72);   // G ~5600K (Sonne)
-        else if (klasse < 5.5) return vec3(1.00, 0.72, 0.42);   // K ~4450K
-        else return vec3(1.00, 0.48, 0.28);                     // M ~3000K
+        if (klasse < 0.5) return vec3(0.54, 0.72, 1.00);       // O ~42000K
+        else if (klasse < 1.5) return vec3(0.70, 0.84, 1.00);   // B ~20000K
+        else if (klasse < 2.5) return vec3(0.96, 0.98, 1.00);   // A ~8500K
+        else if (klasse < 3.5) return vec3(1.00, 0.96, 0.86);   // F ~6750K
+        else if (klasse < 4.5) return vec3(1.00, 0.90, 0.62);   // G ~5600K (Sonne)
+        else if (klasse < 5.5) return vec3(1.00, 0.68, 0.34);   // K ~4450K
+        else return vec3(1.00, 0.46, 0.26);                     // M ~3000K
       }
 
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, 0.25, d);
-        float kern = exp(-d * d * (uKernExponent * 0.25));
-        float hellFaktor = smoothstep(0.75, 1.45, vIntensitaet);
-        float halo = exp(-d * d * 4.5) * (0.16 + 0.10 * hellFaktor);
+        float randWeich = smoothstep(1.0, mix(0.22, 0.16, vBewegungsStabil), d);
+        float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
+        float kernExp = 22.0 * taaDaempfung;
+        float kern = exp(-d * d * kernExp);
+        float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
+        float halo = exp(-d * d * 4.2) * (0.24 + 0.16 * hellFaktor);
 
         // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
@@ -120,10 +141,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
 
         // Subtile Farbtrennung bei hellen Sternen: weißer Kern, spektral betonte Korona
-        float kernMix = kern * (0.45 + 0.25 * hellFaktor);
-        vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.35);
+        float kernMix = kern * (0.55 + 0.25 * hellFaktor);
+        vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
         vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 1.45 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 2.55 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -311,10 +332,38 @@ export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.62
 }
 
 /**
- * Aktualisiert die Zeit-Uniforms für das Sternfunkeln und das Cluster-Leuchten.
+ * Konfiguriert Temporal Anti-Aliasing und Bewegungs-Stabilisierung für flimmerfreie Sterne.
  */
-export function aktualisiereAtmosphaere() {
+export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 } = {}) {
+  _funkelUniforms.uTaaAktiv.value = aktiv ? 1.0 : 0.0;
+  _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
+}
+
+/**
+ * Aktualisiert die Zeit-Uniforms und die bewegungsabhängige Temporal-Stabilität.
+ */
+export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   _funkelUniforms.uZeit.value = zeit;
   _clusterUniforms.uZeit.value = zeit;
+
+  if (kamera && kamera.position && kamera.quaternion) {
+    if (!_vorigeKameraPos) {
+      _vorigeKameraPos = kamera.position.clone();
+      _vorigeKameraQuat = kamera.quaternion.clone();
+    } else {
+      const sicherDt = Math.max(0.001, Math.min(0.1, dt));
+      const posDelta = kamera.position.distanceTo(_vorigeKameraPos);
+      const winkelDelta = kamera.quaternion.angleTo(_vorigeKameraQuat);
+      const rohesTempo = (posDelta * 0.08 + winkelDelta * 2.4) / sicherDt;
+      const zielBewegung = Math.min(1.0, rohesTempo * 0.35);
+      const glaettung = Math.min(1.0, sicherDt * 12.0);
+      _geglaetteteBewegung += (zielBewegung - _geglaetteteBewegung) * glaettung;
+      _vorigeKameraPos.copy(kamera.position);
+      _vorigeKameraQuat.copy(kamera.quaternion);
+    }
+  } else {
+    _geglaetteteBewegung *= 0.9;
+  }
+  _funkelUniforms.uBewegungsFaktor.value = _geglaetteteBewegung;
 }
