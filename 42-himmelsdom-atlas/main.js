@@ -291,7 +291,83 @@ initialisiereHimmelsKompass();
 const himmelsRinge = erzeugeHimmelsRinge(szene);
 initialisiereKarte();
 
-function waehleSternbild(sternbild) {
+// --- Generatives Sternbild-Audio-Klangbild ---
+let _audioCtx = null;
+function holeAudioContext() {
+  if (!_audioCtx) {
+    const AudioKlasse = window.AudioContext || window.webkitAudioContext;
+    if (AudioKlasse) _audioCtx = new AudioKlasse();
+  }
+  if (_audioCtx && _audioCtx.state === "suspended") {
+    _audioCtx.resume();
+  }
+  return _audioCtx;
+}
+
+const PENTATONIK_FREQS = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+
+function spieleSternbildKlang(sternbild, istTour = false) {
+  const ctx = holeAudioContext();
+  if (!ctx || ctx.state !== "running") return;
+
+  const jetzt = ctx.currentTime;
+  const hash = (sternbild.name || "Atlas").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
+  const sterneAnzahl = sternbild.indices ? sternbild.indices.length : 5;
+  const basisIdx = hash % (PENTATONIK_FREQS.length - 4);
+
+  const zentrum = berechneSternbildZentrum(sternbild);
+  const panWert = Math.max(-0.85, Math.min(0.85, zentrum.x / 42));
+
+  const masterGain = ctx.createGain();
+  masterGain.gain.setValueAtTime(0.0001, jetzt);
+  masterGain.gain.linearRampToValueAtTime(istTour ? 0.075 : 0.055, jetzt + 0.14);
+  masterGain.gain.exponentialRampToValueAtTime(0.0001, jetzt + (istTour ? 2.5 : 2.0));
+
+  if (ctx.createStereoPanner) {
+    const panner = ctx.createStereoPanner();
+    panner.pan.setValueAtTime(panWert, jetzt);
+    masterGain.connect(panner);
+    panner.connect(ctx.destination);
+  } else {
+    masterGain.connect(ctx.destination);
+  }
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(istTour ? 1350 : 1050, jetzt);
+  filter.frequency.exponentialRampToValueAtTime(260, jetzt + 1.9);
+  filter.connect(masterGain);
+
+  const toene = [
+    PENTATONIK_FREQS[basisIdx],
+    PENTATONIK_FREQS[basisIdx + 2],
+    PENTATONIK_FREQS[basisIdx + (sterneAnzahl > 6 ? 4 : 3)]
+  ];
+
+  toene.forEach((freq, idx) => {
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    const verzoegerung = idx * 0.065;
+
+    osc.type = idx === 0 ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(freq, jetzt + verzoegerung);
+    if (istTour) {
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.04, jetzt + verzoegerung + 0.7);
+    }
+
+    oscGain.gain.setValueAtTime(0.0001, jetzt + verzoegerung);
+    oscGain.gain.linearRampToValueAtTime(0.35 / (idx + 1), jetzt + verzoegerung + 0.16);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, jetzt + verzoegerung + 1.75);
+
+    osc.connect(oscGain);
+    oscGain.connect(filter);
+
+    osc.start(jetzt + verzoegerung);
+    osc.stop(jetzt + verzoegerung + 1.8);
+  });
+}
+
+function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) return;
   highlightSternbilderIn3D([sternbild]);
   for (const [name, linien] of _linienProSternbild.entries()) {
@@ -315,6 +391,9 @@ function waehleSternbild(sternbild) {
   if (sternbild.name === "Der Himmlische Nusssammler" && typeof justiereSternbildLichtstreuung === "function") {
     justiereSternbildLichtstreuung(sternbild.name);
   }
+
+  // Sanftes generatives Klangbild abspielen
+  spieleSternbildKlang(sternbild, istTour);
 }
 
 let katalogEl = document.getElementById("katalogContainer");
@@ -381,7 +460,7 @@ Store.subscribe("fokus:wechsel", (payload) => {
 
 Store.subscribe("tour:wechsel", (payload) => {
   if (payload && payload.sternbild) {
-    waehleSternbild(payload.sternbild);
+    waehleSternbild(payload.sternbild, true);
   }
   hinweisBoxZuruecksetzen();
 });
@@ -422,6 +501,7 @@ const _klickMaus = new THREE.Vector2();
 let _zeigerStart = null;
 
 renderer.domElement.addEventListener("pointerdown", (e) => {
+  holeAudioContext();
   if (e.button === 0) _zeigerStart = { x: e.clientX, y: e.clientY };
   hinweisBoxZuruecksetzen();
 });
