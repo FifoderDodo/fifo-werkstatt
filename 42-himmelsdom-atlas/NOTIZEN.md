@@ -2136,3 +2136,12 @@ Katalog-Container verschlankt (180px), weicherer Ausblend-Verlauf, Hinweis-Box k
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 233 (12.12.2026 18:14)
+Vorher verstanden: Dieser Schritt implementiert dynamische Nebelschichten mit variabler Dichte im galaktischen Zentrum, um dem Himmelsdom visuelle Tiefe zu verleihen. Risiken sind Performance-Einbußen durch zu komplexe Shader-Berechnungen oder eine zu starke visuelle Überlagerung der Sterne durch die Nebelschleier.
+
+Habe in `himmel.js` die Nebel-Struktur auf dynamische Dichte umgestellt und `PLAN.md` um den Politur-Meilenstein ergänzt. Die Nebel-Shader nutzen nun eine zeitbasierte Modulation für ein organisches Leuchten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
