@@ -3,10 +3,10 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 85.0 },
-  uLodNah: { value: 14.0 },
-  uLodFern: { value: 280.0 },
-  uLodMinOpazitaet: { value: 0.52 },
+  uKernExponent: { value: 64.0 },
+  uLodNah: { value: 10.0 },
+  uLodFern: { value: 250.0 },
+  uLodMinOpazitaet: { value: 0.45 },
   uSpektralModulation: { value: 1.0 }
 };
 
@@ -92,11 +92,11 @@ export function aktiviereSternFunkeln(sternMesh) {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, 0.2, d);
-      float kern = exp(-d * d * (uKernExponent * 0.8));
-      float halo = exp(-d * d * 1.8) * 0.22;
+      float kern = exp(-d * d * (uKernExponent * 0.5));
+      float halo = exp(-d * d * 0.8) * 0.15;
       vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-      vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.6);
-      float staerke = (kern * 1.4 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+      vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.4);
+      float staerke = (kern * 1.2 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
