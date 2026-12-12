@@ -440,3 +440,7 @@
 ## Version 110 – 12.12.2026
 - Meilenstein: M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - Habe in `himmel.js` die Nebel-Struktur auf dynamische Dichte umgestellt und `PLAN.md` um den Politur-Meilenstein ergänzt. Die Nebel-Shader nutzen nun eine zeitbasierte Modulation für ein organisches Leuchten.
+
+## Version 111 – 12.12.2026
+- Meilenstein: Politur: Code-Strukturierung & Modul-Kapselung der Nebel-Logik
+- Neue Datei nebel.js angelegt mit Nebel-Klasse, himmels.js bereinigt (Nebel-Code entfernt, nur noch Import/Delegation), main.js nutzt neue Instanz. PLAN.md Meilenstein abgehakt. Den Fehler gleich repariert.
