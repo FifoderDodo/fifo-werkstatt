@@ -115,11 +115,11 @@ const _nebelSys = { schichten: [] };
 
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
-    { n: 220, r: 112, farbe: new THREE.Color(0x142862), pf: 0.03, groesse: 180.0, opa: 0.07, gal: 0.48 },
-    { n: 260, r: 134, farbe: new THREE.Color(0x102050), pf: 0.05, groesse: 140.0, opa: 0.10, gal: 0.68 },
-    { n: 210, r: 165, farbe: new THREE.Color(0x281250), pf: 0.08, groesse: 160.0, opa: 0.08, gal: 0.78 },
-    { n: 240, r: 85, farbe: new THREE.Color(0x4a2a9a), pf: 0.04, groesse: 320.0, opa: 0.15, gal: 1.4 },
-    { n: 140, r: 195, farbe: new THREE.Color(0x081c32), pf: 0.12, groesse: 190.0, opa: 0.06, gal: 0.55 }
+    { n: 220, r: 112, farbe: new THREE.Color(0x18347a), pf: 0.03, groesse: 185.0, opa: 0.09, gal: 0.42 },
+    { n: 260, r: 134, farbe: new THREE.Color(0x142a68), pf: 0.05, groesse: 150.0, opa: 0.11, gal: 0.58 },
+    { n: 210, r: 165, farbe: new THREE.Color(0x2a185c), pf: 0.08, groesse: 165.0, opa: 0.09, gal: 0.68 },
+    { n: 240, r: 95, farbe: new THREE.Color(0x36247c), pf: 0.04, groesse: 260.0, opa: 0.08, gal: 1.1 },
+    { n: 140, r: 195, farbe: new THREE.Color(0x0c2444), pf: 0.12, groesse: 195.0, opa: 0.08, gal: 0.48 }
   ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
   _nebelSys.schichten = cfg.map(c => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
