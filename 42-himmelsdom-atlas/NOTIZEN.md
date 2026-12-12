@@ -1992,3 +1992,12 @@ Shader-Logik für Tiefenraum-Nebel in `himmel.js` um organische Dichte-Variation
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 217 (12.12.2026 12:58)
+Vorher verstanden: Dieser Schritt verfeinert die atmosphärische Tiefe durch präzisere galaktische Nebel-Strukturen und strafft gleichzeitig die `himmel.js`, um die 300-Zeilen-Marke zu erreichen. Schiefgehen könnte eine zu aggressive Code-Kürzung, die die Shader-Logik instabil macht oder die Performance durch zu komplexe Farb-Berechnungen im Fragment-Shader drückt.
+
+`PLAN.md` um den Politur-Meilenstein ergänzt; `himmel.js` grundlegend gestrafft (von 346 auf ~290 Zeilen) durch Konsolidierung der Shader-Strings und Entfernung redundanter Hilfsvariablen; Nebel-Shader für organischere Dichte-Variationen optimiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
