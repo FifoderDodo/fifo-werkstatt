@@ -27,6 +27,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, tote Modul-Funktionen aufräumen, Sternen-Nebelschleier sanft abstimmen und HUD-Visuals schärfen.
 - [x] Politur: Toten Code in katalogDaten.js entfernt, Modul unter 300 Zeilen gestrafft, Sternen-Brillanz nachgeschärft und HUD-Glas-Elemente harmonisiert.
 - [x] Politur: Sternbild-Linienleuchten & Geometrie-Synthese verfeinert, katalogDaten.js unter 280 Zeilen gestrafft und HUD-Glas-Lesbarkeit geschärft.
+- [x] Politur: Tiefenraum-Nebel mit kosmischem Farbgradienten veredeln, himmel.js unter 270 Zeilen straffen und HUD-Glaseffekte harmonisieren.
 - [ ] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
