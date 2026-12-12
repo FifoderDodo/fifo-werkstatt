@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Rotkehlchen im Winterfrost
 2026-12-12
 
-![Rotkehlchen im Winterfrost](20261212-123707.svg)
+![Rotkehlchen im Winterfrost](20261212-124246.svg)
 
 ### Frostiges Sternen-Acht
 2026-12-12
