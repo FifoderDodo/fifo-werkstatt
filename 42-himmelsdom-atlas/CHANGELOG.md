@@ -347,3 +347,7 @@
 ## Version 87 – 12.12.2026
 - Meilenstein: Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
 - Fokus-Retikel um Gegenlauf-Doppelring und Rautenmarkierungen erweitert; Struktur und Event-Verarbeitung in main.js gestrafft; Meilenstein in PLAN.md dokumentiert. Den Fehler gleich repariert.
+
+## Version 88 – 12.12.2026
+- Meilenstein: M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
+- Deep-Space-Nebel-Schichten mit dreistufiger Tiefenwirkung, Weichzeichnungs-Shader und interaktivem Parallax-Versatz in `himmel.js` und `main.js` integriert sowie M43 im Entwicklungsplan abgehakt. Den Fehler gleich repariert.
