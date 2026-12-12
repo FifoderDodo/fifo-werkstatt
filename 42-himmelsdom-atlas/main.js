@@ -39,8 +39,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.78, leuchtStaerke: 2.05 });
-justiereClusterHalo({ weichheit: 0.45, kernKontrast: 1.95 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.44, leuchtStaerke: 1.55 });
+justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
