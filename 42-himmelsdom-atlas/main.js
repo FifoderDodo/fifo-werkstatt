@@ -24,7 +24,7 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.72 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
