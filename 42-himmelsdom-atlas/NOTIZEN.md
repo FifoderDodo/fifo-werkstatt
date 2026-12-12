@@ -1875,3 +1875,12 @@ Vorher verstanden: In diesem Schritt richten wir das 3D-Fokus-Retikel über ein 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 204 (12.12.2026 09:36)
+Vorher verstanden: In dieser Politur-Runde veredeln wir die visuelle Darstellung des 3D-Fokus-Retikels durch gegenläufig rotierende Doppelringe und präzise Kardinal-Rauten-Markierungen. Zudem reduzieren wir redundanten Code in main.js und pflegen den Meilenstein ordnungsgemäß im Entwicklungsplan ein.
+
+Fokus-Retikel um Gegenlauf-Doppelring und Rautenmarkierungen erweitert; Struktur und Event-Verarbeitung in main.js gestrafft; Meilenstein in PLAN.md dokumentiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
