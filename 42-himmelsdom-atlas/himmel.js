@@ -39,16 +39,29 @@ function stoppeHighlightAnimation() {
 
 export function erzeugeSternenfeld(szene, anzahl) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
+  const spektral = new Float32Array(anzahl);
   _sternPositionen = new Array(anzahl);
   for (let i = 0; i < anzahl; i++) {
     const r = 40 + Math.random() * 60, phi = Math.acos(2 * Math.random() - 1), th = 2 * Math.PI * Math.random();
     const v = new THREE.Vector3(r * Math.sin(phi) * Math.cos(th), r * Math.sin(phi) * Math.sin(th), r * Math.cos(phi));
     pos.set([v.x, v.y, v.z], i * 3); _sternPositionen[i] = v;
+    // Realistische Spektralklassen-Verteilung: O(0.1%), B(0.5%), A(1.5%), F(3%), G(7.5%), K(12%), M(75%)
+    const rnd = Math.random();
+    let klasse;
+    if (rnd < 0.001) klasse = 0;           // O
+    else if (rnd < 0.006) klasse = 1;      // B
+    else if (rnd < 0.021) klasse = 2;      // A
+    else if (rnd < 0.051) klasse = 3;      // F
+    else if (rnd < 0.126) klasse = 4;      // G
+    else if (rnd < 0.246) klasse = 5;      // K
+    else klasse = 6;                        // M
+    spektral[i] = klasse;
     const w = (i * 37) % 10;
     if (w < 2) col.set([1.0, 0.9, 0.7], i * 3); else if (w < 6) col.set([0.95, 0.97, 1.0], i * 3); else col.set([0.7, 0.85, 1.0], i * 3);
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
   const mat = new THREE.PointsMaterial({ size: 6.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p); return p;
 }
