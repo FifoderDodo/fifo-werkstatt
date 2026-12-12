@@ -57,14 +57,15 @@ export function rotiereHimmel(objekt, rotation) { if (objekt) objekt.rotation.y 
 let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0;
 export const _staubUniforms = { uZeit: { value: 0 }, uTurbulenz: { value: 0 } };
 
-export function erzeugeSternenstaub(szene, anzahl = 360) {
+export function erzeugeSternenstaub(szene, anzahl = 420) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
   _staubHeimat = new Float32Array(anzahl * 3); _staubTempo = new Float32Array(anzahl * 3); _staubPhase = new Float32Array(anzahl);
   for (let i = 0; i < anzahl; i++) {
-    const r = 24 + Math.random() * 68, phi = Math.acos(2 * Math.random() - 1), th = 2 * Math.PI * Math.random();
+    const r = 28 + Math.random() * 70, phi = Math.acos(2 * Math.random() - 1), th = 2 * Math.PI * Math.random();
     const x = r * Math.sin(phi) * Math.cos(th), y = r * Math.sin(phi) * Math.sin(th), z = r * Math.cos(phi);
     pos.set([x, y, z], i * 3); _staubHeimat.set([x, y, z], i * 3); _staubPhase[i] = Math.random() * Math.PI * 2;
-    const t = i % 3; col.set(t === 0 ? [0.5, 0.8, 1.0] : t === 1 ? [1.0, 0.8, 0.6] : [0.7, 0.7, 1.0], i * 3);
+    const t = i % 4; // Erhöhte spektrale Vielfalt
+    if (t === 0) col.set([0.4, 0.7, 1.0], i * 3); else if (t === 1) col.set([1.0, 0.7, 0.5], i * 3); else if (t === 2) col.set([0.6, 0.6, 1.0], i * 3); else col.set([0.9, 0.9, 1.0], i * 3);
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.ShaderMaterial({
@@ -98,11 +99,11 @@ export function aktualisiereSternenstaub(kamera) {
 let _nebelSchichten = [];
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
-    { n: 220, r: 110, farbe: new THREE.Color(0x1a337a), pf: 0.03, groesse: 160.0, opa: 0.09, gal: 0.45 },
-    { n: 260, r: 130, farbe: new THREE.Color(0x162c68), pf: 0.05, groesse: 125.0, opa: 0.12, gal: 0.65 },
-    { n: 210, r: 160, farbe: new THREE.Color(0x321a5e), pf: 0.08, groesse: 150.0, opa: 0.10, gal: 0.75 },
-    { n: 180, r: 90, farbe: new THREE.Color(0x4d4d9a), pf: 0.02, groesse: 230.0, opa: 0.15, gal: 0.98 }, // Kernschicht
-    { n: 140, r: 190, farbe: new THREE.Color(0x0a2640), pf: 0.12, groesse: 175.0, opa: 0.08, gal: 0.52 }
+    { n: 220, r: 112, farbe: new THREE.Color(0x142862), pf: 0.03, groesse: 180.0, opa: 0.07, gal: 0.48 },
+    { n: 260, r: 134, farbe: new THREE.Color(0x102050), pf: 0.05, groesse: 140.0, opa: 0.10, gal: 0.68 },
+    { n: 210, r: 165, farbe: new THREE.Color(0x281250), pf: 0.08, groesse: 160.0, opa: 0.08, gal: 0.78 },
+    { n: 190, r: 88, farbe: new THREE.Color(0x3a3a8a), pf: 0.02, groesse: 250.0, opa: 0.12, gal: 1.1 }, // Galaktischer Kern-Layer
+    { n: 140, r: 195, farbe: new THREE.Color(0x081c32), pf: 0.12, groesse: 190.0, opa: 0.06, gal: 0.55 }
   ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
   _nebelSchichten = cfg.map(c => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
