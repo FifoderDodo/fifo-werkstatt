@@ -351,3 +351,7 @@
 ## Version 88 – 12.12.2026
 - Meilenstein: M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
 - Deep-Space-Nebel-Schichten mit dreistufiger Tiefenwirkung, Weichzeichnungs-Shader und interaktivem Parallax-Versatz in `himmel.js` und `main.js` integriert sowie M43 im Entwicklungsplan abgehakt. Den Fehler gleich repariert.
+
+## Version 89 – 12.12.2026
+- Meilenstein: M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
+- Generatives Sternbild-Klangbild mit harmonischen Resonanz-Akkorden, Stereo-Panning nach Himmelsposition und sanftem Feedback bei Fokus und Tour-Wechsel in main.js integriert und M44 in PLAN.md abgehakt.
