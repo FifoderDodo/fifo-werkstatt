@@ -2019,3 +2019,12 @@ Diffuse Nebel-Blobs in himmel.js durch organisch ineinanderfließende, weich ged
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 220 (12.12.2026 14:14)
+Vorher verstanden: In dieser Politur-Runde heben wir die sichtbare Brillanz und Größe der Sternenpunkte sowie der kosmischen Nebelschleier leicht an, damit die Gestirne nicht mehr zu dünn auf hochauflösenden Displays wirken, binden den Winterhimmel-Fokus (Orion, Stier, Zwillinge) in den Hinweis ein und bereinigen redundante Shader-Werte. Dabei muss sichergestellt werden, dass keine Übersättigung oder störende Klumpe
+
+Sternenpunktgröße und Nebelopazitäten für mehr räumliche Plastizität geschärft, Hinweis auf die im Dezember sichtbaren Sternbilder Orion, Stier & Zwillinge ergänzt und Meilenstein in PLAN.md dokumentiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
