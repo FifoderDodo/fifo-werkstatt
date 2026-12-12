@@ -2001,3 +2001,12 @@ Vorher verstanden: Dieser Schritt verfeinert die atmosphärische Tiefe durch pr�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 218 (12.12.2026 13:16)
+Vorher verstanden: Ich verfeinere die kosmische Nebelstruktur mit galaktischer Band-Ausrichtung und Kern-Glühen, binde tote Uniforms im Sternenstaub-Shader ein und fixiere die Vollbild-Projektion des Canvas gegen Randbalken.
+
+Nebelwolken um galaktische Banddichte und weichen Kern-Schimmer erweitert, ungenutzte uZeit-Uniform im Sternenstaub aktiviert und Canvas-Positionierung mit inset: 0 verankert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
