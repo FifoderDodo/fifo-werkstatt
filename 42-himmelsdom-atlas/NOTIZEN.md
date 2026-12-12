@@ -2145,3 +2145,12 @@ Habe in `himmel.js` die Nebel-Struktur auf dynamische Dichte umgestellt und `PLA
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 234 (12.12.2026 18:31)
+Vorher verstanden: Ich strukturiere die Nebel-Logik in `himmel.js` durch eine explizite Kapselung der Zustandsvariablen in ein `NebelSystem`-Objekt und reduziere die globale Sichtbarkeit der `_nebelSchichten`. Dabei können durch falsch gesetzte Referenzen oder fehlerhafte Initialisierung der Shader-Uniforms kurzzeitig Nebel-Layer verschwinden oder Artefakte entstehen.
+
+Habe die Nebel-Logik in eine Klasse/Objekt-Struktur überführt, um die globale Variablen-Flut zu stoppen und die Kapselung zu verbessern. Die Uniforms werden nun zentral über das System-Objekt verwaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
