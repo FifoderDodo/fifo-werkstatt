@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zikaden-Chill im Frostmoos
+2026-12-12
+
+![Zikaden-Chill im Frostmoos](20261212-164910.svg)
+
 ### Zitronentanz im Goldrausch
 2026-12-12
 
