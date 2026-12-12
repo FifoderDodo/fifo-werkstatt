@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glasflügel über Herbstgras & Kakerlakensternbild
+2026-12-12
+
+![Glasflügel über Herbstgras & Kakerlakensternbild](20261212-180633.svg)
+
 ### Frostiger Zikaden-Chill V2
 2026-12-12
 
