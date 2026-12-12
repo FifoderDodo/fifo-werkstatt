@@ -2010,3 +2010,12 @@ Nebelwolken um galaktische Banddichte und weichen Kern-Schimmer erweitert, ungen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 219 (12.12.2026 13:24)
+Vorher verstanden: Die im Screenshot sichtbaren isolierten blauen Nebel-Flecken (Blobs) werden durch stufenlose, seidene Partikel-Überblendungen mit sanftem exponentiellem Abfall ohne grelle Kerne ersetzt. Dabei darf die Shader-Uniform-Synchronisation nicht gestört werden und himmel.js muss unter 300 Zeilen bleiben.
+
+Diffuse Nebel-Blobs in himmel.js durch organisch ineinanderfließende, weich gedämpfte Deep-Space-Schleier ersetzt und Meilenstein in PLAN.md dokumentiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
