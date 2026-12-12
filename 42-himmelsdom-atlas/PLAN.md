@@ -21,7 +21,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M14: Stern-Details auf Hover: Bei Maus über Stern Tooltip mit Name, Helligkeit (mag), Entfernung (ly), Spektralklasse; Daten aus Katalog anreichern.
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
-## Meilensteine Version 91 (nächste Hauptversion)
+## Meilensteine Version 107 (nächste Hauptversion)
 - [x] M47: Interaktiver Sternbild-Editor & Custom-Linien – Dynamische Bearbeitung und Generierung von Sternbild-Verbindungsnetzen mit persistentem Speicher.
 - [x] Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, Glättung der Sternbild-Linien-Brillanz und HUD-Veredelung.
 - [x] Politur: Einbindung von `aktualisiereSternbildGeometrie` in die Linienverwaltung, tote Modul-Funktionen aufräumen, Sternen-Nebelschleier sanft abstimmen und HUD-Visuals schärfen.
@@ -38,6 +38,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Galaktische Farbtiefe & Nebel-Struktur – Harmonische Verschmelzung der Layer und Bereinigung ungenutzter Uniforms in himmel.js zur Vorbereitung des galaktischen Kerns.
 - [x] Politur: Stern-Brillanz & Galaktische Tiefenschärfe – Duplikate im Sternenstaub entfernt, Shader-Kern geschärft (Exponent 82) und HUD-Lesbarkeit für filigrane Sternbilder optimiert.
 - [x] Politur: UI-Minimalismus & Galaktische Schärfe – HUD-Overlays filigraner gestaltet, ungenutzte Shader-Logik in himmel.js entfernt und Sternpunkt-Präsenz nachgeschärft.
+- [x] Politur: Sternpunkt-Brillanz & Galaktische Tiefenschärfe – Nadelscharfe Lichtpunkte (uKernExponent 115) und Optimierung der HUD-Glas-Reflexionen für maximale Klarheit.
 - [ ] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
