@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostiges Sternen-Acht
 2026-12-12
 
-![Frostiges Sternen-Acht](20261212-105541.svg)
+![Frostiges Sternen-Acht](20261212-111845.svg)
 
 ### Himmelsdom 2: Tanzender Orion
 2026-12-12
