@@ -392,3 +392,7 @@
 ## Version 98 – 12.12.2026
 - Meilenstein: Politur: Nebel-Struktur & Galaktische Dynamik verfeinern, Shader-Logik in himmel.js straffen und tote Uniforms bereinigen.
 - Nebelwolken um galaktische Banddichte und weichen Kern-Schimmer erweitert, ungenutzte uZeit-Uniform im Sternenstaub aktiviert und Canvas-Positionierung mit inset: 0 verankert. Den Fehler gleich repariert.
+
+## Version 99 – 12.12.2026
+- Meilenstein: Politur: Nebel-Schleier entflecken & glätten – Diffuse Punkt-Blobs durch feine, stufenlose Radial-Überblendungen und gleichmäßigere galaktische Schichten ersetzen.
+- Diffuse Nebel-Blobs in himmel.js durch organisch ineinanderfließende, weich gedämpfte Deep-Space-Schleier ersetzt und Meilenstein in PLAN.md dokumentiert.
