@@ -2,8 +2,6 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040a1c);
-renderer.domElement.style.position = "fixed";
-renderer.domElement.style.inset = "0";
 import {
   erzeugeSternenfeld,
   setzeSternMeshRef,
