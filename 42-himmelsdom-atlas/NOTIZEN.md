@@ -2028,3 +2028,12 @@ Sternenpunktgröße und Nebelopazitäten für mehr räumliche Plastizität gesch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 221 (12.12.2026 14:38)
+Vorher verstanden: In dieser Politur-Runde bereinigen wir das unharmonische UI-Layout am unteren Rand, entfernen doppelten CSS-Code und eliminieren den unschönen 84px-Inline-Versatz der Hinweis-Box zugunsten eines eleganten Docks. Dabei muss sichergestellt werden, dass die Animationstransitionen und Selektoren für die Hinweis-Steuerung intakt bleiben.
+
+Doppelten CSS-Hintergrund in body entfernt, Hinweis-Box vom isolierten 84px-Versatz zu einem formschönen 24px-Bodendock harmonisiert und Typografie-Akzente poliert. Meilenstein vor M48 in PLAN.md dokumentiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
