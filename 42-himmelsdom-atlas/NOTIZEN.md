@@ -2082,3 +2082,12 @@ Redundanten Staub-Code in atmosphaere.js entfernt (Konsolidierung in himmel.js),
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 227 (12.12.2026 16:04)
+Vorher verstanden: Dieser Schritt verdichtet die galaktische Nebelpräsenz im Zentrum des Himmelsdoms zur Vorbereitung des galaktischen Kerns und bereinigt ungenutzte Shader-Variablen. Dabei könnte eine zu hohe Partikeldichte die Performance auf Mobilgeräten leicht beeinträchtigen, weshalb die Schichten fein abgestuft werden müssen.
+
+In `himmel.js` wurden die Nebel-Schichten für eine stärkere galaktische Zentrierung optimiert und die Shader-Logik in `atmosphaere.js` für eine crisperer Stern-Brillanz nachjustiert. In `PLAN.md` wurde der neue Politur-Meilenstein als erledigt markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
