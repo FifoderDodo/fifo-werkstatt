@@ -125,3 +125,12 @@ FERTIG: Das fehlende Modul `sternbild.js` wurde mit weichen Leucht-Halos, Hinter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 15 (12.12.2026 09:19)
+Vorher verstanden: In diesem finalen Schritt 15 prüfen wir den Projektstand: Da alle 11 Planpunkte erledigt sind, kürzen wir sternbild.js unter die strikte 300-Zeilen-Grenze und entfernen verbleibende Redundanzen. Schiefgehen kann dabei nur eine Beschädigung der Syntax bei der Texturerzeugung oder der Tooltip-Formatierung.
+
+`sternbild.js` wurde durch Straffung der CSS-Strings und Formatierungen unter die 300-Zeilen-Begrenzung reduziert. Das Projekt ist vollständig abgeschlossen und alle Sternbilder leuchten wie gewollt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
