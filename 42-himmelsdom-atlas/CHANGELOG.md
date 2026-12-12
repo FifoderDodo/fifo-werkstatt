@@ -424,3 +424,7 @@
 ## Version 106 – 12.12.2026
 - Meilenstein: Politur: Stern-Brillanz & Galaktische Tiefenschärfe – Duplikate im Sternenstaub entfernt, Shader-Kern geschärft (Exponent 82) und HUD-Lesbarkeit für filigrane Sternbilder optimiert.
 - Redundanten Staub-Code in atmosphaere.js entfernt (Konsolidierung in himmel.js), Shader-Kern auf 82.0 geschärft für nadelstichartige Sterne und UI-Schriftgrößen für bessere Lesbarkeit auf dem Dom leicht erhöht.
+
+## Version 107 – 12.12.2026
+- Meilenstein: Politur: UI-Minimalismus & Galaktische Schärfe – HUD-Overlays filigraner gestaltet, ungenutzte Shader-Logik in himmel.js entfernt und Sternpunkt-Präsenz nachgeschärft.
+- HUD-Overlays verkleinert, Transparenzen erhöht und Shader-Parameter in atmosphaere.js für nadelscharfe Sterne justiert.
