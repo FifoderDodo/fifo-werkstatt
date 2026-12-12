@@ -2,11 +2,11 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 1.0 },
-  uKernExponent: { value: 52.0 },
-  uLodNah: { value: 18.0 },
-  uLodFern: { value: 135.0 },
-  uLodMinOpazitaet: { value: 0.62 },
+  uBloomSchwelle: { value: 0.45 },
+  uKernExponent: { value: 64.0 },
+  uLodNah: { value: 14.0 },
+  uLodFern: { value: 280.0 },
+  uLodMinOpazitaet: { value: 0.42 },
   uSpektralModulation: { value: 1.0 }
 };
 
@@ -278,7 +278,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.65 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.58, leuchtStaerke = 1.85 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
