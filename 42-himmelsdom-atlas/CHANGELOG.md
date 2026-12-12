@@ -448,3 +448,7 @@
 ## Version 112 – 12.12.2026
 - Meilenstein: M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - Ein Meilenstein für die Politur der Shader-Logik wurde hinzugefügt, um die visuelle Dominanz des Gitters zu reduzieren, und die `erzeugeHimmelsRinge`-Funktion in `himmelsKompass.js` wurde um ein Breitengrad-Netz erweitert.
+
+## Version 113 – 12.12.2026
+- Meilenstein: Politur: Koordinatengitter-Opazität und Linien-Feinheit für subtile Integration verfeinern.
+- Opazität der Ringe und Teilstriche in `erzeugeHimmelsRinge` reduziert (Äquator 0.18→0.12, Ekliptik 0.21→0.14, Meridiane 0.08→0.05), Teilstrich-Opazität entsprechend angepasst, Linienfarben leicht entsättigt für harmonischere Einbettung in den Nachthimmel.
