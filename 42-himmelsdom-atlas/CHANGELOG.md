@@ -380,3 +380,7 @@
 ## Version 95 – 12.12.2026
 - Meilenstein: Politur: Sternbild-Linienleuchten & Geometrie-Synthese verfeinert, katalogDaten.js unter 280 Zeilen gestrafft und HUD-Glas-Lesbarkeit geschärft.
 - Den Politur-Meilenstein in PLAN.md ergänzt und abgehakt, `katalogDaten.js` auf unter 280 Zeilen verkürzt sowie HUD-Glaskontraste und Sternbild-Liniengeometrie verfeinert.
+
+## Version 96 – 12.12.2026
+- Meilenstein: Politur: Tiefenraum-Nebel mit kosmischem Farbgradienten veredeln, himmel.js unter 270 Zeilen straffen und HUD-Glaseffekte harmonisieren.
+- himmel.js gestrafft und die Deep-Space-Nebel-Shader mit organischerem Farbverlauf optimiert, HUD-Stil verfeinert und Politur-Meilenstein in PLAN.md dokumentiert.
