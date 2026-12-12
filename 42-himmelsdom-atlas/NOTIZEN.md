@@ -2190,3 +2190,12 @@ Ein neuer Meilenstein M49 wurde in den PLAN.md aufgenommen, und die entsprechend
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 239 (12.12.2026 20:02)
+Vorher verstanden: Dieser Schritt implementiert das Koordinatengitter (Rektaszension und Deklination) als feines 3D-Gitternetz, das sich organisch in den Himmelsdom einfügt und per UI-Schalter steuerbar ist. Dabei muss sichergestellt werden, dass die Geometrie nicht die Performance belastet und die Linien subtil genug sind, um die Sternbilder nicht zu überlagern.
+
+Ein Meilenstein für die Politur der Shader-Logik wurde hinzugefügt, um die visuelle Dominanz des Gitters zu reduzieren, und die `erzeugeHimmelsRinge`-Funktion in `himmelsKompass.js` wurde um ein Breitengrad-Netz erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
