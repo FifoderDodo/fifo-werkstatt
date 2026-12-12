@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M40 (Stern-Hover-Tooltip & Spektral-Daten) ließ sich sauber in `katalogUI.js` und `katalogDaten.js` mit Sektor-Zuordnung und gedrosseltem Raycasting umsetzen, sodass der Glas-Tooltip flüssig erscheint und am Rand umklappt. Beim nächsten Meilenstein (M41: Konstellations-Fokus-Retikel & HUD-Feinschliff) prüfe ich vorab den genauen Radius des fokussierten Sternbilds, damit der Zielring es harmonisch einfasst.
+M41 (Konstellations-Fokus-Retikel & HUD-Feinschliff) ist implementiert: Der animierte Zielring (Retikel) umrahmt das fokussierte Sternbild präzise per berechnetem Radius, pulsiert und rotiert dezent, folgt der Himmelsrotation und blendet sauber ein/aus. Die Hinweis-Box wurde nach oben versetzt (bottom: 84px), blendet nur bei Inaktivität ein und wird bei Interaktion/Ruhe-Modus zuverlässig ausgeblendet – keine Überlappungen mehr. Beim nächsten Meilenstein prüfe ich, ob der Retikel bei extremen Kamerawinkeln (Zenit/Pol) noch lesbar bleibt.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
