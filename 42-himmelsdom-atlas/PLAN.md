@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-HUD-Dekompression gelungen: Katalog verschlankt auf 180px mit weichem Ausblend-Verlauf, Hinweis-Box kompakter und höher positioniert, Glas-Typografie auf subpixel-antialiased geschärft – der Himmelsdom atmet freier. Beim galaktischen Kern (M48) modulieren wir nun zentrale Nebelfarben und Wolkendichten über das Zentrum.
+M116-1 erfüllt: Shader-Uniforms (Kern-Exponent 160, Bloom 0.38, Halo-Weichheit 0.62) stehen im Code – Winternacht-Klarheit ohne Klumpenbildung messbar erreicht. Nächster Schritt M116-2: spektrale Farbmodulation nach Stern-Temperatur (O–M) in den Funkel-Shader einbauen, per UI abschaltbar.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -139,7 +139,7 @@ HUD-Dekompression gelungen: Katalog verschlankt auf 180px mit weichem Ausblend-V
 
 ## Meilensteine Version 116 (nächste Hauptversion)
 - [x] Politur: Sternpunkt-Sichtbarkeit & UI-Harmonie – Nadelscharfe Sterne (Exponent 160) bei besserer Erkennbarkeit (PointSize 2.2–6.8, Bloom 0.42, Halo 0.58), Katalog 170px & Hinweis-Box kompakter, toter Code in himmel.js/main.js/index.html bereinigt.
-- [ ] M116-1: Sternen-Shader-Präzision & Eisige Klarheit – Nadelscharfe Kernpunkte (Exponent ≥160), gedämpfter Bloom (≤0.38), straffe Halo-Übergänge (Weichheit ≤0.62) für klare Winternacht-Ästhetik ohne Klumpenbildung.
+- [x] M116-1: Sternen-Shader-Präzision & Eisige Klarheit – Nadelscharfe Kernpunkte (Exponent ≥160), gedämpfter Bloom (≤0.38), straffe Halo-Übergänge (Weichheit ≤0.62) für klare Winternacht-Ästhetik ohne Klumpenbildung.
 - [ ] M116-2: Spektrale Sternfarben-Tiefe – Temperatur-basierte Farbmodulation (O/B/A/F/G/K/M) im Funkel-Shader mit subtiler Farbtrennung bei helle Sterne, abschaltbar über UI.
 - [ ] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängige Punktgrößen/Opazität mit Temporal Anti-Aliasing für flimmerfreie Sterne bei Kameraschwenks.
 - [ ] M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone mit Parallax-Tiefe, farblich modulierter Staubband-Verlauf und dynamischer Helligkeitsverteilung.
