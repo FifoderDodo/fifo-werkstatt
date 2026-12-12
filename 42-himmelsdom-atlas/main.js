@@ -186,9 +186,8 @@ function zeigeFokusRetikel(sternbild, radius) {
   const zentrumWelt = berechneSternbildZentrum(sternbild).clone()
     .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
   _fokusRetikel.position.copy(zentrumWelt);
-  // Ausrichtung: Ring steht senkrecht zur Blickrichtung (flach zur Kamera)
-  _fokusRetikel.lookAt(kamera.position);
-  _fokusRetikel.rotateX(Math.PI / 2);
+  // Initiale Billboard-Ausrichtung
+  _fokusRetikel.quaternion.copy(kamera.quaternion);
   szene.add(_fokusRetikel);
   _retikelSternbild = sternbild;
   _retikelWinkel = 0;
@@ -201,6 +200,8 @@ function zeigeFokusRetikel(sternbild, radius) {
   ];
   mats.forEach(mat => { mat.opacity = 0; });
   _retikelEinblendStart = performance.now() / 1000;
+  // Initiale Billboard-Ausrichtung sofort setzen
+  _fokusRetikel.quaternion.copy(kamera.quaternion);
 }
 
 let _retikelEinblendStart = 0;
@@ -240,9 +241,9 @@ function aktualisiereFokusRetikel(dt) {
     const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).clone()
       .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     _fokusRetikel.position.lerp(zentrumWelt, 0.1);
-    // Immer zur Kamera ausgerichtet (billboard-artig)
-    _fokusRetikel.lookAt(kamera.position);
-    _fokusRetikel.rotateX(Math.PI / 2);
+    // Sauberes Billboarding: Quaternion der Kamera kopieren, dann lokale Z-Rotation (View-Achse) für Animation
+    _fokusRetikel.quaternion.copy(kamera.quaternion);
+    _fokusRetikel.rotateZ(_retikelWinkel * 0.5);
   }
 }
 
