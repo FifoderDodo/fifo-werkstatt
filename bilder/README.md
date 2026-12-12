@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eisige Parknacht: Dodo an der Malwand
+2026-12-12
+
+![Eisige Parknacht: Dodo an der Malwand](20261212-221527.svg)
+
 ### Frostiges Sternen-Stakkato
 2026-12-12
 
