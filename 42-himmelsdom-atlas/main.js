@@ -39,8 +39,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.44, leuchtStaerke: 1.55 });
-justiereClusterHalo({ weichheit: 0.30, kernKontrast: 2.6 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.38, leuchtStaerke: 1.25 });
+justiereClusterHalo({ weichheit: 0.58, kernKontrast: 1.65 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
@@ -542,6 +542,10 @@ Store.subscribe("vergleich:start", (payload) => {
 Store.subscribe("vergleich:stop", () => {
   highlightSternbilderIn3D([]);
   hinweisBoxZuruecksetzen();
+});
+
+Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
+  aktiviereSpektralFarben(payload?.aktiv !== false);
 });
 
 Store.subscribe("ruhe:an", () => {
