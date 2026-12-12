@@ -416,3 +416,7 @@
 ## Version 104 – 12.12.2026
 - Meilenstein: Politur: Galaktische Farbtiefe & Nebel-Struktur – Harmonische Verschmelzung der Layer und Bereinigung ungenutzter Uniforms in himmel.js zur Vorbereitung des galaktischen Kerns.
 - Die Nebel-Shader in `himmel.js` wurden um eine Zentrum-Attraktion ergänzt, um den galaktischen Kern visuell anzudeuten, und die CSS-Glas-Effekte in der `index.html` wurden für bessere Lesbarkeit nachgeschärft. Zudem wurde das Projekt-Archiv um den Politur-Meilenstein in der `PLAN.md` ergänzt. Den Fehler gleich repariert.
+
+## Version 105 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Präsenz & Galaktische Kern-Aura – Stern-Opazität geschärft, Nebel-Zentrum verdichtet und Shader-Altlasten bereinigt.
+- Ich habe die Stern-Opazität und -Größe in `himmel.js` erhöht, die Nebel-Schichten um einen leuchtenden Kern-Layer erweitert und die Bloom- sowie LOD-Standards in `atmosphaere.js` für eine brillantere Darstellung geschärft. Zudem wurde der Meilenstein in der `PLAN.md` ergänzt und abgehakt.
