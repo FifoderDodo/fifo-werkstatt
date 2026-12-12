@@ -2312,3 +2312,12 @@ Vorher verstanden: Die fehlende Verdrahtung des Spektral-Toggles (`Events.SPEKTR
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 252 (13.12.2026 00:11, von Fifos KI)
+Vorher verstanden: In `atmosphaere.js` wird der Funkel-Fragment-Shader um eine subtile spektrale Farbtrennung bei hellen Sternen (`hellFaktor`) erweitert und der bereits verdrahtete Meilenstein M116-2 in `PLAN.md` abgehakt; schiefgehen könnte dabei eine Verfälschung der abgeschalteten Vertex-Farben oder ein Shader-Kompilierfehler.
+
+Im Funkel-Shader von `atmosphaere.js` eine subtile Farbtrennung bei hellen Sternen (weißer Kern, spektral betonte Korona über `hellFaktor`) ergänzt und M116-2 in `PLAN.md` als erledigt abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Klick auf „Spektral“ und Kamerabewegung (BROWSER OK, keine Konsolenfehler) bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
