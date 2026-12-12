@@ -30,6 +30,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] Politur: Tiefenraum-Nebel mit kosmischem Farbgradienten veredeln, himmel.js unter 270 Zeilen straffen und HUD-Glaseffekte harmonisieren.
 - [x] Politur: Nebel-Texturierung durch Shader-Glättung verfeinern, galaktische Dichte-Zonen integrieren und tote Shader-Parameter in himmel.js entfernen.
 - [x] Politur: Nebel-Struktur & Galaktische Dynamik verfeinern, Shader-Logik in himmel.js straffen und tote Uniforms bereinigen.
+- [x] Politur: Nebel-Schleier entflecken & glätten – Diffuse Punkt-Blobs durch feine, stufenlose Radial-Überblendungen und gleichmäßigere galaktische Schichten ersetzen.
 - [ ] M48: Kosmische Nebel-Varianten & Galaktischer Kern – Dynamische Farbmodulation und Nebel-Dichte-Steuerung für tiefe Galaxie-Anblicke.
 - [ ] M49: Astronomische Koordinaten-Projektion – Anzeige von Rektaszension und Deklination im 3D-Raum mit Ausrichtungsgitter.
 - [ ] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
