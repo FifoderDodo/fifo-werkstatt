@@ -38,7 +38,7 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.72 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -410,6 +410,86 @@ Object.assign(katalogEl.style, {
   zIndex: "900"
 });
 
+// --- Touch- & Gesten-Steuerung (M45) ---
+const _aktivePunkte = new Map();
+let _startAbstand = 0;
+let _startMitte = { x: 0, y: 0 };
+let _zielZoomFaktor = 1.0;
+let _aktuelleZoomFaktor = 1.0;
+let _zielPanOffset = { x: 0, y: 0 };
+let _aktuellePanOffset = { x: 0, y: 0 };
+
+renderer.domElement.style.touchAction = "none";
+
+renderer.domElement.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
+  _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (_aktivePunkte.size === 2) {
+    const p = Array.from(_aktivePunkte.values());
+    _startAbstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    _startMitte = { x: (p[0].x + p[1].x) * 0.5, y: (p[0].y + p[1].y) * 0.5 };
+  }
+}, { passive: false });
+
+renderer.domElement.addEventListener("pointermove", (e) => {
+  if (!_aktivePunkte.has(e.pointerId)) return;
+  _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (_aktivePunkte.size === 2) {
+    e.preventDefault();
+    const p = Array.from(_aktivePunkte.values());
+    const abstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    const mitte = { x: (p[0].x + p[1].x) * 0.5, y: (p[0].y + p[1].y) * 0.5 };
+
+    if (_startAbstand > 0) {
+      const deltaZoom = _startAbstand / Math.max(1, abstand);
+      _zielZoomFaktor *= Math.pow(deltaZoom, 0.42);
+      _zielZoomFaktor = Math.max(0.25, Math.min(3.2, _zielZoomFaktor));
+      _startAbstand = abstand;
+    }
+
+    const dx = mitte.x - _startMitte.x;
+    const dy = mitte.y - _startMitte.y;
+    _zielPanOffset.x += dx * 0.08;
+    _zielPanOffset.y -= dy * 0.08;
+    _startMitte = mitte;
+  }
+}, { passive: false });
+
+function beendeTouchPointer(e) {
+  _aktivePunkte.delete(e.pointerId);
+  if (_aktivePunkte.size < 2) _startAbstand = 0;
+}
+renderer.domElement.addEventListener("pointerup", beendeTouchPointer, { passive: false });
+renderer.domElement.addEventListener("pointercancel", beendeTouchPointer, { passive: false });
+
+function aktualisiereTouchGesten(dt) {
+  _aktuelleZoomFaktor += (_zielZoomFaktor - _aktuelleZoomFaktor) * Math.min(1, dt * 10.0);
+  if (Math.abs(_aktuelleZoomFaktor - 1.0) > 0.001) {
+    const distanz = kamera.position.distanceTo(steuerZiel);
+    const zielDistanz = Math.max(14.0, Math.min(220.0, distanz * _aktuelleZoomFaktor));
+    const richtung = kamera.position.clone().sub(steuerZiel).normalize();
+    kamera.position.copy(steuerZiel).addScaledVector(richtung, zielDistanz);
+    _zielZoomFaktor = 1.0;
+    _aktuelleZoomFaktor = 1.0;
+  }
+
+  _aktuellePanOffset.x += (_zielPanOffset.x - _aktuellePanOffset.x) * Math.min(1, dt * 8.0);
+  _aktuellePanOffset.y += (_zielPanOffset.y - _aktuellePanOffset.y) * Math.min(1, dt * 8.0);
+  if (Math.abs(_aktuellePanOffset.x) > 0.001 || Math.abs(_aktuellePanOffset.y) > 0.001) {
+    const quer = new THREE.Vector3(-1, 0, 0).applyQuaternion(kamera.quaternion);
+    const hoch = new THREE.Vector3(0, 1, 0).applyQuaternion(kamera.quaternion);
+    steuerZiel.addScaledVector(quer, _aktuellePanOffset.x * dt);
+    steuerZiel.addScaledVector(hoch, _aktuellePanOffset.y * dt);
+    kamera.position.addScaledVector(quer, _aktuellePanOffset.x * dt);
+    kamera.position.addScaledVector(hoch, _aktuellePanOffset.y * dt);
+
+    _zielPanOffset.x *= 0.85;
+    _zielPanOffset.y *= 0.85;
+    _aktuellePanOffset.x *= 0.85;
+    _aktuellePanOffset.y *= 0.85;
+  }
+}
+
 // Store-Event-basierte Initialisierung
 initialisiereKatalog(STERNBILDER, katalogEl);
 initialisiereSternenReise(STERNBILDER);
@@ -545,6 +625,7 @@ los(() => {
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
 
   aktualisiereKameraAnimation();
+  aktualisiereTouchGesten(dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereAtmosphaere();
   aktualisiereHimmelHighlight();
