@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M44 abgeschlossen: Generatives Sternbild-Audio-Klangbild mit mikrotonalen Pentatonik-Resonanzen, Stereo-Panning und samtigem Feedback bei Sternbild-Fokus und Tour-Wechsel implementiert. Nächster Schritt: M45 – Touch- & Gesten-Optimierung mit Zwei-Finger-Steuerung für mobile Endgeräte.
+M45 und M46 abgeschlossen: Smooth Pinch-to-Zoom & Zwei-Finger-Gestensteuerung für Touch-Endgeräte sowie E37 automatischer Sternbild-Generator mit dynamischer Nachbarschaftsanalyse integriert. Nächster Schritt: M47 – Interaktiver Sternbild-Editor zur Echtzeit-Anpassung von Verbindungsnetzwerken.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -109,4 +109,5 @@ M44 abgeschlossen: Generatives Sternbild-Audio-Klangbild mit mikrotonalen Pentat
 - [x] Politur: Visuelle Veredelung des Fokus-Retikels (Gegenlauf-Doppelring & Rautenmarkierungen) und Straffung der main.js-Struktur.
 - [x] M43: Deep-Space Nebel-Schichten & Parallax-Tiefe – Mehrschichtiges atmosphärisches Nebel-Leuchten mit räumlichem Parallax-Versatz.
 - [x] M44: Interaktives Sternbild-Audio-Klangbild – Generative Klangsynthese und sanftes Audio-Feedback bei Sternbild-Fokus und Tour-Wechsel.
-- [ ] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
+- [x] M45: Touch- & Gesten-Optimierung – Smooth Pinch-to-Zoom und Zwei-Finger-Gestensteuerung für mobile Endgeräte.
+- [x] M46: E37 Automatischer Sternbild-Generator – Dynamische Distanz- & Nachbarschaftsanalyse für automatische Linienverbindungen.
