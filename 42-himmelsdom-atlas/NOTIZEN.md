@@ -2091,3 +2091,12 @@ In `himmel.js` wurden die Nebel-Schichten für eine stärkere galaktische Zentri
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 228 (12.12.2026 16:38)
+Vorher verstanden: Dieser Schritt harmonisiert das HUD für weniger visuelle Ablenkung und bereinigt Shader-Altlasten in der Himmels-Logik, um die galaktische Tiefe zu betonen; schiefgehen kann ein zu starkes Ausbleichen der interaktiven UI-Elemente.
+
+HUD-Overlays verkleinert, Transparenzen erhöht und Shader-Parameter in atmosphaere.js für nadelscharfe Sterne justiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
