@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kakerlaken-Morgen in der Stadt
+2026-12-12
+
+![Kakerlaken-Morgen in der Stadt](20261212-152221.svg)
+
 ### Eisiger Beute-Flug
 2026-12-12
 
