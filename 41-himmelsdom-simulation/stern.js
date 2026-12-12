@@ -8,18 +8,19 @@ const STERN_RADIUS = 400;
 function holeSternTextur() {
   if (sternTextur) return sternTextur;
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext("2d");
 
-  const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
   grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-  grad.addColorStop(0.2, "rgba(255, 255, 255, 0.85)");
-  grad.addColorStop(0.5, "rgba(220, 235, 255, 0.25)");
+  grad.addColorStop(0.16, "rgba(255, 255, 255, 0.9)");
+  grad.addColorStop(0.42, "rgba(210, 230, 255, 0.3)");
+  grad.addColorStop(0.75, "rgba(160, 200, 255, 0.06)");
   grad.addColorStop(1, "rgba(0, 0, 0, 0)");
 
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 64, 64);
+  ctx.fillRect(0, 0, 128, 128);
 
   sternTextur = new THREE.CanvasTexture(canvas);
   return sternTextur;
@@ -38,7 +39,7 @@ export function erzeugeSterne(anzahl) {
     new THREE.Color(0xaad4ff),
   ];
 
-  const helleAnzahl = Math.floor(anzahl * 0.1);
+  const helleAnzahl = Math.floor(anzahl * 0.12);
   const feineAnzahl = anzahl - helleAnzahl;
 
   const erstelleEbene = (menge, groesse, deckkraft) => {
@@ -49,7 +50,7 @@ export function erzeugeSterne(anzahl) {
     for (let i = 0; i < menge; i++) {
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      const r = STERN_RADIUS * (0.97 + Math.random() * 0.06);
+      const r = STERN_RADIUS * (0.94 + Math.random() * 0.12);
 
       positionen[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       positionen[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
@@ -79,8 +80,58 @@ export function erzeugeSterne(anzahl) {
     return new THREE.Points(geometrie, material);
   };
 
-  gruppe.add(erstelleEbene(feineAnzahl, 2.2, 0.85));
-  gruppe.add(erstelleEbene(helleAnzahl, 4.8, 1.0));
+  gruppe.add(erstelleEbene(feineAnzahl, 1.2, 0.7));
+  gruppe.add(erstelleEbene(helleAnzahl, 2.5, 0.9));
+
+  // Zartes Milchstraßen-Band schräg über den Himmel für astronomische Tiefe
+  const milchMenge = Math.floor(anzahl * 0.3);
+  const milchGeo = new THREE.BufferGeometry();
+  const milchPos = new Float32Array(milchMenge * 3);
+  const milchFarben = new Float32Array(milchMenge * 3);
+  const milchPalette = [
+    new THREE.Color(0x5577bb),
+    new THREE.Color(0x7788cc),
+    new THREE.Color(0x9988bb),
+    new THREE.Color(0xbbccff),
+  ];
+
+  for (let i = 0; i < milchMenge; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    // Schmale Streuung um den Äquator, anschließend schräg gekippt
+    const breite = (Math.random() + Math.random() - 1) * 0.26;
+    const phi = Math.PI * 0.5 + breite;
+    const r = STERN_RADIUS * (0.96 + Math.random() * 0.08);
+
+    const x = r * Math.sin(phi) * Math.cos(theta);
+    const y = r * Math.sin(phi) * Math.sin(theta);
+    const z = r * Math.cos(phi);
+
+    // Leichte Neigung der Milchstraße (ca. 35° um Z und 20° um X)
+    const v = new THREE.Vector3(x, y, z).applyEuler(new THREE.Euler(0.35, 0, 0.6));
+    milchPos[i * 3] = v.x;
+    milchPos[i * 3 + 1] = v.y;
+    milchPos[i * 3 + 2] = v.z;
+
+    const f = milchPalette[Math.floor(Math.random() * milchPalette.length)];
+    const h = 0.4 + Math.random() * 0.6;
+    milchFarben[i * 3] = f.r * h;
+    milchFarben[i * 3 + 1] = f.g * h;
+    milchFarben[i * 3 + 2] = f.b * h;
+  }
+
+  milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
+  milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
+  const milchMat = new THREE.PointsMaterial({
+    size: 16.0,
+    map: textur,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.14,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true,
+    depthWrite: false,
+  });
+  gruppe.add(new THREE.Points(milchGeo, milchMat));
 
   return gruppe;
 }
@@ -153,27 +204,17 @@ export function erzeugeSternbilder() {
 
     // Leuchtende Hauptsterne des Sternbilds
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
-    const matSterne = new THREE.PointsMaterial({
-      color: sb.farbe,
-      size: 7.5,
-      map: textur,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    sbgruppe.add(new THREE.Points(geo, matSterne));
+    sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
+      color: sb.farbe, size: 4.0, map: textur,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    })));
 
-    // Feine Verbindungslinien
+    // Zarte, kaum sichtbare Verbindungslinien
     const linienPunkte = [];
-    sb.linien.forEach(([a, b]) => {
-      linienPunkte.push(coords[a], coords[b]);
-    });
+    sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: sb.farbe,
-      transparent: true,
-      opacity: 0.35,
-      depthWrite: false,
+      color: sb.farbe, transparent: true, opacity: 0.12, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
