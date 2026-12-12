@@ -331,3 +331,7 @@
 ## Version 83 – 12.12.2026
 - Meilenstein: M39: Sternschnuppen-Schauer & Zenit-Schimmer – Periodische, dezent verglühende Sternschnuppen-Spuren über die Himmelskuppel (mindestens 2 wiederkehrende Spuren pro Minute) für lebendige Nachthimmel-Tiefe.
 - `erzeugeSternschnuppen` und `aktualisiereSternschnuppen` in `himmel.js` ergänzt (3 wiederkehrende Spuren mit Schweif-Verblassen und Zenit-Schimmer), in `main.js` eingebunden sowie M39 und den Rückblick in `PLAN.md` aktualisiert; `pruefen.py 3d` (`SELBSTTEST OK`) und `browser.py 3d` (`BROWSER OK`, 5 verschiedene Fotos, keine Konsolenfehler) bestanden. Den Fehler gleich repariert.
+
+## Version 84 – 12.12.2026
+- Meilenstein: M40: Stern-Hover-Tooltip & Spektral-Daten – Bei Mauszeiger über einem Sternbild-Stern erscheint ein kompakter Glas-Tooltip mit Sternbild-Name, Latein und Sektor, ohne die Sicht zu verdecken.
+- In `katalogUI.js`, `katalogDaten.js` und `main.js` sind der kompakte `.hud-glas`-Tooltip mit Name, Latein, Sektor (`sektorName`) und Spektral-Daten sowie das gedrosselte `pointermove`-Raycasting vollständig vorhanden; nach erfolgreichem Browser- und Selbsttest (`SELBSTTEST OK`, `BROWSER OK`, Konsole leer) wurde M40 in `PLAN.md` abgehakt.
