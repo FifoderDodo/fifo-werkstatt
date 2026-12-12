@@ -2276,3 +2276,12 @@ Die Uniforms in atmosphaere.js zeigen bereits uKernExponent=160.0, uBloomSchwell
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 248 (12.12.2026 23:23)
+Vorher verstanden: Ich muss temperatur-basierte Sternfarben (Spektralklassen O/B/A/F/G/K/M) in den Funkel-Shader einbauen. Dazu brauchen die Sterne Spektralklassen-Daten, die im Shader zu physikalisch korrekten Farben umgerechnet werden. Der UI-Schalter dazu existiert bereits als `aktiviereSpektralFarben`, aber die Sterne haben noch keine Temperatur-Daten und der Shader nutzt nur generische Farben.
+
+Füge Spektralklassen-Attribute bei der Sternenerzeugung in himmel.js hinzu, erweitere den Funkel-Shader in atmosphaere.js um Temperatur-zu-Farbe-Berechnung, und verknüpfe den UI-Schalter in katalogUI.js.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
