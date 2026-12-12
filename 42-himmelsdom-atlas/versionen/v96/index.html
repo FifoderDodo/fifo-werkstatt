@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      overflow: hidden;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: #030714;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      background-color: #030714;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    button { font-family: inherit; }
+    .hud-glas {
+      background: rgba(5, 14, 32, 0.85);
+      border: 1px solid rgba(150, 210, 255, 0.38);
+      border-radius: 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px rgba(0, 5, 20, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #eaf4ff;
+      letter-spacing: 0.04em;
+      font-weight: 400;
+      text-shadow: 0 1px 3px rgba(0, 10, 30, 0.8);
+    }
+    .hud-knopf, .nav-knopf {
+      background: rgba(15, 30, 60, 0.6);
+      color: #d0e5ff;
+      border: 1px solid rgba(150, 200, 255, 0.4);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-shadow: none;
+    }
+    .hud-knopf:hover, .nav-knopf:hover {
+      background: rgba(40, 72, 145, 0.95);
+      border-color: rgba(195, 225, 255, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(150, 205, 255, 0.45);
+    }
+    .hud-knopf:focus-visible, .nav-knopf:focus-visible {
+      outline: 2px solid rgba(170, 215, 255, 0.7);
+      outline-offset: 2px;
+    }
+    #katalogContainer {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 180px;
+      max-height: 85vh;
+      overflow-y: auto;
+      z-index: 900;
+    }
+    #katalogContainer::-webkit-scrollbar { width: 2px; }
+    #katalogContainer::-webkit-scrollbar-thumb {
+      background: rgba(160, 205, 255, 0.4);
+      border-radius: 4px;
+    }
+    .atlas-btn {
+      background: rgba(15, 35, 75, 0.92);
+      border: 1px solid rgba(180, 220, 255, 0.6);
+      border-radius: 7px;
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .atlas-btn:hover {
+      background: rgba(38, 70, 140, 0.94);
+      border-color: rgba(195, 225, 255, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(160, 210, 255, 0.45);
+    }
+    .hinweis-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #9ac2ff;
+      background: rgba(3, 8, 20, 0.72);
+      border: 1px solid rgba(100, 160, 255, 0.28);
+      padding: 6px 20px;
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+      text-shadow: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+    <div id="katalogContainer" class="hud-glas" style="padding: 12px; font-size: 0.8rem;">
+    <div style="font-weight: 700; margin-bottom: 8px; color: #ffffff; border-bottom: 1px solid rgba(170, 215, 255, 0.4); padding-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em;">Atlas</div>
+    <div style="font-size: 0.72rem; color: #b0d2ff; font-weight: 500; letter-spacing: 0.05em;">55 Sternbilder</div>
+  </div>
+  <div id="hinweisBox" class="hinweis-box" style="padding: 4px 12px; font-size: 0.7rem; bottom: 84px; opacity: 0;">Ziehen: Drehen • Stern anklicken: Erkunden • [H] Ruhe</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
