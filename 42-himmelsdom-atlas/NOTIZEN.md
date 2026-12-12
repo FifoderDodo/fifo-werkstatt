@@ -1848,3 +1848,12 @@ In main.js Retikel-Erstellung und -Animation in waehleSternbild integrieren; in 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 201 (12.12.2026 08:29)
+Vorher verstanden: M41 umsetzen – Fokus-Retikel (animierter Zielring) muss bei extremen Kamerawinkeln (Zenit/Pol) lesbar bleiben durch korrektes Billboarding; Hinweis-Box bereits auf bottom: 84px gesetzt, keine Überlappungen mehr; dann Meilenstein abhaken.
+
+Retikel-Ausrichtung auf Quaternion-Copy der Kamera umgestellt (sauberes Billboarding ohne Zenit-Singularität), Puls/Rotation in View-Raum beibehalten; PLAN.md: M41 abgehakt, nächstes Mal notiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
