@@ -1947,3 +1947,12 @@ Politur-Meilenstein in PLAN.md ergänzt und erledigt. `aktualisiereSternbildGeom
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 212 (12.12.2026 11:47)
+Vorher verstanden: Der Schritt fügt eine Politur-Runde vor M48 ein, entfernt nie aufgerufenen Alt-Code in katalogDaten.js, strafft das Modul unter 300 Zeilen und verfeinert Stern-Brillanz sowie HUD-Glaseffekte. Schiefgehen könnte, dass bei der Bereinigung von katalogDaten.js ein benötigter Export entfernt wird, was den Start der App blockieren würde.
+
+Politur-Meilenstein in PLAN.md aufgenommen und erledigt, ungenutzten Code in katalogDaten.js entfernt (Modul gestrafft) sowie Stern-Brillanz und HUD-Optik harmonisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
