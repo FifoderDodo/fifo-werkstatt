@@ -428,3 +428,7 @@
 ## Version 107 – 12.12.2026
 - Meilenstein: Politur: UI-Minimalismus & Galaktische Schärfe – HUD-Overlays filigraner gestaltet, ungenutzte Shader-Logik in himmel.js entfernt und Sternpunkt-Präsenz nachgeschärft.
 - HUD-Overlays verkleinert, Transparenzen erhöht und Shader-Parameter in atmosphaere.js für nadelscharfe Sterne justiert.
+
+## Version 108 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz & Galaktische Tiefenschärfe – Nadelscharfe Lichtpunkte (uKernExponent 115) und Optimierung der HUD-Glas-Reflexionen für maximale Klarheit.
+- Stern-Kern-Exponent im Shader auf 115.0 erhöht für nadelscharfe Lichtpunkte, HUD-Kontraste in der index.html geschärft und Punktgröße für eine realitischere Sternendichte reduziert.
