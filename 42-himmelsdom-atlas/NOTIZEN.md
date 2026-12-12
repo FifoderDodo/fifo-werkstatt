@@ -1839,3 +1839,12 @@ In `katalogUI.js`, `katalogDaten.js` und `main.js` sind der kompakte `.hud-glas`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 200 (12.12.2026 08:14)
+Vorher verstanden: M41 umsetzen: einen feinen, animierten Zielring (Retikel) um das fokussierte Sternbild im 3D-Raum erzeugen und die überlappenden Hinweis-Banner am unteren Bildschirmrand bereinigen. Risiko: Retikel muss sauber an Sternbild-Radius angepasst sein und sich mit der Himmelsrotation mitdrehen; Hinweis-Box muss nicht mit anderen Overlays kollidieren.
+
+In main.js Retikel-Erstellung und -Animation in waehleSternbild integrieren; in index.html Hinweis-Box nach oben versetzen und nur bei Bedarf einblenden; Retikel als eigene kleine Hilfsfunktion in main.js halten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
