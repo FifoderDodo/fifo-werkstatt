@@ -1911,3 +1911,12 @@ Multi-Touch Pointer-Handling mit geglättetem Pinch-to-Zoom und Zwei-Finger-Kame
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 208 (12.12.2026 10:47)
+Vorher verstanden: In diesem Schritt implementieren wir das E37-Modul zur automatischen Generierung von Sternbild-Linien basierend auf räumlicher Nachbarschafts- und Distanzanalyse sowie die Aktualisierung des Meilensteinplans für M45 und M46; schiefgehen könnte eine zu dichte Vernetzung bei nahen Sternclustern oder das Überschreiten der Modullängen-Begrenzung.
+
+M45 im Meilenstein-Plan abgehakt, E37-Generator `generiereAutomatischeVerbindungen` für dynamische Nachbarschafts-Verbindungen in `katalogDaten.js` integriert und Fallback in der Linien-Erzeugung eingebaut. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
