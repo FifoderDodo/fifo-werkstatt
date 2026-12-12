@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Stadtkakerlaken am Morgen](2026-12-12T10-20-45.mid) ([Noten](2026-12-12T10-20-45.json)) | 2026-12-12 | 23 s | 124 bpm | glocken, floete, harfe, bass |
 | [Stadtkakerlaken am Morgen](2026-12-12T10-13-27.mid) ([Noten](2026-12-12T10-13-27.json)) | 2026-12-12 | 23 s | 124 bpm | glocken, floete, harfe, bass |
 | [Stadtkakerlaken am Morgen](2026-12-12T10-07-38.mid) ([Noten](2026-12-12T10-07-38.json)) | 2026-12-12 | 36 s | 108 bpm | glocken, floete, harfe, bass |
 | [Frostflimmern im D-Moll-Schnee](2026-12-11T23-06-50.mid) ([Noten](2026-12-11T23-06-50.json)) | 2026-12-11 | 8 s | 120 bpm | klavier, bass, trommel, glocken |
