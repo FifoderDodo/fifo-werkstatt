@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternen-Frost am Himmelsdom
 2026-12-12
 
-![Sternen-Frost am Himmelsdom](20261212-135510.svg)
+![Sternen-Frost am Himmelsdom](20261212-140006.svg)
 
 ### Rotkehlchen im Winterfrost
 2026-12-12
