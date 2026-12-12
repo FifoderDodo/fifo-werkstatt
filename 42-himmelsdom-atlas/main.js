@@ -128,7 +128,6 @@ function erzeugeFokusRetikel(radius, farbe = 0x88ccff) {
   });
 
   const segmente = 64;
-  // Äußerer Ring
   const aussenPunkte = [];
   for (let i = 0; i <= segmente; i++) {
     const w = (i / segmente) * Math.PI * 2;
@@ -137,7 +136,6 @@ function erzeugeFokusRetikel(radius, farbe = 0x88ccff) {
   const aussenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(aussenPunkte), mat);
   gruppe.add(aussenRing);
 
-  // Innerer Ring (etwas kleiner)
   const innenPunkte = [];
   for (let i = 0; i <= segmente; i++) {
     const w = (i / segmente) * Math.PI * 2;
@@ -146,24 +144,22 @@ function erzeugeFokusRetikel(radius, farbe = 0x88ccff) {
   const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innenPunkte), mat.clone());
   gruppe.add(innenRing);
 
-  // Vier Markierungspunkte (N/S/O/W)
-  const markMat = new THREE.LineBasicMaterial({
-    color: farbe,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
+  // Kardinale Rauten-Markierungen
+  const markMat = mat.clone();
   const marken = new THREE.Group();
   for (let m = 0; m < 4; m++) {
     const w = (m / 4) * Math.PI * 2;
-    const r = radius * 1.05;
+    const r = radius * 1.06;
+    const dx = Math.cos(w), dy = Math.sin(w);
+    const px = -dy * radius * 0.08, py = dx * radius * 0.08;
     const punkte = [
-      new THREE.Vector3(Math.cos(w) * r * 0.9, Math.sin(w) * r * 0.9, 0),
-      new THREE.Vector3(Math.cos(w) * r * 1.15, Math.sin(w) * r * 1.15, 0)
+      new THREE.Vector3(dx * r * 0.88, dy * r * 0.88, 0),
+      new THREE.Vector3(dx * r * 1.05 + px, dy * r * 1.05 + py, 0),
+      new THREE.Vector3(dx * r * 1.22, dy * r * 1.22, 0),
+      new THREE.Vector3(dx * r * 1.05 - px, dy * r * 1.05 - py, 0),
+      new THREE.Vector3(dx * r * 0.88, dy * r * 0.88, 0)
     ];
-    const linie = new THREE.Line(new THREE.BufferGeometry().setFromPoints(punkte), markMat.clone());
-    marken.add(linie);
+    marken.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(punkte), markMat.clone()));
   }
   gruppe.add(marken);
 
@@ -179,18 +175,15 @@ function zeigeFokusRetikel(sternbild, radius) {
     _fokusRetikel.userData.marken.children.forEach(m => m.geometry.dispose());
   }
   _fokusRetikel = erzeugeFokusRetikel(radius, sternbild.farbe || 0x88ccff);
-  // Positioniere auf Sternbild-Zentrum (in Weltkoordinaten mit Rotation)
   const rotY = sternbildLinienGruppe ? sternbildLinienGruppe.rotation.y : 0;
   const zentrumWelt = berechneSternbildZentrum(sternbild).clone()
     .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
   _fokusRetikel.position.copy(zentrumWelt);
-  // Initiale Billboard-Ausrichtung
   _fokusRetikel.quaternion.copy(kamera.quaternion);
   szene.add(_fokusRetikel);
   _retikelSternbild = sternbild;
   _retikelWinkel = 0;
 
-  // Einblenden mit Animation
   const mats = [
     _fokusRetikel.userData.aussenRing.material,
     _fokusRetikel.userData.innenRing.material,
@@ -198,19 +191,16 @@ function zeigeFokusRetikel(sternbild, radius) {
   ];
   mats.forEach(mat => { mat.opacity = 0; });
   _retikelEinblendStart = performance.now() / 1000;
-  // Initiale Billboard-Ausrichtung sofort setzen
-  _fokusRetikel.quaternion.copy(kamera.quaternion);
 }
 
 let _retikelEinblendStart = 0;
-const _retikelEinblendDauer = 0.6;
+const _retikelEinblendDauer = 0.55;
 
 function aktualisiereFokusRetikel(dt) {
   if (!_fokusRetikel || !_retikelSternbild) return;
 
   const jetzt = performance.now() / 1000;
 
-  // Einblend-Animation
   if (_retikelEinblendStart > 0) {
     const fortschritt = Math.min(1, (jetzt - _retikelEinblendStart) / _retikelEinblendDauer);
     const eased = easeInOutCubic(fortschritt);
@@ -223,31 +213,26 @@ function aktualisiereFokusRetikel(dt) {
     if (fortschritt >= 1) _retikelEinblendStart = 0;
   }
 
-  // Quaternion-Copy Kamera-Billboard & View-Raum Rotation/Pulsieren
-  _retikelWinkel += dt * 0.35;
-  if (kamera) {
-    _fokusRetikel.quaternion.copy(kamera.quaternion);
-    _fokusRetikel.rotateZ(_retikelWinkel * 0.5);
-  } else {
-    _fokusRetikel.rotation.z = _retikelWinkel * 0.5;
-  }
-
-  const puls = 1 + Math.sin(jetzt * 2.2) * 0.06;
-  const basisR = _fokusRetikel.userData.basisRadius;
-  _fokusRetikel.userData.aussenRing.scale.setScalar(puls);
-  _fokusRetikel.userData.innenRing.scale.setScalar(puls * 0.92);
-  _fokusRetikel.userData.marken.scale.setScalar(puls);
-
-  // Retikel folgt der Himmelsrotation (mitdrehen mit Sternbild-Gruppe)
+  _retikelWinkel += dt * 0.4;
+  
   if (sternbildLinienGruppe) {
     const rotY = sternbildLinienGruppe.rotation.y;
     const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).clone()
       .applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-    _fokusRetikel.position.lerp(zentrumWelt, 0.1);
-    // Sauberes Billboarding: Quaternion der Kamera kopieren, dann lokale Z-Rotation (View-Achse) für Animation
-    _fokusRetikel.quaternion.copy(kamera.quaternion);
-    _fokusRetikel.rotateZ(_retikelWinkel * 0.5);
+    _fokusRetikel.position.lerp(zentrumWelt, 0.12);
   }
+
+  if (kamera) {
+    _fokusRetikel.quaternion.copy(kamera.quaternion);
+    _fokusRetikel.userData.aussenRing.rotation.z = _retikelWinkel * 0.45;
+    _fokusRetikel.userData.innenRing.rotation.z = -_retikelWinkel * 0.6;
+    _fokusRetikel.userData.marken.rotation.z = _retikelWinkel * 0.45;
+  }
+
+  const puls = 1 + Math.sin(jetzt * 2.4) * 0.05;
+  _fokusRetikel.userData.aussenRing.scale.setScalar(puls);
+  _fokusRetikel.userData.innenRing.scale.setScalar(puls * 0.94);
+  _fokusRetikel.userData.marken.scale.setScalar(puls);
 }
 
 function entferneFokusRetikel() {
