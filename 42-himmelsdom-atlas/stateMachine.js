@@ -66,5 +66,6 @@ export const Events = {
   RUHE_AUS: "ruhe:aus",
   ZEIT_AENDERUNG: "zeit:aenderung",
   BESUCHT_AENDERUNG: "besucht:aenderung",
-  NOTIZ_AENDERUNG: "notiz:aenderung"
+  NOTIZ_AENDERUNG: "notiz:aenderung",
+  SPEKTRAL_TOGGLE: "spektral:toggle"
 };
