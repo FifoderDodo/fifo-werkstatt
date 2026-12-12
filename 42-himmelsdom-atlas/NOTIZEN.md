@@ -2073,3 +2073,12 @@ Ich habe die Stern-Opazität und -Größe in `himmel.js` erhöht, die Nebel-Schi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 226 (12.12.2026 15:57)
+Vorher verstanden: In diesem Schritt schärfe ich die visuelle Brillanz der Sterne durch Shader-Anpassungen (Kern-Exponent) und optimiere die Lesbarkeit der UI-Elemente, während ich redundante Sternenstaub-Logik in `atmosphaere.js` entferne, um die Datei-Größe zu begrenzen. Schiefgehen könnte dabei eine zu aggressive Abdunkelung ferner Sterne, wodurch das Tiefengefühl verloren geht.
+
+Redundanten Staub-Code in atmosphaere.js entfernt (Konsolidierung in himmel.js), Shader-Kern auf 82.0 geschärft für nadelstichartige Sterne und UI-Schriftgrößen für bessere Lesbarkeit auf dem Dom leicht erhöht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
