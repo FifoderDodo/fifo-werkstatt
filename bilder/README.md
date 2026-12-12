@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zitronentanz im Goldrausch
+2026-12-12
+
+![Zitronentanz im Goldrausch](20261212-163227.svg)
+
 ### Himmelsdom 3: Galaktisches Erwachen
 2026-12-12
 
