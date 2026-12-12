@@ -91,14 +91,14 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, 0.04, d);
-        float kern = exp(-d * d * uKernExponent);
-        float halo = exp(-d * d * 3.8) * 0.22;
+        float randWeich = smoothstep(1.0, 0.2, d);
+        float kern = exp(-d * d * (uKernExponent * 0.7));
+        float halo = exp(-d * d * 2.5) * 0.35;
         vec3 spektralFarbe = mix(vec3(1.0), vFarbe, uSpektralModulation);
-        vec3 leuchten = mix(spektralFarbe, vec3(1.0), min(kern * 1.8, 1.0) * 0.4);
-        float staerke = (kern * 1.45 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kern * 0.5);
+        float staerke = (kern * 1.2 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
-        gl_FragColor = vec4(leuchten * (1.0 + 0.45 * kern), alpha);
+        gl_FragColor = vec4(leuchten, alpha);
       }
     `,
     transparent: true,
