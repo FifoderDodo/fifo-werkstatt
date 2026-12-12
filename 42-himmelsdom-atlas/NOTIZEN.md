@@ -1884,3 +1884,12 @@ Fokus-Retikel um Gegenlauf-Doppelring und Rautenmarkierungen erweitert; Struktur
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 205 (12.12.2026 09:51)
+Vorher verstanden: Dieser Schritt implementiert mehrschichtige Deep-Space-Nebel im Hintergrund mit sanftem additiven Blending und dynamischem Parallax-Versatz basierend auf Kamera und Mausbewegung. Dabei ist darauf zu achten, dass das Nebelleuchten die Sterne nicht überdeckt oder klumpig wirkt, sondern dem Himmelsdom räumliche Tiefe verleiht.
+
+Deep-Space-Nebel-Schichten mit dreistufiger Tiefenwirkung, Weichzeichnungs-Shader und interaktivem Parallax-Versatz in `himmel.js` und `main.js` integriert sowie M43 im Entwicklungsplan abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
