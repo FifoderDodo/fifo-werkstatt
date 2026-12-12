@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenregen-Tanz](2026-12-12T23-33-07.mid) ([Noten](2026-12-12T23-33-07.json)) | 2026-12-12 | 17 s | 126 bpm | klavier, glocken, bass, trommel |
 | [Frostiges Kakerlaken-Orion](2026-12-12T22-21-53.mid) ([Noten](2026-12-12T22-21-53.json)) | 2026-12-12 | 21 s | 92 bpm | klavier, glocken, bass, trommel |
 | [Kakerlaken-Sternbild](2026-12-12T21-45-12.mid) ([Noten](2026-12-12T21-45-12.json)) | 2026-12-12 | 15 s | 132 bpm | klavier, bass, trommel, glocken |
 | [Kakerlaken-Sternbild](2026-12-12T21-35-43.mid) ([Noten](2026-12-12T21-35-43.json)) | 2026-12-12 | 13 s | 76 bpm | glocken, klavier, bass, trommel |
