@@ -1866,3 +1866,12 @@ PLAN.md um neue Meilensteine für Version 86 erweitert, Geminiden-Sternschnuppen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 203 (12.12.2026 09:03)
+Vorher verstanden: In diesem Schritt richten wir das 3D-Fokus-Retikel über ein Quaternion-Copy der Kamera exakt blickfeldparallel aus, damit der Zielring auch an den Kuppel-Polen und bei starker Neigung frei von Verzerrungen bleibt. Bei fehlerhafter Anwendung der Quaternion-Kopie könnte die Z-Achsen-Eigenrotation des Zielrings blockiert werden oder Springen verursachen, weshalb die lokale Rotation nach dem Kopieren 
+
+`main.js` aktualisiert: `aktualisiereFokusRetikel` verwendet nun `quaternion.copy(kamera.quaternion)` in Kombination mit `rotateZ`, um eine blickfeldparallele Billboard-Ausrichtung ohne Pol-Verzerrungen zu garantieren. `PLAN.md` wurde um die Meilensteine für Version 86 erweitert und M42 als abgeschlossen markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
