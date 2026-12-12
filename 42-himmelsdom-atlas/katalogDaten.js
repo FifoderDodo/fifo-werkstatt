@@ -264,19 +264,20 @@ export function speichereCustomLinien(name, indices) {
 
 export function aktualisiereSternbildGeometrie(sbName, linienMap, positionen, neueVerbindungen) {
   const linien = linienMap?.get(sbName);
-  if (!linien || !positionen) return;
+  if (!linien || !positionen) return null;
   const punkte = [];
   for (const [a, b] of neueVerbindungen) {
     const pA = positionen[a];
     const pB = positionen[b];
     if (pA && pB) punkte.push(pA, pB);
   }
-  if (punkte.length === 0) return;
+  if (punkte.length === 0) return linien;
   linien.geometry.dispose();
   linien.geometry = new THREE.BufferGeometry().setFromPoints(punkte);
   linien.userData.zielPunkte = new Float32Array(linien.geometry.attributes.position.array);
   linien.userData.anzahlSegmente = punkte.length / 2;
   speichereCustomLinien(sbName, neueVerbindungen);
+  return linien;
 }
 
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
@@ -299,12 +300,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.40 : (idx % 3 === 0 ? 0.32 : 0.26);
-    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.52);
+    const basisOpazitaet = idx < 12 ? 0.42 : (idx % 3 === 0 ? 0.34 : 0.28);
+    const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xe0f0ff), 0.55);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
-      opacity: basisOpazitaet * 0.85,
+      opacity: basisOpazitaet * 0.92,
       blending: THREE.NormalBlending,
       depthWrite: false
     });
