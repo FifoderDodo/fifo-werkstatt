@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Abendrot-Gequatsche](2026-12-12T17-42-36.mid) ([Noten](2026-12-12T17-42-36.json)) | 2026-12-12 | 38 s | 102 bpm | trompete, klavier, bass, trommel, cello |
 | [Abendrot-Gequatsche](2026-12-12T17-36-45.mid) ([Noten](2026-12-12T17-36-45.json)) | 2026-12-12 | 31 s | 124 bpm | trompete, klavier, bass, trommel, marimba |
 | [Abendrot-Gequatsche](2026-12-12T17-31-05.mid) ([Noten](2026-12-12T17-31-05.json)) | 2026-12-12 | 38 s | 82 bpm | glocken, klavier, bass, trommel, synth_flaeche |
 | [Gletscher-Glimmer](2026-12-12T15-44-52.mid) ([Noten](2026-12-12T15-44-52.json)) | 2026-12-12 | 41 s | 94 bpm | klavier, bass, trommel, glocken, synth_lead |
