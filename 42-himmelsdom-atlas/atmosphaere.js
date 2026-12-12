@@ -2,19 +2,19 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 82.0 }, // Geschärft für nadelstichartige Brillanz
-  uLodNah: { value: 10.0 },
-  uLodFern: { value: 280.0 },
-  uLodMinOpazitaet: { value: 0.52 }, // Fernere Sterne etwas präsenter
+  uBloomSchwelle: { value: 0.44 },
+  uKernExponent: { value: 88.0 }, // Nadelstichartige Brillanz für kristallklare Sterne
+  uLodNah: { value: 12.0 },
+  uLodFern: { value: 300.0 },
+  uLodMinOpazitaet: { value: 0.55 },
   uSpektralModulation: { value: 1.0 }
 };
 
 export const _clusterUniforms = {
   uZeit: { value: 0 },
-  uLeuchtStaerke: { value: 1.0 },
-  uHaloWeichheit: { value: 0.85 },
-  uKernKontrast: { value: 1.15 }
+  uLeuchtStaerke: { value: 1.15 },
+  uHaloWeichheit: { value: 0.78 },
+  uKernKontrast: { value: 1.22 }
 };
 
 let _clusterLeuchten = null;
