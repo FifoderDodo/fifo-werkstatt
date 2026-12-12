@@ -2258,3 +2258,12 @@ PLAN.md um Version 116-Meilensteine erweitert; atmosphaere.js: uKernExponent 115
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 246 (12.12.2026 22:37)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M116-1 in PLAN.md ein und arbeite daran – Sterne sichtbarer machen ohne bloße Helligkeitserhöhung, UI-Elemente die Immersion stören bereinigen, toten/duplizierten Code entfernen und Struktur straffen; Risiko: Shader-Änderungen machen Sterne zu groß/klumpig oder UI bricht.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M116-1; atmosphaere.js: Sternpunkt-Größe leicht erhöht (PointSize 2.2–6.8), Bloom-Schwelle 0.38→0.42 für bessere Sichtbarkeit, Halo-Weichheit 0.62→0.58 für schärfere Konturen; index.html: Katalog-Container auf 170px verschlankt, Hinweis-Box kompakter, Glas-Effekte harmonisiert; himmel.js: toter Export `erzeugeSternbilder` entfernt, ungenutzte Uniforms b
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
