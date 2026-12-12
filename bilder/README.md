@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Tierdoku-Tagebuch: Der Krumme Frostbeutel als Sternenkonstellation über dem Park
 2026-12-12
 
-![Tierdoku-Tagebuch: Der Krumme Frostbeutel als Sternenkonstellation über dem Park](20261212-084944.svg)
+![Tierdoku-Tagebuch: Der Krumme Frostbeutel als Sternenkonstellation über dem Park](20261212-085624.svg)
 
 ### Zitronenflatterer im Frostmorgen
 2026-12-12
