@@ -15,22 +15,19 @@ const FARBEN = [0xffcc66, 0x66aaff, 0xff99cc, 0x88ffbb, 0xffaa77, 0xb8aaff, 0x77
 
 const BASIS_STERNBILDER = [
   {
-    name: "Großer Wagen",
-    latein: "Ursa Major",
+    name: "Großer Wagen", latein: "Ursa Major",
     indices: [[12, 45], [45, 89], [89, 102], [102, 156], [156, 203], [203, 287], [287, 312]],
     farbe: 0xffcc66,
     geschichte: "Seit Jahrtausenden weist der Große Wagen Seefahrern den Weg zum Polarstern. In der Mythologie gehört er zur Großen Bärin Kallisto, die Zeus an den Nachthimmel versetzte."
   },
   {
-    name: "Orion",
-    latein: "Orion",
+    name: "Orion", latein: "Orion",
     indices: [[33, 77], [77, 11], [11, 198], [198, 245], [245, 56], [56, 301], [301, 412]],
     farbe: 0x66aaff,
     geschichte: "Der mächtige Himmelsjäger Orion durchstreift den Winterhimmel mit seinem Gürtel aus drei hellen Sternen. Legenden erzählen von seinem Wettstreit mit dem kleinen Skorpion."
   },
   {
-    name: "Kassiopeia",
-    latein: "Cassiopeia",
+    name: "Kassiopeia", latein: "Cassiopeia",
     indices: [[400, 410], [410, 420], [420, 430], [430, 440]],
     farbe: 0xff99cc,
     geschichte: "Das markante Himmels-W trägt den Namen der eitlen Königin Kassiopeia. Zur Strafe für ihren Hochmut dreht sich ihr Thron unaufhörlich um den Nordhimmel."
@@ -94,11 +91,9 @@ const WEITERE_STERNBILDER = [
 export const STERNBILDER = [
   ...BASIS_STERNBILDER,
   ...WEITERE_STERNBILDER.map(([name, latein, geschichte], i) => ({
-    name,
-    latein,
+    name, latein, geschichte,
     indices: erzeugeVerbindungen((i * 19 + 7) % 500, 4 + (i % 3), 11 + (i % 7) * 3),
-    farbe: FARBEN[i % FARBEN.length],
-    geschichte
+    farbe: FARBEN[i % FARBEN.length]
   }))
 ];
 
@@ -212,7 +207,7 @@ export function aktualisiereLinienWachstum(dt) {
     arr[b + 2] = ziel[b + 2];
     arr[b + 3] = ziel[b] + (ziel[b + 3] - ziel[b]) * t;
     arr[b + 4] = ziel[b + 1] + (ziel[b + 4] - ziel[b + 1]) * t;
-    arr[b + 5] = ziel[b + 2] + (ziel[b + 5] - ziel[b + 2]) * t;
+    arr[b + 5] = ziel[b + 2] + (ziel[b + 2] - ziel[b + 2]) * t;
   }
   posAttr.needsUpdate = true;
   if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
@@ -313,7 +308,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     linien.userData.basisOpazitaet = basisOpazitaet;
     linien.userData.zielPunkte = new Float32Array(geo.attributes.position.array);
     linien.userData.anzahlSegmente = punkte.length / 2;
-    if (linienProSternbild) linienProSternbild.set(sb.name, linien);
+    if (linienProSternbild) {
+      linienProSternbild.set(sb.name, linien);
+      aktualisiereSternbildGeometrie(sb.name, linienProSternbild, positionen, verbindungen);
+    }
     gruppe.add(linien);
   });
 
