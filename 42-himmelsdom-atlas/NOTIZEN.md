@@ -1857,3 +1857,12 @@ Retikel-Ausrichtung auf Quaternion-Copy der Kamera umgestellt (sauberes Billboar
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 202 (12.12.2026 08:40)
+Vorher verstanden: Ich integriere eine Geminiden-Sternschnuppen-Animation, die das bestehende Retikel nutzt, um Flugbahn-Vektoren zu testen und die mathematische Ausrichtung der glühenden Schweife zu prüfen. Dabei werden die vorhandenen Sternschnuppen-Systeme in himmel.js erweitert und das Retikel als visueller Referenzpunkt für die Eintrittswinkel verwendet.
+
+PLAN.md um neue Meilensteine für Version 86 erweitert, Geminiden-Sternschnuppen-System mit Retikel-Integration implementiert, Flugbahn-Vektor-Test über Retikel-Positionierung hinzugefügt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
