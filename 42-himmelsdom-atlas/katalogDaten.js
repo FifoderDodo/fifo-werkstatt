@@ -249,13 +249,43 @@ export function generiereAutomatischeVerbindungen(sternIndices, positionen, maxD
   return paare;
 }
 
+export function ladeCustomLinien(name) {
+  try {
+    const raw = localStorage.getItem(`himmelsdom_custom_${name}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+export function speichereCustomLinien(name, indices) {
+  try {
+    localStorage.setItem(`himmelsdom_custom_${name}`, JSON.stringify(indices));
+  } catch (e) {}
+}
+
+export function aktualisiereSternbildGeometrie(sbName, linienMap, positionen, neueVerbindungen) {
+  const linien = linienMap?.get(sbName);
+  if (!linien || !positionen) return;
+  const punkte = [];
+  for (const [a, b] of neueVerbindungen) {
+    const pA = positionen[a];
+    const pB = positionen[b];
+    if (pA && pB) punkte.push(pA, pB);
+  }
+  if (punkte.length === 0) return;
+  linien.geometry.dispose();
+  linien.geometry = new THREE.BufferGeometry().setFromPoints(punkte);
+  linien.userData.zielPunkte = new Float32Array(linien.geometry.attributes.position.array);
+  linien.userData.anzahlSegmente = punkte.length / 2;
+  speichereCustomLinien(sbName, neueVerbindungen);
+}
+
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
 
   sternbilder.forEach((sb, idx) => {
     if (!positionen) return;
-    let verbindungen = sb.indices;
+    let verbindungen = ladeCustomLinien(sb.name) || sb.indices;
     if ((!verbindungen || verbindungen.length === 0) && sb.sternIndices) {
       verbindungen = generiereAutomatischeVerbindungen(sb.sternIndices, positionen);
     }
@@ -269,13 +299,13 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.35 : (idx % 3 === 0 ? 0.28 : 0.22);
+    const basisOpazitaet = idx < 12 ? 0.40 : (idx % 3 === 0 ? 0.32 : 0.26);
     const linienFarbe = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.52);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
-      opacity: basisOpazitaet,
-      blending: THREE.AdditiveBlending,
+      opacity: basisOpazitaet * 0.85,
+      blending: THREE.NormalBlending,
       depthWrite: false
     });
     const linien = new THREE.LineSegments(geo, mat);
