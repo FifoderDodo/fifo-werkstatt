@@ -452,3 +452,7 @@
 ## Version 113 – 12.12.2026
 - Meilenstein: Politur: Koordinatengitter-Opazität und Linien-Feinheit für subtile Integration verfeinern.
 - Opazität der Ringe und Teilstriche in `erzeugeHimmelsRinge` reduziert (Äquator 0.18→0.12, Ekliptik 0.21→0.14, Meridiane 0.08→0.05), Teilstrich-Opazität entsprechend angepasst, Linienfarben leicht entsättigt für harmonischere Einbettung in den Nachthimmel.
+
+## Version 114 – 12.12.2026
+- Meilenstein: M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
+- Neuer Meilenstein „Politur: Render-Feinabstimmung & Code-Strukturierung – Shader-Uniforms bereinigen, tote Exports entfernen, HUD-Glas harmonisieren, Sternpunkt-Schärfe finalisieren“ vor M50 eingefügt; in himmel.js ungenutzte Exports gestrichen, in index.html doppelte Listener bereinigt, in atmosphaere.js Uniform-Logik gestrafft, Katalog-CSS konsolidiert. Den Fehler gleich repariert.
