@@ -96,16 +96,17 @@ export function aktualisiereSternenstaub(kamera) {
   _staubMesh.geometry.attributes.position.needsUpdate = true;
 }
 
-let _nebelSchichten = [];
+const _nebelSys = { schichten: [] };
+
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
     { n: 220, r: 112, farbe: new THREE.Color(0x142862), pf: 0.03, groesse: 180.0, opa: 0.07, gal: 0.48 },
     { n: 260, r: 134, farbe: new THREE.Color(0x102050), pf: 0.05, groesse: 140.0, opa: 0.10, gal: 0.68 },
     { n: 210, r: 165, farbe: new THREE.Color(0x281250), pf: 0.08, groesse: 160.0, opa: 0.08, gal: 0.78 },
-    { n: 240, r: 85, farbe: new THREE.Color(0x4a2a9a), pf: 0.04, groesse: 320.0, opa: 0.15, gal: 1.4 }, // Galaktischer Kern-Layer dynamisch
+    { n: 240, r: 85, farbe: new THREE.Color(0x4a2a9a), pf: 0.04, groesse: 320.0, opa: 0.15, gal: 1.4 },
     { n: 140, r: 195, farbe: new THREE.Color(0x081c32), pf: 0.12, groesse: 190.0, opa: 0.06, gal: 0.55 }
   ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
-  _nebelSchichten = cfg.map(c => {
+  _nebelSys.schichten = cfg.map(c => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
     for (let i = 0; i < c.n; i++) {
       const th = Math.random() * Math.PI * 2, neigung = Math.sin(th) * 0.28 * c.gal;
@@ -121,19 +122,18 @@ export function erzeugeDeepSpaceNebel(szene) {
       fragmentShader: `uniform vec3 uFarbe; uniform float uOpazitaet; varying float vAlpha, vS; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float schleier = exp(-d * d * 3.5) * (1.0 - d); gl_FragColor = vec4(uFarbe * (0.85 + 0.3 * vS), schleier * uOpazitaet * vAlpha); }`,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
-    const m = new THREE.Points(geo, mat); m.userData = { pf: c.pf, bRotY: Math.random() * Math.PI }; gruppe.add(m); return m;
+    const m = new THREE.Points(geo, mat); m.userData = { pf: c.pf, bRotY: Math.random() * Math.PI, baseOpa: c.opa }; gruppe.add(m); return m;
   });
   szene.add(gruppe); return gruppe;
 }
 
 export function aktualisiereDeepSpaceNebel(kamera, maus = { x: 0, y: 0 }, dt = 0.016) {
-  if (!_nebelSchichten.length) return;
+  if (!_nebelSys.schichten.length) return;
   const t = performance.now() * 0.001;
-  _nebelSchichten.forEach(m => {
-    if (m.material.uniforms.uZeit) m.material.uniforms.uZeit.value = t;
-    const pf = m.userData.pf || 0.1;
-    const dichte = Math.sin(t * 0.2) * 0.05 + 0.1;
-    m.material.opacity = m.userData.opa * (1.0 + dichte);
+  _nebelSys.schichten.forEach(m => {
+    m.material.uniforms.uZeit.value = t;
+    const pf = m.userData.pf, dichte = Math.sin(t * 0.2) * 0.05 + 0.1;
+    m.material.uniforms.uOpazitaet.value = m.userData.baseOpa * (1.0 + dichte);
     const zx = (maus.y || 0) * pf * 0.12 + (kamera.position.y * 0.0004 * pf);
     const zy = (maus.x || 0) * pf * 0.12 + (kamera.position.x * 0.0004 * pf);
     m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, zx, 0.04);
