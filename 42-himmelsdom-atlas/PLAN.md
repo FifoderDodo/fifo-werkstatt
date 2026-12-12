@@ -22,7 +22,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M15: Erweiterte Suche & Filter: Katalog durchsuchbar nach Name, Latein, Hemisphäre, Jahreszeit; Filter-Chips für schnelle Auswahl; Treffer-Highlight in 3D.
 
 ## Nächstes Mal
-M39 (Sternschnuppen-Schauer & Zenit-Schimmer) ließ sich kompakt in `himmel.js` ergänzen, sodass die 3 periodischen Spuren und der atmende Zenit-Schimmer nahtlos im Render-Loop laufen. Beim nächsten Meilenstein (M40: Stern-Hover-Tooltip) achte ich auf eine ruhige Platzierung nahe dem Mauszeiger ohne Sichtfeld-Verdeckung.
+M40 (Stern-Hover-Tooltip & Spektral-Daten) ließ sich sauber in `katalogUI.js` und `katalogDaten.js` mit Sektor-Zuordnung und gedrosseltem Raycasting umsetzen, sodass der Glas-Tooltip flüssig erscheint und am Rand umklappt. Beim nächsten Meilenstein (M41: Konstellations-Fokus-Retikel & HUD-Feinschliff) prüfe ich vorab den genauen Radius des fokussierten Sternbilds, damit der Zielring es harmonisch einfasst.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
