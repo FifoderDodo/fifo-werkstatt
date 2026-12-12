@@ -432,3 +432,7 @@
 ## Version 108 – 12.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz & Galaktische Tiefenschärfe – Nadelscharfe Lichtpunkte (uKernExponent 115) und Optimierung der HUD-Glas-Reflexionen für maximale Klarheit.
 - Stern-Kern-Exponent im Shader auf 115.0 erhöht für nadelscharfe Lichtpunkte, HUD-Kontraste in der index.html geschärft und Punktgröße für eine realitischere Sternendichte reduziert.
+
+## Version 109 – 12.12.2026
+- Meilenstein: Politur: Sternpunkt-Feinzeichnung & HUD-Dekompression – Nadelscharfe Sterne (Exponent 140) und entzerrte UI-Menüs für maximale Himmels-Klarheit.
+- Katalog-Container verschlankt (180px), weicherer Ausblend-Verlauf, Hinweis-Box kompakter und höher positioniert, Typografie auf subpixel-antialiased für knackige Lesbarkeit auf dunklem Glas geschärft, HUD-Glas-Effekte harmonisiert.
