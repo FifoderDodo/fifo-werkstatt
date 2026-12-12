@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-M116-2 erfüllt: Spektralklassen-Attribut (O–M, realistische Verteilung) bei Sternenerzeugung, Funkel-Shader nutzt aSpektral für Black-Body-Farben, UI-Toggle "Spektral" in Katalog-Kopf schaltet uSpektralAktiv via Store-Event. Nächster Schritt M116-3: Adaptive LOD mit temporaler Stabilität für flimmerfreie Sterne bei Kameraschwenks.
+M116-2 komplettiert: `SPEKTRAL_TOGGLE` in `stateMachine.js` und `main.js` verdrahtet sowie subtile spektrale Farbtrennung bei hellen Sternen im Funkel-Shader verfeinert. Beim nächsten Meilenstein (M116-3: Adaptive LOD & Temporal Stability) achte ich von Anfang an darauf, alle neuen Store-Events direkt beidseitig zu prüfen.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
