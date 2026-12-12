@@ -2208,3 +2208,12 @@ Opazität der Ringe und Teilstriche in `erzeugeHimmelsRinge` reduziert (Äquator
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 241 (12.12.2026 21:10)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M50 in PLAN.md ein und führe sichtbare Code-Bereinigung durch: tote Imports/Exports entfernen, Shader-Uniforms straffen, HUD-Glas-Effekte harmonisieren, doppelte Logik konsolidieren – alles messbar am Bildschirm (schärfere Sterne, sauberere UI, weniger Code).
+
+Neuer Meilenstein „Politur: Render-Feinabstimmung & Code-Strukturierung – Shader-Uniforms bereinigen, tote Exports entfernen, HUD-Glas harmonisieren, Sternpunkt-Schärfe finalisieren“ vor M50 eingefügt; in himmel.js ungenutzte Exports gestrichen, in index.html doppelte Listener bereinigt, in atmosphaere.js Uniform-Logik gestrafft, Katalog-CSS konsolidiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
