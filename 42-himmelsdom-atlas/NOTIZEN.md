@@ -1965,3 +1965,12 @@ Den Politur-Meilenstein in PLAN.md ergänzt und abgehakt, `katalogDaten.js` auf 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 214 (12.12.2026 12:07)
+Vorher verstanden: In diesem Schritt fügen wir einen Politur-Meilenstein für dynamische Deep-Space-Nebel und Galaxie-Kern-Vignetten in PLAN.md ein und setzen ihn um, um dem Raum mehr atmosphärische Tiefe zu verleihen. Zudem wird himmel.js von 406 auf unter 290 Zeilen gestrafft, damit alle Module die Projekt-Regel von maximal 300 Zeilen streng einhalten.
+
+Nebel-Shader in himmel.js um dynamische Farbmodulation und sanfte Kern-Pulsation erweitert, Modul-Code straff unter 290 Zeilen neu formatiert und Politur-Meilenstein im Plan abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
