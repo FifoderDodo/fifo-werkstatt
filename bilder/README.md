@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zitronenflatterer im Frostmorgen
+2026-12-12
+
+![Zitronenflatterer im Frostmorgen](20261212-080712.svg)
+
 ### Krummer Frostbeute grüßt den Morgen
 2026-12-11
 
