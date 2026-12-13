@@ -2621,3 +2621,12 @@ Vorher verstanden: Dieser Schritt implementiert die `ZeitLogik` im Store, um ein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 285 (13.12.2026 20:32)
+Vorher verstanden: Der Schritt implementiert eine Ephemeriden-Logik in `stateMachine.js` und `main.js`, um den Sternenhimmel basierend auf einer simulierten Zeitachse korrekt zu rotieren. Dabei kann es zu Sprüngen in der Himmelsrotation kommen, wenn die Zeit-Delta-Berechnung oder der Zeit-Offset nicht konsistent mit der Frame-Rate abgeglichen werden.
+
+Habe die Zeit-Logik im Store zentralisiert und die Rotation in `main.js` von einer einfachen Zeit-Variablen auf einen akkumulierten `zeit.offset`-Wert umgestellt. FRAGE: Wie lässt sich die astronomische Präzession (langsame Verschiebung der Erdachse über Jahrtausende) ohne Shader-Overhead effizient in den Rotations-Matrizen abbilden?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
