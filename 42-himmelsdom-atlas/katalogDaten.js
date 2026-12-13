@@ -88,14 +88,13 @@ const WEITERE_STERNBILDER = [
   ["Luchs", "Lynx", "Nur scharfe Augen entdecken die feine Kette aus Sternen zwischen Großem Bären und Fuhrmann."]
 ];
 
-export const STERNBILDER = [
-  ...BASIS_STERNBILDER,
-  ...WEITERE_STERNBILDER.map(([name, latein, geschichte], i) => ({
-    name, latein, geschichte,
-    indices: erzeugeVerbindungen((i * 19 + 7) % 500, 4 + (i % 3), 11 + (i % 7) * 3),
-    farbe: FARBEN[i % FARBEN.length]
-  }))
-];
+const DYNAMISCHE_STERNBILDER = WEITERE_STERNBILDER.map(([name, latein, geschichte], i) => ({
+  name, latein, geschichte,
+  indices: erzeugeVerbindungen((i * 19 + 7) % 500, 4 + (i % 3), 11 + (i % 7) * 3),
+  farbe: FARBEN[i % FARBEN.length]
+}));
+
+export const STERNBILDER = [...BASIS_STERNBILDER, ...DYNAMISCHE_STERNBILDER];
 
 export function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
