@@ -259,7 +259,8 @@ los(() => {
   // Hydrierung persistenter Optionen aus Store beim Start
   Store.hydriere();
 
-  himmelWinkel += 0.00025;
+  const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
+  himmelWinkel = zeitBasis + (jetzt * 0.0005);
   rotiereHimmel(sternMesh, himmelWinkel);
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
