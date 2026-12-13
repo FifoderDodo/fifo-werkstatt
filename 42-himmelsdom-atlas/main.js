@@ -260,7 +260,8 @@ los(() => {
   Store.hydriere();
 
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
-  himmelWinkel = zeitBasis + (jetzt * 0.0005);
+  // M133: Ephemeriden-Logik: Rotationsrate basierend auf siderischem Tag (0.0000727 rad/s)
+  himmelWinkel = zeitBasis + (jetzt * 0.0000727 * Store.get("zeit.speed"));
   rotiereHimmel(sternMesh, himmelWinkel);
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
