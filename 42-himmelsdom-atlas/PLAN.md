@@ -153,5 +153,11 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] M121-3: Persistente State-Hydrierung & Store-Synchronisation – Automatische Wiederherstellung von Einstellungen, Tour-Status und Audio-Optionen beim Anwendungsstart.
 - [x] M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
 
+## Meilensteine Version 127 (nächste Hauptversion)
+- [x] M127-1: Harmonische Resonanzringe & Galaktische Architektur – Feine Resonanz-Wellen mit dynamischer Frequenzmodulation, sphärischer Präzession und harmonischer Audio-Kopplung im Himmelsdom.
+- [ ] M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
+- [ ] M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
+- [ ] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
+
 ## Nächstes Mal
-M121-4 umgesetzt: Galaktische Kern-Dynamik mit zarten Resonanzringen und harmonischer Lichtpulsation an Web-Audio-Frequenzen gekoppelt; Bloom- und LOD-Parameter diszipliniert, um jede Überstrahlung der Sterne zuverlässig zu verhindern. Beim nächsten Meilenstein werde ich die Nebel-Schichten in himmel.js weiter feinschleifen.
+M127-1 umgesetzt: Resonanzringe des galaktischen Zentrums schwingen nun organisch mit räumlicher Präzession, Wellenatmung und Farb-Aura; Panning-Funktion klanglich integriert. Beim nächsten Meilenstein (M127-2) vertiefe ich die mythologischen Erzählungen und Folklore im Info-Overlay für noch mehr narrative Immersion.
