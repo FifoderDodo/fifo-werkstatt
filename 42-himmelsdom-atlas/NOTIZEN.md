@@ -2580,3 +2580,16 @@ M132 und die zugehörige Politur in PLAN.md abgehakt. In himmelsKompass.js wurde
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 281 (13.12.2026 18:16)
+Vorher verstanden: Dieser Schritt implementiert in `main.js` und `kameraSteuerung.js` eine einfache Ephemeriden-Logik, die die Himmelsausrichtung (RA/Dec zu XYZ) basierend auf einer simulierten Zeitachse für das „Stellar-Chronometer“ berechnet. Dabei kann es zu Problemen bei der Winkelumrechnung kommen, wenn die Rotation nicht korrekt in das bestehende Koordinatensystem des Himmelsdoms integriert wird.
+
+`M133: Stellar-Chronometer` initialisiert. `main.js` um `berechneHimmelsRotation(datum)` erweitert. Die Zeitreise-Logik korrigiert nun die Sternbild-Rotation basierend auf dem gewählten Datum. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'rotiereHimmel(sternMesh, 0.00005 * dt * 60);\n      if (nebelGruppe) drehen(nebel').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
