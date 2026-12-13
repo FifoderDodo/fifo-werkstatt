@@ -167,6 +167,9 @@ los(() => {
     steuerZiel.set(0, 0, 0);
   }
 
+  // Hydrierung persistenter Optionen aus Store beim Start
+  Store.hydriere();
+
   himmelWinkel += 0.00025;
   rotiereHimmel(sternMesh, himmelWinkel);
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
