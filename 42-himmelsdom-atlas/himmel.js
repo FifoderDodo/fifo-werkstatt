@@ -61,6 +61,14 @@ function raDecZuXYZ(raH, decDeg, r) {
 function erzeugeIAUGrenzen(szene) {
   _grenzenGruppe = new THREE.Group(); _grenzenGruppe.name = "IAU-Grenzen";
   const mat = new THREE.LineBasicMaterial({ color: 0x88aaff, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false });
+  
+  // Himmelsäquator & Nullmeridian (Orientierungs-Ringe)
+  const ringMat = new THREE.LineBasicMaterial({ color: 0x4466aa, transparent: true, opacity: 0.08, depthWrite: false });
+  const aeqPts = []; for(let i=0; i<=64; i++) aeqPts.push(raDecZuXYZ((i/64)*24, 0, 100.1));
+  const aeq = new THREE.Line(new THREE.BufferGeometry().setFromPoints(aeqPts), ringMat); _grenzenGruppe.add(aeq);
+  const merPts = []; for(let i=0; i<=64; i++) merPts.push(raDecZuXYZ(0, -90 + (i/64)*180, 100.1));
+  const mer = new THREE.Line(new THREE.BufferGeometry().setFromPoints(merPts), ringMat); _grenzenGruppe.add(mer);
+
   IAU_DATEN.forEach(sb => {
     const pts = [];
     for (let i = 0; i < sb.p.length - 1; i++) {
@@ -109,7 +117,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
-  const mat = new THREE.PointsMaterial({ size: 7.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  // Kristalline Schärfe: Reduzierte PointSize für Pinpoint-Sterne
+  const mat = new THREE.PointsMaterial({ size: 2.8, vertexColors: true, transparent: true, opacity: 0.98, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p);
   erzeugeIAUGrenzen(szene);
   return p;
