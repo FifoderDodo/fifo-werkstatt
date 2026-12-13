@@ -97,7 +97,7 @@ export const STERNBILDER = [
   }))
 ];
 
-function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+export function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
 export function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
   if (!positionen || !mesh || !mesh.geometry) return;
@@ -207,7 +207,7 @@ export function aktualisiereLinienWachstum(dt) {
     arr[b + 2] = ziel[b + 2];
     arr[b + 3] = ziel[b] + (ziel[b + 3] - ziel[b]) * t;
     arr[b + 4] = ziel[b + 1] + (ziel[b + 4] - ziel[b + 1]) * t;
-    arr[b + 5] = ziel[b + 2] + (ziel[b + 2] - ziel[b + 2]) * t;
+    arr[b + 5] = ziel[b + 2] + (ziel[b + 5] - ziel[b + 2]) * t;
   }
   posAttr.needsUpdate = true;
   if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
@@ -295,7 +295,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.52 : (idx % 3 === 0 ? 0.42 : 0.36);
+    const basisOpazitaet = idx < 12 ? 0.36 : (idx % 3 === 0 ? 0.28 : 0.22);
     const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0xe6f4ff), 0.58);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
@@ -310,7 +310,6 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     linien.userData.anzahlSegmente = punkte.length / 2;
     if (linienProSternbild) {
       linienProSternbild.set(sb.name, linien);
-      aktualisiereSternbildGeometrie(sb.name, linienProSternbild, positionen, verbindungen);
     }
     gruppe.add(linien);
   });
