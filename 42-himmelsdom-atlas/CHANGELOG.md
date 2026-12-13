@@ -516,3 +516,7 @@
 ## Version 129 – 13.12.2026
 - Meilenstein: M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
 - `infokarte.js` um ein Mythen-Lexikon und automatisches Sternpfad-Highlighting via `himmel.js` erweitert; `PLAN.md` aktualisiert.
+
+## Version 130 – 13.12.2026
+- Meilenstein: M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
+- `infokarte.js` wurde um binaurales HRTF-Panning und spektrale Frequenzmodulation erweitert; `himmel.js` erhielt eine spezifische Indigo-Highlight-Logik für Orion und optimierte Sternpunkt-Größen.
