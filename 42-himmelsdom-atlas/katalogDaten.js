@@ -31,6 +31,12 @@ const BASIS_STERNBILDER = [
     indices: [[400, 410], [410, 420], [420, 430], [430, 440]],
     farbe: 0xff99cc,
     geschichte: "Das markante Himmels-W trägt den Namen der eitlen Königin Kassiopeia. Zur Strafe für ihren Hochmut dreht sich ihr Thron unaufhörlich um den Nordhimmel."
+  },
+  {
+    name: "Zwillinge", latein: "Gemini",
+    indices: [[450, 451], [451, 452], [451, 454], [453, 454], [454, 455]],
+    farbe: 0x77ddff,
+    geschichte: "Kastor und Pollux stehen Schulter an Schulter als unzertrennliche Brüder am Winterhimmel – gezeichnet aus 6 hellen Sternen und 5 klaren Verbindungslinien."
   }
 ];
 
@@ -41,7 +47,6 @@ const WEITERE_STERNBILDER = [
   ["Leier", "Lyra", "Orpheus' goldene Leier verzauberte einst Götter und Felsen mit ihrem Klang."],
   ["Adler", "Aquila", "Der Bote des Zeus trägt Blitze durch den Sommerhimmel, angeführt vom hellen Atair."],
   ["Stier", "Taurus", "Mit dem roten Auge Aldebaran und den Plejaden stürmt der Stier durch die Winternacht."],
-  ["Zwillinge", "Gemini", "Kastor und Pollux stehen Schulter an Schulter als unzertrennliche Brüder am Himmel."],
   ["Löwe", "Leo", "Das majestätische Sternbild des Frühlings trägt den königlichen Hauptstern Regulus im Herzen."],
   ["Jungfrau", "Virgo", "Die Göttin der Ernte hält eine leuchtende Ähre namens Spica in ihren Händen."],
   ["Skorpion", "Scorpius", "Mit seinem roten Herzstern Antares zählt der Skorpion zu den eindrucksvollsten Sommerbildern."],
