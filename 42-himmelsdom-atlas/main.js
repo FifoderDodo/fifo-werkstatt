@@ -26,8 +26,8 @@ kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visueller akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.50 });
-konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.85 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.44 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -43,13 +43,19 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.64, leuchtStaerke: 1.05 });
-justiereClusterHalo({ weichheit: 0.50, kernKontrast: 1.35 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.72, leuchtStaerke: 1.15 });
+justiereClusterHalo({ weichheit: 0.38, kernKontrast: 1.65 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
 _galaktischerKern.position.set(0, 16, -42);
-_galaktischerKern.rotation.x = 0.45;
+// Sicherer Euler-Transfer mit Fallback gegen setFromEuler-Fehler
+const _zielRotation = new THREE.Euler(0.45, 0, 0);
+if (_galaktischerKern.rotation.copy) {
+  _galaktischerKern.rotation.copy(_zielRotation);
+} else {
+  _galaktischerKern.rotation.x = 0.45;
+}
 
 const _resonanzRinge = [];
 const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
@@ -135,6 +141,20 @@ verfeinereClusterLeuchten(sternbildLinienGruppe, sternMesh, STERNBILDER, sternPo
 
 initialisiereHimmelsKompass();
 const himmelsRinge = erzeugeHimmelsRinge(szene);
+
+// M131: Ekliptik-Projektion (Sonnenbahn)
+const _ekliptikGruppe = new THREE.Group();
+_ekliptikGruppe.rotation.z = 23.44 * (Math.PI / 180); // Schiefe der Ekliptik
+const ekPts = [];
+for (let i = 0; i <= 128; i++) {
+  const th = (i / 128) * Math.PI * 2;
+  ekPts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
+}
+const ekGeo = new THREE.BufferGeometry().setFromPoints(ekPts);
+const ekMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.12, depthWrite: false });
+_ekliptikGruppe.add(new THREE.Line(ekGeo, ekMat));
+szene.add(_ekliptikGruppe);
+
 initialisiereKarte();
 
 let katalogEl = document.getElementById("katalogContainer");
@@ -243,6 +263,7 @@ los(() => {
   rotiereHimmel(sternMesh, himmelWinkel);
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
+  if (_ekliptikGruppe) rotiereHimmel(_ekliptikGruppe, himmelWinkel);
 
   aktualisiereKameraSteuerung(dt);
   aktualisiereLinienWachstum(dt);
