@@ -197,13 +197,10 @@ export function aktualisiereLinienWachstum(dt) {
   const posAttr = linien.geometry.attributes.position;
   const arr = posAttr.array;
   const gesamt = eased * anzahl;
-
   for (let s = 0; s < anzahl; s++) {
     const t = Math.max(0, Math.min(1, gesamt - s));
     const b = s * 6;
-    arr[b] = ziel[b];
-    arr[b + 1] = ziel[b + 1];
-    arr[b + 2] = ziel[b + 2];
+    arr[b] = ziel[b]; arr[b + 1] = ziel[b + 1]; arr[b + 2] = ziel[b + 2];
     arr[b + 3] = ziel[b] + (ziel[b + 3] - ziel[b]) * t;
     arr[b + 4] = ziel[b + 1] + (ziel[b + 4] - ziel[b + 1]) * t;
     arr[b + 5] = ziel[b + 2] + (ziel[b + 5] - ziel[b + 2]) * t;
