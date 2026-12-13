@@ -251,30 +251,6 @@ export function ladeCustomLinien(name) {
   } catch (e) { return null; }
 }
 
-export function speichereCustomLinien(name, indices) {
-  try {
-    localStorage.setItem(`himmelsdom_custom_${name}`, JSON.stringify(indices));
-  } catch (e) {}
-}
-
-export function aktualisiereSternbildGeometrie(sbName, linienMap, positionen, neueVerbindungen) {
-  const linien = linienMap?.get(sbName);
-  if (!linien || !positionen) return null;
-  const punkte = [];
-  for (const [a, b] of neueVerbindungen) {
-    const pA = positionen[a];
-    const pB = positionen[b];
-    if (pA && pB) punkte.push(pA, pB);
-  }
-  if (punkte.length === 0) return linien;
-  linien.geometry.dispose();
-  linien.geometry = new THREE.BufferGeometry().setFromPoints(punkte);
-  linien.userData.zielPunkte = new Float32Array(linien.geometry.attributes.position.array);
-  linien.userData.anzahlSegmente = punkte.length / 2;
-  speichereCustomLinien(sbName, neueVerbindungen);
-  return linien;
-}
-
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
