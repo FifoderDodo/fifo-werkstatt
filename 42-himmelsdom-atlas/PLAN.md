@@ -157,8 +157,8 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] M127-1: Harmonische Resonanzringe & Galaktische Architektur – Feine Resonanz-Wellen mit dynamischer Frequenzmodulation, sphärischer Präzession und harmonischer Audio-Kopplung im Himmelsdom.
 - [x] Politur: Galaktische Resonanz-Wellen & Vignette veredelt – Harmonischere Schwingung der Resonanzringe, sanftere Kuppelvignette für brillante Randsterne und Inline-Stile in index.html bereinigt.
 - [x] M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
-- [ ] M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
+- [x] M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
 - [ ] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
 
 ## Nächstes Mal
-M127-2 abgeschlossen: Mythologische Vignetten für Hauptsternbilder integriert und interaktives Sternpfad-Highlighting beim Öffnen der Info-Karten implementiert. Beim nächsten Meilenstein (M127-3) fokussiere ich mich auf die binaurale 3D-Positionierung der Stern-Resonanzen via PannerNode.
+M127-3 komplettiert: Binaurale HRTF-Positionierung für Sternbilder implementiert und Klangfrequenzen an den spektralen Mix der Konstellation gekoppelt. Beim nächsten Schritt (M127-4: IAU-Grenzlinien) werde ich die sphärische Segmentierung für die Sektorgrenzen vorbereiten.
