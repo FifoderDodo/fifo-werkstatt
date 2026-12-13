@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenfrost-Dodo
+2026-12-13
+
+![Sternenfrost-Dodo](20261213-122939.svg)
+
 ### Frostiger Dodo im Sternenlicht
 2026-12-13
 
