@@ -148,6 +148,7 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 
 ## Meilensteine Version 121 (nächste Hauptversion)
 - [x] M121-1: Render-Loop-Stabilisierung & NaN/Glitches-Schutz – Mathematisch abgesicherte Render-Schleife mit Guard-Clauses gegen NaN-Kamera-Vektoren und framerate-unabhängige Zeit-Deltas.
+- [x] Politur: Sternbild-Linienkontrast & Retikel-Schärfung – Präzisere Linien-Opazitäten für knackige Sternbild-Silhouetten im 3D-Raum und visuelle Glättung des Fokus-Zielrings.
 - [ ] M121-2: Modulare Kamera- & Interaktions-Architektur – Auslagerung von Fokus-, Retikel- und Gesten-Handling aus main.js in ein dediziertes Kamera-Subsystem.
 - [ ] M121-3: Persistente State-Hydrierung & Store-Synchronisation – Automatische Wiederherstellung von Einstellungen, Tour-Status und Audio-Optionen beim Anwendungsstart.
 - [ ] M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
