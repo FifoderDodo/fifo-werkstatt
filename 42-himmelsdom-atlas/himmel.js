@@ -268,7 +268,8 @@ export function aktualisiereDeepSpaceNebel(kamera, maus = { x: 0, y: 0 }, dt = 0
 }
 
 export function erzeugeSternschnuppen(szene) {
-  const gruppe = new THREE.Group(); gruppe.name = "Sternschnuppen";
+  const gruppe = new THREE.Group();
+  gruppe.name = "Sternschnuppen";
   const zMat = new THREE.ShaderMaterial({
     uniforms: { uZeit: { value: 0 } },
     vertexShader: `void main(){ gl_PointSize = 360.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
@@ -287,7 +288,8 @@ export function erzeugeSternschnuppen(szene) {
 }
 
 export function aktualisiereSternschnuppen(sys, dt = 0.016) {
-  if (!sys) return; sys.zMat.uniforms.uZeit.value = performance.now() * 0.001;
+  if (!sys) return;
+  sys.zMat.uniforms.uZeit.value = performance.now() * 0.001;
   for (const s of sys.spuren) {
     if (!s.aktiv) { if ((s.warte -= dt) <= 0) {
       s.aktiv = true; s.fort = 0; s.tpo = 0.7 + Math.random() * 0.4; s.r = 78 + Math.random() * 14;
