@@ -2543,3 +2543,12 @@ Neue Meilensteine M131-M134 in PLAN.md ergänzt, Rotation des galaktischen Kerns
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 277 (13.12.2026 16:31)
+Vorher verstanden: Ich ergänze den Plan um Meilensteine für die nächste Hauptversion und implementiere eine dynamische Pulsation der Cluster-Shader-Parameter im Render-Loop, um den atmosphärischen Flow der Sternbilder organischer zu gestalten. Schiefgehen könnte ein unruhiges Flackern, wenn die Pulsationsfrequenz nicht harmonisch mit dem Funkeln der Sterne abgestimmt ist.
+
+Neue Meilensteine M131-M134 in PLAN.md ergänzt; Cluster-Shader-Flow durch zeitbasierte Modulation von Halo-Weichheit und Kontrast in main.js verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
