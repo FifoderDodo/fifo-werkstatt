@@ -1,5 +1,6 @@
 // Fifos Himmelsmodul - Sternenfeld, Nebel-Atmosphäre, Sternenstaub & Sternschnuppen
-let _sternPositionen = null, _sternMeshRef = null, _highlightIndices = null, _highlightZeit = 0, _originalFarben = null;
+import { Store } from "./stateMachine.js";
+let _sternPositionen = null, _sternMeshRef = null, _highlightIndices = null, _highlightZeit = 0, _originalFarben = null, _grenzenGruppe = null;
 
 export function setzeSternMeshRef(mesh) {
   _sternMeshRef = mesh;
@@ -45,6 +46,44 @@ function stoppeHighlightAnimation() {
 
 // Toter Export `erzeugeSternbilder` entfernt (war ungenutzt, Logik in katalogDaten.js)
 
+// Vereinfachte IAU-Grenzverläufe (RA in Stunden, Dec in Grad)
+const IAU_DATEN = [
+  { name: "Orion", p: [[4.7, -11], [6.4, -11], [6.4, 15.5], [4.7, 15.5], [4.7, -11]] },
+  { name: "Ursa Major", p: [[8.1, 28], [14.5, 28], [14.5, 73], [8.1, 73], [8.1, 28]] },
+  { name: "Cassiopeia", p: [[23.0, 46], [2.2, 46], [2.2, 78], [23.0, 78], [23.0, 46]] }
+];
+
+function raDecZuXYZ(raH, decDeg, r) {
+  const raRad = (raH / 24) * Math.PI * 2, decRad = (decDeg * Math.PI) / 180;
+  return new THREE.Vector3(r * Math.cos(decRad) * Math.cos(raRad), r * Math.sin(decRad), r * Math.cos(decRad) * Math.sin(raRad));
+}
+
+function erzeugeIAUGrenzen(szene) {
+  _grenzenGruppe = new THREE.Group(); _grenzenGruppe.name = "IAU-Grenzen";
+  const mat = new THREE.LineBasicMaterial({ color: 0x88aaff, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false });
+  IAU_DATEN.forEach(sb => {
+    const pts = [];
+    for (let i = 0; i < sb.p.length - 1; i++) {
+      const p1 = sb.p[i], p2 = sb.p[i+1];
+      let dRa = p2[0] - p1[0]; if (dRa > 12) dRa -= 24; else if (dRa < -12) dRa += 24;
+      for (let t = 0; t <= 12; t++) {
+        const u = t / 12, ra = (p1[0] + dRa * u + 24) % 24, dec = p1[1] + (p2[1] - p1[1]) * u;
+        pts.push(raDecZuXYZ(ra, dec, 100.2));
+      }
+    }
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat.clone());
+    l.userData = { name: sb.name }; _grenzenGruppe.add(l);
+  });
+  szene.add(_grenzenGruppe);
+  Store.subscribe("fokus:wechsel", p => {
+    const n = p?.sternbild?.name || p?.name;
+    _grenzenGruppe.children.forEach(l => {
+      const a = l.userData.name === n;
+      l.material.opacity = a ? 0.65 : 0.14; l.material.color.setHex(a ? 0xffffff : 0x88aaff);
+    });
+  });
+}
+
 export function erzeugeSternenfeld(szene, anzahl) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
   const spektral = new Float32Array(anzahl);
@@ -71,12 +110,17 @@ export function erzeugeSternenfeld(szene, anzahl) {
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
   const mat = new THREE.PointsMaterial({ size: 7.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
-  const p = new THREE.Points(geo, mat); szene.add(p); return p;
+  const p = new THREE.Points(geo, mat); szene.add(p);
+  erzeugeIAUGrenzen(szene);
+  return p;
 }
 
 export function gibSternPositionen() { return _sternPositionen; }
 export function gibSpektralDaten() { return _sternMeshRef?.geometry?.attributes?.aSpektral?.array || null; }
-export function rotiereHimmel(objekt, rotation) { if (objekt) objekt.rotation.y = rotation; }
+export function rotiereHimmel(objekt, rotation) {
+  if (objekt) objekt.rotation.y = rotation;
+  if (_grenzenGruppe) _grenzenGruppe.rotation.y = rotation;
+}
 
 let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0;
 export const _staubUniforms = { uZeit: { value: 0 }, uTurbulenz: { value: 0 } };
