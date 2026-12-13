@@ -224,10 +224,10 @@ function aktualisiereFokusRetikel(dt) {
     _fokusRetikel.userData.marken.rotation.z = _retikelWinkel * 0.45;
   }
 
-  const puls = 1 + Math.sin(jetzt * 2.4) * 0.05;
+  const puls = 1 + Math.sin(jetzt * 2.2) * 0.04;
   _fokusRetikel.userData.aussenRing.scale.setScalar(puls);
-  _fokusRetikel.userData.innenRing.scale.setScalar(puls * 0.94);
-  _fokusRetikel.userData.marken.scale.setScalar(puls);
+  _fokusRetikel.userData.innenRing.scale.setScalar(puls * 0.95);
+  _fokusRetikel.userData.marken.scale.setScalar(puls * 1.02);
 }
 
 function entferneFokusRetikel() {
@@ -359,7 +359,7 @@ function waehleSternbild(sternbild, istTour = false) {
   for (const [name, linien] of _linienProSternbild.entries()) {
     const basis = linien.userData.basisOpazitaet || 0.42;
     const istZiel = name === sternbild.name;
-    linien.material.opacity = istZiel ? 0.95 : basis * 0.25;
+    linien.material.opacity = istZiel ? 0.98 : Math.max(0.12, basis * 0.32);
     if (istZiel) starteLinienWachstum(linien);
   }
   // Fortschritt im Store markieren (Besucht-Event)
