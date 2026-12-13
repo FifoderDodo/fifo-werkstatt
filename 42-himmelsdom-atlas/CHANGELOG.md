@@ -533,3 +533,7 @@
 - Meilenstein: Politur: Stern-Brillanz & Code-Hygiene – Shader-Parameter für nadelscharfe Punkte kalibriert (Kern-Exponent 220), toten Code entfernt und HUD-Animationen geglättet.
 - Meilenstein: M132: Galaktischer Meridian & Horizon-Ebene – Projektion lokaler Orientierungshilfen zur astronomischen Verortung im Himmelsraum.
 - M132 und die zugehörige Politur in PLAN.md abgehakt. In himmelsKompass.js wurde redundanter Code durch eine zentrale Hilfsfunktion ersetzt. In index.html wurden CSS-Transitions für das HUD ergänzt und in atmosphaere.js der Kern-Exponent auf 220.0 vereinheitlicht.
+
+## Version 134 – 13.12.2026
+- Meilenstein: M133: Stellar-Chronometer – Ephemeriden-basierte Zeitreise-Logik für historisch korrekte Himmelsansichten.
+- Habe die Zeit-Logik im Store zentralisiert und die Rotation in `main.js` von einer einfachen Zeit-Variablen auf einen akkumulierten `zeit.offset`-Wert umgestellt. FRAGE: Wie lässt sich die astronomische Präzession (langsame Verschiebung der Erdachse über Jahrtausende) ohne Shader-Overhead effizient in den Rotations-Matrizen abbilden?
