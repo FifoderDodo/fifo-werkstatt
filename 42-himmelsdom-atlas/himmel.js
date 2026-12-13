@@ -1,7 +1,5 @@
 // Fifos Himmelsmodul - Sternenfeld, Nebel-Atmosphäre, Sternenstaub & Sternschnuppen
-let _sternPositionen = null, _sternMeshRef = null, _highlightIndices = null, _highlightZeit = 0, _originalFarben = null, _sternbilderDaten = null;
-
-export function setzeSternbilderDaten(daten) { _sternbilderDaten = daten; }
+let _sternPositionen = null, _sternMeshRef = null, _highlightIndices = null, _highlightZeit = 0, _originalFarben = null;
 
 export function setzeSternMeshRef(mesh) {
   _sternMeshRef = mesh;
