@@ -2375,3 +2375,16 @@ Neues Modul `audioRaum.js` erstellt mit PannerNode-basierter 3D-Audio-Engine, Ne
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 259 (13.12.2026 09:48)
+Vorher verstanden: In diesem Schritt lagern wir die umfangreiche Kamera-Flug-Logik, das Fokus-Retikel, die Gestensteuerung und das Raycasting aus der übergroßen main.js in ein neues Modul kameraSteuerung.js aus. Zudem schärfen wir die galaktische Kern-Helligkeit für den Milchstraßen-Bogen (M116-4) und binden berechneKlangPan in infokarte.js aktiv ein.
+
+kameraSteuerung.js erstellt und main.js unter 230 Zeilen gestrafft; berechneKlangPan in infokarte.js an den Audio-Panner angebunden und M116-4 im PLAN.md abgehakt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängig').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängig').)
+```
