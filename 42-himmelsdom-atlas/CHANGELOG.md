@@ -524,3 +524,7 @@
 ## Version 131 – 13.12.2026
 - Meilenstein: M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
 - IAU-Grenzlinien für Orion, Ursa Major und Cassiopeia implementiert; Sphärische Interpolation mit RA-Wrap-Handling; Store-Anbindung für interaktive Highlights; Integration in den Himmels-Rotations-Loop.
+
+## Version 132 – 13.12.2026
+- Meilenstein: M131: Sphärische Sektor-Resonanz & Galaktische Dichteverteilung – Verfeinerung der Cluster-Shader durch zeitabhängige Pulsation der Halo-Parameter für organische Lichtflüsse.
+- Neue Meilensteine M131-M134 in PLAN.md ergänzt; Cluster-Shader-Flow durch zeitbasierte Modulation von Halo-Weichheit und Kontrast in main.js verfeinert.
