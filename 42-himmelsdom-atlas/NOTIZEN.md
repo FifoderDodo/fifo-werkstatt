@@ -2388,3 +2388,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängig').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängig').)
 ```
+
+## Teil 260 (13.12.2026 10:04)
+Vorher verstanden: Der Render-Loop wird durch NaN-Sicherheits-Guards für Kamera-Position und Touch-Zoom-Vektoren sowie framerate-unabhängige Zeit-Limits stabilisiert. Zudem tragen wir 4 neue Meilensteine in PLAN.md ein und haken M121-1 ab.
+
+Render-Loop in `main.js` mit mathematischen Guard-Clauses gegen NaN-Vektoren abgesichert, Sterne-Bloom/Halo-Intensität verfeinert und neue Meilensteine für Version 121 in PLAN.md hinterlegt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
