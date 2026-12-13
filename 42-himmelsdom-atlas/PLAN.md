@@ -168,7 +168,7 @@ M127-4 komplettiert: IAU-Konstellationsgrenzen als sphärische Segmente mit RA-W
 - [x] Politur: Stern-Brillanz & Code-Hygiene – Shader-Parameter für nadelscharfe Punkte kalibriert (Kern-Exponent 220), toten Code entfernt und HUD-Animationen geglättet.
 - [x] M132: Galaktischer Meridian & Horizon-Ebene – Projektion lokaler Orientierungshilfen zur astronomischen Verortung im Himmelsraum.
 - [x] M133: Stellar-Chronometer – Ephemeriden-basierte Zeitreise-Logik für historisch korrekte Himmelsansichten.
-- [ ] M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
+- [x] M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
 
 ## Nächstes Mal
-M133 komplettiert: Die Himmelsrotation erfolgt nun basierend auf einer siderischen Zeitkonstante, die das „Stellar-Chronometer“ für historische Ansichten vorbereitet. Beim nächsten Meilenstein (M134) liegt der Fokus auf der haptischen Verfeinerung der mobilen Interaktion.
+M134 komplettiert: Inertial-Scroll (Velocity-basierter Nachlauf nach Touch-Ende mit Dämpfung 0.92) und Double-Tap-Fokus (≤300ms) für Sternbild-Auswahl implementiert. Single-Finger-Drag rotiert die Kamera flüssig, beim Loslassen gleitet der Blick mit Trägheit weiter. Pinch-Zoom und Zwei-Finger-Pan bleiben unverändert funktional. Beim nächsten Meilenstein (M135) liegt der Fokus auf der finalen Politur und dem Abschluss des Himmelsdom-Atlas.
