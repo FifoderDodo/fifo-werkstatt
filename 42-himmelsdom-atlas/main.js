@@ -25,7 +25,7 @@ kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.62 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.55 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.85 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
@@ -41,8 +41,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.62, leuchtStaerke: 1.45 });
-justiereClusterHalo({ weichheit: 0.48, kernKontrast: 1.55 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.66, leuchtStaerke: 1.25 });
+justiereClusterHalo({ weichheit: 0.54, kernKontrast: 1.7 });
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
@@ -442,12 +442,15 @@ renderer.domElement.addEventListener("pointerup", beendeTouchPointer, { passive:
 renderer.domElement.addEventListener("pointercancel", beendeTouchPointer, { passive: false });
 
 function aktualisiereTouchGesten(dt) {
+  if (!dt || Number.isNaN(dt)) dt = 0.016;
   _aktuelleZoomFaktor += (_zielZoomFaktor - _aktuelleZoomFaktor) * Math.min(1, dt * 10.0);
   if (Math.abs(_aktuelleZoomFaktor - 1.0) > 0.001) {
     const distanz = kamera.position.distanceTo(steuerZiel);
-    const zielDistanz = Math.max(14.0, Math.min(220.0, distanz * _aktuelleZoomFaktor));
-    const richtung = kamera.position.clone().sub(steuerZiel).normalize();
-    kamera.position.copy(steuerZiel).addScaledVector(richtung, zielDistanz);
+    if (!Number.isNaN(distanz) && distanz > 0.001) {
+      const zielDistanz = Math.max(14.0, Math.min(220.0, distanz * _aktuelleZoomFaktor));
+      const richtung = kamera.position.clone().sub(steuerZiel).normalize();
+      kamera.position.copy(steuerZiel).addScaledVector(richtung, zielDistanz);
+    }
     _zielZoomFaktor = 1.0;
     _aktuelleZoomFaktor = 1.0;
   }
@@ -601,6 +604,12 @@ los(() => {
   const jetzt = performance.now() / 1000;
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
+
+  // Kamera NaN-Schutz & Wiederherstellung
+  if (Number.isNaN(kamera.position.x) || Number.isNaN(kamera.position.y) || Number.isNaN(kamera.position.z)) {
+    kamera.position.set(0, 22, 118);
+    steuerZiel.set(0, 0, 0);
+  }
 
   himmelWinkel += 0.00025;
   rotiereHimmel(sternMesh, himmelWinkel);
