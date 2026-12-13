@@ -2506,3 +2506,12 @@ IAU-Grenzlinien für Orion, Ursa Major und Cassiopeia implementiert; Sphärische
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 273 (13.12.2026 15:23)
+Vorher verstanden: Ich werde das Sternschnuppen-System in `himmel.js` um einen atmosphärischen Zenit-Glanz (Zenit-Glow) am Himmelspol und physikalisch wirkende, ionisierende Leuchtspuren erweitern. Dabei achte ich auf eine steile Shader-Dämpfung, um Klumpenbildung zu vermeiden und die Brillanz der Lichtpunkte zu erhalten.
+
+Neue Meilensteine für Version 132 in `PLAN.md` definiert; `himmel.js` um einen pulsierenden Zenit-Aura-Shader und verfeinerte Trail-Physik für Sternschnuppen ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
