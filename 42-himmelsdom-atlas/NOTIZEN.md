@@ -2630,3 +2630,12 @@ Habe die Zeit-Logik im Store zentralisiert und die Rotation in `main.js` von ein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 286 (13.12.2026 20:42)
+Vorher verstanden: M134 implementiert ein Inertial-Scroll-System für Touch-Interaktionen, bei dem die Kamera-Bewegung nach dem Loslassen sanft abklingt, um ein flüssigeres Navigieren auf mobilen Geräten zu ermöglichen. Dabei kann durch Rechenfehler bei der Deltazeit oder fehlende Rücksetzung des Schwung-Vektors die Kamera aus dem Fokus-Bereich driften.
+
+Umstrukturierung der Kamera-Steuerung: `aktualisiereKameraSteuerung` erhält nun eine eigene Logik für Trägheit (`_schwung`) und die Touch-Events wurden für sauberes Inertial-Scrollen optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
