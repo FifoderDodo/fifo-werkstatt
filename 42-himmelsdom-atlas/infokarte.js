@@ -1,6 +1,7 @@
 // Modul für interaktive Info-Karten: 3 Kapitel, Fortschritt, Notizen & Audio-Flüstern (M23)
 import { Store, Events } from "./stateMachine.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
+import { gibSpektralDaten } from "./himmel.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
 const STORAGE_AUDIO = "himmelsdom-audio";
@@ -123,36 +124,42 @@ function stoppeTiefenAmbiente() {
 }
 
 function spieleKlanghinweis(sternbild, kapitelIdx) {
-  const panWert = berechneKlangPan(sternbild);
   if (!_audioAktiv) return;
   try {
     const ctx = sicherAudioCtx();
     if (!ctx) return;
     starteTiefenAmbiente();
-    const jetzt = ctx.currentTime;
-    const zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
+    const jetzt = ctx.currentTime, zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
+    
     const panner = ctx.createPanner();
     panner.panningModel = 'HRTF';
-    panner.distanceModel = 'exponential';
-    panner.refDistance = 15;
-    panner.setPosition(zentrum.x, zentrum.y, zentrum.z);
+    panner.distanceModel = 'inverse';
+    panner.refDistance = 10;
+    panner.maxDistance = 1000;
+    panner.rolloffFactor = 1.5;
+    panner.positionX.setValueAtTime(zentrum.x * 0.5, jetzt);
+    panner.positionY.setValueAtTime(zentrum.y * 0.5, jetzt);
+    panner.positionZ.setValueAtTime(zentrum.z * 0.5, jetzt);
+
+    // M127-3: Spektral-Klangfelder - Pitch basiert auf Sternenklasse
+    const spek = gibSpektralDaten(), indices = sternbild.indices || [];
+    let spekSum = 0, count = 0;
+    indices.forEach(([a, b]) => { if(spek) { spekSum += (spek[a] + spek[b]); count += 2; } });
+    const spekMittel = count > 0 ? spekSum / count : 4.0; // 0(O/Blau) -> 6(M/Rot)
+    const spekFaktor = 1.0 + (3.0 - spekMittel) * 0.12; // Blau ist höher gepitcht
+
+    const hash = (sternbild?.name || "Atlas").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    const basis = 220 * Math.pow(2, ((hash % 12) + kapitelIdx * 3) / 12) * spekFaktor;
     
-    const hash = (sternbild?.name || "Himmel").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-    const basis = 261.63 * Math.pow(2, ((hash % 12) + kapitelIdx * 4) / 12);
-    
-    [1, 1.5].forEach((faktor, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = idx === 0 ? "sine" : "triangle";
+    [1, 1.498, 1.875].forEach((faktor, idx) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = idx === 0 ? "sine" : (idx === 1 ? "triangle" : "sine");
       osc.frequency.setValueAtTime(basis * faktor, jetzt);
-      gain.gain.setValueAtTime(0.0001, jetzt);
-      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.05 : 0.02, jetzt + 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.2);
-      osc.connect(gain);
-      gain.connect(panner);
-      panner.connect(ctx.destination);
-      osc.start(jetzt);
-      osc.stop(jetzt + 1.2);
+      g.gain.setValueAtTime(0.0001, jetzt);
+      g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.04 : 0.015, jetzt + 0.15);
+      g.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.8);
+      osc.connect(g); g.connect(panner); panner.connect(ctx.destination);
+      osc.start(jetzt); osc.stop(jetzt + 1.8);
     });
   } catch (e) { /* Audio optional */ }
 }
