@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Dodo-Ekstase
+2026-12-13
+
+![Frostige Dodo-Ekstase](20261213-175929.svg)
+
 ### Euphorie auf sechs Beinen
 2026-12-13
 
