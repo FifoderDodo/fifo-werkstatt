@@ -2366,3 +2366,12 @@ Ich habe `infokarte.js` um die `PannerNode` Logik erweitert, sodass `spieleKlang
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 258 (13.12.2026 08:55)
+Vorher verstanden: Ich implementiere M116-5: Ein zentrales Audio-Raum-Modul mit Web Audio PannerNode für 3D-räumliches Klangfeld bei Sternbild-Fokus, Tour-Übergängen und Umgebungs-Ambiente, wobei Nebel-Dichte als Ocklusion (Dämpfung/Filter) wirkt. Dazu extrahiere ich Audio-Logik aus main.js/infokarte.js in ein eigenes Modul und verbinde es mit Store-Events und der Nebel-Simulation.
+
+Neues Modul `audioRaum.js` erstellt mit PannerNode-basierter 3D-Audio-Engine, Nebel-Ocklusion über Lowpass-Filter und Gain-Dämpfung, Integration in main.js und infokarte.js über Store-Events (fokus:wechsel, tour:wechsel, tour:fokus), zentrale AudioContext-Verwaltung und Bereinigung doppelter Audio-Logik. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
