@@ -70,15 +70,34 @@ export function rotiereHimmel(objekt, rotation) { if (objekt) objekt.rotation.y 
 let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0;
 export const _staubUniforms = { uZeit: { value: 0 }, uTurbulenz: { value: 0 } };
 
+const _GALAKTIK_NEIGUNG = new THREE.Euler(0.52, 0.25, -0.38);
+const _KERN_WINKEL = -Math.PI * 0.42;
+
+function _winkelAbstand(a, b) {
+  let d = Math.abs(a - b) % (Math.PI * 2);
+  return d > Math.PI ? Math.PI * 2 - d : d;
+}
+
 export function erzeugeSternenstaub(szene, anzahl = 420) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
   _staubHeimat = new Float32Array(anzahl * 3); _staubTempo = new Float32Array(anzahl * 3); _staubPhase = new Float32Array(anzahl);
+  const p = new THREE.Vector3(), kernFarbe = new THREE.Color(0xffb878), bogenFarbe = new THREE.Color(0x6ea8ff), violett = new THREE.Color(0x8868d8);
   for (let i = 0; i < anzahl; i++) {
-    const r = 28 + Math.random() * 70, phi = Math.acos(2 * Math.random() - 1), th = 2 * Math.PI * Math.random();
-    const x = r * Math.sin(phi) * Math.cos(th), y = r * Math.sin(phi) * Math.sin(th), z = r * Math.cos(phi);
-    pos.set([x, y, z], i * 3); _staubHeimat.set([x, y, z], i * 3); _staubPhase[i] = Math.random() * Math.PI * 2;
-    const t = i % 4; // Erhöhte spektrale Vielfalt
-    if (t === 0) col.set([0.4, 0.7, 1.0], i * 3); else if (t === 1) col.set([1.0, 0.7, 0.5], i * 3); else if (t === 2) col.set([0.6, 0.6, 1.0], i * 3); else col.set([0.9, 0.9, 1.0], i * 3);
+    const istBogen = i < anzahl * 0.62;
+    if (istBogen) {
+      const th = Math.random() * Math.PI * 2, kernNaehe = Math.exp(-Math.pow(_winkelAbstand(th, _KERN_WINKEL) / 0.85, 2));
+      const streuung = (Math.random() + Math.random() - 1.0) * (0.22 + 0.12 * kernNaehe);
+      const r = 46 + Math.random() * 52, y = Math.sin(streuung) * r, rXZ = Math.cos(streuung) * r;
+      p.set(Math.cos(th) * rXZ, y, Math.sin(th) * rXZ).applyEuler(_GALAKTIK_NEIGUNG);
+      const c = bogenFarbe.clone().lerp(violett, 0.35 * Math.sin(th * 2.0 + 1.0) + 0.35).lerp(kernFarbe, kernNaehe * 0.65);
+      col.set([c.r, c.g, c.b], i * 3);
+    } else {
+      const r = 28 + Math.random() * 70, phi = Math.acos(2 * Math.random() - 1), th = 2 * Math.PI * Math.random();
+      p.set(r * Math.sin(phi) * Math.cos(th), r * Math.sin(phi) * Math.sin(th), r * Math.cos(phi));
+      const t = i % 4;
+      if (t === 0) col.set([0.4, 0.7, 1.0], i * 3); else if (t === 1) col.set([1.0, 0.75, 0.55], i * 3); else if (t === 2) col.set([0.6, 0.6, 1.0], i * 3); else col.set([0.9, 0.9, 1.0], i * 3);
+    }
+    pos.set([p.x, p.y, p.z], i * 3); _staubHeimat.set([p.x, p.y, p.z], i * 3); _staubPhase[i] = Math.random() * Math.PI * 2;
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.ShaderMaterial({
@@ -100,7 +119,7 @@ export function aktualisiereSternenstaub(kamera) {
   _letzteKPos.copy(kamera.position); _letzteKDir.copy(aktDir);
   const pos = _staubMesh.geometry.attributes.position.array;
   for (let i = 0; i < _staubPhase.length; i++) {
-    const idx = i * 3, ph = _staubPhase[i], w = 0.04 * _staubTurb;
+    const idx = i * 3, ph = _staubPhase[i];
     _staubTempo[idx] = (_staubTempo[idx] + Math.sin(zeit * 0.45 + ph) * 0.002 + (_staubHeimat[idx] - pos[idx]) * 0.015) * 0.93;
     _staubTempo[idx + 1] = (_staubTempo[idx + 1] + Math.cos(zeit * 0.38 + ph) * 0.002 + (_staubHeimat[idx + 1] - pos[idx + 1]) * 0.015) * 0.93;
     _staubTempo[idx + 2] = (_staubTempo[idx + 2] + Math.sin(zeit * 0.52 + ph * 1.4) * 0.002 + (_staubHeimat[idx + 2] - pos[idx + 2]) * 0.015) * 0.93;
@@ -113,29 +132,64 @@ const _nebelSys = { schichten: [] };
 
 export function erzeugeDeepSpaceNebel(szene) {
   const cfg = [
-    { n: 220, r: 112, farbe: new THREE.Color(0x18347a), pf: 0.03, groesse: 185.0, opa: 0.09, gal: 0.42 },
-    { n: 260, r: 134, farbe: new THREE.Color(0x142a68), pf: 0.05, groesse: 150.0, opa: 0.11, gal: 0.58 },
-    { n: 210, r: 165, farbe: new THREE.Color(0x2a185c), pf: 0.08, groesse: 165.0, opa: 0.09, gal: 0.68 },
-    { n: 240, r: 95, farbe: new THREE.Color(0x36247c), pf: 0.04, groesse: 260.0, opa: 0.08, gal: 1.1 },
-    { n: 140, r: 195, farbe: new THREE.Color(0x0c2444), pf: 0.12, groesse: 195.0, opa: 0.08, gal: 0.48 }
-  ], gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
+    { typ: 'kern', n: 150, r: 108, pf: 0.025, groesse: 175.0, opa: 0.052, breite: 0.28 },
+    { typ: 'bogen', n: 280, r: 128, pf: 0.048, groesse: 152.0, opa: 0.062, breite: 0.19 },
+    { typ: 'schleier', n: 240, r: 158, pf: 0.085, groesse: 175.0, opa: 0.048, breite: 0.34 },
+    { typ: 'tiefe', n: 140, r: 196, pf: 0.14, groesse: 205.0, opa: 0.045, breite: 0.85 }
+  ];
+  const gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
+  const cKern = new THREE.Color(0xb88c68), cViolett = new THREE.Color(0x5c429a), cIndigo = new THREE.Color(0x224496), cCyan = new THREE.Color(0x1b548a);
+  const punkt = new THREE.Vector3();
+
   _nebelSys.schichten = cfg.map(c => {
-    const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n);
+    const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n), farben = new Float32Array(c.n * 3), hell = new Float32Array(c.n);
     for (let i = 0; i < c.n; i++) {
-      const th = Math.random() * Math.PI * 2, neigung = Math.sin(th) * 0.28 * c.gal;
-      const phi = Math.acos(Math.max(-0.96, Math.min(0.96, (2 * Math.random() - 1) * (1.0 - c.gal * 0.5) + neigung)));
-      const rad = c.r + (Math.random() - 0.5) * 32;
-      pos.set([rad * Math.sin(phi) * Math.cos(th), rad * Math.sin(phi) * Math.sin(th), rad * Math.cos(phi)], i * 3);
-      scal[i] = 0.8 + Math.random() * 0.6;
+      let th, streuung;
+      if (c.typ === 'kern') {
+        th = _KERN_WINKEL + (Math.random() + Math.random() - 1.0) * 0.88;
+        streuung = (Math.random() + Math.random() - 1.0) * c.breite;
+      } else if (c.typ === 'tiefe') {
+        th = Math.random() * Math.PI * 2;
+        streuung = Math.asin(2 * Math.random() - 1) * c.breite;
+      } else {
+        th = Math.random() * Math.PI * 2;
+        streuung = (Math.random() + Math.random() - 1.0) * c.breite;
+      }
+      const rad = c.r + (Math.random() - 0.5) * 24;
+      const y = Math.sin(streuung) * rad, rXZ = Math.cos(streuung) * rad;
+      punkt.set(Math.cos(th) * rXZ, y, Math.sin(th) * rXZ).applyEuler(_GALAKTIK_NEIGUNG);
+      pos.set([punkt.x, punkt.y, punkt.z], i * 3);
+
+      const kernNaehe = Math.exp(-Math.pow(_winkelAbstand(th, _KERN_WINKEL) / 0.95, 2));
+      const wolkenWelle = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(th * 3.0 + 0.7) * Math.cos(th * 5.0 - 0.4));
+      const bandMitte = Math.exp(-Math.pow(streuung / Math.max(0.08, c.breite), 2) * 1.6);
+      const farbe = cIndigo.clone().lerp(cCyan, 0.45 * (0.5 + 0.5 * Math.sin(th * 2.0)));
+      farbe.lerp(cViolett, 0.22 + 0.45 * kernNaehe);
+      if (c.typ === 'kern') farbe.lerp(cKern, 0.28 + 0.42 * kernNaehe * bandMitte);
+      else farbe.lerp(cKern, 0.16 * kernNaehe * bandMitte);
+
+      farben.set([farbe.r, farbe.g, farbe.b], i * 3);
+      scal[i] = 0.78 + Math.random() * 0.65 + kernNaehe * 0.2;
+      hell[i] = (0.52 + 0.52 * kernNaehe) * wolkenWelle * (0.65 + 0.35 * bandMitte);
     }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aSkalierung', new THREE.BufferAttribute(scal, 1));
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSkalierung', new THREE.BufferAttribute(scal, 1));
+    geo.setAttribute('aFarbe', new THREE.BufferAttribute(farben, 3));
+    geo.setAttribute('aHelligkeit', new THREE.BufferAttribute(hell, 1));
+
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uFarbe: { value: c.farbe }, uOpazitaet: { value: c.opa }, uGroesse: { value: c.groesse }, uZeit: { value: 0 } },
-      vertexShader: `attribute float aSkalierung; uniform float uGroesse, uZeit; varying float vAlpha, vS; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); float puls = 0.96 + 0.04 * sin(uZeit * 0.25 + position.y * 0.02); gl_PointSize = uGroesse * aSkalierung * puls * (205.0 / -mv.z); gl_Position = projectionMatrix * mv; vAlpha = 0.6 + 0.4 * sin(uZeit * 0.35 + position.x * 0.015 + position.z * 0.015); vS = aSkalierung; }`,
-      fragmentShader: `uniform vec3 uFarbe; uniform float uOpazitaet; varying float vAlpha, vS; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float schleier = exp(-d * d * 3.5) * (1.0 - d); gl_FragColor = vec4(uFarbe * (0.85 + 0.3 * vS), schleier * uOpazitaet * vAlpha); }`,
+      uniforms: { uOpazitaet: { value: c.opa }, uZeit: { value: 0 } },
+      vertexShader: `attribute float aSkalierung, aHelligkeit; attribute vec3 aFarbe; uniform float uZeit; varying vec3 vFarbe; varying float vAlpha; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); float puls = 0.95 + 0.05 * sin(uZeit * 0.25 + position.y * 0.025); gl_PointSize = ${c.groesse.toFixed(1)} * aSkalierung * puls * (205.0 / max(20.0, -mv.z)); gl_Position = projectionMatrix * mv; vFarbe = aFarbe; vAlpha = aHelligkeit * (0.72 + 0.28 * sin(uZeit * 0.28 + position.x * 0.018 + position.z * 0.018)); }`,
+      fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; varying float vAlpha; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float schleier = exp(-d * d * 3.4) * (1.0 - d); gl_FragColor = vec4(vFarbe, schleier * uOpazitaet * vAlpha); }`,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
-    const m = new THREE.Points(geo, mat); m.userData = { pf: c.pf, bRotY: Math.random() * Math.PI, baseOpa: c.opa }; gruppe.add(m); return m;
+    const m = new THREE.Points(geo, mat);
+    m.frustumCulled = false;
+    m.userData = { pf: c.pf, bRotY: 0, baseOpa: c.opa };
+    gruppe.add(m);
+    return m;
   });
   szene.add(gruppe); return gruppe;
 }
@@ -145,12 +199,16 @@ export function aktualisiereDeepSpaceNebel(kamera, maus = { x: 0, y: 0 }, dt = 0
   const t = performance.now() * 0.001;
   _nebelSys.schichten.forEach(m => {
     m.material.uniforms.uZeit.value = t;
-    const pf = m.userData.pf, dichte = Math.sin(t * 0.2) * 0.05 + 0.1;
+    const pf = m.userData.pf, dichte = Math.sin(t * 0.22) * 0.06 + 0.08;
     m.material.uniforms.uOpazitaet.value = m.userData.baseOpa * (1.0 + dichte);
-    const zx = (maus.y || 0) * pf * 0.12 + (kamera.position.y * 0.0004 * pf);
-    const zy = (maus.x || 0) * pf * 0.12 + (kamera.position.x * 0.0004 * pf);
-    m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, zx, 0.04);
-    m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, m.userData.bRotY + zy + t * 0.0005 * pf, 0.04);
+    const zx = (maus.y || 0) * pf * 0.18 + (kamera ? kamera.position.y * 0.0007 * pf : 0);
+    const zy = (maus.x || 0) * pf * 0.18 + (kamera ? kamera.position.x * 0.0007 * pf : 0);
+    m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, zx, 0.05);
+    m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, m.userData.bRotY + zy + t * 0.0004 * pf, 0.05);
+    if (kamera) {
+      m.position.x = THREE.MathUtils.lerp(m.position.x, -kamera.position.x * pf * 0.45, 0.05);
+      m.position.y = THREE.MathUtils.lerp(m.position.y, -kamera.position.y * pf * 0.45, 0.05);
+    }
   });
 }
 
