@@ -2479,3 +2479,12 @@ Folklore-Vignetten-Overlay mit authentischen Überlieferungen (Ägyptisch, Mesop
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die grafische Darstellung der Sterne ist sehr spärlich und wirkt eher wie ein technisch-abstraktes Gitter als wie ein immersiver Nachthimmel. Die Menüelemente sind zwar funktional platziert, aber die Ästhetik des Gesamthintergrunds ist wenig einladend. Es gibt keine direkten technischen Überlappungs Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.35 } = {});\n').)
 ```
+
+## Teil 270 (13.12.2026 15:00)
+Vorher verstanden: Dieser Schritt reichert die Info-Karten mit tiefgreifender Folklore an und integriert eine interaktive 3D-Hervorhebung, die beim Öffnen einer Karte den spezifischen Sternenpfad (die Linien) des Sternbilds zum Leuchten bringt. Schiefgehen kann dabei eine fehlerhafte Modul-Import-Kette oder eine visuelle Überladung durch zu aggressive Highlight-Shader.
+
+`infokarte.js` um ein Mythen-Lexikon und automatisches Sternpfad-Highlighting via `himmel.js` erweitert; `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
