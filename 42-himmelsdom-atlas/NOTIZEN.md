@@ -2524,3 +2524,13 @@ Ich habe die Meilensteine für Version 132 im PLAN.md ergänzt, die Sternpunkt-G
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 275 (13.12.2026 16:19)
+Vorher verstanden: Ich werde die Meilensteine für Version 132 im PLAN.md ergänzen und den galaktischen Meridian sowie eine Horizontebene in die IAU-Grenzlogik von `himmel.js` integrieren, um die Orientierung im Himmelsmeer zu schärfen. Dabei achte ich darauf, die Opazität der Ringe für eine „eisige Klarheit“ subtiler zu gestalten und die HUD-Lesbarkeit in `index.html` durch schärfere Schriftschnitte zu verbessern.
+
+Neue Meilensteine M128-132 hinzugefügt; Galaktische Hauptebene und Orientierungs-Ringe in `himmel.js` verfeinert; HUD-Typografie in `index.html` für bessere Lesbarkeit auf dunklem Glas optimiert. (Versuch verworfen)
+
+```
+Uncaught TypeError: gal.rotation.setFromEuler is not a function
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'gal.rotation.setFromEuler(new THREE.Euler(x, y, z));').)
+```
