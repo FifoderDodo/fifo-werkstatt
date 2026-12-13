@@ -2357,3 +2357,12 @@ Implementierung der Audio-Raumakustik in `infokarte.js` und `main.js` mit `Panne
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 257 (13.12.2026 08:40)
+Vorher verstanden: Dieser Schritt implementiert ein räumliches Klangfeld mittels PannerNode, um die Audioquelle eines Sternbilds direkt an dessen 3D-Position im Himmelsdom zu verankern und Nebel-Layer als akustische Ocklusion-Barrieren für eine immersive Raumakustik zu nutzen. Mögliche Fehlerquellen sind nicht unterstützte AudioContext-States in mobilen Browsern oder das versehentliche Sperren des Audio-Outputs bei 
+
+Ich habe `infokarte.js` um die `PannerNode` Logik erweitert, sodass `spieleKlanghinweis` nun den 3D-Ort des Sternbilds korrekt über eine `setPosition`-Transformation der PannerNode an den Audio-Context übergibt, was eine räumliche Trennung der Klänge ermöglicht. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
