@@ -132,11 +132,11 @@ export function initialisiereKatalog(sternbilder, container) {
   zielEl.style.color = "#e6f0ff";
 
   const kopf = document.createElement("div");
-  kopf.style.cssText = "display:flex;align-items:center;gap:5px;font-size:0.72rem;flex-wrap:wrap;";
-  kopf.innerHTML = `<strong style="font-weight:600;">Atlas</strong><span style="opacity:0.6;font-size:0.65rem;">(${_sternbilder.length})</span>`;
+  kopf.style.cssText = "display:flex;align-items:center;gap:4px;font-size:0.7rem;flex-wrap:nowrap;white-space:nowrap;";
+  kopf.innerHTML = `<strong style="font-weight:600;">Atlas</strong><span style="opacity:0.6;font-size:0.62rem;">(${_sternbilder.length})</span>`;
 
   _zaehlerEl = document.createElement("span");
-  _zaehlerEl.style.cssText = "font-size:0.62rem;padding:1px 5px;border-radius:4px;background:rgba(100,220,150,0.14);color:#8be8ad;border:1px solid rgba(100,220,150,0.28);";
+  _zaehlerEl.style.cssText = "font-size:0.6rem;padding:1px 4px;border-radius:4px;background:rgba(100,220,150,0.14);color:#8be8ad;border:1px solid rgba(100,220,150,0.28);";
   aktualisiereZaehler();
 
   const spektralBtn = document.createElement("button");
@@ -144,7 +144,7 @@ export function initialisiereKatalog(sternbilder, container) {
   spektralBtn.className = "nav-knopf";
   spektralBtn.textContent = "⬤ Spektral";
   spektralBtn.title = "Spektrale Sternfarben (O–M) ein/ausschalten";
-  spektralBtn.style.cssText = "padding:1px 6px;font-size:0.6rem;color:#b8d8ff;border-color:rgba(180,215,255,0.35);";
+  spektralBtn.style.cssText = "padding:1px 5px;font-size:0.58rem;color:#b8d8ff;border-color:rgba(180,215,255,0.35);";
   let spektralAktiv = true;
   spektralBtn.addEventListener("click", () => {
     spektralAktiv = !spektralAktiv;
