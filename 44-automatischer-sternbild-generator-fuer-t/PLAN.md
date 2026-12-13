@@ -14,7 +14,7 @@
 - [x] Astronomisch korrekte Anordnung und Linienführung von Orion sowie feinere, natürliche Lichtpunkte für die Sterne
 - [x] Orion mit Schwert (inkl. Orionnebel), Bogen und Keule vervollständigen sowie Sternen-Atmosphäre und Hintergrundtiefe verfeinern
 
-**Das Projekt ist fertig! Alle Sterne funkeln wie geplant.**
+**Das Projekt ist fertig! Alle 11 Schritte wurden erfolgreich umgesetzt und alle Sterne funkeln wie geplant.**
 
 ## Bauplan
 sterne.js: getSternbild(name) -> { name, sterne: [{ name, x, y, z, mag, farbe }] }, gerufen von sternbild.js
