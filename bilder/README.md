@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Dodo: Der krumme Dodo im Nieselregen
+2026-12-13
+
+![Frost-Dodo: Der krumme Dodo im Nieselregen](20261213-081807.svg)
+
 ### Frost-Dodo malt das Sternbild Dodo Major
 2026-12-12
 
