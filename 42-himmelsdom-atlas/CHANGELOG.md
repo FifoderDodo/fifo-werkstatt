@@ -476,3 +476,7 @@
 ## Version 119 – 13.12.2026
 - Meilenstein: Politur: Sternbild-Balance & HUD-Feinschliff – Zartere Ruhe-Linien (0.22–0.36) mit präsenteren Ankersternen (bis 6.8px), Z-Wachstums-Bugfix in katalogDaten.js, einzeilige Atlas-Kopfzeile (264px) & schlankere Hinweis-Box sowie Entfernung toter/doppelter Logik (uKernExponent angebunden, setzeSternbilderDaten, doppeltes easeInOutCubic & Inline-CSS).
 - Sternbild-Ruhelinien in `katalogDaten.js` (0.22–0.36) gegen präsentere Ankersterne (bis 6.8 px, `uKernExponent` 24.0 angebunden in `atmosphaere.js`) ausbalanciert, den Z-Wachstums-Bug in `aktualisiereLinienWachstum` behoben und die Atlas-Kopfzeile (`264px` einzeilig) sowie die untere Hinweis-Box kompakter gestaltet; toten Code (`setzeSternbilderDaten`, redundantes Geometrie-Rebuild beim Start, dop
+
+## Version 120 – 13.12.2026
+- Meilenstein: M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone mit Parallax-Tiefe, farblich modulierter Staubband-Verlauf und dynamischer Helligkeitsverteilung.
+- In `himmel.js` den Galaktischen Kern und einen diagonalen Milchstraßen-Bogen mit farblich moduliertem Staubband-Verlauf (Bernstein-Silber im Kern über Violett zu Indigo/Cyan), dynamischer Helligkeitsverteilung, Parallax-Tiefe (Rotation und Positionsversatz pro Schicht) sowie schlankem Shader ohne überflüssige Uniforms umgesetzt; ungenutzte Funktionen (`aktualisiereSternbildGeometrie`, `speichereCu
