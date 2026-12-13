@@ -112,9 +112,11 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
     if (!ctx) return;
     starteTiefenAmbiente();
     const jetzt = ctx.currentTime;
-    const zentrum = { x: 0, y: 0, z: 0 }; // In main.js über Fokus-Daten verfügbar
+    const zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
     const panner = ctx.createPanner();
     panner.panningModel = 'HRTF';
+    panner.distanceModel = 'exponential';
+    panner.refDistance = 15;
     panner.setPosition(zentrum.x, zentrum.y, zentrum.z);
     
     const hash = (sternbild?.name || "Himmel").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -126,12 +128,13 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
       osc.type = idx === 0 ? "sine" : "triangle";
       osc.frequency.setValueAtTime(basis * faktor, jetzt);
       gain.gain.setValueAtTime(0.0001, jetzt);
-      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.042 : 0.016, jetzt + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 0.75);
+      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.05 : 0.02, jetzt + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.2);
       osc.connect(gain);
-      gain.connect(panNode || ctx.destination);
+      gain.connect(panner);
+      panner.connect(ctx.destination);
       osc.start(jetzt);
-      osc.stop(jetzt + 0.8);
+      osc.stop(jetzt + 1.2);
     });
   } catch (e) { /* Audio optional */ }
 }
