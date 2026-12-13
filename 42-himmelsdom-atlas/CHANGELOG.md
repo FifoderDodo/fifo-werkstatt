@@ -550,3 +550,7 @@
 - Meilenstein: M136-1: Sternenbuch-Skizzen & Zwillinge-Präzision – Exakte Konstellations-Geometrie für Zwillinge (6 Sterne, 5 Linien nach Sternenbuch Seite 22), Info-Karten-Vignetten repariert und Atlas-Kopfzeile vollständig sichtbar gemacht.
 - Meilenstein: M136-2: Sternen-Brillanz & HUD-Glas-Integration – Klarer sichtbare, nadelscharfe Sternpunkte (Kern-Exponent 48, PointSize 2.4–7.2) und nahtlose Glas-HUD-Integration des unteren Hinweis-Balkens.
 - `MYTHOS_VIGNETTEN` und `berechneKlangPan` in `infokarte.js` ergänzt bzw. eingebunden, `#katalogContainer` gegen Abschneiden verbreitert und `.hinweis-box` im Glas-HUD-Stil veredelt, „Zwillinge“ mit exakt 6 Sternen und 5 Linien in `katalogDaten.js` definiert, `uKernExponent` (48.0) sowie `gl_PointSize` (2.4–7.2) in `atmosphaere.js` für bessere Sichtbarkeit kalibriert und vier neue Version-136-Meile
+
+## Version 138 – 14.12.2026
+- Meilenstein: Politur: Sternpunkt-Sichtbarkeit & Shader-Fix (`uKernExponent` nicht mehr per Frame auf 220 überschreiben, Kern-Exponent 34, Bloom-Multiplikator 0.82, PointSize 2.8–8.2) sowie ungenutzte Imports & redundante Frame-Hydrierung in `main.js` bereinigen.
+- Die Überschreibung von `uKernExponent = 220.0` in `justiereClusterHalo` entfernt, sodass die Sternpunkte mit `uKernExponent = 34.0`, `uBloomSchwelle = 0.82`, `minOpazitaet = 0.56` und `gl_PointSize` 2.8–8.2 klar und spektral leuchtend sichtbar sind; zudem ungenutzte Imports und die pro Frame aufgerufene `Store.hydriere()`-Schleife in `main.js` bereinigt und den Politur-Meilenstein in `PLAN.md` abg
