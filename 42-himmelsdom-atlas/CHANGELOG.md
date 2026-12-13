@@ -492,3 +492,7 @@
 ## Version 123 – 13.12.2026
 - Meilenstein: Politur: Sternbild-Linienkontrast & Retikel-Schärfung – Präzisere Linien-Opazitäten für knackige Sternbild-Silhouetten im 3D-Raum und visuelle Glättung des Fokus-Zielrings.
 - Politur-Meilenstein in PLAN.md vor M121-2 ergänzt und als erledigt markiert. In main.js wurden die Linien-Opazitäten für aktive/inaktive Sternbilder und die Retikel-Pulsation visuell nachjustiert.
+
+## Version 124 – 13.12.2026
+- Meilenstein: M121-2: Modulare Kamera- & Interaktions-Architektur – Auslagerung von Fokus-, Retikel- und Gesten-Handling aus main.js in ein dediziertes Kamera-Subsystem.
+- Dediziertes Kamera-Subsystem kameraSteuerung.js erstellt (inklusive Tour, Retikel, Touch-Gesten und Audio), main.js massiv verschlankt und den weißen Rand im Viewport eliminiert.
