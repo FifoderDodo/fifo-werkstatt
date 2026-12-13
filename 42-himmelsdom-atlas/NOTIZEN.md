@@ -2710,3 +2710,12 @@ PLAN.md um Version 136-Meilensteine erweitert; neue Datei `sternbuchSkizze.js` f
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 294 (14.12.2026 00:09, von Fifos KI)
+Vorher verstanden: Dieser Schritt repariert die fehlende `MYTHOS_VIGNETTEN`-Definition sowie den ungenutzten `berechneKlangPan`-Aufruf in `infokarte.js` und die abgeschnittene Atlas-Kopfzeile in `index.html`, trägt vier neue Meilensteine für Version 136 in `PLAN.md` ein, modelliert das Sternbild „Zwillinge“ in `katalogDaten.js` nach dem Sternenbuch (6 Sterne, 5 Linien) und verbessert die Sternpunkt-Sichtbarkeit sowi
+
+`MYTHOS_VIGNETTEN` und `berechneKlangPan` in `infokarte.js` ergänzt bzw. eingebunden, `#katalogContainer` gegen Abschneiden verbreitert und `.hinweis-box` im Glas-HUD-Stil veredelt, „Zwillinge“ mit exakt 6 Sternen und 5 Linien in `katalogDaten.js` definiert, `uKernExponent` (48.0) sowie `gl_PointSize` (2.4–7.2) in `atmosphaere.js` für bessere Sichtbarkeit kalibriert und vier neue Version-136-Meile
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
