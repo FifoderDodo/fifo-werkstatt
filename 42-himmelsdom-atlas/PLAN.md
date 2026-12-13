@@ -161,4 +161,13 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
 
 ## Nächstes Mal
-M127-4 komplettiert: IAU-Konstellationsgrenzen als sphärische Segmente mit RA-Wrap-Handling implementiert und an das Fokus-Highlight-System gekoppelt. Beim nächsten Meilenstein (M128: Galaktischer Meridian & Horizon-Ebene) werde ich die lokale Orientierung weiter verfeinern.
+M127-4 komplettiert: IAU-Konstellationsgrenzen als sphärische Segmente mit RA-Wrap-Handling implementiert und an das Fokus-Highlight-System gekoppelt.
+
+## Meilensteine Version 135 (nächste Hauptversion)
+- [x] M131: Sphärische Sektor-Resonanz & Galaktische Dichteverteilung – Verfeinerung der Cluster-Shader durch zeitabhängige Pulsation der Halo-Parameter für organische Lichtflüsse.
+- [ ] M132: Galaktischer Meridian & Horizon-Ebene – Projektion lokaler Orientierungshilfen zur astronomischen Verortung im Himmelsraum.
+- [ ] M133: Stellar-Chronometer – Ephemeriden-basierte Zeitreise-Logik für historisch korrekte Himmelsansichten.
+- [ ] M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
+
+## Nächstes Mal
+M131 komplettiert: Der optische Flow der Sternbilder wurde durch dynamische Shader-Modulation der Halo-Eigenschaften veredelt. Beim nächsten Meilenstein (M132: Galaktischer Meridian & Horizon-Ebene) werden lokale Himmelskoordinaten zur verbesserten Orientierung visualisiert.
