@@ -2397,3 +2397,12 @@ Render-Loop in `main.js` mit mathematischen Guard-Clauses gegen NaN-Vektoren abg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 261 (13.12.2026 10:12)
+Vorher verstanden: In diesem Schritt tragen wir vor Meilenstein M121-2 eine Politur-Aufgabe in PLAN.md ein und arbeiten diese direkt ab. Dabei schärfen wir den visuellen Kontrast der Sternbild-Verbindungslinien und glätten die Animation des Fokus-Zielrings in main.js, damit die Sternbilder im 3D-Raum noch knackiger gezeichnet werden.
+
+Politur-Meilenstein in PLAN.md vor M121-2 ergänzt und als erledigt markiert. In main.js wurden die Linien-Opazitäten für aktive/inaktive Sternbilder und die Retikel-Pulsation visuell nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
