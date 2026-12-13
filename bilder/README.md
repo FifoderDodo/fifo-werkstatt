@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Sternenstaub-Versuch
+2026-12-13
+
+![Himmelsdom: Sternenstaub-Versuch](20261213-092929.svg)
+
 ### Der Frost-Dodo im Sternenlicht
 2026-12-13
 
