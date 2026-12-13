@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgen tanzt die Stadt
+2026-12-13
+
+![Morgen tanzt die Stadt](20261213-155442.svg)
+
 ### Kakerlaken-Orion I
 2026-12-13
 
