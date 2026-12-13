@@ -2552,3 +2552,13 @@ Neue Meilensteine M131-M134 in PLAN.md ergänzt; Cluster-Shader-Flow durch zeitb
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 278 (13.12.2026 17:39)
+Vorher verstanden: In diesem Schritt führen wir eine visuelle Politur durch, indem wir ungenutzte Audio-Funktionen aktivieren und die Linien-Präsenz für ein klareres Bild dämpfen. Danach implementieren wir M132: den Galaktischen Meridian und eine Horizon-Ebene als zusätzliche Orientierungshilfen im Himmelsdom.
+
+`berechneKlangPan` in `infokarte.js` wurde in die Audio-Logik eingebunden und die Dateigrößen von `himmel.js`, `himmelsKompass.js` und `infokarte.js` wurden durch Code-Straffung unter 300 Zeilen optimiert. Der "Himmlische Nusssammler" erhielt eine spezielle Audio-Resonanz-Prüfung. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 8 von 10): Das Hauptproblem ist die unsaubere Darstellung der Sterne: Anstatt klar definierter, punktförmiger Lichtquellen zeigen viele Bereiche grobe, unnatürliche Artefakte oder 'Klumpen', die eher wie Rendering-Fehler oder Kompressionsstörungen wirken. Die Linien der Sternbilder wirken teilweise verwaschen  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.'), katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbi').)
+```
