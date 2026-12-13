@@ -528,3 +528,8 @@
 ## Version 132 – 13.12.2026
 - Meilenstein: M131: Sphärische Sektor-Resonanz & Galaktische Dichteverteilung – Verfeinerung der Cluster-Shader durch zeitabhängige Pulsation der Halo-Parameter für organische Lichtflüsse.
 - Neue Meilensteine M131-M134 in PLAN.md ergänzt; Cluster-Shader-Flow durch zeitbasierte Modulation von Halo-Weichheit und Kontrast in main.js verfeinert.
+
+## Version 133 – 13.12.2026
+- Meilenstein: Politur: Stern-Brillanz & Code-Hygiene – Shader-Parameter für nadelscharfe Punkte kalibriert (Kern-Exponent 220), toten Code entfernt und HUD-Animationen geglättet.
+- Meilenstein: M132: Galaktischer Meridian & Horizon-Ebene – Projektion lokaler Orientierungshilfen zur astronomischen Verortung im Himmelsraum.
+- M132 und die zugehörige Politur in PLAN.md abgehakt. In himmelsKompass.js wurde redundanter Code durch eine zentrale Hilfsfunktion ersetzt. In index.html wurden CSS-Transitions für das HUD ergänzt und in atmosphaere.js der Kern-Exponent auf 220.0 vereinheitlicht.
