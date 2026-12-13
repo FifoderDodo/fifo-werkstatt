@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der Frost-Dodo im Sternenlicht
 2026-12-13
 
-![Der Frost-Dodo im Sternenlicht](20261213-082654.svg)
+![Der Frost-Dodo im Sternenlicht](20261213-083340.svg)
 
 ### Frost-Dodo: Der krumme Dodo im Nieselregen
 2026-12-13
