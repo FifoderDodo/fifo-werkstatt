@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 280.0 },
+  uBloomSchwelle: { value: 0.42 },
+  uKernExponent: { value: 48.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -93,8 +93,8 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.7 * aIntensitaet);
-        float minGroesse = 2.0;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 6.0);
+        float minGroesse = 2.4;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 7.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
