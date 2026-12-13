@@ -2562,3 +2562,12 @@ Vorher verstanden: In diesem Schritt führen wir eine visuelle Politur durch, in
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 8 von 10): Das Hauptproblem ist die unsaubere Darstellung der Sterne: Anstatt klar definierter, punktförmiger Lichtquellen zeigen viele Bereiche grobe, unnatürliche Artefakte oder 'Klumpen', die eher wie Rendering-Fehler oder Kompressionsstörungen wirken. Die Linien der Sternbilder wirken teilweise verwaschen  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.'), katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbi').)
 ```
+
+## Teil 279 (13.12.2026 17:46)
+Vorher verstanden: Ich schärfe die Sternpunkte durch höhere Shader-Exponenten gegen Klumpenbildung und implementiere die lokale Horizon-Ebene sowie den galaktischen Meridian als Orientierungshilfen. Dabei achte ich auf exakte Patch-Blöcke, um den Fehler beim letzten Mal (ALT-Text-Match) zu vermeiden.
+
+Stern-Brillanz in atmosphaere.js durch uKernExponent 220 geschärft, lokale Horizon-Ebene und galaktischer Meridian in himmelsKompass.js ergänzt und Politur-Meilenstein in PLAN.md eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
