@@ -480,3 +480,7 @@
 ## Version 120 – 13.12.2026
 - Meilenstein: M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone mit Parallax-Tiefe, farblich modulierter Staubband-Verlauf und dynamischer Helligkeitsverteilung.
 - In `himmel.js` den Galaktischen Kern und einen diagonalen Milchstraßen-Bogen mit farblich moduliertem Staubband-Verlauf (Bernstein-Silber im Kern über Violett zu Indigo/Cyan), dynamischer Helligkeitsverteilung, Parallax-Tiefe (Rotation und Positionsversatz pro Schicht) sowie schlankem Shader ohne überflüssige Uniforms umgesetzt; ungenutzte Funktionen (`aktualisiereSternbildGeometrie`, `speichereCu
+
+## Version 121 – 13.12.2026
+- Meilenstein: M116-5: Immersive Audio-Raumakustik – Räumliches Klangfeld (Web Audio Panner) für Sternbild-Fokus, Tour und Umgebung mit Ocklusion durch Nebel-Layer.
+- Neues Modul `audioRaum.js` erstellt mit PannerNode-basierter 3D-Audio-Engine, Nebel-Ocklusion über Lowpass-Filter und Gain-Dämpfung, Integration in main.js und infokarte.js über Store-Events (fokus:wechsel, tour:wechsel, tour:fokus), zentrale AudioContext-Verwaltung und Bereinigung doppelter Audio-Logik. Den Fehler gleich repariert.
