@@ -2348,3 +2348,12 @@ In `himmel.js` den Galaktischen Kern und einen diagonalen Milchstraßen-Bogen mi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 256 (13.12.2026 08:06)
+Vorher verstanden: Dieser Schritt implementiert ein räumliches Web Audio Panner System für Sternbild-Fokus, Touren und Umgebungsrauschen, um eine immersive Akustik mit Ocklusion durch Nebel-Layer zu erzeugen. Es kann dabei schiefgehen, dass der Audio-Kontext nicht startet oder die Panner-Koordinaten in Konflikt mit der Kamera-Rotation stehen.
+
+Implementierung der Audio-Raumakustik in `infokarte.js` und `main.js` mit `PannerNode`, um Klangquellen räumlich im 3D-Raum bei den Sternbildern zu verankern.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
