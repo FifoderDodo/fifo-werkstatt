@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nasser Stadtspatz 2.0
+2026-12-13
+
+![Nasser Stadtspatz 2.0](20261213-112223.svg)
+
 ### Nasser Stadtspatz
 2026-12-13
 
