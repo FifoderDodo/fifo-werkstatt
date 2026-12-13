@@ -352,8 +352,9 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
 
   // Raycaster Klick
   renderer.domElement.addEventListener("pointerup", (e) => {
-    if (!_zeigerStart || e.button !== 0) return;
+    if (!_zeigerStart) return;
     const dist = Math.hypot(e.clientX - _zeigerStart.x, e.clientY - _zeigerStart.y);
+    _schwung.set((e.clientX - _zeigerStart.x) * 0.05, (e.clientY - _zeigerStart.y) * 0.05);
     _zeigerStart = null;
     if (dist > 6 || !_sternMesh) return;
     _klickMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
