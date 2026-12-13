@@ -99,11 +99,11 @@ function aktualisiereGalaktischerKern(dt) {
   _galaktischerKern.rotation.z += dt * 0.015;
 
   _resonanzRinge.forEach((ring, idx) => {
-    ring.rotation.z += dt * (idx % 2 === 0 ? 0.018 : -0.014);
-    ring.rotation.x = Math.sin(_kernZeit * 0.35 + idx * 1.25) * 0.045;
-    ring.rotation.y = Math.cos(_kernZeit * 0.28 + idx * 0.95) * 0.035;
-    const ringPuls = Math.sin(_kernZeit * 1.8 + ring.userData.phase) * 0.5 + 0.5;
-    const ringSkalierung = 1.0 + (ringPuls * 0.024 + resonanz * 0.035) * (1.0 + idx * 0.2);
+    ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
+    ring.rotation.x = Math.sin(_kernZeit * 0.32 + idx * 1.25) * 0.038;
+    ring.rotation.y = Math.cos(_kernZeit * 0.26 + idx * 0.95) * 0.030;
+    const ringPuls = Math.sin(_kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
+    const ringSkalierung = 1.0 + (ringPuls * 0.020 + resonanz * 0.028) * (1.0 + idx * 0.16);
     ring.scale.set(ringSkalierung, ringSkalierung, ringSkalierung);
     const basisOpazitaet = ring.userData.basisOpazitaet || 0.15;
     ring.material.opacity = Math.min(0.85, basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
