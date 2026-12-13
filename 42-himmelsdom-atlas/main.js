@@ -241,6 +241,7 @@ Store.subscribe("ruhe:aus", () => {
 
 let himmelWinkel = 0;
 let _letzteFrameZeit = performance.now() / 1000;
+Store.hydriere();
 hinweisBoxZuruecksetzen();
 
 los(() => {
@@ -255,9 +256,6 @@ los(() => {
     kamera.position.set(0, 22, 118);
     steuerZiel.set(0, 0, 0);
   }
-
-  // Hydrierung persistenter Optionen aus Store beim Start
-  Store.hydriere();
 
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   // M133: Ephemeriden-Logik: Rotationsrate basierend auf siderischem Tag (0.0000727 rad/s)
