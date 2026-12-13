@@ -118,7 +118,7 @@ export function erzeugeSternenfeld(szene, anzahl) {
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
   // Kristalline Schärfe: Reduzierte PointSize für Pinpoint-Sterne
-  const mat = new THREE.PointsMaterial({ size: 2.8, vertexColors: true, transparent: true, opacity: 0.98, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  const mat = new THREE.PointsMaterial({ size: 2.4, vertexColors: true, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p);
   erzeugeIAUGrenzen(szene);
   return p;
