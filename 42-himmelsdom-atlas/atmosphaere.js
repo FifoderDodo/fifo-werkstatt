@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 160.0 },
+  uKernExponent: { value: 24.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -94,7 +94,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float basisGroesse = 480.0 / max(12.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(0.9, 1.3, nahSkala) * (0.8 + 0.5 * aIntensitaet);
         float minGroesse = 2.4;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 5.5);
+        gl_PointSize = clamp(sterngroesse, minGroesse, 6.8);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -130,7 +130,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, mix(0.22, 0.16, vBewegungsStabil), d);
         float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
-        float kernExp = 22.0 * taaDaempfung;
+        float kernExp = uKernExponent * taaDaempfung;
         float kern = exp(-d * d * kernExp);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
         float halo = exp(-d * d * 4.2) * (0.24 + 0.16 * hellFaktor);
@@ -316,7 +316,7 @@ export function aktiviereSpektralFarben(aktiv = true) {
 export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 160.0;
+  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 24.0;
 }
 
 /**
