@@ -545,3 +545,8 @@
 ## Version 136 – 13.12.2026
 - Meilenstein: M135-1: Stern-Sichtbarkeit & Lesbarkeit – PointSize/LOD/Bloom für klar erkennbare Sternpunkte bei nadelscharfer Darstellung nachjustiert (Exponent 180, Bloom 0.40, Halo 0.55, MinOpazität 0.58).
 - In atmosphaere.js die LOD- und Bloom-Parameter für Sternpunkte angehoben (PointSize 2.8–7.5, Kern-Exponent 180, Bloom 0.40, Halo-Weichheit 0.55) damit Sterne klarer lesbar bleiben ohne zu klumpen.
+
+## Version 137 – 14.12.2026
+- Meilenstein: M136-1: Sternenbuch-Skizzen & Zwillinge-Präzision – Exakte Konstellations-Geometrie für Zwillinge (6 Sterne, 5 Linien nach Sternenbuch Seite 22), Info-Karten-Vignetten repariert und Atlas-Kopfzeile vollständig sichtbar gemacht.
+- Meilenstein: M136-2: Sternen-Brillanz & HUD-Glas-Integration – Klarer sichtbare, nadelscharfe Sternpunkte (Kern-Exponent 48, PointSize 2.4–7.2) und nahtlose Glas-HUD-Integration des unteren Hinweis-Balkens.
+- `MYTHOS_VIGNETTEN` und `berechneKlangPan` in `infokarte.js` ergänzt bzw. eingebunden, `#katalogContainer` gegen Abschneiden verbreitert und `.hinweis-box` im Glas-HUD-Stil veredelt, „Zwillinge“ mit exakt 6 Sternen und 5 Linien in `katalogDaten.js` definiert, `uKernExponent` (48.0) sowie `gl_PointSize` (2.4–7.2) in `atmosphaere.js` für bessere Sichtbarkeit kalibriert und vier neue Version-136-Meile
