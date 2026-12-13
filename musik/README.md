@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Polaris-Eisglanz](2026-12-13T17-26-56.mid) ([Noten](2026-12-13T17-26-56.json)) | 2026-12-13 | 31 s | 124 bpm | klavier, bass, synth_lead, trommel |
 | [Polaris-Eisglanz](2026-12-13T17-21-03.mid) ([Noten](2026-12-13T17-21-03.json)) | 2026-12-13 | 30 s | 130 bpm | klavier, bass, trommel, geige, glocken |
 | [Polaris-Eisglanz](2026-12-13T17-15-30.mid) ([Noten](2026-12-13T17-15-30.json)) | 2026-12-13 | 28 s | 138 bpm | synth_flaeche, bass, synth_lead, harfe, trommel |
 | [Perseiden-Gefrierbrand](2026-12-13T09-14-09.mid) ([Noten](2026-12-13T09-14-09.json)) | 2026-12-13 | 32 s | 120 bpm | synth_lead, marimba, glocken, bass, trommel |
