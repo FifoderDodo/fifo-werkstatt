@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenlicht 1: Der erste Funke
+2026-12-13
+
+![Sternenlicht 1: Der erste Funke](20261213-220858.svg)
+
 ### Frostige Dodo-Ekstase
 2026-12-13
 
