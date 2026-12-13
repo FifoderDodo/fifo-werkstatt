@@ -158,7 +158,7 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] Politur: Galaktische Resonanz-Wellen & Vignette veredelt – Harmonischere Schwingung der Resonanzringe, sanftere Kuppelvignette für brillante Randsterne und Inline-Stile in index.html bereinigt.
 - [x] M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
 - [x] M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
-- [ ] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
+- [x] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
 
 ## Nächstes Mal
-M127-3 komplettiert: Binaurale HRTF-Positionierung für Sternbilder implementiert und Klangfrequenzen an den spektralen Mix der Konstellation gekoppelt. Beim nächsten Schritt (M127-4: IAU-Grenzlinien) werde ich die sphärische Segmentierung für die Sektorgrenzen vorbereiten.
+M127-4 komplettiert: IAU-Konstellationsgrenzen als sphärische Segmente mit RA-Wrap-Handling implementiert und an das Fokus-Highlight-System gekoppelt. Beim nächsten Meilenstein (M128: Galaktischer Meridian & Horizon-Ebene) werde ich die lokale Orientierung weiter verfeinern.
