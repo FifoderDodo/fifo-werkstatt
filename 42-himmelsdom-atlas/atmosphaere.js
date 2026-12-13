@@ -2,11 +2,11 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 48.0 },
+  uBloomSchwelle: { value: 0.82 },
+  uKernExponent: { value: 34.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 300.0 },
-  uLodMinOpazitaet: { value: 0.55 },
+  uLodMinOpazitaet: { value: 0.56 },
   uSpektralModulation: { value: 1.0 },
   uSpektralAktiv: { value: 1.0 },
   uBewegungsFaktor: { value: 0.0 },
@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
+        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.7 * aIntensitaet);
-        float minGroesse = 2.4;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 7.2);
+        float minGroesse = 2.8;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 8.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -133,7 +133,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kernExp = uKernExponent * taaDaempfung;
         float kern = exp(-d * d * kernExp) * (1.0 - d * 0.1);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
-        float halo = exp(-d * d * 4.2) * (0.24 + 0.16 * hellFaktor);
+        float halo = exp(-d * d * 4.8) * (0.28 + 0.18 * hellFaktor);
 
         // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
@@ -144,7 +144,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kernMix = kern * (0.55 + 0.25 * hellFaktor);
         vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
         vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 3.2 + halo * 1.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 3.4 + halo * 1.6) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -316,7 +316,6 @@ export function aktiviereSpektralFarben(aktiv = true) {
 export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 220.0;
 }
 
 /**
