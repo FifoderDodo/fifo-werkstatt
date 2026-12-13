@@ -302,17 +302,19 @@ export function initialisiereKarte() {
     }
   };
 
-  const globalAudioBtn = document.createElement("button");
-  globalAudioBtn.id = "himmelsdom-audio-btn";
-  globalAudioBtn.type = "button";
-  globalAudioBtn.className = "hud-glas hud-knopf";
-  globalAudioBtn.textContent = _audioAktiv ? "🔊 Ambiente" : "🔇 Ambiente";
-  Object.assign(globalAudioBtn.style, {
-    position: "fixed", bottom: "12px", right: "14px", zIndex: "900",
-    fontSize: "0.72rem", padding: "5px 10px"
-  });
-  globalAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
-  document.body.appendChild(globalAudioBtn);
+  const globalAudioBtn = document.getElementById("himmelsdom-audio-btn") || document.createElement("button");
+  if (!globalAudioBtn.parentNode) {
+    globalAudioBtn.id = "himmelsdom-audio-btn";
+    globalAudioBtn.type = "button";
+    globalAudioBtn.className = "hud-glas hud-knopf";
+    globalAudioBtn.textContent = _audioAktiv ? "🔊 Ambiente" : "🔇 Ambiente";
+    Object.assign(globalAudioBtn.style, {
+      position: "fixed", bottom: "12px", right: "14px", zIndex: "900",
+      fontSize: "0.72rem", padding: "5px 10px"
+    });
+    globalAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
+    document.body.appendChild(globalAudioBtn);
+  }
 
   _audioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
   window.addEventListener("pointerdown", () => { if (_audioAktiv) starteTiefenAmbiente(); }, { once: true });
