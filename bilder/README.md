@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Dodo im Sternenlicht
+2026-12-13
+
+![Frostiger Dodo im Sternenlicht](20261213-120924.svg)
+
 ### Nasser Stadtspatz 2.0
 2026-12-13
 
