@@ -2,7 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x050d24);
-import { erzeugeSternenfeld, setzeSternMeshRef, setzeSternbilderDaten, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -18,7 +18,7 @@ import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKo
 import { initialisiereKarte } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereSternenReise, aktualisiereSternenReise, istSternenReiseAktiv, stoppeSternenReise } from "./sternenReise.js";
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, starteLinienWachstum, aktualisiereLinienWachstum } from "./katalogDaten.js";
+import { STERNBILDER, easeInOutCubic, gruppiereSternbilderLokal, erzeugeSternbildLinien, starteLinienWachstum, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 
 kamera.position.set(0, 22, 118);
@@ -49,7 +49,6 @@ const _linienProSternbild = new Map();
 
 // Kamera-Animationsstate
 let kameraAnim = null;
-function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
 function berechneSternbildZentrum(sternbild) {
   const zentrum = new THREE.Vector3();
@@ -261,7 +260,6 @@ function entferneFokusRetikel() {
 
 gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
 setzeSternMeshRef(sternMesh);
-setzeSternbilderDaten(STERNBILDER);
 
 const _sternZuSternbild = new Map();
 for (const sb of STERNBILDER) {
@@ -390,13 +388,6 @@ if (!katalogEl) {
   katalogEl.id = "katalogContainer";
   document.body.appendChild(katalogEl);
 }
-Object.assign(katalogEl.style, {
-  position: "fixed",
-  top: "18px",
-  left: "18px",
-  width: "228px",
-  zIndex: "900"
-});
 
 // --- Touch- & Gesten-Steuerung (M45) ---
 const _aktivePunkte = new Map();
