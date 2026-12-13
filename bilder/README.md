@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Spatz im Nieselregen
+2026-12-13
+
+![Spatz im Nieselregen](20261213-105925.svg)
+
 ### Himmelsdom: Sternenstaub-Versuch
 2026-12-13
 
