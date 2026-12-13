@@ -2497,3 +2497,12 @@ Vorher verstanden: Der Fokus liegt auf der binauralen 3D-Klangausrichtung (M127-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 272 (13.12.2026 15:14)
+Vorher verstanden: Implementiere IAU-Konstellationsgrenzen als sphärische Segmente in `himmel.js`, die sich mit dem Sternenhimmel drehen und bei Fokus-Auswahl eines Sternbilds aufleuchten. Die Interpolation berücksichtigt den 24h-Überlauf der Rektaszension für einen nahtlosen Grenzverlauf.
+
+IAU-Grenzlinien für Orion, Ursa Major und Cassiopeia implementiert; Sphärische Interpolation mit RA-Wrap-Handling; Store-Anbindung für interaktive Highlights; Integration in den Himmels-Rotations-Loop.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
