@@ -151,7 +151,7 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] Politur: Sternbild-Linienkontrast & Retikel-Schärfung – Präzisere Linien-Opazitäten für knackige Sternbild-Silhouetten im 3D-Raum und visuelle Glättung des Fokus-Zielrings.
 - [x] M121-2: Modulare Kamera- & Interaktions-Architektur – Auslagerung von Fokus-, Retikel- und Gesten-Handling aus main.js in ein dediziertes Kamera-Subsystem.
 - [x] M121-3: Persistente State-Hydrierung & Store-Synchronisation – Automatische Wiederherstellung von Einstellungen, Tour-Status und Audio-Optionen beim Anwendungsstart.
-- [ ] M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
+- [x] M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
 
 ## Nächstes Mal
-M121-3 umgesetzt: Automatische Wiederherstellung von Audio-, Spektral- und Entdecker-Status via `Store.hydriere()` und kontinuierliche localStorage-Synchronisation verankert; toten Export `istSternenReiseAktiv` bereinigt. Beim nächsten Meilenstein (M121-4: Galaktische Kern-Dynamik) werde ich die Pulsationsparameter des Kern-Nebels behutsam an Audiosignale ankoppeln.
+M121-4 umgesetzt: Galaktische Kern-Dynamik mit zarten Resonanzringen und harmonischer Lichtpulsation an Web-Audio-Frequenzen gekoppelt; Bloom- und LOD-Parameter diszipliniert, um jede Überstrahlung der Sterne zuverlässig zu verhindern. Beim nächsten Meilenstein werde ich die Nebel-Schichten in himmel.js weiter feinschleifen.
