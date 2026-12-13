@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 7 von etwa 12
+Stand: in Arbeit, Teil 8 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -33,3 +33,7 @@ Stand: in Arbeit, Teil 7 von etwa 12
 ## 7. Schnecken-Post im Nieselregen
 
 ![Schnecken-Post im Nieselregen](bild-07.svg)
+
+## 8. Der Frost-Dodo im Sternenlicht
+
+![Der Frost-Dodo im Sternenlicht](bild-08.svg)
