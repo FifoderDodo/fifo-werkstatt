@@ -2433,3 +2433,12 @@ Galaktischen Kern mit mehrschichtiger Aura und Resonanzring in main.js implement
 ```
 Das Bild ist überstrahlt (Eine digitale 3D-Darstellung des Sternenhimmels mit verschiedenen Konstellationen und einem sehr hellen Zentrum.). Lichtstärken, Exposure, Emissive, Bloom und die Größe heller Körper deutlich senken, bis Formen und Farben zu sehen sind. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Der zentrale Stern ist extrem überstrahlt und erzeugt einen störenden, diffusen Lichtfleck, der die Sicht auf die dahinterliegenden Sternbilder behindert. Die Sterne sind teils als feine Punkte, teils als unnatürliche, ungleichmäßige Lichtflecken dargestellt. Das Design wirkt durch die Kombination a Behebe genau das.
 ```
+
+## Teil 265 (13.12.2026 13:21)
+Vorher verstanden: Der galaktische Kern soll mit zarter Lichtpulsation und harmonischen Resonanzringen an Web-Audio gekoppelt werden, ohne den Nachthimmel oder Sterne zu überstrahlen; Gefahr war zuvor ein überstrahlter Kernfleck mit Klumpenbildung, den wir durch dämpfende Bloom-/Filter-Parameter und dezente Additiv-Opazitäten strikt vermeiden.
+
+M121-4 umgesetzt mit harmonischen Resonanzringen und transparenter Web-Audio-Kopplung im galaktischen Kern; Bloom, Stern-LOD und Kontrastfilter für kristallklare, überstrahlungsfreie Sterne diszipliniert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
