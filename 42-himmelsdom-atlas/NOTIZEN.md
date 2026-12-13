@@ -2602,3 +2602,13 @@ Das Sternbild „Geminiden-Prisma“ wurde hinzugefügt; dazu wurde die Datenstr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 283 (13.12.2026 19:17)
+Vorher verstanden: Der aktuelle Meilenstein M133 implementiert ein Stellar-Chronometer in der `stateMachine.js` und `main.js`, um die Himmelsansicht anhand eines Zeit-Sliders für historische Daten zu berechnen. Dabei kann es zu Synchronisationsfehlern zwischen der visuellen Himmelsrotation und der astronomischen Zeitlogik kommen, wenn Zeit-Delta-Berechnungen nicht mit den Ephemeriden-Daten korrelieren.
+
+Implementierung der Zeit-Logik im Store und Anpassung des Zeit-Sliders, um eine präzise ephemeriden-basierte Himmelsausrichtung zu ermöglichen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Sternenatlas, der sich noch im Ladevorgang befindet und keine Sterne anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Der Bildschirm ist fast vollständig leer, da die Szene nicht geladen wurde (Initialisierungsprozess). Es sind keine astronomischen Objekte sichtbar, nur eine leere dunkle Fläche und zwei kleine Benutzeroberflächen-Elemente am oberen und unteren Rand. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import { buehne, steuerung, los } from './buehne.js'\n// ... (Initialisierungs-Lo").)
+```
