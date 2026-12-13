@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 220.0 },
+  uKernExponent: { value: 280.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.6 * aIntensitaet);
-        float minGroesse = 2.4;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 6.5);
+        float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.7 * aIntensitaet);
+        float minGroesse = 2.0;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 6.0);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -128,10 +128,10 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, mix(0.22, 0.16, vBewegungsStabil), d);
-        float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
+        float randWeich = smoothstep(1.0, mix(0.20, 0.14, vBewegungsStabil), d);
+        float taaDaempfung = mix(1.0, 1.0 - 0.3 * uTaaStaerke, vBewegungsStabil);
         float kernExp = uKernExponent * taaDaempfung;
-        float kern = exp(-d * d * kernExp);
+        float kern = exp(-d * d * kernExp) * (1.0 - d * 0.1);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
         float halo = exp(-d * d * 4.2) * (0.24 + 0.16 * hellFaktor);
 
