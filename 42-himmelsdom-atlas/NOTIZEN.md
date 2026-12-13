@@ -2692,3 +2692,12 @@ In atmosphaere.js die LOD- und Bloom-Parameter für Sternpunkte angehoben (Point
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 292 (13.12.2026 23:26)
+Vorher verstanden: Dieser Schritt führt eine statische Puffer-Zuweisung für die Sterngeometrie ein, um LOD-Abbrüche bei dynamischen Shader-Updates zu verhindern, und integriert die IAU-Grenzen als sphärische Segmente. Dabei könnte es zu Performance-Einbußen kommen, wenn das Geometrie-Refactoring die Puffer-Speicherverwaltung zu komplex gestaltet.
+
+Implementierung der statischen Puffer-Zuweisung in `katalogDaten.js` und Integration der IAU-Grenzen in `himmel.js`, um die LOD-Stabilität bei Kameraschwenks zu verbessern. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
