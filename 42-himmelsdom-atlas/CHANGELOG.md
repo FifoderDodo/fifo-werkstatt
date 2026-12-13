@@ -508,3 +508,7 @@
 ## Version 127 – 13.12.2026
 - Meilenstein: M127-1: Harmonische Resonanzringe & Galaktische Architektur – Feine Resonanz-Wellen mit dynamischer Frequenzmodulation, sphärischer Präzession und harmonischer Audio-Kopplung im Himmelsdom.
 - Resonanzringe der Himmelsarchitektur mit räumlicher Wellenatmung und Farbverschiebung veredelt, berechneKlangPan in die Audiosteuerung eingebunden und Meilensteine für Version 127 in PLAN.md angelegt. Den Fehler gleich repariert.
+
+## Version 128 – 13.12.2026
+- Meilenstein: Politur: Galaktische Resonanz-Wellen & Vignette veredelt – Harmonischere Schwingung der Resonanzringe, sanftere Kuppelvignette für brillante Randsterne und Inline-Stile in index.html bereinigt.
+- Resonanzring-Dynamik im galaktischen Zentrum geglättet, Randvignette der Himmelskuppel für mehr Sternbrillanz verfeinert und Inline-Stile in index.html bereinigt.
