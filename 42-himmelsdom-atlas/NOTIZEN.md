@@ -2534,3 +2534,12 @@ Neue Meilensteine M128-132 hinzugefügt; Galaktische Hauptebene und Orientierung
 Uncaught TypeError: gal.rotation.setFromEuler is not a function
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'gal.rotation.setFromEuler(new THREE.Euler(x, y, z));').)
 ```
+
+## Teil 276 (13.12.2026 16:25)
+Vorher verstanden: Behebung des Euler-Rotationsfehlers durch robuste Zuweisung, visuelle Schärfung der Sternpunkte gegen den „verwaschenen“ Look und Start von Meilenstein M131 (Ekliptik-Projektion). Ein direkter Aufruf von `setFromEuler` auf einem Euler-Objekt führt zum Absturz, daher nutze ich die `copy`-Methode mit Fallback.
+
+Neue Meilensteine M131-M134 in PLAN.md ergänzt, Rotation des galaktischen Kerns in main.js abgesichert und Stern-Shader-Parameter für kristallklare Optik nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
