@@ -2415,3 +2415,12 @@ Dediziertes Kamera-Subsystem kameraSteuerung.js erstellt (inklusive Tour, Retike
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 263 (13.12.2026 13:02)
+Vorher verstanden: Store-Hydrierung aus localStorage implementieren, damit Benutzereinstellungen (Spektral, Audio, Entdeckungen) beim Start automatisch geladen und kontinuierlich synchronisiert werden, ohne dass ungenutzte Funktionen verbleiben.
+
+Zentrale Hydrierungs- und Persistenzlogik in `stateMachine.js` integriert, in `main.js` beim Start aufgerufen und ungenutzte Exporte bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
