@@ -1,4 +1,3 @@
-// Modul für interaktive Info-Karten: 3 Kapitel, Fortschritt, Notizen & Audio-Flüstern (M23)
 import { Store, Events } from "./stateMachine.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
 import { gibSpektralDaten } from "./himmel.js";
