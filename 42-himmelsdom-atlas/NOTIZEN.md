@@ -2571,3 +2571,12 @@ Stern-Brillanz in atmosphaere.js durch uKernExponent 220 geschärft, lokale Hori
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 280 (13.12.2026 18:09)
+Vorher verstanden: Der Schritt schließt M132 ab, indem die lokale Horizon-Ebene und der galaktische Meridian als Orientierungshilfen im Himmelsraum verankert werden. Gleichzeitig wird die Shader-Präzision auf den Zielwert 220 fixiert, redundante Geometrie-Hilfsfunktionen im Kompass-Modul bereinigt und das HUD für weichere Zustandsübergänge vorbereitet.
+
+M132 und die zugehörige Politur in PLAN.md abgehakt. In himmelsKompass.js wurde redundanter Code durch eine zentrale Hilfsfunktion ersetzt. In index.html wurden CSS-Transitions für das HUD ergänzt und in atmosphaere.js der Kern-Exponent auf 220.0 vereinheitlicht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
