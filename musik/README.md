@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Perseiden-Gefrierbrand](2026-12-13T09-14-09.mid) ([Noten](2026-12-13T09-14-09.json)) | 2026-12-13 | 32 s | 120 bpm | synth_lead, marimba, glocken, bass, trommel |
 | [Perseiden-Gefrierbrand](2026-12-13T09-08-21.mid) ([Noten](2026-12-13T09-08-21.json)) | 2026-12-13 | 17 s | 116 bpm | floete, harfe, bass, glocken, trommel |
 | [Sternenregen-Tanz](2026-12-12T23-40-54.mid) ([Noten](2026-12-12T23-40-54.json)) | 2026-12-12 | 9 s | 110 bpm | klavier, bass, trommel, synth_lead |
 | [Sternenregen-Tanz](2026-12-12T23-33-07.mid) ([Noten](2026-12-12T23-33-07.json)) | 2026-12-12 | 17 s | 126 bpm | klavier, glocken, bass, trommel |
