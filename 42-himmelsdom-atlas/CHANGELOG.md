@@ -472,3 +472,7 @@
 ## Version 118 – 13.12.2026
 - Meilenstein: M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängige Punktgrößen/Opazität mit Temporal Anti-Aliasing für flimmerfreie Sterne bei Kameraschwenks.
 - In `atmosphaere.js` und `main.js` bewegungsabhängige LOD-Skalierung (Mindestgröße, Opazität, Funkel-Dämpfung) sowie Temporal Anti-Aliasing über `konfiguriereTemporalStabilitaet` und `aktualisiereAtmosphaere(kamera, dt)` umgesetzt und M116-3 in `PLAN.md` abgehakt; `pruefen.py 3d` (SELBSTTEST OK) sowie `browser.py 3d` mit Kamerafahrt per `ArrowUp` (BROWSER OK, 4 verschiedene Screenshots ohne Konsole Den Fehler gleich repariert.
+
+## Version 119 – 13.12.2026
+- Meilenstein: Politur: Sternbild-Balance & HUD-Feinschliff – Zartere Ruhe-Linien (0.22–0.36) mit präsenteren Ankersternen (bis 6.8px), Z-Wachstums-Bugfix in katalogDaten.js, einzeilige Atlas-Kopfzeile (264px) & schlankere Hinweis-Box sowie Entfernung toter/doppelter Logik (uKernExponent angebunden, setzeSternbilderDaten, doppeltes easeInOutCubic & Inline-CSS).
+- Sternbild-Ruhelinien in `katalogDaten.js` (0.22–0.36) gegen präsentere Ankersterne (bis 6.8 px, `uKernExponent` 24.0 angebunden in `atmosphaere.js`) ausbalanciert, den Z-Wachstums-Bug in `aktualisiereLinienWachstum` behoben und die Atlas-Kopfzeile (`264px` einzeilig) sowie die untere Hinweis-Box kompakter gestaltet; toten Code (`setzeSternbilderDaten`, redundantes Geometrie-Rebuild beim Start, dop
