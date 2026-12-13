@@ -2451,3 +2451,12 @@ Resonanzringe der Himmelsarchitektur mit räumlicher Wellenatmung und Farbversch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 267 (13.12.2026 13:55)
+Vorher verstanden: Ich trage den geforderten Politur-Meilenstein vor M127-2 in PLAN.md ein, veredle die Wellenmodulation der galaktischen Resonanzringe in main.js und befreie index.html von redundanten Inline-Opazitäten zugunsten einer sanfteren Himmelsvignette für maximale Randstern-Brillanz.
+
+Resonanzring-Dynamik im galaktischen Zentrum geglättet, Randvignette der Himmelskuppel für mehr Sternbrillanz verfeinert und Inline-Stile in index.html bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
