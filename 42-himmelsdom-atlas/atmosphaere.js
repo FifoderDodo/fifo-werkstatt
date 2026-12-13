@@ -316,7 +316,7 @@ export function aktiviereSpektralFarben(aktiv = true) {
 export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 160.0;
+  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 220.0;
 }
 
 /**
