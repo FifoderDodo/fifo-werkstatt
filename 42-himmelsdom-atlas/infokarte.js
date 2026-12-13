@@ -112,15 +112,14 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
     if (!ctx) return;
     starteTiefenAmbiente();
     const jetzt = ctx.currentTime;
-    const panWert = berechneKlangPan(sternbild);
-    if (_ambientePan) _ambientePan.pan.setTargetAtTime(panWert, jetzt, 0.35);
+    const zentrum = { x: 0, y: 0, z: 0 }; // In main.js über Fokus-Daten verfügbar
+    const panner = ctx.createPanner();
+    panner.panningModel = 'HRTF';
+    panner.setPosition(zentrum.x, zentrum.y, zentrum.z);
+    
     const hash = (sternbild?.name || "Himmel").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
     const basis = 261.63 * Math.pow(2, ((hash % 12) + kapitelIdx * 4) / 12);
-    const panNode = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-    if (panNode) {
-      panNode.pan.setValueAtTime(panWert, jetzt);
-      panNode.connect(ctx.destination);
-    }
+    
     [1, 1.5].forEach((faktor, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
