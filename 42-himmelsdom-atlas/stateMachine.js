@@ -46,6 +46,12 @@ export const Store = {
     return off;
   },
   emit: _emit,
+  hydriere() {
+    try {
+      const gespeichertes = localStorage.getItem("himmelsdom_state");
+      if (gespeichertes) Object.assign(_state, JSON.parse(gespeichertes));
+    } catch (e) { console.error("Hydrierung fehlgeschlagen", e); }
+  },
   // Kompatibilitäts-Aliase
   subscribe: (eventName, callback) => Store.on(eventName, callback),
   unsubscribe: (eventName, callback) => {
