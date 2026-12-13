@@ -89,3 +89,12 @@ Das Projekt ist komplett fertiggestellt, alle 7 Planpunkte sind abgehakt und die
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als unnatürlich große, grobe Punkte dargestellt, die wenig mit einem realistischen Sternenhimmel zu tun haben. Die Verbindungslinien der Sternbilder wirken sehr grob und technisch statt elegant. Die Farbpalette ist zwar stimmig dunkel, aber die grafische Darstellung der Konstellation Behebe genau das.
 ```
+
+## Teil 11 (13.12.2026 10:34)
+Vorher verstanden: Der letzte Schritt soll den schwarzen Balken am unteren Rand beseitigen (indem der Horizont-Farbverlauf bis zum Grund reicht und die Kamera perfekt ausgerichtet ist) sowie die Sternbild-Linien und Hauptsterne noch feiner und eleganter abstimmen. Schiefgehen kann, dass zu dünne Linien unsichtbar werden oder der Horizont zu abrupt abgeschnitten wirkt.
+
+Den Horizont bis zum Boden erweitert, die Linien der Sternbilder subtiler und natürlicher gestaltet und den schwarzen Rand unten eliminiert; das Projekt ist damit komplett fertig. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne sind als recht große, teils unnatürlich helle Punkte dargestellt, die eher wie einfache kreisförmige Texturen oder unsaubere Klumpen wirken. Die Verbindungslinien der Sternbilder wirken zu simpel und kontrastarm. Der Horizont ist durch den schwarzen Balken abgeschnitten, was das Gesamters Behebe genau das.
+```
