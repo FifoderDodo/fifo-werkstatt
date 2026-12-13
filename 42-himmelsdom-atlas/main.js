@@ -15,7 +15,7 @@ import {
   justiereSternbildLichtstreuung
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
-import { initialisiereKarte } from "./infokarte.js";
+import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
@@ -26,7 +26,7 @@ kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visueller akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.62 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.50 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.85 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
@@ -43,8 +43,68 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.52, leuchtStaerke: 1.45 });
-justiereClusterHalo({ weichheit: 0.60, kernKontrast: 1.5 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.64, leuchtStaerke: 1.05 });
+justiereClusterHalo({ weichheit: 0.50, kernKontrast: 1.35 });
+
+// Galaktische Kern-Dynamik & Resonanzringe (M121-4)
+const _galaktischerKern = new THREE.Group();
+_galaktischerKern.position.set(0, 16, -42);
+_galaktischerKern.rotation.x = 0.45;
+
+const _resonanzRinge = [];
+const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
+const ringRadien = [12, 19, 27];
+
+ringRadien.forEach((radius, i) => {
+  const segmente = 64;
+  const punkte = [];
+  for (let s = 0; s <= segmente; s++) {
+    const theta = (s / segmente) * Math.PI * 2;
+    punkte.push(new THREE.Vector3(Math.cos(theta) * radius, Math.sin(theta) * radius * 0.72, 0));
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(punkte);
+  const mat = new THREE.LineBasicMaterial({
+    color: ringFarben[i],
+    transparent: true,
+    opacity: 0.14 - i * 0.02,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const ring = new THREE.LineLoop(geo, mat);
+  ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
+  _resonanzRinge.push(ring);
+  _galaktischerKern.add(ring);
+});
+
+const kernHaloGeo = new THREE.RingGeometry(1.5, 9.5, 32);
+const kernHaloMat = new THREE.MeshBasicMaterial({
+  color: 0x284488,
+  transparent: true,
+  opacity: 0.07,
+  side: THREE.DoubleSide,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const kernHalo = new THREE.Mesh(kernHaloGeo, kernHaloMat);
+_galaktischerKern.add(kernHalo);
+szene.add(_galaktischerKern);
+
+let _kernZeit = 0;
+function aktualisiereGalaktischerKern(dt) {
+  _kernZeit += dt;
+  const audioWert = gibAudioResonanz();
+  const resonanz = audioWert !== null ? audioWert : (Math.sin(_kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
+  const puls = 1.0 + resonanz * 0.06;
+  _galaktischerKern.scale.set(puls, puls, puls);
+  _galaktischerKern.rotation.z += dt * 0.015;
+
+  _resonanzRinge.forEach((ring, idx) => {
+    ring.rotation.z += dt * (idx % 2 === 0 ? 0.018 : -0.014);
+    const ringPuls = Math.sin(_kernZeit * 1.8 + ring.userData.phase) * 0.5 + 0.5;
+    ring.material.opacity = ring.userData.basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.3) * 0.5);
+  });
+  kernHalo.material.opacity = 0.05 + resonanz * 0.03;
+}
 
 const sternPositionen = gibSternPositionen();
 const _linienProSternbild = new Map();
@@ -177,6 +237,7 @@ los(() => {
 
   aktualisiereKameraSteuerung(dt);
   aktualisiereLinienWachstum(dt);
+  aktualisiereGalaktischerKern(dt);
   aktualisiereAtmosphaere(kamera, dt);
   aktualisiereHimmelHighlight();
   aktualisiereSternenstaub(kamera);
