@@ -496,3 +496,7 @@
 ## Version 124 – 13.12.2026
 - Meilenstein: M121-2: Modulare Kamera- & Interaktions-Architektur – Auslagerung von Fokus-, Retikel- und Gesten-Handling aus main.js in ein dediziertes Kamera-Subsystem.
 - Dediziertes Kamera-Subsystem kameraSteuerung.js erstellt (inklusive Tour, Retikel, Touch-Gesten und Audio), main.js massiv verschlankt und den weißen Rand im Viewport eliminiert.
+
+## Version 125 – 13.12.2026
+- Meilenstein: M121-3: Persistente State-Hydrierung & Store-Synchronisation – Automatische Wiederherstellung von Einstellungen, Tour-Status und Audio-Optionen beim Anwendungsstart.
+- Zentrale Hydrierungs- und Persistenzlogik in `stateMachine.js` integriert, in `main.js` beim Start aufgerufen und ungenutzte Exporte bereinigt. Den Fehler gleich repariert.
