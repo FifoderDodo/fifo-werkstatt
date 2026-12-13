@@ -12,6 +12,17 @@ let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a
 let _gelesen = new Map();
 let _audioAktiv = false;
 let _ambienteAktiv = false, _ambienteGain = null, _ambientePan = null, _ambienteQuellen = [];
+let _analyserNode = null, _frequenzDaten = null;
+
+export function gibAudioResonanz() {
+  if (!_audioAktiv || !_analyserNode) return null;
+  if (!_frequenzDaten) _frequenzDaten = new Uint8Array(_analyserNode.frequencyBinCount);
+  _analyserNode.getByteFrequencyData(_frequenzDaten);
+  let summe = 0;
+  const n = Math.min(16, _frequenzDaten.length);
+  for (let i = 0; i < n; i++) summe += _frequenzDaten[i];
+  return summe / (n * 255);
+}
 
 function ladeKapitelStatus() {
   try {
@@ -72,6 +83,12 @@ function starteTiefenAmbiente() {
     _ambienteGain = ctx.createGain();
     _ambienteGain.gain.setValueAtTime(0.0001, jetzt);
     _ambienteGain.gain.exponentialRampToValueAtTime(0.026, jetzt + 1.2);
+
+    _analyserNode = ctx.createAnalyser ? ctx.createAnalyser() : null;
+    if (_analyserNode) {
+      _analyserNode.fftSize = 64;
+      _ambienteGain.connect(_analyserNode);
+    }
 
     rauschen.connect(filter);
     drone.connect(droneGain);
