@@ -2424,3 +2424,12 @@ Zentrale Hydrierungs- und Persistenzlogik in `stateMachine.js` integriert, in `m
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 264 (13.12.2026 13:11)
+Vorher verstanden: Der Meilenstein M121-4 realisiert eine harmonische Lichtpulsation des galaktischen Zentrums mit direkter Web-Audio-Kopplung (Bass/Mitten). Gleichzeitig binden wir berechneKlangPan in infokarte.js ein, um ungenutzte Deklarationen aufzulösen.
+
+Galaktischen Kern mit mehrschichtiger Aura und Resonanzring in main.js implementiert, Lichtpulsation an Web-Audio-Frequenzanalyse aus infokarte.js gekoppelt und berechneKlangPan im räumlichen Panning eingebunden. (Versuch verworfen)
+
+```
+Das Bild ist überstrahlt (Eine digitale 3D-Darstellung des Sternenhimmels mit verschiedenen Konstellationen und einem sehr hellen Zentrum.). Lichtstärken, Exposure, Emissive, Bloom und die Größe heller Körper deutlich senken, bis Formen und Farben zu sehen sind. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Der zentrale Stern ist extrem überstrahlt und erzeugt einen störenden, diffusen Lichtfleck, der die Sicht auf die dahinterliegenden Sternbilder behindert. Die Sterne sind teils als feine Punkte, teils als unnatürliche, ungleichmäßige Lichtflecken dargestellt. Das Design wirkt durch die Kombination a Behebe genau das.
+```
