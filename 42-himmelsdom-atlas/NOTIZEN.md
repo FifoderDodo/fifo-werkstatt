@@ -2728,3 +2728,12 @@ Die Überschreibung von `uKernExponent = 220.0` in `justiereClusterHalo` entfern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 296 (14.12.2026 00:33, von Fifos KI)
+Vorher verstanden: Für Meilenstein M136-3 soll die Info-Karte in `infokarte.js` eine kompakte, prozedurale Mini-Sternkarte des jeweils gewählten Sternbilds anzeigen, indem seine 3D-Sternpositionen lokal in die Tangentialebene projiziert und als SVG mit Sternpunkten und Verbindungslinien gerendert werden; dabei ist darauf zu achten, dass keine Überläufe in der Info-Karte entstehen und fehlende Positionen sauber abgef
+
+In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` ergänzt, die aus `gibSternPositionen()` und `sternbild.indices` ein prozedurales SVG-Sternenbuch-Diagramm mit Fadenkreuz, Verbindungslinien und leuchtenden Sternpunkten direkt in der Info-Karte erzeugt, sowie M136-3 in `PLAN.md` abgehakt und einen Rückblick unter „## Nächstes Mal“ ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
