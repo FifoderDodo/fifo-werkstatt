@@ -2719,3 +2719,12 @@ Vorher verstanden: Dieser Schritt repariert die fehlende `MYTHOS_VIGNETTEN`-Defi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 295 (14.12.2026 00:19, von Fifos KI)
+Vorher verstanden: In dieser Politur-Runde behebe ich die zu schwache Sichtbarkeit der Sterne, indem ich in `atmosphaere.js` die per Frame laufende Überschreibung von `uKernExponent` auf 220 entferne und den Kern-Exponenten (34), die Punktgröße (2.8–8.2) sowie den Bloom-Multiplikator (0.82) ausbalanciere; außerdem bereinige ich ungenutzte Imports und die redundante `Store.hydriere()`-Ausführung im Renderloop von `ma
+
+Die Überschreibung von `uKernExponent = 220.0` in `justiereClusterHalo` entfernt, sodass die Sternpunkte mit `uKernExponent = 34.0`, `uBloomSchwelle = 0.82`, `minOpazitaet = 0.56` und `gl_PointSize` 2.8–8.2 klar und spektral leuchtend sichtbar sind; zudem ungenutzte Imports und die pro Frame aufgerufene `Store.hydriere()`-Schleife in `main.js` bereinigt und den Politur-Meilenstein in `PLAN.md` abg
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
