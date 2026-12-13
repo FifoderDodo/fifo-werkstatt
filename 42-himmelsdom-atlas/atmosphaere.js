@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 480.0 / max(12.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(0.9, 1.3, nahSkala) * (0.8 + 0.5 * aIntensitaet);
-        float minGroesse = 2.4;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 6.8);
+        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.6 * aIntensitaet);
+        float minGroesse = 3.8;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 8.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -144,7 +144,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kernMix = kern * (0.55 + 0.25 * hellFaktor);
         vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
         vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 2.55 + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 3.2 + halo * 1.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
