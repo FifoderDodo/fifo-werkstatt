@@ -144,4 +144,4 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 - [x] M116-3: Adaptive LOD & Temporal Stability – Distanz- und bewegungsabhängige Punktgrößen/Opazität mit Temporal Anti-Aliasing für flimmerfreie Sterne bei Kameraschwenks.
 - [x] Politur: Sternbild-Balance & HUD-Feinschliff – Zartere Ruhe-Linien (0.22–0.36) mit präsenteren Ankersternen (bis 6.8px), Z-Wachstums-Bugfix in katalogDaten.js, einzeilige Atlas-Kopfzeile (264px) & schlankere Hinweis-Box sowie Entfernung toter/doppelter Logik (uKernExponent angebunden, setzeSternbilderDaten, doppeltes easeInOutCubic & Inline-CSS).
 - [x] M116-4: Galaktischer Kern & Milchstraßen-Bogen – Zentrale Nebel-Dichtezone mit Parallax-Tiefe, farblich modulierter Staubband-Verlauf und dynamischer Helligkeitsverteilung.
-- [ ] M116-5: Immersive Audio-Raumakustik – Räumliches Klangfeld (Web Audio Panner) für Sternbild-Fokus, Tour und Umgebung mit Ocklusion durch Nebel-Layer.
+- [x] M116-5: Immersive Audio-Raumakustik – Räumliches Klangfeld (Web Audio Panner) für Sternbild-Fokus, Tour und Umgebung mit Ocklusion durch Nebel-Layer.
