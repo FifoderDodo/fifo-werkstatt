@@ -5,6 +5,13 @@ import { gibSpektralDaten } from "./himmel.js";
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
 const STORAGE_AUDIO = "himmelsdom-audio";
 const KAPITEL_NAMEN = ["Mythos", "Astronomie", "Beobachtung"];
+const MYTHOS_VIGNETTEN = {
+  "Zwillinge": "Kastor und Pollux, die unzertrennlichen Dioskuren, teilen sich ein Band aus sechs Sternen und fünf Lichtpfaden – ein Symbol ewiger Bruderschaft am Winterhimmel.",
+  "Orion": "Der mächtige Himmelsjäger schreitet mit funkelndem Dreistern-Gürtel durch die Winternacht, stets beobachtet vom Stier und begleitet von seinen Jagdhunden.",
+  "Stier": "Mit feurigem Auge Aldebaran und dem zarten Schimmer der Plejaden stürmt der himmlische Stier über die Ekliptik.",
+  "Großer Wagen": "Seit Jahrtausenden weist das markante Siebengestirn Seefahrern den Weg zum Polarstern und hütet den Nordhimmel.",
+  "Kassiopeia": "Das leuchtende Himmels-W der Königin Kassiopeia umkreist unermüdlich den Himmelspol."
+};
 
 let _karte = null, _titelEl = null, _untertitelEl = null, _textEl = null, _akzentEl = null;
 let _notizTextarea = null, _tabsEl = null, _fortschrittText = null, _fortschrittFill = null, _audioBtn = null;
@@ -128,6 +135,7 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
     const ctx = sicherAudioCtx();
     if (!ctx) return;
     starteTiefenAmbiente();
+    if (_ambientePan) _ambientePan.pan.setValueAtTime(berechneKlangPan(sternbild), ctx.currentTime);
     const jetzt = ctx.currentTime, zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
     
     const panner = ctx.createPanner();
