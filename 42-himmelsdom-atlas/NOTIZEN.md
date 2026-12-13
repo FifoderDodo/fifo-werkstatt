@@ -2648,3 +2648,12 @@ In kameraSteuerung.js ein Trägheitssystem (_velocity, _damping) für sanften Na
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 288 (13.12.2026 21:59)
+Vorher verstanden: Ich implementiere Inertial-Scroll (Geschwindigkeits-basierten Nachlauf nach Touch-Ende) und Fokus-Gesten (Double-Tap für Sternbild-Fokus) in kameraSteuerung.js. Dabei muss ich Single-Finger-Drag für Kamerarotation, Velocity-Tracking für Trägheit und Double-Tap-Erkennung hinzufügen, ohne bestehende Pinch/Pan-Logik zu brechen.
+
+Füge _velocity (Vector2) für Inertia, _letzterZeiger für Single-Finger-Drag, _letzterTapZeit für Double-Tap-Erkennung hinzu. Erweitere pointermove um Single-Finger-Rotation, pointerup um Velocity-Berechnung, und aktualisiereKameraSteuerung um Inertia-Anwendung mit Dämpfung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
