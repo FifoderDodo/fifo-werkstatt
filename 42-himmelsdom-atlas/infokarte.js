@@ -162,9 +162,9 @@ function baueKapitelTexte(sb) {
   const sterne = new Set();
   (sb.indices || []).forEach(([a, b]) => { sterne.add(a); sterne.add(b); });
   const linien = (sb.indices || []).length;
-  const mythos = sb.geschichte || "Ein Sternbild am Himmelsdom.";
-  const astronomie = `${sb.name} (${sb.latein || "Klassisches Sternbild"}) verbindet ${sterne.size} Leitsterne über ${linien} Himmelslinien. Im Atlas bildet es ein eigenständiges Cluster mit eigener Farbtemperatur.`;
-  const beobachtung = `Folge den ${linien} wachsenden Linien von ${sb.name} im 3D-Raum. Tipp: Nutze den Zeit-Reise-Slider unten rechts, um seine scheinbare Bahn über die Kuppel zu verfolgen.`;
+  const mythos = MYTHOS_VIGNETTEN[sb.name] || sb.geschichte || "Ein uraltes Sternbild, dessen Legenden tief im Fundament des Himmelsdom-Atlas verwoben sind.";
+  const astronomie = `Das System ${sb.name} (${sb.latein || "Siderisches Objekt"}) verknüpft ${sterne.size} Lichtanker durch ${linien} energetische Pfade. Es bildet eine gravitative Einheit innerhalb der galaktischen Sektoren des Atlas.`;
+  const beobachtung = `Beobachte das Glühen der ${linien} Pfade. Die interaktive Sternpfad-Hervorhebung zeigt die organische Struktur, während der Zeit-Regler den Tanz des Bildes um den Himmelsnordpol offenbart.`;
   return [mythos, astronomie, beobachtung];
 }
 
