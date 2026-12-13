@@ -512,3 +512,7 @@
 ## Version 128 – 13.12.2026
 - Meilenstein: Politur: Galaktische Resonanz-Wellen & Vignette veredelt – Harmonischere Schwingung der Resonanzringe, sanftere Kuppelvignette für brillante Randsterne und Inline-Stile in index.html bereinigt.
 - Resonanzring-Dynamik im galaktischen Zentrum geglättet, Randvignette der Himmelskuppel für mehr Sternbrillanz verfeinert und Inline-Stile in index.html bereinigt.
+
+## Version 129 – 13.12.2026
+- Meilenstein: M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
+- `infokarte.js` um ein Mythen-Lexikon und automatisches Sternpfad-Highlighting via `himmel.js` erweitert; `PLAN.md` aktualisiert.
