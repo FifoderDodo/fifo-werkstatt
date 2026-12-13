@@ -484,3 +484,7 @@
 ## Version 121 – 13.12.2026
 - Meilenstein: M116-5: Immersive Audio-Raumakustik – Räumliches Klangfeld (Web Audio Panner) für Sternbild-Fokus, Tour und Umgebung mit Ocklusion durch Nebel-Layer.
 - Neues Modul `audioRaum.js` erstellt mit PannerNode-basierter 3D-Audio-Engine, Nebel-Ocklusion über Lowpass-Filter und Gain-Dämpfung, Integration in main.js und infokarte.js über Store-Events (fokus:wechsel, tour:wechsel, tour:fokus), zentrale AudioContext-Verwaltung und Bereinigung doppelter Audio-Logik. Den Fehler gleich repariert.
+
+## Version 122 – 13.12.2026
+- Meilenstein: M121-1: Render-Loop-Stabilisierung & NaN/Glitches-Schutz – Mathematisch abgesicherte Render-Schleife mit Guard-Clauses gegen NaN-Kamera-Vektoren und framerate-unabhängige Zeit-Deltas.
+- Render-Loop in `main.js` mit mathematischen Guard-Clauses gegen NaN-Vektoren abgesichert, Sterne-Bloom/Halo-Intensität verfeinert und neue Meilensteine für Version 121 in PLAN.md hinterlegt.
