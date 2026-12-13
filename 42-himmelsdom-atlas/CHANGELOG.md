@@ -504,3 +504,7 @@
 ## Version 126 – 13.12.2026
 - Meilenstein: M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
 - M121-4 umgesetzt mit harmonischen Resonanzringen und transparenter Web-Audio-Kopplung im galaktischen Kern; Bloom, Stern-LOD und Kontrastfilter für kristallklare, überstrahlungsfreie Sterne diszipliniert. Den Fehler gleich repariert.
+
+## Version 127 – 13.12.2026
+- Meilenstein: M127-1: Harmonische Resonanzringe & Galaktische Architektur – Feine Resonanz-Wellen mit dynamischer Frequenzmodulation, sphärischer Präzession und harmonischer Audio-Kopplung im Himmelsdom.
+- Resonanzringe der Himmelsarchitektur mit räumlicher Wellenatmung und Farbverschiebung veredelt, berechneKlangPan in die Audiosteuerung eingebunden und Meilensteine für Version 127 in PLAN.md angelegt. Den Fehler gleich repariert.
