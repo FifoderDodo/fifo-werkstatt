@@ -2460,3 +2460,12 @@ Resonanzring-Dynamik im galaktischen Zentrum geglättet, Randvignette der Himmel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 268 (13.12.2026 14:05)
+Vorher verstanden: Mythologische Erzähl-Vignetten und interaktive Sternpfad-Hervorhebung als modulares Subsystem einbinden, bei dem Klicks auf Pfad-Knoten den jeweiligen Stern im 3D-Himmelsdom leuchtend fokussieren; schiefgehen könnte ein Z-Index-Konflikt mit dem Katalog oder asynchrone Sternpositions-Referenzen vor dem Laden des Sternenfelds.
+
+Neues Modul `folkloreVignetten.js` mit reichhaltigen Kultur-Überlieferungen und 3D-Sternpfad-Markierungen erstellt, Styles in `index.html` ergänzt und PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
