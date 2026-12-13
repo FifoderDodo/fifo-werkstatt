@@ -6,7 +6,7 @@ const _state = {
   tour: { aktiv: false, index: 0, liste: [], sternbild: null },
   vergleich: { aktiv: false, liste: [] },
   ruhe: { aktiv: false },
-  zeit: { datum: null, speed: 1, laeuft: true }
+  zeit: { datum: Date.now(), speed: 1, laeuft: true, ephemeridenOffset: 0 }
 };
 
 const _listeners = new Map();
