@@ -155,6 +155,7 @@ M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Tempora
 
 ## Meilensteine Version 127 (nächste Hauptversion)
 - [x] M127-1: Harmonische Resonanzringe & Galaktische Architektur – Feine Resonanz-Wellen mit dynamischer Frequenzmodulation, sphärischer Präzession und harmonischer Audio-Kopplung im Himmelsdom.
+- [x] Politur: Galaktische Resonanz-Wellen & Vignette veredelt – Harmonischere Schwingung der Resonanzringe, sanftere Kuppelvignette für brillante Randsterne und Inline-Stile in index.html bereinigt.
 - [ ] M127-2: Mythologische Erzähl-Vignetten & Sternen-Folklore – Vertiefte Überlieferungen im Info-Overlay mit interaktiver Sternpfad-Hervorhebung.
 - [ ] M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
 - [ ] M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
