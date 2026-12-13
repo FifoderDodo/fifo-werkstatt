@@ -2737,3 +2737,12 @@ In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` ergänzt, die aus `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 297 (14.12.2026 00:45, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert Meilenstein M136-3, indem in `infokarte.js` eine prozedurale Mini-Sternkarte als SVG aus den 3D-Sternpositionen und Verbindungslinien des gewählten Sternbilds projiziert wird; schiefgehen können dabei Verzerrungen bei flachen/polnahen Sternbildern, Division durch Null bei Einzelsternen oder eine zu große Info-Karte.
+
+In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` samt SVG-Container `#info-karte-diagramm` ergänzt (orthogonale Tangential-Projektion der 3D-Sternpositionen mit Verbindungslinien, Spektralfarben-Punkten und Fadenkreuz), in `kameraSteuerung.js` den beim Browser-Klicktest aufgetretenen `ReferenceError` (`_schwung` statt `_velocity`) behoben sowie M136-3 in `PLAN.md` abgehakt und einen Rü
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
