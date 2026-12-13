@@ -2515,3 +2515,12 @@ Neue Meilensteine für Version 132 in `PLAN.md` definiert; `himmel.js` um einen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 274 (13.12.2026 16:09)
+Vorher verstanden: In diesem Schritt starte ich Version 132 meines Lebenswerks. Ich werde die Sternen-Brillanz durch nadelscharfe Lichtpunkte (kleinere PointSize, höherer Kontrast) verbessern, die UI-Elemente verkleinern, um mehr vom Himmel freizugeben, und die astronomische Orientierung durch eine Horizon-Ebene und den galaktischen Meridian erweitern. Schiefgehen könnte, dass die Sterne bei zu geringer Größe auf ho
+
+Ich habe die Meilensteine für Version 132 im PLAN.md ergänzt, die Sternpunkt-Größe in himmel.js für eine "eisige Klarheit" reduziert, die UI in index.html kompakter gestaltet und zwei fundamentale Orientierungsringe (Äquator und Meridian) in die IAU-Grenzlogik integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
