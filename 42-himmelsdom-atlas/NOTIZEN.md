@@ -2469,3 +2469,13 @@ Neues Modul `folkloreVignetten.js` mit reichhaltigen Kultur-Überlieferungen und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 269 (13.12.2026 14:15)
+Vorher verstanden: Mythologische Erzähl-Vignetten und interaktive Sternpfad-Markierungen direkt ins UI einbetten, damit Besucher tiefe Kultur-Überlieferungen und Leitstern-Pfade erleben können; dabei darf die Datei index.html nicht über 300 Zeilen anwachsen.
+
+Folklore-Vignetten-Overlay mit authentischen Überlieferungen (Ägyptisch, Mesopotamisch, Ostasiatisch u. a.) und interaktiver Sternpfad-Navigation in index.html ergänzt und PLAN.md aktualisiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die grafische Darstellung der Sterne ist sehr spärlich und wirkt eher wie ein technisch-abstraktes Gitter als wie ein immersiver Nachthimmel. Die Menüelemente sind zwar funktional platziert, aber die Ästhetik des Gesamthintergrunds ist wenig einladend. Es gibt keine direkten technischen Überlappungs Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.35 } = {});\n').)
+```
