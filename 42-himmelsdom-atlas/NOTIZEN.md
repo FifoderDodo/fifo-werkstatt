@@ -2406,3 +2406,12 @@ Politur-Meilenstein in PLAN.md vor M121-2 ergänzt und als erledigt markiert. In
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 262 (13.12.2026 12:35)
+Vorher verstanden: Auslagerung der verstreuten Kamera-, Retikel-, Gesten- und Klick-Interaktionen aus main.js in ein dediziertes kameraSteuerung-Modul bei maximal 12 Projektdateien; schiefgehen könnte ein ReferenceError beim Zugriff auf steuerZiel oder unvollständige Raycaster-Objektreferenzen.
+
+Dediziertes Kamera-Subsystem kameraSteuerung.js erstellt (inklusive Tour, Retikel, Touch-Gesten und Audio), main.js massiv verschlankt und den weißen Rand im Viewport eliminiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
