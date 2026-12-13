@@ -537,3 +537,7 @@
 ## Version 134 – 13.12.2026
 - Meilenstein: M133: Stellar-Chronometer – Ephemeriden-basierte Zeitreise-Logik für historisch korrekte Himmelsansichten.
 - Habe die Zeit-Logik im Store zentralisiert und die Rotation in `main.js` von einer einfachen Zeit-Variablen auf einen akkumulierten `zeit.offset`-Wert umgestellt. FRAGE: Wie lässt sich die astronomische Präzession (langsame Verschiebung der Erdachse über Jahrtausende) ohne Shader-Overhead effizient in den Rotations-Matrizen abbilden?
+
+## Version 135 – 13.12.2026
+- Meilenstein: M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
+- Füge _velocity (Vector2) für Inertia, _letzterZeiger für Single-Finger-Drag, _letzterTapZeit für Double-Tap-Erkennung hinzu. Erweitere pointermove um Single-Finger-Rotation, pointerup um Velocity-Berechnung, und aktualisiereKameraSteuerung um Inertia-Anwendung mit Dämpfung.
