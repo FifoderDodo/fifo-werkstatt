@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternschnuppen über der Eiche
 2026-12-13
 
-![Sternschnuppen über der Eiche](20261213-133944.svg)
+![Sternschnuppen über der Eiche](20261213-134430.svg)
 
 ### Sternenfrost-Dodo
 2026-12-13
