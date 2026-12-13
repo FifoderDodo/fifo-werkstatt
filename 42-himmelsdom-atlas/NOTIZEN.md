@@ -2593,3 +2593,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 282 (13.12.2026 19:07)
+Vorher verstanden: Dieser Schritt implementiert das „Geminiden-Prisma“, ein neues Sternbild aus 7 Sternen, und bereitet das Grundgerüst für den „Stellar-Chronometer“ in der `katalogDaten.js` vor, um die historische Zeitreise-Logik später sauber anzubinden. Dabei ist Vorsicht geboten, dass die neuen Indices nicht mit bestehenden Sternen kollidieren.
+
+Das Sternbild „Geminiden-Prisma“ wurde hinzugefügt; dazu wurde die Datenstruktur in `katalogDaten.js` erweitert und die `STERNBILDER`-Liste ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
