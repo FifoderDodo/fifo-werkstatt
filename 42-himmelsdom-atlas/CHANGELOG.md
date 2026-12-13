@@ -500,3 +500,7 @@
 ## Version 125 – 13.12.2026
 - Meilenstein: M121-3: Persistente State-Hydrierung & Store-Synchronisation – Automatische Wiederherstellung von Einstellungen, Tour-Status und Audio-Optionen beim Anwendungsstart.
 - Zentrale Hydrierungs- und Persistenzlogik in `stateMachine.js` integriert, in `main.js` beim Start aufgerufen und ungenutzte Exporte bereinigt. Den Fehler gleich repariert.
+
+## Version 126 – 13.12.2026
+- Meilenstein: M121-4: Galaktische Kern-Dynamik & Pulsations-Effekte – Harmonische Lichtpulsation des galaktischen Zentrums gekoppelt an Web-Audio-Frequenzen.
+- M121-4 umgesetzt mit harmonischen Resonanzringen und transparenter Web-Audio-Kopplung im galaktischen Kern; Bloom, Stern-LOD und Kontrastfilter für kristallklare, überstrahlungsfreie Sterne diszipliniert. Den Fehler gleich repariert.
