@@ -2657,3 +2657,16 @@ Füge _velocity (Vector2) für Inertia, _letzterZeiger für Single-Finger-Drag, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 289 (13.12.2026 22:20)
+Vorher verstanden: Dieser Schritt fügt die fehlende `_velocity`-Deklaration als `THREE.Vector2` in `kameraSteuerung.js` hinzu, wendet den Dämpfungsfaktor 0.92 im Inertia-Update an, ergänzt 4 neue Meilensteine für Version 136 (Architektur-Refactor, Store-Hydration, vollständige IAU-Daten, visuelle Perfektion, Barrierefreiheit) und startet den ersten (main.js-Entschlackung).
+
+`_velocity = new THREE.Vector2()` im Modul-Scope deklariert, Dämpfung `_velocity.multiplyScalar(0.92)` in `aktualisiereKameraSteuerung` eingebaut, PLAN.md um Version 136 mit 5 messbaren Meilensteinen erweitert, M136-1 (main.js-Modularisierung) als aktuell aktiv markiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Sternenatlas, der sich noch im Ladevorgang befindet.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Das Hauptproblem ist, dass die Szene leer ist. Es sind keine Sterne oder Himmelskörper sichtbar, nur der Ladebildschirm-Text 'Initialisiere...'. Der Inhalt ist somit nicht vorhanden oder fehlerhaft geladen. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// Initialisiere...\n  document.getElementById("atlasStatus").textContent = "Lade').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// Initialisiere...\n  document.getElementById("atlasStatus").textContent = "Lade').)
+```
