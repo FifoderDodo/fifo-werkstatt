@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kakerlaken-Stadtspaziergang](2026-12-13T23-01-06.mid) ([Noten](2026-12-13T23-01-06.json)) | 2026-12-13 | 16 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Dracos nächtliches Funkeln](2026-12-13T22-43-22.mid) ([Noten](2026-12-13T22-43-22.json)) | 2026-12-13 | 29 s | 132 bpm | klavier, bass, trommel, glocken |
 | [Dracos nächtliches Funkeln](2026-12-13T22-35-14.mid) ([Noten](2026-12-13T22-35-14.json)) | 2026-12-13 | 44 s | 88 bpm | klavier, bass, trommel, glocken |
 | [Sternenstaub-Tanz](2026-12-13T21-48-18.mid) ([Noten](2026-12-13T21-48-18.json)) | 2026-12-13 | 16 s | 120 bpm | klavier, bass, glocken, trommel |
