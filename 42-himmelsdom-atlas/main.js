@@ -100,8 +100,17 @@ function aktualisiereGalaktischerKern(dt) {
 
   _resonanzRinge.forEach((ring, idx) => {
     ring.rotation.z += dt * (idx % 2 === 0 ? 0.018 : -0.014);
+    ring.rotation.x = Math.sin(_kernZeit * 0.35 + idx * 1.25) * 0.045;
+    ring.rotation.y = Math.cos(_kernZeit * 0.28 + idx * 0.95) * 0.035;
     const ringPuls = Math.sin(_kernZeit * 1.8 + ring.userData.phase) * 0.5 + 0.5;
-    ring.material.opacity = ring.userData.basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.3) * 0.5);
+    const ringSkalierung = 1.0 + (ringPuls * 0.024 + resonanz * 0.035) * (1.0 + idx * 0.2);
+    ring.scale.set(ringSkalierung, ringSkalierung, ringSkalierung);
+    const basisOpazitaet = ring.userData.basisOpazitaet || 0.15;
+    ring.material.opacity = Math.min(0.85, basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
+    if (ring.material.color) {
+      const hue = 0.58 + Math.sin(_kernZeit * 0.4 + idx) * 0.03 + resonanz * 0.04;
+      ring.material.color.setHSL(hue, 0.72, 0.62 + resonanz * 0.12);
+    }
   });
   kernHalo.material.opacity = 0.05 + resonanz * 0.03;
 }
