@@ -254,18 +254,22 @@ export function waehleSternbild(sternbild, istTour = false) {
   spieleSternbildKlang(sternbild, istTour);
 }
 
-export function istSternenReiseAktiv() { return _tourAktiv; }
 export function stoppeSternenReise() {
   _tourAktiv = false;
+  Store.set("tour.aktiv", false, false);
   if (_tourTimer) clearTimeout(_tourTimer);
   _tourTimer = null;
   if (_reiseBtn) _reiseBtn.textContent = "✦ Sternen-Reise starten";
+  Store.emit(Events.TOUR_STOPP, {});
 }
+
 export function starteSternenReise() {
   if (!_tourSternbilder.length) return;
   _tourAktiv = true;
   _tourIdx = 0;
+  Store.set("tour.aktiv", true, false);
   if (_reiseBtn) _reiseBtn.textContent = "◼ Reise beenden";
+  Store.emit(Events.TOUR_START, { index: 0 });
   schreiteTourVor();
 }
 
