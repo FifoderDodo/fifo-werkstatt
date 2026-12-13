@@ -43,8 +43,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.72, leuchtStaerke: 1.15 });
-justiereClusterHalo({ weichheit: 0.38, kernKontrast: 1.65 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 1.25 });
+justiereClusterHalo({ weichheit: 0.42, kernKontrast: 1.55 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
@@ -114,8 +114,8 @@ function aktualisiereGalaktischerKern(dt) {
     const basisOpazitaet = ring.userData.basisOpazitaet || 0.15;
     ring.material.opacity = Math.min(0.85, basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
     if (ring.material.color) {
-      const hue = 0.58 + Math.sin(_kernZeit * 0.4 + idx) * 0.03 + resonanz * 0.04;
-      ring.material.color.setHSL(hue, 0.72, 0.62 + resonanz * 0.12);
+      const hue = 0.58 + Math.sin(_kernZeit * 0.38 + idx * 0.75) * 0.05 + resonanz * 0.06;
+      ring.material.color.setHSL(hue, 0.68, 0.58 + resonanz * 0.15);
     }
   });
   kernHalo.material.opacity = 0.05 + resonanz * 0.03;
@@ -264,6 +264,10 @@ los(() => {
   rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
   if (_ekliptikGruppe) rotiereHimmel(_ekliptikGruppe, himmelWinkel);
+
+  // M131: Atmosphärischer Flow für Sternbilder
+  const _haloPuls = Math.sin(jetzt * 0.58) * 0.04;
+  justiereClusterHalo({ weichheit: 0.42 + _haloPuls, kernKontrast: 1.55 - _haloPuls * 1.75 });
 
   aktualisiereKameraSteuerung(dt);
   aktualisiereLinienWachstum(dt);
