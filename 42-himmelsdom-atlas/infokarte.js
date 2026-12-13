@@ -123,6 +123,7 @@ function stoppeTiefenAmbiente() {
 }
 
 function spieleKlanghinweis(sternbild, kapitelIdx) {
+  const panWert = berechneKlangPan(sternbild);
   if (!_audioAktiv) return;
   try {
     const ctx = sicherAudioCtx();
