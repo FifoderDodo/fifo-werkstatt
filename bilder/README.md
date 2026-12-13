@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Kakerlaken-Orion I
 2026-12-13
 
-![Kakerlaken-Orion I](20261213-144301.svg)
+![Kakerlaken-Orion I](20261213-144833.svg)
 
 ### Sternschnuppen über der Eiche
 2026-12-13
