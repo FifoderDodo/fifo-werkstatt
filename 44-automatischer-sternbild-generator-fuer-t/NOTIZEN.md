@@ -134,3 +134,12 @@ Vorher verstanden: In diesem finalen Schritt 15 prüfen wir den Projektstand: Da
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 16 (13.12.2026 10:21)
+Vorher verstanden: Alle 11 Punkte des Bauplans sind vollkommen erfüllt und die interaktive 3D-Sternbild-Szene läuft reibungslos. Wir schließen das Projekt im finalen Schritt ab und halten den Code sauber und schlank. Dabei ist darauf zu achten, keine funktionierenden Komponenten zu beschädigen.
+
+Das Projekt ist vollständig abgeschlossen. Alle geplanten Features sind umgesetzt und der Code ist aufgeräumt. Es ist fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
