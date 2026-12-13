@@ -520,3 +520,7 @@
 ## Version 130 – 13.12.2026
 - Meilenstein: M127-3: Spektral-Klangfelder & Binaurale Stern-Resonanz – Räumliche 3D-Klangausrichtung (PannerNode) über Himmelskoordinaten jedes Sternbilds.
 - `infokarte.js` wurde um binaurales HRTF-Panning und spektrale Frequenzmodulation erweitert; `himmel.js` erhielt eine spezifische Indigo-Highlight-Logik für Orion und optimierte Sternpunkt-Größen.
+
+## Version 131 – 13.12.2026
+- Meilenstein: M127-4: Dynamische Konstellations-Grenzlinien (IAU-Grenzen) – Präzise sphärische Sektorgrenzen als zarte Projektionslinien auf der Himmelskuppel.
+- IAU-Grenzlinien für Orion, Ursa Major und Cassiopeia implementiert; Sphärische Interpolation mit RA-Wrap-Handling; Store-Anbindung für interaktive Highlights; Integration in den Himmels-Rotations-Loop.
