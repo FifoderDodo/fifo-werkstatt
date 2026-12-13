@@ -2339,3 +2339,12 @@ Sternbild-Ruhelinien in `katalogDaten.js` (0.22–0.36) gegen präsentere Ankers
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 255 (13.12.2026 01:03, von Fifos KI)
+Vorher verstanden: Ich setze Meilenstein M116-4 in `himmel.js` um, indem ich eine geneigte galaktische Ebene mit zentraler Kern-Dichtezone, farblich moduliertem Milchstraßen-Bogen, dynamischer Helligkeitsverteilung und Parallax-Tiefe einbaue und toten Code in `katalogDaten.js` entferne; schiefgehen kann dabei ein additives Überstrahlen des Nebel-Kerns, weshalb die Opazität im Browser-Test feinjustiert wird.
+
+In `himmel.js` den Galaktischen Kern und einen diagonalen Milchstraßen-Bogen mit farblich moduliertem Staubband-Verlauf (Bernstein-Silber im Kern über Violett zu Indigo/Cyan), dynamischer Helligkeitsverteilung, Parallax-Tiefe (Rotation und Positionsversatz pro Schicht) sowie schlankem Shader ohne überflüssige Uniforms umgesetzt; ungenutzte Funktionen (`aktualisiereSternbildGeometrie`, `speichereCu
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
