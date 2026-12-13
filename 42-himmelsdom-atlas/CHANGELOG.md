@@ -488,3 +488,7 @@
 ## Version 122 – 13.12.2026
 - Meilenstein: M121-1: Render-Loop-Stabilisierung & NaN/Glitches-Schutz – Mathematisch abgesicherte Render-Schleife mit Guard-Clauses gegen NaN-Kamera-Vektoren und framerate-unabhängige Zeit-Deltas.
 - Render-Loop in `main.js` mit mathematischen Guard-Clauses gegen NaN-Vektoren abgesichert, Sterne-Bloom/Halo-Intensität verfeinert und neue Meilensteine für Version 121 in PLAN.md hinterlegt.
+
+## Version 123 – 13.12.2026
+- Meilenstein: Politur: Sternbild-Linienkontrast & Retikel-Schärfung – Präzisere Linien-Opazitäten für knackige Sternbild-Silhouetten im 3D-Raum und visuelle Glättung des Fokus-Zielrings.
+- Politur-Meilenstein in PLAN.md vor M121-2 ergänzt und als erledigt markiert. In main.js wurden die Linien-Opazitäten für aktive/inaktive Sternbilder und die Retikel-Pulsation visuell nachjustiert.
