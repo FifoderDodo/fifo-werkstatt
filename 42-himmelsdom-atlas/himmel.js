@@ -11,16 +11,26 @@ export function highlightSternbilderIn3D(sternbilder) {
   const col = _sternMeshRef.geometry.attributes.color;
   if (_originalFarben) col.array.set(_originalFarben);
   const set = new Set();
-  for (const sb of sternbilder) if (sb.indices) for (const [a, b] of sb.indices) { set.add(a); set.add(b); }
-  _highlightIndices = set; _highlightZeit = 0;
+  let istOrion = false;
+  for (const sb of sternbilder) {
+    if (sb.name?.includes("Orion")) istOrion = true;
+    if (sb.indices) for (const [a, b] of sb.indices) { set.add(a); set.add(b); }
+  }
+  _highlightIndices = { set, istOrion }; _highlightZeit = 0;
 }
 
 export function aktualisiereHimmelHighlight(dt = 0.016) {
   if (!_highlightIndices || !_sternMeshRef) return;
+  const { set, istOrion } = _highlightIndices;
   _highlightZeit += dt * 3.0;
   const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2), col = _sternMeshRef.geometry.attributes.color;
-  for (const idx of _highlightIndices) {
-    const b = idx * 3; col.array[b] = 1.0; col.array[b + 1] = 0.8 * pulse + 0.2; col.array[b + 2] = 0.0;
+  for (const idx of set) {
+    const b = idx * 3;
+    if (istOrion) { // Kakerlaken-Orion: Kräftiges Indigo
+      col.array[b] = 0.15; col.array[b + 1] = 0.18 * pulse + 0.1; col.array[b + 2] = 0.95;
+    } else {
+      col.array[b] = 1.0; col.array[b + 1] = 0.8 * pulse + 0.2; col.array[b + 2] = 0.0;
+    }
   }
   col.needsUpdate = true;
 }
@@ -60,11 +70,12 @@ export function erzeugeSternenfeld(szene, anzahl) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
-  const mat = new THREE.PointsMaterial({ size: 6.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  const mat = new THREE.PointsMaterial({ size: 7.2, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p); return p;
 }
 
 export function gibSternPositionen() { return _sternPositionen; }
+export function gibSpektralDaten() { return _sternMeshRef?.geometry?.attributes?.aSpektral?.array || null; }
 export function rotiereHimmel(objekt, rotation) { if (objekt) objekt.rotation.y = rotation; }
 
 let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0;
