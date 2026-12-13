@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Tanz](2026-12-13T21-48-18.mid) ([Noten](2026-12-13T21-48-18.json)) | 2026-12-13 | 16 s | 120 bpm | klavier, bass, glocken, trommel |
 | [Geminiden-Glitzerstaub](2026-12-13T21-07-49.mid) ([Noten](2026-12-13T21-07-49.json)) | 2026-12-13 | 34 s | 114 bpm | klavier, glocken, trommel |
 | [Geminiden-Glitzerstaub](2026-12-13T21-00-49.mid) ([Noten](2026-12-13T21-00-49.json)) | 2026-12-13 | 36 s | 108 bpm | glocken, harfe, marimba, cello, synth_flaeche, trommel |
 | [Polaris-Eisglanz](2026-12-13T17-26-56.mid) ([Noten](2026-12-13T17-26-56.json)) | 2026-12-13 | 31 s | 124 bpm | klavier, bass, synth_lead, trommel |
