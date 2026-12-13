@@ -256,6 +256,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   gruppe.name = "SternbildLinien";
 
   sternbilder.forEach((sb, idx) => {
+    // "Der himmlische Nusssammler" (Seite 15 im Sternenbuch) - Spezialbehandlung
+    if (sb.name === "Der Himmlische Nusssammler") {
+      sb.latein = "Nucifragus Coelestis";
+      sb.farbe = 0xcfbc8a; // Nussgold
+    }
+
     if (!positionen) return;
     let verbindungen = ladeCustomLinien(sb.name) || sb.indices;
     if ((!verbindungen || verbindungen.length === 0) && sb.sternIndices) {
