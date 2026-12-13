@@ -2330,3 +2330,12 @@ In `atmosphaere.js` und `main.js` bewegungsabhängige LOD-Skalierung (Mindestgr�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 254 (13.12.2026 00:53, von Fifos KI)
+Vorher verstanden: Dieser Politur-Schritt stimmt Sternbild-Linien und Ankersterne visuell feiner ab, ordnet das Katalog- und Hinweis-HUD kompakter im Fenster an und entfernt toten sowie doppelten Code samt einem Z-Interpolationsfehler beim Linienwachstum. Dabei darf die Schärfe der Sternpunkte nicht verloren gehen und die Atlas-Kopfzeile muss auf eine Zeile passen, ohne Elemente abzuschneiden.
+
+Sternbild-Ruhelinien in `katalogDaten.js` (0.22–0.36) gegen präsentere Ankersterne (bis 6.8 px, `uKernExponent` 24.0 angebunden in `atmosphaere.js`) ausbalanciert, den Z-Wachstums-Bug in `aktualisiereLinienWachstum` behoben und die Atlas-Kopfzeile (`264px` einzeilig) sowie die untere Hinweis-Box kompakter gestaltet; toten Code (`setzeSternbilderDaten`, redundantes Geometrie-Rebuild beim Start, dop
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
