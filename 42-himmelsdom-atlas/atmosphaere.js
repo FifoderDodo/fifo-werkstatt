@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 24.0 },
+  uBloomSchwelle: { value: 0.48 },
+  uKernExponent: { value: 85.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 300.0 },
   uLodMinOpazitaet: { value: 0.55 },
@@ -281,7 +281,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.3 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.48, leuchtStaerke = 1.45 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
@@ -316,7 +316,7 @@ export function aktiviereSpektralFarben(aktiv = true) {
 export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 24.0;
+  if (_funkelUniforms.uKernExponent) _funkelUniforms.uKernExponent.value = 85.0;
 }
 
 /**
