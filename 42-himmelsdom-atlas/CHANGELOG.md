@@ -541,3 +541,7 @@
 ## Version 135 – 13.12.2026
 - Meilenstein: M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
 - Füge _velocity (Vector2) für Inertia, _letzterZeiger für Single-Finger-Drag, _letzterTapZeit für Double-Tap-Erkennung hinzu. Erweitere pointermove um Single-Finger-Rotation, pointerup um Velocity-Berechnung, und aktualisiereKameraSteuerung um Inertia-Anwendung mit Dämpfung.
+
+## Version 136 – 13.12.2026
+- Meilenstein: M135-1: Stern-Sichtbarkeit & Lesbarkeit – PointSize/LOD/Bloom für klar erkennbare Sternpunkte bei nadelscharfer Darstellung nachjustiert (Exponent 180, Bloom 0.40, Halo 0.55, MinOpazität 0.58).
+- In atmosphaere.js die LOD- und Bloom-Parameter für Sternpunkte angehoben (PointSize 2.8–7.5, Kern-Exponent 180, Bloom 0.40, Halo-Weichheit 0.55) damit Sterne klarer lesbar bleiben ohne zu klumpen.
