@@ -2488,3 +2488,12 @@ Vorher verstanden: Dieser Schritt reichert die Info-Karten mit tiefgreifender Fo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 271 (13.12.2026 15:07)
+Vorher verstanden: Der Fokus liegt auf der binauralen 3D-Klangausrichtung (M127-3) und der visuellen Ausarbeitung des "Kakerlaken-Orion" in kräftigem Indigoblau. Dabei müssen die Audio-Parameter um HRTF-Panning erweitert und die Sternpunkt-Brillanz für eine bessere Bildnote (8/10) leicht angehoben werden.
+
+`infokarte.js` wurde um binaurales HRTF-Panning und spektrale Frequenzmodulation erweitert; `himmel.js` erhielt eine spezifische Indigo-Highlight-Logik für Orion und optimierte Sternpunkt-Größen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
