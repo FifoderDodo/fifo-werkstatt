@@ -9,6 +9,7 @@ let _richtungsLabels = [];
 let _letzterAzimutGrad = 0;
 let _ringeGruppe = null;
 let _meridianGruppe = null;
+let _lokaleGruppe = null;
 let _ringeSichtbar = true;
 
 /**
@@ -199,6 +200,7 @@ export function initialisiereHimmelsKompass() {
     _ringeSichtbar = !_ringeSichtbar;
     if (_ringeGruppe) _ringeGruppe.visible = _ringeSichtbar;
     if (_meridianGruppe) _meridianGruppe.visible = _ringeSichtbar;
+    if (_lokaleGruppe) _lokaleGruppe.visible = _ringeSichtbar;
     schalter.textContent = _ringeSichtbar ? "Gradnetz: An" : "Gradnetz: Aus";
     schalter.style.color = _ringeSichtbar ? "#9ec4ff" : "#6f82a3";
   });
@@ -279,7 +281,42 @@ export function erzeugeHimmelsRinge(szene) {
   _meridianGruppe.visible = _ringeSichtbar;
   szene.add(_ringeGruppe);
   szene.add(_meridianGruppe);
+  erzeugeLokalOrientierung(szene);
   return _ringeGruppe;
+}
+
+/**
+ * M132: Erzeugt lokale Horizon-Ebene und den galaktischen Meridian-Bogen.
+ */
+function erzeugeLokalOrientierung(szene) {
+  _lokaleGruppe = new THREE.Group();
+  _lokaleGruppe.name = "LokalOrientierung";
+
+  const kreisPunkte = (radius, segmente = 128) => {
+    const pts = [];
+    for (let i = 0; i <= segmente; i++) {
+      const w = (i / segmente) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
+    }
+    return pts;
+  };
+
+  // 1. Horizon-Ebene (lokal, tiefes Blaugrün)
+  const horizonGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(56.5));
+  const horizonMat = new THREE.LineBasicMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.22, depthWrite: false });
+  const horizon = new THREE.Line(horizonGeo, horizonMat);
+  horizon.position.y = -2.0; // Leicht unter Augenhöhe für 3D-Effekt
+  _lokaleGruppe.add(horizon);
+
+  // 2. Galaktischer Meridian (Ring-Projektion, geneigt, warmes Goldweiß)
+  const galMeridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(59.5));
+  const galMeridianMat = new THREE.LineBasicMaterial({ color: 0xffe4b5, transparent: true, opacity: 0.08, depthWrite: false });
+  const galMeridian = new THREE.Line(galMeridianGeo, galMeridianMat);
+  galMeridian.rotation.set(0.52, 0.25, -0.38); // Galaktische Neigung (nach himmel.js)
+  _lokaleGruppe.add(galMeridian);
+
+  _lokaleGruppe.visible = _ringeSichtbar;
+  szene.add(_lokaleGruppe);
 }
 
 /**
