@@ -165,6 +165,7 @@ M127-4 komplettiert: IAU-Konstellationsgrenzen als sphärische Segmente mit RA-W
 
 ## Meilensteine Version 135 (nächste Hauptversion)
 - [x] M131: Sphärische Sektor-Resonanz & Galaktische Dichteverteilung – Verfeinerung der Cluster-Shader durch zeitabhängige Pulsation der Halo-Parameter für organische Lichtflüsse.
+- [ ] Politur: Stern-Brillanz & Code-Hygiene – Shader-Parameter für nadelscharfe Punkte kalibriert (Kern-Exponent 220), toten Code entfernt und HUD-Animationen geglättet.
 - [ ] M132: Galaktischer Meridian & Horizon-Ebene – Projektion lokaler Orientierungshilfen zur astronomischen Verortung im Himmelsraum.
 - [ ] M133: Stellar-Chronometer – Ephemeriden-basierte Zeitreise-Logik für historisch korrekte Himmelsansichten.
 - [ ] M134: Multimodale Gesten-Steuerung – Optimierung der Touch-Interaktion durch Inertial-Scroll und Fokus-Gesten.
