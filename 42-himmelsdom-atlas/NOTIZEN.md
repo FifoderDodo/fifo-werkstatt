@@ -2701,3 +2701,12 @@ Implementierung der statischen Puffer-Zuweisung in `katalogDaten.js` und Integra
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 293 (13.12.2026 23:36)
+Vorher verstanden: Ich füge 3-5 neue größere Meilensteine für Version 136+ in PLAN.md ein und beginne mit dem ersten: „Sternbild-Tagebuch – Skizze der Geminiden-Sternschnuppenbahn im Sternenbuch“. Dabei wird im Info-Overlay (Sternenbuch) bei Auswahl der Zwillinge (Gemini) eine grafische Skizze des Geminiden-Radianten und der Bahn eingeblendet.
+
+PLAN.md um Version 136-Meilensteine erweitert; neue Datei `sternbuchSkizze.js` für die Geminiden-Skizze im Info-Overlay erstellt und in `infokarte.js` integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
