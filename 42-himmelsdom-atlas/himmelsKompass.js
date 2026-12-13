@@ -216,20 +216,23 @@ export function initialisiereHimmelsKompass() {
 }
 
 /**
+ * Interne Hilfsfunktion zur Generierung sphärischer Ring-Punkte.
+ */
+function _erzeugeKreisPunkte(radius, segmente = 128) {
+  const pts = [];
+  for (let i = 0; i <= segmente; i++) {
+    const w = (i / segmente) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
+  }
+  return pts;
+}
+
+/**
  * Erzeugt feine 3D-Koordinatenringe (Himmelsäquator, 23,4°-Ekliptik, Meridian)
  * um die Sternenkuppel und gibt die drehbare Himmels-Gruppe zurück.
  */
 export function erzeugeHimmelsRinge(szene) {
   if (!szene) return null;
-
-  const kreisPunkte = (radius, segmente = 128) => {
-    const pts = [];
-    for (let i = 0; i <= segmente; i++) {
-      const w = (i / segmente) * Math.PI * 2;
-      pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
-    }
-    return pts;
-  };
 
   const teilstriche = (radius, anzahl, laenge, farbe, opazitaet) => {
     const pts = [];
@@ -250,7 +253,7 @@ export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe.name = "HimmelsRinge";
 
   // 1. Himmelsäquator (XZ-Ebene, kühles Blau) – dezenter
-  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.0));
+  const aequatorGeo = new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(58.0));
   const aequatorMat = new THREE.LineBasicMaterial({ color: 0x5a8ccc, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
   _ringeGruppe.add(new THREE.Line(aequatorGeo, aequatorMat));
   _ringeGruppe.add(teilstriche(58.0, 24, 1.1, 0x5a8ccc, 0.13));
@@ -258,7 +261,7 @@ export function erzeugeHimmelsRinge(szene) {
   // 2. Ekliptik (23.44° Neigung, warmes Gold) – dezenter
   const ekliptikGruppe = new THREE.Group();
   ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
-  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(58.4));
+  const ekliptikGeo = new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(58.4));
   const ekliptikMat = new THREE.LineBasicMaterial({ color: 0xc4964a, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false });
   ekliptikGruppe.add(new THREE.Line(ekliptikGeo, ekliptikMat));
   ekliptikGruppe.add(teilstriche(58.4, 12, 1.3, 0xc4964a, 0.15));
@@ -270,7 +273,7 @@ export function erzeugeHimmelsRinge(szene) {
   for (let i = 1; i < 6; i++) {
     const r = 58.0 * Math.sin((i * Math.PI) / 6);
     const h = 58.0 * Math.cos((i * Math.PI) / 6);
-    const geo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(r));
+    const geo = new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(r));
     const mat = new THREE.LineBasicMaterial({ color: 0x3d5a8a, transparent: true, opacity: 0.05, depthWrite: false });
     const ring = new THREE.Line(geo, mat);
     ring.position.y = h;
@@ -292,24 +295,15 @@ function erzeugeLokalOrientierung(szene) {
   _lokaleGruppe = new THREE.Group();
   _lokaleGruppe.name = "LokalOrientierung";
 
-  const kreisPunkte = (radius, segmente = 128) => {
-    const pts = [];
-    for (let i = 0; i <= segmente; i++) {
-      const w = (i / segmente) * Math.PI * 2;
-      pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
-    }
-    return pts;
-  };
-
   // 1. Horizon-Ebene (lokal, tiefes Blaugrün)
-  const horizonGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(56.5));
+  const horizonGeo = new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(56.5));
   const horizonMat = new THREE.LineBasicMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.22, depthWrite: false });
   const horizon = new THREE.Line(horizonGeo, horizonMat);
   horizon.position.y = -2.0; // Leicht unter Augenhöhe für 3D-Effekt
   _lokaleGruppe.add(horizon);
 
   // 2. Galaktischer Meridian (Ring-Projektion, geneigt, warmes Goldweiß)
-  const galMeridianGeo = new THREE.BufferGeometry().setFromPoints(kreisPunkte(59.5));
+  const galMeridianGeo = new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(59.5));
   const galMeridianMat = new THREE.LineBasicMaterial({ color: 0xffe4b5, transparent: true, opacity: 0.08, depthWrite: false });
   const galMeridian = new THREE.Line(galMeridianGeo, galMeridianMat);
   galMeridian.rotation.set(0.52, 0.25, -0.38); // Galaktische Neigung (nach himmel.js)
