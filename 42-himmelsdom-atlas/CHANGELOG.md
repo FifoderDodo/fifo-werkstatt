@@ -554,3 +554,7 @@
 ## Version 138 – 14.12.2026
 - Meilenstein: Politur: Sternpunkt-Sichtbarkeit & Shader-Fix (`uKernExponent` nicht mehr per Frame auf 220 überschreiben, Kern-Exponent 34, Bloom-Multiplikator 0.82, PointSize 2.8–8.2) sowie ungenutzte Imports & redundante Frame-Hydrierung in `main.js` bereinigen.
 - Die Überschreibung von `uKernExponent = 220.0` in `justiereClusterHalo` entfernt, sodass die Sternpunkte mit `uKernExponent = 34.0`, `uBloomSchwelle = 0.82`, `minOpazitaet = 0.56` und `gl_PointSize` 2.8–8.2 klar und spektral leuchtend sichtbar sind; zudem ungenutzte Imports und die pro Frame aufgerufene `Store.hydriere()`-Schleife in `main.js` bereinigt und den Politur-Meilenstein in `PLAN.md` abg
+
+## Version 139 – 14.12.2026
+- Meilenstein: M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
+- In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` samt SVG-Container `#info-karte-diagramm` ergänzt (orthogonale Tangential-Projektion der 3D-Sternpositionen mit Verbindungslinien, Spektralfarben-Punkten und Fadenkreuz), in `kameraSteuerung.js` den beim Browser-Klicktest aufgetretenen `ReferenceError` (`_schwung` statt `_velocity`) behoben sowie M136-3 in `PLAN.md` abgehakt und einen Rü
