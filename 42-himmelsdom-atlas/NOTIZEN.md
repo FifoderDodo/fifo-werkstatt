@@ -2683,3 +2683,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 291 (13.12.2026 23:09)
+Vorher verstanden: Die Sterne sind aktuell zu fein/klein geraten (Bildnote 7/10: "sehr feine, teils schwer erkennbare Pixel"). Ich justiere die Shader-Parameter in atmosphaere.js für bessere Stern-Sichtbarkeit bei gleichzeitig scharfer Darstellung – leicht größere PointSize, etwas stärkerer Kern-Kontrast, sanfterer Halo-Übergang.
+
+In atmosphaere.js die LOD- und Bloom-Parameter für Sternpunkte angehoben (PointSize 2.8–7.5, Kern-Exponent 180, Bloom 0.40, Halo-Weichheit 0.55) damit Sterne klarer lesbar bleiben ohne zu klumpen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
