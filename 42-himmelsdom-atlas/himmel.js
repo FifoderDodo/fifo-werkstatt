@@ -102,8 +102,8 @@ export function erzeugeSternenstaub(szene, anzahl = 420) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.ShaderMaterial({
     uniforms: _staubUniforms,
-    vertexShader: `uniform float uTurbulenz; attribute vec3 color; varying vec3 vFarbe; void main() { vFarbe = color; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp((380.0 / max(8.0, -mv.z)) * (1.0 + uTurbulenz * 0.35), 2.8, 10.0); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform float uTurbulenz; uniform float uZeit; varying vec3 vFarbe; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float w = exp(-d * d * 4.5) * (1.0 - d); float glanz = 0.88 + 0.12 * sin(uZeit * 2.4 + vFarbe.b * 9.0); gl_FragColor = vec4(vFarbe * (1.0 + uTurbulenz * 0.3) * glanz, w * (0.45 + 0.35 * min(uTurbulenz, 1.0))); }`,
+    vertexShader: `uniform float uTurbulenz; attribute vec3 color; varying vec3 vFarbe; void main() { vFarbe = color; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp((240.0 / max(8.0, -mv.z)) * (1.0 + uTurbulenz * 0.2), 1.2, 6.0); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTurbulenz; uniform float uZeit; varying vec3 vFarbe; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float w = exp(-d * d * 8.0) * (1.0 - d); float glanz = 0.9 + 0.1 * sin(uZeit * 2.0 + vFarbe.b * 5.0); gl_FragColor = vec4(vFarbe * (1.0 + uTurbulenz * 0.2) * glanz, w * (0.3 + 0.2 * min(uTurbulenz, 1.0))); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
   _staubMesh = new THREE.Points(geo, mat); _staubMesh.frustumCulled = false; szene.add(_staubMesh); return _staubMesh;
