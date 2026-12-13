@@ -178,5 +178,8 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M136-1: Sternenbuch-Skizzen & Zwillinge-Präzision – Exakte Konstellations-Geometrie für Zwillinge (6 Sterne, 5 Linien nach Sternenbuch Seite 22), Info-Karten-Vignetten repariert und Atlas-Kopfzeile vollständig sichtbar gemacht.
 - [x] M136-2: Sternen-Brillanz & HUD-Glas-Integration – Klarer sichtbare, nadelscharfe Sternpunkte (Kern-Exponent 48, PointSize 2.4–7.2) und nahtlose Glas-HUD-Integration des unteren Hinweis-Balkens.
 - [x] Politur: Sternpunkt-Sichtbarkeit & Shader-Fix (`uKernExponent` nicht mehr per Frame auf 220 überschreiben, Kern-Exponent 34, Bloom-Multiplikator 0.82, PointSize 2.8–8.2) sowie ungenutzte Imports & redundante Frame-Hydrierung in `main.js` bereinigen.
-- [ ] M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
+- [x] M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
 - [ ] M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
+
+## Nächstes Mal
+M136-3 komplettiert und dabei einen versteckten `ReferenceError` (`_schwung` statt `_velocity`) in `kameraSteuerung.js` beim Browser-Klicktest entdeckt und behoben; das prozedurale SVG-Sternenbuch-Diagramm projiziert die 3D-Sternpositionen sauber in die Info-Karte. Beim nächsten Meilenstein (M136-4) prüfe ich direkt per Klick auf Sektor-Filter und schmalere Fenstergrößen, damit auch das responsive Verhalten sofort verifiziert ist.
