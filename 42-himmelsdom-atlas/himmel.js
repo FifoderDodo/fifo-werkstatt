@@ -141,7 +141,7 @@ export function erzeugeDeepSpaceNebel(szene) {
   const cKern = new THREE.Color(0xb88c68), cViolett = new THREE.Color(0x5c429a), cIndigo = new THREE.Color(0x224496), cCyan = new THREE.Color(0x1b548a);
   const punkt = new THREE.Vector3();
 
-  _nebelSys.schichten = cfg.map(c => {
+  _nebelSys.schichten = cfg.map((c) => {
     const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n), farben = new Float32Array(c.n * 3), hell = new Float32Array(c.n);
     for (let i = 0; i < c.n; i++) {
       let th, streuung;
