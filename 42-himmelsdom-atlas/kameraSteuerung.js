@@ -30,6 +30,14 @@ let _aktuelleZoomFaktor = 1.0;
 let _zielPanOffset = { x: 0, y: 0 };
 let _aktuellePanOffset = { x: 0, y: 0 };
 
+// Inertia & Single-Finger-Drag
+const _velocity = new THREE.Vector2();
+let _letzterZeiger = null;
+let _letzterZeigerZeit = 0;
+let _letzterTapZeit = 0;
+const DOPPEL_TAP_MAX_MS = 300;
+const TRÄGHEIT_DÄMPFUNG = 0.92;
+
 // Raycaster
 const _raycaster = new THREE.Raycaster();
 _raycaster.params.Points.threshold = 3.5;
@@ -312,12 +320,42 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
     holeAudioContext();
+    const jetzt = performance.now();
+    
+    // Double-Tap Erkennung für Sternbild-Fokus
     if (e.pointerType === "touch" || e.pointerType === "pen") {
-      _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const seitLetzemTap = jetzt - _letzterTapZeit;
+      if (seitLetzemTap <= DOPPEL_TAP_MAX_MS) {
+        // Double-Tap: Raycast für Sternbild-Fokus
+        _klickMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
+        _klickMaus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        _raycaster.setFromCamera(_klickMaus, _kamera);
+        const treffer = _raycaster.intersectObject(_sternMesh);
+        for (const p of treffer) {
+          const sb = _sternZuSternbild.get(p.index);
+          if (sb) {
+            if (_tourAktiv) stoppeSternenReise();
+            Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
+            break;
+          }
+        }
+        _letzterTapZeit = 0; // Verhindere Triple-Tap
+      } else {
+        _letzterTapZeit = jetzt;
+      }
+      
+      _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY, zeit: jetzt });
+      if (_aktivePunkte.size === 1) {
+        // Single-Finger: Start Drag für Rotation
+        _letzterZeiger = { x: e.clientX, y: e.clientY };
+        _letzterZeigerZeit = jetzt;
+        _velocity.set(0, 0);
+      }
       if (_aktivePunkte.size === 2) {
         const p = Array.from(_aktivePunkte.values());
         _startAbstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
         _startMitte = { x: (p[0].x + p[1].x) * 0.5, y: (p[0].y + p[1].y) * 0.5 };
+        _letzterZeiger = null; // Deaktiviere Single-Finger-Drag bei 2 Fingern
       }
     }
     if (e.button === 0) _zeigerStart = { x: e.clientX, y: e.clientY };
@@ -325,8 +363,36 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
 
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (_aktivePunkte.has(e.pointerId)) {
-      _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (_aktivePunkte.size === 2) {
+      const punkt = _aktivePunkte.get(e.pointerId);
+      const jetzt = performance.now();
+      const dt = (jetzt - (punkt.zeit || jetzt)) / 1000;
+      punkt.x = e.clientX;
+      punkt.y = e.clientY;
+      punkt.zeit = jetzt;
+      
+      if (_aktivePunkte.size === 1 && _letzterZeiger) {
+        // Single-Finger-Drag: Kamerarotation mit Velocity-Tracking
+        e.preventDefault();
+        const dx = e.clientX - _letzterZeiger.x;
+        const dy = e.clientY - _letzterZeiger.y;
+        
+        // Velocity für Inertia berechnen (pixel/ms -> normalisiert)
+        _velocity.x = dx / Math.max(1, dt * 1000) * 0.5;
+        _velocity.y = dy / Math.max(1, dt * 1000) * 0.5;
+        
+        // Direkte Rotation anwenden
+        const empfindlichkeit = 0.004;
+        _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - dx * empfindlichkeit;
+        _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - dy * empfindlichkeit));
+        
+        _kamera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), -dx * empfindlichkeit);
+        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(_kamera.quaternion);
+        _kamera.position.applyAxisAngle(right, -dy * empfindlichkeit);
+        _kamera.lookAt(_steuerZiel);
+        
+        _letzterZeiger = { x: e.clientX, y: e.clientY };
+      }
+      else if (_aktivePunkte.size === 2) {
         e.preventDefault();
         const p = Array.from(_aktivePunkte.values());
         const abstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
@@ -339,13 +405,26 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
         _zielPanOffset.x += (mitte.x - _startMitte.x) * 0.08;
         _zielPanOffset.y -= (mitte.y - _startMitte.y) * 0.08;
         _startMitte = mitte;
+        _velocity.set(0, 0); // Velocity zurücksetzen bei Pinch
       }
     }
   }, { passive: false });
 
   const beendeTouch = (e) => {
+    const punkt = _aktivePunkte.get(e.pointerId);
+    if (punkt && _aktivePunkte.size === 1) {
+      // Single-Finger losgelassen: Inertia initialisieren
+      const jetzt = performance.now();
+      const dt = (jetzt - (punkt.zeit || jetzt)) / 1000;
+      if (dt > 0 && dt < 0.1) {
+        // Letzte Bewegung als Velocity übernehmen
+        _velocity.x = (e.clientX - _letzterZeiger?.x || 0) / (dt * 1000) * 0.5;
+        _velocity.y = (e.clientY - _letzterZeiger?.y || 0) / (dt * 1000) * 0.5;
+      }
+    }
     _aktivePunkte.delete(e.pointerId);
     if (_aktivePunkte.size < 2) _startAbstand = 0;
+    if (_aktivePunkte.size !== 1) _letzterZeiger = null;
   };
   renderer.domElement.addEventListener("pointerup", beendeTouch, { passive: false });
   renderer.domElement.addEventListener("pointercancel", beendeTouch, { passive: false });
@@ -394,6 +473,22 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     _steuerZiel.lerpVectors(_kameraAnim.startZiel, _kameraAnim.endeZiel, eased);
     _kamera.position.lerpVectors(_kameraAnim.startKamera, _kameraAnim.endeKamera, eased);
     if (fortschritt >= 1) _kameraAnim = null;
+  }
+
+  // Inertia: Single-Finger-Drag Nachlauf
+  if (_velocity.lengthSq() > 0.0001 && _aktivePunkte.size === 0 && !_kameraAnim) {
+    const empfindlichkeit = 0.004;
+    _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - _velocity.x * empfindlichkeit * dt * 60;
+    _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - _velocity.y * empfindlichkeit * dt * 60));
+    
+    _kamera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), -_velocity.x * empfindlichkeit * dt * 60);
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(_kamera.quaternion);
+    _kamera.position.applyAxisAngle(right, -_velocity.y * empfindlichkeit * dt * 60);
+    _kamera.lookAt(_steuerZiel);
+    
+    // Dämpfung
+    _velocity.multiplyScalar(Math.pow(TRÄGHEIT_DÄMPFUNG, dt * 60));
+    if (_velocity.lengthSq() < 0.0001) _velocity.set(0, 0);
   }
 
   // Gesten (Zoom & Pan)
