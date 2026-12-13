@@ -2670,3 +2670,16 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// Initialisiere...\n  document.getElementById("atlasStatus").textContent = "Lade').)
 ```
+
+## Teil 290 (13.12.2026 22:51)
+Vorher verstanden: Die Szene zeigt nur "Initialisiere..." ohne Sterne – atlasStatus wird nie aktualisiert und die Sterne sind vermutlich zu dunkel/weit weg. Ich repariere die Initialisierungs-Anzeige, justiere Kamera und Stern-Helligkeit für sofort sichtbare Sterne, und füge in PLAN.md 4 neue Abschluss-Meilensteine für Version 136+ ein, starte M135 (Final Polish).
+
+atlasStatus wird nach Katalog-Init auf "1800 Sterne • 54 Sternbilder" gesetzt, Kamera leicht zurückgezogen (130), Bloom-Schwelle gesenkt (0.55) und Stern-LOD-Min-Opazität erhöht (0.55) für klare Sichtbarkeit. PLAN.md um M135–M138 erweitert, M135 als aktiver Meilenstein markiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token '==='
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
