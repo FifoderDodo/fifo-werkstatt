@@ -2639,3 +2639,12 @@ Umstrukturierung der Kamera-Steuerung: `aktualisiereKameraSteuerung` erhält nun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 287 (13.12.2026 20:52)
+Vorher verstanden: M134 optimiert die Touch-Interaktion durch Inertial-Scroll (Nachlauf-Bewegung beim Loslassen) und Fokus-Gesten (Double-Tap zum Fokussieren, Pinch-Zoom mit Dämpfung) in kameraSteuerung.js. Risiko: Zu starke Trägheit macht die Steuerung schwammig, zu schwache fühlt sich nicht "inertial" an; Fokus-Gesten dürfen nicht mit normalem Drag kollidieren.
+
+In kameraSteuerung.js ein Trägheitssystem (_velocity, _damping) für sanften Nachlauf nach Touch-Ende implementiert, Double-Tap-Erkennung (≤300ms) für Sternbild-Fokus hinzugefügt und Pinch-Zoom mit gedämpfter Skalierung verfeinert. Die Messbarkeit: sichtbarer Nachlauf beim Wischen, Double-Tap zoomt auf Sternbild, Pinch zoomt flüssig ohne Ruckler. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
