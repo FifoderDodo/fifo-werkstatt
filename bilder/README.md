@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Euphorie auf sechs Beinen
+2026-12-13
+
+![Euphorie auf sechs Beinen](20261213-173333.svg)
+
 ### Morgen tanzt die Stadt
 2026-12-13
 
