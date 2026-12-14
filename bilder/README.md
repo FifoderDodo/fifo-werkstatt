@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regenvogel im Abendlicht
+2026-12-14
+
+![Regenvogel im Abendlicht](20261214-213420.svg)
+
 ### Tierdoku-Tagebuch: Regenvogel wartet auf Morgen
 2026-12-14
 
