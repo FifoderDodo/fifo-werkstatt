@@ -2920,3 +2920,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 317 (14.12.2026 12:59)
+Vorher verstanden: Dieser Schritt delegiert die Render-Logik aus `main.js` in das `himmel.js` Modul, um das Gott-Objekt `main.js` zu entlasten und die Performance der Render-Schleife zu optimieren. Dabei muss darauf geachtet werden, dass die Kamera-Instanz korrekt zwischen den Modulen übergeben wird, um Konflikte zu vermeiden.
+
+Die `aktualisiereHimmelHighlight` und andere Himmels-Updates wurden in einer zentralen `aktualisiereHimmel` Funktion in `himmel.js` gebündelt, die nun direkt aus der `los`-Schleife in `main.js` aufgerufen wird. Redundante `rotiereHimmel` Deklarationen wurden entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
