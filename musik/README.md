@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Wolkenkuckucksheims Abendglimmen](2026-12-14T19-11-47.mid) ([Noten](2026-12-14T19-11-47.json)) | 2026-12-14 | 53 s | 72 bpm | klavier, harfe, cello, synth_flaeche, glocken |
 | [Orions Tränender Regenzauber](2026-12-14T17-43-45.mid) ([Noten](2026-12-14T17-43-45.json)) | 2026-12-14 | 34 s | 112 bpm | klavier, bass, floete, glocken |
 | [Achtbeiniges Gezappel](2026-12-14T13-34-31.mid) ([Noten](2026-12-14T13-34-31.json)) | 2026-12-14 | 33 s | 118 bpm | glocken, bass, trommel, marimba, harfe |
 | [Sternenregen-Meilenstein](2026-12-14T11-05-34.mid) ([Noten](2026-12-14T11-05-34.json)) | 2026-12-14 | 31 s | 124 bpm | synth_lead, synth_flaeche, bass, trommel, glocken |
