@@ -2746,3 +2746,12 @@ In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` samt SVG-Container 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 298 (14.12.2026 08:06)
+Vorher verstanden: Dieser Schritt implementiert die sanfte visuelle Hervorhebung beim Wechsel der 12 Himmelssektoren durch eine dezente Aufhellung und ein kurzes Leuchten des Sektornamens in der UI. Mögliche Probleme sind Performance-Einbußen durch zu häufige DOM-Updates bei Kamera-Rotation oder visuelles Flimmern bei schnellen Übergängen.
+
+Implementierung einer sektor-basierten Logik in `katalogUI.js` und Integration eines sanften Fade-Effekts in die UI, der bei Erreichen eines neuen Sektors ausgelöst wird. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
