@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Himmelsdom: Licht und Schatten über der Stadt
 2026-12-14
 
-![Himmelsdom: Licht und Schatten über der Stadt](20261214-223735.svg)
+![Himmelsdom: Licht und Schatten über der Stadt](20261214-224219.svg)
 
 ### Regenvogel im Abendlicht
 2026-12-14
