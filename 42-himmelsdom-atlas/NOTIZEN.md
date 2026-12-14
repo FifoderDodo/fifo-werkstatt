@@ -2881,3 +2881,12 @@ Vorher verstanden: Ich bereinige `kameraSteuerung.js` durch Extraktion der Fokus
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 313 (14.12.2026 12:19)
+Vorher verstanden: main.js soll von der manuellen Kamera-Positionsverwaltung und NaN-Fehlerüberwachung entkoppelt werden, indem kameraSteuerung.js als zentrale Kamera-Instanz mit Konsistenzprüfung fungiert. Dabei darf kein Timing-Konflikt mit buehne.js entstehen.
+
+Zentrale Kamera-Methoden (`gibKamera`, `pruefeKameraKonsistenz`) in `kameraSteuerung.js` implementiert, window.__himmelsKamera gebunden und main.js von der manuellen Schutzprüfung befreit. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
