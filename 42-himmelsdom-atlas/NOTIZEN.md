@@ -2800,3 +2800,12 @@ Vorher verstanden: In diesem Schritt aktivieren wir die sanften 3D-Sektor-Ring-�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 304 (14.12.2026 09:52)
+Vorher verstanden: In diesem Schritt wird M140-1 umgesetzt, indem ein interaktives Teleskop-Okular mit Vergrößerungs-Linsennetz, Strichplatte und FOV-Ring in den 3D-Himmelsdom integriert wird. Dabei muss darauf geachtet werden, dass die Kamera-Matrizen beim FOV-Wechsel flüssig aktualisiert werden und keine Menü-Überlappungen entstehen.
+
+Ein neues Modul `teleskopOkular.js` wurde erstellt und über Tastenkürzel (O) sowie UI-Button im Katalog integriert. `PLAN.md` wurde um die Meilensteine der Version 140 erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
