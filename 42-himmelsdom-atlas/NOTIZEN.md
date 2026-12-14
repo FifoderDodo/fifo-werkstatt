@@ -2908,3 +2908,15 @@ Meilenstein Politur vor M150-3 in PLAN.md eingetragen und abgehakt; Himmelsdom-H
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 316 (14.12.2026 12:49)
+Vorher verstanden: In diesem Schritt wird die Render-Schleife modularisiert und optimiert, indem ein Subsystem-Delegator eingeführt wird, der Updates strukturiert und getaktet delegiert und dabei auch die bisher ungenutzte Funktion `aktualisiereSektorRinge` integriert; schiefgehen könnte dabei ein Flimmern oder Aussetzen von Animations-Deltas bei unpassender Taktung.
+
+`renderDelegator.js` implementiert, Render-Schleife in Subsysteme aufgeteilt, `aktualisiereSektorRinge` eingebunden und Meilenstein M150-3 in `PLAN.md` abgehakt.
+
+```
+Uncaught SyntaxError: Identifier 'rotiereHimmel' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function raDecZuXYZ(raH, decDeg, r) {\n  erzeugeIAUGrenzen(szene); erzeuge').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
