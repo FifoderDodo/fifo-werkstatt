@@ -3135,3 +3135,12 @@ Ephemeriden-basierte GMST-Koordinatensynchronisation in `himmel.js` eingebaut un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 340 (14.12.2026 22:28)
+Vorher verstanden: In dieser Politur-Runde konsolidieren wir die Reisepunkt-Geometrie in index.html durch eine wiederverwendbare Sphären-Instanz und entfernen toten PlaneMesh-Code aus den Sektor-Ringen in himmel.js, während die Leuchtkraft der Sternenpfad-Bögen im Kuppelraum leicht angehoben wird. Bei Geometrie-Wiederverwendung könnte ein versehentliches Entsorgen (dispose) des Shared-Objekts zu Renderfehlern führen
+
+Shared-Geometrie für 3D-Reisepunkte in index.html hinterlegt und ungenutzte Mesh-Label-Objekte aus den Sektor-Ringen in himmel.js entfernt. Meilenstein in PLAN.md wie vorgeschrieben direkt vor M151-4 ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
