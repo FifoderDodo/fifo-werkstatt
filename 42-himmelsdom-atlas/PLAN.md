@@ -188,5 +188,10 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: IAU-Grenzlinien ästhetisch dämpfen & Store-Event reparieren, Pfad-Resonanzschwingung einbinden und kosmischen Tiefenschimmer veredeln.
 - [x] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
 
+## Meilensteine Version 150 (nächste Hauptversion)
+- [ ] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
+- [ ] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
+- [ ] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
+
 ## Nächstes Mal
-M141-4 komplettiert: Gesten-gestützte Sternbild-Projektion mit elastischer Rückfederung und optimiertem Szenen-Scanning stabilisiert. Beim nächsten Meilenstein (M145) wird die 3D-Simulation finalisiert und die narrativen Pfade im Atlas-Archiv vollständig vernetzt.
+M150-1 & M150-2 komplettiert. Im nächsten Schritt (M150-3) erfolgt die Performance-Optimierung der Render-Schleife durch die konsequente Delegation an die neuen Subsysteme in `himmelsKompass.js` und `kameraSteuerung.js`.
