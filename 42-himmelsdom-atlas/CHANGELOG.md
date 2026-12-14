@@ -638,3 +638,7 @@
 ## Version 159 – 14.12.2026
 - Meilenstein: Politur: HUD-Glasästhetik & Sternenpfad-Leuchtakzente verfeinert – Zarter Glow-Effekt an HUD-Kanten, geschärfte Pfad-Marker im 3D-Raum und Code-Harmonisierung.
 - HUD-Glasästhetik mit Kanten-Lichtreflexen aufgewertet und 3D-Sternenpfad-Reisepunkte im Kuppelraum mit dynamischer Pulsation verfeinert. Meilenstein-Eintrag in PLAN.md ergänzt.
+
+## Version 160 – 15.12.2026
+- Meilenstein: M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
+- Interaktives Himmels-Sektor-Radar (M160-2) in himmelsKompass.js und main.js eingebunden (inklusive Live-Aktualisierung des Himmelskompasses in der Render-Schleife) und in PLAN.md abgehakt. Den Fehler gleich repariert.
