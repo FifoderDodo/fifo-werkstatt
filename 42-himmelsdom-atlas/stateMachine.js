@@ -45,7 +45,11 @@ export const Store = {
   hydriere() {
     try {
       const gespeichertes = localStorage.getItem("himmelsdom_state");
-      if (gespeichertes) Object.assign(this._state, JSON.parse(gespeichertes));
+      if (gespeichertes) {
+        const geladen = JSON.parse(gespeichertes);
+        Object.assign(this._state, geladen);
+        Object.keys(this._state).forEach(key => this.emit(key, this._state[key]));
+      }
     } catch (e) { console.error("Hydrierung fehlgeschlagen", e); }
   }
 };
