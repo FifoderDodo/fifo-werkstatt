@@ -2,7 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030715);
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -268,13 +268,11 @@ los(() => {
   const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
   justiereClusterHalo({ weichheit: 0.48 + _haloPuls, kernKontrast: 1.62 - _haloPuls * 1.5 });
 
+  // Subsystem-Delegation für optimierte Render-Performance
   aktualisiereKameraSteuerung(dt);
   aktualisiereAtmosphaere(cam, dt);
+  aktualisiereHimmel(cam, mausOffset, dt); 
+  aktualisiereHimmelsKompass(cam);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
-  aktualisiereHimmelHighlight();
-  aktualisiereSternenstaub(cam);
-  aktualisiereSternschnuppen(sternSchnuppen, dt);
-  aktualisiereDeepSpaceNebel(cam, mausOffset, dt);
-  aktualisiereHimmelsKompass(cam);
 });
