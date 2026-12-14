@@ -30,62 +30,61 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      filter: contrast(1.15) brightness(1.05);
     }
     .kosmische-vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 50;
-      background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(2, 6, 16, 0.7) 100%);
+      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(2, 6, 16, 0.62) 100%);
     }
     button { font-family: inherit; }
     .hud-glas {
-      background: rgba(2, 6, 16, 0.75);
-      border: 1px solid rgba(180, 220, 255, 0.15);
-      border-radius: 14px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
-      color: rgba(230, 240, 255, 0.9);
-      letter-spacing: 0.04em;
+      background: rgba(4, 10, 26, 0.68);
+      border: 1px solid rgba(140, 195, 255, 0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      color: rgba(230, 242, 255, 0.92);
+      letter-spacing: 0.03em;
       font-weight: 400;
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .hud-knopf, .nav-knopf {
-      background: rgba(10, 20, 40, 0.35);
-      color: #c8dfff;
-      border: 1px solid rgba(100, 160, 220, 0.15);
+      background: rgba(12, 24, 48, 0.45);
+      color: #d2e4ff;
+      border: 1px solid rgba(120, 180, 240, 0.2);
       border-radius: 8px;
       backdrop-filter: blur(12px);
       cursor: pointer;
-      padding: 8px 16px;
-      font-size: 0.9rem;
+      padding: 6px 14px;
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
     }
     .hud-knopf:hover, .nav-knopf:hover {
-      background: rgba(25, 50, 100, 0.55);
-      border-color: rgba(140, 190, 255, 0.35);
+      background: rgba(26, 56, 110, 0.6);
+      border-color: rgba(160, 210, 255, 0.4);
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(90, 160, 255, 0.15);
+      box-shadow: 0 0 16px rgba(100, 175, 255, 0.22);
       transform: translateY(-0.5px);
     }
     #katalogContainer {
       position: fixed;
-      top: 20px;
-      left: 20px;
-      width: min(240px, calc(100vw - 40px));
-      max-height: 32vh;
+      top: 14px;
+      left: 14px;
+      width: min(236px, calc(100vw - 28px));
+      max-height: 34vh;
       overflow-y: auto;
       z-index: 900;
       padding: 8px 12px;
-      font-size: 0.68rem;
-      opacity: 0.85;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      font-size: 0.7rem;
+      opacity: 0.9;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
     }
     #katalogContainer::-webkit-scrollbar { width: 0; }
 
@@ -116,18 +115,20 @@
     }
     .hinweis-box {
       position: fixed;
-      bottom: 24px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 900;
       text-align: center;
-      font-size: 0.66rem;
-      padding: 0;
-      opacity: 0.75;
-      background: transparent;
-      border: none;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.8), 0 0 8px rgba(2,6,16,0.9);
-      color: rgba(220, 235, 255, 0.85);
+      font-size: 0.68rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      opacity: 0.82;
+      background: rgba(3, 8, 20, 0.45);
+      border: 1px solid rgba(130, 180, 240, 0.12);
+      backdrop-filter: blur(8px);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      color: rgba(220, 235, 255, 0.88);
       letter-spacing: 0.02em;
     }
     .hinweis-taste {
