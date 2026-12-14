@@ -181,5 +181,11 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
 - [x] M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
 
+## Meilensteine Version 141 (nächste Hauptversion)
+- [x] M141-1: Sphärische Sternen-Interpolation & Organischer Lichtwanderer – Mathematisch exakte SLERP-Großkreis-Bögen mit bogenabstandsgetreuer Himmelsweg-Berechnung und narrativem Geschichten-HUD.
+- [ ] M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
+- [ ] M141-3: Organische Resonanz-Choreographie – Sanft rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des berechneten Großkreis-Pfads beim Fokussieren.
+- [ ] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
+
 ## Nächstes Mal
-M136-4 komplettiert: Sanfte 3D-Sektor-Ring-Übergänge bei Sektorwechsel im Katalog aktiviert, responsive UI-Skalierung verfeinert und Render-Schleife für Sektor-Highlights eingebunden. Beim nächsten Meilenstein (M137-1) finale Version-136-Politur: Performance-Profiling, Shader-Parameter-Feinjustierung und Abschluss-Dokumentation.
+M141-1 komplettiert: Sphärische SLERP-Sterneninterpolation mit Großkreis-Distanzberechnung und narrativem Sternenpfad-HUD (Taste P) integriert. Beim nächsten Meilenstein (M141-2) narrative Reisepunkte direkt mit den 3 Kapiteln der Info-Karte synchronisieren.
