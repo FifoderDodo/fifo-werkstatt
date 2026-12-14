@@ -566,3 +566,7 @@
 ## Version 141 – 14.12.2026
 - Meilenstein: M141-1: Sphärische Sternen-Interpolation & Organischer Lichtwanderer – Mathematisch exakte SLERP-Großkreis-Bögen mit bogenabstandsgetreuer Himmelsweg-Berechnung und narrativem Geschichten-HUD.
 - Sphärische Großkreis-Interpolation (SLERP) für Himmelssternenpfade integriert, narratives Sternenpfad-HUD mit Tastenkürzel P und Großkreis-Distanzberechnung hinzugefügt sowie Meilensteine für Version 141 in PLAN.md eingetragen.
+
+## Version 142 – 14.12.2026
+- Meilenstein: M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
+- 3D-Reisepunkte und glimmende sphärische SLERP-Bögen direkt in die Kuppel projiziert sowie wechselseitige Synchronisation zwischen Sternenpfad-Stationen und Info-Karten-Kapiteln integriert.
