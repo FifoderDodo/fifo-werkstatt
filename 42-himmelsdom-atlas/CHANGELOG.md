@@ -574,3 +574,7 @@
 ## Version 143 – 14.12.2026
 - Meilenstein: M141-3: Organische Resonanz-Choreographie – Sanft rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des berechneten Großkreis-Pfads beim Fokussieren.
 - `himmel.js` wurde um eine Resonanz-Logik erweitert, die ein gestaffeltes Pulsieren von Sternen-Indizes ermöglicht; `index.html` führt nun beim Fokussieren eine Nächste-Nachbar-Suche durch, um die narrativen Stationen als choreographierte Lichtwellen zu aktivieren.
+
+## Version 144 – 14.12.2026
+- Meilenstein: Politur: IAU-Grenzlinien ästhetisch dämpfen & Store-Event reparieren, Pfad-Resonanzschwingung einbinden und kosmischen Tiefenschimmer veredeln.
+- IAU-Grenzlinien dezenter abgestimmt und an Store.on(Events.FOKUS_WECHSEL) gekoppelt, Nächste-Nachbar-Suche und Pfad-Resonanzschwingung in himmel.js implementiert sowie Himmelsdom-Szenenreferenz für 3D-Reisepunkte synchronisiert. Den Fehler gleich repariert.
