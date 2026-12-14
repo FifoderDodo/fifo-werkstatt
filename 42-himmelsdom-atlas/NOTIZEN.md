@@ -2809,3 +2809,12 @@ Ein neues Modul `teleskopOkular.js` wurde erstellt und über Tastenkürzel (O) s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 305 (14.12.2026 10:02)
+Vorher verstanden: Eine neue Methode zur sphärischen Sternen-Interpolation (SLERP und Großkreis-Splines) wird implementiert und über ein narratives Sternenpfad-HUD mit mythologischen Geschichtenstationen erlebbar gemacht; dabei darf das Interface nicht überladen werden und die 300-Zeilen-Grenze muss gewahrt bleiben.
+
+Sphärische Großkreis-Interpolation (SLERP) für Himmelssternenpfade integriert, narratives Sternenpfad-HUD mit Tastenkürzel P und Großkreis-Distanzberechnung hinzugefügt sowie Meilensteine für Version 141 in PLAN.md eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
