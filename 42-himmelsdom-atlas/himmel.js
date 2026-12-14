@@ -590,10 +590,10 @@ export function erzeugeDeepSpaceNebel(szene) {
           // Weicher radialer Abfall mit Gas-Dichte-Modulation
           float kernFalloff = exp(-d * d * (3.5 + 2.5 * vGasDichte));
           
-          // Prozedurale Gas-Struktur mit Multi-Layer-Noise Mapping
-          vec2 noiseUV = (gl_PointCoord - 0.5) * 4.0;
-          float noise = fbm(vec3(noiseUV * 2.0, uTime * 0.1), 3, 2.0, 0.5);
-          float gasStruktur = smoothstep(0.1, 0.9, noise * vGasDichte + (1.0 - d));
+          // Textur-Mapping-Simulation: Mapping von FBM-Daten auf Point-Fragmente zur Erzeugung gasartiger Texturen
+          vec2 noiseUV = (gl_PointCoord - 0.5) * 6.0;
+          float noise = fbm(vec3(noiseUV, uTime * 0.05), 3, 2.5, 0.45);
+          float gasStruktur = smoothstep(0.05, 0.95, (noise + vGasDichte) * (1.0 - d));
           
           // Volumetrische Lichtstreuung mit Richtungs-Bias
           vec3 viewDir = normalize(uKameraPos - vWeltPos);
