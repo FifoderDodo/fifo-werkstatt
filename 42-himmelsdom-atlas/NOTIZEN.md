@@ -2836,3 +2836,12 @@ Vorher verstanden: Der Schritt implementiert eine visuelle Resonanz-Choreographi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 308 (14.12.2026 11:31)
+Vorher verstanden: In dieser Politur-Runde werden die dominanten IAU-Grenzlinien ästhetisch abgedämpft, das fehlerhafte Store-Abonnement repariert, die gestaffelte Pfad-Resonanzschwingung im Sternen-Shader verankert und die HUD-Glasästhetik poliert; schiefgehen könnte dabei ein Farbarray-Überlauf bei ungültigen Sternindizes.
+
+IAU-Grenzlinien dezenter abgestimmt und an Store.on(Events.FOKUS_WECHSEL) gekoppelt, Nächste-Nachbar-Suche und Pfad-Resonanzschwingung in himmel.js implementiert sowie Himmelsdom-Szenenreferenz für 3D-Reisepunkte synchronisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
