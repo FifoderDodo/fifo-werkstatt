@@ -326,8 +326,8 @@ export function erzeugeSternenfeld(szene, anzahl) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('aSpektral', new THREE.BufferAttribute(spektral, 1));
-  // Kristalline Schärfe: Reduzierte PointSize für Pinpoint-Sterne
-  const mat = new THREE.PointsMaterial({ size: 2.4, vertexColors: true, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  // Kristalline Schärfe: Optimierte PointSize für Pinpoint-Sterne ohne Klumpen
+  const mat = new THREE.PointsMaterial({ size: 1.8, vertexColors: true, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
   const p = new THREE.Points(geo, mat); szene.add(p);
   erzeugeIAUGrenzen(szene);
   return p;
@@ -378,8 +378,8 @@ export function erzeugeSternenstaub(szene, anzahl = 420) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.ShaderMaterial({
     uniforms: _staubUniforms,
-    vertexShader: `uniform float uTurbulenz; attribute vec3 color; varying vec3 vFarbe; void main() { vFarbe = color; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp((240.0 / max(8.0, -mv.z)) * (1.0 + uTurbulenz * 0.2), 1.2, 6.0); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform float uTurbulenz; uniform float uZeit; varying vec3 vFarbe; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float w = exp(-d * d * 8.0) * (1.0 - d); float glanz = 0.9 + 0.1 * sin(uZeit * 2.0 + vFarbe.b * 5.0); gl_FragColor = vec4(vFarbe * (1.0 + uTurbulenz * 0.2) * glanz, w * (0.3 + 0.2 * min(uTurbulenz, 1.0))); }`,
+    vertexShader: `uniform float uTurbulenz; attribute vec3 color; varying vec3 vFarbe; void main() { vFarbe = color; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp((180.0 / max(12.0, -mv.z)) * (1.0 + uTurbulenz * 0.1), 1.0, 4.0); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTurbulenz; uniform float uZeit; varying vec3 vFarbe; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float w = exp(-d * d * 6.0) * (1.0 - d); float glanz = 0.95 + 0.05 * sin(uZeit * 1.5 + vFarbe.b * 3.0); gl_FragColor = vec4(vFarbe * (1.0 + uTurbulenz * 0.1) * glanz, w * (0.2 + 0.1 * min(uTurbulenz, 1.0))); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
   _staubMesh = new THREE.Points(geo, mat); _staubMesh.frustumCulled = false; szene.add(_staubMesh); return _staubMesh;
