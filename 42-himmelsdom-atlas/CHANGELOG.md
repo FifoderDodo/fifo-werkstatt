@@ -634,3 +634,7 @@
 ## Version 158 – 14.12.2026
 - Meilenstein: Reparatur: Stern-Präsenz & HUD-Kohärenz geschärft – Pixelierende Canvas-Filter entfernt, Bloom/Halo-Weichheit für sichtbare, glatte Lichtpunkte kalibriert und HUD-Glasästhetik harmonisiert.
 - Canvas-CSS-Filter entfernt, Stern-Bloom und Cluster-Halo für weichere, sichtbare Sternscheiben kalibriert und HUD-Glasästhetik harmonisiert.
+
+## Version 159 – 14.12.2026
+- Meilenstein: Politur: HUD-Glasästhetik & Sternenpfad-Leuchtakzente verfeinert – Zarter Glow-Effekt an HUD-Kanten, geschärfte Pfad-Marker im 3D-Raum und Code-Harmonisierung.
+- HUD-Glasästhetik mit Kanten-Lichtreflexen aufgewertet und 3D-Sternenpfad-Reisepunkte im Kuppelraum mit dynamischer Pulsation verfeinert. Meilenstein-Eintrag in PLAN.md ergänzt.
