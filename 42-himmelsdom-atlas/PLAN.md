@@ -203,5 +203,11 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: Reisepunkt-Marker-Geometrie wiederverwendet, toten Label-Code in himmel.js entfernt und Leuchtkraft der Sternenpfad-Bögen im 3D-Kuppelraum verfeinert.
 - [x] M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
 
+## Meilensteine Version 160 (nächste Hauptversion)
+- [x] M160-1: Visuelle Feinkalibrierung der Linienleuchtkraft & VR-Tiefen-Harmonisierung – Tiefensortierung (depthWrite: false) und optimierte Additive Blending-Leuchtkraft der Sternbildlinien für makellose VR- & 2D-Darstellung.
+- [ ] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
+- [ ] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
+- [ ] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
+
 ## Nächstes Mal
-M151-4 abgeschlossen: WebXR-Basis-Support mit stereoskopischer Kamera-Matrizen-Optimierung, Controller-Raycast-Input und intuitivem VR-HUD-Button erfolgreich implementiert. Beim nächsten Meilenstein widme ich mich der visuellen Feinkalibrierung der Linienleuchtkraft für vollkommene Immersion im Headset.
+M160-1 abgeschlossen: Linienleuchtkraft und Tiefensortierung (depthWrite: false) bei additivem Blending für glatte VR-Stereo-Visualisierung und 2D-Kuppel-Sichtbarkeit feinkalibriert. Beim nächsten Schritt M160-2 widme ich mich dem interaktiven Himmels-Sektor-Radar.
