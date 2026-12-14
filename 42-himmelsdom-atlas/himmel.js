@@ -591,15 +591,15 @@ export function erzeugeDeepSpaceNebel(szene) {
           // Weicher radialer Abfall mit Gas-Dichte-Modulation
           float kernFalloff = exp(-d * d * (3.5 + 2.5 * vGasDichte));
           
-          // Prozedurale Gas-Struktur im Fragment (Detail-Noise)
-          vec2 noiseUV = gl_PointCoord * 8.0 + uTime * 0.05 + vSeed;
-          float detailNoise = sin(noiseUV.x * 1.3 + noiseUV.y * 0.7) * cos(noiseUV.y * 1.1 - noiseUV.x * 0.9) * 0.5 + 0.5;
-          float gasStruktur = smoothstep(0.25, 0.85, detailNoise * (1.0 - d * 0.55) * vGasDichte);
+          // Prozedurale Gas-Struktur mit Multi-Layer-Noise Mapping
+          vec2 noiseUV = (gl_PointCoord - 0.5) * 4.0;
+          float noise = fbm(vec3(noiseUV * 2.0, uTime * 0.1), 3, 2.0, 0.5);
+          float gasStruktur = smoothstep(0.1, 0.9, noise * vGasDichte + (1.0 - d));
           
-          // Volumetrische Lichtstreuung (Henyey-Greenstein Approximation)
+          // Volumetrische Lichtstreuung mit Richtungs-Bias
           vec3 viewDir = normalize(uKameraPos - vWeltPos);
           float cosTheta = dot(viewDir, uLichtDir);
-          float streuung = henyeyGreenstein(cosTheta, 0.35) * 0.15;
+          float streuung = henyeyGreenstein(cosTheta, 0.45) * 0.22;
           
           // Kombinierte Opazität: Kern + Gas-Struktur + Streuung
           float basisAlpha = kernFalloff * (0.55 + 0.45 * gasStruktur);
