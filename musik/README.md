@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kassiopeias Regentanz](2026-12-14T21-57-53.mid) ([Noten](2026-12-14T21-57-53.json)) | 2026-12-14 | 30 s | 130 bpm | trompete, geige, bass, glocken, trommel |
 | [Wolkenkuckucksheims Abendglimmen](2026-12-14T19-20-46.mid) ([Noten](2026-12-14T19-20-46.json)) | 2026-12-14 | 40 s | 96 bpm | klavier, harfe, trommel, glocken |
 | [Wolkenkuckucksheims Abendglimmen](2026-12-14T19-11-47.mid) ([Noten](2026-12-14T19-11-47.json)) | 2026-12-14 | 53 s | 72 bpm | klavier, harfe, cello, synth_flaeche, glocken |
 | [Orions Tränender Regenzauber](2026-12-14T17-43-45.mid) ([Noten](2026-12-14T17-43-45.json)) | 2026-12-14 | 34 s | 112 bpm | klavier, bass, floete, glocken |
