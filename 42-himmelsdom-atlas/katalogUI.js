@@ -113,7 +113,6 @@ function _aufNotizAenderung({ name, text }) {
   if (!name) return;
   if (text && text.trim()) _notizen[name] = text;
   else delete _notizen[name];
-  // Liste neu zeichnen für Notiz-Indikator
   zeichneListe();
 }
 
