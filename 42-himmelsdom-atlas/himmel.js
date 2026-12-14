@@ -53,6 +53,148 @@ const IAU_DATEN = [
   { name: "Cassiopeia", p: [[23.0, 46], [2.2, 46], [2.2, 78], [23.0, 78], [23.0, 46]] }
 ];
 
+// Sektor-Highlight-Ringe (M136-4)
+const _sektorRinge = new Map();
+let _aktiverSektorRing = null;
+let _sektorRingAnim = { ziel: null, fortschritt: 0, dauer: 0.6 };
+
+function _erzeugeSektorRing(sektorName, radius = 98.5) {
+  const gruppe = new THREE.Group();
+  const segmente = 64;
+  // Äußerer Ring
+  const aussenPunkte = [];
+  for (let i = 0; i <= segmente; i++) {
+    const th = (i / segmente) * Math.PI * 2;
+    aussenPunkte.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * 0.02, Math.sin(th) * radius));
+  }
+  const aussenGeo = new THREE.BufferGeometry().setFromPoints(aussenPunkte);
+  const aussenMat = new THREE.LineBasicMaterial({
+    color: 0x6fa8ff,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    linewidth: 2
+  });
+  const aussenRing = new THREE.Line(aussenGeo, aussenMat);
+  gruppe.add(aussenRing);
+
+  // Innerer Ring (zarter)
+  const innenPunkte = [];
+  for (let i = 0; i <= segmente; i++) {
+    const th = (i / segmente) * Math.PI * 2;
+    innenPunkte.push(new THREE.Vector3(Math.cos(th) * (radius * 0.96), Math.sin(th) * 0.02, Math.sin(th) * (radius * 0.96)));
+  }
+  const innenGeo = new THREE.BufferGeometry().setFromPoints(innenPunkte);
+  const innenMat = new THREE.LineBasicMaterial({
+    color: 0x88ccff,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    linewidth: 1
+  });
+  const innenRing = new THREE.Line(innenGeo, innenMat);
+  gruppe.add(innenRing);
+
+  // Sektoren-Beschriftung (optional, dezent)
+  const labelGeo = new THREE.PlaneGeometry(18, 4);
+  const labelMat = new THREE.MeshBasicMaterial({
+    color: 0x6fa8ff,
+    transparent: true,
+    opacity: 0,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const label = new THREE.Mesh(labelGeo, labelMat);
+  label.position.set(0, 2.5, radius * 1.05);
+  label.lookAt(0, 2.5, 0);
+  gruppe.add(label);
+  label.userData.isLabel = true;
+
+  gruppe.userData = { aussenRing, innenRing, label, sektorName, basisRadius: radius };
+  return gruppe;
+}
+
+function _initialisiereSektorRinge(szene) {
+  const sektorNamen = [
+    "Nord-Krone 1", "Nord-Krone 2", "Nord-Krone 3", "Nord-Krone 4",
+    "Äquator-Band 1", "Äquator-Band 2", "Äquator-Band 3", "Äquator-Band 4",
+    "Süd-Krone 1", "Süd-Krone 2", "Süd-Krone 3", "Süd-Krone 4"
+  ];
+  sektorNamen.forEach((name, i) => {
+    const ring = _erzeugeSektorRing(name);
+    // Positionierung: leicht versetzt nach Y für bessere Sichtbarkeit
+    ring.position.y = (i < 4) ? 1.2 : (i < 8 ? 0 : -1.2);
+    ring.rotation.x = -Math.PI / 2; // liegend auf XZ-Ebene
+    ring.visible = false;
+    szene.add(ring);
+    _sektorRinge.set(name, ring);
+  });
+}
+
+function _animierteSektorUmschaltung(zielSektor) {
+  const zielRing = _sektorRinge.get(zielSektor);
+  if (!zielRing) return;
+
+  // Alten Ring ausblenden
+  if (_aktiverSektorRing && _aktiverSektorRing !== zielRing) {
+    _aktiverSektorRing.userData.ausblenden = true;
+  }
+
+  // Neuen Ring einblenden
+  zielRing.visible = true;
+  zielRing.userData.ausblenden = false;
+  _aktiverSektorRing = zielRing;
+  _sektorRingAnim.ziel = zielRing;
+  _sektorRingAnim.fortschritt = 0;
+}
+
+export function aktualisiereSektorRinge(dt) {
+  if (!_aktiverSektorRing) return;
+  const ring = _aktiverSektorRing;
+  const anim = _sektorRingAnim;
+
+  if (ring.userData.ausblenden) {
+    anim.fortschritt = Math.max(0, anim.fortschritt - dt / anim.dauer);
+    if (anim.fortschritt <= 0) {
+      ring.visible = false;
+      ring.userData.ausblenden = false;
+    }
+  } else {
+    anim.fortschritt = Math.min(1, anim.fortschritt + dt / anim.dauer);
+  }
+
+  const eased = 1 - Math.pow(1 - anim.fortschritt, 3); // easeOutCubic
+  const { aussenRing, innenRing, label } = ring.userData;
+  if (aussenRing?.material) aussenRing.material.opacity = eased * 0.35;
+  if (innenRing?.material) innenRing.material.opacity = eased * 0.22;
+  if (label?.material) label.material.opacity = eased * 0.18;
+
+  // Sanftes Pulsieren im aktiven Zustand
+  if (anim.fortschritt >= 1) {
+    const puls = Math.sin(performance.now() / 1000 * 1.8) * 0.03 + 1;
+    const scale = eased * puls;
+    ring.scale.setScalar(scale);
+  }
+}
+
+export function initialisiereSektorHighlights(szene) {
+  _initialisiereSektorRinge(szene);
+}
+
+export function aktiviereSektorHighlight(sektorName) {
+  _animierteSektorUmschaltung(sektorName);
+}
+
+export function deaktiviereSektorHighlights() {
+  if (_aktiverSektorRing) {
+    _aktiverSektorRing.userData.ausblenden = true;
+    _aktiverSektorRing = null;
+  }
+}
+
 function raDecZuXYZ(raH, decDeg, r) {
   const raRad = (raH / 24) * Math.PI * 2, decRad = (decDeg * Math.PI) / 180;
   return new THREE.Vector3(r * Math.cos(decRad) * Math.cos(raRad), r * Math.sin(decRad), r * Math.cos(decRad) * Math.sin(raRad));
@@ -90,6 +232,7 @@ function erzeugeIAUGrenzen(szene) {
     });
   });
 }
+
 
 export function erzeugeSternenfeld(szene, anzahl) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
