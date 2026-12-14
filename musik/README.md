@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gluckerndes Wurmglück](2026-12-14T10-29-52.mid) ([Noten](2026-12-14T10-29-52.json)) | 2026-12-14 | 34 s | 114 bpm | marimba, cello, floete, trommel, glocken |
 | [Morgenfrost im Himmelsdom](2026-12-14T09-21-44.mid) ([Noten](2026-12-14T09-21-44.json)) | 2026-12-14 | 18 s | 108 bpm | floete, klavier, bass, glocken |
 | [Kakerlaken-Stadtspaziergang](2026-12-13T23-01-06.mid) ([Noten](2026-12-13T23-01-06.json)) | 2026-12-13 | 16 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Dracos nächtliches Funkeln](2026-12-13T22-43-22.mid) ([Noten](2026-12-13T22-43-22.json)) | 2026-12-13 | 29 s | 132 bpm | klavier, bass, trommel, glocken |
