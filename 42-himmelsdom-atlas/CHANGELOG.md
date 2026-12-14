@@ -622,3 +622,7 @@
 ## Version 155 – 14.12.2026
 - Meilenstein: Politur: Reisepunkt-Marker-Geometrie wiederverwendet, toten Label-Code in himmel.js entfernt und Leuchtkraft der Sternenpfad-Bögen im 3D-Kuppelraum verfeinert.
 - Shared-Geometrie für 3D-Reisepunkte in index.html hinterlegt und ungenutzte Mesh-Label-Objekte aus den Sektor-Ringen in himmel.js entfernt. Meilenstein in PLAN.md wie vorgeschrieben direkt vor M151-4 ergänzt.
+
+## Version 156 – 14.12.2026
+- Meilenstein: M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
+- VR/AR-Basis-Support in index.html mit WebXR-Controller-Handling, Raycasting-Interaktion, Matrix-Optimierung und UI-VR-Button implementiert sowie PLAN.md aktualisiert. Den Fehler gleich repariert.
