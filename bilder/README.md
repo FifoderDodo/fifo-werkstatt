@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotkehlchen im Nieselregen
+2026-12-14
+
+![Rotkehlchen im Nieselregen](20261214-094356.svg)
+
 ### Wurm im Regenglück
 2026-12-14
 
