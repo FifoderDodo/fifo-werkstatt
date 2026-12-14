@@ -2782,3 +2782,12 @@ Sektor-Filter-Chips in katalogUI.js ergänzt (ersetzt Select), 3D-Sektor-Ring-Me
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 302 (14.12.2026 09:14)
+Vorher verstanden: In diesem Schritt verknüpfen wir die Sektor-Filter-Chips im Katalog über Store-Events direkt mit den 3D-Sektor-Ring-Meshes in himmel.js für sanfte Einblend-Übergänge und schließen Meilenstein M136-4 in PLAN.md ab. Schiefgehen könnte ein fehlender Event-Listener in initialisiereSektorHighlights, durch den die Ringe im 3D-Raum beim Chip-Klick unsichtbar blieben.
+
+Store-Subscription in `initialisiereSektorHighlights` ergänzt für reaktive 3D-Sektor-Visualisierung bei UI-Klick; M136-4 in PLAN.md als erledigt markiert und Ausblick auf M137-1 formuliert. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: Events is not defined
+```
