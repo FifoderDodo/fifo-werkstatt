@@ -196,6 +196,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M150-4: Finale Archiv-Vollendung – Integration des Frühlingssternbilds „Löwe“ inklusive mythologischer Pfad-Narrative zum Nemeischen Löwen.
 
 ## Meilensteine Version 151 (nächste Hauptversion)
+- [x] Politur: Stern-Brillanz & Nebel-Struktur geschärft – Punkte sichtbarer, ungenutzten zeichneSternbildStrichzeichnung-Stub bereinigt und Kuppelbeleuchtung optimiert.
 - [ ] M151-1: Galaktische Struktur-Veredelung – Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung.
 - [x] M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
 - [ ] M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
