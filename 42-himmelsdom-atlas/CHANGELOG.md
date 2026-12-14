@@ -606,3 +606,7 @@
 ## Version 151 – 14.12.2026
 - Meilenstein: M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
 - M151-2 Meilenstein begonnen: Neue Funktion für Konstellations-Skizzen in `katalogDaten.js` implementiert, die bei Fokus-Event getriggert wird; Opazität auf subtile 0.22 gesetzt, um die Lesbarkeit nicht zu gefährden.
+
+## Version 152 – 14.12.2026
+- Meilenstein: Politur: Stern-Brillanz & Nebel-Struktur geschärft – Punkte sichtbarer, ungenutzten zeichneSternbildStrichzeichnung-Stub bereinigt und Kuppelbeleuchtung optimiert.
+- Ungenutzte Funktion `zeichneSternbildStrichzeichnung` in `katalogDaten.js` entfernt, Stern-LOD-Opazität & Leuchtkraft angehoben und Kameraposition angepasst.
