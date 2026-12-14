@@ -20,6 +20,7 @@ import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js"
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
+import { initialisiereSektorHighlights, aktiviereSektorHighlight, deaktiviereSektorHighlights, aktualisiereSektorRinge } from "./himmel.js";
 
 kamera.position.set(0, 22, 118);
 kamera.lookAt(0, 0, 0);
@@ -141,6 +142,7 @@ verfeinereClusterLeuchten(sternbildLinienGruppe, sternMesh, STERNBILDER, sternPo
 
 initialisiereHimmelsKompass();
 const himmelsRinge = erzeugeHimmelsRinge(szene);
+initialisiereSektorHighlights(szene);
 
 // M131: Ekliptik-Projektion (Sonnenbahn)
 const _ekliptikGruppe = new THREE.Group();
