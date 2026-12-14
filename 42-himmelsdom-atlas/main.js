@@ -32,7 +32,7 @@ himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
 // Sterne visuell akzentuieren: klare Präsenz ohne Verwaschung oder Pixel-Rauschen
-konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 380.0, minOpazitaet: 0.82 });
+konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
@@ -40,7 +40,7 @@ sternMesh.frustumCulled = false;
 himmelRotation.add(sternMesh);
 erzeugeDeepSpaceNebel(szene);
 erzeugeSternenstaub(szene, 360);
-const sternSchnuppen = erzeugeSternschnuppen(szene);
+erzeugeSternschnuppen(szene);
 
 let mausOffset = { x: 0, y: 0 };
 window.addEventListener("pointermove", (e) => {
@@ -50,55 +50,145 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.32, leuchtStaerke: 2.15 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.28, leuchtStaerke: 2.35 });
 justiereClusterHalo({ weichheit: 0.68, kernKontrast: 1.32 });
+
+// M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
+const _meteorGruppe = new THREE.Group();
+_meteorGruppe.name = "DynamischerMeteorSchauer";
+szene.add(_meteorGruppe);
+
+const MAX_METEORE = 7;
+const _meteore = [];
+const _meteorMat = new THREE.LineBasicMaterial({ color: 0xffe899, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+for (let i = 0; i < MAX_METEORE; i++) {
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const linie = new THREE.Line(geo, _meteorMat.clone());
+  linie.visible = false;
+  _meteorGruppe.add(linie);
+  _meteore.push({
+    linie,
+    pos: new THREE.Vector3(),
+    vel: new THREE.Vector3(),
+    schweif: new THREE.Vector3(),
+    dauer: 0,
+    maxDauer: 1.2,
+    aktiv: false,
+    warte: 1.0 + Math.random() * 4.0
+  });
+}
+
+// Physik-Partikelstaub für verglühende Meteorköpfe
+const MAX_METEOR_STAUB = 90;
+const _mStaubPos = new Float32Array(MAX_METEOR_STAUB * 3);
+const _mStaubVel = [];
+const _mStaubLeben = new Float32Array(MAX_METEOR_STAUB);
+for (let i = 0; i < MAX_METEOR_STAUB; i++) {
+  _mStaubVel.push(new THREE.Vector3());
+}
+const _mStaubGeo = new THREE.BufferGeometry();
+_mStaubGeo.setAttribute("position", new THREE.BufferAttribute(_mStaubPos, 3));
+const _mStaubMat = new THREE.PointsMaterial({
+  size: 2.6,
+  color: 0x98d4ff,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const _mStaubMesh = new THREE.Points(_mStaubGeo, _mStaubMat);
+_meteorGruppe.add(_mStaubMesh);
+
+let _staubZeiger = 0;
+function stoesseMeteorStaub(x, y, z, baseVel) {
+  const i = _staubZeiger;
+  _mStaubPos[i * 3] = x; _mStaubPos[i * 3 + 1] = y; _mStaubPos[i * 3 + 2] = z;
+  _mStaubVel[i].copy(baseVel).multiplyScalar(0.18).add(new THREE.Vector3((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4));
+  _mStaubLeben[i] = 1.0;
+  _staubZeiger = (_staubZeiger + 1) % MAX_METEOR_STAUB;
+}
+
+const _radiant = new THREE.Vector3(42, 65, 38).normalize().multiplyScalar(98);
+function starteMeteor(m) {
+  const theta = (Math.random() - 0.5) * 0.95;
+  const phi = (Math.random() - 0.5) * 0.95;
+  m.pos.copy(_radiant).applyAxisAngle(new THREE.Vector3(0, 1, 0), theta);
+  const zielDir = new THREE.Vector3(-m.pos.x + (Math.random() - 0.5) * 35, -m.pos.y * 0.45 - 20, -m.pos.z + (Math.random() - 0.5) * 35).normalize();
+  const speed = 95.0 + Math.random() * 55.0;
+  m.vel.copy(zielDir).multiplyScalar(speed);
+  m.schweif.copy(m.pos);
+  m.dauer = 0;
+  m.maxDauer = 0.75 + Math.random() * 0.65;
+  m.aktiv = true;
+  m.linie.visible = true;
+  m.linie.material.color.setHSL(0.12 + Math.random() * 0.45, 0.9, 0.72);
+}
+
+function aktualisiereMeteorSchauer(dt) {
+  const zeit = performance.now() * 0.001;
+  _meteore.forEach((m, idx) => {
+    if (!m.aktiv) {
+      m.warte -= dt;
+      if (m.warte <= 0) starteMeteor(m);
+      return;
+    }
+    m.dauer += dt;
+    const f = m.dauer / m.maxDauer;
+    if (f >= 1.0) {
+      m.aktiv = false;
+      m.linie.visible = false;
+      m.warte = 2.2 + Math.random() * 5.0;
+      return;
+    }
+    // Kosmische Perturbationen (Gravitationswellen & magnetische Turbulenz)
+    const pert = new THREE.Vector3(
+      Math.sin(zeit * 4.2 + idx * 1.5) * 12.0,
+      Math.cos(zeit * 3.6 + idx * 2.1) * 8.0,
+      Math.sin(zeit * 5.0 + idx) * 12.0
+    );
+    m.vel.addScaledVector(pert, dt);
+    m.schweif.lerp(m.pos, 0.42);
+    m.pos.addScaledVector(m.vel, dt);
+
+    const posAttr = m.linie.geometry.attributes.position;
+    posAttr.setXYZ(0, m.pos.x, m.pos.y, m.pos.z);
+    posAttr.setXYZ(1, m.schweif.x, m.schweif.y, m.schweif.z);
+    posAttr.needsUpdate = true;
+    m.linie.material.opacity = Math.sin(f * Math.PI) * 0.95;
+
+    if (Math.random() < 0.68) stoesseMeteorStaub(m.pos.x, m.pos.y, m.pos.z, m.vel);
+  });
+
+  for (let i = 0; i < MAX_METEOR_STAUB; i++) {
+    if (_mStaubLeben[i] <= 0) continue;
+    _mStaubLeben[i] -= dt * 1.25;
+    const idx3 = i * 3;
+    _mStaubPos[idx3] += _mStaubVel[i].x * dt;
+    _mStaubPos[idx3 + 1] += _mStaubVel[i].y * dt;
+    _mStaubPos[idx3 + 2] += _mStaubVel[i].z * dt;
+  }
+  _mStaubGeo.attributes.position.needsUpdate = true;
+}
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
 _galaktischerKern.position.set(0, 16, -42);
-// Sicherer Euler-Transfer mit Fallback gegen setFromEuler-Fehler
-const _zielRotation = new THREE.Euler(0.45, 0, 0);
-if (_galaktischerKern.rotation.copy) {
-  _galaktischerKern.rotation.copy(_zielRotation);
-} else {
-  _galaktischerKern.rotation.x = 0.45;
-}
-
+_galaktischerKern.rotation.x = 0.45;
 const _resonanzRinge = [];
 const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
-const ringRadien = [12, 19, 27];
-
-ringRadien.forEach((radius, i) => {
-  const segmente = 64;
-  const punkte = [];
-  for (let s = 0; s <= segmente; s++) {
-    const theta = (s / segmente) * Math.PI * 2;
-    punkte.push(new THREE.Vector3(Math.cos(theta) * radius, Math.sin(theta) * radius * 0.72, 0));
+[12, 19, 27].forEach((radius, i) => {
+  const pts = [];
+  for (let s = 0; s <= 64; s++) {
+    const th = (s / 64) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
   }
-  const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-  const mat = new THREE.LineBasicMaterial({
-    color: ringFarben[i],
-    transparent: true,
-    opacity: 0.14 - i * 0.02,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const ring = new THREE.LineLoop(geo, mat);
+  const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.14 - i * 0.02, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
   ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
   _resonanzRinge.push(ring);
   _galaktischerKern.add(ring);
 });
-
-const kernHaloGeo = new THREE.RingGeometry(1.5, 9.5, 32);
-const kernHaloMat = new THREE.MeshBasicMaterial({
-  color: 0x284488,
-  transparent: true,
-  opacity: 0.07,
-  side: THREE.DoubleSide,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false
-});
-const kernHalo = new THREE.Mesh(kernHaloGeo, kernHaloMat);
+const kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x284488, transparent: true, opacity: 0.07, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
 _galaktischerKern.add(kernHalo);
 szene.add(_galaktischerKern);
 
@@ -107,23 +197,13 @@ function aktualisiereGalaktischerKern(dt) {
   _kernZeit += dt;
   const audioWert = gibAudioResonanz();
   const resonanz = audioWert !== null ? audioWert : (Math.sin(_kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
-  const puls = 1.0 + resonanz * 0.06;
-  _galaktischerKern.scale.set(puls, puls, puls);
+  _galaktischerKern.scale.setScalar(1.0 + resonanz * 0.06);
   _galaktischerKern.rotation.z += dt * 0.015;
-
   _resonanzRinge.forEach((ring, idx) => {
     ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
-    ring.rotation.x = Math.sin(_kernZeit * 0.32 + idx * 1.25) * 0.038;
-    ring.rotation.y = Math.cos(_kernZeit * 0.26 + idx * 0.95) * 0.030;
     const ringPuls = Math.sin(_kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
-    const ringSkalierung = 1.0 + (ringPuls * 0.020 + resonanz * 0.028) * (1.0 + idx * 0.16);
-    ring.scale.set(ringSkalierung, ringSkalierung, ringSkalierung);
-    const basisOpazitaet = ring.userData.basisOpazitaet || 0.15;
-    ring.material.opacity = Math.min(0.85, basisOpazitaet * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
-    if (ring.material.color) {
-      const hue = 0.58 + Math.sin(_kernZeit * 0.38 + idx * 0.75) * 0.05 + resonanz * 0.06;
-      ring.material.color.setHSL(hue, 0.68, 0.58 + resonanz * 0.15);
-    }
+    ring.scale.setScalar(1.0 + (ringPuls * 0.02 + resonanz * 0.028) * (1.0 + idx * 0.16));
+    ring.material.opacity = Math.min(0.85, (ring.userData.basisOpazitaet || 0.15) * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
   });
   kernHalo.material.opacity = 0.05 + resonanz * 0.03;
 }
@@ -295,4 +375,5 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereHimmelHighlight(dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
+  aktualisiereMeteorSchauer(dt);
 }
