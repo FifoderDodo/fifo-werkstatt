@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kosmischer Wirbel
+2026-12-14
+
+![Kosmischer Wirbel](20261214-151411.svg)
+
 ### Frühlingswurm im Gras
 2026-12-14
 
