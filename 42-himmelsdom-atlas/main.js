@@ -17,7 +17,7 @@ import {
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, aktiviereSektorHighlight, deaktiviereSektorHighlights, aktualisiereSektorRinge } from "./himmel.js";
@@ -245,10 +245,14 @@ let _letzteFrameZeit = performance.now() / 1000;
 Store.hydriere();
 hinweisBoxZuruecksetzen();
 
+const aktiveKamera = gibKamera() || kamera;
+const aktivesZiel = gibSteuerZiel() || steuerZiel;
+
 los(() => {
   if (renderer.domElement.clientWidth !== window.innerWidth || renderer.domElement.clientHeight !== window.innerHeight) {
     window.dispatchEvent(new Event("resize"));
   }
+  const cam = gibKamera() || aktiveKamera;
   const jetzt = performance.now() / 1000;
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
