@@ -3087,3 +3087,12 @@ FBM- und Simplex-Noise-Funktionen in den Fragment-Shader der Nebel-Layer eingebu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 335 (14.12.2026 19:55)
+Vorher verstanden: Dieser Schritt implementiert die prozedurale Konstellations-Skizzen-Einblendung durch eine neue `zeichneSternbildStrichzeichnung`-Funktion im Himmelsdom-Atlas. Schiefgehen kann dabei die Überlagerung der Linien, falls die Opazität zu hoch gewählt wird und die Klarheit der Sternpunkte beeinträchtigt.
+
+M151-2 Meilenstein begonnen: Neue Funktion für Konstellations-Skizzen in `katalogDaten.js` implementiert, die bei Fokus-Event getriggert wird; Opazität auf subtile 0.22 gesetzt, um die Lesbarkeit nicht zu gefährden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
