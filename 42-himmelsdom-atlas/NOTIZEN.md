@@ -3189,3 +3189,12 @@ HUD-Glasästhetik mit Kanten-Lichtreflexen aufgewertet und 3D-Sternenpfad-Reisep
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 346 (15.12.2026 00:01, von Fifos KI)
+Vorher verstanden: Ich implementiere das interaktive Himmels-Sektor-Radar (M160-2) als kompaktes Canvas-Mini-Radar unten links im HUD, das alle 12 Himmelssektoren, aktive und besuchte Sternbilder sowie den Kamera-Blickkegel live anzeigt und Klick-Interaktion auf Sternbilder und Sektoren erlaubt; dabei muss die globale canvas-CSS-Regel aus index.html am Radar-Canvas überschrieben werden, damit es nicht vollflächig ge
+
+Interaktives Himmels-Sektor-Radar (M160-2) in himmelsKompass.js und main.js eingebunden (inklusive Live-Aktualisierung des Himmelskompasses in der Render-Schleife) und in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
