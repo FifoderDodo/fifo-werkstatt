@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      background: #030714;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    body {
+      overflow: hidden;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: radial-gradient(circle at 50% 48%, #06112a 0%, #030714 85%);
+      height: 100%;
+      min-height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    .kosmische-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(2, 6, 16, 0.62) 100%);
+    }
+    button { font-family: inherit; }
+    .hud-glas {
+      background: rgba(4, 10, 26, 0.68);
+      border: 1px solid rgba(140, 195, 255, 0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      color: rgba(230, 242, 255, 0.92);
+      letter-spacing: 0.03em;
+      font-weight: 400;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .hud-knopf, .nav-knopf {
+      background: rgba(12, 24, 48, 0.45);
+      color: #d2e4ff;
+      border: 1px solid rgba(120, 180, 240, 0.2);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .hud-knopf:hover, .nav-knopf:hover {
+      background: rgba(26, 56, 110, 0.6);
+      border-color: rgba(160, 210, 255, 0.4);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(100, 175, 255, 0.22);
+      transform: translateY(-0.5px);
+    }
+    #katalogContainer {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      width: min(236px, calc(100vw - 28px));
+      max-height: 34vh;
+      overflow-y: auto;
+      z-index: 900;
+      padding: 8px 12px;
+      font-size: 0.7rem;
+      opacity: 0.9;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+    }
+    #katalogContainer::-webkit-scrollbar { width: 0; }
+
+    .sektor-chip.aktiv {
+      background: rgba(100,150,230,0.18) !important;
+      border-color: rgba(140,185,255,0.35) !important;
+      color: #b0d4ff !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 8px rgba(95,175,255,0.12);
+    }
+
+    @media (max-width: 479px) {
+      #katalogContainer {
+        width: calc(100vw - 12px);
+        left: 6px;
+        top: 6px;
+        max-height: 40vh;
+      }
+    }
+    @media (min-width: 480px) and (max-width: 639px) {
+      #katalogContainer { width: 210px; }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      #katalogContainer { width: 224px; }
+    }
+    @media (min-width: 900px) {
+      #katalogContainer { width: 236px; }
+    }
+    .hinweis-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      text-align: center;
+      font-size: 0.68rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      opacity: 0.82;
+      background: rgba(3, 8, 20, 0.45);
+      border: 1px solid rgba(130, 180, 240, 0.12);
+      backdrop-filter: blur(8px);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      color: rgba(220, 235, 255, 0.88);
+      letter-spacing: 0.02em;
+    }
+    .hinweis-taste {
+      display: inline;
+      padding: 0 0.15em;
+      margin: 0 0.1em;
+      border-radius: 3px;
+      background: transparent;
+      border: none;
+      color: #9fc8ff;
+      font-weight: 600;
+      font-size: 0.68em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="kosmische-vignette"></div>
+  <div id="katalogContainer" class="hud-glas">
+    <div style="font-weight: 700; margin-bottom: 10px; color: #ffffff; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</div>
+    <div id="atlasStatus" style="font-size: 0.82rem; color: #b5daff; font-weight: 500; letter-spacing: 0.08em; margin-top: 4px;">Bereit</div>
+  </div>
+    <div id="sternenpfadHud" class="hud-glas" style="position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 10; width: min(480px, calc(100vw - 24px)); padding: 10px 16px; font-size: 0.7rem; display: none; flex-direction: column; gap: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border-color: rgba(160, 200, 255, 0.15); pointer-events: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(140, 190, 255, 0.12); padding-bottom: 3px;">
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #7ad1ff; box-shadow: 0 0 6px #7ad1ff;"></span>
+        <span id="pfadTitel" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #e4f0ff;">Sternenpfad</span>
+        <span id="pfadDistanz" style="font-size: 0.6rem; color: #88b8e0; padding: 1px 5px; background: rgba(40, 90, 160, 0.18); border-radius: 3px; border: 1px solid rgba(110, 170, 230, 0.18);">SLERP 0.0°</span>
+      </div>
+      <div style="display: flex; gap: 4px;">
+        <button id="pfadWandernKnopf" class="hud-knopf" style="padding: 1px 7px; font-size: 0.62rem;">▶ Wandern</button>
+        <button id="pfadSchliessenKnopf" class="hud-knopf" style="padding: 1px 6px; font-size: 0.62rem; border-color: rgba(255,130,130,0.25); color: #ffd0d0;">✕</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <span id="pfadStationName" style="color: #98daff; font-weight: 500; font-size: 0.66rem;">Station</span>
+        <span id="pfadFortschrittText" style="font-size: 0.58rem; color: #78a0c4;">1 / 1</span>
+      </div>
+      <p id="pfadFluestern" style="font-size: 0.64rem; line-height: 1.3; color: rgba(215, 232, 255, 0.82); margin: 0; font-style: italic;">Berühre die Sterne, um ihren sphärischen Pfad zu erkunden.</p>
+    </div>
+    <div style="width: 100%; height: 2px; background: rgba(255,255,255,0.06); border-radius: 1px; overflow: hidden; margin-top: 1px;">
+      <div id="pfadLadebalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.3s ease;"></div>
+    </div>
+  </div>
+    <button id="vrKnopf" class="hud-knopf" style="position: fixed; top: 14px; right: 14px; z-index: 900; font-size: 0.72rem; padding: 6px 14px; display: none; gap: 6px;">
+      <span style="font-size: 0.85rem;">🥽</span> VR Modus
+    </button>
+    <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">H</span> Ruhe</div>
+  <script type="module" src="./main.js"></script>
+  <script type="module">
+    import { Store, Events } from './stateMachine.js';
+
+    // Mathematisch exakte sphärische Großkreis-Interpolation (SLERP)
+    export function sternenSlerp(v1, v2, t) {
+      const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
+      const vB = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
+      let dot = Math.max(-1, Math.min(1, vA.dot(vB)));
+      const omega = Math.acos(dot);
+      if (omega < 0.0008) {
+        return vA.lerp(vB, t).normalize();
+      }
+      const sinOmega = Math.sin(omega);
+      const wA = Math.sin((1 - t) * omega) / sinOmega;
+      const wB = Math.sin(t * omega) / sinOmega;
+      return new THREE.Vector3(
+        vA.x * wA + vB.x * wB,
+        vA.y * wA + vB.y * wB,
+        vA.z * wA + vB.z * wB
+      ).normalize();
+    }
+
+    export function bogenAbstandGrad(v1, v2) {
+      const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
+      const vB = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
+      const dot = Math.max(-1, Math.min(1, vA.dot(vB)));
+      return (Math.acos(dot) * 180 / Math.PI);
+    }
+
+    // Globale Schnittstelle zur Sterneninterpolation
+    window.SternenInterpolation = {
+      slerp: sternenSlerp,
+      abstandGrad: bogenAbstandGrad,
+      interpoliereGrosskreis: (punkte, schritte = 10) => {
+        if (!punkte || punkte.length < 2) return punkte || [];
+        const ergebnis = [];
+        for (let i = 0; i < punkte.length - 1; i++) {
+          for (let s = 0; s < schritte; s++) {
+            ergebnis.push(sternenSlerp(punkte[i], punkte[i + 1], s / schritte));
+          }
+        }
+        ergebnis.push(punkte[punkte.length - 1]);
+        return ergebnis;
+      }
+    };
+
+    // Narratives Archiv mit Leitsternen und Flüstern-Vignetten
+    const NARRATIVE_PFADE = {
+      "Orion": {
+        titel: "Der Jäger des Himmelsdoms",
+        stationen: [
+          { name: "Beteigeuze (α Ori)", pos: { x: 28, y: 12, z: 92 }, text: "Der scharlachrote Schulterstern. Im Dezember steht Orion am höchsten über dem Südhorizont." },
+          { name: "Bellatrix (γ Ori)", pos: { x: 38, y: 10, z: 88 }, text: "Die Kriegerin am westlichen Horizont, bläulich glimmend im ewigen Jagdzug." },
+          { name: "Gürtelsterne (Alnitak – Alnilam – Mintaka)", pos: { x: 32, y: -2, z: 92 }, text: "Die kosmische Perlenkette der Himmelsmitte. Seit Jahrtausenden Richtmaß der Seefahrer." },
+          { name: "Saiph (κ Ori)", pos: { x: 26, y: -16, z: 94 }, text: "Das funkelnde Schwertknie über den unendlichen Südweiten." },
+          { name: "Rigel (β Ori)", pos: { x: 38, y: -14, z: 90 }, text: "Der eiskalte blaue Superriese am Fuß des Jägers. Hunderttausendmal heller als unsere Sonne." }
+        ]
+      },
+      "Zwillinge": {
+        titel: "Die unzertrennlichen Brüder",
+        stationen: [
+          { name: "Kastor (α Gem)", pos: { x: 35, y: 48, z: 75 }, text: "Der sterbliche Lenker der Rosse. Ein Sechsfachsternsystem im Tanz des Lichts." },
+          { name: "Pollux (β Gem)", pos: { x: 42, y: 44, z: 74 }, text: "Der unsterbliche Faustkämpfer, gewärmt von seinem eigenen uralten Riesenstern-Begleiter." },
+          { name: "Wasat (δ Gem)", pos: { x: 38, y: 35, z: 82 }, text: "Die Himmelsmitte, an der die Ekliptik sanft vorbeizieht." },
+          { name: "Alhena (γ Gem)", pos: { x: 44, y: 22, z: 84 }, text: "Das leuchtende Brandmal, das den Fuß des Zwillingspaars krönt." }
+        ]
+      },
+      "Stier": {
+        titel: "Der Himmelsstier mit dem Feuerauge",
+        stationen: [
+          { name: "Aldebaran (α Tau)", pos: { x: 55, y: 24, z: 76 }, text: "Das rote Auge des Stiers. Wie Orion steht der Stier im Dezember am höchsten am Nachthimmel." },
+          { name: "Elnath (β Tau)", pos: { x: 48, y: 42, z: 73 }, text: "Das nördliche Horn, Brückenschlag zum goldenen Fuhrmann." },
+          { name: "Tianguan (ζ Tau)", pos: { x: 52, y: 32, z: 75 }, text: "Das südliche Horn. Hier explodierte 1054 der Stern, der den Krebsnebel gebar." }
+        ]
+      },
+      "Kassiopeia": {
+        titel: "Die thronende Himmelskönigin",
+        stationen: [
+          { name: "Caph (β Cas)", pos: { x: 0, y: 82, z: 52 }, text: "Die weiße Hand der Königin, getragen vom ewigen Zirkumpolarkreis." },
+          { name: "Schedir (α Cas)", pos: { x: 8, y: 80, z: 54 }, text: "Das königliche Herz, ein oranger Riese von erhabener Ruhe." },
+          { name: "Navi (γ Cas)", pos: { x: 12, y: 85, z: 46 }, text: "Die unberechenbare Mitte des Himmels-W, umhüllt von einer leuchtenden Gasscheibe." },
+          { name: "Ruchbah (δ Cas)", pos: { x: 18, y: 83, z: 48 }, text: "Das Knie der Königin, das im steten Rhythmus der Himmelsdrehung wandert." },
+          { name: "Segin (ε Cas)", pos: { x: 24, y: 81, z: 50 }, text: "Der östliche Ankerstern des Himmels-W, ein blau-weißer Riese im Sternenkreis." }
+        ]
+      },
+      "Löwe": {
+        titel: "Der Nemeische Löwe am Frühlingshimmel",
+        stationen: [
+          { name: "Regulus (α Leo)", pos: { x: -84, y: 12, z: 45 }, text: "Der 'Kleine König' am Herzen des Löwen. Er markiert den Frühlingspunkt der Antike." },
+          { name: "Algieba (γ Leo)", pos: { x: -80, y: 20, z: 42 }, text: "Die Mähne des majestätischen Tieres, ein prachtvoller Doppelstern von goldener Farbe." },
+          { name: "Zosma (δ Leo)", pos: { x: -88, y: 24, z: 32 }, text: "An der Hüfte des Löwen stehend, kündet dieser Stern vom hohen Stand der Sonne." },
+          { name: "Denebola (β Leo)", pos: { x: -92, y: 15, z: 24 }, text: "Der Schwanz des Löwen. Sein Verschwinden am Abendhimmel signalisiert das Ende des Frühlings." }
+        ]
+      }
+    };
+
+    // UI-Elemente
+    const hud = document.getElementById("sternenpfadHud");
+    const titelEl = document.getElementById("pfadTitel");
+    const distanzEl = document.getElementById("pfadDistanz");
+    const stationNameEl = document.getElementById("pfadStationName");
+    const fortschrittTextEl = document.getElementById("pfadFortschrittText");
+    const fluesternEl = document.getElementById("pfadFluestern");
+    const ladebalkenEl = document.getElementById("pfadLadebalken");
+    const wandernKnopf = document.getElementById("pfadWandernKnopf");
+    const schliessenKnopf = document.getElementById("pfadSchliessenKnopf");
+
+    let _aktiverPfad = null;
+    let _aktuelleStationIdx = 0;
+    let _wanderTimer = null;
+
+    function zeigePfadFuerSternbild(name) {
+      const daten = NARRATIVE_PFADE[name] || NARRATIVE_PFADE["Orion"];
+      _aktiverPfad = daten;
+      _aktuelleStationIdx = 0;
+      titelEl.textContent = daten.titel;
+      
+      let gesamtGrad = 0;
+      for (let i = 0; i < daten.stationen.length - 1; i++) {
+        gesamtGrad += bogenAbstandGrad(daten.stationen[i].pos, daten.stationen[i + 1].pos);
+      }
+      distanzEl.textContent = `SLERP ${gesamtGrad.toFixed(1)}°`;
+      
+      // M141-3: Resonanz-Choreographie initialisieren
+      if (window.findeNaechstenSternIndex && window.aktivierePfadResonanz) {
+        const pfadIndices = daten.stationen.map(st => window.findeNaechstenSternIndex(st.pos));
+        window.aktivierePfadResonanz(pfadIndices);
+      }
+
+      aktualisiereStation();
+      hud.style.display = "flex";
+    }
+
+    // 3D-Reisepunkte und sphärische Pfadlinie im Kuppelraum
+    let _pfadGruppe = null;
+    const _pfadPunktGeo = new THREE.SphereGeometry(0.72, 12, 12);
+
+    function aktualisiere3DReisepunkte(szene) {
+      if (!szene) return;
+      if (!_pfadGruppe) {
+        _pfadGruppe = new THREE.Group();
+        _pfadGruppe.name = "NarrativerSternenpfadVisuals";
+        szene.add(_pfadGruppe);
+      }
+      // Vorherige Reisepunkte & Bögen bereinigen (Shared Geometry schonen)
+      while (_pfadGruppe.children.length > 0) {
+        const kind = _pfadGruppe.children[0];
+        _pfadGruppe.remove(kind);
+        if (kind.geometry && kind.geometry !== _pfadPunktGeo) kind.geometry.dispose();
+        if (kind.material) kind.material.dispose();
+      }
+
+      if (!_aktiverPfad || hud.style.display === "none") return;
+
+      const stationen = _aktiverPfad.stationen;
+      if (stationen.length < 2) return;
+
+      // Großkreis-Pfadlinie durch SLERP-Interpolation
+      const pfadPunkte = [];
+      const kuppelRadius = 99.2;
+      for (let i = 0; i < stationen.length - 1; i++) {
+        const start = stationen[i].pos;
+        const ziel = stationen[i + 1].pos;
+        const schritte = 16;
+        for (let s = 0; s < schritte; s++) {
+          const pt = sternenSlerp(start, ziel, s / schritte).multiplyScalar(kuppelRadius);
+          pfadPunkte.push(pt);
+        }
+      }
+      const letzter = stationen[stationen.length - 1].pos;
+      pfadPunkte.push(new THREE.Vector3(letzter.x, letzter.y, letzter.z).normalize().multiplyScalar(kuppelRadius));
+
+      const linienGeo = new THREE.BufferGeometry().setFromPoints(pfadPunkte);
+      const linienMat = new THREE.LineBasicMaterial({
+        color: 0x72d0ff,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending
+      });
+      _pfadGruppe.add(new THREE.Line(linienGeo, linienMat));
+
+      // Reisepunkt-Marker (leuchtende Sphären) an jeder Station
+      stationen.forEach((st, idx) => {
+        const istAktiv = idx === _aktuelleStationIdx;
+        const mat = new THREE.MeshBasicMaterial({
+          color: istAktiv ? 0xffea78 : 0x76b5ff,
+          transparent: true,
+          opacity: istAktiv ? 0.98 : 0.52,
+          blending: THREE.AdditiveBlending
+        });
+        const mesh = new THREE.Mesh(_pfadPunktGeo, mat);
+        const pNorm = new THREE.Vector3(st.pos.x, st.pos.y, st.pos.z).normalize().multiplyScalar(kuppelRadius);
+        mesh.position.copy(pNorm);
+        mesh.scale.setScalar(istAktiv ? 1.75 : 1.0);
+        _pfadGruppe.add(mesh);
+      });
+    }
+
+    function aktualisiereStation() {
+      if (!_aktiverPfad) return;
+      const st = _aktiverPfad.stationen[_aktuelleStationIdx];
+      stationNameEl.textContent = st.name;
+      fortschrittTextEl.textContent = `${_aktuelleStationIdx + 1} / ${_aktiverPfad.stationen.length}`;
+      fluesternEl.textContent = `„${st.text}“`;
+      const p = ((_aktuelleStationIdx + 1) / _aktiverPfad.stationen.length) * 100;
+      ladebalkenEl.style.width = `${p}%`;
+
+      // 3D-Reisepunkte aktualisieren
+      if (window.__himmelsSzene) {
+        aktualisiere3DReisepunkte(window.__himmelsSzene);
+      }
+
+      // Synchronisation mit den 3 Info-Karten-Kapiteln (Mythos, Astronomie, Beobachtung)
+      try {
+        const kapitelIndex = Math.min(2, Math.floor((_aktuelleStationIdx / Math.max(1, _aktiverPfad.stationen.length)) * 3));
+        const tabs = document.querySelectorAll("#infoKarte .info-tab");
+        if (tabs && tabs[kapitelIndex]) {
+          tabs[kapitelIndex].click();
+        }
+      } catch (_) {}
+    }
+
+    function schrittVorwaerts() {
+      if (!_aktiverPfad) return;
+      _aktuelleStationIdx = (_aktuelleStationIdx + 1) % _aktiverPfad.stationen.length;
+      aktualisiereStation();
+    }
+
+    function starteWanderung() {
+      if (_wanderTimer) {
+        clearInterval(_wanderTimer);
+        _wanderTimer = null;
+        wandernKnopf.textContent = "▶ Wandern";
+        return;
+      }
+      wandernKnopf.textContent = "⏸ Pause";
+      _wanderTimer = setInterval(() => {
+        schrittVorwaerts();
+      }, 3400);
+    }
+
+    wandernKnopf.addEventListener("click", starteWanderung);
+    schliessenKnopf.addEventListener("click", () => {
+      if (_wanderTimer) { clearInterval(_wanderTimer); _wanderTimer = null; }
+      hud.style.display = "none";
+      if (window.__himmelsSzene) aktualisiere3DReisepunkte(window.__himmelsSzene);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "p" || e.key === "P") {
+        if (hud.style.display === "none" || !hud.style.display) {
+          zeigePfadFuerSternbild("Orion");
+        } else {
+          hud.style.display = "none";
+          if (_wanderTimer) { clearInterval(_wanderTimer); _wanderTimer = null; }
+        }
+      }
+    });
+
+    // An Store-Fokus koppeln
+    try {
+      Store.on(Events.FOKUS_WECHSEL, (sternbild) => {
+        if (sternbild && sternbild.name && NARRATIVE_PFADE[sternbild.name]) {
+          zeigePfadFuerSternbild(sternbild.name);
+        }
+      });
+    } catch (_) {}
+
+    // M141-4: Stabilisierte Gesten-gestützte Sternbild-Projektion
+    let _gestenMaus = new THREE.Vector2();
+    let _istGreifend = false;
+    const _gestenRaycaster = new THREE.Raycaster();
+    const _projektionsSchale = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 99.4);
+    const _linienBackups = new Map();
+    let _scanneTimer = 0;
+    let _greifbareLinien = [];
+
+    window.addEventListener("mousemove", (e) => {
+      _gestenMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
+      _gestenMaus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    window.addEventListener("mousedown", (e) => { if (e.button === 0) _istGreifend = true; });
+    window.addEventListener("mouseup", () => _istGreifend = false);
+    window.addEventListener("touchstart", () => _istGreifend = true, { passive: true });
+    window.addEventListener("touchend", () => _istGreifend = false, { passive: true });
+
+    function loopGestenProjektion() {
+      requestAnimationFrame(loopGestenProjektion);
+      const szene = window.__himmelsSzene;
+      if (!szene) return;
+
+      if (!window.__himmelsKamera) {
+        szene.traverse(obj => { if (obj.isPerspectiveCamera) window.__himmelsKamera = obj; });
+        if (!window.__himmelsKamera) return;
+      }
+
+      // Periodisches Scannen nach interaktiven Linien (alle 120 Frames oder bei Bedarf)
+      _scanneTimer--;
+      if (_scanneTimer <= 0 || (_istGreifend && _greifbareLinien.length === 0)) {
+        _greifbareLinien = [];
+        szene.traverse(child => {
+          if (child.isLine && child.visible && (child.userData.greifbar || child.name.includes("Sternbild"))) {
+            _greifbareLinien.push(child);
+          }
+        });
+        _scanneTimer = 120;
+      }
+
+      _gestenRaycaster.setFromCamera(_gestenMaus, window.__himmelsKamera);
+      const hit = new THREE.Vector3();
+      const treffer = _gestenRaycaster.ray.intersectSphere(_projektionsSchale, hit);
+
+      _greifbareLinien.forEach(child => {
+        if (!_linienBackups.has(child.uuid)) {
+          _linienBackups.set(child.uuid, {
+            pos: child.geometry.attributes.position.array.slice(),
+            opa: child.material.opacity || 0.4,
+            deformiert: false
+          });
+        }
+        
+        const attr = child.geometry.attributes.position;
+        const backup = _linienBackups.get(child.uuid);
+        let hatAenderung = false;
+
+        for (let i = 0; i < attr.count; i++) {
+          const ox = backup.pos[i * 3], oy = backup.pos[i * 3 + 1], oz = backup.pos[i * 3 + 2];
+          const vBasis = new THREE.Vector3(ox, oy, oz);
+          const vAktuell = new THREE.Vector3(attr.getX(i), attr.getY(i), attr.getZ(i));
+          
+          let vZiel = vBasis.clone();
+          if (_istGreifend && treffer) {
+            const d = vBasis.distanceTo(hit);
+            if (d < 45) { // Erhöhter Einflussradius für organischeres Gefühl
+              const f = Math.pow(1.0 - d / 45, 2.8) * 1.35;
+              vZiel.lerp(hit, f * 0.35).normalize().multiplyScalar(99.4);
+            }
+          }
+
+          // Elastische Rückfederung oder proaktive Auslenkung
+          if (vAktuell.distanceToSquared(vZiel) > 0.0001) {
+            vAktuell.lerp(vZiel, _istGreifend ? 0.42 : 0.075);
+            attr.setXYZ(i, vAktuell.x, vAktuell.y, vAktuell.z);
+            hatAenderung = true;
+          }
+        }
+
+        if (hatAenderung) {
+          attr.needsUpdate = true;
+          backup.deformiert = true;
+        } else if (!_istGreifend) {
+          backup.deformiert = false;
+        }
+
+        // Visuelles Feedback: Sanftes Aufglimmen bei Deformation
+        const zielOpa = backup.deformiert ? Math.min(0.95, backup.opa + 0.38) : backup.opa;
+        if (Math.abs(child.material.opacity - zielOpa) > 0.01) {
+          child.material.opacity += (zielOpa - child.material.opacity) * 0.12;
+        }
+      });
+    }
+    loopGestenProjektion();
+
+    // M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und WebXR-Input-Handler
+    const vrKnopf = document.getElementById("vrKnopf");
+    let _aktiveXRSession = null;
+    const _xrControllerRays = [];
+
+    function initialisiereXRSupport() {
+      if (!navigator.xr) return;
+
+      navigator.xr.isSessionSupported("immersive-vr").then(unterstuetzt => {
+        if (!unterstuetzt) return;
+        vrKnopf.style.display = "inline-flex";
+
+        vrKnopf.addEventListener("click", () => {
+          if (!_aktiveXRSession) {
+            navigator.xr.requestSession("immersive-vr", {
+              optionalFeatures: ["local-floor", "bounded-floor", "hand-tracking"]
+            }).then(session => starteXRSession(session));
+          } else {
+            _aktiveXRSession.end();
+          }
+        });
+      }).catch(() => {});
+    }
+
+    function optimiereXRKameraMatrizen(renderer, kamera) {
+      if (!renderer?.xr || !kamera) return;
+      renderer.xr.enabled = true;
+      // Clipping-Ebenen für stereoskopische Kuppel-Projektion harmonisieren
+      kamera.near = 0.08;
+      kamera.far = 420.0;
+      kamera.updateProjectionMatrix();
+
+      // Stereoskopische Matrix-Stabilisierung bei Kameraschwenks & M160-1 Tiefen-Harmonisierung
+      const xrKamera = renderer.xr.getCamera(kamera);
+      if (xrKamera && xrKamera.cameras) {
+        xrKamera.cameras.forEach(camEye => {
+          camEye.near = kamera.near;
+          camEye.far = kamera.far;
+          camEye.updateProjectionMatrix();
+        });
+      }
+
+      // Tiefensortierung aller Sternbild-Linien für flimmerfreie VR-Immersion
+      if (window.__himmelsSzene) {
+        window.__himmelsSzene.traverse(obj => {
+          if (obj.isLine && obj.material) {
+            obj.material.depthWrite = false;
+          }
+        });
+      }
+    }
+
+    function baueControllerRayMesh() {
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0, 0, -85)
+      ]);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x76b5ff,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending
+      });
+      return new THREE.Line(geo, mat);
+    }
+
+    function starteXRSession(session) {
+      _aktiveXRSession = session;
+      vrKnopf.innerHTML = '<span style="font-size: 0.85rem;">✕</span> VR Beenden';
+      vrKnopf.style.borderColor = "rgba(255, 120, 120, 0.4)";
+
+      const szene = window.__himmelsSzene;
+      let renderer = null;
+      szene?.traverse(o => {
+        if (o.type === "Scene" && window.__himmelsRenderer) renderer = window.__himmelsRenderer;
+      });
+      if (!renderer && window.__himmelsKamera) {
+        // Fallback: Renderer über Canvas erfassen
+        const canvas = document.querySelector("canvas");
+        if (canvas && window.__himmelsKamera) {
+          renderer = canvas.__threeRenderer || null;
+        }
+      }
+
+      if (renderer) {
+        optimiereXRKameraMatrizen(renderer, window.__himmelsKamera);
+        renderer.xr.setSession(session);
+
+        // Input-Handler für Headset-Controller einrichten
+        for (let i = 0; i < 2; i++) {
+          const controller = renderer.xr.getController(i);
+          if (controller) {
+            const rayMesh = baueControllerRayMesh();
+            controller.add(rayMesh);
+            szene.add(controller);
+            _xrControllerRays.push({ controller, rayMesh });
+
+            controller.addEventListener("selectstart", () => {
+              rayMesh.material.opacity = 0.95;
+              rayMesh.material.color.setHex(0xffea78);
+              // Raycast-Interaktion im 3D-Kuppelraum
+              if (window.findeNaechstenSternIndex) {
+                const tempMat = new THREE.Matrix4();
+                tempMat.extractRotation(controller.matrixWorld);
+                const dir = new THREE.Vector3(0, 0, -1).applyMatrix4(tempMat).normalize();
+                const pos = dir.clone().multiplyScalar(99.4);
+                const sIdx = window.findeNaechstenSternIndex(pos);
+                if (window.aktivierePfadResonanz) window.aktivierePfadResonanz([sIdx]);
+              }
+            });
+
+            controller.addEventListener("selectend", () => {
+              rayMesh.material.opacity = 0.65;
+              rayMesh.material.color.setHex(0x76b5ff);
+            });
+          }
+        }
+      }
+
+      session.addEventListener("end", () => {
+        _aktiveXRSession = null;
+        vrKnopf.innerHTML = '<span style="font-size: 0.85rem;">🥽</span> VR Modus';
+        vrKnopf.style.borderColor = "rgba(100, 160, 220, 0.15)";
+        _xrControllerRays.forEach(c => {
+          if (c.controller?.parent) c.controller.parent.remove(c.controller);
+        });
+        _xrControllerRays.length = 0;
+      });
+    }
+
+    initialisiereXRSupport();
+  </script>
+</body>
+</html>
