@@ -2956,3 +2956,12 @@ Zentrale `himmelRotation`-Gruppe eingeführt, um Layer-Updates zu bündeln; Rend
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 321 (14.12.2026 14:50)
+Vorher verstanden: Der Himmelsdom-Atlas wird um das Frühlingssternbild „Löwe“ erweitert, inklusive mythologischem Pfad zum Nemeischen Löwen, während die Meilenstein-Planung für die nächste Hauptversion (v151) eingeleitet wird. Ein Fehler bei der Pfad-Interpolation für das neue Sternbild könnte zu visuellen Sprüngen führen, wenn die sphärischen Koordinaten nicht präzise gesetzt sind.
+
+Das Sternbild „Löwe“ wurde in die Katalogdaten, die Mythos-Vignetten und die narrativen Pfade integriert; zudem wurden neue Meilensteine für die Version 151 im Plan festgehalten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
