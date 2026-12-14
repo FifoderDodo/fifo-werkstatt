@@ -404,7 +404,12 @@ export function aktualisiereSternenstaub(kamera) {
   _staubMesh.geometry.attributes.position.needsUpdate = true;
 }
 
-let _nebelSys = { schichten: [] };
+let _nebelSys = {
+  geometry: null,
+  material: null,
+  mesh: null,
+  schichten: []
+};
 
 export function erzeugeDeepSpaceNebel(szene) {
   _nebelSys.schichten = [];
@@ -457,7 +462,7 @@ export function erzeugeDeepSpaceNebel(szene) {
     geo.setAttribute('aHelligkeit', new THREE.BufferAttribute(hell, 1));
 
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uOpazitaet: { value: c.opa }, uZeit: { value: 0 } },
+      uniforms: { uTime: { value: 0 }, uOpazitaet: { value: c.opa }, uZeit: { value: 0 } },
       vertexShader: `
         attribute float aSkalierung, aHelligkeit;
         attribute vec3 aFarbe;
