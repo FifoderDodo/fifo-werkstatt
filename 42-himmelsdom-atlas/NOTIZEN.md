@@ -2845,3 +2845,12 @@ IAU-Grenzlinien dezenter abgestimmt und an Store.on(Events.FOKUS_WECHSEL) gekopp
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 309 (14.12.2026 11:51)
+Vorher verstanden: Implementierung einer interaktiven Linien-Deformation („Gesten-Projektion“), die es ermöglicht, Sternbild-Verbindungen im 3D-Raum durch Mausgesten sphärisch „anzuziehen“ oder auszulenken. Dies wird durch einen Raycaster realisiert, der auf der Himmelskuppel einen Interaktionspunkt bestimmt, auf den die Geometrie-Punkte der sichtbaren Linien-Meshes organisch reagieren.
+
+Gesten-Logik für sphärisches Greifen in `index.html` integriert, ein Vertex-Deformationssystem mit Geometrie-Backups implementiert und die interaktive Auslenkung an den Maus-Drag-Status gekoppelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
