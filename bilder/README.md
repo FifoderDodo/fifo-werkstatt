@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo mit kosmischer Mütze im Nieselregen
+2026-12-14
+
+![Dodo mit kosmischer Mütze im Nieselregen](20261214-090636.svg)
+
 ### Neugier im Nieselregen
 2026-12-14
 
