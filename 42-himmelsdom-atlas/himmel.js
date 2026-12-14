@@ -411,20 +411,94 @@ let _nebelSys = {
   schichten: []
 };
 
+// 3D Simplex Noise für prozedurale Gas-Strukturen (optimiert für GPU)
+const _simplexNoise3D = `
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+float snoise(vec3 v) {
+  const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i  = floor(v + dot(v, C.yyy));
+  vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz);
+  vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy);
+  vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx;
+  vec3 x2 = x0 - i2 + C.yyy;
+  vec3 x3 = x0 - D.yyy;
+  i = mod289(i);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0))
+    + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+    + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 0.142857142857;
+  vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z);
+  vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy;
+  vec4 y = y_ * ns.x + ns.yyyy;
+  vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy);
+  vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0)*2.0 + 1.0;
+  vec4 s1 = floor(b1)*2.0 + 1.0;
+  vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+  vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x);
+  vec3 p1 = vec3(a0.zw, h.y);
+  vec3 p2 = vec3(a1.xy, h.z);
+  vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+  m = m * m;
+  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+}
+`;
+
+// Fractal Brownian Motion für mehrschichtige Gas-Details
+const _fbm3D = `
+float fbm(vec3 p, int octaves, float lacunarity, float gain) {
+  float amplitude = 0.5;
+  float frequency = 1.0;
+  float sum = 0.0;
+  for (int i = 0; i < 8; i++) {
+    if (i >= octaves) break;
+    sum += amplitude * snoise(p * frequency);
+    amplitude *= gain;
+    frequency *= lacunarity;
+  }
+  return sum;
+}
+`;
+
+// Henyey-Greenstein Phasenfunktion für volumetrische Lichtstreuung
+const _henyeyGreenstein = `
+float henyeyGreenstein(float cosTheta, float g) {
+  float denom = 1.0 + g*g - 2.0*g*cosTheta;
+  return (1.0 - g*g) / (denom * sqrt(denom)) * (1.0 / (4.0 * 3.14159265));
+}
+`;
+
 export function erzeugeDeepSpaceNebel(szene) {
   _nebelSys.schichten = [];
   const cfg = [
-    { typ: 'kern', n: 150, r: 108, pf: 0.025, groesse: 175.0, opa: 0.052, breite: 0.28 },
-    { typ: 'bogen', n: 280, r: 128, pf: 0.048, groesse: 152.0, opa: 0.062, breite: 0.19 },
-    { typ: 'schleier', n: 240, r: 158, pf: 0.085, groesse: 175.0, opa: 0.048, breite: 0.34 },
-    { typ: 'tiefe', n: 140, r: 196, pf: 0.14, groesse: 205.0, opa: 0.045, breite: 0.85 }
+    { typ: 'kern', n: 140, r: 108, pf: 0.025, groesse: 180.0, opa: 0.048, breite: 0.28, dichte: 1.15 },
+    { typ: 'bogen', n: 260, r: 128, pf: 0.048, groesse: 155.0, opa: 0.058, breite: 0.19, dichte: 0.95 },
+    { typ: 'schleier', n: 220, r: 158, pf: 0.085, groesse: 178.0, opa: 0.044, breite: 0.34, dichte: 0.75 },
+    { typ: 'tiefe', n: 130, r: 196, pf: 0.14, groesse: 208.0, opa: 0.042, breite: 0.85, dichte: 0.55 }
   ];
   const gruppe = new THREE.Group(); gruppe.name = "deepSpaceNebel";
-  const cKern = new THREE.Color(0xb88c68), cViolett = new THREE.Color(0x5c429a), cIndigo = new THREE.Color(0x224496), cCyan = new THREE.Color(0x1b548a);
+  const cKern = new THREE.Color(0xb88c68), cViolett = new THREE.Color(0x5c429a), cIndigo = new THREE.Color(0x224496), cCyan = new THREE.Color(0x1b548a), cWarm = new THREE.Color(0xd4a574);
   const punkt = new THREE.Vector3();
 
   _nebelSys.schichten = cfg.map((c) => {
-    const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n), farben = new Float32Array(c.n * 3), hell = new Float32Array(c.n);
+    const pos = new Float32Array(c.n * 3), scal = new Float32Array(c.n), farben = new Float32Array(c.n * 3), hell = new Float32Array(c.n), seed = new Float32Array(c.n);
     for (let i = 0; i < c.n; i++) {
       let th, streuung;
       if (c.typ === 'kern') {
@@ -443,16 +517,20 @@ export function erzeugeDeepSpaceNebel(szene) {
       pos.set([punkt.x, punkt.y, punkt.z], i * 3);
 
       const kernNaehe = Math.exp(-Math.pow(_winkelAbstand(th, _KERN_WINKEL) / 0.95, 2));
-      const wolkenWelle = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(th * 3.0 + 0.7) * Math.cos(th * 5.0 - 0.4));
       const bandMitte = Math.exp(-Math.pow(streuung / Math.max(0.08, c.breite), 2) * 1.6);
-      const farbe = cIndigo.clone().lerp(cCyan, 0.45 * (0.5 + 0.5 * Math.sin(th * 2.0)));
+      let farbe = cIndigo.clone().lerp(cCyan, 0.45 * (0.5 + 0.5 * Math.sin(th * 2.0)));
       farbe.lerp(cViolett, 0.22 + 0.45 * kernNaehe);
-      if (c.typ === 'kern') farbe.lerp(cKern, 0.28 + 0.42 * kernNaehe * bandMitte);
-      else farbe.lerp(cKern, 0.16 * kernNaehe * bandMitte);
+      if (c.typ === 'kern') {
+        farbe.lerp(cKern, 0.32 + 0.38 * kernNaehe * bandMitte);
+        farbe.lerp(cWarm, 0.15 * kernNaehe * bandMitte);
+      } else {
+        farbe.lerp(cKern, 0.14 * kernNaehe * bandMitte);
+      }
 
       farben.set([farbe.r, farbe.g, farbe.b], i * 3);
-      scal[i] = 0.78 + Math.random() * 0.65 + kernNaehe * 0.2;
-      hell[i] = (0.52 + 0.52 * kernNaehe) * wolkenWelle * (0.65 + 0.35 * bandMitte);
+      scal[i] = 0.82 + Math.random() * 0.58 + kernNaehe * 0.18;
+      hell[i] = (0.55 + 0.45 * kernNaehe) * (0.7 + 0.3 * bandMitte) * c.dichte;
+      seed[i] = Math.random() * 100.0;
     }
 
     const geo = new THREE.BufferGeometry();
@@ -460,42 +538,92 @@ export function erzeugeDeepSpaceNebel(szene) {
     geo.setAttribute('aSkalierung', new THREE.BufferAttribute(scal, 1));
     geo.setAttribute('aFarbe', new THREE.BufferAttribute(farben, 3));
     geo.setAttribute('aHelligkeit', new THREE.BufferAttribute(hell, 1));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
 
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uOpazitaet: { value: c.opa }, uZeit: { value: 0 } },
+      uniforms: { 
+        uTime: { value: 0 }, 
+        uOpazitaet: { value: c.opa }, 
+        uKameraPos: { value: new THREE.Vector3() },
+        uLichtDir: { value: new THREE.Vector3(0.3, 0.8, -0.5).normalize() },
+        uGalaktikNeigung: { value: new THREE.Euler(0.52, 0.25, -0.38) }
+      },
       vertexShader: `
-        attribute float aSkalierung, aHelligkeit;
+        ${_simplexNoise3D}
+        ${_fbm3D}
+        attribute float aSkalierung, aHelligkeit, aSeed;
         attribute vec3 aFarbe;
-        uniform float uZeit;
+        uniform float uTime;
+        uniform vec3 uKameraPos;
         varying vec3 vFarbe;
         varying float vAlpha;
+        varying vec3 vWeltPos;
+        varying float vSeed;
+        varying float vGasDichte;
         void main() {
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float puls = 0.94 + 0.06 * sin(uZeit * 0.38 + position.y * 0.02 + position.z * 0.015);
-          gl_PointSize = ${c.groesse.toFixed(1)} * aSkalierung * puls * (210.0 / max(22.0, -mv.z));
+          vWeltPos = position;
+          vSeed = aSeed;
+          
+          // Prozedurale Gas-Dichte via FBM (weltraum-basiert für Kohärenz)
+          vec3 noisePos = position * 0.008 + uTime * 0.0003;
+          float gasBase = fbm(noisePos, 4, 2.1, 0.52);
+          float gasDetail = fbm(noisePos * 3.5 + 123.4, 3, 2.0, 0.45);
+          vGasDichte = clamp(gasBase * 0.65 + gasDetail * 0.35, 0.0, 1.0);
+          
+          // Pulsation basierend auf Gas-Dichte
+          float puls = 0.92 + 0.08 * sin(uTime * 0.35 + position.y * 0.015 + vSeed) * vGasDichte;
+          gl_PointSize = ${c.groesse.toFixed(1)} * aSkalierung * puls * (220.0 / max(24.0, -mv.z));
           gl_Position = projectionMatrix * mv;
           vFarbe = aFarbe;
-          vAlpha = aHelligkeit * (0.7 + 0.3 * sin(uZeit * 0.45 + position.x * 0.012));
+          vAlpha = aHelligkeit * (0.65 + 0.35 * vGasDichte) * (0.75 + 0.25 * sin(uTime * 0.42 + position.x * 0.01 + vSeed));
         }
       `,
       fragmentShader: `
-        uniform float uOpazitaet, uZeit;
+        ${_henyeyGreenstein}
+        uniform float uOpazitaet, uTime;
+        uniform vec3 uKameraPos, uLichtDir;
         varying vec3 vFarbe;
         varying float vAlpha;
+        varying vec3 vWeltPos;
+        varying float vSeed;
+        varying float vGasDichte;
         void main() {
-          float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv) * 2.0;
           if (d > 1.0) discard;
-          float noise = (sin(gl_PointCoord.x * 12.0 + uZeit * 0.2) * cos(gl_PointCoord.y * 15.0 - uZeit * 0.3)) * 0.5 + 0.5;
-          float gas = smoothstep(0.15, 0.85, noise * (1.0 - d * 0.6));
-          float schleier = exp(-d * d * 3.8) * (1.0 - d * 0.2) * (0.65 + 0.35 * gas);
-          gl_FragColor = vec4(vFarbe, schleier * uOpazitaet * vAlpha);
+          
+          // Weicher radialer Abfall mit Gas-Dichte-Modulation
+          float kernFalloff = exp(-d * d * (3.5 + 2.5 * vGasDichte));
+          
+          // Prozedurale Gas-Struktur im Fragment (Detail-Noise)
+          vec2 noiseUV = gl_PointCoord * 8.0 + uTime * 0.05 + vSeed;
+          float detailNoise = sin(noiseUV.x * 1.3 + noiseUV.y * 0.7) * cos(noiseUV.y * 1.1 - noiseUV.x * 0.9) * 0.5 + 0.5;
+          float gasStruktur = smoothstep(0.25, 0.85, detailNoise * (1.0 - d * 0.55) * vGasDichte);
+          
+          // Volumetrische Lichtstreuung (Henyey-Greenstein Approximation)
+          vec3 viewDir = normalize(uKameraPos - vWeltPos);
+          float cosTheta = dot(viewDir, uLichtDir);
+          float streuung = henyeyGreenstein(cosTheta, 0.35) * 0.15;
+          
+          // Kombinierte Opazität: Kern + Gas-Struktur + Streuung
+          float basisAlpha = kernFalloff * (0.55 + 0.45 * gasStruktur);
+          float gesamtAlpha = basisAlpha * (1.0 + streuung * vGasDichte);
+          
+          // Farb-Temperatur-Variation basierend auf Gas-Dichte
+          vec3 finaleFarbe = vFarbe;
+          finaleFarbe.r *= 1.0 + 0.12 * vGasDichte;
+          finaleFarbe.g *= 1.0 + 0.06 * vGasDichte;
+          finaleFarbe.b *= 1.0 - 0.04 * vGasDichte;
+          
+          gl_FragColor = vec4(finaleFarbe, gesamtAlpha * uOpazitaet * vAlpha);
         }
       `,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
     const m = new THREE.Points(geo, mat);
     m.frustumCulled = false;
-    m.userData = { pf: c.pf, bRotY: 0, baseOpa: c.opa };
+    m.userData = { pf: c.pf, bRotY: 0, baseOpa: c.opa, typ: c.typ };
     gruppe.add(m);
     return m;
   });
@@ -506,16 +634,24 @@ export function aktualisiereDeepSpaceNebel(kamera, maus = { x: 0, y: 0 }, dt = 0
   if (!_nebelSys.schichten.length) return;
   const t = performance.now() * 0.001;
   _nebelSys.schichten.forEach(m => {
-    m.material.uniforms.uZeit.value = t;
-    const pf = m.userData.pf, dichte = Math.sin(t * 0.22) * 0.06 + 0.08;
-    m.material.uniforms.uOpazitaet.value = m.userData.baseOpa * (1.0 + dichte);
-    const zx = (maus.y || 0) * pf * 0.18 + (kamera ? kamera.position.y * 0.0007 * pf : 0);
-    const zy = (maus.x || 0) * pf * 0.18 + (kamera ? kamera.position.x * 0.0007 * pf : 0);
-    m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, zx, 0.05);
-    m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, m.userData.bRotY + zy + t * 0.0004 * pf, 0.05);
+    m.material.uniforms.uTime.value = t;
     if (kamera) {
-      m.position.x = THREE.MathUtils.lerp(m.position.x, -kamera.position.x * pf * 0.45, 0.05);
-      m.position.y = THREE.MathUtils.lerp(m.position.y, -kamera.position.y * pf * 0.45, 0.05);
+      m.material.uniforms.uKameraPos.value.copy(kamera.position);
+    }
+    const pf = m.userData.pf;
+    const dichte = Math.sin(t * 0.18) * 0.05 + 0.07;
+    m.material.uniforms.uOpazitaet.value = m.userData.baseOpa * (1.0 + dichte);
+    
+    // Sanfte Parallax-Rotation mit Maus und Kamera
+    const zx = (maus.y || 0) * pf * 0.15 + (kamera ? kamera.position.y * 0.0006 * pf : 0);
+    const zy = (maus.x || 0) * pf * 0.15 + (kamera ? kamera.position.x * 0.0006 * pf : 0);
+    m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, zx, 0.04);
+    m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, m.userData.bRotY + zy + t * 0.00035 * pf, 0.04);
+    
+    // Parallax-Versatz für Tiefe
+    if (kamera) {
+      m.position.x = THREE.MathUtils.lerp(m.position.x, -kamera.position.x * pf * 0.4, 0.04);
+      m.position.y = THREE.MathUtils.lerp(m.position.y, -kamera.position.y * pf * 0.4, 0.04);
     }
   });
 }
