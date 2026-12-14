@@ -404,9 +404,10 @@ export function aktualisiereSternenstaub(kamera) {
   _staubMesh.geometry.attributes.position.needsUpdate = true;
 }
 
-const _nebelSys = { schichten: [] };
+let _nebelSys = { schichten: [] };
 
 export function erzeugeDeepSpaceNebel(szene) {
+  _nebelSys.schichten = [];
   const cfg = [
     { typ: 'kern', n: 150, r: 108, pf: 0.025, groesse: 175.0, opa: 0.052, breite: 0.28 },
     { typ: 'bogen', n: 280, r: 128, pf: 0.048, groesse: 152.0, opa: 0.062, breite: 0.19 },
