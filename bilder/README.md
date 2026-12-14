@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Euphorischer Regenvogel im Dodo-Stil
+2026-12-14
+
+![Euphorischer Regenvogel im Dodo-Stil](20261214-200500.svg)
+
 ### 6-Grad-Meise im Regen
 2026-12-14
 
