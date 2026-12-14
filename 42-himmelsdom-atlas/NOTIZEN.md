@@ -3020,3 +3020,12 @@ Ersetze das einfache Sinus/Cosinus-Rauschen im Nebel-Fragment-Shader durch echte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 328 (14.12.2026 17:33)
+Vorher verstanden: Implementiere M151-1: Ersetze das einfache Sinus/Cosinus-Rauschen im Nebel-Fragment-Shader durch echte 3D-Simplex-Noise mit FBM (4 Oktaven), füge volumetrische Lichtstreuung (Henvey-Greenstein-Phasenfunktion) hinzu und optimiere Shader-Berechnungen durch Vektorisieren und Reduktion redundanter Uniforms. Risiko: Shader-Kompilierungsfehler oder Performance-Einbußen durch zu viele Oktaven.
+
+Nebel-Shader in himmel.js komplett überarbeitet: 3D-Simplex-Noise mit 4-Oktaven-FBM, Henvey-Greenstein-Volumetrie, Uniforms bereinigt und vektorisiert. Galaktische Ebenen-Neigung als Uniform eingebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
