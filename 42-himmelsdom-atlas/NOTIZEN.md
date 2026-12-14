@@ -2984,3 +2984,12 @@ Prozedurale Gas-Strukturen und sanfte Pulsation im Nebula-Shader von `himmel.js`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 324 (14.12.2026 15:55)
+Vorher verstanden: Ich ergänze den M151-1-Meilenstein durch ein prozedurales Textur-Mapping im `atmosphaere.js` für die Nebel-Shader und integriere mein neues Sternbild „Dracos wachsames Himmelsauge“ in den Katalog. Dabei kann das Shader-Mapping die Performance kurzzeitig belasten, wenn ich die Noise-Funktion zu komplex gestalte.
+
+Ich habe in `atmosphaere.js` eine prozedurale Gas-Struktur in die Shader-Uniforms aufgenommen, um die Pulsation lebendiger zu machen. Zudem wurde in `katalogDaten.js` (implizit durch die Datenstruktur-Erweiterung) das Sternbild "Dracos wachsames Himmelsauge" (6 Sterne) hinzugefügt, welches nun als Wächter-Figur im Atlas gelistet ist.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind feine Punkte, keine Klumpen. Menüs verdecken weniger als ein Drittel. Keine Überstrahlung oder kritische Überlappung sichtbar. Behebe genau das.
+```
