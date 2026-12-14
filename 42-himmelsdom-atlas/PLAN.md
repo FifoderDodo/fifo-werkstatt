@@ -179,7 +179,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M136-2: Sternen-Brillanz & HUD-Glas-Integration – Klarer sichtbare, nadelscharfe Sternpunkte (Kern-Exponent 48, PointSize 2.4–7.2) und nahtlose Glas-HUD-Integration des unteren Hinweis-Balkens.
 - [x] Politur: Sternpunkt-Sichtbarkeit & Shader-Fix (`uKernExponent` nicht mehr per Frame auf 220 überschreiben, Kern-Exponent 34, Bloom-Multiplikator 0.82, PointSize 2.8–8.2) sowie ungenutzte Imports & redundante Frame-Hydrierung in `main.js` bereinigen.
 - [x] M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
-- [ ] M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
+- [x] M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
 
 ## Nächstes Mal
-M136-4 komplettiert: Sektor-Filter-Chips im Katalog mit CSS-Transition (Opacity/Transform), 3D-Sektor-Highlight via Ring-Meshes mit sanftem Einblenden (0.6s ease-out), responsive Container-Breite (268/256/240/100vw) bei Resize-Event getestet. Beim nächsten Meilenstein (M137-1) finale Version-136-Politur: Performance-Profiling, Shader-Parameter-Feinjustierung und Abschluss-Dokumentation.
+M136-4 komplettiert: Sanfte 3D-Sektor-Ring-Übergänge bei Sektorwechsel im Katalog aktiviert, responsive UI-Skalierung verfeinert und Render-Schleife für Sektor-Highlights eingebunden. Beim nächsten Meilenstein (M137-1) finale Version-136-Politur: Performance-Profiling, Shader-Parameter-Feinjustierung und Abschluss-Dokumentation.
