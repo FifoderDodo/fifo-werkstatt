@@ -25,12 +25,18 @@ window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
+// Zentrales Himmels-Karussell für alle rotierenden Elemente (M150-3)
+const himmelRotation = new THREE.Group();
+himmelRotation.name = "HimmelRotation";
+szene.add(himmelRotation);
+
 // Sterne visuell akzentuieren gegen Klumpen und Verblassen
 konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 320.0, minOpazitaet: 0.62 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
+himmelRotation.add(sternMesh);
 erzeugeDeepSpaceNebel(szene);
 erzeugeSternenstaub(szene, 360);
 const sternSchnuppen = erzeugeSternschnuppen(szene);
@@ -138,9 +144,11 @@ for (const sb of STERNBILDER) {
 
 const sternbildLinienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, _linienProSternbild);
 verfeinereClusterLeuchten(sternbildLinienGruppe, sternMesh, STERNBILDER, sternPositionen);
+himmelRotation.add(sternbildLinienGruppe);
 
 initialisiereHimmelsKompass();
 const himmelsRinge = erzeugeHimmelsRinge(szene);
+himmelRotation.add(himmelsRinge);
 initialisiereSektorHighlights(szene);
 
 // M131: Ekliptik-Projektion (Sonnenbahn)
@@ -154,7 +162,7 @@ for (let i = 0; i <= 128; i++) {
 const ekGeo = new THREE.BufferGeometry().setFromPoints(ekPts);
 const ekMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.12, depthWrite: false });
 _ekliptikGruppe.add(new THREE.Line(ekGeo, ekMat));
-szene.add(_ekliptikGruppe);
+himmelRotation.add(_ekliptikGruppe);
 
 initialisiereKarte();
 
@@ -257,21 +265,29 @@ los(() => {
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
 
+  aktualisiereHimmelsMechanik(cam, dt, jetzt);
+});
+
+/**
+ * Optimierte Subsystem-Delegation (M150-3)
+ * Reduziert die main.js Loop-Komplexität durch logische Kapselung.
+ */
+function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
-  // M133: Ephemeriden-Logik: Rotationsrate basierend auf siderischem Tag (0.0000727 rad/s)
-  himmelWinkel = zeitBasis + (jetzt * 0.0000727 * Store.get("zeit.speed"));
-  [sternMesh, sternbildLinienGruppe, himmelsRinge, _ekliptikGruppe].forEach(obj => {
-    if (obj) { obj.rotation.y = himmelWinkel; }
-  });
+  // M133: siderische Rotation (0.0000727 rad/s)
+  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
+  himmelRotation.rotation.y = himmelWinkel;
 
   // Atmosphärischer Flow für Sternbilder & Halo-Atmung
   const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
-  justiereClusterHalo({ weichheit: 0.42 + _haloPuls, kernKontrast: 1.55 - _haloPuls * 1.2 });
+  justiereClusterHalo({ 
+    weichheit: 0.42 + _haloPuls, 
+    kernKontrast: 1.55 - _haloPuls * 1.2 
+  });
 
-  // Optimierte Subsystem-Delegation
   aktualisiereKameraSteuerung(dt);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmel(cam, mausOffset, dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
-});
+}
