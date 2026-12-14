@@ -3056,3 +3056,12 @@ Ich habe die Shader-Logik in `himmel.js` angepasst, um durch eine differenzierte
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 7 von 10): Das zentrale quadratische Auswahlfeld wirkt wie ein Fremdkörper und verdeckt einen erheblichen Teil der Sternkarte, was die Immersion stört. Die UI-Elemente am unteren Rand (P, H) wirken unsauber eingebettet. Die Skalierung und Anordnung der Elemente wirkt eher wie ein technisches Interface als wie  Behebe genau das.
 ```
+
+## Teil 332 (14.12.2026 18:56)
+Vorher verstanden: Die UI-Elemente (zentrales HUD unten, Katalog links, Hinweis-Box) wirken zu kastenförmig, technisch und verdecken den Sternenhimmel – sie sollen immersiver, gläserner und zurückhaltender werden, ohne neue Funktionen hinzuzufügen.
+
+Hinweis-Box von Box zu reinem Text mit Schatten reduziert, Key-Hints ohne Hintergrund, Sternenpfad-HUD kompakter und transparenter, Katalog-Container schmaler und matter – alles für freieren Himmelsblick. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
