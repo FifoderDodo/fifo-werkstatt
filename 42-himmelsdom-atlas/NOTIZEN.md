@@ -2872,3 +2872,12 @@ Neue Meilensteine für Version 150 in PLAN.md eingetragen; stateMachine.js um Ho
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 312 (14.12.2026 12:09)
+Vorher verstanden: Ich bereinige `kameraSteuerung.js` durch Extraktion der Fokus-Logik in eine spezialisierte Instanz und stelle die State-Hydrierung im `Store` sicher, um die Modul-Kopplung zu entwirren. Dabei kann es zu temporären Problemen bei der Event-Synchronisation kommen, wenn die `Store`-Events nicht korrekt auf die neuen Subsysteme reagieren.
+
+`kameraSteuerung.js` wurde modularisiert; `Store.hydriere()` wird nun beim Start aufgerufen, um persistente Daten zu laden. Die `main.js` wurde entschlackt, indem sie nur noch das Setup und die Initialisierung der Subsysteme übernimmt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
