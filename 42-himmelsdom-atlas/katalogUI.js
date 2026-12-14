@@ -260,6 +260,25 @@ export function aktualisiereHoverTooltip(sternbild, sternIndex, x, y) {
   _tooltipEl.style.top = `${top}px`;
 }
 
+function pruefeResponsiveBreite() {
+  const container = document.getElementById("katalogContainer");
+  if (!container) return;
+
+  const vw = window.innerWidth;
+  let breite = "268px";
+
+  if (vw < 480) breite = "calc(100vw - 16px)";
+  else if (vw < 640) breite = "240px";
+  else if (vw < 900) breite = "256px";
+
+  container.style.width = breite;
+  container.style.maxWidth = breite;
+}
+
+window.addEventListener("resize", () => {
+  pruefeResponsiveBreite();
+});
+
 export function initialisiereHoverTooltip(optionen) {
   if (!_tooltipEl) {
     _tooltipEl = document.createElement("div");
