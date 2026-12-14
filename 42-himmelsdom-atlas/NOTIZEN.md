@@ -2773,3 +2773,12 @@ Sektor-Filter-Chips in katalogUI.js ergänzt, CSS-Transition für Listen-Neubau,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 301 (14.12.2026 08:54)
+Vorher verstanden: M136-4 soll sanfte 3D-Hervorhebungen beim Wechseln der 12 Himmelssektoren (Nord-Krone 1-4, Äquator-Band 1-4, Süd-Krone 1-4) plus responsive Katalog-UI-Chips mit CSS-Transitionen liefern; Risiko: doppelte Highlight-Logik (himmel.js + main.js) und fehlende Store-Events für Sektor-Wechsel.
+
+Sektor-Filter-Chips in katalogUI.js ergänzt (ersetzt Select), 3D-Sektor-Ring-Meshes in himmel.js mit Einblend-Animation via Store-Event "sektor:wechsel", responsive Container-Breite in CSS + Resize-Listener getestet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
