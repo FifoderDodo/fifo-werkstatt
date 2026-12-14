@@ -562,3 +562,7 @@
 ## Version 140 – 14.12.2026
 - Meilenstein: M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
 - `initialisiereSektorHighlights` und `aktualisiereSektorRinge` in die Hauptschleife eingebunden, Sektor-Filter-Chips in `katalogUI.js` mit den 3D-Sektor-Highlights verknüpft und `PLAN.md` aktualisiert.
+
+## Version 141 – 14.12.2026
+- Meilenstein: M141-1: Sphärische Sternen-Interpolation & Organischer Lichtwanderer – Mathematisch exakte SLERP-Großkreis-Bögen mit bogenabstandsgetreuer Himmelsweg-Berechnung und narrativem Geschichten-HUD.
+- Sphärische Großkreis-Interpolation (SLERP) für Himmelssternenpfade integriert, narratives Sternenpfad-HUD mit Tastenkürzel P und Großkreis-Distanzberechnung hinzugefügt sowie Meilensteine für Version 141 in PLAN.md eingetragen.
