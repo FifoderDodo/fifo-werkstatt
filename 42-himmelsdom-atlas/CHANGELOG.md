@@ -578,3 +578,7 @@
 ## Version 144 – 14.12.2026
 - Meilenstein: Politur: IAU-Grenzlinien ästhetisch dämpfen & Store-Event reparieren, Pfad-Resonanzschwingung einbinden und kosmischen Tiefenschimmer veredeln.
 - IAU-Grenzlinien dezenter abgestimmt und an Store.on(Events.FOKUS_WECHSEL) gekoppelt, Nächste-Nachbar-Suche und Pfad-Resonanzschwingung in himmel.js implementiert sowie Himmelsdom-Szenenreferenz für 3D-Reisepunkte synchronisiert. Den Fehler gleich repariert.
+
+## Version 145 – 14.12.2026
+- Meilenstein: M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
+- Ich habe die Gesten-Projektion in index.html optimiert (Elasticity, Caching) und in katalogDaten.js die Greifbarkeit der Linien explizit markiert. M141-4 ist damit als stabilisiert anzusehen.
