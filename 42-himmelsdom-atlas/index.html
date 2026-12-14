@@ -296,6 +296,71 @@
       hud.style.display = "flex";
     }
 
+    // 3D-Reisepunkte und sphärische Pfadlinie im Kuppelraum
+    let _pfadGruppe = null;
+
+    function aktualisiere3DReisepunkte(szene) {
+      if (!szene) return;
+      if (!_pfadGruppe) {
+        _pfadGruppe = new THREE.Group();
+        _pfadGruppe.name = "NarrativerSternenpfadVisuals";
+        szene.add(_pfadGruppe);
+      }
+      // Vorherige Reisepunkte & Bögen bereinigen
+      while (_pfadGruppe.children.length > 0) {
+        const kind = _pfadGruppe.children[0];
+        _pfadGruppe.remove(kind);
+        if (kind.geometry) kind.geometry.dispose();
+        if (kind.material) kind.material.dispose();
+      }
+
+      if (!_aktiverPfad || hud.style.display === "none") return;
+
+      const stationen = _aktiverPfad.stationen;
+      if (stationen.length < 2) return;
+
+      // Großkreis-Pfadlinie durch SLERP-Interpolation
+      const pfadPunkte = [];
+      const kuppelRadius = 99.2;
+      for (let i = 0; i < stationen.length - 1; i++) {
+        const start = stationen[i].pos;
+        const ziel = stationen[i + 1].pos;
+        const schritte = 16;
+        for (let s = 0; s < schritte; s++) {
+          const pt = sternenSlerp(start, ziel, s / schritte).multiplyScalar(kuppelRadius);
+          pfadPunkte.push(pt);
+        }
+      }
+      const letzter = stationen[stationen.length - 1].pos;
+      pfadPunkte.push(new THREE.Vector3(letzter.x, letzter.y, letzter.z).normalize().multiplyScalar(kuppelRadius));
+
+      const linienGeo = new THREE.BufferGeometry().setFromPoints(pfadPunkte);
+      const linienMat = new THREE.LineBasicMaterial({
+        color: 0x6ec8ff,
+        transparent: true,
+        opacity: 0.68,
+        blending: THREE.AdditiveBlending
+      });
+      _pfadGruppe.add(new THREE.Line(linienGeo, linienMat));
+
+      // Reisepunkt-Marker (leuchtende Ringe/Sphären) an jeder Station
+      const punktGeo = new THREE.SphereGeometry(0.72, 12, 12);
+      stationen.forEach((st, idx) => {
+        const istAktiv = idx === _aktuelleStationIdx;
+        const mat = new THREE.MeshBasicMaterial({
+          color: istAktiv ? 0xffea78 : 0x76b5ff,
+          transparent: true,
+          opacity: istAktiv ? 0.95 : 0.52,
+          blending: THREE.AdditiveBlending
+        });
+        const mesh = new THREE.Mesh(punktGeo, mat);
+        const pNorm = new THREE.Vector3(st.pos.x, st.pos.y, st.pos.z).normalize().multiplyScalar(kuppelRadius);
+        mesh.position.copy(pNorm);
+        mesh.scale.setScalar(istAktiv ? 1.6 : 1.0);
+        _pfadGruppe.add(mesh);
+      });
+    }
+
     function aktualisiereStation() {
       if (!_aktiverPfad) return;
       const st = _aktiverPfad.stationen[_aktuelleStationIdx];
@@ -304,6 +369,20 @@
       fluesternEl.textContent = `„${st.text}“`;
       const p = ((_aktuelleStationIdx + 1) / _aktiverPfad.stationen.length) * 100;
       ladebalkenEl.style.width = `${p}%`;
+
+      // 3D-Reisepunkte aktualisieren
+      if (window.__himmelsSzene) {
+        aktualisiere3DReisepunkte(window.__himmelsSzene);
+      }
+
+      // Synchronisation mit den 3 Info-Karten-Kapiteln (Mythos, Astronomie, Beobachtung)
+      try {
+        const kapitelIndex = Math.min(2, Math.floor((_aktuelleStationIdx / Math.max(1, _aktiverPfad.stationen.length)) * 3));
+        const tabs = document.querySelectorAll("#infoKarte .info-tab");
+        if (tabs && tabs[kapitelIndex]) {
+          tabs[kapitelIndex].click();
+        }
+      } catch (_) {}
     }
 
     function schrittVorwaerts() {
@@ -329,6 +408,7 @@
     schliessenKnopf.addEventListener("click", () => {
       if (_wanderTimer) { clearInterval(_wanderTimer); _wanderTimer = null; }
       hud.style.display = "none";
+      if (window.__himmelsSzene) aktualisiere3DReisepunkte(window.__himmelsSzene);
     });
 
     window.addEventListener("keydown", (e) => {
