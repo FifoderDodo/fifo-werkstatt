@@ -590,3 +590,7 @@
 ## Version 147 – 14.12.2026
 - Meilenstein: M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
 - `stateMachine.js` um `localStorage`-Broadcast via Sync-Key und `storage`-Listener erweitert und ungenutzte Kamera-Getters in `main.js` integriert.
+
+## Version 148 – 14.12.2026
+- Meilenstein: Politur: Shader-Parameter für Stern-Brillanz und galaktische Resonanz harmonisieren, redundanten Halo-Aufruf & Kamera-Referenzen konsolidieren.
+- Meilenstein Politur vor M150-3 in PLAN.md eingetragen und abgehakt; Himmelsdom-Hintergrund auf tiefes Kosmosschwarzblau abgestimmt, Shader-Parameter (Bloom, LOD, Halo-Atmung) kalibriert und Kamera-Referenzen im Renderloop konsolidiert.
