@@ -626,3 +626,7 @@
 ## Version 156 – 14.12.2026
 - Meilenstein: M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
 - VR/AR-Basis-Support in index.html mit WebXR-Controller-Handling, Raycasting-Interaktion, Matrix-Optimierung und UI-VR-Button implementiert sowie PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+## Version 157 – 14.12.2026
+- Meilenstein: M160-1: Visuelle Feinkalibrierung der Linienleuchtkraft & VR-Tiefen-Harmonisierung – Tiefensortierung (depthWrite: false) und optimierte Additive Blending-Leuchtkraft der Sternbildlinien für makellose VR- & 2D-Darstellung.
+- Meilensteine für Version 160 eingetragen und M160-1 umgesetzt: depthWrite-Behandlung und leuchtstarkes Additive-Blending für Sternbild-Linien im 2D- sowie VR-Raum verfeinert. Den Fehler gleich repariert.
