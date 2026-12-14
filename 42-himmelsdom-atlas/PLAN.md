@@ -208,8 +208,8 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Reparatur: Stern-Präsenz & HUD-Kohärenz geschärft – Pixelierende Canvas-Filter entfernt, Bloom/Halo-Weichheit für sichtbare, glatte Lichtpunkte kalibriert und HUD-Glasästhetik harmonisiert.
 - [x] Politur: HUD-Glasästhetik & Sternenpfad-Leuchtakzente verfeinert – Zarter Glow-Effekt an HUD-Kanten, geschärfte Pfad-Marker im 3D-Raum und Code-Harmonisierung.
 - [x] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
-- [ ] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
+- [x] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
 - [ ] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
 ## Nächstes Mal
-M160-2 abgeschlossen: Das interaktive Himmels-Sektor-Radar unten links zeigt alle 12 Sektoren, den Kamera-Blickkegel sowie aktive und besuchte Sternbilder live an (inkl. Kompass-Update-Fix); die globale `canvas`-CSS-Regel musste am Radar-Canvas überschrieben werden. Beim nächsten Meilenstein (M160-3) baue ich den dynamischen Meteor-Schauer mit Partikelstaub ein und achte darauf, bestehende UI-Elemente frühzeitig im Screenshot zu prüfen.
+M160-3 abgeschlossen: Der dynamische Meteor-Schauer schießt periodisch aus einem Kuppelradianten, erfährt physikalische Perturbationen durch kosmische Gravitationsdrifts und stößt glühenden Partikelstaub ab, der sanft verglüht. Beim nächsten Meilenstein (M160-4) erweitere ich den Audio-Spektral-Synthesizer um mehrstimmige Oberton-Klänge gekoppelt an Spektralklassen und Sternbild-Fokus.
