@@ -1,7 +1,7 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x050d24);
+const { szene, kamera, renderer, los } = buehne(0x0a1836);
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -22,12 +22,12 @@ import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktuali
 import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, aktiviereSektorHighlight, deaktiviereSektorHighlights, aktualisiereSektorRinge } from "./himmel.js";
 
-kamera.position.set(0, 22, 118);
+kamera.position.set(0, 32, 160);
 kamera.lookAt(0, 0, 0);
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visueller akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.44 });
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
@@ -44,8 +44,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.68, leuchtStaerke: 1.25 });
-justiereClusterHalo({ weichheit: 0.42, kernKontrast: 1.55 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.52, leuchtStaerke: 1.50 });
+justiereClusterHalo({ weichheit: 0.46, kernKontrast: 1.75 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
@@ -255,7 +255,7 @@ los(() => {
   _letzteFrameZeit = jetzt;
 
   if (Number.isNaN(kamera.position.x) || Number.isNaN(kamera.position.y) || Number.isNaN(kamera.position.z)) {
-    kamera.position.set(0, 22, 118);
+    kamera.position.set(0, 32, 160);
     steuerZiel.set(0, 0, 0);
   }
 
@@ -272,9 +272,9 @@ los(() => {
   justiereClusterHalo({ weichheit: 0.42 + _haloPuls, kernKontrast: 1.55 - _haloPuls * 1.75 });
 
   aktualisiereKameraSteuerung(dt);
+  aktualisiereAtmosphaere(kamera, dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
-  aktualisiereAtmosphaere(kamera, dt);
   aktualisiereHimmelHighlight();
   aktualisiereSternenstaub(kamera);
   aktualisiereSternschnuppen(sternSchnuppen, dt);
