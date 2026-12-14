@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fifo malt die Stille
+2026-12-14
+
+![Fifo malt die Stille](20261214-154302.svg)
+
 ### Sternbild des vergessenen Dodos
 2026-12-14
 
