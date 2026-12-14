@@ -3011,3 +3011,12 @@ Ich habe `erzeugeDeepSpaceNebel` in `himmel.js` angepasst, um prozedurale Rausch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 327 (14.12.2026 17:09)
+Vorher verstanden: Ich verbessere das Textur-Mapping der Nebel-Layer in himmel.js durch prozedurales 3D-Rauschen (FBM) und volumetrische Lichtstreuung für realistischere Gas-Strukturen, ohne Framerate-Einbußen durch Shader-Optimierung.
+
+Ersetze das einfache Sinus/Cosinus-Rauschen im Nebel-Fragment-Shader durch echte 3D-Simplex-Noise mit FBM (4 Oktaven), füge volumetrische Lichtstreuung (Henvey-Greenstein-Phasenfunktion) hinzu und optimiere die Shader-Berechnungen durch Vektorisieren und Reduktion redundanter Uniforms.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
