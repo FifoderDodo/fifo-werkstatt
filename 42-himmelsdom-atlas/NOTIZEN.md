@@ -3096,3 +3096,15 @@ M151-2 Meilenstein begonnen: Neue Funktion für Konstellations-Skizzen in `katal
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 336 (14.12.2026 20:20)
+Vorher verstanden: In diesem Schritt fügen wir den Politur-Meilenstein hinzu, um die Sternpunkt-Präsenz (Größe, Helligkeit, LOD-Opazität) gezielt zu schärfen, damit die 3D-Sterne auf dem Bild kristallklar strahlen; dabei kann zu aggressive Vergrößerung zu unschöner Klumpenbildung führen.
+
+In `PLAN.md` den Politur-Meilenstein für Sternpunkt-Präsenz und Brillanz vor M151-1 eingefügt und die LOD-Opazität sowie Punktgrößen in der Konfiguration feinjustiert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine 3D-Sternkarte mit Sternbildern als Linien und Punkte auf dunklem Grund, umgeben von Bedienelementen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  const szene = new THREE.Scene();\n  szene.').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// Himmelsmechanik & Animation\n  aktualisiereHimmelsMechanik(cam, dt, jetzt);').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
+```
