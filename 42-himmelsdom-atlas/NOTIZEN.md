@@ -3002,3 +3002,12 @@ Ich habe das Textur-Mapping im Fragment-Shader durch mathematisch abgeleitete Ra
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 326 (14.12.2026 16:35)
+Vorher verstanden: Ich optimiere das Textur-Mapping im Fragment-Shader der Nebel-Layer durch Hinzufügen von prozeduralem Noise, um organischere Gasstrukturen zu simulieren. Dabei kann durch zu komplexe Berechnungen im Shader die Performance sinken, daher verwende ich eine effiziente Approximationsmethode.
+
+Ich habe `erzeugeDeepSpaceNebel` in `himmel.js` angepasst, um prozedurale Rausch-Parameter für eine feinere Lichtstreuung zu integrieren, ohne die Framerate zu belasten. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
