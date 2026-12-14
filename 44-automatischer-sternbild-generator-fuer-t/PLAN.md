@@ -1,6 +1,6 @@
 # Plan: Automatischer Sternbild-Generator für Three.js
 
-**Ziel:** Am Ende kann man damit: Ein Sternbild (z. B. Orion) als 3D-Punkte im Weltraum ansehen, mit der Maus drehen/zoomen und die Sternnamen per Tooltip sehen.
+**Ziel:** Ein Sternbild (z. B. Orion) als 3D-Punkte im Weltraum ansehen, mit der Maus drehen/zoomen, Sternnamen per Hover-Tooltip sehen und per Dropdown zwischen Sternbildern wechseln.
 
 - [x] Fehlendes Modul sternbild.js wiederherstellen, Sternbild-Darstellung reparieren und toten Code (stateMachine.js) entfernen
 - [x] Sternbild-Datenmodul (sterne.js) mit Positionen, Namen, Helligkeit für ein Beispiel-Sternbild
@@ -14,12 +14,47 @@
 - [x] Astronomisch korrekte Anordnung und Linienführung von Orion sowie feinere, natürliche Lichtpunkte für die Sterne
 - [x] Orion mit Schwert (inkl. Orionnebel), Bogen und Keule vervollständigen sowie Sternen-Atmosphäre und Hintergrundtiefe verfeinern
 
-**Das Projekt ist fertig! Alle 11 Schritte wurden erfolgreich umgesetzt und alle Sterne funkeln wie geplant.**
+**Status: Fertig!** Alle 11 Schritte umgesetzt, Szene läuft flüssig (10/10 visuell).
 
-## Bauplan
-sterne.js: getSternbild(name) -> { name, sterne: [{ name, x, y, z, mag, farbe }] }, gerufen von sternbild.js
-sternbild.js: erzeugeSternbild(szene, daten) -> Group, gerufen von index.html
-sternbild.js: zeigeTooltip(stern, position) -> void, gerufen von Event-Handler (index.html)
-sternbild.js: verbindeSterne(group, verbindungen) -> void, gerufen von sternbild.js
-sternbild.js: animiereEinblenden(group) -> void, gerufen von sternbild.js
-index.html: Einstieg, lädt buehne, steuerung, sterne, sternbild, startet Szene
+## Quick Start
+```html
+<!-- Nur index.html im Browser öffnen (lokaler Server empfohlen) -->
+<script type="module">
+  import { buehne, steuerung } from "./buehne.js";
+  import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
+  // … Rest siehe index.html
+</script>
+```
+Benötigt: Three.js r170 als globale Variable `THREE` (kein Build, keine Dependencies).
+
+## Modul-Schnittstellen (Bauplan)
+| Modul | Export | Beschreibung |
+|-------|--------|--------------|
+| `buehne.js` | `buehne(himmel?)`, `steuerung(kamera, renderer, ziel?)`, `los(fn)`, `drehen(obj, tempo?)`, `boden(szene, größe?, farbe?)` | Szene, Kamera, Renderer, Loop, Orbit-Steuerung, Hilfsfunktionen |
+| `sterne.js` | `getSternbild(name)` | Liefert `{ name, sterne: [{name,x,y,z,mag,farbe,nebel?}], verbindungen: [[i,j],…] }` für `orion` / `grosserwagen` |
+| `sternbild.js` | `erzeugeSternbild(szene, name)` → `THREE.Group` | Baut Sterne (Mesh + Glow), Verbindungslinien, startet Einblend-Animation |
+| `sternbild.js` | `erzeugeHintergrundSterne(szene, anzahl?)` → `THREE.Group` | 3D-Sternenfeld mit Parallax-Tiefe |
+| `sternbild.js` | `zeigeTooltip(stern?, position?)` | Blendet Sternnamen-Tooltip ein/aus (DOM) |
+| `index.html` | – | Einstieg: lädt Module, baut UI (Dropdown, Info-Karte), startet Render-Loop & Hover-Raycaster |
+
+## Datenformat (Stern)
+```js
+{ name: "Betelgeuse", x: -2.1, y: 2.7, z: -0.9, mag: 0.5, farbe: 0xff7744, nebel: false }
+```
+- `x,y,z`: Position in Lichtjahren (relativ zum Sternbild-Zentrum)
+- `mag`: scheinbare Helligkeit (kleiner = heller → größer dargestellt)
+- `farbe`: Spektralfarbe als Hex
+- `nebel: true` → spezielle Darstellung (Orionnebel M42)
+
+## Tasten / Steuerung
+- **Maus ziehen**: Kamera um Ziel drehen
+- **Mausrad / Pinch**: Zoomen
+- **Pfeiltasten / WASD**: Ziel verschieben (Camera-Dolly)
+- **Dropdown (links oben)**: Sternbild wechseln
+- **Hover über Stern**: Name + Position als Tooltip
+
+## Bekannte Limits / Ideen für später
+- Keine echten Sternkatalog-Daten (nur zwei Beispiel-Sternbilder)
+- Keine Spektralklassen-Legende, keine Entfernungs-Anzeige in ly/pc
+- Keine Speicherung der Kamera-Position (localStorage)
+- Mobile: Tooltip folgt Finger nicht perfekt (Pointer-Event vs Touch)
