@@ -22,8 +22,7 @@ import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktuali
 import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, aktiviereSektorHighlight, deaktiviereSektorHighlights, aktualisiereSektorRinge } from "./himmel.js";
 
-kamera.position.set(0, 32, 160);
-kamera.lookAt(0, 0, 0);
+window.__himmelsSzene = szene;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visueller akzentuieren gegen Klumpen und Verblassen
@@ -253,11 +252,6 @@ los(() => {
   const jetzt = performance.now() / 1000;
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
-
-  if (Number.isNaN(kamera.position.x) || Number.isNaN(kamera.position.y) || Number.isNaN(kamera.position.z)) {
-    kamera.position.set(0, 32, 160);
-    steuerZiel.set(0, 0, 0);
-  }
 
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   // M133: Ephemeriden-Logik: Rotationsrate basierend auf siderischem Tag (0.0000727 rad/s)
