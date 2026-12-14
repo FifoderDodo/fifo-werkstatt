@@ -286,12 +286,18 @@
       _aktuelleStationIdx = 0;
       titelEl.textContent = daten.titel;
       
-      // Gesamtdistanz entlang der SLERP-Großkreise berechnen
       let gesamtGrad = 0;
       for (let i = 0; i < daten.stationen.length - 1; i++) {
         gesamtGrad += bogenAbstandGrad(daten.stationen[i].pos, daten.stationen[i + 1].pos);
       }
       distanzEl.textContent = `SLERP ${gesamtGrad.toFixed(1)}°`;
+      
+      // M141-3: Resonanz-Choreographie initialisieren
+      if (window.findeNaechstenSternIndex && window.aktivierePfadResonanz) {
+        const pfadIndices = daten.stationen.map(st => window.findeNaechstenSternIndex(st.pos));
+        window.aktivierePfadResonanz(pfadIndices);
+      }
+
       aktualisiereStation();
       hud.style.display = "flex";
     }
