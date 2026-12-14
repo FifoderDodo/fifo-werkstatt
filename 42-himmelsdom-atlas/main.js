@@ -266,13 +266,12 @@ los(() => {
 
   // Atmosphärischer Flow für Sternbilder & Halo-Atmung
   const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
-  justiereClusterHalo({ weichheit: 0.48 + _haloPuls, kernKontrast: 1.62 - _haloPuls * 1.5 });
+  justiereClusterHalo({ weichheit: 0.42 + _haloPuls, kernKontrast: 1.55 - _haloPuls * 1.2 });
 
-  // Subsystem-Delegation für optimierte Render-Performance
+  // Optimierte Subsystem-Delegation
   aktualisiereKameraSteuerung(dt);
   aktualisiereAtmosphaere(cam, dt);
-  aktualisiereHimmel(cam, mausOffset, dt); 
-  aktualisiereHimmelsKompass(cam);
+  aktualisiereHimmel(cam, mausOffset, dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
 });
