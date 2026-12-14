@@ -3144,3 +3144,12 @@ Shared-Geometrie für 3D-Reisepunkte in index.html hinterlegt und ungenutzte Mes
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 341 (14.12.2026 22:48)
+Vorher verstanden: VR/AR-Basis-Support für immersive Headsets implementieren: WebXR-Session-Handling, Controller-Rays zur Stern-Interaktion und stereoskopische Kamera-Matrizen-Stabilisierung integrieren. Es darf dabei weder zu NaN-Matrizen noch zu Renderloop-Unterbrechungen kommen, falls WebXR im Browser nicht verfügbar oder der Controller inaktiv ist.
+
+VR/AR-Basis-Support in index.html mit WebXR-Controller-Handling, Raycasting-Interaktion, Matrix-Optimierung und UI-VR-Button implementiert sowie PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
