@@ -13,6 +13,7 @@ import {
   justiereClusterHalo,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
+import { rotiereHimmel } from "./himmel.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
