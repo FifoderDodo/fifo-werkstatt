@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Regenvogel wartet auf Morgen
+2026-12-14
+
+![Tierdoku-Tagebuch: Regenvogel wartet auf Morgen](20261214-203415.svg)
+
 ### Euphorischer Regenvogel im Dodo-Stil
 2026-12-14
 
