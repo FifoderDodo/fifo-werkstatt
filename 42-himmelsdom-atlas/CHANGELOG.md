@@ -618,3 +618,7 @@
 ## Version 154 – 14.12.2026
 - Meilenstein: M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
 - Ephemeriden-basierte GMST-Koordinatensynchronisation in `himmel.js` eingebaut und Kassiopeia im Sternenbuch-Narrativ (`index.html`) mit 5 Sternen und 4 Linien vervollständigt.
+
+## Version 155 – 14.12.2026
+- Meilenstein: Politur: Reisepunkt-Marker-Geometrie wiederverwendet, toten Label-Code in himmel.js entfernt und Leuchtkraft der Sternenpfad-Bögen im 3D-Kuppelraum verfeinert.
+- Shared-Geometrie für 3D-Reisepunkte in index.html hinterlegt und ungenutzte Mesh-Label-Objekte aus den Sektor-Ringen in himmel.js entfernt. Meilenstein in PLAN.md wie vorgeschrieben direkt vor M151-4 ergänzt.
