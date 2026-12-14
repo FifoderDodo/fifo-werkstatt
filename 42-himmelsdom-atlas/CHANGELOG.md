@@ -558,3 +558,7 @@
 ## Version 139 – 14.12.2026
 - Meilenstein: M136-3: Visuelles Sternenbuch-Diagramm in der Info-Karte – Kompakte, prozedurale Mini-Sternkarte des gewählten Sternbilds direkt in der Info-Karte mit Sternpunkten und Verbindungslinien.
 - In `infokarte.js` die Funktion `aktualisiereSternenDiagramm` samt SVG-Container `#info-karte-diagramm` ergänzt (orthogonale Tangential-Projektion der 3D-Sternpositionen mit Verbindungslinien, Spektralfarben-Punkten und Fadenkreuz), in `kameraSteuerung.js` den beim Browser-Klicktest aufgetretenen `ReferenceError` (`_schwung` statt `_velocity`) behoben sowie M136-3 in `PLAN.md` abgehakt und einen Rü
+
+## Version 140 – 14.12.2026
+- Meilenstein: M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
+- `initialisiereSektorHighlights` und `aktualisiereSektorRinge` in die Hauptschleife eingebunden, Sektor-Filter-Chips in `katalogUI.js` mit den 3D-Sektor-Highlights verknüpft und `PLAN.md` aktualisiert.
