@@ -13,7 +13,7 @@ import {
   justiereClusterHalo,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
-import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
@@ -151,6 +151,7 @@ initialisiereHimmelsKompass();
 const himmelsRinge = erzeugeHimmelsRinge(szene);
 himmelRotation.add(himmelsRinge);
 initialisiereSektorHighlights(szene);
+initialisiereSektorRadar(STERNBILDER, sternPositionen);
 
 // M131: Ekliptik-Projektion (Sonnenbahn)
 const _ekliptikGruppe = new THREE.Group();
@@ -287,6 +288,8 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   });
 
   aktualisiereKameraSteuerung(dt);
+  aktualisiereHimmelsKompass(cam);
+  aktualisiereSektorRadar(cam, himmelWinkel);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmel(cam, mausOffset, dt);
   aktualisiereHimmelHighlight(dt);
