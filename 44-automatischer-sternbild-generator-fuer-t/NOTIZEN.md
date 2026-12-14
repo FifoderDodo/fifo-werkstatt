@@ -143,3 +143,12 @@ Das Projekt ist vollständig abgeschlossen. Alle geplanten Features sind umgeset
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 17 (14.12.2026 17:20)
+Vorher verstanden: Das Projekt ist vollständig (11/11 Schritte, 10/10 Qualität). Dieser letzte Schritt poliert nur die Dokumentation im PLAN.md etwas nach (Quick-Start, Nutzungshinweise), damit der Atlas sauber übergeben wird – ohne Code-Änderungen, da alles läuft.
+
+PLAN.md um Quick-Start und Modul-Übersicht ergänzt; keine Code-Änderungen nötig, das Sternbild-Projekt ist fertig. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
