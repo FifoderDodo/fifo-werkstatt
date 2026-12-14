@@ -162,23 +162,7 @@ function _erzeugeSektorRing(sektorName, radius = 98.5) {
   const innenRing = new THREE.Line(innenGeo, innenMat);
   gruppe.add(innenRing);
 
-  // Sektoren-Beschriftung (optional, dezent)
-  const labelGeo = new THREE.PlaneGeometry(18, 4);
-  const labelMat = new THREE.MeshBasicMaterial({
-    color: 0x6fa8ff,
-    transparent: true,
-    opacity: 0,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-  const label = new THREE.Mesh(labelGeo, labelMat);
-  label.position.set(0, 2.5, radius * 1.05);
-  label.lookAt(0, 2.5, 0);
-  gruppe.add(label);
-  label.userData.isLabel = true;
-
-  gruppe.userData = { aussenRing, innenRing, label, sektorName, basisRadius: radius };
+  gruppe.userData = { aussenRing, innenRing, sektorName, basisRadius: radius };
   return gruppe;
 }
 
@@ -232,10 +216,9 @@ export function aktualisiereSektorRinge(dt) {
   }
 
   const eased = 1 - Math.pow(1 - anim.fortschritt, 3); // easeOutCubic
-  const { aussenRing, innenRing, label } = ring.userData;
+  const { aussenRing, innenRing } = ring.userData;
   if (aussenRing?.material) aussenRing.material.opacity = eased * 0.35;
   if (innenRing?.material) innenRing.material.opacity = eased * 0.22;
-  if (label?.material) label.material.opacity = eased * 0.18;
 
   // Sanftes Pulsieren im aktiven Zustand
   if (anim.fortschritt >= 1) {
