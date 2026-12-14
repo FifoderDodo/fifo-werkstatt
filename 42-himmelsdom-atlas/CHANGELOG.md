@@ -598,3 +598,7 @@
 ## Version 149 – 14.12.2026
 - Meilenstein: M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
 - Zentrale `himmelRotation`-Gruppe eingeführt, um Layer-Updates zu bündeln; Render-Schleife in `main.js` auf eine saubere Delegations-Funktion umgestellt; UI-Schriftgrößen für Katalog und Hinweise optimiert. FRAGE: Werden die prozeduralen Sternen-Texturen in `erzeugeSternenfeld` (himmel.js) bereits über einen `TextureCache` gepoolt, um den VRAM-Verbrauch bei Mehrfachinstanzierung zu minimieren?
+
+## Version 150 – 14.12.2026
+- Meilenstein: M150-4: Finale Archiv-Vollendung – Integration des Frühlingssternbilds „Löwe“ inklusive mythologischer Pfad-Narrative zum Nemeischen Löwen.
+- Das Sternbild „Löwe“ wurde in die Katalogdaten, die Mythos-Vignetten und die narrativen Pfade integriert; zudem wurden neue Meilensteine für die Version 151 im Plan festgehalten.
