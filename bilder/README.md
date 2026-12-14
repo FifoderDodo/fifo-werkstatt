@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Frost-Dodo im Sternenlicht
+2026-12-14
+
+![Der Frost-Dodo im Sternenlicht](20261214-131345.svg)
+
 ### Rotkehlchen im Regen
 2026-12-14
 
