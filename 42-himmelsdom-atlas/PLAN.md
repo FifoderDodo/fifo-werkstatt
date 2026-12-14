@@ -183,9 +183,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 
 ## Meilensteine Version 141 (nächste Hauptversion)
 - [x] M141-1: Sphärische Sternen-Interpolation & Organischer Lichtwanderer – Mathematisch exakte SLERP-Großkreis-Bögen mit bogenabstandsgetreuer Himmelsweg-Berechnung und narrativem Geschichten-HUD.
-- [ ] M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
+- [x] M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
 - [ ] M141-3: Organische Resonanz-Choreographie – Sanft rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des berechneten Großkreis-Pfads beim Fokussieren.
 - [ ] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
 
 ## Nächstes Mal
-M141-1 komplettiert: Sphärische SLERP-Sterneninterpolation mit Großkreis-Distanzberechnung und narrativem Sternenpfad-HUD (Taste P) integriert. Beim nächsten Meilenstein (M141-2) narrative Reisepunkte direkt mit den 3 Kapiteln der Info-Karte synchronisieren.
+M141-2 komplettiert: Visuelle 3D-Reisepunkte und additive Großkreis-Bögen mit aktiver Marker-Pulsation implementiert sowie mit den mythologischen Info-Karten-Kapiteln synchronisiert. Beim nächsten Meilenstein (M141-3) rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des Pfades beim Fokussieren umsetzen.
