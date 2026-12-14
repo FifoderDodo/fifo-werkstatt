@@ -194,15 +194,44 @@ export function initialisiereKatalog(sternbilder, container) {
   _sucheEl.style.cssText = "width:100%;box-sizing:border-box;padding:4px 7px;border-radius:6px;border:1px solid rgba(140,185,255,0.25);background:rgba(6,10,24,0.85);color:#eef4ff;font:0.7rem system-ui,sans-serif;outline:none;";
   _sucheEl.addEventListener("input", zeichneListe);
 
-  _sektorEl = document.createElement("select");
-  _sektorEl.style.cssText = "width:100%;box-sizing:border-box;padding:3px 5px;border-radius:6px;border:1px solid rgba(140,185,255,0.25);background:rgba(6,10,24,0.92);color:#d8e6ff;font:0.68rem system-ui,sans-serif;outline:none;";
-  const sektoren = [...new Set(_sternbilder.map((s) => s.sektorName).filter(Boolean))];
-  _sektorEl.innerHTML = `<option value="alle">Alle Regionen (${sektoren.length || 12})</option><option value="nord">Nord-Krone</option><option value="aequator">Äquator-Band</option><option value="sued">Süd-Krone</option>` +
-    sektoren.map((n) => `<option value="sektor:${n}">${n}</option>`).join("");
-  _sektorEl.addEventListener("change", () => {
-    _listeEl.style.opacity = "0";
-    zeichneListe();
+  const filterWrap = document.createElement("div");
+  filterWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:4px;margin-bottom:2px;";
+
+  const alleChip = document.createElement("button");
+  alleChip.type = "button";
+  alleChip.className = "sektor-chip aktiv";
+  alleChip.textContent = "Alle";
+  alleChip.dataset.sektor = "alle";
+  alleChip.style.cssText = "padding:2px 8px;border-radius:999px;border:1px solid rgba(140,185,255,0.35);background:rgba(100,150,230,0.18);color:#b8d8ff;font:0.62rem system-ui,sans-serif;cursor:pointer;transition:all 0.2s cubic-bezier(0.4,0,0.2,1);";
+  filterWrap.appendChild(alleChip);
+
+  const sektoren = [...new Set(_sternbilder.map((s) => s.sektorName).filter(Boolean))].sort();
+  const chipMap = { alle: alleChip };
+  sektoren.forEach((name) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "sektor-chip";
+    chip.textContent = name;
+    chip.dataset.sektor = `sektor:${name}`;
+    chip.style.cssText = "padding:2px 8px;border-radius:999px;border:1px solid rgba(140,185,255,0.25);background:rgba(6,10,24,0.85);color:#d8e6ff;font:0.62rem system-ui,sans-serif;cursor:pointer;transition:all 0.2s cubic-bezier(0.4,0,0.2,1);opacity:0.85;";
+    chip.addEventListener("mouseenter", () => { if (!chip.classList.contains("aktiv")) chip.style.opacity = "1"; });
+    chip.addEventListener("mouseleave", () => { if (!chip.classList.contains("aktiv")) chip.style.opacity = "0.85"; });
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".sektor-chip").forEach(c => { c.classList.remove("aktiv"); c.style.background = "rgba(6,10,24,0.85)"; c.style.borderColor = "rgba(140,185,255,0.25)"; c.style.color = "#d8e6ff"; });
+      chip.classList.add("aktiv");
+      chip.style.background = "rgba(100,150,230,0.18)";
+      chip.style.borderColor = "rgba(140,185,255,0.35)";
+      chip.style.color = "#b8d8ff";
+      _aktuellerSektorFilter = chip.dataset.sektor;
+      _listeEl.style.opacity = "0";
+      setTimeout(() => { zeichneListe(); Store.emit(Events.SEKTOR_WECHSEL, { sektor: _aktuellerSektorFilter }); }, 50);
+    });
+    filterWrap.appendChild(chip);
+    chipMap[name] = chip;
   });
+
+  _sektorEl = filterWrap; // für Kompatibilität
+  let _aktuellerSektorFilter = "alle";
 
   _listeEl = document.createElement("div");
   _listeEl.style.cssText = "overflow-y:auto;max-height:26vh;display:flex;flex-direction:column;gap:1px;padding-right:2px;-webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%);mask-image:linear-gradient(to bottom,black 84%,transparent 100%);";
@@ -214,6 +243,23 @@ export function initialisiereKatalog(sternbilder, container) {
   });
 
   inhalt.append(_sucheEl, _sektorEl, _listeEl);
+
+  // Responsive: Chips auf schmalen Viewports scrollbar machen
+  function aktualisiereChipLayout() {
+    const vw = window.innerWidth;
+    if (vw < 480) {
+      filterWrap.style.justifyContent = "flex-start";
+      filterWrap.style.overflowX = "auto";
+      filterWrap.style.paddingBottom = "4px";
+      filterWrap.style.webkitOverflowScrolling = "touch";
+    } else {
+      filterWrap.style.justifyContent = "center";
+      filterWrap.style.overflowX = "visible";
+      filterWrap.style.paddingBottom = "0";
+    }
+  }
+  aktualisiereChipLayout();
+  window.addEventListener("resize", aktualisiereChipLayout);
   zielEl.replaceChildren(kopf, inhalt);
   zeichneListe();
 
