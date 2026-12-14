@@ -2899,3 +2899,12 @@ Vorher verstanden: Store mit synchronisierender localStorage-Persistenz und tab-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 315 (14.12.2026 12:39)
+Vorher verstanden: Wir führen eine Politur-Runde durch, stimmen Shader-Parameter und Hintergrundfarbwerte für maximale Sternenbrillanz ab, beseitigen redundante Halo-Überschreibungen und harmonisieren Kamera-Referenzen in der Render-Schleife. Schiefgehen könnte ein Versatz der Kamera-Instanz oder ein Überstrahlen der Stern-Shader bei zu aggressiven Bloom-Werten.
+
+Meilenstein Politur vor M150-3 in PLAN.md eingetragen und abgehakt; Himmelsdom-Hintergrund auf tiefes Kosmosschwarzblau abgestimmt, Shader-Parameter (Bloom, LOD, Halo-Atmung) kalibriert und Kamera-Referenzen im Renderloop konsolidiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
