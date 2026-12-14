@@ -586,3 +586,7 @@
 ## Version 146 – 14.12.2026
 - Meilenstein: M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
 - Zentrale Kamera-Methoden (`gibKamera`, `pruefeKameraKonsistenz`) in `kameraSteuerung.js` implementiert, window.__himmelsKamera gebunden und main.js von der manuellen Schutzprüfung befreit. Den Fehler gleich repariert.
+
+## Version 147 – 14.12.2026
+- Meilenstein: M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
+- `stateMachine.js` um `localStorage`-Broadcast via Sync-Key und `storage`-Listener erweitert und ungenutzte Kamera-Getters in `main.js` integriert.
