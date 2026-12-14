@@ -189,9 +189,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
 
 ## Meilensteine Version 150 (nächste Hauptversion)
-- [ ] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
+- [x] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
 - [ ] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
 - [ ] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
 
 ## Nächstes Mal
-M150-1 & M150-2 komplettiert. Im nächsten Schritt (M150-3) erfolgt die Performance-Optimierung der Render-Schleife durch die konsequente Delegation an die neuen Subsysteme in `himmelsKompass.js` und `kameraSteuerung.js`.
+M150-1 komplettiert: Zentrale Kamera-Instanz mit autonomer Konsistenzprüfung in `kameraSteuerung.js` gekapselt, wodurch `main.js` von Render-Guards entlastet wurde. Beim nächsten Meilenstein (M150-2) wird der `localStorage`-Event-Broadcast im Store für tab-übergreifende Synchronisation umgesetzt.
