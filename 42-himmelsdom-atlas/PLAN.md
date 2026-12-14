@@ -191,7 +191,8 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 ## Meilensteine Version 150 (nächste Hauptversion)
 - [x] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
 - [x] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
+- [x] Politur: Shader-Parameter für Stern-Brillanz und galaktische Resonanz harmonisieren, redundanten Halo-Aufruf & Kamera-Referenzen konsolidieren.
 - [ ] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
 
 ## Nächstes Mal
-M150-2 komplettiert: `Store.hydriere()` lädt persistente Nutzereinstellungen und broadcastet State-Mutationen tab-übergreifend via `localStorage`-Storage-Events. Beim nächsten Meilenstein (M150-3) wird die Render-Schleife durch Subsystem-Delegation entlastet.
+Politur komplettiert: Shader-Parameter (Bloom, LOD, Cluster-Halo-Atmung) kalibriert, Hintergrund auf tiefen Kosmosfarbton (0x030715) abgestimmt und Kamera-Referenzen in der Renderschleife vereinheitlicht. Beim nächsten Meilenstein (M150-3) wird die Render-Schleife durch Subsystem-Delegation entlastet.
