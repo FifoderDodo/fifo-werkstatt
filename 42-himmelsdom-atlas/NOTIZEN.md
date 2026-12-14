@@ -3038,3 +3038,12 @@ Ich habe die FBM-Logik und die Streuungs-Uniforms in `himmel.js` verfeinert, um 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 330 (14.12.2026 18:22)
+Vorher verstanden: Dieser Schritt implementiert die prozedurale Nebel-Struktur-Veredelung durch FBM-Noise und GPU-basierte Lichtstreuung, um die Tiefe der Galaxie-Regionen zu erhöhen. Dabei besteht das Risiko, dass die Shader-Berechnungen auf älteren Systemen die Framerate drücken, wenn zu viele Fragmente gleichzeitig auf zu große Point-Größen treffen.
+
+In `himmel.js` wurde die Fragment-Shader-Logik für den Deep-Space-Nebel um eine Henyey-Greenstein-Phasenfunktion ergänzt, um volumetrische Lichtstreuung zu simulieren. Die Shader-Uniforms und die Performance-Parameter wurden optimiert, um eine weichere Gas-Struktur zu erreichen. FRAGE: Wäre eine zusätzliche Light-Map zur Simulation der globalen galaktischen Lichtquelle performanter als die derzeit Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
