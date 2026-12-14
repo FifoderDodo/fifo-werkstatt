@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.82 },
-  uKernExponent: { value: 42.0 },
+  uBloomSchwelle: { value: 0.42 },
+  uKernExponent: { value: 180.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.56 },
@@ -288,7 +288,7 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.58 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.42 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
