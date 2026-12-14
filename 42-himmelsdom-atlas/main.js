@@ -1,7 +1,7 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x0a1836);
+const { szene, kamera, renderer, los } = buehne(0x030715);
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -11,8 +11,7 @@ import {
   konfiguriereTemporalStabilitaet,
   aktiviereSpektralFarben,
   justiereClusterHalo,
-  aktualisiereAtmosphaere,
-  justiereSternbildLichtstreuung
+  aktualisiereAtmosphaere
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
@@ -20,13 +19,14 @@ import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js"
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
-import { initialisiereSektorHighlights, aktiviereSektorHighlight, deaktiviereSektorHighlights, aktualisiereSektorRinge } from "./himmel.js";
+import { initialisiereSektorHighlights } from "./himmel.js";
 
 window.__himmelsSzene = szene;
+window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-// Sterne visueller akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 300.0, minOpazitaet: 0.65 });
+// Sterne visuell akzentuieren gegen Klumpen und Verblassen
+konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 320.0, minOpazitaet: 0.62 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
@@ -43,8 +43,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.52, leuchtStaerke: 1.50 });
-justiereClusterHalo({ weichheit: 0.46, kernKontrast: 1.75 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.48, leuchtStaerke: 1.42 });
+justiereClusterHalo({ weichheit: 0.48, kernKontrast: 1.62 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
@@ -265,17 +265,17 @@ los(() => {
   if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
   if (_ekliptikGruppe) rotiereHimmel(_ekliptikGruppe, himmelWinkel);
 
-  // M131: Atmosphärischer Flow für Sternbilder
-  const _haloPuls = Math.sin(jetzt * 0.58) * 0.04;
-  justiereClusterHalo({ weichheit: 0.42 + _haloPuls, kernKontrast: 1.55 - _haloPuls * 1.75 });
+  // Atmosphärischer Flow für Sternbilder & Halo-Atmung
+  const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
+  justiereClusterHalo({ weichheit: 0.48 + _haloPuls, kernKontrast: 1.62 - _haloPuls * 1.5 });
 
   aktualisiereKameraSteuerung(dt);
-  aktualisiereAtmosphaere(kamera, dt);
+  aktualisiereAtmosphaere(cam, dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
   aktualisiereHimmelHighlight();
-  aktualisiereSternenstaub(kamera);
+  aktualisiereSternenstaub(cam);
   aktualisiereSternschnuppen(sternSchnuppen, dt);
-  aktualisiereDeepSpaceNebel(kamera, mausOffset, dt);
-  aktualisiereHimmelsKompass(kamera);
+  aktualisiereDeepSpaceNebel(cam, mausOffset, dt);
+  aktualisiereHimmelsKompass(cam);
 });
