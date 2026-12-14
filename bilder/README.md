@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotkehlchen im Regen
+2026-12-14
+
+![Rotkehlchen im Regen](20261214-112446.svg)
+
 ### Tierdoku-Tagebuch: Amsel im Regentaumel
 2026-12-14
 
