@@ -540,8 +540,7 @@ export function erzeugeDeepSpaceNebel(szene) {
         uTime: { value: 0 }, 
         uOpazitaet: { value: c.opa }, 
         uKameraPos: { value: new THREE.Vector3() },
-        uLichtDir: { value: new THREE.Vector3(0.3, 0.8, -0.5).normalize() },
-        uGalaktikNeigung: { value: new THREE.Euler(0.52, 0.25, -0.38) }
+        uLichtDir: { value: new THREE.Vector3(0.12, 0.55, -0.35).normalize() }
       },
       vertexShader: `
         ${_simplexNoise3D}
