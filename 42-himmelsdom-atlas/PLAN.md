@@ -186,7 +186,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
 - [x] M141-3: Organische Resonanz-Choreographie – Sanft rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des berechneten Großkreis-Pfads beim Fokussieren.
 - [x] Politur: IAU-Grenzlinien ästhetisch dämpfen & Store-Event reparieren, Pfad-Resonanzschwingung einbinden und kosmischen Tiefenschimmer veredeln.
-- [ ] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
+- [x] M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
 
 ## Nächstes Mal
-M141-3 komplettiert: Organische Resonanz-Choreographie durch dynamische Indizierung der Pfadsterne und zeitgestaffelte Wellenmodulation im Renderloop umgesetzt. Beim nächsten Meilenstein (M141-4) interaktive Gesten-Projektion für sphärisches Greifen von Sternlinien implementieren.
+M141-4 komplettiert: Gesten-gestützte Sternbild-Projektion mit elastischer Rückfederung und optimiertem Szenen-Scanning stabilisiert. Beim nächsten Meilenstein (M145) wird die 3D-Simulation finalisiert und die narrativen Pfade im Atlas-Archiv vollständig vernetzt.
