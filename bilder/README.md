@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wurm im Regenglück
+2026-12-14
+
+![Wurm im Regenglück](20261214-092959.svg)
+
 ### Dodo mit kosmischer Mütze im Nieselregen
 2026-12-14
 
