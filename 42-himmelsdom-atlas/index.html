@@ -437,12 +437,14 @@
       });
     } catch (_) {}
 
-    // M141-4: Gesten-gestützte Sternbild-Projektion (Sphärisches Greifen)
+    // M141-4: Stabilisierte Gesten-gestützte Sternbild-Projektion
     let _gestenMaus = new THREE.Vector2();
     let _istGreifend = false;
     const _gestenRaycaster = new THREE.Raycaster();
     const _projektionsSchale = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 99.4);
     const _linienBackups = new Map();
+    let _scanneTimer = 0;
+    let _greifbareLinien = [];
 
     window.addEventListener("mousemove", (e) => {
       _gestenMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -458,54 +460,73 @@
       const szene = window.__himmelsSzene;
       if (!szene) return;
 
-      // Kamera-Referenz dynamisch finden, falls noch nicht explizit gesetzt
       if (!window.__himmelsKamera) {
         szene.traverse(obj => { if (obj.isPerspectiveCamera) window.__himmelsKamera = obj; });
         if (!window.__himmelsKamera) return;
+      }
+
+      // Periodisches Scannen nach interaktiven Linien (alle 120 Frames oder bei Bedarf)
+      _scanneTimer--;
+      if (_scanneTimer <= 0 || (_istGreifend && _greifbareLinien.length === 0)) {
+        _greifbareLinien = [];
+        szene.traverse(child => {
+          if (child.isLine && child.visible && (child.userData.greifbar || child.name.includes("Sternbild"))) {
+            _greifbareLinien.push(child);
+          }
+        });
+        _scanneTimer = 120;
       }
 
       _gestenRaycaster.setFromCamera(_gestenMaus, window.__himmelsKamera);
       const hit = new THREE.Vector3();
       const treffer = _gestenRaycaster.ray.intersectSphere(_projektionsSchale, hit);
 
-      szene.traverse(child => {
-        // Nur Sternbild-Linien und IAU-Grenzen verformen (Kompass/Ringe ignorieren)
-        if (child.isLine && child.visible && !child.name.includes("Kompass") && !child.name.includes("Sektor")) {
-          if (!_linienBackups.has(child.uuid)) {
-            _linienBackups.set(child.uuid, {
-              pos: child.geometry.attributes.position.array.slice(),
-              opa: child.material.opacity || 0.4
-            });
-          }
+      _greifbareLinien.forEach(child => {
+        if (!_linienBackups.has(child.uuid)) {
+          _linienBackups.set(child.uuid, {
+            pos: child.geometry.attributes.position.array.slice(),
+            opa: child.material.opacity || 0.4,
+            deformiert: false
+          });
+        }
+        
+        const attr = child.geometry.attributes.position;
+        const backup = _linienBackups.get(child.uuid);
+        let hatAenderung = false;
+
+        for (let i = 0; i < attr.count; i++) {
+          const ox = backup.pos[i * 3], oy = backup.pos[i * 3 + 1], oz = backup.pos[i * 3 + 2];
+          const vBasis = new THREE.Vector3(ox, oy, oz);
+          const vAktuell = new THREE.Vector3(attr.getX(i), attr.getY(i), attr.getZ(i));
           
-          const attr = child.geometry.attributes.position;
-          const backup = _linienBackups.get(child.uuid);
-          const staerke = _istGreifend ? 1.15 : 0.0;
-          let hatSichGeaendert = false;
-
-          for (let i = 0; i < attr.count; i++) {
-            const ox = backup.pos[i * 3], oy = backup.pos[i * 3 + 1], oz = backup.pos[i * 3 + 2];
-            const v = new THREE.Vector3(ox, oy, oz);
-            
-            if (treffer && staerke > 0) {
-              const d = v.distanceTo(hit);
-              if (d < 38) {
-                // Organische Bell-Kurve für die Auslenkung
-                const f = Math.pow(1.0 - d / 38, 2) * staerke;
-                v.lerp(hit, f * 0.26);
-                // Sphärische Integrität wahren: Auf Schale zurückprojizieren
-                v.normalize().multiplyScalar(99.4);
-                hatSichGeaendert = true;
-              }
+          let vZiel = vBasis.clone();
+          if (_istGreifend && treffer) {
+            const d = vBasis.distanceTo(hit);
+            if (d < 45) { // Erhöhter Einflussradius für organischeres Gefühl
+              const f = Math.pow(1.0 - d / 45, 2.8) * 1.35;
+              vZiel.lerp(hit, f * 0.35).normalize().multiplyScalar(99.4);
             }
-            attr.setXYZ(i, v.x, v.y, v.z);
           }
 
-          if (hatSichGeaendert || (!_istGreifend && attr.needsUpdate)) {
-            attr.needsUpdate = true;
-            // Visuelles Feedback: Linien leuchten beim Greifen stärker auf
-            child.material.opacity = _istGreifend ? Math.min(1.0, backup.opa + 0.35) : backup.opa;
+          // Elastische Rückfederung oder proaktive Auslenkung
+          if (vAktuell.distanceToSquared(vZiel) > 0.0001) {
+            vAktuell.lerp(vZiel, _istGreifend ? 0.42 : 0.075);
+            attr.setXYZ(i, vAktuell.x, vAktuell.y, vAktuell.z);
+            hatAenderung = true;
           }
+        }
+
+        if (hatAenderung) {
+          attr.needsUpdate = true;
+          backup.deformiert = true;
+        } else if (!_istGreifend) {
+          backup.deformiert = false;
+        }
+
+        // Visuelles Feedback: Sanftes Aufglimmen bei Deformation
+        const zielOpa = backup.deformiert ? Math.min(0.95, backup.opa + 0.38) : backup.opa;
+        if (Math.abs(child.material.opacity - zielOpa) > 0.01) {
+          child.material.opacity += (zielOpa - child.material.opacity) * 0.12;
         }
       });
     }
