@@ -630,3 +630,7 @@
 ## Version 157 – 14.12.2026
 - Meilenstein: M160-1: Visuelle Feinkalibrierung der Linienleuchtkraft & VR-Tiefen-Harmonisierung – Tiefensortierung (depthWrite: false) und optimierte Additive Blending-Leuchtkraft der Sternbildlinien für makellose VR- & 2D-Darstellung.
 - Meilensteine für Version 160 eingetragen und M160-1 umgesetzt: depthWrite-Behandlung und leuchtstarkes Additive-Blending für Sternbild-Linien im 2D- sowie VR-Raum verfeinert. Den Fehler gleich repariert.
+
+## Version 158 – 14.12.2026
+- Meilenstein: Reparatur: Stern-Präsenz & HUD-Kohärenz geschärft – Pixelierende Canvas-Filter entfernt, Bloom/Halo-Weichheit für sichtbare, glatte Lichtpunkte kalibriert und HUD-Glasästhetik harmonisiert.
+- Canvas-CSS-Filter entfernt, Stern-Bloom und Cluster-Halo für weichere, sichtbare Sternscheiben kalibriert und HUD-Glasästhetik harmonisiert.
