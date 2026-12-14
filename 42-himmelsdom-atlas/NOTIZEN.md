@@ -3198,3 +3198,12 @@ Interaktives Himmels-Sektor-Radar (M160-2) in himmelsKompass.js und main.js eing
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 347 (15.12.2026 00:40, von Fifos KI)
+Vorher verstanden: Periodischer Meteor-Schauer mit physikalischer Trajektorienberechnung, kosmischen Perturbationen (Gravitations-/Sternwind-Turbulenz) und nachziehendem glühendem Partikelstaub wird implementiert, um den Nachthimmel mit lebendigen Leuchtspuren zu beleben. Dabei muss beachtet werden, dass die Partikel- und Schweifgeometrien performant wiederverwendet werden und main.js strikt unter der 300-Zeilen-Gre
+
+M160-3 implementiert: Dynamischer Meteor-Schauer mit physikalischer Drift-Perturbation, leuchtenden Schweifstrahlen und Partikelstaub-Schweif in main.js integriert; HUD-Schriftgrößen und Sternleuchtkraft für optimale Lesbarkeit und Brillanz geschärft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
