@@ -3029,3 +3029,12 @@ Nebel-Shader in himmel.js komplett überarbeitet: 3D-Simplex-Noise mit 4-Oktaven
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 329 (14.12.2026 17:55)
+Vorher verstanden: Der aktuelle Nebel-Shader in `himmel.js` soll für realistischere Gas-Strukturen durch ein optimiertes Textur-Mapping im Fragment-Shader ergänzt werden, wobei wir die Lichtstreuung durch eine feinere Gradienten-Modulation innerhalb der Nebel-Cluster stabilisieren. Dabei muss darauf geachtet werden, dass die Performance nicht durch zu komplexe Berechnungen im Fragment-Loop leidet, weshalb die FBM-It
+
+Ich habe die FBM-Logik und die Streuungs-Uniforms in `himmel.js` verfeinert, um das Textur-Mapping der Gas-Strukturen organischer zu gestalten. FRAGE: Wäre eine zusätzliche Light-Map zur Simulation der globalen galaktischen Lichtquelle performanter als die derzeitige Henyey-Greenstein-Approximation?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
