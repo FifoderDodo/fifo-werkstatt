@@ -239,6 +239,22 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   });
 }
 
+export function gibKamera() {
+  return _kamera;
+}
+
+export function gibSteuerZiel() {
+  return _steuerZiel;
+}
+
+export function pruefeKameraKonsistenz() {
+  if (!_kamera) return;
+  if (Number.isNaN(_kamera.position.x) || Number.isNaN(_kamera.position.y) || Number.isNaN(_kamera.position.z)) {
+    _kamera.position.set(0, 32, 160);
+    if (_steuerZiel) _steuerZiel.set(0, 0, 0);
+  }
+}
+
 export function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) return;
   highlightSternbilderIn3D([sternbild]);
@@ -299,6 +315,15 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _linienProSternbild = linienProSternbild;
   _sternMesh = sternMesh;
   _sternZuSternbild = sternZuSternbild;
+
+  if (_kamera) {
+    _kamera.position.set(0, 32, 160);
+    _kamera.lookAt(0, 0, 0);
+    window.__himmelsKamera = _kamera;
+  }
+  if (_steuerZiel) {
+    _steuerZiel.set(0, 0, 0);
+  }
 
   // Tour-Katalog
   _tourSternbilder = (sternbilder || []).filter(sb => ["Orion", "Grosse Baerin", "Kassiopeia", "Schwan", "Zwillinge", "Der Himmlische Nusssammler"].includes(sb.name));
@@ -464,6 +489,8 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
 }
 
 export function aktualisiereKameraSteuerung(dt = 0.016) {
+  if (!_kamera) return;
+  pruefeKameraKonsistenz();
   const jetzt = performance.now() / 1000;
 
   // Kamera-Transition
