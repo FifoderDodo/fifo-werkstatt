@@ -3108,3 +3108,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// Himmelsmechanik & Animation\n  aktualisiereHimmelsMechanik(cam, dt, jetzt);').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
 ```
+
+## Teil 337 (14.12.2026 21:40)
+Vorher verstanden: In diesem Politur-Schritt entfernen wir die nie aufgerufene Funktion `zeichneSternbildStrichzeichnung` aus `katalogDaten.js`, verstärken die Leuchtkraft und min. Opazität der Sternpunkte für höhere Präsenz und optimieren die initiale Kameraposition auf der Himmelskuppel.
+
+Ungenutzte Funktion `zeichneSternbildStrichzeichnung` in `katalogDaten.js` entfernt, Stern-LOD-Opazität & Leuchtkraft angehoben und Kameraposition angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
