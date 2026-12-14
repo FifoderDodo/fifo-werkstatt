@@ -193,6 +193,13 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
 - [x] Politur: Shader-Parameter für Stern-Brillanz und galaktische Resonanz harmonisieren, redundanten Halo-Aufruf & Kamera-Referenzen konsolidieren.
 - [x] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
+- [x] M150-4: Finale Archiv-Vollendung – Integration des Frühlingssternbilds „Löwe“ inklusive mythologischer Pfad-Narrative zum Nemeischen Löwen.
+
+## Meilensteine Version 151 (nächste Hauptversion)
+- [ ] M151-1: Galaktische Struktur-Veredelung – Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung.
+- [ ] M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
+- [ ] M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
+- [ ] M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
 
 ## Nächstes Mal
-M150-3 komplettiert: Render-Schleife durch `himmelRotation`-Gruppierung und Delegations-Kapselung in `aktualisiereHimmelsMechanik` entlastet. UI-Skalierung für bessere Fernwirkung nachjustiert. Beim nächsten Meilenstein (M150-4: Finale Archiv-Vollendung) erfolgt der letzte Schliff an der Sternpfad-Narrative und die finale Code-Kompression für Version 150.
+M151-1 beginnen: Analyse der Shader-Effizienz in `atmosphaere.js`, um hochauflösende Nebel-Strukturen ohne Frame-Einbußen zu rendern.
