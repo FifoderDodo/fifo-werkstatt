@@ -30,7 +30,7 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      filter: contrast(1.05) brightness(0.95);
+      filter: contrast(1.15) brightness(1.05);
     }
     .kosmische-vignette {
       position: fixed;
@@ -41,8 +41,8 @@
     }
     button { font-family: inherit; }
     .hud-glas {
-      background: rgba(2, 6, 16, 0.55);
-      border: 1px solid rgba(180, 220, 255, 0.08);
+      background: rgba(2, 6, 16, 0.75);
+      border: 1px solid rgba(180, 220, 255, 0.15);
       border-radius: 14px;
       backdrop-filter: blur(20px);
       box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
@@ -173,6 +173,9 @@
       <div id="pfadLadebalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.3s ease;"></div>
     </div>
   </div>
+    <button id="vrKnopf" class="hud-knopf" style="position: fixed; top: 14px; right: 14px; z-index: 900; font-size: 0.72rem; padding: 6px 14px; display: none; gap: 6px;">
+      <span style="font-size: 0.85rem;">🥽</span> VR Modus
+    </button>
     <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">H</span> Ruhe</div>
   <script type="module" src="./main.js"></script>
   <script type="module">
@@ -537,6 +540,129 @@
       });
     }
     loopGestenProjektion();
+
+    // M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und WebXR-Input-Handler
+    const vrKnopf = document.getElementById("vrKnopf");
+    let _aktiveXRSession = null;
+    const _xrControllerRays = [];
+
+    function initialisiereXRSupport() {
+      if (!navigator.xr) return;
+
+      navigator.xr.isSessionSupported("immersive-vr").then(unterstuetzt => {
+        if (!unterstuetzt) return;
+        vrKnopf.style.display = "inline-flex";
+
+        vrKnopf.addEventListener("click", () => {
+          if (!_aktiveXRSession) {
+            navigator.xr.requestSession("immersive-vr", {
+              optionalFeatures: ["local-floor", "bounded-floor", "hand-tracking"]
+            }).then(session => starteXRSession(session));
+          } else {
+            _aktiveXRSession.end();
+          }
+        });
+      }).catch(() => {});
+    }
+
+    function optimiereXRKameraMatrizen(renderer, kamera) {
+      if (!renderer?.xr || !kamera) return;
+      renderer.xr.enabled = true;
+      // Clipping-Ebenen für stereoskopische Kuppel-Projektion harmonisieren
+      kamera.near = 0.08;
+      kamera.far = 420.0;
+      kamera.updateProjectionMatrix();
+
+      // Stereoskopische Matrix-Stabilisierung bei Kameraschwenks
+      const xrKamera = renderer.xr.getCamera(kamera);
+      if (xrKamera && xrKamera.cameras) {
+        xrKamera.cameras.forEach(camEye => {
+          camEye.near = kamera.near;
+          camEye.far = kamera.far;
+          camEye.updateProjectionMatrix();
+        });
+      }
+    }
+
+    function baueControllerRayMesh() {
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0, 0, -85)
+      ]);
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x76b5ff,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending
+      });
+      return new THREE.Line(geo, mat);
+    }
+
+    function starteXRSession(session) {
+      _aktiveXRSession = session;
+      vrKnopf.innerHTML = '<span style="font-size: 0.85rem;">✕</span> VR Beenden';
+      vrKnopf.style.borderColor = "rgba(255, 120, 120, 0.4)";
+
+      const szene = window.__himmelsSzene;
+      let renderer = null;
+      szene?.traverse(o => {
+        if (o.type === "Scene" && window.__himmelsRenderer) renderer = window.__himmelsRenderer;
+      });
+      if (!renderer && window.__himmelsKamera) {
+        // Fallback: Renderer über Canvas erfassen
+        const canvas = document.querySelector("canvas");
+        if (canvas && window.__himmelsKamera) {
+          renderer = canvas.__threeRenderer || null;
+        }
+      }
+
+      if (renderer) {
+        optimiereXRKameraMatrizen(renderer, window.__himmelsKamera);
+        renderer.xr.setSession(session);
+
+        // Input-Handler für Headset-Controller einrichten
+        for (let i = 0; i < 2; i++) {
+          const controller = renderer.xr.getController(i);
+          if (controller) {
+            const rayMesh = baueControllerRayMesh();
+            controller.add(rayMesh);
+            szene.add(controller);
+            _xrControllerRays.push({ controller, rayMesh });
+
+            controller.addEventListener("selectstart", () => {
+              rayMesh.material.opacity = 0.95;
+              rayMesh.material.color.setHex(0xffea78);
+              // Raycast-Interaktion im 3D-Kuppelraum
+              if (window.findeNaechstenSternIndex) {
+                const tempMat = new THREE.Matrix4();
+                tempMat.extractRotation(controller.matrixWorld);
+                const dir = new THREE.Vector3(0, 0, -1).applyMatrix4(tempMat).normalize();
+                const pos = dir.clone().multiplyScalar(99.4);
+                const sIdx = window.findeNaechstenSternIndex(pos);
+                if (window.aktivierePfadResonanz) window.aktivierePfadResonanz([sIdx]);
+              }
+            });
+
+            controller.addEventListener("selectend", () => {
+              rayMesh.material.opacity = 0.65;
+              rayMesh.material.color.setHex(0x76b5ff);
+            });
+          }
+        }
+      }
+
+      session.addEventListener("end", () => {
+        _aktiveXRSession = null;
+        vrKnopf.innerHTML = '<span style="font-size: 0.85rem;">🥽</span> VR Modus';
+        vrKnopf.style.borderColor = "rgba(100, 160, 220, 0.15)";
+        _xrControllerRays.forEach(c => {
+          if (c.controller?.parent) c.controller.parent.remove(c.controller);
+        });
+        _xrControllerRays.length = 0;
+      });
+    }
+
+    initialisiereXRSupport();
   </script>
 </body>
 </html>
