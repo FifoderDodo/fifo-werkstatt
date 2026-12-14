@@ -2791,3 +2791,12 @@ Store-Subscription in `initialisiereSektorHighlights` ergänzt für reaktive 3D-
 ```
 Uncaught ReferenceError: Events is not defined
 ```
+
+## Teil 303 (14.12.2026 09:36)
+Vorher verstanden: In diesem Schritt aktivieren wir die sanften 3D-Sektor-Ring-Übergänge in `main.js` und koppeln den Sektor-Filter im Katalog UI direkt an die Hervorhebung der Himmelssektoren. Dabei ist darauf zu achten, dass alle aus `stateMachine.js` oder `himmel.js` genutzten Symbole sauber importiert sind, um ReferenceErrors zu vermeiden.
+
+`initialisiereSektorHighlights` und `aktualisiereSektorRinge` in die Hauptschleife eingebunden, Sektor-Filter-Chips in `katalogUI.js` mit den 3D-Sektor-Highlights verknüpft und `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
