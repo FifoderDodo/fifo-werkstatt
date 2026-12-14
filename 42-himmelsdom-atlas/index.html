@@ -76,15 +76,16 @@
     }
     #katalogContainer {
       position: fixed;
-      top: 8px;
-      left: 8px;
-      width: min(140px, calc(100vw - 16px));
-      max-height: 20vh;
+      top: 14px;
+      left: 14px;
+      width: min(180px, calc(100vw - 28px));
+      max-height: 35vh;
       overflow-y: auto;
       z-index: 900;
-      padding: 4px 8px;
-      font-size: 0.60rem;
-      opacity: 0.85;
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      opacity: 0.92;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
     #katalogContainer::-webkit-scrollbar { width: 0; }
 
@@ -115,15 +116,17 @@
     }
     .hinweis-box {
       position: fixed;
-      bottom: 12px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 900;
       text-align: center;
-      font-size: 0.58rem;
-      padding: 4px 12px;
+      font-size: 0.72rem;
+      padding: 6px 16px;
       border-radius: 12px;
-      opacity: 0.8;
+      opacity: 0.85;
+      background: rgba(5, 12, 25, 0.45);
+      border: 1px solid rgba(150, 200, 255, 0.1);
     }
     .hinweis-taste {
       display: inline-block;
@@ -142,7 +145,7 @@
   <div class="kosmische-vignette"></div>
   <div id="katalogContainer" class="hud-glas">
     <div style="font-weight: 700; margin-bottom: 10px; color: #ffffff; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</div>
-    <div id="atlasStatus" style="font-size: 0.7rem; color: #b5daff; font-weight: 500; letter-spacing: 0.06em;">Initialisiere...</div>
+    <div id="atlasStatus" style="font-size: 0.82rem; color: #b5daff; font-weight: 500; letter-spacing: 0.08em; margin-top: 4px;">Initialisiere...</div>
   </div>
   <div id="sternenpfadHud" class="hud-glas" style="position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%); z-index: 890; width: min(540px, calc(100vw - 32px)); padding: 10px 16px; font-size: 0.74rem; display: none; flex-direction: column; gap: 6px; box-shadow: 0 8px 30px rgba(0,0,0,0.55); border-color: rgba(140, 200, 255, 0.35);">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(160, 210, 255, 0.2); padding-bottom: 4px;">
