@@ -1,5 +1,6 @@
 // katalogUI.js – Katalog-Seitenleiste: Liste, Suche, Filter, Besucht-Markierung
 import { Store, Events } from "./stateMachine.js";
+import { aktiviereSektorHighlight, deaktiviereSektorHighlights } from "./himmel.js";
 
 const STORAGE_BESUCHT = "himmelsdom-besucht";
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
