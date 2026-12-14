@@ -2965,3 +2965,13 @@ Das Sternbild „Löwe“ wurde in die Katalogdaten, die Mythos-Vignetten und di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 322 (14.12.2026 15:00)
+Vorher verstanden: Ich implementiere heute das Textur-Mapping für die galaktischen Nebel-Layer, indem ich eine prozedurale Gas-Struktur-Textur über ein Canvas-Element erzeuge und den Shader in `himmel.js` für realistischere Lichtstreuung anpasse. Dabei kann die Performance durch zu hohe Textur-Auflösungen oder zu viele Overdraw-Layer beeinträchtigt werden, weshalb ich auf effiziente Shader-Mischung setze.
+
+Prozedurale Nebula-Textur-Generierung implementiert und `DeepSpaceNebel`-Material in `himmel.js` auf ein texturbasiertes Shader-Modell mit Lichtstreuungs-Parametern umgestellt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die geringe Auflösung der Sterne; sie wirken bei der großflächigen Darstellung eher wie verpixelte Klumpen oder körnige Fragmente statt wie feine Lichtpunkte. Die Linien der Sternbilder sind stellenweise sehr dünn und zerbrechlich. Es gibt keine nennenswerte Überlappung durch UI Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.35 } = {});'), katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'const linienMat = new THREE.LineBasicMaterial({\n        color: 0x6ec8ff,\n       ').)
+```
