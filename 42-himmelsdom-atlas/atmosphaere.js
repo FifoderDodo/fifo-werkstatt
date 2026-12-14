@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.42 },
-  uKernExponent: { value: 180.0 },
+  uBloomSchwelle: { value: 0.38 },
+  uKernExponent: { value: 240.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.56 },
@@ -130,7 +130,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float randWeich = smoothstep(1.0, mix(0.20, 0.14, vBewegungsStabil), d);
         float taaDaempfung = mix(1.0, 1.0 - 0.3 * uTaaStaerke, vBewegungsStabil);
         float kernExp = uKernExponent * taaDaempfung;
-        float kern = exp(-d * d * kernExp) * (1.0 - d * 0.1);
+        float kern = exp(-d * d * kernExp);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
         float halo = exp(-d * d * 4.8) * (0.28 + 0.18 * hellFaktor);
 
