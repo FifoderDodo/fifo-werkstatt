@@ -2854,3 +2854,12 @@ Gesten-Logik für sphärisches Greifen in `index.html` integriert, ein Vertex-De
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 310 (14.12.2026 11:59)
+Vorher verstanden: In diesem Schritt stabilisiere ich die interaktive Gesten-Projektion, indem ich eine elastische Rückfederung der Sternbild-Linien implementiere und die Performance durch effizientes Szenen-Scanning verbessere. Ein Risiko besteht darin, dass bei zu vielen gleichzeitig deformierten Linien die Framerate sinkt, was ich durch Caching und Delta-Prüfungen abfange.
+
+Ich habe die Gesten-Projektion in index.html optimiert (Elasticity, Caching) und in katalogDaten.js die Greifbarkeit der Linien explizit markiert. M141-4 ist damit als stabilisiert anzusehen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
