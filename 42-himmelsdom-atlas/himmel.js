@@ -404,12 +404,7 @@ export function aktualisiereSternenstaub(kamera) {
   _staubMesh.geometry.attributes.position.needsUpdate = true;
 }
 
-let _nebelSys = {
-  geometry: null,
-  material: null,
-  mesh: null,
-  schichten: []
-};
+let _nebelSys = { geometry: null, material: null, mesh: null, schichten: [] };
 
 // 3D Simplex Noise für prozedurale Gas-Strukturen (optimiert für GPU)
 const _simplexNoise3D = `
