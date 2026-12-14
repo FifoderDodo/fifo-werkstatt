@@ -582,3 +582,7 @@
 ## Version 145 – 14.12.2026
 - Meilenstein: M141-4: Gesten-gestützte Sternbild-Projektion – Interaktive Auslenkung und sphärisches Greifen von Sternlinien im 3D-Kuppelraum.
 - Ich habe die Gesten-Projektion in index.html optimiert (Elasticity, Caching) und in katalogDaten.js die Greifbarkeit der Linien explizit markiert. M141-4 ist damit als stabilisiert anzusehen.
+
+## Version 146 – 14.12.2026
+- Meilenstein: M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
+- Zentrale Kamera-Methoden (`gibKamera`, `pruefeKameraKonsistenz`) in `kameraSteuerung.js` implementiert, window.__himmelsKamera gebunden und main.js von der manuellen Schutzprüfung befreit. Den Fehler gleich repariert.
