@@ -570,3 +570,7 @@
 ## Version 142 – 14.12.2026
 - Meilenstein: M141-2: Narrativer Sternenpfad & Kapitel-Wanderung – Visuelle Reisepunkte entlang der Sternen-Interpolation, synchronisiert mit den mythologischen Texten der Info-Karten.
 - 3D-Reisepunkte und glimmende sphärische SLERP-Bögen direkt in die Kuppel projiziert sowie wechselseitige Synchronisation zwischen Sternenpfad-Stationen und Info-Karten-Kapiteln integriert.
+
+## Version 143 – 14.12.2026
+- Meilenstein: M141-3: Organische Resonanz-Choreographie – Sanft rhythmisch gestaffeltes Aufglimmen verbundener Sterne entlang des berechneten Großkreis-Pfads beim Fokussieren.
+- `himmel.js` wurde um eine Resonanz-Logik erweitert, die ein gestaffeltes Pulsieren von Sternen-Indizes ermöglicht; `index.html` führt nun beim Fokussieren eine Nächste-Nachbar-Suche durch, um die narrativen Stationen als choreographierte Lichtwellen zu aktivieren.
