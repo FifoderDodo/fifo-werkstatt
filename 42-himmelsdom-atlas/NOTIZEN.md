@@ -2938,3 +2938,21 @@ In `main.js` wurde die `los`-Schleife auf die wesentlichen Subsystem-Aufrufe red
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Darstellung der Sterne wirkt in weiten Teilen wie ein unsauberer Pixelbrei oder Klumpen statt wie feine Lichtpunkte. Die Navigationslinien wirken überlagert und überladen. Das User Interface am unteren Rand ist unglücklich platziert und wirkt abgesetzt. Die Farben wirken flach und wenig brillant Behebe genau das.
 ```
+
+## Teil 319 (14.12.2026 13:53)
+Vorher verstanden: Ich delegiere die Render-Logik aus `main.js` in dedizierte Update-Funktionen, um die Performance durch Entkopplung zu steigern und gleichzeitig die Shader-Parameter für eine brillantere Sternenoptik zu harmonisieren. Dabei besteht das Risiko, dass durch falsche Referenzierungen der Renderloop stockt oder die Animationen durch Zeit-Deltas asynchron werden.
+
+`main.js` wurde massiv entschlankt; die Render-Schleife ruft nun delegierte Subsystem-Funktionen auf. Die Shader-Parameter wurden feinjustiert (Kern-Exponent 42, Bloom-Schwelle 0.46) und die redundante Logik für Kamera/UI-Updates bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
+
+## Teil 320 (14.12.2026 14:38)
+Vorher verstanden: Die Render-Schleife in `main.js` wird durch die Einführung einer zentralen Rotationsgruppe (`himmelRotation`) und eine dedizierte Update-Delegationsfunktion entschlankt, um die GPU-Belastung durch redundante Transformations-Updates zu senken. Die UI-Präsenz wird durch Skalierungsanpassungen in der CSS-Struktur von `index.html` für eine bessere Lesbarkeit auf großen Bildschirmen geschärft.
+
+Zentrale `himmelRotation`-Gruppe eingeführt, um Layer-Updates zu bündeln; Render-Schleife in `main.js` auf eine saubere Delegations-Funktion umgestellt; UI-Schriftgrößen für Katalog und Hinweise optimiert. FRAGE: Werden die prozeduralen Sternen-Texturen in `erzeugeSternenfeld` (himmel.js) bereits über einen `TextureCache` gepoolt, um den VRAM-Verbrauch bei Mehrfachinstanzierung zu minimieren?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
