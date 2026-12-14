@@ -2890,3 +2890,12 @@ Zentrale Kamera-Methoden (`gibKamera`, `pruefeKameraKonsistenz`) in `kameraSteue
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 314 (14.12.2026 12:29)
+Vorher verstanden: Store mit synchronisierender localStorage-Persistenz und tab-übergreifendem storage-Event-Broadcast ausstatten, damit State-Änderungen über alle Fenster hinweg hydriert werden; dabei muss vermieden werden, dass Echo-Loops durch wechselseitige Speicher-Events entstehen.
+
+`stateMachine.js` um `localStorage`-Broadcast via Sync-Key und `storage`-Listener erweitert und ungenutzte Kamera-Getters in `main.js` integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
