@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 8 von etwa 12
+Stand: in Arbeit, Teil 9 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -37,3 +37,7 @@ Stand: in Arbeit, Teil 8 von etwa 12
 ## 8. Der Frost-Dodo im Sternenlicht
 
 ![Der Frost-Dodo im Sternenlicht](bild-08.svg)
+
+## 9. Neue Art: Die 6-Grad-Meise
+
+![Neue Art: Die 6-Grad-Meise](bild-09.svg)
