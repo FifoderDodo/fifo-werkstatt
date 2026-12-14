@@ -3171,3 +3171,12 @@ Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M160-2 (Inte
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr feine, teils pixelige Punkte dargestellt, die bei der gewählten Auflösung schwer zu erkennen sind. Die Benutzeroberflächenelemente wirken leicht deplatziert und könnten besser in das kosmische Design integriert werden. Die Farbdarstellung ist zwar subtil, aber die Kontraste  Behebe genau das.
 ```
+
+## Teil 344 (14.12.2026 23:37)
+Vorher verstanden: Beheben der pixeligen, schwer erkennbaren Sternpunkte und unruhigen HUD-Kontraste durch Entfernung des pixelierenden CSS-Canvas-Filters, Anheben von Stern-LOD/Bloom/Halo-Weichheit und optische Glättung der HUD-Glaselemente.
+
+Canvas-CSS-Filter entfernt, Stern-Bloom und Cluster-Halo für weichere, sichtbare Sternscheiben kalibriert und HUD-Glasästhetik harmonisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
