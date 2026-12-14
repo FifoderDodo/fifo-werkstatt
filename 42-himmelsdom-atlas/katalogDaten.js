@@ -306,3 +306,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   szene.add(gruppe);
   return gruppe;
 }
+
+export function zeichneSternbildStrichzeichnung(sternbildName, sichtbar = true) {
+  const skizzen = window.__himmelsSzene?.getObjectByName("KonstellationsSkizzen");
+  if (!skizzen) return;
+  skizzen.visible = sichtbar;
+  // Hier folgt bei M151-2 die konkrete Pfad-Interpolation für Strichzeichnungen
+}
