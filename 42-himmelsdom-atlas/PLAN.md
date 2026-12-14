@@ -207,9 +207,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M160-1: Visuelle Feinkalibrierung der Linienleuchtkraft & VR-Tiefen-Harmonisierung – Tiefensortierung (depthWrite: false) und optimierte Additive Blending-Leuchtkraft der Sternbildlinien für makellose VR- & 2D-Darstellung.
 - [x] Reparatur: Stern-Präsenz & HUD-Kohärenz geschärft – Pixelierende Canvas-Filter entfernt, Bloom/Halo-Weichheit für sichtbare, glatte Lichtpunkte kalibriert und HUD-Glasästhetik harmonisiert.
 - [x] Politur: HUD-Glasästhetik & Sternenpfad-Leuchtakzente verfeinert – Zarter Glow-Effekt an HUD-Kanten, geschärfte Pfad-Marker im 3D-Raum und Code-Harmonisierung.
-- [ ] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
+- [x] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
 - [ ] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
 - [ ] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
 ## Nächstes Mal
-Reparatur erfolgreich: Die pixelnden Ränder durch den CSS-Canvas-Filter wurden beseitigt und die Sternpunkte durch feinabgestimmten Bloom (2.15) und seidigen Cluster-Halo (0.68) klar erkennbar gemacht. Beim nächsten Meilenstein folgt M160-2 für das Himmels-Sektor-Radar.
+M160-2 abgeschlossen: Das interaktive Himmels-Sektor-Radar unten links zeigt alle 12 Sektoren, den Kamera-Blickkegel sowie aktive und besuchte Sternbilder live an (inkl. Kompass-Update-Fix); die globale `canvas`-CSS-Regel musste am Radar-Canvas überschrieben werden. Beim nächsten Meilenstein (M160-3) baue ich den dynamischen Meteor-Schauer mit Partikelstaub ein und achte darauf, bestehende UI-Elemente frühzeitig im Screenshot zu prüfen.
