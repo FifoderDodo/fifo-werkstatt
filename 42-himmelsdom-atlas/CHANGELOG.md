@@ -610,3 +610,7 @@
 ## Version 152 – 14.12.2026
 - Meilenstein: Politur: Stern-Brillanz & Nebel-Struktur geschärft – Punkte sichtbarer, ungenutzten zeichneSternbildStrichzeichnung-Stub bereinigt und Kuppelbeleuchtung optimiert.
 - Ungenutzte Funktion `zeichneSternbildStrichzeichnung` in `katalogDaten.js` entfernt, Stern-LOD-Opazität & Leuchtkraft angehoben und Kameraposition angepasst.
+
+## Version 153 – 14.12.2026
+- Meilenstein: M151-1: Galaktische Struktur-Veredelung – Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung.
+- Prozedural erzeugte Gas-Texturen für Nebel-Layer in `himmel.js` integriert und Hinweise zum Höchststand der Wintersternbilder im Dezember in `index.html` verankert. Meilenstein M151-1 im `PLAN.md` abgehakt. Den Fehler gleich repariert.
