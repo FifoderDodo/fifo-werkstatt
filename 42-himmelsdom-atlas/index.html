@@ -40,11 +40,11 @@
     }
     button { font-family: inherit; }
     .hud-glas {
-      background: rgba(4, 10, 26, 0.68);
-      border: 1px solid rgba(140, 195, 255, 0.18);
+      background: rgba(4, 10, 26, 0.72);
+      border: 1px solid rgba(150, 205, 255, 0.22);
       border-radius: 12px;
       backdrop-filter: blur(16px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(180, 225, 255, 0.14);
       color: rgba(230, 242, 255, 0.92);
       letter-spacing: 0.03em;
       font-weight: 400;
@@ -372,7 +372,8 @@
         const mesh = new THREE.Mesh(_pfadPunktGeo, mat);
         const pNorm = new THREE.Vector3(st.pos.x, st.pos.y, st.pos.z).normalize().multiplyScalar(kuppelRadius);
         mesh.position.copy(pNorm);
-        mesh.scale.setScalar(istAktiv ? 1.75 : 1.0);
+        const puls = istAktiv ? 1.75 + Math.sin(Date.now() * 0.005) * 0.25 : 1.0;
+        mesh.scale.setScalar(puls);
         _pfadGruppe.add(mesh);
       });
     }
