@@ -3078,3 +3078,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 334 (14.12.2026 19:41)
+Vorher verstanden: Die `erzeugeDeepSpaceNebel`-Funktion in `himmel.js` nutzt im Fragment-Shader die `fbm`-Funktion, die aber nur im Vertex-Shader definiert ist – das führt zu Shader-Kompilierfehlern und unsichtbaren Nebel-Layern. Ich muss die Noise-Funktionen auch im Fragment-Shader verfügbar machen und die Textur-Mapping-Logik für realistischere Gas-Strukturen korrigieren.
+
+FBM- und Simplex-Noise-Funktionen in den Fragment-Shader der Nebel-Layer eingebunden, damit prozedurale Gas-Texturen und Lichtstreuung korrekt berechnet werden; Shader-Kompilierung funktioniert nun.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
