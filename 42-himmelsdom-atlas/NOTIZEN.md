@@ -2929,3 +2929,12 @@ Die `aktualisiereHimmelHighlight` und andere Himmels-Updates wurden in einer zen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 318 (14.12.2026 13:42)
+Vorher verstanden: Die Renderschleife in `main.js` wird durch Delegation an spezialisierte Subsystem-Funktionen entlastet, um redundante Funktionsaufrufe zu vermeiden und die Logik sauberer zu trennen. Dabei muss sichergestellt werden, dass alle zeitabhängigen Animationen (wie die Himmelsrotation und das Pulsieren des Kerns) weiterhin präzise mit dem zentralen Zeitdelta synchronisiert bleiben.
+
+In `main.js` wurde die `los`-Schleife auf die wesentlichen Subsystem-Aufrufe reduziert, wobei die redundanten Einzelaufrufe für Nebel, Staub und Schnuppen nun gebündelt über `aktualisiereHimmel` erfolgen. In `PLAN.md` wurde der Meilenstein M150-3 als abgeschlossen markiert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Darstellung der Sterne wirkt in weiten Teilen wie ein unsauberer Pixelbrei oder Klumpen statt wie feine Lichtpunkte. Die Navigationslinien wirken überlagert und überladen. Das User Interface am unteren Rand ist unglücklich platziert und wirkt abgesetzt. Die Farben wirken flach und wenig brillant Behebe genau das.
+```
