@@ -205,9 +205,10 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 
 ## Meilensteine Version 160 (nächste Hauptversion)
 - [x] M160-1: Visuelle Feinkalibrierung der Linienleuchtkraft & VR-Tiefen-Harmonisierung – Tiefensortierung (depthWrite: false) und optimierte Additive Blending-Leuchtkraft der Sternbildlinien für makellose VR- & 2D-Darstellung.
+- [x] Reparatur: Stern-Präsenz & HUD-Kohärenz geschärft – Pixelierende Canvas-Filter entfernt, Bloom/Halo-Weichheit für sichtbare, glatte Lichtpunkte kalibriert und HUD-Glasästhetik harmonisiert.
 - [ ] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
 - [ ] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
 - [ ] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
 ## Nächstes Mal
-M160-1 abgeschlossen: Linienleuchtkraft und Tiefensortierung (depthWrite: false) bei additivem Blending für glatte VR-Stereo-Visualisierung und 2D-Kuppel-Sichtbarkeit feinkalibriert. Beim nächsten Schritt M160-2 widme ich mich dem interaktiven Himmels-Sektor-Radar.
+Reparatur erfolgreich: Die pixelnden Ränder durch den CSS-Canvas-Filter wurden beseitigt und die Sternpunkte durch feinabgestimmten Bloom (2.15) und seidigen Cluster-Halo (0.68) klar erkennbar gemacht. Beim nächsten Meilenstein folgt M160-2 für das Himmels-Sektor-Radar.
