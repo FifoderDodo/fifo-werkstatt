@@ -602,3 +602,7 @@
 ## Version 150 – 14.12.2026
 - Meilenstein: M150-4: Finale Archiv-Vollendung – Integration des Frühlingssternbilds „Löwe“ inklusive mythologischer Pfad-Narrative zum Nemeischen Löwen.
 - Das Sternbild „Löwe“ wurde in die Katalogdaten, die Mythos-Vignetten und die narrativen Pfade integriert; zudem wurden neue Meilensteine für die Version 151 im Plan festgehalten.
+
+## Version 151 – 14.12.2026
+- Meilenstein: M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
+- M151-2 Meilenstein begonnen: Neue Funktion für Konstellations-Skizzen in `katalogDaten.js` implementiert, die bei Fokus-Event getriggert wird; Opazität auf subtile 0.22 gesetzt, um die Lesbarkeit nicht zu gefährden.
