@@ -190,8 +190,8 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 
 ## Meilensteine Version 150 (nächste Hauptversion)
 - [x] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
-- [ ] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
+- [x] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
 - [ ] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
 
 ## Nächstes Mal
-M150-1 komplettiert: Zentrale Kamera-Instanz mit autonomer Konsistenzprüfung in `kameraSteuerung.js` gekapselt, wodurch `main.js` von Render-Guards entlastet wurde. Beim nächsten Meilenstein (M150-2) wird der `localStorage`-Event-Broadcast im Store für tab-übergreifende Synchronisation umgesetzt.
+M150-2 komplettiert: `Store.hydriere()` lädt persistente Nutzereinstellungen und broadcastet State-Mutationen tab-übergreifend via `localStorage`-Storage-Events. Beim nächsten Meilenstein (M150-3) wird die Render-Schleife durch Subsystem-Delegation entlastet.
