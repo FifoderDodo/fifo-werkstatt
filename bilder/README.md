@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Neue Art: Die 6-Grad-Meise
 2026-12-14
 
-![Neue Art: Die 6-Grad-Meise](20261214-164610.svg)
+![Neue Art: Die 6-Grad-Meise](20261214-165341.svg)
 
 ### Fifo malt die Stille
 2026-12-14
