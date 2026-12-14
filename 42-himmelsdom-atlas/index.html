@@ -310,6 +310,7 @@
 
     // 3D-Reisepunkte und sphärische Pfadlinie im Kuppelraum
     let _pfadGruppe = null;
+    const _pfadPunktGeo = new THREE.SphereGeometry(0.72, 12, 12);
 
     function aktualisiere3DReisepunkte(szene) {
       if (!szene) return;
@@ -318,11 +319,11 @@
         _pfadGruppe.name = "NarrativerSternenpfadVisuals";
         szene.add(_pfadGruppe);
       }
-      // Vorherige Reisepunkte & Bögen bereinigen
+      // Vorherige Reisepunkte & Bögen bereinigen (Shared Geometry schonen)
       while (_pfadGruppe.children.length > 0) {
         const kind = _pfadGruppe.children[0];
         _pfadGruppe.remove(kind);
-        if (kind.geometry) kind.geometry.dispose();
+        if (kind.geometry && kind.geometry !== _pfadPunktGeo) kind.geometry.dispose();
         if (kind.material) kind.material.dispose();
       }
 
@@ -348,27 +349,26 @@
 
       const linienGeo = new THREE.BufferGeometry().setFromPoints(pfadPunkte);
       const linienMat = new THREE.LineBasicMaterial({
-        color: 0x6ec8ff,
+        color: 0x72d0ff,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.78,
         blending: THREE.AdditiveBlending
       });
       _pfadGruppe.add(new THREE.Line(linienGeo, linienMat));
 
-      // Reisepunkt-Marker (leuchtende Ringe/Sphären) an jeder Station
-      const punktGeo = new THREE.SphereGeometry(0.72, 12, 12);
+      // Reisepunkt-Marker (leuchtende Sphären) an jeder Station
       stationen.forEach((st, idx) => {
         const istAktiv = idx === _aktuelleStationIdx;
         const mat = new THREE.MeshBasicMaterial({
           color: istAktiv ? 0xffea78 : 0x76b5ff,
           transparent: true,
-          opacity: istAktiv ? 0.95 : 0.52,
+          opacity: istAktiv ? 0.98 : 0.52,
           blending: THREE.AdditiveBlending
         });
-        const mesh = new THREE.Mesh(punktGeo, mat);
+        const mesh = new THREE.Mesh(_pfadPunktGeo, mat);
         const pNorm = new THREE.Vector3(st.pos.x, st.pos.y, st.pos.z).normalize().multiplyScalar(kuppelRadius);
         mesh.position.copy(pNorm);
-        mesh.scale.setScalar(istAktiv ? 1.6 : 1.0);
+        mesh.scale.setScalar(istAktiv ? 1.75 : 1.0);
         _pfadGruppe.add(mesh);
       });
     }
