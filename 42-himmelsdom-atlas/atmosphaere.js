@@ -288,7 +288,7 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 0.65, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.42 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.52 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
