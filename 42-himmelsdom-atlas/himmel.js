@@ -458,8 +458,35 @@ export function erzeugeDeepSpaceNebel(szene) {
 
     const mat = new THREE.ShaderMaterial({
       uniforms: { uOpazitaet: { value: c.opa }, uZeit: { value: 0 } },
-      vertexShader: `attribute float aSkalierung, aHelligkeit; attribute vec3 aFarbe; uniform float uZeit; varying vec3 vFarbe; varying float vAlpha; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); float puls = 0.95 + 0.05 * sin(uZeit * 0.25 + position.y * 0.025); gl_PointSize = ${c.groesse.toFixed(1)} * aSkalierung * puls * (205.0 / max(20.0, -mv.z)); gl_Position = projectionMatrix * mv; vFarbe = aFarbe; vAlpha = aHelligkeit * (0.72 + 0.28 * sin(uZeit * 0.28 + position.x * 0.018 + position.z * 0.018)); }`,
-      fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; varying float vAlpha; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float schleier = exp(-d * d * 3.4) * (1.0 - d); gl_FragColor = vec4(vFarbe, schleier * uOpazitaet * vAlpha); }`,
+      vertexShader: `
+        attribute float aSkalierung, aHelligkeit;
+        attribute vec3 aFarbe;
+        uniform float uZeit;
+        varying vec3 vFarbe;
+        varying float vAlpha;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          float puls = 0.94 + 0.06 * sin(uZeit * 0.38 + position.y * 0.02 + position.z * 0.015);
+          gl_PointSize = ${c.groesse.toFixed(1)} * aSkalierung * puls * (210.0 / max(22.0, -mv.z));
+          gl_Position = projectionMatrix * mv;
+          vFarbe = aFarbe;
+          vAlpha = aHelligkeit * (0.7 + 0.3 * sin(uZeit * 0.45 + position.x * 0.012));
+        }
+      `,
+      fragmentShader: `
+        uniform float uOpazitaet, uZeit;
+        varying vec3 vFarbe;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+          if (d > 1.0) discard;
+          // Prozedurales Gas-Mapping (Noise-Struktur)
+          float noise = (sin(gl_PointCoord.x * 12.0 + uZeit * 0.2) * cos(gl_PointCoord.y * 15.0 - uZeit * 0.3)) * 0.5 + 0.5;
+          float gas = smoothstep(0.15, 0.85, noise * (1.0 - d * 0.6));
+          float schleier = exp(-d * d * 3.8) * (1.0 - d * 0.2) * (0.65 + 0.35 * gas);
+          gl_FragColor = vec4(vFarbe, schleier * uOpazitaet * vAlpha);
+        }
+      `,
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
     });
     const m = new THREE.Points(geo, mat);
