@@ -2827,3 +2827,12 @@ Vorher verstanden: Visuelle 3D-Reisepunkte entlang der sphärischen Großkreis-I
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 307 (14.12.2026 10:56)
+Vorher verstanden: Der Schritt implementiert eine visuelle Resonanz-Choreographie, bei der Sterne entlang eines narrativen Pfads in rhythmischer Folge aufglimmen. Eine Herausforderung ist die effiziente Zuordnung von narrativen Koordinaten zu den tatsächlichen Indizes des 4000-Sterne-Feldes im 3D-Mesh.
+
+`himmel.js` wurde um eine Resonanz-Logik erweitert, die ein gestaffeltes Pulsieren von Sternen-Indizes ermöglicht; `index.html` führt nun beim Fokussieren eine Nächste-Nachbar-Suche durch, um die narrativen Stationen als choreographierte Lichtwellen zu aktivieren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
