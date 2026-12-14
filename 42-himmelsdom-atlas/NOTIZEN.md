@@ -2755,3 +2755,12 @@ Implementierung einer sektor-basierten Logik in `katalogUI.js` und Integration e
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 299 (14.12.2026 08:24)
+Vorher verstanden: Dieser Schritt implementiert in `katalogUI.js` einen sanften Überblendungs-Effekt für die Sektor-Hervorhebung beim Filtern, um die visuelle Verbindung zwischen UI-Selektion und 3D-Szene zu stärken, und führt eine responsive Prüfung der Katalog-Breite durch. Dabei kann es zu Konflikten mit dem bestehenden Scroll-Verhalten kommen, wenn das DOM während der Filter-Animation zu schnell aktualisiert wir
+
+Implementierung einer CSS-basierten Transition für den Katalog-Inhalt bei Sektorwechseln und Hinzufügen einer reaktiven Breitenprüfung zur Sicherstellung der mobilen Lesbarkeit. Die `zeichneListe`-Funktion wurde für eine weichere UI-Aktualisierung optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
