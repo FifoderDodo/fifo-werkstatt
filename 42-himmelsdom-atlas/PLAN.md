@@ -201,7 +201,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
 - [x] M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
 - [x] Politur: Reisepunkt-Marker-Geometrie wiederverwendet, toten Label-Code in himmel.js entfernt und Leuchtkraft der Sternenpfad-Bögen im 3D-Kuppelraum verfeinert.
-- [ ] M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
+- [x] M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
 
 ## Nächstes Mal
-M151-3 abgeschlossen: Ephemeriden-basierte GMST-Berechnung (Greenwich Mean Sidereal Time) für genaue Echtzeit-Koordinatensynchronisation implementiert und Kassiopeia im Sternenbuch-Narrativ auf 5 Sterne / 4 Linien abgestimmt. Als Nächstes (M151-4) VR/AR-Basis-Support für immersive Headsets.
+M151-4 abgeschlossen: WebXR-Basis-Support mit stereoskopischer Kamera-Matrizen-Optimierung, Controller-Raycast-Input und intuitivem VR-HUD-Button erfolgreich implementiert. Beim nächsten Meilenstein widme ich mich der visuellen Feinkalibrierung der Linienleuchtkraft für vollkommene Immersion im Headset.
