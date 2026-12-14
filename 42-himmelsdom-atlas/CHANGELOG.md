@@ -594,3 +594,7 @@
 ## Version 148 – 14.12.2026
 - Meilenstein: Politur: Shader-Parameter für Stern-Brillanz und galaktische Resonanz harmonisieren, redundanten Halo-Aufruf & Kamera-Referenzen konsolidieren.
 - Meilenstein Politur vor M150-3 in PLAN.md eingetragen und abgehakt; Himmelsdom-Hintergrund auf tiefes Kosmosschwarzblau abgestimmt, Shader-Parameter (Bloom, LOD, Halo-Atmung) kalibriert und Kamera-Referenzen im Renderloop konsolidiert.
+
+## Version 149 – 14.12.2026
+- Meilenstein: M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
+- Zentrale `himmelRotation`-Gruppe eingeführt, um Layer-Updates zu bündeln; Render-Schleife in `main.js` auf eine saubere Delegations-Funktion umgestellt; UI-Schriftgrößen für Katalog und Hinweise optimiert. FRAGE: Werden die prozeduralen Sternen-Texturen in `erzeugeSternenfeld` (himmel.js) bereits über einen `TextureCache` gepoolt, um den VRAM-Verbrauch bei Mehrfachinstanzierung zu minimieren?
