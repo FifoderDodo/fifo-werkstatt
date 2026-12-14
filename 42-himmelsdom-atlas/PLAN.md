@@ -199,8 +199,8 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: Stern-Brillanz & Nebel-Struktur geschärft – Punkte sichtbarer, ungenutzten zeichneSternbildStrichzeichnung-Stub bereinigt und Kuppelbeleuchtung optimiert.
 - [x] M151-1: Galaktische Struktur-Veredelung – Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung.
 - [x] M151-2: Prozedurale Konstellations-Skizzen – Dynamische Einblendung von Strichzeichnungen der mythologischen Figuren beim Fokussieren.
-- [ ] M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
+- [x] M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
 - [ ] M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und Input-Handler für immersive Headsets.
 
 ## Nächstes Mal
-M151-1 abgeschlossen: Prozedurales Textur-Mapping der Nebel-Layer mit Gas-Turbulenz und Lichtstreuung integriert. Als Nächstes (M151-3) folgt der globale Koordinaten-Sync mit Echtzeit-Ephemeriden.
+M151-3 abgeschlossen: Ephemeriden-basierte GMST-Berechnung (Greenwich Mean Sidereal Time) für genaue Echtzeit-Koordinatensynchronisation implementiert und Kassiopeia im Sternenbuch-Narrativ auf 5 Sterne / 4 Linien abgestimmt. Als Nächstes (M151-4) VR/AR-Basis-Support für immersive Headsets.
