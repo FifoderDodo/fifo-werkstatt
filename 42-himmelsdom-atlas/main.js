@@ -289,6 +289,7 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereKameraSteuerung(dt);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmel(cam, mausOffset, dt);
+  aktualisiereHimmelHighlight(dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
 }
