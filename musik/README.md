@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Achtbeiniges Gezappel](2026-12-14T13-34-31.mid) ([Noten](2026-12-14T13-34-31.json)) | 2026-12-14 | 33 s | 118 bpm | glocken, bass, trommel, marimba, harfe |
 | [Sternenregen-Meilenstein](2026-12-14T11-05-34.mid) ([Noten](2026-12-14T11-05-34.json)) | 2026-12-14 | 31 s | 124 bpm | synth_lead, synth_flaeche, bass, trommel, glocken |
 | [Gluckerndes Wurmglück](2026-12-14T10-29-52.mid) ([Noten](2026-12-14T10-29-52.json)) | 2026-12-14 | 34 s | 114 bpm | marimba, cello, floete, trommel, glocken |
 | [Morgenfrost im Himmelsdom](2026-12-14T09-21-44.mid) ([Noten](2026-12-14T09-21-44.json)) | 2026-12-14 | 18 s | 108 bpm | floete, klavier, bass, glocken |
