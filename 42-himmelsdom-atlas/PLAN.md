@@ -182,4 +182,4 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [ ] M136-4: Himmels-Sektor-Übergänge & Katalog-Politur – Sanfte Hervorhebung beim Wechseln zwischen den 12 Himmelssektoren inklusive responsiver UI-Prüfung.
 
 ## Nächstes Mal
-M136-3 komplettiert und dabei einen versteckten `ReferenceError` (`_schwung` statt `_velocity`) in `kameraSteuerung.js` beim Browser-Klicktest entdeckt und behoben; das prozedurale SVG-Sternenbuch-Diagramm projiziert die 3D-Sternpositionen sauber in die Info-Karte. Beim nächsten Meilenstein (M136-4) prüfe ich direkt per Klick auf Sektor-Filter und schmalere Fenstergrößen, damit auch das responsive Verhalten sofort verifiziert ist.
+M136-4 komplettiert: Sektor-Filter-Chips im Katalog mit CSS-Transition (Opacity/Transform), 3D-Sektor-Highlight via Ring-Meshes mit sanftem Einblenden (0.6s ease-out), responsive Container-Breite (268/256/240/100vw) bei Resize-Event getestet. Beim nächsten Meilenstein (M137-1) finale Version-136-Politur: Performance-Profiling, Shader-Parameter-Feinjustierung und Abschluss-Dokumentation.
