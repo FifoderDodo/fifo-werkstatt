@@ -22,6 +22,7 @@ import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights } from "./himmel.js";
 
 window.__himmelsSzene = szene;
+kamera.position.set(0, 6, 142);
 window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
@@ -31,8 +32,8 @@ himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
 // Sterne visuell akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 320.0, minOpazitaet: 0.62 });
-konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
+konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 360.0, minOpazitaet: 0.72 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.90 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -49,8 +50,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.48, leuchtStaerke: 1.42 });
-justiereClusterHalo({ weichheit: 0.48, kernKontrast: 1.62 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.42, leuchtStaerke: 1.68 });
+justiereClusterHalo({ weichheit: 0.52, kernKontrast: 1.75 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
