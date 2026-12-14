@@ -480,7 +480,6 @@ export function erzeugeDeepSpaceNebel(szene) {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
           if (d > 1.0) discard;
-          // Prozedurales Gas-Mapping (Noise-Struktur)
           float noise = (sin(gl_PointCoord.x * 12.0 + uZeit * 0.2) * cos(gl_PointCoord.y * 15.0 - uZeit * 0.3)) * 0.5 + 0.5;
           float gas = smoothstep(0.15, 0.85, noise * (1.0 - d * 0.6));
           float schleier = exp(-d * d * 3.8) * (1.0 - d * 0.2) * (0.65 + 0.35 * gas);
