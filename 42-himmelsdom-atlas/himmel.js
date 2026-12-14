@@ -1,10 +1,44 @@
 // Fifos Himmelsmodul - Sternenfeld, Nebel-Atmosphäre, Sternenstaub & Sternschnuppen
-import { Store } from "./stateMachine.js";
+import { Store, Events } from "./stateMachine.js";
 let _sternPositionen = null, _sternMeshRef = null, _highlightIndices = null, _highlightZeit = 0, _originalFarben = null, _grenzenGruppe = null;
+let _resonanzWelle = null;
 
 export function setzeSternMeshRef(mesh) {
   _sternMeshRef = mesh;
   if (mesh?.geometry?.attributes?.color) _originalFarben = new Float32Array(mesh.geometry.attributes.color.array);
+}
+
+export function findeNaechstenSternIndex(pos) {
+  if (!_sternPositionen || !_sternPositionen.length || !pos) return 0;
+  let besterIdx = 0;
+  let minAbstandSq = Infinity;
+  const pNorm = new THREE.Vector3(pos.x, pos.y, pos.z).normalize();
+  for (let i = 0; i < _sternPositionen.length; i++) {
+    const sp = _sternPositionen[i];
+    if (!sp) continue;
+    const dSq = sp.clone().normalize().distanceToSquared(pNorm);
+    if (dSq < minAbstandSq) {
+      minAbstandSq = dSq;
+      besterIdx = i;
+    }
+  }
+  return besterIdx;
+}
+
+export function aktivierePfadResonanz(indices = []) {
+  if (!indices || !indices.length) {
+    _resonanzWelle = null;
+    return;
+  }
+  _resonanzWelle = {
+    indices: [...indices],
+    zeit: 0
+  };
+}
+
+if (typeof window !== "undefined") {
+  window.findeNaechstenSternIndex = findeNaechstenSternIndex;
+  window.aktivierePfadResonanz = aktivierePfadResonanz;
 }
 
 export function highlightSternbilderIn3D(sternbilder) {
@@ -21,23 +55,54 @@ export function highlightSternbilderIn3D(sternbilder) {
 }
 
 export function aktualisiereHimmelHighlight(dt = 0.016) {
-  if (!_highlightIndices || !_sternMeshRef) return;
-  const { set, istOrion } = _highlightIndices;
-  _highlightZeit += dt * 3.0;
-  const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2), col = _sternMeshRef.geometry.attributes.color;
-  for (const idx of set) {
-    const b = idx * 3;
-    if (istOrion) { // Kakerlaken-Orion: Kräftiges Indigo
-      col.array[b] = 0.15; col.array[b + 1] = 0.18 * pulse + 0.1; col.array[b + 2] = 0.95;
-    } else {
-      col.array[b] = 1.0; col.array[b + 1] = 0.8 * pulse + 0.2; col.array[b + 2] = 0.0;
+  if (!_sternMeshRef || !_originalFarben) return;
+  let colGeaendert = false;
+  const col = _sternMeshRef.geometry.attributes.color;
+
+  // Organische Resonanz-Welle für narrative Sternenpfade
+  if (_resonanzWelle) {
+    _resonanzWelle.zeit += dt;
+    const wZeit = _resonanzWelle.zeit;
+    const n = _resonanzWelle.indices.length;
+    for (let k = 0; k < n; k++) {
+      const idx = _resonanzWelle.indices[k];
+      if (idx === undefined || idx < 0 || idx >= _sternPositionen.length) continue;
+      const phasenVersatz = (k / Math.max(1, n)) * 1.5;
+      const tWelle = (wZeit - phasenVersatz) % 2.2;
+      let imp = 0;
+      if (tWelle > 0 && tWelle < 0.85) {
+        imp = Math.sin((tWelle / 0.85) * Math.PI);
+      }
+      const b = idx * 3;
+      col.array[b] = Math.min(1.0, _originalFarben[b] + imp * 0.45);
+      col.array[b + 1] = Math.min(1.0, _originalFarben[b + 1] + imp * 0.65);
+      col.array[b + 2] = Math.min(1.0, _originalFarben[b + 2] + imp * 0.95);
+      colGeaendert = true;
     }
   }
-  col.needsUpdate = true;
+
+  // Sternbild-Highlight
+  if (_highlightIndices) {
+    const { set, istOrion } = _highlightIndices;
+    _highlightZeit += dt * 3.0;
+    const pulse = 0.7 + 0.3 * Math.sin(_highlightZeit * 2);
+    for (const idx of set) {
+      const b = idx * 3;
+      if (istOrion) {
+        col.array[b] = 0.28; col.array[b + 1] = 0.52 * pulse + 0.22; col.array[b + 2] = 0.98;
+      } else {
+        col.array[b] = 1.0; col.array[b + 1] = 0.8 * pulse + 0.2; col.array[b + 2] = 0.35;
+      }
+    }
+    colGeaendert = true;
+  }
+
+  if (colGeaendert) col.needsUpdate = true;
 }
 
 function stoppeHighlightAnimation() {
   _highlightIndices = null;
+  _resonanzWelle = null;
   if (_sternMeshRef?.geometry && _originalFarben) {
     _sternMeshRef.geometry.attributes.color.array.set(_originalFarben);
     _sternMeshRef.geometry.attributes.color.needsUpdate = true;
@@ -202,8 +267,8 @@ function raDecZuXYZ(raH, decDeg, r) {
 
 function erzeugeIAUGrenzen(szene) {
   _grenzenGruppe = new THREE.Group(); _grenzenGruppe.name = "IAU-Grenzen";
-  const mat = new THREE.LineBasicMaterial({ color: 0x88aaff, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false });
-  const ringMat = new THREE.LineBasicMaterial({ color: 0x4466aa, transparent: true, opacity: 0.08, depthWrite: false });
+  const mat = new THREE.LineBasicMaterial({ color: 0x769cd6, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ringMat = new THREE.LineBasicMaterial({ color: 0x3d5a99, transparent: true, opacity: 0.05, depthWrite: false });
   const aeqPts = []; for(let i=0; i<=64; i++) aeqPts.push(raDecZuXYZ((i/64)*24, 0, 100.1));
   _grenzenGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(aeqPts), ringMat));
   const merPts = []; for(let i=0; i<=64; i++) merPts.push(raDecZuXYZ(0, -90 + (i/64)*180, 100.1));
@@ -222,12 +287,13 @@ function erzeugeIAUGrenzen(szene) {
     l.userData = { name: sb.name }; _grenzenGruppe.add(l);
   });
   szene.add(_grenzenGruppe);
-  Store.subscribe("fokus:wechsel", p => {
+  Store.on(Events.FOKUS_WECHSEL, p => {
     const n = p?.sternbild?.name || p?.name;
     _grenzenGruppe.children.forEach(l => {
-      const a = l.userData.name === n;
-      if (l.material.opacity !== undefined) {
-        l.material.opacity = a ? 0.65 : 0.14; l.material.color.setHex(a ? 0xffffff : 0x88aaff);
+      if (l.userData?.name) {
+        const a = l.userData.name === n;
+        l.material.opacity = a ? 0.48 : 0.075;
+        l.material.color.setHex(a ? 0xd8ebff : 0x769cd6);
       }
     });
   });
@@ -235,6 +301,7 @@ function erzeugeIAUGrenzen(szene) {
 
 
 export function erzeugeSternenfeld(szene, anzahl) {
+  if (typeof window !== "undefined") window.__himmelsSzene = szene;
   const geo = new THREE.BufferGeometry(), pos = new Float32Array(anzahl * 3), col = new Float32Array(anzahl * 3);
   const spektral = new Float32Array(anzahl);
   _sternPositionen = new Array(anzahl);
