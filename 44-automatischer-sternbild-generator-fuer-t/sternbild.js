@@ -231,11 +231,11 @@ export function erzeugeSternbild(szene, name = "orion") {
     kernMat.userData.zielOpacity = 0.98;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
-    stern.scale.setScalar(groesse);
+    stern.scale.setScalar(groesse * 1.5);
     stern.position.set(s.x, s.y, s.z);
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
-    // Strahlender Stern-Glanz (bei Nebeln weiche Wolke statt Strahlen)
+    // Doppelte Schichtung: Kleiner heller Kern + großer atmosphärischer Glow-Halo
     const haloMat = new THREE.SpriteMaterial({
       map: s.nebel ? glowTex : glanzTex,
       color: s.farbe,
@@ -244,11 +244,10 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.65 : 0.95;
+    haloMat.userData.zielOpacity = s.nebel ? 0.8 : 0.6;
 
     const halo = new THREE.Sprite(haloMat);
-    const haloFaktor = s.nebel ? 18.0 : 10.5;
-    halo.scale.setScalar(haloFaktor);
+    halo.scale.setScalar(s.nebel ? 22.0 : 14.0);
     stern.add(halo);
 
     group.add(stern);
