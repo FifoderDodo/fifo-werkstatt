@@ -3153,3 +3153,12 @@ VR/AR-Basis-Support in index.html mit WebXR-Controller-Handling, Raycasting-Inte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 342 (14.12.2026 23:08)
+Vorher verstanden: In diesem Schritt lege ich vier neue Meilensteine für Hauptversion 160 in PLAN.md an und setze den ersten Meilenstein M160-1 um, der die Linienleuchtkraft und VR-Tiefensortierung verfeinert. Schiefgehen kann, dass Linien im VR-Modus durch Z-Buffer-Write-Fehler verdeckt werden oder flackern.
+
+Meilensteine für Version 160 eingetragen und M160-1 umgesetzt: depthWrite-Behandlung und leuchtstarkes Additive-Blending für Sternbild-Linien im 2D- sowie VR-Raum verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
