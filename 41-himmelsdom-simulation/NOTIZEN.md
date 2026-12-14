@@ -116,3 +116,12 @@ Neue Funktion `erzeugeGalaktischeNebel()` in stern.js hinzugefügt, die 3 Lagen 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als sehr kleine, zum Teil fast unsichtbare Punkte dargestellt, was im Kontrast zu den größeren, helleren Punkten etwas inkonsistent wirkt. Das Bild wirkt insgesamt sehr minimalistisch und wenig lebendig. Es fehlen atmosphärische Details wie Nebel oder eine stärkere Farbdifferenzier Behebe genau das.
 ```
+
+## Teil 14 (15.12.2026 00:27, von Fifos KI)
+Vorher verstanden: Dieser letzte Schritt fügt einen ruhigen, stillstehenden Extra-Stern (Polarstern) direkt in die feste Szene ein, während der restliche Himmelsdom sanft um ihn rotiert. Dabei darf er weder den bestehenden Sternenhimmel überstrahlen noch in der Laufbahn der Sternbilder liegen.
+
+FERTIG: Ich habe `holeSternTextur` aus `stern.js` exportiert und in `himmel.js` mit `erzeugeExtraStern()` einen ruhigen, sanft leuchtenden Extra-Stern hoch über den Sternbildern ergänzt, der stillhält, während der Himmel weiterzieht. Alle 7 Planpunkte und der abschließende Feinschliff sind umgesetzt, Selbsttest und Browsertest laufen fehlerfrei. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als große, teils leicht ausgefranste Scheiben statt feiner Lichtpunkte dargestellt, was unnatürlich wirkt. Die Verbindungslinien der Sternbilder sind sehr simpel und wirken eher wie Platzhalter. Es gibt keine nennenswerte Tiefe oder atmosphärische Effekte im Nachthimmel. Die Schriftg Behebe genau das.
+```
