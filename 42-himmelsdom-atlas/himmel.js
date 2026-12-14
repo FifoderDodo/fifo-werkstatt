@@ -335,12 +335,15 @@ export function erzeugeSternenfeld(szene, anzahl) {
 
 export function gibSternPositionen() { return _sternPositionen; }
 export function gibSpektralDaten() { return _sternMeshRef?.geometry?.attributes?.aSpektral?.array || null; }
-export function rotiereHimmel(objekt, rotation) {
-  if (objekt) objekt.rotation.y = rotation;
-  if (_grenzenGruppe) _grenzenGruppe.rotation.y = rotation;
+export function aktualisiereHimmel(kamera, mausOffset, dt) {
+  aktualisiereHimmelHighlight(dt);
+  aktualisiereSternenstaub(kamera);
+  aktualisiereDeepSpaceNebel(kamera, mausOffset, dt);
+  aktualisiereSternschnuppen(_sternschnuppenSys, dt);
+  aktualisiereSektorRinge(dt);
 }
 
-let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0;
+let _staubMesh = null, _staubHeimat = null, _staubTempo = null, _staubPhase = null, _letzteKPos = null, _letzteKDir = null, _staubTurb = 0, _sternschnuppenSys = null;
 export const _staubUniforms = { uZeit: { value: 0 }, uTurbulenz: { value: 0 } };
 
 const _GALAKTIK_NEIGUNG = new THREE.Euler(0.52, 0.25, -0.38);
@@ -487,6 +490,7 @@ export function aktualisiereDeepSpaceNebel(kamera, maus = { x: 0, y: 0 }, dt = 0
 
 export function erzeugeSternschnuppen(szene) {
   const gruppe = new THREE.Group();
+  _sternschnuppenSys = { zMat: null, spuren: [] };
   gruppe.name = "Sternschnuppen";
   const zMat = new THREE.ShaderMaterial({
     uniforms: { uZeit: { value: 0 } },
@@ -502,7 +506,10 @@ export function erzeugeSternschnuppen(szene) {
     l.visible = false; gruppe.add(l);
     spuren.push({ l, seg: 10, aktiv: false, warte: 4 + i * 5, fort: 0, tpo: 0.8, r: 84, b: 0.3, sch: 0.2, s: new THREE.Vector3(), d: new THREE.Vector3() });
   }
-  szene.add(gruppe); return { zMat, spuren };
+  szene.add(gruppe); 
+  _sternschnuppenSys.zMat = zMat;
+  _sternschnuppenSys.spuren = spuren;
+  return _sternschnuppenSys;
 }
 
 export function aktualisiereSternschnuppen(sys, dt = 0.016) {
