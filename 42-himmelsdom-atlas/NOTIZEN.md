@@ -2818,3 +2818,12 @@ Sphärische Großkreis-Interpolation (SLERP) für Himmelssternenpfade integriert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 306 (14.12.2026 10:38)
+Vorher verstanden: Visuelle 3D-Reisepunkte entlang der sphärischen Großkreis-Interpolation in die Kuppelszene einbetten und die Wanderung mit den mythologischen Info-Karten-Kapiteln synchronisieren; dabei muss verhindert werden, dass verwaiste 3D-Geometrien im Speicher verbleiben oder Kapitel-Indizes über das Text-Array hinausschießen.
+
+3D-Reisepunkte und glimmende sphärische SLERP-Bögen direkt in die Kuppel projiziert sowie wechselseitige Synchronisation zwischen Sternenpfad-Stationen und Info-Karten-Kapiteln integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
