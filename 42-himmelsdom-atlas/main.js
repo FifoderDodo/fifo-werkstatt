@@ -2,7 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030715);
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, rotiereHimmel, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -13,7 +13,6 @@ import {
   justiereClusterHalo,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
-import { rotiereHimmel } from "./himmel.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
@@ -261,10 +260,9 @@ los(() => {
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   // M133: Ephemeriden-Logik: Rotationsrate basierend auf siderischem Tag (0.0000727 rad/s)
   himmelWinkel = zeitBasis + (jetzt * 0.0000727 * Store.get("zeit.speed"));
-  rotiereHimmel(sternMesh, himmelWinkel);
-  rotiereHimmel(sternbildLinienGruppe, himmelWinkel);
-  if (himmelsRinge) rotiereHimmel(himmelsRinge, himmelWinkel);
-  if (_ekliptikGruppe) rotiereHimmel(_ekliptikGruppe, himmelWinkel);
+  [sternMesh, sternbildLinienGruppe, himmelsRinge, _ekliptikGruppe].forEach(obj => {
+    if (obj) { obj.rotation.y = himmelWinkel; }
+  });
 
   // Atmosphärischer Flow für Sternbilder & Halo-Atmung
   const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
