@@ -333,9 +333,20 @@ export function erzeugeSternenfeld(szene, anzahl) {
   return p;
 }
 
+export function berechneGMST(datum = new Date()) {
+  const d = datum instanceof Date ? datum : new Date();
+  const jd = (d.getTime() / 86400000) + 2440587.5;
+  const dJd = jd - 2451545.0;
+  let gmst = (280.46061837 + 360.98564736629 * dJd) % 360;
+  if (gmst < 0) gmst += 360;
+  return (gmst * Math.PI) / 180;
+}
+
 export function gibSternPositionen() { return _sternPositionen; }
 export function gibSpektralDaten() { return _sternMeshRef?.geometry?.attributes?.aSpektral?.array || null; }
 export function aktualisiereHimmel(kamera, mausOffset, dt) {
+  const gmst = berechneGMST();
+  Store.set("zeit.ephemeridenWinkel", gmst);
   aktualisiereHimmelHighlight(dt);
   aktualisiereSternenstaub(kamera);
   aktualisiereDeepSpaceNebel(kamera, mausOffset, dt);
