@@ -177,7 +177,7 @@
       <div id="pfadLadebalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #4aa6ff, #a5e1ff); transition: width 0.35s ease;"></div>
     </div>
   </div>
-  <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Sternenpfad • <span class="hinweis-taste">H</span> Ruhe</div>
+    <div id="hinweisBox" class="hinweis-box" style="bottom: 24px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Sternenpfad • <span class="hinweis-taste">H</span> Ruhe</div>
   <script type="module" src="./main.js"></script>
   <script type="module">
     import { Store, Events } from './stateMachine.js';
@@ -436,6 +436,80 @@
         }
       });
     } catch (_) {}
+
+    // M141-4: Gesten-gestützte Sternbild-Projektion (Sphärisches Greifen)
+    let _gestenMaus = new THREE.Vector2();
+    let _istGreifend = false;
+    const _gestenRaycaster = new THREE.Raycaster();
+    const _projektionsSchale = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 99.4);
+    const _linienBackups = new Map();
+
+    window.addEventListener("mousemove", (e) => {
+      _gestenMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
+      _gestenMaus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    window.addEventListener("mousedown", (e) => { if (e.button === 0) _istGreifend = true; });
+    window.addEventListener("mouseup", () => _istGreifend = false);
+    window.addEventListener("touchstart", () => _istGreifend = true, { passive: true });
+    window.addEventListener("touchend", () => _istGreifend = false, { passive: true });
+
+    function loopGestenProjektion() {
+      requestAnimationFrame(loopGestenProjektion);
+      const szene = window.__himmelsSzene;
+      if (!szene) return;
+
+      // Kamera-Referenz dynamisch finden, falls noch nicht explizit gesetzt
+      if (!window.__himmelsKamera) {
+        szene.traverse(obj => { if (obj.isPerspectiveCamera) window.__himmelsKamera = obj; });
+        if (!window.__himmelsKamera) return;
+      }
+
+      _gestenRaycaster.setFromCamera(_gestenMaus, window.__himmelsKamera);
+      const hit = new THREE.Vector3();
+      const treffer = _gestenRaycaster.ray.intersectSphere(_projektionsSchale, hit);
+
+      szene.traverse(child => {
+        // Nur Sternbild-Linien und IAU-Grenzen verformen (Kompass/Ringe ignorieren)
+        if (child.isLine && child.visible && !child.name.includes("Kompass") && !child.name.includes("Sektor")) {
+          if (!_linienBackups.has(child.uuid)) {
+            _linienBackups.set(child.uuid, {
+              pos: child.geometry.attributes.position.array.slice(),
+              opa: child.material.opacity || 0.4
+            });
+          }
+          
+          const attr = child.geometry.attributes.position;
+          const backup = _linienBackups.get(child.uuid);
+          const staerke = _istGreifend ? 1.15 : 0.0;
+          let hatSichGeaendert = false;
+
+          for (let i = 0; i < attr.count; i++) {
+            const ox = backup.pos[i * 3], oy = backup.pos[i * 3 + 1], oz = backup.pos[i * 3 + 2];
+            const v = new THREE.Vector3(ox, oy, oz);
+            
+            if (treffer && staerke > 0) {
+              const d = v.distanceTo(hit);
+              if (d < 38) {
+                // Organische Bell-Kurve für die Auslenkung
+                const f = Math.pow(1.0 - d / 38, 2) * staerke;
+                v.lerp(hit, f * 0.26);
+                // Sphärische Integrität wahren: Auf Schale zurückprojizieren
+                v.normalize().multiplyScalar(99.4);
+                hatSichGeaendert = true;
+              }
+            }
+            attr.setXYZ(i, v.x, v.y, v.z);
+          }
+
+          if (hatSichGeaendert || (!_istGreifend && attr.needsUpdate)) {
+            attr.needsUpdate = true;
+            // Visuelles Feedback: Linien leuchten beim Greifen stärker auf
+            child.material.opacity = _istGreifend ? Math.min(1.0, backup.opa + 0.35) : backup.opa;
+          }
+        }
+      });
+    }
+    loopGestenProjektion();
   </script>
 </body>
 </html>
