@@ -3162,3 +3162,12 @@ Meilensteine für Version 160 eingetragen und M160-1 umgesetzt: depthWrite-Behan
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 343 (14.12.2026 23:28)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M160-2 (Interaktives Himmels-Sektor-Radar) als visuelles HUD-Canvas mit Sektorgrenzen, Blickrichtungskegel der Kamera und pulsierenden Blips für aktive Sternbilder. Schiefgehen könnte, dass 3D-Zentren falsch auf die 2D-Polarkoordinaten des Radars projiziert werden oder die Interaktion bei Kamerabewegungen flackert.
+
+`sektorRadar.js` als neues Subsystem erstellt, radar-spezifische HUD-Visuals mit Polarkoordinaten-Projektion und Kamera-Sichtkegel integriert sowie in `main.js` und `PLAN.md` angebunden.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr feine, teils pixelige Punkte dargestellt, die bei der gewählten Auflösung schwer zu erkennen sind. Die Benutzeroberflächenelemente wirken leicht deplatziert und könnten besser in das kosmische Design integriert werden. Die Farbdarstellung ist zwar subtil, aber die Kontraste  Behebe genau das.
+```
