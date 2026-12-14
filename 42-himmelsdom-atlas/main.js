@@ -31,9 +31,9 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-// Sterne visuell akzentuieren gegen Klumpen und Verblassen
-konfiguriereSternLOD({ nahDistanz: 10.0, fernDistanz: 360.0, minOpazitaet: 0.72 });
-konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.90 });
+// Sterne visuell akzentuieren: klare Präsenz ohne Verwaschung oder Pixel-Rauschen
+konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 380.0, minOpazitaet: 0.82 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -50,8 +50,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.42, leuchtStaerke: 1.68 });
-justiereClusterHalo({ weichheit: 0.52, kernKontrast: 1.75 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.32, leuchtStaerke: 2.15 });
+justiereClusterHalo({ weichheit: 0.68, kernKontrast: 1.32 });
 
 // Galaktische Kern-Dynamik & Resonanzringe (M121-4)
 const _galaktischerKern = new THREE.Group();
@@ -279,11 +279,11 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
   himmelRotation.rotation.y = himmelWinkel;
 
-  // Atmosphärischer Flow für Sternbilder & Halo-Atmung
-  const _haloPuls = Math.sin(jetzt * 0.58) * 0.035;
+  // Atmosphärischer Flow für Sternbilder & seidige Halo-Atmung
+  const _haloPuls = Math.sin(jetzt * 0.58) * 0.025;
   justiereClusterHalo({ 
-    weichheit: 0.42 + _haloPuls, 
-    kernKontrast: 1.55 - _haloPuls * 1.2 
+    weichheit: 0.66 + _haloPuls, 
+    kernKontrast: 1.32 - _haloPuls * 0.6 
   });
 
   aktualisiereKameraSteuerung(dt);
