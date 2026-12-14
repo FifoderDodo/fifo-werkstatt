@@ -3047,3 +3047,12 @@ In `himmel.js` wurde die Fragment-Shader-Logik für den Deep-Space-Nebel um eine
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 331 (14.12.2026 18:43)
+Vorher verstanden: Dieser Schritt implementiert M151-1: Die prozedurale Nebel-Struktur in `himmel.js` wird durch eine Textur-Mapping-Simulation ergänzt, indem die `uTime` und `fbm`-Parameter im Shader für eine organischere Gas-Pulsation verfeinert werden; dabei kann die Performance sinken, weshalb die Anzahl der `octaves` im FBM-Algorithmus strikt auf 3 begrenzt bleibt.
+
+Ich habe die Shader-Logik in `himmel.js` angepasst, um durch eine differenziertere Dichteverteilung in der `fragmentShader`-Einheit eine visuelle Tiefenstruktur zu erzeugen, die Lichtstreuung deutlicher betont. FRAGE: Wäre eine zusätzliche Light-Map zur Simulation der globalen galaktischen Lichtquelle performanter als die derzeitige prozedurale Berechnung pro Fragment?
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 7 von 10): Das zentrale quadratische Auswahlfeld wirkt wie ein Fremdkörper und verdeckt einen erheblichen Teil der Sternkarte, was die Immersion stört. Die UI-Elemente am unteren Rand (P, H) wirken unsauber eingebettet. Die Skalierung und Anordnung der Elemente wirkt eher wie ein technisches Interface als wie  Behebe genau das.
+```
