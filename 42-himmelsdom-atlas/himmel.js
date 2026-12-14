@@ -574,6 +574,8 @@ export function erzeugeDeepSpaceNebel(szene) {
         }
       `,
       fragmentShader: `
+        ${_simplexNoise3D}
+        ${_fbm3D}
         ${_henyeyGreenstein}
         uniform float uOpazitaet, uTime;
         uniform vec3 uKameraPos, uLichtDir;
@@ -590,25 +592,28 @@ export function erzeugeDeepSpaceNebel(szene) {
           // Weicher radialer Abfall mit Gas-Dichte-Modulation
           float kernFalloff = exp(-d * d * (3.5 + 2.5 * vGasDichte));
           
-          // Textur-Mapping-Simulation: Mapping von FBM-Daten auf Point-Fragmente zur Erzeugung gasartiger Texturen
-          vec2 noiseUV = (gl_PointCoord - 0.5) * 6.0;
-          float noise = fbm(vec3(noiseUV, uTime * 0.05), 3, 2.5, 0.45);
-          float gasStruktur = smoothstep(0.05, 0.95, (noise + vGasDichte) * (1.0 - d));
+          // Textur-Mapping: Prozedurale Gas-Strukturen via FBM auf Point-Sprites
+          vec2 noiseUV = (gl_PointCoord - 0.5) * 8.0;
+          float noise = fbm(vec3(noiseUV, uTime * 0.04), 4, 2.2, 0.5);
+          float gasStruktur = smoothstep(0.1, 0.9, (noise + vGasDichte * 0.8) * (1.0 - d * 0.7));
           
-          // Volumetrische Lichtstreuung mit Richtungs-Bias
+          // Volumetrische Lichtstreuung (Henyey-Greenstein) mit Richtungs-Bias
           vec3 viewDir = normalize(uKameraPos - vWeltPos);
           float cosTheta = dot(viewDir, uLichtDir);
-          float streuung = henyeyGreenstein(cosTheta, 0.45) * 0.22;
+          float streuung = henyeyGreenstein(cosTheta, 0.5) * 0.25;
           
           // Kombinierte Opazität: Kern + Gas-Struktur + Streuung
-          float basisAlpha = kernFalloff * (0.55 + 0.45 * gasStruktur);
+          float basisAlpha = kernFalloff * (0.5 + 0.5 * gasStruktur);
           float gesamtAlpha = basisAlpha * (1.0 + streuung * vGasDichte);
           
-          // Farb-Temperatur-Variation basierend auf Gas-Dichte
+          // Farb-Temperatur-Variation basierend auf Gas-Dichte (wärmere Töne in dichten Regionen)
           vec3 finaleFarbe = vFarbe;
-          finaleFarbe.r *= 1.0 + 0.12 * vGasDichte;
-          finaleFarbe.g *= 1.0 + 0.06 * vGasDichte;
-          finaleFarbe.b *= 1.0 - 0.04 * vGasDichte;
+          finaleFarbe.r *= 1.0 + 0.15 * vGasDichte;
+          finaleFarbe.g *= 1.0 + 0.08 * vGasDichte;
+          finaleFarbe.b *= 1.0 - 0.05 * vGasDichte;
+          
+          // Subtle Farbvariation durch Noise für organischere Strukturen
+          finaleFarbe *= 0.95 + 0.1 * noise;
           
           gl_FragColor = vec4(finaleFarbe, gesamtAlpha * uOpazitaet * vAlpha);
         }
