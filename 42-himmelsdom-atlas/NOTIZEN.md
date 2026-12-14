@@ -2993,3 +2993,12 @@ Ich habe in `atmosphaere.js` eine prozedurale Gas-Struktur in die Shader-Uniform
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind feine Punkte, keine Klumpen. Menüs verdecken weniger als ein Drittel. Keine Überstrahlung oder kritische Überlappung sichtbar. Behebe genau das.
 ```
+
+## Teil 325 (14.12.2026 16:11)
+Vorher verstanden: Ich implementiere eine performante Nebel-Layer-Veredelung in `himmel.js`, um gasförmige Strukturen durch feine, prozedurale Textur-Modulation zu ergänzen, ohne die Bildrate zu gefährden. Dabei achte ich besonders auf die Shader-Stabilität in `atmosphaere.js`, um Klumpenbildung bei den Sternen zu vermeiden.
+
+Ich habe das Textur-Mapping im Fragment-Shader durch mathematisch abgeleitete Rauschfunktionen für den Nebel ersetzt und die Uniforms in `atmosphaere.js` bereinigt, um visuelle Artefakte zu eliminieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
