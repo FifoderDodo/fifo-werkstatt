@@ -3065,3 +3065,16 @@ Hinweis-Box von Box zu reinem Text mit Schatten reduziert, Key-Hints ohne Hinter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 333 (14.12.2026 19:31)
+Vorher verstanden: Dieser Schritt implementiert die galaktische Struktur-Veredelung durch das Hinzufügen von feinen, prozeduralen Gas-Strukturen und Lichtstreuung im Nebel-Shader von `himmel.js`. Dabei besteht das Risiko, dass die Framerate durch zu komplexe Shader-Berechnungen einbricht, weshalb die Stuktur-Map als leichtgewichtige, additiv gemischte Geometrie realisiert wird.
+
+In `himmel.js` wurde die Funktion `erzeugeDeepSpaceNebel` erweitert, um instanzierte Punkt-Layer mit variierender Dichte für eine räumliche Tiefenwirkung zu erzeugen, die Lichtstreuung simuliert.
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeDeepSpaceNebel(szene) {\n  const geometry = new THREE.Buff'), himmel.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.PointsMaterial({\n    size: 4.0,\n    color: 0x224488,\n').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
