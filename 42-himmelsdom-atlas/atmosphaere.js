@@ -3,9 +3,9 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.82 },
-  uKernExponent: { value: 34.0 },
-  uLodNah: { value: 12.0 },
-  uLodFern: { value: 300.0 },
+  uKernExponent: { value: 42.0 },
+  uLodNah: { value: 16.0 },
+  uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.56 },
   uSpektralModulation: { value: 1.0 },
   uSpektralAktiv: { value: 1.0 },
