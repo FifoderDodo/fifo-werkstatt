@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 520.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (0.85 + 0.7 * aIntensitaet);
-        float minGroesse = 2.8;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 8.2);
+        float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.5, nahSkala) * (0.9 + 0.8 * aIntensitaet);
+        float minGroesse = 3.2;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 9.4);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -115,14 +115,13 @@ export function aktiviereSternFunkeln(sternMesh) {
 
       // Black-Body-Farben für Spektralklassen O B A F G K M (approximiert)
       vec3 spektralFarbeAusKlasse(float klasse) {
-        // O: blau, B: blau-weiß, A: weiß, F: gelb-weiß, G: gelb, K: orange, M: rot
-        if (klasse < 0.5) return vec3(0.54, 0.72, 1.00);       // O ~42000K
-        else if (klasse < 1.5) return vec3(0.70, 0.84, 1.00);   // B ~20000K
-        else if (klasse < 2.5) return vec3(0.96, 0.98, 1.00);   // A ~8500K
-        else if (klasse < 3.5) return vec3(1.00, 0.96, 0.86);   // F ~6750K
-        else if (klasse < 4.5) return vec3(1.00, 0.90, 0.62);   // G ~5600K (Sonne)
-        else if (klasse < 5.5) return vec3(1.00, 0.68, 0.34);   // K ~4450K
-        else return vec3(1.00, 0.46, 0.26);                     // M ~3000K
+        if (klasse < 0.5) return vec3(0.60, 0.78, 1.00);
+        else if (klasse < 1.5) return vec3(0.75, 0.88, 1.00);
+        else if (klasse < 2.5) return vec3(0.98, 0.99, 1.00);
+        else if (klasse < 3.5) return vec3(1.00, 0.98, 0.90);
+        else if (klasse < 4.5) return vec3(1.00, 0.94, 0.75);
+        else if (klasse < 5.5) return vec3(1.00, 0.78, 0.50);
+        else return vec3(1.00, 0.60, 0.45);
       }
 
       void main() {
