@@ -614,3 +614,7 @@
 ## Version 153 – 14.12.2026
 - Meilenstein: M151-1: Galaktische Struktur-Veredelung – Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung.
 - Prozedural erzeugte Gas-Texturen für Nebel-Layer in `himmel.js` integriert und Hinweise zum Höchststand der Wintersternbilder im Dezember in `index.html` verankert. Meilenstein M151-1 im `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 154 – 14.12.2026
+- Meilenstein: M151-3: Globaler Koordinaten-Sync – Abgleich der simulierten Sternenpositionen mit Echtzeit-Ephemeriden-Daten zur Erhöhung der astronomischen Genauigkeit.
+- Ephemeriden-basierte GMST-Koordinatensynchronisation in `himmel.js` eingebaut und Kassiopeia im Sternenbuch-Narrativ (`index.html`) mit 5 Sternen und 4 Linien vervollständigt.
