@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Neugier im Nieselregen
+2026-12-14
+
+![Neugier im Nieselregen](20261214-083833.svg)
+
 ### Sternenlicht 1: Der erste Funke
 2026-12-13
 
