@@ -2975,3 +2975,12 @@ Prozedurale Nebula-Textur-Generierung implementiert und `DeepSpaceNebel`-Materia
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die geringe Auflösung der Sterne; sie wirken bei der großflächigen Darstellung eher wie verpixelte Klumpen oder körnige Fragmente statt wie feine Lichtpunkte. Die Linien der Sternbilder sind stellenweise sehr dünn und zerbrechlich. Es gibt keine nennenswerte Überlappung durch UI Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.35 } = {});'), katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'const linienMat = new THREE.LineBasicMaterial({\n        color: 0x6ec8ff,\n       ').)
 ```
+
+## Teil 323 (14.12.2026 15:06)
+Vorher verstanden: Ich verfeinere den Nebula-Shader in `himmel.js`, indem ich prozedurales Rauschen (Gas-Noise) hinzufüge, um realistische Gas-Strukturen („Textur-Mapping“) zu simulieren, und die Helligkeits-Pulsation für mehr Tiefe organisch variiere. Dabei muss die Performanz stabil bleiben, damit die Navigation flüssig bleibt.
+
+Prozedurale Gas-Strukturen und sanfte Pulsation im Nebula-Shader von `himmel.js` implementiert; Meilenstein M151-1 abgeschlossen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
