@@ -71,8 +71,10 @@ function gefilterteListe() {
 export function zeichneListe() {
   if (!_listeEl) return;
   const treffer = gefilterteListe();
-  _listeEl.innerHTML = "";
-  treffer.forEach((sb) => {
+  _listeEl.style.opacity = "0";
+  setTimeout(() => {
+    _listeEl.innerHTML = "";
+    treffer.forEach((sb) => {
     const zeile = document.createElement("button");
     zeile.type = "button";
     const istAktiv = _aktivName === sb.name;
@@ -83,8 +85,11 @@ export function zeichneListe() {
     zeile.addEventListener("click", () => {
       Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
     });
-    _listeEl.appendChild(zeile);
-  });
+      _listeEl.appendChild(zeile);
+    });
+    _listeEl.style.transition = "opacity 0.3s ease";
+    _listeEl.style.opacity = "1";
+  }, 50);
 }
 
 export function markiereKatalogEintrag(sternbild) {
@@ -194,7 +199,10 @@ export function initialisiereKatalog(sternbilder, container) {
   const sektoren = [...new Set(_sternbilder.map((s) => s.sektorName).filter(Boolean))];
   _sektorEl.innerHTML = `<option value="alle">Alle Regionen (${sektoren.length || 12})</option><option value="nord">Nord-Krone</option><option value="aequator">Äquator-Band</option><option value="sued">Süd-Krone</option>` +
     sektoren.map((n) => `<option value="sektor:${n}">${n}</option>`).join("");
-  _sektorEl.addEventListener("change", zeichneListe);
+  _sektorEl.addEventListener("change", () => {
+    _listeEl.style.opacity = "0";
+    zeichneListe();
+  });
 
   _listeEl = document.createElement("div");
   _listeEl.style.cssText = "overflow-y:auto;max-height:26vh;display:flex;flex-direction:column;gap:1px;padding-right:2px;-webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%);mask-image:linear-gradient(to bottom,black 84%,transparent 100%);";
