@@ -3117,3 +3117,12 @@ Ungenutzte Funktion `zeichneSternbildStrichzeichnung` in `katalogDaten.js` entfe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 338 (14.12.2026 21:49)
+Vorher verstanden: Wir implementieren das prozedurale Textur-Mapping der Nebel-Layer für realistischere Gas-Strukturen und Lichtstreuung (M151-1) und integrieren astronomische Hinweise zur Kulmination von Orion und Stier im Dezember. Dabei achten wir darauf, dass die Transparenz und das Blending der Nebel-Layer die Sternpunkte nicht überdecken.
+
+Prozedural erzeugte Gas-Texturen für Nebel-Layer in `himmel.js` integriert und Hinweise zum Höchststand der Wintersternbilder im Dezember in `index.html` verankert. Meilenstein M151-1 im `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
