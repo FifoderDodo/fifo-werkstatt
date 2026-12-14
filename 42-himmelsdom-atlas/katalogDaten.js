@@ -37,6 +37,12 @@ const BASIS_STERNBILDER = [
     indices: [[450, 451], [451, 452], [451, 454], [453, 454], [454, 455]],
     farbe: 0x77ddff,
     geschichte: "Kastor und Pollux stehen Schulter an Schulter als unzertrennliche Brüder am Winterhimmel – gezeichnet aus 6 hellen Sternen und 5 klaren Verbindungslinien."
+  },
+  {
+    name: "Löwe", latein: "Leo",
+    indices: [[450, 451], [451, 452], [451, 453], [453, 454], [454, 450]],
+    farbe: 0xffcc66,
+    geschichte: "Der Nemeische Löwe am Frühlingshimmel – majestätisch und stark, mit Regulus im Herzen."
   }
 ];
 
