@@ -2863,3 +2863,12 @@ Ich habe die Gesten-Projektion in index.html optimiert (Elasticity, Caching) und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 311 (14.12.2026 12:06)
+Vorher verstanden: Einleitung der Version 150 durch Festlegung neuer Langzeitziele und Beginn der Umsetzung des lokalen Beobachter-Horizonts (M150-1), um den Sternenhimmel räumlich zu verorten. Dabei wird eine schaltbare Horizont-Ebene implementiert, die den Übergang von der Himmelskuppel zum Standpunkt des Betrachters visualisiert.
+
+Neue Meilensteine für Version 150 in PLAN.md eingetragen; stateMachine.js um Horizont-Zustände erweitert; beobachter.js für die lokale Umgebungsharmonisierung erstellt und in die Render-Schleife integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
