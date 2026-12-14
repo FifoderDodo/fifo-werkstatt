@@ -192,7 +192,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M150-1: Zentrale Kamera-Instanz als Modul zur Entkopplung von `main.js`.
 - [x] M150-2: Persistente State-Hydrierung via `localStorage`-Event-Broadcast.
 - [x] Politur: Shader-Parameter für Stern-Brillanz und galaktische Resonanz harmonisieren, redundanten Halo-Aufruf & Kamera-Referenzen konsolidieren.
-- [ ] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
+- [x] M150-3: Performance-Optimierung der Render-Schleife durch Subsystem-Delegation.
 
 ## Nächstes Mal
-Politur komplettiert: Shader-Parameter (Bloom, LOD, Cluster-Halo-Atmung) kalibriert, Hintergrund auf tiefen Kosmosfarbton (0x030715) abgestimmt und Kamera-Referenzen in der Renderschleife vereinheitlicht. Beim nächsten Meilenstein (M150-3) wird die Render-Schleife durch Subsystem-Delegation entlastet.
+M150-3 komplettiert: Render-Schleife durch `himmelRotation`-Gruppierung und Delegations-Kapselung in `aktualisiereHimmelsMechanik` entlastet. UI-Skalierung für bessere Fernwirkung nachjustiert. Beim nächsten Meilenstein (M150-4: Finale Archiv-Vollendung) erfolgt der letzte Schliff an der Sternpfad-Narrative und die finale Code-Kompression für Version 150.
