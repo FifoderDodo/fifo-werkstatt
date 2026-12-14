@@ -280,7 +280,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.42, leuchtStaerke = 1.35 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.65, leuchtStaerke = 0.55 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
