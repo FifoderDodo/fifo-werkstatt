@@ -58,8 +58,8 @@
       border-radius: 8px;
       backdrop-filter: blur(12px);
       cursor: pointer;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 8px 16px;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
       display: inline-flex;
@@ -76,9 +76,9 @@
     }
     #katalogContainer {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      width: min(210px, calc(100vw - 28px));
+      top: 20px;
+      left: 20px;
+      width: min(240px, calc(100vw - 40px));
       max-height: 32vh;
       overflow-y: auto;
       z-index: 900;
@@ -573,13 +573,22 @@
       kamera.far = 420.0;
       kamera.updateProjectionMatrix();
 
-      // Stereoskopische Matrix-Stabilisierung bei Kameraschwenks
+      // Stereoskopische Matrix-Stabilisierung bei Kameraschwenks & M160-1 Tiefen-Harmonisierung
       const xrKamera = renderer.xr.getCamera(kamera);
       if (xrKamera && xrKamera.cameras) {
         xrKamera.cameras.forEach(camEye => {
           camEye.near = kamera.near;
           camEye.far = kamera.far;
           camEye.updateProjectionMatrix();
+        });
+      }
+
+      // Tiefensortierung aller Sternbild-Linien für flimmerfreie VR-Immersion
+      if (window.__himmelsSzene) {
+        window.__himmelsSzene.traverse(obj => {
+          if (obj.isLine && obj.material) {
+            obj.material.depthWrite = false;
+          }
         });
       }
     }
