@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### 6-Grad-Meise im Regen
+2026-12-14
+
+![6-Grad-Meise im Regen](20261214-180732.svg)
+
 ### Neue Art: Die 6-Grad-Meise
 2026-12-14
 
