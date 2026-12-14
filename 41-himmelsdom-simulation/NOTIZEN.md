@@ -107,3 +107,12 @@ Tippfehler bei der Schweiflängen-Variablen in stern.js korrigiert und die saube
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als grobe, unscharfe Lichtpunkte dargestellt, die eher wie Textur-Artefakte als wie echte Sterne wirken. Die Linien der Sternbilder sind sehr dünn und wirken im Vergleich zu den Sternen unterdimensioniert. Es fehlt jegliche Atmosphäre oder Tiefenwirkung durch unterschiedliche Helli Behebe genau das.
 ```
+
+## Teil 13 (14.12.2026 20:42)
+Vorher verstanden: Ich füge als finalen Schritt 13 eine dezente galaktische Nebel-Struktur hinzu (Textur-Mapping der Sternennebel), um Tiefe und Atmosphäre zu erzeugen – dabei nutze ich die existierende Stern-Textur für weiche, großflächige Nebelwolken entlang der Milchstraßen-Ebene. Risiko: Zu dominante Nebel überlagern die feinen Sterne und Sternbilder.
+
+Neue Funktion `erzeugeGalaktischeNebel()` in stern.js hinzugefügt, die 3 Lagen weicher Nebel-Partikel mit additiver Mischung entlang der geneigten galaktischen Ebene erzeugt; in himmel.js bei Initialisierung aufgerufen und zur himmelGruppe hinzugefügt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als sehr kleine, zum Teil fast unsichtbare Punkte dargestellt, was im Kontrast zu den größeren, helleren Punkten etwas inkonsistent wirkt. Das Bild wirkt insgesamt sehr minimalistisch und wenig lebendig. Es fehlen atmosphärische Details wie Nebel oder eine stärkere Farbdifferenzier Behebe genau das.
+```
