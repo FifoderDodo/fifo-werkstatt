@@ -3126,3 +3126,12 @@ Prozedural erzeugte Gas-Texturen für Nebel-Layer in `himmel.js` integriert und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 339 (14.12.2026 22:22)
+Vorher verstanden: Für Schritt 339 wird die Ephemeriden-Berechnung (GMST - Greenwich Mean Sidereal Time) in `himmel.js` integriert, um die simulierten Stern- und Sektorkoordinaten präzise mit Echtzeit-Ephemeriden abzugleichen (M151-3), und das Kassiopeia-Narrativ in `index.html` auf 5 Sterne und 4 Verbindungslinien erweitert. Schiefgehen könnte, dass bei falschen Zeitwerten NaN-Winkel berechnet werden, weshalb Guard
+
+Ephemeriden-basierte GMST-Koordinatensynchronisation in `himmel.js` eingebaut und Kassiopeia im Sternenbuch-Narrativ (`index.html`) mit 5 Sternen und 4 Linien vervollständigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
