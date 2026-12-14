@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-M116-3 komplettiert: Bewegungsabhängige LOD-Punktgrößen/Opazität und Temporal Anti-Aliasing im Funkel-Shader von `atmosphaere.js` über Kamera-Geschwindigkeit (`aktualisiereAtmosphaere(kamera, dt)`) umgesetzt. Beim nächsten Meilenstein (M116-4: Galaktischer Kern & Milchstraßen-Bogen) prüfe ich die Nebel-Layer in `himmel.js` vorab genau auf überflüssige Uniforms, um den Shader schlank zu halten.
+M151-1 abgeschlossen: Prozedurale Gas-Strukturen und sanfte Pulsation im Nebula-Shader implementiert, was die galaktische Tiefe organischer wirken lässt. Beim nächsten Meilenstein (M151-2) fokussiere ich mich auf die Einblendung der mythologischen Strichzeichnungen, wobei ich die Opazität der Linien für maximale Klarheit feinabstimmen muss.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
