@@ -642,3 +642,7 @@
 ## Version 160 – 15.12.2026
 - Meilenstein: M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
 - Interaktives Himmels-Sektor-Radar (M160-2) in himmelsKompass.js und main.js eingebunden (inklusive Live-Aktualisierung des Himmelskompasses in der Render-Schleife) und in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+## Version 161 – 15.12.2026
+- Meilenstein: M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
+- M160-3 implementiert: Dynamischer Meteor-Schauer mit physikalischer Drift-Perturbation, leuchtenden Schweifstrahlen und Partikelstaub-Schweif in main.js integriert; HUD-Schriftgrößen und Sternleuchtkraft für optimale Lesbarkeit und Brillanz geschärft.
