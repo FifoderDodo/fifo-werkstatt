@@ -3287,3 +3287,12 @@ Vorher verstanden: Behebung des Syntax-Fehlers durch Ergänzung des fehlenden Ex
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 356 (15.12.2026 12:03)
+Vorher verstanden: M162 setzt visuelle Barrierefreiheit und adaptive Punkt-Brillanz für unterschiedliche Displays um; fehlerhafte Shader-Uniforms oder ungeschützte Tastenevents könnten die Render-Schleife oder Eingabefelder stören.
+
+Dynamische HUD-Skalierung mit Kontrast-Modus (Klasse .kontrast-plus, Tastenkürzel K und HUD-Schalter) sowie Display-spezifische Punkt-Brillanz und DPR-Kompensation integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
