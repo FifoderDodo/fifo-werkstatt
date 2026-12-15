@@ -4,13 +4,14 @@ import { buehne, steuerung } from "./buehne.js";
 const { szene, kamera, renderer, los, groesse } = buehne(0x030714);
 groesse();
 
-kamera.position.set(0, 0, 160);
-kamera.lookAt(0, 0, 0);
-kamera.near = 1;
-kamera.far = 1000;
+// Himmelsdom-Innenansicht: Kamera in Kugelmitte, nach außen schauen
+kamera.position.set(0, 0, 0);
+kamera.lookAt(0, 0, -1);
+kamera.near = 0.1;
+kamera.far = 500;
 kamera.updateProjectionMatrix();
 
-// Sicherstellen, dass das himmelRotation-Objekt existiert
+// Himmels-Rotations-Gruppe (ganzer Sternenhimmel dreht sich um Beobachter)
 const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
@@ -47,7 +48,8 @@ const dirLight = new THREE.DirectionalLight(0x88aaff, 0.6);
 dirLight.position.set(100, 200, 100);
 szene.add(dirLight);
 
-const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+// Steuerziel leicht vor der Kamera (0,0,-10) – ermöglicht sauberes Rotieren um die eigene Achse ohne Wegzoom-Panik
+const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, -10));
 
 // Sterne visuell akzentuieren: nadelscharfe, präsente Lichtpunkte (M162 Vorbereitung)
 konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
@@ -386,10 +388,10 @@ window.addEventListener("keydown", (e) => {
 renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
 renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
 
-// Sicherstellen, dass die Kamera nicht direkt bei Start Nan-Werte bekommt
+// Sicherstellen, dass die Kamera nicht direkt bei Start NaN-Werte bekommt
 if (Number.isNaN(kamera.position.x)) {
-    kamera.position.set(0, 0, 160);
-    kamera.lookAt(0, 0, 0);
+    kamera.position.set(0, 0, 0);
+    kamera.lookAt(0, 0, -1);
 }
 
 // An Store-Fokus koppeln
