@@ -125,3 +125,12 @@ FERTIG: Ich habe `holeSternTextur` aus `stern.js` exportiert und in `himmel.js` 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als große, teils leicht ausgefranste Scheiben statt feiner Lichtpunkte dargestellt, was unnatürlich wirkt. Die Verbindungslinien der Sternbilder sind sehr simpel und wirken eher wie Platzhalter. Es gibt keine nennenswerte Tiefe oder atmosphärische Effekte im Nachthimmel. Die Schriftg Behebe genau das.
 ```
+
+## Teil 15 (16.12.2026 00:20, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt die Himmelsdom-Simulation um einen sichtbaren Schwarm von 5 Sternschnuppen mit weich auslaufendem Schweif sowie einen besonders hellen Extra-Stern am Nachthimmel. Dabei muss stern.js unter 300 Zeilen bleiben und die feine, natürliche Sternoptik ohne klumpige Scheiben erhalten bleiben.
+
+FERTIG: Ein Schwarm aus 5 tangential ziehenden Sternschnuppen mit Farbverlauf-Schweif und ein heller Extra-Stern zwischen Großem Wagen und Kassiopeia wurden in stern.js ergänzt und in PLAN.md abgehakt; alle Tests (SELBSTTEST OK, BROWSER OK) sind bestanden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
