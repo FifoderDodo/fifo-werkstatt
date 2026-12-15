@@ -3278,3 +3278,12 @@ Uncaught SyntaxError: The requested module './himmelsKompass.js' does not provid
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 355 (15.12.2026 11:53)
+Vorher verstanden: Behebung des Syntax-Fehlers durch Ergänzung des fehlenden Exports und Implementierung von M161 für interaktive 3D-Sternbild-Labels. Die Namen der Sternbilder erscheinen als sanft einblendende Sprites im 3D-Raum, wenn sie im Fokus stehen oder sich die Kamera nähert, wobei die Sichtbarkeit pro Frame aktualisiert wird.
+
+`initialisiereSternenLabels` und `aktualisiereSternenLabels` zu `himmelsKompass.js` hinzugefügt, um den Import-Fehler zu beheben und M161 umzusetzen. `main.js` aktualisiert, um die Label-Sichtbarkeiten in der Render-Schleife basierend auf Distanz und Fokus zu steuern.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
