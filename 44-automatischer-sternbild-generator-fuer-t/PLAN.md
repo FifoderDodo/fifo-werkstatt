@@ -13,8 +13,9 @@
 - [x] Sterne mit weichem Leuchten, 3D-Hintergrund-Sternenfeld und sauberer Kamerarahmung veredeln
 - [x] Astronomisch korrekte Anordnung und Linienführung von Orion sowie feinere, natürliche Lichtpunkte für die Sterne
 - [x] Orion mit Schwert (inkl. Orionnebel), Bogen und Keule vervollständigen sowie Sternen-Atmosphäre und Hintergrundtiefe verfeinern
+- [x] Touch- & Pointer-Interaktion für Mobilgeräte präzisieren (Tippen zeigt Tooltip mit Trefferradius, Ziehen blendet ihn sauber aus)
 
-**Status: Fertig!** Alle 11 Schritte umgesetzt, Szene läuft flüssig (10/10 visuell).
+**Status: Fertig!** Alle 12 Schritte umgesetzt, Szene läuft flüssig (10/10 visuell).
 
 ## Quick Start
 ```html
@@ -35,7 +36,7 @@ Benötigt: Three.js r170 als globale Variable `THREE` (kein Build, keine Depende
 | `sternbild.js` | `erzeugeSternbild(szene, name)` → `THREE.Group` | Baut Sterne (Mesh + Glow), Verbindungslinien, startet Einblend-Animation |
 | `sternbild.js` | `erzeugeHintergrundSterne(szene, anzahl?)` → `THREE.Group` | 3D-Sternenfeld mit Parallax-Tiefe |
 | `sternbild.js` | `zeigeTooltip(stern?, position?)` | Blendet Sternnamen-Tooltip ein/aus (DOM) |
-| `index.html` | – | Einstieg: lädt Module, baut UI (Dropdown, Info-Karte), startet Render-Loop & Hover-Raycaster |
+| `index.html` | – | Einstieg: lädt Module, baut UI (Dropdown, Info-Karte), startet Render-Loop & Hover-/Touch-Raycaster |
 
 ## Datenformat (Stern)
 ```js
@@ -51,10 +52,9 @@ Benötigt: Three.js r170 als globale Variable `THREE` (kein Build, keine Depende
 - **Mausrad / Pinch**: Zoomen
 - **Pfeiltasten / WASD**: Ziel verschieben (Camera-Dolly)
 - **Dropdown (links oben)**: Sternbild wechseln
-- **Hover über Stern**: Name + Position als Tooltip
+- **Hover / Tippen auf Stern**: Name + Helligkeit als Tooltip
 
 ## Bekannte Limits / Ideen für später
 - Keine echten Sternkatalog-Daten (nur zwei Beispiel-Sternbilder)
 - Keine Spektralklassen-Legende, keine Entfernungs-Anzeige in ly/pc
 - Keine Speicherung der Kamera-Position (localStorage)
-- Mobile: Tooltip folgt Finger nicht perfekt (Pointer-Event vs Touch)
