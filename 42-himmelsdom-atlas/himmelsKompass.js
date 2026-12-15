@@ -286,3 +286,24 @@ export function aktualisiereSektorRadar(kamera, himmelWinkel = 0) {
   }
   ctx.globalAlpha = 1.0;
 }
+
+let _lG = null, _lM = new Map();
+export function initialisiereSternenLabels(p) { _lG = new THREE.Group(); p.add(_lG); }
+export function aktualisiereSternenLabels(k) {
+  if (!_lG || !k) return;
+  const f = Store.get("fokus.sternbild"), t = performance.now() * 0.002;
+  for (const e of _radarEintraege) {
+    let s = _lM.get(e.sb.name);
+    if (!s) {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 64;
+      const x = c.getContext("2d"); x.font = "bold 34px monospace"; x.fillStyle = "#b0d4ff";
+      x.textAlign = "center"; x.fillText(e.sb.name.toUpperCase(), 128, 45);
+      s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+      s.position.set(e.lx * 105, e.ly * 105, e.lz * 105); s.scale.set(9, 2.25, 1);
+      _lG.add(s); _lM.set(e.sb.name, s);
+    }
+    const d = k.position.distanceTo(s.position), v = (f && f.name === e.sb.name) ? 0.9 : (d < 85 ? 0.35 : 0);
+    s.material.opacity += (v - s.material.opacity) * 0.1; s.visible = s.material.opacity > 0.01;
+    if (s.visible) s.scale.setScalar(1.0 + Math.sin(t + e.lx * 7) * 0.03);
+  }
+}
