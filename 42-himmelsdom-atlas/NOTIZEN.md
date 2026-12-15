@@ -3342,3 +3342,12 @@ Politur-Meilenstein für nadelscharfe Sterne in PLAN.md ergänzt, Shader-Kern-Ex
 Uncaught ReferenceError: fernDistanz is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '// Kamera-Distanz-Fallback\n    const zielDistanz = fernDistanz || 160.0;').)
 ```
+
+## Teil 362 (15.12.2026 13:56)
+Vorher verstanden: Ich behebe den ReferenceError bezüglich `fernDistanz` in `atmosphaere.js`, indem ich die LOD-Parameter mit robusten Standardwerten absichere, und verbessere gleichzeitig die Sternpunkt-Brillanz durch nadelscharfe Shader-Einstellungen gegen die klumpige Darstellung. Zudem straffe ich die HUD-Seitenleiste für einen freieren Blick auf den Nachthimmel.
+
+`fernDistanz` ReferenceError in `atmosphaere.js` durch Standardwerte in `konfiguriereSternLOD` behoben. Stern-Brillanz durch Erhöhung des Kern-Exponenten (162.0) und Verkleinerung der maximalen Punktgröße (7.5px) für kristallklare Optik geschärft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
