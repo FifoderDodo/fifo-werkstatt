@@ -3369,3 +3369,12 @@ Der ReferenceError in `katalogDaten.js` wurde behoben und der Katalog um 15 Ster
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 365 (15.12.2026 14:58)
+Vorher verstanden: Implementierung von galaktischen Pulsaren als prozedurale Radioquellen-Overlays im 3D-Raum mittels rotierender Lichtkegel und periodischer Opazitäts-Modulation. Schiefgehen kann die korrekte Ausrichtung der Rotationsachsen relativ zum Himmelskoordinatensystem, was zu unnatürlich wirkenden Signalkegeln führen könnte.
+
+Neues Modul `pulsarSignale.js` für die Visualisierung von Pulsaren erstellt und in die Himmelsmechanik von `main.js` integriert. Meilenstein M170 im Plan abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
