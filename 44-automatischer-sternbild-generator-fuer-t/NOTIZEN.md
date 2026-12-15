@@ -161,3 +161,12 @@ FERTIG: Touch- und Pointer-Event-Logik in index.html um Tipp-Erkennung mit 28-px
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 19 (15.12.2026 01:35, von Fifos KI)
+Vorher verstanden: Wir verfeinern die Sternendarstellung durch präzisere Kerngrößen, feine Beugungsspikes und ausgewogene Halos, damit die Sterne wie echte Lichtpunkte statt kreisrunder Scheiben wirken, und machen das Info-UI kompakter. Schiefgehen könnte, dass verringerte Skalierungen die Trefferbox beim Pointer/Raycaster beeinträchtigen, was jedoch durch den bestehenden Mesh-Raycast und die Touch-Bildschirmtoleran
+
+Sternkerne und Halogrößen in sternbild.js für eine natürliche Teleskop-Ästhetik kalibriert, Beugungsspikes verfeinert und Info-Banner in index.html kompakter gestaltet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
