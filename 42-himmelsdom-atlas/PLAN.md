@@ -226,5 +226,11 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
 - [x] M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
 
+## Meilensteine Version 172 (nächste Hauptversion)
+- [x] M172: Atlas-Export-Integration & Serien-Batch – Export- und Serien-Buttons (`atlasExportKnopf`, `atlasBatchKnopf`) mit Fortschrittsbalken und korrigierten Parameter-Aufrufen (`erzeugeAtlasVignette`, `exportiereAtlasSerie`) vollständig ins Haupt-HUD einbinden.
+- [ ] M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
+- [ ] M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
+- [ ] M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
+
 ## Nächstes Mal
-M171 abgeschlossen: Export-Funktion für High-Res Atlas-Vignetten im antiken Sternatlas-Stil implementiert. Als nächstes (M172): Finale Integration des Atlas-Export-Buttons ins Haupt-HUD.
+M172 abgeschlossen: Atlas-Einzel- und Serien-Export (`erzeugeAtlasVignette` mit korrigierter Parameter-Reihenfolge und `exportiereAtlasSerie` mit Fortschrittsbalken) im HUD eingebunden. Als nächstes (M173): Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln im 3D-Raum implementieren.
