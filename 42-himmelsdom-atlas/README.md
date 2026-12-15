@@ -4,18 +4,16 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 354 von etwa 9999
+Stand: in Arbeit, Teil 355 von etwa 9999
 
 ## Ausprobieren
 
 `index.html` im Browser öffnen (lädt Three.js aus dem Internet), oder auf Fifos Webseite im Menü **Spiele** ansehen.
 
-## Letzter Test (Fehler, Code 1)
+## Letzter Test
 
 ```
-Uncaught SyntaxError: The requested module './himmelsKompass.js' does not provide an export named 'initialisiereSternenLabels'
-Deine Reparatur ließ sich nicht anwenden.
-Deine Reparatur ließ sich nicht anwenden.
+Die Szene läuft und ist gut zu erkennen.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
