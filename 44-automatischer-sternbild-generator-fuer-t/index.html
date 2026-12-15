@@ -23,14 +23,14 @@ function waehleSternbild(name) {
 
 const auswahl = document.createElement("select");
 auswahl.style.cssText = [
-  "position:fixed", "top:16px", "left:16px", "z-index:20",
-  "padding:8px 14px", "border-radius:10px",
-  "background:rgba(12, 18, 44, 0.72)",
-  "backdrop-filter:blur(8px)",
-  "border:1px solid rgba(140, 175, 255, 0.35)",
-  "box-shadow:0 4px 18px rgba(0, 0, 0, 0.4)",
+  "position:fixed", "top:18px", "left:18px", "z-index:20",
+  "padding:10px 16px", "border-radius:12px",
+  "background:rgba(12, 18, 44, 0.78)",
+  "backdrop-filter:blur(10px)",
+  "border:1px solid rgba(140, 175, 255, 0.38)",
+  "box-shadow:0 6px 20px rgba(0, 0, 0, 0.45)",
   "color:#eef4ff", "font-family:system-ui, -apple-system, sans-serif",
-  "font-size:14px", "font-weight:500", "cursor:pointer", "outline:none"
+  "font-size:15px", "font-weight:500", "cursor:pointer", "outline:none"
 ].join(";");
 [
   { wert: "orion", text: "Orion" },
@@ -45,19 +45,19 @@ auswahl.style.cssText = [
 auswahl.addEventListener("change", () => waehleSternbild(auswahl.value));
 document.body.appendChild(auswahl);
 
-// UI-Politur: Titel und klare Bedienhilfe als dezente, elegante Glas-Karte
+// UI-Politur: Titel und klare Bedienhilfe als dezente, gut lesbare Glas-Karte
 const info = document.createElement("div");
 info.style.cssText = [
-  "position:fixed", "top:16px", "right:16px", "z-index:20",
-  "padding:8px 13px", "border-radius:10px", "text-align:right",
-  "background:rgba(12, 18, 44, 0.58)",
-  "backdrop-filter:blur(8px)",
-  "border:1px solid rgba(140, 175, 255, 0.24)",
-  "box-shadow:0 4px 16px rgba(0, 0, 0, 0.35)",
-  "color:#c2d6ff", "font-family:system-ui, -apple-system, sans-serif",
+  "position:fixed", "top:18px", "right:18px", "z-index:20",
+  "padding:10px 16px", "border-radius:12px", "text-align:right",
+  "background:rgba(12, 18, 44, 0.66)",
+  "backdrop-filter:blur(10px)",
+  "border:1px solid rgba(140, 175, 255, 0.28)",
+  "box-shadow:0 6px 20px rgba(0, 0, 0, 0.4)",
+  "color:#c8daff", "font-family:system-ui, -apple-system, sans-serif",
   "pointer-events:none"
 ].join(";");
-info.innerHTML = `<div style="font-weight:600;font-size:12px;letter-spacing:1.2px;color:#f2f7ff;">FIFOS STERNEN-ATLAS</div><div style="font-size:11px;opacity:0.82;margin-top:2px;">Ziehen: Drehen · Rad: Zoomen · Hover: Sternname</div>`;
+info.innerHTML = `<div style="font-weight:600;font-size:14px;letter-spacing:1.3px;color:#f2f7ff;">FIFOS STERNEN-ATLAS</div><div style="font-size:12px;opacity:0.86;margin-top:3px;">Ziehen: Drehen · Rad: Zoomen · Hover: Sternname</div>`;
 document.body.appendChild(info);
 
 // Sanfte Rotation für räumliche Dynamik
@@ -82,10 +82,9 @@ function sternBeiPointer(e) {
   const sternTreffer = treffer.find((t) => t.object.userData?.name);
   if (sternTreffer) return sternTreffer.object;
 
-  // Für Touch-Geräte: nächstgelegenen Stern im 28-px-Radius finden
-  if (e.pointerType !== "touch") return null;
+  // Bildschirm-Toleranz für feine Sternpunkte (14 px Maus, 28 px Touch)
   let bester = null;
-  let minAbstand = 28;
+  let minAbstand = e.pointerType === "touch" ? 28 : 14;
   for (const kind of sternbild.children) {
     if (!kind.userData?.name) continue;
     kind.getWorldPosition(weltPos).project(kamera);
