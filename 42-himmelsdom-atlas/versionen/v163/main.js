@@ -1,0 +1,380 @@
+// main.js – Einstiegspunkt für Himmelsdom-Atlas
+import { buehne, steuerung } from "./buehne.js";
+
+const { szene, kamera, renderer, los } = buehne(0x02050a);
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, highlightSternbilderIn3D, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
+import {
+  aktiviereSternFunkeln,
+  verfeinereClusterLeuchten,
+  konfiguriereBloomUniforms,
+  konfiguriereSternLOD,
+  konfiguriereTemporalStabilitaet,
+  aktiviereSpektralFarben,
+  justiereClusterHalo,
+  aktualisiereAtmosphaere
+} from "./atmosphaere.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar } from "./himmelsKompass.js";
+import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
+import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
+import { Store, Events } from "./stateMachine.js";
+import { initialisiereSektorHighlights } from "./himmel.js";
+
+window.__himmelsSzene = szene;
+kamera.position.set(0, 6, 142);
+window.__himmelsKamera = kamera;
+const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+
+// Zentrales Himmels-Karussell für alle rotierenden Elemente (M150-3)
+const himmelRotation = new THREE.Group();
+himmelRotation.name = "HimmelRotation";
+szene.add(himmelRotation);
+
+// Sterne visuell akzentuieren: nadelscharfe, präsente Lichtpunkte (M162 Vorbereitung)
+konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
+
+const sternMesh = erzeugeSternenfeld(szene, 1800);
+sternMesh.frustumCulled = false;
+himmelRotation.add(sternMesh);
+erzeugeDeepSpaceNebel(szene);
+erzeugeSternenstaub(szene, 360);
+erzeugeSternschnuppen(szene);
+
+let mausOffset = { x: 0, y: 0 };
+window.addEventListener("pointermove", (e) => {
+  mausOffset.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mausOffset.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+aktiviereSternFunkeln(sternMesh);
+aktiviereSpektralFarben(true);
+// Bloom und Halo für bessere Fernwirkung der feinen Sternpunkte nachjustiert
+konfiguriereBloomUniforms({ bloomSchwelle: 0.34, leuchtStaerke: 1.65 });
+justiereClusterHalo({ weichheit: 0.62, kernKontrast: 1.38 });
+
+// M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
+const _meteorGruppe = new THREE.Group();
+_meteorGruppe.name = "DynamischerMeteorSchauer";
+szene.add(_meteorGruppe);
+
+const MAX_METEORE = 7;
+const _meteore = [];
+const _meteorMat = new THREE.LineBasicMaterial({ color: 0xffe899, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+for (let i = 0; i < MAX_METEORE; i++) {
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const linie = new THREE.Line(geo, _meteorMat.clone());
+  linie.visible = false;
+  _meteorGruppe.add(linie);
+  _meteore.push({
+    linie,
+    pos: new THREE.Vector3(),
+    vel: new THREE.Vector3(),
+    schweif: new THREE.Vector3(),
+    dauer: 0,
+    maxDauer: 1.2,
+    aktiv: false,
+    warte: 1.0 + Math.random() * 4.0
+  });
+}
+
+// Physik-Partikelstaub für verglühende Meteorköpfe
+const MAX_METEOR_STAUB = 90;
+const _mStaubPos = new Float32Array(MAX_METEOR_STAUB * 3);
+const _mStaubVel = [];
+const _mStaubLeben = new Float32Array(MAX_METEOR_STAUB);
+for (let i = 0; i < MAX_METEOR_STAUB; i++) {
+  _mStaubVel.push(new THREE.Vector3());
+}
+const _mStaubGeo = new THREE.BufferGeometry();
+_mStaubGeo.setAttribute("position", new THREE.BufferAttribute(_mStaubPos, 3));
+const _mStaubMat = new THREE.PointsMaterial({
+  size: 2.6,
+  color: 0x98d4ff,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const _mStaubMesh = new THREE.Points(_mStaubGeo, _mStaubMat);
+_meteorGruppe.add(_mStaubMesh);
+
+let _staubZeiger = 0;
+function stoesseMeteorStaub(x, y, z, baseVel) {
+  const i = _staubZeiger;
+  _mStaubPos[i * 3] = x; _mStaubPos[i * 3 + 1] = y; _mStaubPos[i * 3 + 2] = z;
+  _mStaubVel[i].copy(baseVel).multiplyScalar(0.18).add(new THREE.Vector3((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4));
+  _mStaubLeben[i] = 1.0;
+  _staubZeiger = (_staubZeiger + 1) % MAX_METEOR_STAUB;
+}
+
+const _radiant = new THREE.Vector3(42, 65, 38).normalize().multiplyScalar(98);
+function starteMeteor(m) {
+  const theta = (Math.random() - 0.5) * 0.95;
+  const phi = (Math.random() - 0.5) * 0.95;
+  m.pos.copy(_radiant).applyAxisAngle(new THREE.Vector3(0, 1, 0), theta);
+  const zielDir = new THREE.Vector3(-m.pos.x + (Math.random() - 0.5) * 35, -m.pos.y * 0.45 - 20, -m.pos.z + (Math.random() - 0.5) * 35).normalize();
+  const speed = 95.0 + Math.random() * 55.0;
+  m.vel.copy(zielDir).multiplyScalar(speed);
+  m.schweif.copy(m.pos);
+  m.dauer = 0;
+  m.maxDauer = 0.75 + Math.random() * 0.65;
+  m.aktiv = true;
+  m.linie.visible = true;
+  m.linie.material.color.setHSL(0.12 + Math.random() * 0.45, 0.9, 0.72);
+}
+
+function aktualisiereMeteorSchauer(dt) {
+  const zeit = performance.now() * 0.001;
+  _meteore.forEach((m, idx) => {
+    if (!m.aktiv) {
+      m.warte -= dt;
+      if (m.warte <= 0) starteMeteor(m);
+      return;
+    }
+    m.dauer += dt;
+    const f = m.dauer / m.maxDauer;
+    if (f >= 1.0) {
+      m.aktiv = false;
+      m.linie.visible = false;
+      m.warte = 2.2 + Math.random() * 5.0;
+      return;
+    }
+    // Kosmische Perturbationen (Gravitationswellen & magnetische Turbulenz)
+    const pert = new THREE.Vector3(
+      Math.sin(zeit * 4.2 + idx * 1.5) * 12.0,
+      Math.cos(zeit * 3.6 + idx * 2.1) * 8.0,
+      Math.sin(zeit * 5.0 + idx) * 12.0
+    );
+    m.vel.addScaledVector(pert, dt);
+    m.schweif.lerp(m.pos, 0.42);
+    m.pos.addScaledVector(m.vel, dt);
+
+    const posAttr = m.linie.geometry.attributes.position;
+    posAttr.setXYZ(0, m.pos.x, m.pos.y, m.pos.z);
+    posAttr.setXYZ(1, m.schweif.x, m.schweif.y, m.schweif.z);
+    posAttr.needsUpdate = true;
+    m.linie.material.opacity = Math.sin(f * Math.PI) * 0.95;
+
+    if (Math.random() < 0.68) stoesseMeteorStaub(m.pos.x, m.pos.y, m.pos.z, m.vel);
+  });
+
+  for (let i = 0; i < MAX_METEOR_STAUB; i++) {
+    if (_mStaubLeben[i] <= 0) continue;
+    _mStaubLeben[i] -= dt * 1.25;
+    const idx3 = i * 3;
+    _mStaubPos[idx3] += _mStaubVel[i].x * dt;
+    _mStaubPos[idx3 + 1] += _mStaubVel[i].y * dt;
+    _mStaubPos[idx3 + 2] += _mStaubVel[i].z * dt;
+  }
+  _mStaubGeo.attributes.position.needsUpdate = true;
+}
+
+// Galaktische Kern-Dynamik & Resonanzringe (M121-4)
+const _galaktischerKern = new THREE.Group();
+_galaktischerKern.position.set(0, 16, -42);
+_galaktischerKern.rotation.x = 0.45;
+const _resonanzRinge = [];
+const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
+[12, 19, 27].forEach((radius, i) => {
+  const pts = [];
+  for (let s = 0; s <= 64; s++) {
+    const th = (s / 64) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
+  }
+  const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.14 - i * 0.02, blending: THREE.AdditiveBlending, depthWrite: false });
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+  ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
+  _resonanzRinge.push(ring);
+  _galaktischerKern.add(ring);
+});
+const kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x284488, transparent: true, opacity: 0.07, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+_galaktischerKern.add(kernHalo);
+szene.add(_galaktischerKern);
+
+let _kernZeit = 0;
+function aktualisiereGalaktischerKern(dt) {
+  _kernZeit += dt;
+  const audioWert = gibAudioResonanz();
+  const resonanz = audioWert !== null ? audioWert : (Math.sin(_kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
+  _galaktischerKern.scale.setScalar(1.0 + resonanz * 0.06);
+  _galaktischerKern.rotation.z += dt * 0.015;
+  _resonanzRinge.forEach((ring, idx) => {
+    ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
+    const ringPuls = Math.sin(_kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
+    ring.scale.setScalar(1.0 + (ringPuls * 0.02 + resonanz * 0.028) * (1.0 + idx * 0.16));
+    ring.material.opacity = Math.min(0.85, (ring.userData.basisOpazitaet || 0.15) * (0.8 + (resonanz * 0.5 + ringPuls * 0.35) * 0.5));
+  });
+  kernHalo.material.opacity = 0.05 + resonanz * 0.03;
+}
+
+const sternPositionen = gibSternPositionen();
+const _linienProSternbild = new Map();
+
+gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+setzeSternMeshRef(sternMesh);
+
+const _sternZuSternbild = new Map();
+for (const sb of STERNBILDER) {
+  if (!sb.indices) continue;
+  for (const [a, b] of sb.indices) {
+    _sternZuSternbild.set(a, sb);
+    _sternZuSternbild.set(b, sb);
+  }
+}
+
+const sternbildLinienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, _linienProSternbild);
+verfeinereClusterLeuchten(sternbildLinienGruppe, sternMesh, STERNBILDER, sternPositionen);
+himmelRotation.add(sternbildLinienGruppe);
+
+initialisiereHimmelsKompass();
+const himmelsRinge = erzeugeHimmelsRinge(szene);
+himmelRotation.add(himmelsRinge);
+initialisiereSektorHighlights(szene);
+initialisiereSektorRadar(STERNBILDER, sternPositionen);
+
+// M131: Ekliptik-Projektion (Sonnenbahn)
+const _ekliptikGruppe = new THREE.Group();
+_ekliptikGruppe.rotation.z = 23.44 * (Math.PI / 180); // Schiefe der Ekliptik
+const ekPts = [];
+for (let i = 0; i <= 128; i++) {
+  const th = (i / 128) * Math.PI * 2;
+  ekPts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
+}
+const ekGeo = new THREE.BufferGeometry().setFromPoints(ekPts);
+const ekMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.12, depthWrite: false });
+_ekliptikGruppe.add(new THREE.Line(ekGeo, ekMat));
+himmelRotation.add(_ekliptikGruppe);
+
+initialisiereKarte();
+
+let katalogEl = document.getElementById("katalogContainer");
+if (!katalogEl) {
+  katalogEl = document.createElement("div");
+  katalogEl.id = "katalogContainer";
+  document.body.appendChild(katalogEl);
+}
+
+// Kamera-Subsystem initialisieren
+initialisiereKameraSteuerung({
+  kamera,
+  szene,
+  renderer,
+  steuerZiel,
+  sternPositionen,
+  linienGruppe: sternbildLinienGruppe,
+  linienProSternbild: _linienProSternbild,
+  sternMesh,
+  sternZuSternbild: _sternZuSternbild,
+  sternbilder: STERNBILDER
+});
+
+initialisiereKatalog(STERNBILDER, katalogEl);
+initialisiereHoverTooltip({
+  renderer,
+  kamera,
+  sternMesh,
+  sternZuSternbild: _sternZuSternbild,
+  istZiehenAktiv: () => false
+});
+
+// Hinweis-Box
+let _hinweisTimer = null;
+const hinweisBox = document.getElementById("hinweisBox");
+function zeigeHinweisBox() {
+  if (!hinweisBox || Store.get("ruhe.aktiv")) return;
+  hinweisBox.style.transition = "opacity 0.5s ease";
+  hinweisBox.style.opacity = "0.85";
+}
+function versteckeHinweisBox() {
+  if (!hinweisBox) return;
+  hinweisBox.style.transition = "opacity 0.4s ease";
+  hinweisBox.style.opacity = "0";
+}
+function hinweisBoxZuruecksetzen() {
+  if (_hinweisTimer) clearTimeout(_hinweisTimer);
+  _hinweisTimer = setTimeout(() => {
+    if (!Store.get("ruhe.aktiv")) zeigeHinweisBox();
+  }, 4000);
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "h") {
+    const aktuell = Store.get("ruhe.aktiv") || false;
+    Store.set("ruhe.aktiv", !aktuell);
+    Store.emit(!aktuell ? "ruhe:an" : "ruhe:aus");
+  }
+  hinweisBoxZuruecksetzen();
+});
+
+renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
+renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
+
+Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
+  aktiviereSpektralFarben(payload?.aktiv !== false);
+});
+
+Store.subscribe("ruhe:an", () => {
+  document.querySelectorAll(".hud-glas, #hinweisBox, #sternen-reise-ui, #katalogContainer").forEach(el => {
+    el.style.opacity = "0";
+    el.style.pointerEvents = "none";
+    el.style.transition = "opacity 0.6s ease";
+  });
+});
+
+Store.subscribe("ruhe:aus", () => {
+  document.querySelectorAll(".hud-glas, #hinweisBox, #sternen-reise-ui, #katalogContainer").forEach(el => {
+    el.style.opacity = "1";
+    el.style.pointerEvents = "auto";
+  });
+  hinweisBoxZuruecksetzen();
+});
+
+let himmelWinkel = 0;
+let _letzteFrameZeit = performance.now() / 1000;
+Store.hydriere();
+hinweisBoxZuruecksetzen();
+
+const aktiveKamera = gibKamera() || kamera;
+const aktivesZiel = gibSteuerZiel() || steuerZiel;
+
+los(() => {
+  if (renderer.domElement.clientWidth !== window.innerWidth || renderer.domElement.clientHeight !== window.innerHeight) {
+    window.dispatchEvent(new Event("resize"));
+  }
+  const cam = gibKamera() || aktiveKamera;
+  const jetzt = performance.now() / 1000;
+  const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
+  _letzteFrameZeit = jetzt;
+
+  aktualisiereHimmelsMechanik(cam, dt, jetzt);
+});
+
+/**
+ * Optimierte Subsystem-Delegation (M150-3)
+ * Reduziert die main.js Loop-Komplexität durch logische Kapselung.
+ */
+function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
+  const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
+  // M133: siderische Rotation (0.0000727 rad/s)
+  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
+  himmelRotation.rotation.y = himmelWinkel;
+
+  // Atmosphärischer Flow für Sternbilder & seidige Halo-Atmung
+  const _haloPuls = Math.sin(jetzt * 0.58) * 0.025;
+  justiereClusterHalo({ 
+    weichheit: 0.66 + _haloPuls, 
+    kernKontrast: 1.32 - _haloPuls * 0.6 
+  });
+
+  aktualisiereKameraSteuerung(dt);
+  aktualisiereHimmelsKompass(cam);
+  aktualisiereSektorRadar(cam, himmelWinkel);
+  aktualisiereAtmosphaere(cam, dt);
+  aktualisiereHimmel(cam, mausOffset, dt);
+  aktualisiereHimmelHighlight(dt);
+  aktualisiereLinienWachstum(dt);
+  aktualisiereGalaktischerKern(dt);
+  aktualisiereMeteorSchauer(dt);
+}
