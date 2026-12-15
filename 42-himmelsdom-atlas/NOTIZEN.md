@@ -3378,3 +3378,12 @@ Neues Modul `pulsarSignale.js` für die Visualisierung von Pulsaren erstellt und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 366 (15.12.2026 17:12)
+Vorher verstanden: Implementierung von M170 (Galaktische Pulsar-Signale), bei dem prozedurale Radioquellen und kegelförmige Strahlungs-Overlays im 3D-Himmelsdom erzeugt werden, wobei asynchrone Frequenz-Updates schiefgehen könnten.
+
+Neues Modul `pulsarSignale.js` erstellt, das pulsierende Radio-Kegel im 3D-Kuppelraum integriert und in `main.js` für den Render-Loop angemeldet hat. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
