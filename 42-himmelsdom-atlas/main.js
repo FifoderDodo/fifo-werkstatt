@@ -93,21 +93,40 @@ for (let i = 0; i < MAX_METEORE; i++) {
   });
 }
 
-// Physik-Partikelstaub für verglühende Meteorköpfe
+// Physik-Partikelstaub für verglühende Meteorköpfe (sanft ausgeblendet)
 const MAX_METEOR_STAUB = 90;
 const _mStaubPos = new Float32Array(MAX_METEOR_STAUB * 3);
 const _mStaubVel = [];
 const _mStaubLeben = new Float32Array(MAX_METEOR_STAUB);
 for (let i = 0; i < MAX_METEOR_STAUB; i++) {
   _mStaubVel.push(new THREE.Vector3());
+  _mStaubPos[i * 3] = 99999.0;
+  _mStaubPos[i * 3 + 1] = 99999.0;
+  _mStaubPos[i * 3 + 2] = 99999.0;
 }
 const _mStaubGeo = new THREE.BufferGeometry();
 _mStaubGeo.setAttribute("position", new THREE.BufferAttribute(_mStaubPos, 3));
-const _mStaubMat = new THREE.PointsMaterial({
-  size: 2.6,
-  color: 0x98d4ff,
+const _mStaubMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uFarbe: { value: new THREE.Color(0xa2dcff) }
+  },
+  vertexShader: `
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = clamp(140.0 / max(1.0, -mv.z), 1.5, 6.0);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uFarbe;
+    void main() {
+      float d = length(gl_PointCoord - 0.5) * 2.0;
+      if (d > 1.0) discard;
+      float a = exp(-d * d * 4.0) * (1.0 - d);
+      gl_FragColor = vec4(uFarbe, a * 0.75);
+    }
+  `,
   transparent: true,
-  opacity: 0.75,
   blending: THREE.AdditiveBlending,
   depthWrite: false
 });
@@ -123,7 +142,6 @@ function stoesseMeteorStaub(x, y, z, baseVel) {
   _staubZeiger = (_staubZeiger + 1) % MAX_METEOR_STAUB;
 }
 
-const _radiant = new THREE.Vector3(42, 65, 38).normalize().multiplyScalar(98);
 function spieleMeteorResonanz(pos) {
   try {
     const ctx = window.__audioCtx || (typeof sicherAudioCtx === 'function' ? sicherAudioCtx() : null);
@@ -198,9 +216,14 @@ function aktualisiereMeteorSchauer(dt) {
   });
 
   for (let i = 0; i < MAX_METEOR_STAUB; i++) {
-    if (_mStaubLeben[i] <= 0) continue;
-    _mStaubLeben[i] -= dt * 1.25;
     const idx3 = i * 3;
+    if (_mStaubLeben[i] <= 0) {
+      _mStaubPos[idx3] = 99999.0;
+      _mStaubPos[idx3 + 1] = 99999.0;
+      _mStaubPos[idx3 + 2] = 99999.0;
+      continue;
+    }
+    _mStaubLeben[i] -= dt * 1.25;
     _mStaubPos[idx3] += _mStaubVel[i].x * dt;
     _mStaubPos[idx3 + 1] += _mStaubVel[i].y * dt;
     _mStaubPos[idx3 + 2] += _mStaubVel[i].z * dt;
@@ -369,7 +392,6 @@ Store.subscribe("ruhe:aus", () => {
   hinweisBoxZuruecksetzen();
 });
 
-let himmelWinkel = 0;
 let _letzteFrameZeit = performance.now() / 1000;
 Store.hydriere();
 hinweisBoxZuruecksetzen();
