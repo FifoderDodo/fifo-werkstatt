@@ -3525,3 +3525,12 @@ In loopGestenProjektion() Kamera beim ersten Finden auf Ursprung setzen (für Hi
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Bildschirm für eine 3D-Szene mit Steuerungs-Overlays, aber ohne sichtbare astronomische Inhalte oder Sterne.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild zeigt keinen Inhalt; der Himmel ist komplett leer oder schwarz. Es sind keine Sterne oder Teilchen erkennbar. Die Benutzeroberfläche nimmt zwar nur einen kleinen Teil ein, aber da das Hauptobjekt (der Himmelsdom) fehlt, ist die Szene funktionslos. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb'), buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 381 (15.12.2026 23:08)
+Vorher verstanden: Die Kamera steht bei (0,0,160) und schaut zum Ursprung, aber der Himmelsdom ist eine Kugel um den Ursprung (Radius ~100) – man muss IN der Kugelmitte stehen (0,0,0) und nach außen schauen, sonst sieht man die Sternpunkte nicht oder nur von hinten. Zudem fightet index.html später dagegen an und setzt die Kamera auf (0,0,0). Sofort reparieren: Kamera initial auf (0,0,0) setzen, lookAt(0,0,-1), und d
+
+Kamera-Position in main.js von (0,0,160) auf (0,0,0) korrigiert, lookAt auf (0,0,-1), Steuerungs-Ziel auf (0,0,-10) gelegt damit OrbitControls sauber rotieren ohne den Zentrumspunkt zu verlassen; ClearColor und Render-Aufruf beibehalten.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer, der momentan eine komplett leere, dunkle Fläche zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und zeigt keine Sterne oder Himmelskörper. Es sind keine Inhalte vorhanden, die bewertet werden könnten. Der Anzeigebereich ist funktionslos und leer. Behebe genau das.
+```
