@@ -1,7 +1,7 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x040818);
+const { szene, kamera, renderer, los } = buehne(0x030714);
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -16,13 +16,15 @@ import {
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
+import { initialisiereAtlasExport } from "./atlasExport.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
-kamera.position.set(0, 40, 120);
+kamera.position.set(0, 0, 150);
+kamera.lookAt(0, 0, 0);
 window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
@@ -35,7 +37,7 @@ szene.add(himmelRotation);
 konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
-const sternMesh = erzeugeSternenfeld(szene, 1800);
+const sternMesh = erzeugeSternenfeld(himmelRotation, 2500);
 sternMesh.frustumCulled = false;
 himmelRotation.add(sternMesh);
 erzeugeSternenstaub(szene, 360);
@@ -342,6 +344,9 @@ initialisiereHoverTooltip({
   sternZuSternbild: _sternZuSternbild,
   istZiehenAktiv: () => false
 });
+
+// M172: Atlas-Export-Buttons initialisieren
+initialisiereAtlasExport(STERNBILDER, renderer, szene, kamera, _sternZuSternbild);
 
 // Hinweis-Box
 let _hinweisTimer = null;
