@@ -3436,3 +3436,12 @@ Verschiebe `chipMap` und `aktualisiereChipLayout` auf Modulebene und exportiere 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem UI-Element oben links und unten mittig.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu komplett schwarz; es sind keine Sterne oder Himmelskörper erkennbar, was den Kernzweck der Szene verfehlt. Die Szenerie ist absolut leer und bietet keine visuelle Information. Behebe genau das.
 ```
+
+## Teil 372 (15.12.2026 19:02)
+Vorher verstanden: M171 zielt darauf ab, hochauflösende Vignetten-Ausschnitte des Sternenatlas zu exportieren, indem der Renderer temporär auf eine höhere Auflösung skaliert und die Frame-Daten extrahiert werden. Dabei kann es zu Speicherüberläufen kommen, falls der Viewport zu groß gewählt wird oder das Timing des Render-Loops mit der Export-Funktion kollidiert.
+
+Ich habe in `main.js` die Export-Logik als neues Modul-Feature hinzugefügt und in `kameraSteuerung.js` eine Hilfsfunktion `erzeugeAtlasVignette` implementiert, die den Canvas-Inhalt als Data-URL ausgibt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
