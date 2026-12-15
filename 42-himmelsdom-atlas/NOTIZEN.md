@@ -3314,3 +3314,12 @@ Der Wolken-Shader wurde um eine hochfrequente Glitzer-Komponente erweitert, die 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 359 (15.12.2026 13:08)
+Vorher verstanden: In diesem Schritt implementiere ich das Meteor-Resonanz-Echo, indem ich Sternschnuppen mit räumlichem Audio (PannerNode) kopple und ihren Schweif durch eine Opazitäts-Dämpfung visuell nachleuchten lasse. Schiefgehen könnte eine Überlastung des Audio-Contexts bei zu vielen gleichzeitigen Meteoren oder ein ruckelndes Fading, wenn die Delta-Zeit nicht sauber verarbeitet wird.
+
+In `main.js` wurde die Funktion `spieleMeteorResonanz` für prozedurales Audio hinzugefügt und der Meteor-Loop um visuelle Persistence (Fading) erweitert. In `himmel.js` wurden die Materialien der Sternschnuppen für Transparenz vorbereitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
