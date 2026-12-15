@@ -3534,3 +3534,12 @@ Kamera-Position in main.js von (0,0,160) auf (0,0,0) korrigiert, lookAt auf (0,0
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer, der momentan eine komplett leere, dunkle Fläche zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und zeigt keine Sterne oder Himmelskörper. Es sind keine Inhalte vorhanden, die bewertet werden könnten. Der Anzeigebereich ist funktionslos und leer. Behebe genau das.
 ```
+
+## Teil 382 (15.12.2026 23:24)
+Vorher verstanden: Die Szene rendert komplett schwarz ohne Sterne, weil der Sternen-Mesh wahrscheinlich durch Frustum-Culling verworfen wird (Kamera im Kugelzentrum, Points-Mesh um sie herum) und/oder nicht korrekt im Scenegraph hängt. Ich setze `frustumCulled = false` und stelle sicher, dass der Mesh sichtbar in der Himmelsrotations-Gruppe ist.
+
+`sternMesh.frustumCulled = false` nach Erstellung hinzugefügt und die Sicherheitsprüfung im Renderloop vereinfacht, damit der Sternen-Mesh zuverlässig in `himmelRotation` bleibt und gerendert wird.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leerer, dunkelblauer Bildschirm ohne jegliche Stern- oder Teilchendarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Es sind keinerlei astronomische Inhalte oder Teilchen sichtbar. Das Bild ist inhaltsleer, wodurch die Kernfunktionalität der Szene fehlt. Behebe genau das.
+```
