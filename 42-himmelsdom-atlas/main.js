@@ -13,7 +13,7 @@ import {
   justiereClusterHalo,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
-import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels } from "./himmelsKompass.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
@@ -372,6 +372,7 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereKameraSteuerung(dt);
   aktualisiereHimmelsKompass(cam);
   aktualisiereSektorRadar(cam, himmelWinkel);
+  aktualisiereSternenLabels(cam);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmel(cam, mausOffset, dt);
   aktualisiereHimmelHighlight(dt);
