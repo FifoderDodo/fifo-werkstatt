@@ -1,7 +1,7 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x02050a);
+const { szene, kamera, renderer, los } = buehne(0x040818);
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -22,7 +22,7 @@ import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
-kamera.position.set(0, 6, 142);
+kamera.position.set(0, 40, 120);
 window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
@@ -67,6 +67,9 @@ function aktualisiereDisplayBrillanz(kontrastHoch = false) {
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
+
+// Initial-Brillanz sicherstellen
+konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 2.5 });
 
 // M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
 const _meteorGruppe = new THREE.Group();
