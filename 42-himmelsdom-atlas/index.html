@@ -530,17 +530,22 @@
             vec3 p2 = vWeltRichtung * 4.2 - vec3(uZeit * 0.009, cos(uZeit * 0.014) * 0.25, uZeit * 0.008);
             float turbulenz2 = fbm(p2 + turbulenz1 * 0.85);
 
-            float dichte = smoothstep(0.36, 0.82, turbulenz2);
+            float dichte = smoothstep(0.34, 0.85, turbulenz2);
 
+            // M163: Glitzer-Komponente für ferne Sternhaufen
+            float glitzer = pow(hash(vWeltRichtung * 850.0 + uZeit * 0.05), 450.0) * 12.0;
+            
             // Sanfte galaktische Farbüberlagerung
             vec3 farbe = mix(uFarbeA, uFarbeB, turbulenz1);
-            farbe = mix(farbe, uFarbeC, smoothstep(0.48, 0.86, turbulenz2) * 0.62);
+            farbe = mix(farbe, uFarbeC, smoothstep(0.45, 0.88, turbulenz2) * 0.65);
 
-            // Horizontale Konzentration am Milchstraßen-Äquator
-            float aequatorBand = exp(-vWeltRichtung.y * vWeltRichtung.y * 3.2);
-            dichte *= (0.42 + aequatorBand * 0.58);
+            // Horizontale Konzentration am Milchstraßen-Äquator (leicht asymmetrisch)
+            float yOff = vWeltRichtung.y + turbulenz1 * 0.15 - 0.05;
+            float aequatorBand = exp(-yOff * yOff * 4.5);
+            dichte *= (0.35 + aequatorBand * 0.75);
 
-            gl_FragColor = vec4(farbe * (0.85 + dichte * 0.5), dichte * uDeckkraft);
+            vec3 finaleFarbe = farbe * (0.8 + dichte * 0.6) + vec3(glitzer * dichte * 0.8);
+            gl_FragColor = vec4(finaleFarbe, dichte * uDeckkraft);
           }
         `
       });
