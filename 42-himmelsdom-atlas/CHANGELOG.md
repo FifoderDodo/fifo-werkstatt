@@ -666,3 +666,7 @@
 ## Version 166 – 15.12.2026
 - Meilenstein: M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
 - M163 implementiert: Shader-basierte kosmische Wolken-Turbulenzen mit Mehrschicht-FBM, Zeit-Flow und adaptiver Kontrast-Dämpfung auf der Kuppel aufgespannt; PLAN.md aktualisiert.
+
+## Version 167 – 15.12.2026
+- Meilenstein: M168: Meteor-Resonanz-Echo – Implementierung von räumlicher Audio-Kopplung an Sternschnuppen und visuellem Schweif-Nachleuchten (Persistence).
+- In `main.js` wurde die Funktion `spieleMeteorResonanz` für prozedurales Audio hinzugefügt und der Meteor-Loop um visuelle Persistence (Fading) erweitert. In `himmel.js` wurden die Materialien der Sternschnuppen für Transparenz vorbereitet.
