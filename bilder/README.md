@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom-Abendglimmen: Sternenfragment im Nebel
+2026-12-15
+
+![Serie Himmelsdom-Abendglimmen: Sternenfragment im Nebel](20261215-124703.svg)
+
 ### Serie Himmelsdom: Sternenstaub über dem Park v3
 2026-12-15
 
