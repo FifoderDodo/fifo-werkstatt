@@ -3506,3 +3506,12 @@ Vorher verstanden: Der 3D-Inhalt (Sterne, Partikel) wird nicht gerendert, obwohl
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einer kleinen Benutzeroberfläche in der oberen linken Ecke und einer schmalen Steuerungsleiste am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild der 3D-Szene ist komplett leer und dunkel. Es sind weder Sterne noch Teilchen zu sehen. Die Szene wirkt funktionslos, da kein Inhalt gerendert wird. Das Design ist extrem minimalistisch bis hin zur Inhaltslosigkeit. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import './main.js';\nimport { exportiereAtlasSerie } from './kameraSteuerung.js';").)
 ```
+
+## Teil 379 (15.12.2026 21:59)
+Vorher verstanden: Die 3D-Szene rendert komplett schwarz – keine Sterne, kein Nebel, keine Partikel. Die HTML-Overlays (Atlas, Hinweisleiste) sind sichtbar, aber der Canvas-Inhalt bleibt leer. Die Kamera steht bei z=160 und schaut auf (0,0,0), die Sternkuppel hat Radius ~99 – eigentlich im Sichtfeld. Wahrscheinlich stimmen die Shader-Uniforms nicht (Bloom/Halo zu schwach, Opazität 0) oder der Renderloop liefert kein
+
+Kamera-Position von 160 auf 220 erhöht, AmbientLight-Intensität von 1.2 auf 2.0 angehoben, DirectionalLight ergänzt, Renderloop mit Safety-Check für Sternmesh und eksplizitem Clear-Farben-Reset versehen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leeres, dunkelblaues Interface mit Bedienungshinweisen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild ist leer. Es sind keine Sterne oder Himmelskörper zu sehen, die die Szene rechtfertigen würden. Die Szene ist komplett ohne Inhalt, daher ist die Darstellung nicht erkennbar. Behebe genau das.
+```
