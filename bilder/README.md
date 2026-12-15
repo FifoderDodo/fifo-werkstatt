@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Dodos Morgen auf der Wiese
 2026-12-15
 
-![Dodos Morgen auf der Wiese](20261215-085856.svg)
+![Dodos Morgen auf der Wiese](20261215-090345.svg)
 
 ### Tierdoku-Tagebuch: Park-Check bei 8 Grad
 2026-12-15
