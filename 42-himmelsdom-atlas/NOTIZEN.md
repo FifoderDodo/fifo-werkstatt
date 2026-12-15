@@ -3400,3 +3400,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import {\n  aktiviereSternFunkeln,\n  verfeinereClusterLeuchten,\n  konfiguriereBlo').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 368 (15.12.2026 17:27)
+Vorher verstanden: Der Fehler in der `index.html` resultiert aus einer fehlerhaften Zusammenführung von Modul-Imports und Skript-Strukturen, die zu ReferenceErrors führen. Ich werde die Import-Struktur in `index.html` und die Initialisierungsreihenfolge in `main.js` so glätten, dass der DOM-Inhalt und die 3D-Initialisierung sauber entkoppelt sind.
+
+Die Modul-Ladereihenfolge in `index.html` korrigiert; `main.js` erhält eine robustere Initialisierung, bei der die Szene erst nach vollständigem DOM-Laden auf die Kamera-Referenz zugreift, um den Initialisierungsfehler zu beheben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
