@@ -3305,3 +3305,12 @@ M163 implementiert: Shader-basierte kosmische Wolken-Turbulenzen mit Mehrschicht
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 358 (15.12.2026 12:36)
+Vorher verstanden: Der Fokus liegt auf der visuellen Veredelung des Wolken-Shaders durch subtiles Glitzern und organischere Farbübergänge sowie der Planung der nächsten Ausbaustufe des Atlasses. Ein zu hoher Glitzer-Wert könnte die scharfen Sternpunkte überlagern, daher muss die Balance zwischen Nebeltiefe und Stern-Klarheit gewahrt bleiben.
+
+Der Wolken-Shader wurde um eine hochfrequente Glitzer-Komponente erweitert, die ferne, unaufgelöste Sternhaufen simuliert, und das galaktische Staubband wurde asymmetrisch gewichtet. In PLAN.md wurden die Meilensteine für Version 170 definiert und die Meteor-Resonanz als nächstes Ziel gesetzt. FRAGE: Gibt es spezifische astronomische Daten zur Dichteverteilung des galaktischen Zentrums im Infrarot
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
