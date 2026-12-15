@@ -3409,3 +3409,12 @@ Die Modul-Ladereihenfolge in `index.html` korrigiert; `main.js` erhält eine rob
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 369 (15.12.2026 17:46)
+Vorher verstanden: Der aktuelle Schritt implementiert die prozedurale Visualisierung von galaktischen Pulsar-Signalen als geometrische Overlays in der Himmelskuppel, um eine weitere Ebene kosmischer Dynamik zu schaffen. Dabei besteht das Risiko, dass die Shader-Berechnungen oder die Geometrie-Instanzierung die Framerate belasten oder bei der Z-Sortierung im 3D-Raum flackern.
+
+Implementierung der `PulsarVisualisierung` in `himmel.js`, um hochfrequente Radioquellen durch pulsierende, prozedurale 3D-Geometrie-Ringe darzustellen; zusätzlich wird `main.js` um einen entsprechenden Update-Aufruf erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
