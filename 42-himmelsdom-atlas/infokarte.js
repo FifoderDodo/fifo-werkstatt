@@ -129,26 +129,46 @@ function stoppeTiefenAmbiente() {
   } catch (e) { _ambienteAktiv = false; }
 }
 
+const SPEKTRAL_TONE = { 'O': 987, 'B': 880, 'A': 783, 'F': 698, 'G': 587, 'K': 493, 'M': 392 };
+
 function spieleKlanghinweis(sternbild, kapitelIdx) {
   if (!_audioAktiv) return;
   try {
     const ctx = sicherAudioCtx();
     if (!ctx) return;
     starteTiefenAmbiente();
-    if (_ambientePan) _ambientePan.pan.setValueAtTime(berechneKlangPan(sternbild), ctx.currentTime);
-    const jetzt = ctx.currentTime, zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
+    const jetzt = ctx.currentTime;
+    const zentrum = sternbild.zentrum || { x: 0, y: 0, z: 0 };
     
     const panner = ctx.createPanner();
     panner.panningModel = 'HRTF';
-    panner.distanceModel = 'inverse';
-    panner.refDistance = 10;
-    panner.maxDistance = 1000;
-    panner.rolloffFactor = 1.5;
-    panner.positionX.setValueAtTime(zentrum.x * 0.5, jetzt);
-    panner.positionY.setValueAtTime(zentrum.y * 0.5, jetzt);
-    panner.positionZ.setValueAtTime(zentrum.z * 0.5, jetzt);
+    panner.positionX.setValueAtTime(zentrum.x * 0.2, jetzt);
+    panner.positionZ.setValueAtTime(zentrum.z * 0.2, jetzt);
 
-    // M127-3: Spektral-Klangfelder - Pitch basiert auf Sternenklasse
+    // M160-4: Mehrstimmige Spektral-Synthese mit Oberton-Reihe
+    const klassen = (sternbild.spektralKlassen || ['G']).slice(0, 3);
+    klassen.forEach((kl, voiceIdx) => {
+      const freq = SPEKTRAL_TONE[kl[0]] || 440;
+      const h = [1, 1.5, 2, 3, 4.2]; // Harmonische Oberton-Struktur
+      
+      h.forEach((mult, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq * mult + (voiceIdx * 2), jetzt);
+        
+        const vol = (0.04 / (i + 1)) / klassen.length;
+        g.gain.setValueAtTime(0, jetzt);
+        g.gain.linearRampToValueAtTime(vol, jetzt + 0.15 + voiceIdx * 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.8 + voiceIdx * 0.4);
+        
+        osc.connect(g);
+        g.connect(panner);
+        osc.start(jetzt);
+        osc.stop(jetzt + 2.5);
+      });
+    });
+    panner.connect(ctx.destination);
     const spek = gibSpektralDaten(), indices = sternbild.indices || [];
     let spekSum = 0, count = 0;
     indices.forEach(([a, b]) => { if(spek) { spekSum += (spek[a] + spek[b]); count += 2; } });
