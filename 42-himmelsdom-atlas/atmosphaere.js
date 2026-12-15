@@ -3,10 +3,10 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 240.0 },
+  uKernExponent: { value: 82.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
-  uLodMinOpazitaet: { value: 0.56 },
+  uLodMinOpazitaet: { value: 0.76 },
   uSpektralModulation: { value: 1.0 },
   uSpektralAktiv: { value: 1.0 },
   uBewegungsFaktor: { value: 0.0 },
@@ -92,9 +92,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
         float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.5, nahSkala) * (0.9 + 0.8 * aIntensitaet);
-        float minGroesse = 3.2;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 9.4);
+        float sterngroesse = basisGroesse * mix(1.0, 1.5, nahSkala) * (1.2 + 0.8 * aIntensitaet);
+        float minGroesse = 4.2;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 14.0);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -280,7 +280,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.65, leuchtStaerke = 0.55 } = {}) {
+export function konfiguriereBloomUniforms({ bloomSchwelle = 0.72, leuchtStaerke = 0.45 } = {}) {
   _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
   _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
 }
@@ -288,7 +288,7 @@ export function konfiguriereBloomUniforms({ bloomSchwelle = 0.65, leuchtStaerke 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.52 } = {}) {
+export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.72 } = {}) {
   _funkelUniforms.uLodNah.value = nahDistanz;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
@@ -310,9 +310,9 @@ export function aktiviereSpektralFarben(aktiv = true) {
 
 /**
  * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
- * Standardwerte auf eisige Klarheit kalibriert (v115).
+ * Standardwerte auf eisige Klarheit kalibriert.
  */
-export function justiereClusterHalo({ weichheit = 0.62, kernKontrast = 1.35 } = {}) {
+export function justiereClusterHalo({ weichheit = 0.55, kernKontrast = 1.45 } = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
 }
