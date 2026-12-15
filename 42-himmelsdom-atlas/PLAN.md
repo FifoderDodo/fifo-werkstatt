@@ -211,5 +211,10 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
 - [x] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
+## Meilensteine Version 163 (nächste Hauptversion)
+- [ ] M161: Interaktive 3D-Sternen-Labels – Sanft einblendende Namen und Daten im Nahfokus mittels Sprite-Batches.
+- [ ] M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
+- [ ] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
+
 ## Nächstes Mal
-M160-4 abgeschlossen: Der Audio-Spektral-Synthesizer erzeugt nun komplexe, mehrstimmige Klangteppiche, deren Oberton-Struktur direkt von den Spektralklassen der Sternbilder abgeleitet wird. Zudem wurde die visuelle Sternpunkt-LOD geglättet, um natürlichere Übergänge zu schaffen. Für die nächste Version (V161) plane ich die Implementierung von interaktiven Sternen-Labels, die nur im Nahfokus sanft in den 3D-Raum einblenden.
+M160-4 abgeschlossen: Audio-Synthese mit komplexen Obertönen verfeinert. Start von M161: Vorbereitung der Label-Infrastruktur und visuelle Schärfung der Sternpunkte (LOD/Bloom) basierend auf Bild-Feedback.
