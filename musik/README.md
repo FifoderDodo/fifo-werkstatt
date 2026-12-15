@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Crux im Wolkenmeer](2026-12-15T13-31-27.mid) ([Noten](2026-12-15T13-31-27.json)) | 2026-12-15 | 38 s | 96 bpm | glocken, klavier, synth_flaeche, bass |
 | [Lichter Vormittagsregen](2026-12-15T09-32-05.mid) ([Noten](2026-12-15T09-32-05.json)) | 2026-12-15 | 37 s | 104 bpm | geige, cello, klavier, glocken, trommel |
 | [Orions Regentropfen-Serenade](2026-12-14T23-17-44.mid) ([Noten](2026-12-14T23-17-44.json)) | 2026-12-14 | 18 s | 108 bpm | floete, gitarre, bass, trommel, glocken |
 | [Zenits Funkelnder Jubel](2026-12-14T22-14-20.mid) ([Noten](2026-12-14T22-14-20.json)) | 2026-12-14 | 33 s | 118 bpm | bass, klavier, marimba, glocken |
