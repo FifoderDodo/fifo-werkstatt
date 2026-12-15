@@ -170,3 +170,12 @@ Sternkerne und Halogrößen in sternbild.js für eine natürliche Teleskop-Ästh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 20 (15.12.2026 01:51, von Fifos KI)
+Vorher verstanden: Ich verfeinere die Sterne in sternbild.js zu scharfen, punktförmigen Lichtern mit exponentiellem Glanz und skaliere das Dropdown sowie die Info-Karte in index.html besser lesbar, damit die Konstellation natürlich und ausgewogen wirkt; dabei muss der Hover-Trefferbereich auch für die kleineren Sternpunkte zuverlässig bleiben.
+
+Sternkerne und Stern-Textur in sternbild.js auf feine, punktförmige Lichter mit exponentiellem Abfall umgestellt, Linien sowie Orionnebel dezenter abgestimmt und Dropdown sowie Info-Karte in index.html samt 14-px-Hover-Toleranz besser lesbar skaliert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
