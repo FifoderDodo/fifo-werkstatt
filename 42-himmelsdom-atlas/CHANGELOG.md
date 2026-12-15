@@ -674,3 +674,7 @@
 ## Version 168 – 15.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Fix der ReferenceErrors (fernDistanz), Schärfung der Punktlicht-Parameter (Kern-Exponent 162) für nadelscharfe Sterne und HUD-Glas-Optimierung.
 - `fernDistanz` ReferenceError in `atmosphaere.js` durch Standardwerte in `konfiguriereSternLOD` behoben. Stern-Brillanz durch Erhöhung des Kern-Exponenten (162.0) und Verkleinerung der maximalen Punktgröße (7.5px) für kristallklare Optik geschärft.
+
+## Version 169 – 15.12.2026
+- Meilenstein: M169: Südliche Hemisphäre & Deep-Space-Katalog – Erweiterung des Archivs um 15 Sternbilder des Südhimmels inklusive Narrativen.
+- Der ReferenceError in `katalogDaten.js` wurde behoben und der Katalog um 15 Sternbilder der südlichen Hemisphäre ergänzt. In der `index.html` wurde der narrative Pfad für das „Kreuz des Südens“ hinzugefügt.
