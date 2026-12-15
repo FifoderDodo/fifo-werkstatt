@@ -223,7 +223,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M168: Meteor-Resonanz-Echo – Implementierung von räumlicher Audio-Kopplung an Sternschnuppen und visuellem Schweif-Nachleuchten (Persistence).
 - [x] Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Fix der ReferenceErrors (fernDistanz), Schärfung der Punktlicht-Parameter (Kern-Exponent 162) für nadelscharfe Sterne und HUD-Glas-Optimierung.
 - [x] M169: Südliche Hemisphäre & Deep-Space-Katalog – Erweiterung des Archivs um 15 Sternbilder des Südhimmels inklusive Narrativen.
-- [ ] M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
+- [x] M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
 - [ ] M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
 
 ## Nächstes Mal
