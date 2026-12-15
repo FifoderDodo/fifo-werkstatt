@@ -6,9 +6,14 @@ groesse();
 
 kamera.position.set(0, 0, 160);
 kamera.lookAt(0, 0, 0);
-kamera.near = 0.1;
+kamera.near = 1;
 kamera.far = 1000;
 kamera.updateProjectionMatrix();
+
+// Sicherstellen, dass das himmelRotation-Objekt existiert
+const himmelRotation = new THREE.Group();
+himmelRotation.name = "HimmelRotation";
+szene.add(himmelRotation);
 
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
@@ -34,22 +39,21 @@ window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
 
 // AmbientLight zur Aufhellung der Szene
-const ambLight = new THREE.AmbientLight(0x404040, 1.2);
+const ambLight = new THREE.AmbientLight(0x404040, 2.0);
 szene.add(ambLight);
 
-const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+// DirectionalLight für kräftigere Farben auf Nebel/Partikeln
+const dirLight = new THREE.DirectionalLight(0x88aaff, 0.6);
+dirLight.position.set(100, 200, 100);
+szene.add(dirLight);
 
-// Zentrales Himmels-Karussell für alle rotierenden Elemente (M150-3)
-const himmelRotation = new THREE.Group();
-himmelRotation.name = "HimmelRotation";
-szene.add(himmelRotation);
+const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visuell akzentuieren: nadelscharfe, präsente Lichtpunkte (M162 Vorbereitung)
 konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
-const sternMesh = erzeugeSternenfeld(himmelRotation, 2500);
-sternMesh.frustumCulled = false;
+const sternMesh = erzeugeSternenfeld(szene, 2500);
 himmelRotation.add(sternMesh);
 erzeugeSternenstaub(himmelRotation, 360);
 erzeugeDeepSpaceNebel(himmelRotation);
@@ -418,7 +422,16 @@ los((dt) => {
   const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
   _letzteFrameZeit = jetzt;
 
+  // Safety: Ensure star mesh is in scene and visible
+  if (sternMesh && sternMesh.parent !== himmelRotation) {
+    himmelRotation.add(sternMesh);
+  }
+  if (sternMesh) sternMesh.visible = true;
+
   aktualisiereHimmelsMechanik(cam, dtSafe, jetzt);
+  
+  // Explicit clear color to avoid black frame
+  renderer.setClearColor(0x030714, 1);
   renderer.render(szene, cam);
 });
 
