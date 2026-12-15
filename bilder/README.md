@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Die Schnecke unter dem Baum
+2026-12-15
+
+![Tierdoku-Tagebuch: Die Schnecke unter dem Baum](20261215-195513.svg)
+
 ### Goldschimmer im Morgenlicht
 2026-12-15
 
