@@ -654,3 +654,7 @@
 ## Version 163 – 15.12.2026
 - Meilenstein: Politur: UI-Entzerrung & HUD-Dezentsetzung – Schmalere Katalog-Seitenleiste (210px), dezentere HUD-Glasränder und reduzierte Hinweis-Box-Präsenz für maximale Nachthimmel-Immersion.
 - Katalog-Container auf 210px verschlankt, Transparenz und Blur-Effekte der HUD-Glaselemente für eine weniger dominante Rahmung optimiert sowie Hinweis- und Pfad-UI dezent angepasst.
+
+## Version 164 – 15.12.2026
+- Meilenstein: M161: Interaktive 3D-Sternen-Labels – Sanft einblendende Namen und Daten im Nahfokus mittels Sprite-Batches.
+- `initialisiereSternenLabels` und `aktualisiereSternenLabels` zu `himmelsKompass.js` hinzugefügt, um den Import-Fehler zu beheben und M161 umzusetzen. `main.js` aktualisiert, um die Label-Sichtbarkeiten in der Render-Schleife basierend auf Distanz und Fokus zu steuern.
