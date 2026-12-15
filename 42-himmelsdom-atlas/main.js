@@ -50,9 +50,23 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-// Bloom und Halo für bessere Fernwirkung der feinen Sternpunkte nachjustiert
-konfiguriereBloomUniforms({ bloomSchwelle: 0.34, leuchtStaerke: 1.65 });
-justiereClusterHalo({ weichheit: 0.62, kernKontrast: 1.38 });
+
+// M162: Optimierung der Punkt-Brillanz für verschiedene Display-Typen (DPR & Kontrast-Modus)
+function aktualisiereDisplayBrillanz(kontrastHoch = false) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const dprFaktor = dpr > 1.5 ? 1.25 : 1.0;
+  if (kontrastHoch) {
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.22, leuchtStaerke: 2.35 * dprFaktor });
+    konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 440.0, minOpazitaet: 0.98 });
+    justiereClusterHalo({ weichheit: 0.52, kernKontrast: 1.65 });
+  } else {
+    konfiguriereBloomUniforms({ bloomSchwelle: 0.34, leuchtStaerke: 1.65 * dprFaktor });
+    konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
+    justiereClusterHalo({ weichheit: 0.62, kernKontrast: 1.38 });
+  }
+}
+aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
+Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
 
 // M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
 const _meteorGruppe = new THREE.Group();
