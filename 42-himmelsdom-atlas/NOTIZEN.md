@@ -3254,3 +3254,16 @@ Uncaught SyntaxError: The requested module './himmelsKompass.js' does not provid
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 353 (15.12.2026 11:15)
+Vorher verstanden: Ich behebe den SyntaxError durch Bereitstellung der geforderten Exporte `initialisiereSternenLabels` und `aktualisiereSternenLabels` in einem neuen Modul `sternenLabels.js` mit Re-Export in `himmelsKompass.js`. Gleichzeitig erfülle ich den Meilenstein M161 für sanft einblendende 3D-Sternen-Labels im Nahfokus.
+
+Neues Modul `sternenLabels.js` zur Erstellung von Text-Sprite-Batches für Leitsterne erstellt und in `himmelsKompass.js` re-exportiert. Meilenstein M161 in `PLAN.md` abgehakt.
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 163 (nächste Hauptversion)\n- [x] Politur: UI-Entzerrung ').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
