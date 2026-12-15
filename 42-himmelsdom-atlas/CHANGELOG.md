@@ -686,3 +686,7 @@
 ## Version 171 – 15.12.2026
 - Meilenstein: M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
 - Ich habe in `main.js` die Export-Logik als neues Modul-Feature hinzugefügt und in `kameraSteuerung.js` eine Hilfsfunktion `erzeugeAtlasVignette` implementiert, die den Canvas-Inhalt als Data-URL ausgibt. Den Fehler gleich repariert.
+
+## Version 172 – 16.12.2026
+- Meilenstein: M172: Atlas-Export-Integration & Serien-Batch – Export- und Serien-Buttons (`atlasExportKnopf`, `atlasBatchKnopf`) mit Fortschrittsbalken und korrigierten Parameter-Aufrufen (`erzeugeAtlasVignette`, `exportiereAtlasSerie`) vollständig ins Haupt-HUD einbinden.
+- Vier neue Meilensteine (M172–M175) in `PLAN.md` ergänzt und M172 umgesetzt: `waehleSternbild` speichert nun `fokus.sternbild` im Store, `katalogUI.js` ruft `erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true })` korrekt auf und verdrahtet `atlasBatchKnopf` mit `exportiereAtlasSerie` inklusive Fortschrittsanzeige. Den Fehler gleich repariert.
