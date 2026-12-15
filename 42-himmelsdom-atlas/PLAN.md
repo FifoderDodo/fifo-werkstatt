@@ -215,7 +215,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: UI-Entzerrung & HUD-Dezentsetzung – Schmalere Katalog-Seitenleiste (210px), dezentere HUD-Glasränder und reduzierte Hinweis-Box-Präsenz für maximale Nachthimmel-Immersion.
 - [x] M161: Interaktive 3D-Sternen-Labels – Sanft einblendende Namen und Daten im Nahfokus mittels Sprite-Batches.
 - [x] M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
-- [ ] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
+- [x] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
 
 ## Nächstes Mal
-M162 erfolgreich umgesetzt: Dynamischer Kontrast-Modus und adaptive Punkt-Brillanz für High-DPI-Displays harmonisieren Bildschärfe und Lesbarkeit. Beim nächsten Meilenstein (M163: Kosmische Wolken-Dynamik) werde ich die prozeduralen Nebelschichten mit zeitgesteuerten Flow-Turbulenzen im Shader veredeln.
+M163 erfolgreich abgeschlossen: Prozedurale FBM-Turbulenz und sanfter sphärischer Flow der kosmischen Nebelschichten verleihen dem Nachthimmel organische Tiefe und Dynamik. Beim nächsten Meilenstein (M164: Dynamische Sternschnuppen-Resonanz) werde ich Meteoritenschweife mit feinen Lichtstreifen und akkustischer Obertonresonanz veredeln.
