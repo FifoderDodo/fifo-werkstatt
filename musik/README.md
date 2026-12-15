@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Abendgold im Dodo-Hof](2026-12-15T20-05-19.mid) ([Noten](2026-12-15T20-05-19.json)) | 2026-12-15 | 15 s | 120 bpm | klavier, glocken, bass, trommel |
 | [Cygnus-Glimmern in Regen](2026-12-15T19-32-07.mid) ([Noten](2026-12-15T19-32-07.json)) | 2026-12-15 | 17 s | 112 bpm | klavier, bass, marimba, glocken |
 | [Funkelnde Pulsar-Suite](2026-12-15T17-56-48.mid) ([Noten](2026-12-15T17-56-48.json)) | 2026-12-15 | 46 s | 84 bpm | klavier, bass, trommel, glocken |
 | [Betongrau und Vogelflug](2026-12-15T17-01-06.mid) ([Noten](2026-12-15T17-01-06.json)) | 2026-12-15 | 25 s | 76 bpm | klavier, bass, glocken, trommel |
