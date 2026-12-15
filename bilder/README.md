@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zitronenflatterer in Ruhe
+2026-12-15
+
+![Zitronenflatterer in Ruhe](20261215-160659.svg)
+
 ### Dodo im Winterpark
 2026-12-15
 
