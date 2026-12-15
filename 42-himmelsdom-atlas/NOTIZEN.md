@@ -3360,3 +3360,12 @@ M169 wurde implementiert: 15 südliche Sternbilder (u.a. Crux, Centaurus, Carina
 ```
 Uncaught ReferenceError: idx is not defined
 ```
+
+## Teil 364 (15.12.2026 14:49)
+Vorher verstanden: Ich behebe den ReferenceError der Variable `idx` im Sternbild-Generator, erweitere das Archiv um 15 südhimmliche Sternbilder und integriere eine neue narrative Reise für das Kreuz des Südens. Ein falscher Index-Zugriff könnte die Linien-Opazität zerschießen, was ich durch die korrekte Parameter-Übergabe in der `forEach`-Schleife verhindere.
+
+Der ReferenceError in `katalogDaten.js` wurde behoben und der Katalog um 15 Sternbilder der südlichen Hemisphäre ergänzt. In der `index.html` wurde der narrative Pfad für das „Kreuz des Südens“ hinzugefügt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
