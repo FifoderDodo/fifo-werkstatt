@@ -456,6 +456,101 @@
       if (window.__himmelsSzene) aktualisiere3DReisepunkte(window.__himmelsSzene);
     });
 
+    // M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow
+    let _wolkenMesh = null;
+    let _wolkenUniforms = {
+      uZeit: { value: 0.0 },
+      uDeckkraft: { value: 0.26 },
+      uFarbeA: { value: new THREE.Color(0x050d24) }, // Tiefes galaktisches Indigo
+      uFarbeB: { value: new THREE.Color(0x192a54) }, // Sanftes Cyan-Nebelblau
+      uFarbeC: { value: new THREE.Color(0x421b3d) }  // Kosmisches Sternen-Magenta
+    };
+
+    function initialisiereKosmischeWolken(szene) {
+      if (_wolkenMesh || !szene) return;
+
+      const wolkenGeo = new THREE.SphereGeometry(124, 48, 36);
+      const wolkenMat = new THREE.ShaderMaterial({
+        uniforms: _wolkenUniforms,
+        side: THREE.BackSide,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          varying vec3 vWeltRichtung;
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            vWeltRichtung = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uZeit;
+          uniform float uDeckkraft;
+          uniform vec3 uFarbeA;
+          uniform vec3 uFarbeB;
+          uniform vec3 uFarbeC;
+          varying vec3 vWeltRichtung;
+          varying vec2 vUv;
+
+          float hash(vec3 p) {
+            p = fract(p * 0.3183099 + 0.1);
+            p *= 17.0;
+            return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+          }
+
+          float noise(vec3 x) {
+            vec3 i = floor(x);
+            vec3 f = fract(x);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
+                           mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+                       mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+                           mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+          }
+
+          float fbm(vec3 p) {
+            float v = 0.0;
+            float a = 0.5;
+            vec3 shift = vec3(84.0);
+            for (int i = 0; i < 3; ++i) {
+              v += a * noise(p);
+              p = p * 2.08 + shift;
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          void main() {
+            // M163: Organische Zweischicht-Drift mit variabler Strömung
+            vec3 p1 = vWeltRichtung * 2.4 + vec3(uZeit * 0.012, uZeit * 0.018, sin(uZeit * 0.008) * 0.3);
+            float turbulenz1 = fbm(p1);
+
+            vec3 p2 = vWeltRichtung * 4.2 - vec3(uZeit * 0.009, cos(uZeit * 0.014) * 0.25, uZeit * 0.008);
+            float turbulenz2 = fbm(p2 + turbulenz1 * 0.85);
+
+            float dichte = smoothstep(0.36, 0.82, turbulenz2);
+
+            // Sanfte galaktische Farbüberlagerung
+            vec3 farbe = mix(uFarbeA, uFarbeB, turbulenz1);
+            farbe = mix(farbe, uFarbeC, smoothstep(0.48, 0.86, turbulenz2) * 0.62);
+
+            // Horizontale Konzentration am Milchstraßen-Äquator
+            float aequatorBand = exp(-vWeltRichtung.y * vWeltRichtung.y * 3.2);
+            dichte *= (0.42 + aequatorBand * 0.58);
+
+            gl_FragColor = vec4(farbe * (0.85 + dichte * 0.5), dichte * uDeckkraft);
+          }
+        `
+      });
+
+      _wolkenMesh = new THREE.Mesh(wolkenGeo, wolkenMat);
+      _wolkenMesh.name = "KosmischeWolkenKuppel";
+      _wolkenMesh.renderOrder = -10;
+      szene.add(_wolkenMesh);
+    }
+
     // M162: Barrierefreiheit & Kontrast-Schaltung
     const kontrastKnopf = document.getElementById("kontrastKnopf");
     function umschalteKontrast(erzwingen) {
@@ -464,6 +559,9 @@
       if (kontrastKnopf) {
         kontrastKnopf.style.borderColor = aktiv ? "rgba(255, 220, 120, 0.7)" : "rgba(140, 190, 255, 0.3)";
         kontrastKnopf.textContent = aktiv ? "👁 Kontrast: An" : "👁 Kontrast";
+      }
+      if (_wolkenUniforms) {
+        _wolkenUniforms.uDeckkraft.value = aktiv ? 0.10 : 0.26;
       }
       Store.set("ansicht.kontrastHoch", aktiv);
       Store.emit("ansicht:kontrast", { aktiv });
@@ -511,6 +609,7 @@
     window.addEventListener("touchstart", () => _istGreifend = true, { passive: true });
     window.addEventListener("touchend", () => _istGreifend = false, { passive: true });
 
+    let _letzteWolkenZeit = performance.now();
     function loopGestenProjektion() {
       requestAnimationFrame(loopGestenProjektion);
       const szene = window.__himmelsSzene;
@@ -519,6 +618,17 @@
       if (!window.__himmelsKamera) {
         szene.traverse(obj => { if (obj.isPerspectiveCamera) window.__himmelsKamera = obj; });
         if (!window.__himmelsKamera) return;
+      }
+
+      // M163: Kosmische Wolken-Dynamik initialisieren und fließend weitertreiben
+      if (!_wolkenMesh) {
+        initialisiereKosmischeWolken(szene);
+      }
+      const jetzt = performance.now();
+      const dtSek = Math.min(0.1, (jetzt - _letzteWolkenZeit) * 0.001);
+      _letzteWolkenZeit = jetzt;
+      if (_wolkenUniforms) {
+        _wolkenUniforms.uZeit.value += dtSek;
       }
 
       // Periodisches Scannen nach interaktiven Linien (alle 120 Frames oder bei Bedarf)
