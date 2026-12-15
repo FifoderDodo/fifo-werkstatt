@@ -3234,3 +3234,12 @@ Katalog-Container auf 210px verschlankt, Transparenz und Blur-Effekte der HUD-Gl
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 351 (15.12.2026 09:21)
+Vorher verstanden: Dieser Schritt führt M161 ein, indem interaktive 3D-Sternen-Labels mittels Sprite-Batches im Nahfokus sanft über Canvas-Texturen eingeblendet werden. Fehlerquellen sind fehlerhafte Transparenz-Überblendungen oder Clipping bei Kamera-Animationen, weshalb Distanz-Glättung und depthTest auf das Sprite-System abgestimmt werden.
+
+Die neue Datei `sternenLabels.js` wurde für Sprite-basierte Sternen-Labels erstellt und in die Haupt-Renderschleife in `main.js` integriert, während der Meilenstein in `PLAN.md` als abgeschlossen markiert wurde. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
