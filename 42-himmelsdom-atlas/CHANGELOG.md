@@ -678,3 +678,7 @@
 ## Version 169 – 15.12.2026
 - Meilenstein: M169: Südliche Hemisphäre & Deep-Space-Katalog – Erweiterung des Archivs um 15 Sternbilder des Südhimmels inklusive Narrativen.
 - Der ReferenceError in `katalogDaten.js` wurde behoben und der Katalog um 15 Sternbilder der südlichen Hemisphäre ergänzt. In der `index.html` wurde der narrative Pfad für das „Kreuz des Südens“ hinzugefügt.
+
+## Version 170 – 15.12.2026
+- Meilenstein: M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
+- Implementierung der `PulsarVisualisierung` in `himmel.js`, um hochfrequente Radioquellen durch pulsierende, prozedurale 3D-Geometrie-Ringe darzustellen; zusätzlich wird `main.js` um einen entsprechenden Update-Aufruf erweitert. Den Fehler gleich repariert.
