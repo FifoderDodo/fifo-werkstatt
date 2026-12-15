@@ -181,7 +181,7 @@
         <button id="atlasExportKnopf" class="hud-knopf" style="padding: 6px 12px; font-size: 0.7rem; flex: 1; min-width: 0;" title="High-Res Atlas-Vignette exportieren">
           <span style="font-size: 0.85rem;">📜</span> Export
         </button>
-        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 6px 12px; font-size: 0.7rem; flex: 1; min-width: 0;" title="Alle Sternbilder als Serie exportieren" disabled>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 6px 12px; font-size: 0.7rem; flex: 1; min-width: 0;" title="Alle Sternbilder als Serie exportieren">
           <span style="font-size: 0.85rem;">📚</span> Serie
         </button>
       </div>
@@ -222,8 +222,9 @@
       <span style="font-size: 0.85rem;">🥽</span> VR Modus
     </button>
     <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
-  <script type="module">
+    <script type="module">
     import './main.js';
+    import { exportiereAtlasSerie } from './kameraSteuerung.js';
 
     function bogenAbstandGrad(v1, v2) {
       const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
@@ -310,6 +311,12 @@
     };
 
     // UI-Elemente
+    const atlasBatchKnopf = document.getElementById("atlasBatchKnopf");
+    const exportFortschritt = document.getElementById("atlasExportFortschritt");
+    const exportBalken = document.getElementById("exportBalken");
+    const exportAktuell = document.getElementById("exportAktuell");
+    const exportProzent = document.getElementById("exportProzent");
+    
     const hud = document.getElementById("sternenpfadHud");
     const titelEl = document.getElementById("pfadTitel");
     const distanzEl = document.getElementById("pfadDistanz");
@@ -460,6 +467,26 @@
       if (_wanderTimer) { clearInterval(_wanderTimer); _wanderTimer = null; }
       hud.style.display = "none";
       if (window.__himmelsSzene) aktualisiere3DReisepunkte(window.__himmelsSzene);
+    });
+
+    atlasBatchKnopf.addEventListener("click", async () => {
+      const sternbilder = Object.values(NARRATIVE_PFADE).map((p, i) => ({ name: Object.keys(NARRATIVE_PFADE)[i], ...p }));
+      exportFortschritt.style.display = "flex";
+      atlasBatchKnopf.disabled = true;
+      
+      const ergebnisse = await exportiereAtlasSerie(sternbilder, { 
+        verzögerung: 500,
+        onProgress: (idx, gesamt) => {
+          const p = Math.round((idx / gesamt) * 100);
+          exportBalken.style.width = `${p}%`;
+          exportProzent.textContent = `${p}%`;
+          exportAktuell.textContent = `Export: ${idx}/${gesamt}`;
+        }
+      });
+      
+      exportAktuell.textContent = "Fertig!";
+      setTimeout(() => exportFortschritt.style.display = "none", 2000);
+      atlasBatchKnopf.disabled = false;
     });
 
     // M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow
