@@ -23,7 +23,10 @@ import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
-kamera.position.set(0, 0, 150);
+kamera.position.set(0, 0, 100);
+kamera.near = 0.1;
+kamera.far = 1000;
+kamera.updateProjectionMatrix();
 kamera.lookAt(0, 0, 0);
 window.__himmelsKamera = kamera;
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
@@ -413,6 +416,7 @@ los(() => {
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
 
+  renderer.render(szene, cam);
   aktualisiereHimmelsMechanik(cam, dt, jetzt);
 });
 
