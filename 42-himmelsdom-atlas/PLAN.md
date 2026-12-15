@@ -209,7 +209,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: HUD-Glasästhetik & Sternenpfad-Leuchtakzente verfeinert – Zarter Glow-Effekt an HUD-Kanten, geschärfte Pfad-Marker im 3D-Raum und Code-Harmonisierung.
 - [x] M160-2: Interaktives Himmels-Sektor-Radar – Visuelles Mini-Radar am HUD zur Anzeige aktiver Sternbilder und Sektor-Grenzwerte im Raum.
 - [x] M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
-- [ ] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
+- [x] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
 ## Nächstes Mal
-M160-3 abgeschlossen: Der dynamische Meteor-Schauer schießt periodisch aus einem Kuppelradianten, erfährt physikalische Perturbationen durch kosmische Gravitationsdrifts und stößt glühenden Partikelstaub ab, der sanft verglüht. Beim nächsten Meilenstein (M160-4) erweitere ich den Audio-Spektral-Synthesizer um mehrstimmige Oberton-Klänge gekoppelt an Spektralklassen und Sternbild-Fokus.
+M160-4 abgeschlossen: Der Audio-Spektral-Synthesizer erzeugt nun komplexe, mehrstimmige Klangteppiche, deren Oberton-Struktur direkt von den Spektralklassen der Sternbilder abgeleitet wird. Zudem wurde die visuelle Sternpunkt-LOD geglättet, um natürlichere Übergänge zu schaffen. Für die nächste Version (V161) plane ich die Implementierung von interaktiven Sternen-Labels, die nur im Nahfokus sanft in den 3D-Raum einblenden.
