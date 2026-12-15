@@ -3496,3 +3496,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
 ```
+
+## Teil 378 (15.12.2026 21:11)
+Vorher verstanden: Der 3D-Inhalt (Sterne, Partikel) wird nicht gerendert, obwohl UI-Elemente sichtbar sind – wahrscheinlich fehlt der initiale `groesse()`-Aufruf nach `buehne()`, sodass der Renderer bei 0×0 bleibt, oder die Render-Schleife startet nicht sauber.
+
+`groesse()` direkt nach `buehne()` aufgerufen, um Renderer-Größe und Canvas-Setup zu erzwingen; kleine Sicherung in der Render-Loop für ungültige Kamera.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einer kleinen Benutzeroberfläche in der oberen linken Ecke und einer schmalen Steuerungsleiste am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild der 3D-Szene ist komplett leer und dunkel. Es sind weder Sterne noch Teilchen zu sehen. Die Szene wirkt funktionslos, da kein Inhalt gerendert wird. Das Design ist extrem minimalistisch bis hin zur Inhaltslosigkeit. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import './main.js';\nimport { exportiereAtlasSerie } from './kameraSteuerung.js';").)
+```
