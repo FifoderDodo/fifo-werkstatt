@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 162.0 },
+  uBloomSchwelle: { value: 0.32 },
+  uKernExponent: { value: 240.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.45 },
@@ -17,8 +17,8 @@ export const _funkelUniforms = {
 export const _clusterUniforms = {
   uZeit: { value: 0 },
   uLeuchtStaerke: { value: 1.05 },
-  uHaloWeichheit: { value: 0.58 }, // Straffere Halo-Übergänge für klare Konturen
-  uKernKontrast: { value: 1.45 }   // Höherer Kontrast für eisige Brillanz
+    uHaloWeichheit: { value: 0.48 }, // Straffere Halo-Übergänge für klare Konturen
+    uKernKontrast: { value: 1.62 }   // Höherer Kontrast für eisige Brillanz
 };
 
 let _clusterLeuchten = null;
@@ -171,7 +171,9 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   const anzahlSterne = posAttr ? posAttr.count : 0;
   if (anzahlSterne === 0) return null;
   const sternClusterFaktor = new Float32Array(anzahlSterne);
-  sternClusterFaktor.fill(0.62);
+  for (let i = 0; i < anzahlSterne; i++) {
+    sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.62;
+  }
 
   const clusterPos = [];
   const clusterFarben = [];
