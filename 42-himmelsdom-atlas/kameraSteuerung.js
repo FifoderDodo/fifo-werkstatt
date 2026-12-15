@@ -489,6 +489,147 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   Store.subscribe("ruhe:an", () => { if (_fokusRetikel) entferneFokusRetikel(true); });
 }
 
+// M172: Atlas-Vignetten-Export-Hilfsfunktionen
+function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {}) {
+  const { renderer, szene, kamera } = { renderer: _renderer, szene: _szene, kamera: _kamera };
+  if (!renderer || !szene || !kamera) return null;
+
+  const { sternbild = null, mitLegende = true, qualitaet = 1.0 } = optionen;
+  const zielBreite = Math.floor(breite * qualitaet);
+  const zielHoehe = Math.floor(hoehe * qualitaet);
+
+  // Temporäre Render-Ziel-Textur
+  const renderTarget = new THREE.WebGLRenderTarget(zielBreite, zielHoehe, {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat,
+    type: THREE.UnsignedByteType,
+    encoding: THREE.sRGBEncoding
+  });
+
+  // Kamera-Position sichern
+  const altPos = kamera.position.clone();
+  const altQuat = kamera.quaternion.clone();
+  const altZiel = _steuerZiel ? _steuerZiel.clone() : new THREE.Vector3();
+
+  // Falls Sternbild angegeben: darauf fokussieren für Vignette
+  if (sternbild && _sternZuSternbild) {
+    const zentrum = berechneSternbildZentrum(sternbild);
+    const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
+    kamera.position.copy(kameraEnde);
+    kamera.lookAt(weltZentrum);
+  }
+
+  // Rendern
+  renderer.setRenderTarget(renderTarget);
+  renderer.render(szene, kamera);
+  renderer.setRenderTarget(null);
+
+  // Kamera zurücksetzen
+  kamera.position.copy(altPos);
+  kamera.quaternion.copy(altQuat);
+  if (_steuerZiel) _steuerZiel.copy(altZiel);
+
+  // Canvas für DataURL erzeugen
+  const canvas = document.createElement('canvas');
+  canvas.width = zielBreite;
+  canvas.height = zielHoehe;
+  const ctx = canvas.getContext('2d');
+  
+  // Three.js Renderer-Content auf Canvas zeichnen
+  const gl = renderer.getContext();
+  const pixels = new Uint8Array(zielBreite * zielHoehe * 4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, renderTarget.framebuffer);
+  gl.readPixels(0, 0, zielBreite, zielHoehe, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  // Vertikal spiegeln (WebGL Koordinaten)
+  const imgData = ctx.createImageData(zielBreite, zielHoehe);
+  for (let y = 0; y < zielHoehe; y++) {
+    const srcY = zielHoehe - 1 - y;
+    imgData.data.set(pixels.subarray(srcY * zielBreite * 4, (srcY + 1) * zielBreite * 4), y * zielBreite * 4);
+  }
+  ctx.putImageData(imgData, 0, 0);
+
+  // Legende zeichnen falls gewünscht
+  if (mitLegende && sternbild) {
+    zeichneVignettenLegende(ctx, sternbild, zielBreite, zielHoehe);
+  }
+
+  renderTarget.dispose();
+  return canvas.toDataURL('image/png', 0.95);
+}
+
+function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
+  const padding = Math.floor(breite * 0.03);
+  const zeilenHoehe = Math.floor(hoehe * 0.025);
+  let y = padding + zeilenHoehe;
+
+  ctx.save();
+  ctx.font = `${Math.floor(hoehe * 0.03)}px "Inter", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(230, 242, 255, 0.95)';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 2;
+
+  // Titel
+  ctx.fillText(`${sternbild.name} — ${sternbild.latein || ''}`, padding, y);
+  y += zeilenHoehe * 1.5;
+
+  // Koordinaten
+  const zentrum = berechneSternbildZentrum(sternbild);
+  const ra = Math.atan2(zentrum.x, zentrum.z) * 180 / Math.PI * 12 / 180;
+  const dec = Math.asin(Math.max(-1, Math.min(1, zentrum.y / 99.4))) * 180 / Math.PI;
+  const raH = Math.floor(ra);
+  const raM = Math.floor((ra - raH) * 60);
+  const decSign = dec >= 0 ? '+' : '';
+  ctx.fillText(`Rektaszension: ${raH}h ${raM}m  |  Deklination: ${decSign}${dec.toFixed(1)}°`, padding, y);
+  y += zeilenHoehe * 1.4;
+
+  // Hellster Stern
+  if (sternbild.hellsterStern) {
+    ctx.fillText(`Hellster Stern: ${sternbild.hellsterStern}`, padding, y);
+    y += zeilenHoehe * 1.4;
+  }
+
+  // Sektor
+  if (sternbild.sektor) {
+    ctx.fillText(`Sektor: ${sternbild.sektor}`, padding, y);
+    y += zeilenHoehe * 1.4;
+  }
+
+  // Wasserzeichen
+  ctx.font = `${Math.floor(hoehe * 0.018)}px "Inter", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(180, 215, 255, 0.5)';
+  ctx.fillText('Himmelsdom-Atlas — Vignette', breite - padding - 220, hoehe - padding);
+
+  ctx.restore();
+}
+
+// M172: Batch-Export aller Sternbilder als Promise-Sequenz
+async function exportiereAtlasSerie(sternbilder, optionen = {}) {
+  const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 300 } = optionen;
+  const ergebnisse = [];
+  const gesamt = sternbilder.length;
+
+  for (let i = 0; i < gesamt; i++) {
+    const sb = sternbilder[i];
+    const dataUrl = erzeugeAtlasVignette(breite, hoehe, { sternbild: sb, mitLegende: true, qualitaet });
+    if (dataUrl) {
+      ergebnisse.push({
+        name: sb.name,
+        latein: sb.latein,
+        dataUrl,
+        index: i + 1,
+        gesamt
+      });
+    }
+    // UI-Update erlauben
+    await new Promise(r => setTimeout(r, verzögerung));
+  }
+  return ergebnisse;
+}
+
 export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera) return;
   pruefeKameraKonsistenz();
