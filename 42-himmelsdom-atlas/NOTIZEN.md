@@ -3207,3 +3207,12 @@ M160-3 implementiert: Dynamischer Meteor-Schauer mit physikalischer Drift-Pertur
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 348 (15.12.2026 02:16, von Fifos KI)
+Vorher verstanden: Implementierung des Audio-Spektral-Synthesizers (M160-4), der mehrstimmige Oberton-Reihen basierend auf den Spektralklassen der Sterne erzeugt. Parallel werden die Stern-LOD-Parameter verfeinert, um das im Feedback kritisierte ungleichmäßige Punkt-Erscheinungsbild zu glätten.
+
+Mehrstimmige Spektral-Synthese in `infokarte.js` integriert und Sternen-Präsenz in `main.js` für natürlichere Lichtpunkte harmonisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
