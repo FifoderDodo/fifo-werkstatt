@@ -205,10 +205,9 @@
       <span style="font-size: 0.85rem;">🥽</span> VR Modus
     </button>
     <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
-  <script type="module" src="./main.js"></script>
   <script type="module">
     import { Store, Events } from './stateMachine.js';
-    import { aktualisiereSektorRadar } from './himmelsKompass.js';
+    import './main.js';
 
     // Mathematisch exakte sphärische Großkreis-Interpolation (SLERP)
     export function sternenSlerp(v1, v2, t) {
