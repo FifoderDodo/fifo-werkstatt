@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Mondschein-Parade](2026-12-15T21-31-14.mid) ([Noten](2026-12-15T21-31-14.json)) | 2026-12-15 | 20 s | 96 bpm | klavier, bass, glocken, trommel |
 | [Abendgold im Dodo-Hof](2026-12-15T20-13-55.mid) ([Noten](2026-12-15T20-13-55.json)) | 2026-12-15 | 37 s | 104 bpm | klavier, bass, glocken, trommel |
 | [Abendgold im Dodo-Hof](2026-12-15T20-05-19.mid) ([Noten](2026-12-15T20-05-19.json)) | 2026-12-15 | 15 s | 120 bpm | klavier, glocken, bass, trommel |
 | [Cygnus-Glimmern in Regen](2026-12-15T19-32-07.mid) ([Noten](2026-12-15T19-32-07.json)) | 2026-12-15 | 17 s | 112 bpm | klavier, bass, marimba, glocken |
