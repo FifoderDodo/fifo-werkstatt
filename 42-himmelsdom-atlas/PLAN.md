@@ -212,6 +212,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 
 ## Meilensteine Version 163 (nächste Hauptversion)
+- [x] Politur: UI-Entzerrung & HUD-Dezentsetzung – Schmalere Katalog-Seitenleiste (210px), dezentere HUD-Glasränder und reduzierte Hinweis-Box-Präsenz für maximale Nachthimmel-Immersion.
 - [ ] M161: Interaktive 3D-Sternen-Labels – Sanft einblendende Namen und Daten im Nahfokus mittels Sprite-Batches.
 - [ ] M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
 - [ ] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
