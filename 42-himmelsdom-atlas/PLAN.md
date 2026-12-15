@@ -226,4 +226,4 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [ ] M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
 
 ## Nächstes Mal
-M168 abgeschlossen: Räumliche Audio-Resonanz (prozeduraler Ping) und visuelles Schweif-Nachleuchten für Sternschnuppen implementiert. Als nächstes (M169): Erweiterung des Archivs um Sternbilder der südlichen Hemisphäre zur Vervollständigung des Himmelsdoms.
+Politur abgeschlossen: Weißes Partikel-Artefakt im Kuppelzentrum beseitigt, weichen Radial-Shader für Meteorstaub integriert und toten Code bereinigt. Als nächstes (M169): Erweiterung des Archivs um Sternbilder der südlichen Hemisphäre zur Vervollständigung des Himmelsdoms.
