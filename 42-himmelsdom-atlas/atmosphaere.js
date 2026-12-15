@@ -322,7 +322,7 @@ export function justiereClusterHalo(opt = {}) {
  * Weichere Halo-Übergänge und reduzierter Kern-Kontrast für 7-Sterne-Gruppierungen.
  * Basis-Werte v115: weichheit 0.62, kernKontrast 1.35.
  */
-export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.62, kernKontrast = 1.35, bloomFaktor = 0.88 } = {}) {
+export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.72, kernKontrast = 1.15, bloomFaktor = 0.65 } = {}) {
   if (sternbildName !== "Der Himmlische Nusssammler") return;
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
