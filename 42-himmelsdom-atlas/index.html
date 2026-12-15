@@ -389,8 +389,8 @@
       _pfadGruppe.add(new THREE.Line(linienGeo, linienMat));
 
       // Reisepunkt-Marker (leuchtende Sphären) an jeder Station
-      stationen.forEach((st, idx) => {
-        const istAktiv = idx === _aktuelleStationIdx;
+      stationen.forEach((st, index) => {
+        const istAktiv = index === _aktuelleStationIdx;
         const mat = new THREE.MeshBasicMaterial({
           color: istAktiv ? 0xffea78 : 0x76b5ff,
           transparent: true,
