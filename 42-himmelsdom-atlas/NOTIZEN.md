@@ -3552,3 +3552,12 @@ Import für `erzeugeSternenfeld` aus `himmel.js` hinzugefügt, Aufruf im Initial
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Die Benutzeroberfläche einer Webanwendung mit dem Namen ATLAS auf einem fast vollständig leeren, dunkelblauen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu komplett leer; es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Der Hintergrund wirkt flach und ungenutzt. Das Design ist sehr minimalistisch, aber in diesem Zustand ohne inhaltlichen Mehrwert oder visuelle Gestaltung. Behebe genau das.
 ```
+
+## Teil 384 (16.12.2026 00:32, von Fifos KI)
+Vorher verstanden: Die fehlenden Module `katalogUI.js` und `atlasExport.js` sowie das unvollständige `himmel.js` haben den Start von `main.js` blockiert, und in `main.js` sowie `index.html` gab es einen `groesse`-Aufruf, einen NaN-Kamerawinkel vor `steuerung()` und einen doppelten `buehne()`-Aufruf; ich stelle genau diese fehlenden Schnittstellen und Initialisierungen wieder her, ohne neue Features einzubauen, und a
+
+`himmel.js` mit Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen und Sektor-/Highlight-Funktionen sowie `katalogUI.js` und `atlasExport.js` wiederhergestellt, außerdem `groesse()` und die NaN-Kameraposition in `main.js` sowie `sternenSlerp` und den doppelten `buehne()`-Aufruf in `index.html` repariert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
