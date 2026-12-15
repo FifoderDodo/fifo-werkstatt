@@ -658,3 +658,7 @@
 ## Version 164 – 15.12.2026
 - Meilenstein: M161: Interaktive 3D-Sternen-Labels – Sanft einblendende Namen und Daten im Nahfokus mittels Sprite-Batches.
 - `initialisiereSternenLabels` und `aktualisiereSternenLabels` zu `himmelsKompass.js` hinzugefügt, um den Import-Fehler zu beheben und M161 umzusetzen. `main.js` aktualisiert, um die Label-Sichtbarkeiten in der Render-Schleife basierend auf Distanz und Fokus zu steuern.
+
+## Version 165 – 15.12.2026
+- Meilenstein: M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
+- Dynamische HUD-Skalierung mit Kontrast-Modus (Klasse .kontrast-plus, Tastenkürzel K und HUD-Schalter) sowie Display-spezifische Punkt-Brillanz und DPR-Kompensation integriert. Den Fehler gleich repariert.
