@@ -670,3 +670,7 @@
 ## Version 167 – 15.12.2026
 - Meilenstein: M168: Meteor-Resonanz-Echo – Implementierung von räumlicher Audio-Kopplung an Sternschnuppen und visuellem Schweif-Nachleuchten (Persistence).
 - In `main.js` wurde die Funktion `spieleMeteorResonanz` für prozedurales Audio hinzugefügt und der Meteor-Loop um visuelle Persistence (Fading) erweitert. In `himmel.js` wurden die Materialien der Sternschnuppen für Transparenz vorbereitet.
+
+## Version 168 – 15.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Fix der ReferenceErrors (fernDistanz), Schärfung der Punktlicht-Parameter (Kern-Exponent 162) für nadelscharfe Sterne und HUD-Glas-Optimierung.
+- `fernDistanz` ReferenceError in `atmosphaere.js` durch Standardwerte in `konfiguriereSternLOD` behoben. Stern-Brillanz durch Erhöhung des Kern-Exponenten (162.0) und Verkleinerung der maximalen Punktgröße (7.5px) für kristallklare Optik geschärft.
