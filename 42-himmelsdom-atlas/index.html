@@ -171,13 +171,30 @@
 </head>
 <body>
   <div class="kosmische-vignette"></div>
-  <div id="katalogContainer" class="hud-glas">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 4px;">
-      <span style="font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</span>
-      <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 6px; font-size: 0.6rem; border-color: rgba(140, 190, 255, 0.3);">👁 Kontrast</button>
+    <div id="katalogContainer" class="hud-glas">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 4px;">
+        <span style="font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</span>
+        <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 6px; font-size: 0.6rem; border-color: rgba(140, 190, 255, 0.3);">👁 Kontrast</button>
+      </div>
+      <div id="atlasStatus" style="font-size: 0.82rem; color: #b5daff; font-weight: 500; letter-spacing: 0.08em; margin-top: 4px;">Bereit</div>
+      <div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 6px 12px; font-size: 0.7rem; flex: 1; min-width: 0;" title="High-Res Atlas-Vignette exportieren">
+          <span style="font-size: 0.85rem;">📜</span> Export
+        </button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 6px 12px; font-size: 0.7rem; flex: 1; min-width: 0;" title="Alle Sternbilder als Serie exportieren" disabled>
+          <span style="font-size: 0.85rem;">📚</span> Serie
+        </button>
+      </div>
+      <div id="atlasExportFortschritt" style="margin-top: 8px; display: none; flex-direction: column; gap: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: #88b8e0;">
+          <span id="exportAktuell">Vorbereitung…</span>
+          <span id="exportProzent">0%</span>
+        </div>
+        <div style="width: 100%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;">
+          <div id="exportBalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.2s ease;"></div>
+        </div>
+      </div>
     </div>
-    <div id="atlasStatus" style="font-size: 0.82rem; color: #b5daff; font-weight: 500; letter-spacing: 0.08em; margin-top: 4px;">Bereit</div>
-  </div>
     <div id="sternenpfadHud" class="hud-glas" style="position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 10; width: min(520px, calc(100vw - 24px)); padding: 12px 20px; font-size: 0.85rem; display: none; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border-color: rgba(160, 200, 255, 0.15); pointer-events: auto;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(140, 190, 255, 0.12); padding-bottom: 3px;">
       <div style="display: flex; align-items: center; gap: 6px;">
@@ -206,7 +223,6 @@
     </button>
     <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
   <script type="module">
-    import { Store, Events } from './stateMachine.js';
     import './main.js';
 
     // Mathematisch exakte sphärische Großkreis-Interpolation (SLERP)
