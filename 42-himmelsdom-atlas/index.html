@@ -648,6 +648,7 @@
     window.addEventListener("touchend", () => _istGreifend = false, { passive: true });
 
     let _letzteWolkenZeit = performance.now();
+    let _kameraInitialisiert = false;
     function loopGestenProjektion() {
       requestAnimationFrame(loopGestenProjektion);
       const szene = window.__himmelsSzene;
@@ -656,6 +657,18 @@
       if (!window.__himmelsKamera) {
         szene.traverse(obj => { if (obj.isPerspectiveCamera) window.__himmelsKamera = obj; });
         if (!window.__himmelsKamera) return;
+      }
+
+      // Einmalig: Kamera in Kuppelmitte platzieren für Himmelskuppel-Innenansicht
+      if (!_kameraInitialisiert && window.__himmelsKamera) {
+        window.__himmelsKamera.position.set(0, 0, 0);
+        window.__himmelsKamera.lookAt(0, 0, -1);
+        _kameraInitialisiert = true;
+      }
+
+      // Renderloop absichern: falls main.js nicht rendert, hier zeichnen
+      if (window.__himmelsRenderer && window.__himmelsSzene && window.__himmelsKamera) {
+        window.__himmelsRenderer.render(window.__himmelsSzene, window.__himmelsKamera);
       }
 
       // M163: Kosmische Wolken-Dynamik initialisieren und fließend weitertreiben
