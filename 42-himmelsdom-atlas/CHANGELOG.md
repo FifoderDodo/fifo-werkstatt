@@ -662,3 +662,7 @@
 ## Version 165 – 15.12.2026
 - Meilenstein: M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
 - Dynamische HUD-Skalierung mit Kontrast-Modus (Klasse .kontrast-plus, Tastenkürzel K und HUD-Schalter) sowie Display-spezifische Punkt-Brillanz und DPR-Kompensation integriert. Den Fehler gleich repariert.
+
+## Version 166 – 15.12.2026
+- Meilenstein: M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
+- M163 implementiert: Shader-basierte kosmische Wolken-Turbulenzen mit Mehrschicht-FBM, Zeit-Flow und adaptiver Kontrast-Dämpfung auf der Kuppel aufgespannt; PLAN.md aktualisiert.
