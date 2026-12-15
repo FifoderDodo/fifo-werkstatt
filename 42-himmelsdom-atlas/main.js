@@ -2,6 +2,13 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
+
+kamera.position.set(0, 0, 160);
+kamera.lookAt(0, 0, 0);
+kamera.near = 0.1;
+kamera.far = 1000;
+kamera.updateProjectionMatrix();
+
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
@@ -23,12 +30,12 @@ import { Store, Events } from "./stateMachine.js";
 import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
-kamera.position.set(0, 0, 100);
-kamera.near = 0.1;
-kamera.far = 1000;
-kamera.updateProjectionMatrix();
-kamera.lookAt(0, 0, 0);
 window.__himmelsKamera = kamera;
+
+// AmbientLight zur Aufhellung der Szene
+const ambLight = new THREE.AmbientLight(0x404040, 1.2);
+szene.add(ambLight);
+
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Zentrales Himmels-Karussell für alle rotierenden Elemente (M150-3)
