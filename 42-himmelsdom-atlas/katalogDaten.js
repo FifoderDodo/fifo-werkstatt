@@ -1,5 +1,7 @@
 // Katalog mit über 50 Sternbildern für den Himmelsdom-Atlas
 
+import { Store, Events } from './stateMachine.js';
+
 function erzeugeVerbindungen(startIndex, anzahlSterne, schritt) {
   const paare = [];
   let vorher = startIndex % 500;
@@ -262,7 +264,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
 
-  sternbilder.forEach((sb, idx) => {
+  sternbilder.forEach(sb => {
     // "Der himmlische Nusssammler" (Seite 15 im Sternenbuch) - Spezialbehandlung
     if (sb.name === "Der Himmlische Nusssammler") {
       sb.latein = "Nucifragus Coelestis";
