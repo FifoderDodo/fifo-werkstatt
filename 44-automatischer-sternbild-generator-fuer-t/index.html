@@ -67,22 +67,67 @@ los(() => {
   hintergrundSterne.rotation.y += 0.00008;
 });
 
-// Maus-Hover per Raycaster für Stern-Tooltips
+// Maus-Hover und Touch-Tippen per Raycaster + Bildschirm-Toleranz für Stern-Tooltips
 const raycaster = new THREE.Raycaster();
 const maus = new THREE.Vector2();
+const weltPos = new THREE.Vector3();
+let tippStart = null;
 
-renderer.domElement.addEventListener("pointermove", (e) => {
+function sternBeiPointer(e) {
   const rect = renderer.domElement.getBoundingClientRect();
   maus.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   maus.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(maus, kamera);
   const treffer = raycaster.intersectObjects(sternbild.children, false);
   const sternTreffer = treffer.find((t) => t.object.userData?.name);
-  if (sternTreffer) {
-    zeigeTooltip(sternTreffer.object, { x: e.clientX, y: e.clientY });
-  } else {
-    zeigeTooltip(null);
+  if (sternTreffer) return sternTreffer.object;
+
+  // Für Touch-Geräte: nächstgelegenen Stern im 28-px-Radius finden
+  if (e.pointerType !== "touch") return null;
+  let bester = null;
+  let minAbstand = 28;
+  for (const kind of sternbild.children) {
+    if (!kind.userData?.name) continue;
+    kind.getWorldPosition(weltPos).project(kamera);
+    if (weltPos.z > 1) continue;
+    const sx = rect.left + (weltPos.x * 0.5 + 0.5) * rect.width;
+    const sy = rect.top + (-weltPos.y * 0.5 + 0.5) * rect.height;
+    const d = Math.hypot(e.clientX - sx, e.clientY - sy);
+    if (d < minAbstand) {
+      minAbstand = d;
+      bester = kind;
+    }
   }
+  return bester;
+}
+
+renderer.domElement.addEventListener("pointerdown", (e) => {
+  tippStart = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+});
+
+renderer.domElement.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch" || e.buttons !== 0) {
+    if (tippStart && Math.hypot(e.clientX - tippStart.x, e.clientY - tippStart.y) > 8) {
+      zeigeTooltip(null);
+    }
+    return;
+  }
+  const stern = sternBeiPointer(e);
+  zeigeTooltip(stern, stern ? { x: e.clientX, y: e.clientY } : null);
+});
+
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!tippStart || tippStart.id !== e.pointerId) return;
+  const bewegt = Math.hypot(e.clientX - tippStart.x, e.clientY - tippStart.y);
+  tippStart = null;
+  if (bewegt > 8) return;
+  const stern = sternBeiPointer(e);
+  zeigeTooltip(stern, stern ? { x: e.clientX, y: e.clientY } : null);
+});
+
+renderer.domElement.addEventListener("pointercancel", () => {
+  tippStart = null;
+  zeigeTooltip(null);
 });
 
 </script></body>
