@@ -36,29 +36,29 @@ function holeSternTextur() {
   const ctx = canvas.getContext("2d");
   const m = groesse / 2;
 
-  // Weicher Kern-Halo
+  // Feiner, exponentiell abfallender Glanz für authentische Punktlicht-Wirkung
   const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.85);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.12, "rgba(255, 255, 255, 0.78)");
-  grad.addColorStop(0.32, "rgba(200, 225, 255, 0.24)");
-  grad.addColorStop(0.65, "rgba(130, 175, 255, 0.05)");
+  grad.addColorStop(0.08, "rgba(240, 248, 255, 0.82)");
+  grad.addColorStop(0.22, "rgba(190, 220, 255, 0.22)");
+  grad.addColorStop(0.5, "rgba(120, 165, 255, 0.04)");
   grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, groesse, groesse);
 
-  // Zarte 4-fach Lichtstrahlen (Beugungsspikes)
+  // Zarte, nadelspitze 4-fach Beugungsspikes
   for (const winkel of [0, Math.PI / 2]) {
     ctx.save();
     ctx.translate(m, m);
     ctx.rotate(winkel);
     const spike = ctx.createLinearGradient(-m * 0.92, 0, m * 0.92, 0);
     spike.addColorStop(0.0, "rgba(255,255,255,0)");
-    spike.addColorStop(0.42, "rgba(220,238,255,0.22)");
-    spike.addColorStop(0.5, "rgba(255,255,255,0.7)");
-    spike.addColorStop(0.58, "rgba(220,238,255,0.22)");
+    spike.addColorStop(0.44, "rgba(210,235,255,0.2)");
+    spike.addColorStop(0.5, "rgba(255,255,255,0.85)");
+    spike.addColorStop(0.56, "rgba(210,235,255,0.2)");
     spike.addColorStop(1.0, "rgba(255,255,255,0)");
     ctx.fillStyle = spike;
-    ctx.fillRect(-m * 0.92, -1.3, m * 1.84, 2.6);
+    ctx.fillRect(-m * 0.92, -0.75, m * 1.84, 1.5);
     ctx.restore();
   }
 
@@ -174,10 +174,11 @@ export function verbindeSterne(group, daten) {
     vertexColors: true,
     transparent: true,
     opacity: 0,
+    linewidth: 2,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  linienMat.userData.zielOpacity = 0.52;
+  linienMat.userData.zielOpacity = 0.85;
 
   const linien = new THREE.LineSegments(linienGeo, linienMat);
   linien.name = "sternbild-linien";
@@ -220,8 +221,8 @@ export function erzeugeSternbild(szene, name = "orion") {
   const glanzTex = holeSternTextur();
 
   daten.sterne.forEach((s) => {
-    const groesse = Math.max(0.032, 0.082 - s.mag * 0.011);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.68);
+    const groesse = Math.max(0.05, 0.12 - s.mag * 0.015);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.5);
 
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
@@ -231,11 +232,11 @@ export function erzeugeSternbild(szene, name = "orion") {
     kernMat.userData.zielOpacity = 0.98;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
-    stern.scale.setScalar(groesse * 1.5);
+    stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
-    // Doppelte Schichtung: Kleiner heller Kern + großer atmosphärischer Glow-Halo
+    // Kleiner heller Kern + natürlicher Glanz ohne künstliche Scheiben-Wirkung
     const haloMat = new THREE.SpriteMaterial({
       map: s.nebel ? glowTex : glanzTex,
       color: s.farbe,
@@ -244,7 +245,7 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.8 : 0.6;
+    haloMat.userData.zielOpacity = s.nebel ? 0.85 : 0.75;
 
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(s.nebel ? 22.0 : 14.0);
