@@ -608,7 +608,7 @@ function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
 
 // M172: Batch-Export aller Sternbilder als Promise-Sequenz
 export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
-  const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 300 } = optionen;
+  const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 300, onProgress = null } = optionen;
   const ergebnisse = [];
   const gesamt = sternbilder.length;
 
@@ -616,14 +616,13 @@ export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
     const sb = sternbilder[i];
     const dataUrl = erzeugeAtlasVignette(breite, hoehe, { sternbild: sb, mitLegende: true, qualitaet });
     if (dataUrl) {
-      ergebnisse.push({
-        name: sb.name,
-        latein: sb.latein,
-        dataUrl,
-        index: i + 1,
-        gesamt
-      });
+      const link = document.createElement('a');
+      link.download = `Atlas_${sb.name}.png`;
+      link.href = dataUrl;
+      link.click();
+      ergebnisse.push(dataUrl);
     }
+    if (onProgress) onProgress(i + 1, gesamt);
     await new Promise(r => setTimeout(r, verzögerung));
   }
   return ergebnisse;
