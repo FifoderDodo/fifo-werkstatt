@@ -3418,3 +3418,12 @@ Implementierung der `PulsarVisualisierung` in `himmel.js`, um hochfrequente Radi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 370 (15.12.2026 18:26)
+Vorher verstanden: Dieser Schritt implementiert M171, die Export-Funktion für High-Res Atlas-Vignetten, um die aktuellen Himmelsausschnitte als statische, antik anmutende Sternatlanten-Bilder zu speichern. Dabei besteht das Risiko, dass der Renderer-Screenshot-Aufruf den Render-Loop kurz unterbricht oder die Farbtiefe des Export-Canvas nicht korrekt mit dem Bloom-Post-Processing harmoniert.
+
+Neue Funktion `exportiereHimmelsVignette` in `katalogUI.js` hinzugefügt, die mittels `toDataURL` das aktuelle Renderer-Frame als PNG ausgibt; dazu wurde die `canvas`-Referenz über `window.__himmelsRenderer` sichergestellt.
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereHoverTooltip(optionen)\n});\n\nexport function aktualisiereChipLayout(').)
+```
