@@ -31,9 +31,9 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-// Sterne visuell akzentuieren: klare Präsenz ohne Verwaschung oder Pixel-Rauschen
-konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
-konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
+// Sterne visuell akzentuieren: natürliche Lichtpunkte durch sanftere LOD-Übergänge
+konfiguriereSternLOD({ nahDistanz: 18.0, fernDistanz: 420.0, minOpazitaet: 0.72 });
+konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.92 });
 
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
@@ -50,8 +50,8 @@ window.addEventListener("pointermove", (e) => {
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
-konfiguriereBloomUniforms({ bloomSchwelle: 0.28, leuchtStaerke: 2.35 });
-justiereClusterHalo({ weichheit: 0.68, kernKontrast: 1.32 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 1.85 });
+justiereClusterHalo({ weichheit: 0.72, kernKontrast: 1.28 });
 
 // M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
 const _meteorGruppe = new THREE.Group();
