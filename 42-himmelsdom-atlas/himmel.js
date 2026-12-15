@@ -28,7 +28,7 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     _sternPositionen[i] = new THREE.Vector3(x, y, z);
     const spIdx = Math.floor(Math.random() * SPEKTRAL_FARBEN.length);
     _spektralDaten[i] = spIdx;
-    spektral[i] = spIdx / (SPEKTRAL_FARBEN.length - 1);
+    spektral[i] = spIdx;
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
   }
@@ -56,14 +56,14 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1000) {
     pos[i * 3] = x;
     pos[i * 3 + 1] = y0 * Math.cos(0.49) - z0 * Math.sin(0.49);
     pos[i * 3 + 2] = y0 * Math.sin(0.49) + z0 * Math.cos(0.49);
-    c.setHSL(0.58 + Math.random() * 0.14, 0.55, 0.55 + Math.random() * 0.25);
+    c.setHSL(0.56 + Math.random() * 0.18, 0.58, 0.52 + Math.random() * 0.28);
     farben[i * 3] = c.r; farben[i * 3 + 1] = c.g; farben[i * 3 + 2] = c.b;
   }
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uOpazitaet: { value: 0.55 } },
-    vertexShader: `attribute vec3 color; varying vec3 vFarbe; void main(){ vFarbe=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(240.0/max(12.0,-mv.z),1.4,4.2); gl_Position=projectionMatrix*mv; }`,
+    uniforms: { uOpazitaet: { value: 0.68 } },
+    vertexShader: `attribute vec3 color; varying vec3 vFarbe; void main(){ vFarbe=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(240.0/max(12.0,-mv.z),1.4,4.4); gl_Position=projectionMatrix*mv; }`,
     fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(vFarbe, exp(-d*d*4.5)*(1.0-d)*uOpazitaet); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
@@ -78,7 +78,7 @@ export function aktualisiereSternenstaub(dt) { if (_staubMesh) _staubMesh.rotati
 export function erzeugeDeepSpaceNebel(gruppe) {
   _nebelGruppe = new THREE.Group();
   _nebelGruppe.name = "DeepSpaceNebel";
-  [0x1b3a78, 0x2e1f5e, 0x164a6e].forEach((hex, idx) => {
+  [0x24468a, 0x3b246b, 0x1c5a7a].forEach((hex, idx) => {
     const geo = new THREE.BufferGeometry(), anzahl = 180, pos = new Float32Array(anzahl * 3), th0 = idx * 2.1;
     for (let i = 0; i < anzahl; i++) {
       const th = th0 + (Math.random() - 0.5) * 1.4, ph = (Math.random() - 0.5) * 0.65, r = 104 + Math.random() * 14;
@@ -87,8 +87,8 @@ export function erzeugeDeepSpaceNebel(gruppe) {
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const mat = new THREE.ShaderMaterial({
       uniforms: { uFarbe: { value: new THREE.Color(hex) } },
-      vertexShader: `void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(520.0/max(15.0,-mv.z),3.0,12.0); gl_Position=projectionMatrix*mv; }`,
-      fragmentShader: `uniform vec3 uFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(uFarbe, exp(-d*d*3.0)*(1.0-d)*0.24); }`,
+      vertexShader: `void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(680.0/max(15.0,-mv.z),4.0,18.0); gl_Position=projectionMatrix*mv; }`,
+      fragmentShader: `uniform vec3 uFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(uFarbe, exp(-d*d*2.8)*(1.0-d)*0.34); }`,
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
     });
     _nebelGruppe.add(new THREE.Points(geo, mat));
