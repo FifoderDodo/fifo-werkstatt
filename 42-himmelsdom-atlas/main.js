@@ -124,19 +124,42 @@ function stoesseMeteorStaub(x, y, z, baseVel) {
 }
 
 const _radiant = new THREE.Vector3(42, 65, 38).normalize().multiplyScalar(98);
+function spieleMeteorResonanz(pos) {
+  try {
+    const ctx = window.__audioCtx || (typeof sicherAudioCtx === 'function' ? sicherAudioCtx() : null);
+    if (!ctx || ctx.state === 'suspended') return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const panner = ctx.createPanner();
+    panner.panningModel = 'HRTF';
+    panner.positionX.setTargetAtTime(pos.x * 0.1, ctx.currentTime, 0.05);
+    panner.positionZ.setTargetAtTime(pos.z * 0.1, ctx.currentTime, 0.05);
+    osc.type = 'sine';
+    const basisFreq = 740 + Math.random() * 200;
+    osc.frequency.setValueAtTime(basisFreq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.72);
+    gain.gain.setValueAtTime(0.0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.07, ctx.currentTime + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.72);
+    osc.connect(gain).connect(panner).connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.8);
+  } catch (e) {}
+}
+
 function starteMeteor(m) {
-  const theta = (Math.random() - 0.5) * 0.95;
-  const phi = (Math.random() - 0.5) * 0.95;
-  m.pos.copy(_radiant).applyAxisAngle(new THREE.Vector3(0, 1, 0), theta);
-  const zielDir = new THREE.Vector3(-m.pos.x + (Math.random() - 0.5) * 35, -m.pos.y * 0.45 - 20, -m.pos.z + (Math.random() - 0.5) * 35).normalize();
-  const speed = 95.0 + Math.random() * 55.0;
+  const theta = (Math.random() - 0.5) * 1.2;
+  m.pos.set((Math.random() - 0.5) * 80, 70 + Math.random() * 20, (Math.random() - 0.5) * 80);
+  const zielDir = new THREE.Vector3(-m.pos.x * 0.5, -60, -m.pos.z * 0.5).normalize();
+  const speed = 120.0 + Math.random() * 60.0;
   m.vel.copy(zielDir).multiplyScalar(speed);
   m.schweif.copy(m.pos);
   m.dauer = 0;
-  m.maxDauer = 0.75 + Math.random() * 0.65;
+  m.maxDauer = 0.6 + Math.random() * 0.5;
   m.aktiv = true;
   m.linie.visible = true;
-  m.linie.material.color.setHSL(0.12 + Math.random() * 0.45, 0.9, 0.72);
+  m.linie.material.opacity = 0.9;
+  m.linie.material.color.setHSL(0.55 + Math.random() * 0.1, 0.8, 0.7);
+  spieleMeteorResonanz(m.pos);
 }
 
 function aktualisiereMeteorSchauer(dt) {
