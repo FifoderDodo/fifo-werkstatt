@@ -433,4 +433,9 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
   aktualisiereMeteorSchauer(dt);
+  if (typeof aktualisierePulsarSignale === 'function') aktualisierePulsarSignale(dt, jetzt);
+}
+
+function aktualisierePulsarSignale(dt, jetzt) {
+  // Stub für zukünftige Pulsar-Visualisierung
 }
