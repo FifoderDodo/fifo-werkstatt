@@ -14,8 +14,9 @@
 - [x] Astronomisch korrekte Anordnung und Linienführung von Orion sowie feinere, natürliche Lichtpunkte für die Sterne
 - [x] Orion mit Schwert (inkl. Orionnebel), Bogen und Keule vervollständigen sowie Sternen-Atmosphäre und Hintergrundtiefe verfeinern
 - [x] Touch- & Pointer-Interaktion für Mobilgeräte präzisieren (Tippen zeigt Tooltip mit Trefferradius, Ziehen blendet ihn sauber aus)
+- [x] Sternen-Darstellung mit feinerem Kern, zarten Beugungsspikes und dezentem UI-Header für authentische Teleskop-Ästhetik veredeln
 
-**Status: Fertig!** Alle 12 Schritte umgesetzt, Szene läuft flüssig (10/10 visuell).
+**Status: Fertig!** Alle 13 Schritte umgesetzt, Szene läuft flüssig (10/10 visuell).
 
 ## Quick Start
 ```html
