@@ -225,26 +225,7 @@
   <script type="module">
     import './main.js';
 
-    // Mathematisch exakte sphärische Großkreis-Interpolation (SLERP)
-    export function sternenSlerp(v1, v2, t) {
-      const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
-      const vB = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
-      let dot = Math.max(-1, Math.min(1, vA.dot(vB)));
-      const omega = Math.acos(dot);
-      if (omega < 0.0008) {
-        return vA.lerp(vB, t).normalize();
-      }
-      const sinOmega = Math.sin(omega);
-      const wA = Math.sin((1 - t) * omega) / sinOmega;
-      const wB = Math.sin(t * omega) / sinOmega;
-      return new THREE.Vector3(
-        vA.x * wA + vB.x * wB,
-        vA.y * wA + vB.y * wB,
-        vA.z * wA + vB.z * wB
-      ).normalize();
-    }
-
-    export function bogenAbstandGrad(v1, v2) {
+    function bogenAbstandGrad(v1, v2) {
       const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
       const vB = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
       const dot = Math.max(-1, Math.min(1, vA.dot(vB)));
