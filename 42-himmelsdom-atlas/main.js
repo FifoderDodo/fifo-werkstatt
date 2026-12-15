@@ -420,7 +420,6 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
   himmelRotation.rotation.y = himmelWinkel;
 
-  // Atmosphärischer Flow für Sternbilder & seidige Halo-Atmung
   const _haloPuls = Math.sin(jetzt * 0.58) * 0.025;
   justiereClusterHalo({ 
     weichheit: 0.66 + _haloPuls, 
