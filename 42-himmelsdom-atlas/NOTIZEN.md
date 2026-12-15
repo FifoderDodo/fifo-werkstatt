@@ -3332,3 +3332,13 @@ Das weiße Quadrat im Himmelszentrum durch Initialisierung und Ausblenden inakti
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 361 (15.12.2026 13:43)
+Vorher verstanden: In diesem Schritt werden 15 Sternbilder der südlichen Hemisphäre (wie das Kreuz des Südens) integriert und die visuelle Darstellung der Sterne geschärft, um die grobe Rasterung durch feinere Shader-Parameter zu beheben. Dabei muss beachtet werden, dass die Datei `katalogDaten.js` durch die neuen Daten nicht die 300-Zeilen-Grenze überschreitet, weshalb ein neues Modul für die Süd-Daten erstellt wir
+
+Politur-Meilenstein für nadelscharfe Sterne in PLAN.md ergänzt, Shader-Kern-Exponent in atmosphaere.js erhöht und neues Modul katalogSued.js für die Erweiterung der südlichen Hemisphäre angelegt.
+
+```
+Uncaught ReferenceError: fernDistanz is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '// Kamera-Distanz-Fallback\n    const zielDistanz = fernDistanz || 160.0;').)
+```
