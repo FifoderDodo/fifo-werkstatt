@@ -152,3 +152,12 @@ PLAN.md um Quick-Start und Modul-Übersicht ergänzt; keine Code-Änderungen nö
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 18 (15.12.2026 01:14, von Fifos KI)
+Vorher verstanden: Die Pointer-Event-Logik in index.html und die Tooltip-Begrenzung in sternbild.js sollen für Touch-Geräte verbessert werden, damit Tippen auf einen Stern den Tooltip präzise einblendet und Ziehen ihn ausblendet. Schiefgehen könnte, dass Kamera-Ziehen auf dem Canvas fälschlich als Tipp gewertet wird oder der Tooltip am schmalen Bildschirmrand abgeschnitten wird.
+
+FERTIG: Touch- und Pointer-Event-Logik in index.html um Tipp-Erkennung mit 28-px-Trefferradius auf Mobilgeräten erweitert, Tooltip-Positionierung in sternbild.js an alle Bildschirmränder geklemmt und PLAN.md entsprechend aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
