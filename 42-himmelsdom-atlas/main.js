@@ -56,6 +56,7 @@ konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 2500);
+sternMesh.frustumCulled = false;
 himmelRotation.add(sternMesh);
 erzeugeSternenstaub(himmelRotation, 360);
 erzeugeDeepSpaceNebel(himmelRotation);
@@ -434,10 +435,10 @@ los((dt) => {
   _letzteFrameZeit = jetzt;
 
   // Safety: Ensure star mesh is in scene and visible
-  if (sternMesh) {
-    if (sternMesh.parent !== himmelRotation) himmelRotation.add(sternMesh);
-    sternMesh.visible = true;
+  if (sternMesh && sternMesh.parent !== himmelRotation) {
+    himmelRotation.add(sternMesh);
   }
+  if (sternMesh) sternMesh.visible = true;
 
   aktualisiereHimmelsMechanik(cam, dtSafe, jetzt);
   
