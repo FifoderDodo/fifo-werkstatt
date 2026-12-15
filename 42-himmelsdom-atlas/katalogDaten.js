@@ -98,7 +98,12 @@ const WEITERE_STERNBILDER = [
   ["Altar", "Ara", "Ein kleiner himmlischer Altar, an dem die Götter ihren Bund vor dem Kampf schlossen."],
   ["Wolf", "Lupus", "Zwischen Skorpion und Zentaur schleicht der Wolf durch dichte Sternfelder."],
   ["Jagdhunde", "Canes Venatici", "Unter der Deichsel des Großen Wagens liegen hier zahllose ferne Galaxien verborgen."],
-  ["Luchs", "Lynx", "Nur scharfe Augen entdecken die feine Kette aus Sternen zwischen Großem Bären und Fuhrmann."]
+  ["Luchs", "Lynx", "Nur scharfe Augen entdecken die feine Kette aus Sternen zwischen Großem Bären und Fuhrmann."],
+  ["Tafelberg", "Mensa", "Benannt nach dem Tafelberg in Südafrika, liegt dieses Sternbild direkt am Himmelssüdpol."],
+  ["Chamäleon", "Chamaeleon", "Ein kleines, unauffälliges Sternbild am Südhimmel, das das farbenwechselnde Reptil darstellt."],
+  ["Fliegender Fisch", "Volans", "Diese Sterne bilden die Silhouette eines fliegenden Fisches über den südlichen Gewässern."],
+  ["Netz", "Reticulum", "Ein kleines rautenförmiges Sternbild, das ein astronomisches Messinstrument darstellt."],
+  ["Oktant", "Octans", "Beherbergt den südlichen Himmelspol, auch wenn es keinen so hellen Polarstern wie im Norden gibt."]
 ];
 
 const DYNAMISCHE_STERNBILDER = WEITERE_STERNBILDER.map(([name, latein, geschichte], i) => ({
@@ -264,7 +269,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
 
-  sternbilder.forEach(sb => {
+  sternbilder.forEach((sb, idx) => {
     // "Der himmlische Nusssammler" (Seite 15 im Sternenbuch) - Spezialbehandlung
     if (sb.name === "Der Himmlische Nusssammler") {
       sb.latein = "Nucifragus Coelestis";
