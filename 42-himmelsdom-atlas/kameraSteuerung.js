@@ -4,7 +4,7 @@ import { highlightSternbilderIn3D } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 import { Store, Events } from "./stateMachine.js";
 
-export const fernDistanz = 160.0;
+export const fernDistanz = 200.0;
 let _kamera = null;
 let _szene = null;
 let _renderer = null;
