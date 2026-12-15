@@ -392,6 +392,15 @@ if (Number.isNaN(kamera.position.x)) {
     kamera.lookAt(0, 0, 0);
 }
 
+// An Store-Fokus koppeln
+try {
+  Store.on(Events.FOKUS_WECHSEL, (sternbild) => {
+    if (sternbild && sternbild.name && typeof zeigePfadFuerSternbild !== 'undefined') {
+      zeigePfadFuerSternbild(sternbild.name);
+    }
+  });
+} catch (_) {}
+
 Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
   aktiviereSpektralFarben(payload?.aktiv !== false);
 });
@@ -423,10 +432,10 @@ los((dt) => {
   _letzteFrameZeit = jetzt;
 
   // Safety: Ensure star mesh is in scene and visible
-  if (sternMesh && sternMesh.parent !== himmelRotation) {
-    himmelRotation.add(sternMesh);
+  if (sternMesh) {
+    if (sternMesh.parent !== himmelRotation) himmelRotation.add(sternMesh);
+    sternMesh.visible = true;
   }
-  if (sternMesh) sternMesh.visible = true;
 
   aktualisiereHimmelsMechanik(cam, dtSafe, jetzt);
   
