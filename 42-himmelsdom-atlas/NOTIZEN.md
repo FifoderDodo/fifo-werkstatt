@@ -3225,3 +3225,12 @@ Neue Meilensteine in PLAN.md ergänzt; `berechneKlangPan` in `infokarte.js` inte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 350 (15.12.2026 09:10)
+Vorher verstanden: In diesem Politur-Schritt wird die Benutzeroberfläche optisch entzerrt und transparenter gestaltet, um dem 3D-Sternenhimmel mehr Raum zu geben und störende UI-Ränder abzudämpfen. Dabei muss darauf geachtet werden, dass alle Textfelder und Buttons trotz erhöhter Transparenz kontrastreich und lesbar bleiben.
+
+Katalog-Container auf 210px verschlankt, Transparenz und Blur-Effekte der HUD-Glaselemente für eine weniger dominante Rahmung optimiert sowie Hinweis- und Pfad-UI dezent angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
