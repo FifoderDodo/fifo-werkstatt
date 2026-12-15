@@ -3296,3 +3296,12 @@ Dynamische HUD-Skalierung mit Kontrast-Modus (Klasse .kontrast-plus, Tastenkürz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 357 (15.12.2026 12:23)
+Vorher verstanden: Wir integrieren mit M163 eine prozedurale, Shader-basierte Wolken-Dynamik (FBM-Turbulenzen, Multi-Octave-Drift und galaktische Farbverläufe) im Himmelsdom-Hintergrund, um den Sternenhimmel lebendig fließen zu lassen, ohne Sternbild-Linien zu überdecken. Dabei muss beachtet werden, dass die Geometrie auf BackSide gerendert wird, kein Z-Fighting entsteht und der Kontrast-Modus die Opazität adaptiv d
+
+M163 implementiert: Shader-basierte kosmische Wolken-Turbulenzen mit Mehrschicht-FBM, Zeit-Flow und adaptiver Kontrast-Dämpfung auf der Kuppel aufgespannt; PLAN.md aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
