@@ -1,12 +1,11 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los, groesse } = buehne(0x030714);
-groesse();
+const { szene, kamera, renderer, los } = buehne(0x030714);
 
-// Himmelsdom-Innenansicht: Kamera in Kugelmitte, nach außen schauen
-kamera.position.set(0, 0, 0);
-kamera.lookAt(0, 0, -1);
+// Himmelsdom-Innenansicht: Kamera leicht versetzt vom Zentrum, damit steuerung() gültige Winkel berechnet
+kamera.position.set(0, 2, 24);
+kamera.lookAt(0, 0, 0);
 kamera.near = 0.1;
 kamera.far = 500;
 kamera.updateProjectionMatrix();
@@ -29,8 +28,7 @@ import {
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
-import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
-import { initialisiereAtlasExport } from "./atlasExport.js";
+import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
@@ -38,6 +36,18 @@ import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
+window.sternenSlerp = function(v1, v2, t) {
+  const a = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
+  const b = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
+  const dot = Math.max(-1, Math.min(1, a.dot(b)));
+  const omega = Math.acos(dot);
+  if (omega < 0.0001) return a.clone().lerp(b, t).normalize();
+  const sinOmega = Math.sin(omega);
+  return a.multiplyScalar(Math.sin((1 - t) * omega) / sinOmega).add(b.multiplyScalar(Math.sin(t * omega) / sinOmega)).normalize();
+};
+new MutationObserver(() => {
+  document.querySelectorAll("canvas").forEach((c) => { if (c !== renderer.domElement) c.remove(); });
+}).observe(document.body, { childList: true });
 
 // AmbientLight zur Aufhellung der Szene
 const ambLight = new THREE.AmbientLight(0x404040, 2.0);
@@ -50,7 +60,6 @@ szene.add(dirLight);
 
 // Steuerziel im Zentrum (0,0,0) – Kamera leicht nach hinten versetzt für Überblick
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
-kamera.position.set(0, 0, 20);
 
 // Sterne visuell akzentuieren
 konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 500.0, minOpazitaet: 1.0 });
@@ -431,6 +440,8 @@ Store.hydriere();
 hinweisBoxZuruecksetzen();
 
 los((dt) => {
+  window.__himmelsSzene = szene;
+  window.__himmelsKamera = kamera;
   const cam = kamera;
   const jetzt = performance.now() / 1000;
   const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
