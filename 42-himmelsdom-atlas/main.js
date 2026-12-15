@@ -13,7 +13,7 @@ import {
   justiereClusterHalo,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
-import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
@@ -38,8 +38,8 @@ konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 const sternMesh = erzeugeSternenfeld(szene, 1800);
 sternMesh.frustumCulled = false;
 himmelRotation.add(sternMesh);
-erzeugeDeepSpaceNebel(szene);
 erzeugeSternenstaub(szene, 360);
+erzeugeDeepSpaceNebel(szene);
 erzeugeSternschnuppen(szene);
 
 let mausOffset = { x: 0, y: 0 };
@@ -372,7 +372,6 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereKameraSteuerung(dt);
   aktualisiereHimmelsKompass(cam);
   aktualisiereSektorRadar(cam, himmelWinkel);
-  aktualisiereSternenLabels(cam, dt);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmel(cam, mausOffset, dt);
   aktualisiereHimmelHighlight(dt);
