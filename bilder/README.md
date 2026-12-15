@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Park-Check bei 8 Grad
+2026-12-15
+
+![Tierdoku-Tagebuch: Park-Check bei 8 Grad](20261215-082311.svg)
+
 ### Himmelsdom: Licht und Schatten über der Stadt
 2026-12-14
 
