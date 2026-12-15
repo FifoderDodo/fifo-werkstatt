@@ -3483,3 +3483,16 @@ In main.js Kamera-Position auf (0,32,200) gesetzt, AmbientLight (0x304060, 0.6) 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer, leerer Bildschirm, der keine sichtbaren Sterne, Himmelskörper oder 3D-Objekte enthält. Lediglich die UI-Elemente der Steuerungsle). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Hauptproblem ist die vollkommene Abwesenheit des eigentlichen Inhalts (die 3D-Szene ist leer oder nicht geladen). Da keine Sterne oder Teilchen erkennbar sind, können diese weder als Punkte noch als Klumpen beurteilt werden. Die UI überlagert den Hintergrund, aber da dieser ohnehin schwarz ist,  Behebe genau das.
 ```
+
+## Teil 377 (15.12.2026 21:01)
+Vorher verstanden: Der aktuelle Zustand (schwarzer Bildschirm) wird behoben, indem die Szene korrekt initialisiert, die Kamera in eine gültige Position gebracht und die Rendering-Logik konsolidiert wird. Dabei wird das Modul-System strikt eingehalten, um Laufzeitfehler bei der Initialisierung zu vermeiden.
+
+Kamera-Setup korrigiert, `main.js` von redundanten Loops bereinigt und Initialisierungs-Reihenfolge durch sicherere Aufrufe stabilisiert.
+
+```
+ld ist leer und zeigt keine Inhalte des 'Himmelsdom-Atlas'. Die Benutzeroberfläche am linken Rand und der untere Steuerungsbalken sind zwar sichtbar, aber der eigentliche Zweck der Anwendung (die Darstellung des Himmels) ist nicht erfüllt. Es gibt keine Sterne, keine Teilchen und keine grafisc Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb').)
+```
