@@ -277,8 +277,8 @@ export function zeigeTooltip(stern, position) {
   tooltipEl.innerHTML = `${info.name}${magText}`;
   tooltipEl.style.display = "block";
 
-  const x = Math.min(window.innerWidth - tooltipEl.offsetWidth - 12, position.x + 14);
-  const y = Math.max(12, position.y - 34);
+  const x = Math.max(12, Math.min(window.innerWidth - tooltipEl.offsetWidth - 12, position.x + 14));
+  const y = Math.max(12, Math.min(window.innerHeight - tooltipEl.offsetHeight - 12, position.y - 38));
   tooltipEl.style.left = `${x}px`;
   tooltipEl.style.top = `${y}px`;
 }
