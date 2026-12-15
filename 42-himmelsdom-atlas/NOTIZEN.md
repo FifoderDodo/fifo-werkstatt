@@ -3543,3 +3543,12 @@ Vorher verstanden: Die Szene rendert komplett schwarz ohne Sterne, weil der Ster
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leerer, dunkelblauer Bildschirm ohne jegliche Stern- oder Teilchendarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Es sind keinerlei astronomische Inhalte oder Teilchen sichtbar. Das Bild ist inhaltsleer, wodurch die Kernfunktionalität der Szene fehlt. Behebe genau das.
 ```
+
+## Teil 383 (15.12.2026 23:32)
+Vorher verstanden: Der Bildschirm bleibt komplett dunkel, weil die Sterne nie erzeugt werden – `erzeugeSternenfeld` wird in index.html nicht importiert, daher schlägt der `typeof`-Check fehl und das Sternenfeld bleibt leer. Zudem muss die Kamera sicher im Zentrum (0,0,0) stehen, um die Himmelskuppel (Radius ~99) von innen zu sehen.
+
+Import für `erzeugeSternenfeld` aus `himmel.js` hinzugefügt, Aufruf im Initialisierungsblock gesichert und Kameraposition auf (0,0,0) mit Blickrichtung (0,0,-1) gesetzt, damit die Kuppel sofort sichtbar ist.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Die Benutzeroberfläche einer Webanwendung mit dem Namen ATLAS auf einem fast vollständig leeren, dunkelblauen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu komplett leer; es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Der Hintergrund wirkt flach und ungenutzt. Das Design ist sehr minimalistisch, aber in diesem Zustand ohne inhaltlichen Mehrwert oder visuelle Gestaltung. Behebe genau das.
+```
