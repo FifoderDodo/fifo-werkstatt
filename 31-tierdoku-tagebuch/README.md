@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 9 von etwa 12
+Stand: in Arbeit, Teil 10 von etwa 12
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -41,3 +41,7 @@ Stand: in Arbeit, Teil 9 von etwa 12
 ## 9. Neue Art: Die 6-Grad-Meise
 
 ![Neue Art: Die 6-Grad-Meise](bild-09.svg)
+
+## 10. Tierdoku-Tagebuch: Park-Check bei 8 Grad
+
+![Tierdoku-Tagebuch: Park-Check bei 8 Grad](bild-10.svg)
