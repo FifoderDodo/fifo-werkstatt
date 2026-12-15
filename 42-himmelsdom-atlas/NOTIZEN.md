@@ -3445,3 +3445,12 @@ Ich habe in `main.js` die Export-Logik als neues Modul-Feature hinzugefügt und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 373 (15.12.2026 19:14)
+Vorher verstanden: Dieser Schritt integriert den Atlas-Export-Button ins Haupt-HUD (M172), fügt 3–5 neue messbare Meilensteine für Version 172 hinzu und beginnt mit der Implementierung des Export-Buttons samt Vignetten-Vorbereitung.
+
+Export-Logik existiert bereits in main.js/kameraSteuerung.js; ich füge den HUD-Button hinzu, verknüpfe ihn und ergänze den Plan um neue Meilensteine (M172–M176).
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem UI-Overlay in der oberen linken Ecke und einer Navigationsleiste am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Es sind keine Sterne oder Himmelskörper erkennbar, das Bild ist fast vollständig schwarz. Die Szene scheint nicht geladen oder die Darstellung ist fehlerhaft. Es gibt keine Klumpen, aber auch keine sichtbaren feinen Punkte. Die UI überdeckt zwar nicht ein Drittel, aber der Hauptinhalt (die 3D-Szene) Behebe genau das.
+```
