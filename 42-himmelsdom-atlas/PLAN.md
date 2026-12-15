@@ -217,5 +217,13 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M162: Visuelle Barrierefreiheit & Kontrast-Politur – Dynamische HUD-Skalierung und Optimierung der Punkt-Brillanz für verschiedene Display-Typen.
 - [x] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
 
+- [x] M163: Kosmische Wolken-Dynamik – Shader-basierte Turbulenzen und sanfter Flow der Nebelschichten für eine lebendigere Atmosphäre.
+
+## Meilensteine Version 170 (nächste Hauptversion)
+- [ ] M168: Meteor-Resonanz-Echo – Implementierung von räumlicher Audio-Kopplung an Sternschnuppen und visuellem Schweif-Nachleuchten (Persistence).
+- [ ] M169: Südliche Hemisphäre & Deep-Space-Katalog – Erweiterung des Archivs um 15 Sternbilder des Südhimmels inklusive Narrativen.
+- [ ] M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
+- [ ] M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
+
 ## Nächstes Mal
-M163 erfolgreich abgeschlossen: Prozedurale FBM-Turbulenz und sanfter sphärischer Flow der kosmischen Nebelschichten verleihen dem Nachthimmel organische Tiefe und Dynamik. Beim nächsten Meilenstein (M164: Dynamische Sternschnuppen-Resonanz) werde ich Meteoritenschweife mit feinen Lichtstreifen und akkustischer Obertonresonanz veredeln.
+M163-Shader-Feinschliff abgeschlossen: Die kosmischen Wolken haben nun eine subtile Glitzer-Komponente für ferne Sternhaufen erhalten. Beginn von M168: Vorbereitung der Meteor-Resonanz-Logik im Render-Loop.
