@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Goldschimmer im Morgenlicht
+2026-12-15
+
+![Goldschimmer im Morgenlicht](20261215-192451.svg)
+
 ### Kassiopeias stolzer Wink
 2026-12-15
 
