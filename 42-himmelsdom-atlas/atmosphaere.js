@@ -280,16 +280,16 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 /**
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
-export function konfiguriereBloomUniforms({ bloomSchwelle = 0.72, leuchtStaerke = 0.45 } = {}) {
-  _funkelUniforms.uBloomSchwelle.value = bloomSchwelle;
-  _clusterUniforms.uLeuchtStaerke.value = leuchtStaerke;
+export function konfiguriereBloomUniforms(opt = {}) {
+  _funkelUniforms.uBloomSchwelle.value = opt.bloomSchwelle || 0.72;
+  _clusterUniforms.uLeuchtStaerke.value = opt.leuchtStaerke || 0.45;
 }
 
 /**
  * Konfiguriert die distanzbasierte LOD-Skalierung für Sterne (Größe, Halo und Opazität).
  */
-export function konfiguriereSternLOD({ nahDistanz = 12.0, fernDistanz = 300.0, minOpazitaet = 0.72 } = {}) {
-  _funkelUniforms.uLodNah.value = nahDistanz;
+export function konfiguriereSternLOD(opt = {}) {
+  _funkelUniforms.uLodNah.value = opt.nahDistanz || 12.0;
   _funkelUniforms.uLodFern.value = fernDistanz;
   _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
 }
@@ -312,9 +312,9 @@ export function aktiviereSpektralFarben(aktiv = true) {
  * Justiert die Cluster-Halo-Weichheit für organischere Übergänge.
  * Standardwerte auf eisige Klarheit kalibriert.
  */
-export function justiereClusterHalo({ weichheit = 0.55, kernKontrast = 1.45 } = {}) {
-  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
-  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
+export function justiereClusterHalo(opt = {}) {
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = opt.weichheit || 0.55;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = opt.kernKontrast || 1.45;
 }
 
 /**
