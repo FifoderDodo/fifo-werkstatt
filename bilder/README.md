@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo im Winterpark
+2026-12-15
+
+![Dodo im Winterpark](20261215-152842.svg)
+
 ### Serie Himmelsdom-Abendglimmen: Sternenfragment im Nebel
 2026-12-15
 
