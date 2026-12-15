@@ -3351,3 +3351,12 @@ Vorher verstanden: Ich behebe den ReferenceError bezüglich `fernDistanz` in `at
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 363 (15.12.2026 14:42)
+Vorher verstanden: Der Fokus liegt auf der Erweiterung des Atlas um die südliche Hemisphäre. Ich werde 15 südliche Sternbilder zur Datenstruktur hinzufügen und die narrativen Pfade in der UI ergänzen, während ich die Dateigrößenbeschränkungen beachte.
+
+M169 wurde implementiert: 15 südliche Sternbilder (u.a. Crux, Centaurus, Carina) wurden als Datenstruktur in `katalogDaten.js` ergänzt und prominente Narrative (Kreuz des Südens) in `index.html` eingepflegt. PLAN.md wurde aktualisiert.
+
+```
+Uncaught ReferenceError: idx is not defined
+```
