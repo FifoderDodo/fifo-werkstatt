@@ -19,7 +19,7 @@ import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js"
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
-import { initialisiereSektorHighlights } from "./himmel.js";
+import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
 kamera.position.set(0, 6, 142);
