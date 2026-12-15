@@ -650,3 +650,7 @@
 ## Version 162 – 15.12.2026
 - Meilenstein: M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
 - Mehrstimmige Spektral-Synthese in `infokarte.js` integriert und Sternen-Präsenz in `main.js` für natürlichere Lichtpunkte harmonisiert.
+
+## Version 163 – 15.12.2026
+- Meilenstein: Politur: UI-Entzerrung & HUD-Dezentsetzung – Schmalere Katalog-Seitenleiste (210px), dezentere HUD-Glasränder und reduzierte Hinweis-Box-Präsenz für maximale Nachthimmel-Immersion.
+- Katalog-Container auf 210px verschlankt, Transparenz und Blur-Effekte der HUD-Glaselemente für eine weniger dominante Rahmung optimiert sowie Hinweis- und Pfad-UI dezent angepasst.
