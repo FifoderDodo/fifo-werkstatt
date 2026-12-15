@@ -39,6 +39,9 @@
       background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(2, 6, 16, 0.62) 100%);
     }
     button { font-family: inherit; }
+    :root {
+      --hud-scale: 1;
+    }
     .hud-glas {
       background: rgba(4, 10, 24, 0.52);
       border: 1px solid rgba(130, 185, 245, 0.16);
@@ -49,6 +52,27 @@
       letter-spacing: 0.03em;
       font-weight: 400;
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-origin: top left;
+    }
+    body.kontrast-plus .hud-glas {
+      background: rgba(3, 7, 18, 0.88);
+      border: 1.5px solid rgba(180, 225, 255, 0.48);
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-weight: 500;
+    }
+    body.kontrast-plus .hud-knopf, body.kontrast-plus .nav-knopf {
+      background: rgba(16, 32, 64, 0.82);
+      color: #ffffff;
+      border: 1.5px solid rgba(180, 225, 255, 0.5);
+      font-weight: 600;
+      box-shadow: 0 0 8px rgba(100, 180, 255, 0.25);
+    }
+    body.kontrast-plus .hinweis-box {
+      background: rgba(2, 6, 16, 0.88);
+      border: 1.5px solid rgba(180, 225, 255, 0.45);
+      color: #ffffff;
+      font-weight: 600;
     }
     .hud-knopf, .nav-knopf {
       background: rgba(10, 20, 42, 0.38);
@@ -124,9 +148,9 @@
       padding: 4px 12px;
       border-radius: 16px;
       opacity: 0.82;
-      background: rgba(3, 8, 22, 0.5);
-      border: 1px solid rgba(130, 185, 245, 0.16);
-      backdrop-filter: blur(8px);
+      background: rgba(3, 8, 22, 0.32);
+      border: 1px solid rgba(130, 185, 245, 0.1);
+      backdrop-filter: blur(6px);
       text-shadow: 0 1px 3px rgba(0,0,0,0.9);
       color: rgba(220, 238, 255, 0.88);
       letter-spacing: 0.025em;
@@ -148,7 +172,10 @@
 <body>
   <div class="kosmische-vignette"></div>
   <div id="katalogContainer" class="hud-glas">
-    <div style="font-weight: 700; margin-bottom: 10px; color: #ffffff; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid rgba(170, 215, 255, 0.28); padding-bottom: 4px;">
+      <span style="font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em;">Atlas</span>
+      <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 6px; font-size: 0.6rem; border-color: rgba(140, 190, 255, 0.3);">👁 Kontrast</button>
+    </div>
     <div id="atlasStatus" style="font-size: 0.82rem; color: #b5daff; font-weight: 500; letter-spacing: 0.08em; margin-top: 4px;">Bereit</div>
   </div>
     <div id="sternenpfadHud" class="hud-glas" style="position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 10; width: min(480px, calc(100vw - 24px)); padding: 10px 16px; font-size: 0.7rem; display: none; flex-direction: column; gap: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border-color: rgba(160, 200, 255, 0.15); pointer-events: auto;">
@@ -177,7 +204,7 @@
     <button id="vrKnopf" class="hud-knopf" style="position: fixed; top: 14px; right: 14px; z-index: 900; font-size: 0.72rem; padding: 6px 14px; display: none; gap: 6px;">
       <span style="font-size: 0.85rem;">🥽</span> VR Modus
     </button>
-    <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">H</span> Ruhe</div>
+    <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
   <script type="module" src="./main.js"></script>
   <script type="module">
     import { Store, Events } from './stateMachine.js';
@@ -429,7 +456,22 @@
       if (window.__himmelsSzene) aktualisiere3DReisepunkte(window.__himmelsSzene);
     });
 
+    // M162: Barrierefreiheit & Kontrast-Schaltung
+    const kontrastKnopf = document.getElementById("kontrastKnopf");
+    function umschalteKontrast(erzwingen) {
+      const aktiv = typeof erzwingen === "boolean" ? erzwingen : !document.body.classList.contains("kontrast-plus");
+      document.body.classList.toggle("kontrast-plus", aktiv);
+      if (kontrastKnopf) {
+        kontrastKnopf.style.borderColor = aktiv ? "rgba(255, 220, 120, 0.7)" : "rgba(140, 190, 255, 0.3)";
+        kontrastKnopf.textContent = aktiv ? "👁 Kontrast: An" : "👁 Kontrast";
+      }
+      Store.set("ansicht.kontrastHoch", aktiv);
+      Store.emit("ansicht:kontrast", { aktiv });
+    }
+    if (kontrastKnopf) kontrastKnopf.addEventListener("click", () => umschalteKontrast());
+
     window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey || ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
       if (e.key === "p" || e.key === "P") {
         if (hud.style.display === "none" || !hud.style.display) {
           zeigePfadFuerSternbild("Orion");
@@ -437,6 +479,8 @@
           hud.style.display = "none";
           if (_wanderTimer) { clearInterval(_wanderTimer); _wanderTimer = null; }
         }
+      } else if (e.key === "k" || e.key === "K") {
+        umschalteKontrast();
       }
     });
 
