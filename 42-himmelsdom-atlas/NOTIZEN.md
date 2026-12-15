@@ -3463,3 +3463,14 @@ Habe die überflüssigen `export`-Modul-Funktionen in `index.html` entfernt, die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 375 (15.12.2026 20:39)
+Vorher verstanden: Ich werde die Funktion `exportiereAtlasSerie` nun in `kameraSteuerung.js` final an das Export-System anbinden und den "Serie"-Button in der UI aktivieren, damit Nutzer alle Sternbilder als Vignetten-Serie exportieren können. Dabei ist darauf zu achten, dass die asynchrone Verarbeitung die UI nicht blockiert und die Progress-Bar korrekt aktualisiert wird.
+
+Button `atlasBatchKnopf` wurde aktiviert und die Export-Logik in `index.html` mit der Funktion aus `kameraSteuerung.js` verknüpft, um die Serie-Funktion verfügbar zu machen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Panel oben links und einer Navigationsleiste unten mittig.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und zeigt keine 3D-Szene oder Sterne. Es ist dunkel, weist keine Details auf, und der beabsichtigte Inhalt des Himmelsdoms fehlt komplett. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'mausOffset = {…}; aktualisiereDisplayBrillanz(kontrastHoch = false); stoesseMete').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '').)
+```
