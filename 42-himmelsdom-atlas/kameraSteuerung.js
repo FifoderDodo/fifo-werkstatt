@@ -258,6 +258,7 @@ export function pruefeKameraKonsistenz() {
 
 export function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) return;
+  Store.set("fokus.sternbild", sternbild);
   highlightSternbilderIn3D([sternbild]);
   if (_linienProSternbild) {
     for (const [name, linien] of _linienProSternbild.entries()) {
