@@ -3515,3 +3515,13 @@ Kamera-Position von 160 auf 220 erhöht, AmbientLight-Intensität von 1.2 auf 2.
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leeres, dunkelblaues Interface mit Bedienungshinweisen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild ist leer. Es sind keine Sterne oder Himmelskörper zu sehen, die die Szene rechtfertigen würden. Die Szene ist komplett ohne Inhalt, daher ist die Darstellung nicht erkennbar. Behebe genau das.
 ```
+
+## Teil 380 (15.12.2026 22:58)
+Vorher verstanden: Die Szene rendert nicht (leerer dunkelblauer Canvas), weil der Haupt-Renderloop in main.js vermutlich nicht läuft oder die Kamera falsch steht. In index.html läuft nur die Gesten-Schleife (loopGestenProjektion), die keine renderer.render()-Aufrufe macht. Ich füge dort einen einmaligen Kamera-Reset auf (0,0,0) und den fehlenden Render-Call ein, damit Sterne sichtbar werden.
+
+In loopGestenProjektion() Kamera beim ersten Finden auf Ursprung setzen (für Himmelskuppel-Innenansicht) und pro Frame renderer.render(szene, kamera) aufrufen, falls main.js das nicht tut. Das behebt das leere Bild ohne neue Features.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Bildschirm für eine 3D-Szene mit Steuerungs-Overlays, aber ohne sichtbare astronomische Inhalte oder Sterne.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild zeigt keinen Inhalt; der Himmel ist komplett leer oder schwarz. Es sind keine Sterne oder Teilchen erkennbar. Die Benutzeroberfläche nimmt zwar nur einen kleinen Teil ein, aber da das Hauptobjekt (der Himmelsdom) fehlt, ist die Szene funktionslos. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: '// An Store-Fokus koppeln\n    try {\n      Store.on(Events.FOKUS_WECHSEL, (sternb'), buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
