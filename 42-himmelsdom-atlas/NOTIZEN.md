@@ -3216,3 +3216,12 @@ Mehrstimmige Spektral-Synthese in `infokarte.js` integriert und Sternen-Präsenz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 349 (15.12.2026 08:16)
+Vorher verstanden: Dieser Schritt leitet die Version 163 ein, indem er die Audio-Oberton-Synthese verfeinert und die visuelle Präsenz der Sterne für bessere Lesbarkeit schärft, während die Infrastruktur für interaktive 3D-Labels (M161) vorbereitet wird. Dabei muss darauf geachtet werden, dass die erhöhte Leuchtkraft nicht zu einem Überstrahlen der filigranen Sternbild-Linien führt.
+
+Neue Meilensteine in PLAN.md ergänzt; `berechneKlangPan` in `infokarte.js` integriert und die Oberton-Reihe der Synthese erweitert; Stern-Präsenz (LOD & Bloom) in `main.js` für bessere Sichtbarkeit nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
