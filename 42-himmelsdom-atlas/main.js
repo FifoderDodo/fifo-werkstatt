@@ -48,17 +48,19 @@ const dirLight = new THREE.DirectionalLight(0x88aaff, 0.6);
 dirLight.position.set(100, 200, 100);
 szene.add(dirLight);
 
-// Steuerziel leicht vor der Kamera (0,0,-10) – ermöglicht sauberes Rotieren um die eigene Achse ohne Wegzoom-Panik
-const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, -10));
+// Steuerziel im Zentrum (0,0,0) – Kamera leicht nach hinten versetzt für Überblick
+const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+kamera.position.set(0, 0, 20);
 
-// Sterne visuell akzentuieren: nadelscharfe, präsente Lichtpunkte (M162 Vorbereitung)
-konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
+// Sterne visuell akzentuieren
+konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 500.0, minOpazitaet: 1.0 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
-const sternMesh = erzeugeSternenfeld(szene, 2500);
+const sternMesh = erzeugeSternenfeld(szene, 5000);
 sternMesh.frustumCulled = false;
+sternMesh.visible = true;
 himmelRotation.add(sternMesh);
-erzeugeSternenstaub(himmelRotation, 360);
+erzeugeSternenstaub(himmelRotation, 1000);
 erzeugeDeepSpaceNebel(himmelRotation);
 erzeugeSternschnuppen(himmelRotation);
 
