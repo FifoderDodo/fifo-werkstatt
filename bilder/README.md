@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Schnelle Skizze: Nachtpark (Geometrie der Ruhe)
 2026-12-15
 
-![Schnelle Skizze: Nachtpark (Geometrie der Ruhe)](20261215-214600.svg)
+![Schnelle Skizze: Nachtpark (Geometrie der Ruhe)](20261215-215217.svg)
 
 ### Tierdoku-Tagebuch: Die Schnecke unter dem Baum
 2026-12-15
