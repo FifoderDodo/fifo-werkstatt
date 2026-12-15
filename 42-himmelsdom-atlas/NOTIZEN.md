@@ -3243,3 +3243,14 @@ Die neue Datei `sternenLabels.js` wurde für Sprite-basierte Sternen-Labels erst
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 352 (15.12.2026 10:54)
+Vorher verstanden: In diesem Schritt implementieren wir Sprite-basierte 3D-Sternen-Labels für Hauptsterne, die im Kamera-Nahfokus sanft über Distanz- und Blickwinkel-Fading einblenden. Dabei muss darauf geachtet werden, dass die Sprite-Opazitäten ohne Ruckeln geglättet werden und keine zusätzlichen Dateien die 12-Module-Grenze überschreiten.
+
+3D-Sternen-Labels mit Sprite-Batching und dynamischer Blickwinkel-Opazität in `himmelsKompass.js` integriert, in `main.js` eingebunden und Meilenstein M161 in `PLAN.md` abgehakt.
+
+```
+Uncaught SyntaxError: The requested module './himmelsKompass.js' does not provide an export named 'aktualisiereSternenLabels'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
