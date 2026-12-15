@@ -248,7 +248,7 @@ function raDecZuXYZ(raH, decDeg, r) {
   return new THREE.Vector3(r * Math.cos(decRad) * Math.cos(raRad), r * Math.sin(decRad), r * Math.cos(decRad) * Math.sin(raRad));
 }
 
-function erzeugeIAUGrenzen(szene) {
+export function erzeugeIAUGrenzen(szene) {
   _grenzenGruppe = new THREE.Group(); _grenzenGruppe.name = "IAU-Grenzen";
   const mat = new THREE.LineBasicMaterial({ color: 0x769cd6, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false });
   const ringMat = new THREE.LineBasicMaterial({ color: 0x3d5a99, transparent: true, opacity: 0.05, depthWrite: false });
