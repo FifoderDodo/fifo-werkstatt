@@ -3561,3 +3561,12 @@ Vorher verstanden: Die fehlenden Module `katalogUI.js` und `atlasExport.js` sowi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 385 (16.12.2026 00:49, von Fifos KI)
+Vorher verstanden: Dieser Schritt trägt vier neue, messbare Meilensteine für Version 172 in `PLAN.md` ein und schließt den ersten (M172) ab, indem der Einzel-Export (`erzeugeAtlasVignette`) mit korrigierter Parameter-Reihenfolge sowie der bisher ungenutzte Serien-Export (`exportiereAtlasSerie`) samt Fortschrittsbalken im HUD verbunden werden; dabei wird auch `fokus.sternbild` beim Auswählen im Store gesetzt, damit i
+
+Vier neue Meilensteine (M172–M175) in `PLAN.md` ergänzt und M172 umgesetzt: `waehleSternbild` speichert nun `fokus.sternbild` im Store, `katalogUI.js` ruft `erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true })` korrekt auf und verdrahtet `atlasBatchKnopf` mit `exportiereAtlasSerie` inklusive Fortschrittsanzeige. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
