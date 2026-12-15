@@ -417,7 +417,6 @@ los(() => {
  */
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
-  // M133: siderische Rotation (0.0000727 rad/s)
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
   himmelRotation.rotation.y = himmelWinkel;
 
