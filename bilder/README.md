@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Sternenstaub über dem Park v3
+2026-12-15
+
+![Serie Himmelsdom: Sternenstaub über dem Park v3](20261215-110125.svg)
+
 ### Serie Himmelsdom: Sternenstaub über dem Park
 2026-12-15
 
