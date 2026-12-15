@@ -3,10 +3,10 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 82.0 },
+  uKernExponent: { value: 162.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
-  uLodMinOpazitaet: { value: 0.76 },
+  uLodMinOpazitaet: { value: 0.45 },
   uSpektralModulation: { value: 1.0 },
   uSpektralAktiv: { value: 1.0 },
   uBewegungsFaktor: { value: 0.0 },
@@ -16,9 +16,9 @@ export const _funkelUniforms = {
 
 export const _clusterUniforms = {
   uZeit: { value: 0 },
-  uLeuchtStaerke: { value: 1.15 },
-  uHaloWeichheit: { value: 0.62 }, // Straffere Halo-Übergänge für klare Konturen
-  uKernKontrast: { value: 1.35 }   // Höherer Kontrast für eisige Brillanz
+  uLeuchtStaerke: { value: 1.05 },
+  uHaloWeichheit: { value: 0.58 }, // Straffere Halo-Übergänge für klare Konturen
+  uKernKontrast: { value: 1.45 }   // Höherer Kontrast für eisige Brillanz
 };
 
 let _clusterLeuchten = null;
@@ -93,8 +93,8 @@ export function aktiviereSternFunkeln(sternMesh) {
 
         float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
         float sterngroesse = basisGroesse * mix(1.0, 1.5, nahSkala) * (1.2 + 0.8 * aIntensitaet);
-        float minGroesse = 4.2;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 14.0);
+        float minGroesse = 2.8;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 7.5);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -290,8 +290,8 @@ export function konfiguriereBloomUniforms(opt = {}) {
  */
 export function konfiguriereSternLOD(opt = {}) {
   _funkelUniforms.uLodNah.value = opt.nahDistanz || 12.0;
-  _funkelUniforms.uLodFern.value = fernDistanz;
-  _funkelUniforms.uLodMinOpazitaet.value = minOpazitaet;
+  _funkelUniforms.uLodFern.value = opt.fernDistanz || 280.0;
+  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet || 0.42;
 }
 
 /**
