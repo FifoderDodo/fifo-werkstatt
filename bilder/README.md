@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom 5: Der Große Dodo-Bär in der Milchstraße
+2026-12-15
+
+![Himmelsdom 5: Der Große Dodo-Bär in der Milchstraße](20261215-234842.svg)
+
 ### Schnelle Skizze: Nachtpark (Geometrie der Ruhe)
 2026-12-15
 
