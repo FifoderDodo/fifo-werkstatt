@@ -3427,3 +3427,12 @@ Neue Funktion `exportiereHimmelsVignette` in `katalogUI.js` hinzugefügt, die mi
 ```
 Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereHoverTooltip(optionen)\n});\n\nexport function aktualisiereChipLayout(').)
 ```
+
+## Teil 371 (15.12.2026 18:49)
+Vorher verstanden: Der Patch für katalogUI.js konnte nicht angewendet werden, weil der ALT-Text nicht exakt zum Dateiinhalt passte. Ich muss die korrekte manuelle Korrektur des UI-Patches vornehmen, indem ich `aktualisiereChipLayout` und `chipMap` als Modul-Exporte verfügbar mache, wie im Datei-Index angegeben.
+
+Verschiebe `chipMap` und `aktualisiereChipLayout` auf Modulebene und exportiere sie, damit sie konsistent mit der Modul-Schnittstelle sind und der Resize-Handler korrekt angebunden bleibt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem UI-Element oben links und unten mittig.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu komplett schwarz; es sind keine Sterne oder Himmelskörper erkennbar, was den Kernzweck der Szene verfehlt. Die Szenerie ist absolut leer und bietet keine visuelle Information. Behebe genau das.
+```
