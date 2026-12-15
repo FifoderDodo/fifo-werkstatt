@@ -646,3 +646,7 @@
 ## Version 161 – 15.12.2026
 - Meilenstein: M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen – Periodische Meteorstrahlen mit Physik-Simulation und Partikelstaub.
 - M160-3 implementiert: Dynamischer Meteor-Schauer mit physikalischer Drift-Perturbation, leuchtenden Schweifstrahlen und Partikelstaub-Schweif in main.js integriert; HUD-Schriftgrößen und Sternleuchtkraft für optimale Lesbarkeit und Brillanz geschärft.
+
+## Version 162 – 15.12.2026
+- Meilenstein: M160-4: Audio-Spektral-Synthesizer II – Mehrstimmige prozedurale Oberton-Synthese gekoppelt an Spektralklassen und Sternbild-Fluss.
+- Mehrstimmige Spektral-Synthese in `infokarte.js` integriert und Sternen-Präsenz in `main.js` für natürlichere Lichtpunkte harmonisiert.
