@@ -3323,3 +3323,12 @@ In `main.js` wurde die Funktion `spieleMeteorResonanz` für prozedurales Audio h
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 360 (15.12.2026 13:16)
+Vorher verstanden: In der Mitte des Kuppelraums ballen sich 90 uninitialisierte Partikel bei (0,0,0) zu einem unschönen weißen Quadrat; wenn die Positionen initial oder bei Erlöschen nicht weit weggesetzt werden, verunstalten sie die Himmelsmitte.
+
+Das weiße Quadrat im Himmelszentrum durch Initialisierung und Ausblenden inaktiver Meteorstaub-Partikel behoben, den Partikeln einen weichen runden Shader verliehen und toten Code bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
