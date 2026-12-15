@@ -490,7 +490,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
 }
 
 // M172: Atlas-Vignetten-Export-Hilfsfunktionen
-function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {}) {
+export function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {}) {
   const { renderer, szene, kamera } = { renderer: _renderer, szene: _szene, kamera: _kamera };
   if (!renderer || !szene || !kamera) return null;
 
@@ -607,7 +607,7 @@ function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
 }
 
 // M172: Batch-Export aller Sternbilder als Promise-Sequenz
-async function exportiereAtlasSerie(sternbilder, optionen = {}) {
+export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
   const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 300 } = optionen;
   const ergebnisse = [];
   const gesamt = sternbilder.length;
@@ -624,7 +624,6 @@ async function exportiereAtlasSerie(sternbilder, optionen = {}) {
         gesamt
       });
     }
-    // UI-Update erlauben
     await new Promise(r => setTimeout(r, verzögerung));
   }
   return ergebnisse;
