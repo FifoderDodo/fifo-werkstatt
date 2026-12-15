@@ -661,23 +661,18 @@
         if (!window.__himmelsKamera) return;
       }
 
-      // Einmalig: Kamera in Kuppelmitte platzieren für Himmelskuppel-Innenansicht und Sterne erzeugen
-      if (!_kameraInitialisiert) {
-        if (!window.__himmelsSzene) {
-           const buehneModule = await import('./buehne.js');
-           if (buehneModule.buehne) buehneModule.buehne(0x030714);
-        }
-        if (window.erzeugeSternenfeld && window.__himmelsSzene) {
-            window.erzeugeSternenfeld(window.__himmelsSzene, 800);
-        }
-        if (window.__himmelsKamera) {
-            window.__himmelsKamera.position.set(0, 0, 0);
-            window.__himmelsKamera.lookAt(0, 0, -1);
-        }
-        _kameraInitialisiert = true;
+      // Initialisierung der Himmelsbühne erzwingen
+      if (!window.__himmelsSzene) {
+        import('./buehne.js').then(m => {
+            window.__himmelsSzene = m.buehne(0x030714);
+            window.__himmelsKamera = m.kamera;
+            window.__himmelsRenderer = m.renderer;
+            m.steuerung(window.__himmelsKamera, window.__himmelsRenderer);
+            if (typeof erzeugeSternenfeld === 'function') erzeugeSternenfeld(window.__himmelsSzene, 800);
+        });
       }
 
-      // Renderloop absichern: falls main.js nicht rendert, hier zeichnen
+      // Renderloop mit Sicherheitsprüfung
       if (window.__himmelsRenderer && window.__himmelsSzene && window.__himmelsKamera) {
         window.__himmelsRenderer.render(window.__himmelsSzene, window.__himmelsKamera);
       }
@@ -705,7 +700,7 @@
         _scanneTimer = 120;
       }
 
-      _gestenRaycaster.setFromCamera(_gestenMaus, window.__himmelsKamera);
+      if (window.__himmelsKamera) _gestenRaycaster.setFromCamera(_gestenMaus, window.__himmelsKamera);
       const hit = new THREE.Vector3();
       const treffer = _gestenRaycaster.ray.intersectSphere(_projektionsSchale, hit);
 
@@ -758,7 +753,15 @@
         }
       });
     }
-    loopGestenProjektion();
+    // Initialisierung erzwingen
+    import('./buehne.js').then(m => {
+        window.__himmelsSzene = m.buehne(0x030714);
+        window.__himmelsKamera = m.kamera;
+        window.__himmelsRenderer = m.renderer;
+        m.steuerung(window.__himmelsKamera, window.__himmelsRenderer);
+        if (typeof erzeugeSternenfeld === 'function') erzeugeSternenfeld(window.__himmelsSzene, 800);
+        loopGestenProjektion();
+    });
 
     // M151-4: VR/AR-Basis-Support – Optimierung der Kamera-Matrizen und WebXR-Input-Handler
     const vrKnopf = document.getElementById("vrKnopf");
