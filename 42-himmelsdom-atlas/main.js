@@ -1,7 +1,8 @@
 // main.js – Einstiegspunkt für Himmelsdom-Atlas
 import { buehne, steuerung } from "./buehne.js";
 
-const { szene, kamera, renderer, los } = buehne(0x030714);
+const { szene, kamera, renderer, los, groesse } = buehne(0x030714);
+groesse();
 
 kamera.position.set(0, 0, 160);
 kamera.lookAt(0, 0, 0);
@@ -50,9 +51,9 @@ konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 const sternMesh = erzeugeSternenfeld(himmelRotation, 2500);
 sternMesh.frustumCulled = false;
 himmelRotation.add(sternMesh);
-erzeugeSternenstaub(szene, 360);
-erzeugeDeepSpaceNebel(szene);
-erzeugeSternschnuppen(szene);
+erzeugeSternenstaub(himmelRotation, 360);
+erzeugeDeepSpaceNebel(himmelRotation);
+erzeugeSternschnuppen(himmelRotation);
 
 let mausOffset = { x: 0, y: 0 };
 window.addEventListener("pointermove", (e) => {
@@ -67,21 +68,12 @@ aktiviereSpektralFarben(true);
 function aktualisiereDisplayBrillanz(kontrastHoch = false) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   const dprFaktor = dpr > 1.5 ? 1.25 : 1.0;
-  if (kontrastHoch) {
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.22, leuchtStaerke: 2.35 * dprFaktor });
-    konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 440.0, minOpazitaet: 0.98 });
-    justiereClusterHalo({ weichheit: 0.52, kernKontrast: 1.65 });
-  } else {
-    konfiguriereBloomUniforms({ bloomSchwelle: 0.34, leuchtStaerke: 1.65 * dprFaktor });
-    konfiguriereSternLOD({ nahDistanz: 14.0, fernDistanz: 380.0, minOpazitaet: 0.88 });
-    justiereClusterHalo({ weichheit: 0.62, kernKontrast: 1.38 });
-  }
+  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.22 : 0.34, leuchtStaerke: (kontrastHoch ? 2.35 : 1.65) * dprFaktor });
+  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 12.0 : 14.0, fernDistanz: kontrastHoch ? 440.0 : 380.0, minOpazitaet: kontrastHoch ? 0.98 : 0.88 });
+  justiereClusterHalo({ weichheit: kontrastHoch ? 0.52 : 0.62, kernKontrast: kontrastHoch ? 1.65 : 1.38 });
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
-
-// Initial-Brillanz sicherstellen
-konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 2.5 });
 
 // M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
 const _meteorGruppe = new THREE.Group();
@@ -420,13 +412,13 @@ let _letzteFrameZeit = performance.now() / 1000;
 Store.hydriere();
 hinweisBoxZuruecksetzen();
 
-los(() => {
-  const cam = gibKamera() || kamera;
+los((dt) => {
+  const cam = kamera;
   const jetzt = performance.now() / 1000;
-  const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
+  const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
   _letzteFrameZeit = jetzt;
 
-  aktualisiereHimmelsMechanik(cam, dt, jetzt);
+  aktualisiereHimmelsMechanik(cam, dtSafe, jetzt);
   renderer.render(szene, cam);
 });
 
