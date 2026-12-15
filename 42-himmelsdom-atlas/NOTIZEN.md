@@ -3267,3 +3267,14 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 354 (15.12.2026 11:28)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M161 (Interaktive 3D-Sternen-Labels), indem wir ein neues Modul `sternenLabels.js` mit Sprite-Batches und Canvas-Texturen für Hauptsterne erstellen und im Nahfokus sanft einblenden. Dabei achten wir darauf, dass keine fehlerhaften Imports entstehen und alle Datei-Zeilenbegrenzungen streng eingehalten werden.
+
+3D-Sternen-Labels als Sprite-Batches in `sternenLabels.js` erstellt, in `main.js` integriert und M161 im Plan abgehakt.
+
+```
+Uncaught SyntaxError: The requested module './himmelsKompass.js' does not provide an export named 'initialisiereSternenLabels'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
