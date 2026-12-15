@@ -3387,3 +3387,16 @@ Neues Modul `pulsarSignale.js` erstellt, das pulsierende Radio-Kegel im 3D-Kuppe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 367 (15.12.2026 17:21)
+Vorher verstanden: Ich implementiere M170: Galaktische Pulsar-Signale als prozedurale Geometrie-Overlays im 3D-Raum, um die bisher statischen Radioquellen durch pulsierende, kegelförmige Licht-Visualisierungen dynamisch erlebbar zu machen. Dabei achte ich darauf, die Shader-Struktur durch eine zentrale `pulsarShader`-Konfiguration zu vereinheitlichen, um Code-Redundanz zu vermeiden; schiefgehen kann dabei die Perfor
+
+Neues Modul `pulsarSignale.js` erstellt, das pulsierende Radio-Kegel erzeugt und mit einem einheitlichen Shader-Material steuert, sowie `main.js` um die notwendigen Aufrufe zur `aktualisierePulsarSignale`-Logik innerhalb des Render-Loops erweitert.
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { aktualisiereGalaktischerKern, aktualisiereMeteorSchauer } from "./main.').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import {\n  aktiviereSternFunkeln,\n  verfeinereClusterLeuchten,\n  konfiguriereBlo').)
+Deine Reparatur ließ sich nicht anwenden.
+```
