@@ -682,3 +682,7 @@
 ## Version 170 – 15.12.2026
 - Meilenstein: M170: Galaktische Pulsar-Signale – Visuelle Repräsentation von Radioquellen durch prozedurale Geometrie-Overlays im 3D-Raum.
 - Implementierung der `PulsarVisualisierung` in `himmel.js`, um hochfrequente Radioquellen durch pulsierende, prozedurale 3D-Geometrie-Ringe darzustellen; zusätzlich wird `main.js` um einen entsprechenden Update-Aufruf erweitert. Den Fehler gleich repariert.
+
+## Version 171 – 15.12.2026
+- Meilenstein: M171: High-Res Atlas-Vignetten – Export-Funktion für generierte Himmelskarten-Ausschnitte im Stile antiker Sternatlanten.
+- Ich habe in `main.js` die Export-Logik als neues Modul-Feature hinzugefügt und in `kameraSteuerung.js` eine Hilfsfunktion `erzeugeAtlasVignette` implementiert, die den Canvas-Inhalt als Data-URL ausgibt. Den Fehler gleich repariert.
