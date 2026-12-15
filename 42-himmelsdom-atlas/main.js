@@ -390,6 +390,12 @@ window.addEventListener("keydown", (e) => {
 renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
 renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
 
+// Sicherstellen, dass die Kamera nicht direkt bei Start Nan-Werte bekommt
+if (Number.isNaN(kamera.position.x)) {
+    kamera.position.set(0, 0, 160);
+    kamera.lookAt(0, 0, 0);
+}
+
 Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
   aktiviereSpektralFarben(payload?.aktiv !== false);
 });
@@ -415,16 +421,13 @@ Store.hydriere();
 hinweisBoxZuruecksetzen();
 
 los(() => {
-  if (renderer.domElement.clientWidth !== window.innerWidth || renderer.domElement.clientHeight !== window.innerHeight) {
-    window.dispatchEvent(new Event("resize"));
-  }
   const cam = gibKamera() || kamera;
   const jetzt = performance.now() / 1000;
   const dt = Math.min(0.05, Math.max(0.001, jetzt - _letzteFrameZeit));
   _letzteFrameZeit = jetzt;
 
-  renderer.render(szene, cam);
   aktualisiereHimmelsMechanik(cam, dt, jetzt);
+  renderer.render(szene, cam);
 });
 
 /**
