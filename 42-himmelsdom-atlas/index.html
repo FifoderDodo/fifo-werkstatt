@@ -225,6 +225,7 @@
     <script type="module">
     import './main.js';
     import { exportiereAtlasSerie } from './kameraSteuerung.js';
+    import { erzeugeSternenfeld } from './himmel.js';
 
     // buehne() wird durch main.js/himmel.js-Logik via window-Hooks gesteuert.
     
@@ -755,7 +756,7 @@
     }
     // Initialisierung erzwingen
     import('./buehne.js').then(m => {
-        window.__himmelsSzene = m.buehne(0x030714);
+        window.__himmelsSzene = m.buehne(0x0a1428);
         window.__himmelsKamera = m.kamera;
         window.__himmelsRenderer = m.renderer;
         m.steuerung(window.__himmelsKamera, window.__himmelsRenderer);
