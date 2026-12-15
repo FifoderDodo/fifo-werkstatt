@@ -51,8 +51,8 @@ window.addEventListener("pointermove", (e) => {
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
 // Bloom und Halo für bessere Fernwirkung der feinen Sternpunkte nachjustiert
-konfiguriereBloomUniforms({ bloomSchwelle: 0.28, leuchtStaerke: 2.15 });
-justiereClusterHalo({ weichheit: 0.65, kernKontrast: 1.45 });
+konfiguriereBloomUniforms({ bloomSchwelle: 0.34, leuchtStaerke: 1.65 });
+justiereClusterHalo({ weichheit: 0.62, kernKontrast: 1.38 });
 
 // M160-3: Dynamischer Meteor-Schauer & Kosmische Perturbationen mit Partikelstaub
 const _meteorGruppe = new THREE.Group();
