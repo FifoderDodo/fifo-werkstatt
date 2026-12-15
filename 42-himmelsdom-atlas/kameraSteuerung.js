@@ -4,6 +4,7 @@ import { highlightSternbilderIn3D } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 import { Store, Events } from "./stateMachine.js";
 
+export const fernDistanz = 160.0;
 let _kamera = null;
 let _szene = null;
 let _renderer = null;
@@ -250,7 +251,7 @@ export function gibSteuerZiel() {
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
   if (Number.isNaN(_kamera.position.x) || Number.isNaN(_kamera.position.y) || Number.isNaN(_kamera.position.z)) {
-    _kamera.position.set(0, 32, 160);
+    _kamera.position.set(0, 32, fernDistanz);
     if (_steuerZiel) _steuerZiel.set(0, 0, 0);
   }
 }
@@ -317,7 +318,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _sternZuSternbild = sternZuSternbild;
 
   if (_kamera) {
-    _kamera.position.set(0, 32, 160);
+    _kamera.position.set(0, 32, fernDistanz);
     _kamera.lookAt(0, 0, 0);
     window.__himmelsKamera = _kamera;
   }
