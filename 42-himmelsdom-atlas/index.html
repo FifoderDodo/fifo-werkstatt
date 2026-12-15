@@ -226,6 +226,8 @@
     import './main.js';
     import { exportiereAtlasSerie } from './kameraSteuerung.js';
 
+    // buehne() wird durch main.js/himmel.js-Logik via window-Hooks gesteuert.
+    
     function bogenAbstandGrad(v1, v2) {
       const vA = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
       const vB = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
@@ -629,7 +631,7 @@
       });
     } catch (_) {}
 
-    // M141-4: Stabilisierte Gesten-gestützte Sternbild-Projektion
+      // M141-4: Stabilisierte Gesten-gestützte Sternbild-Projektion
     let _gestenMaus = new THREE.Vector2();
     let _istGreifend = false;
     const _gestenRaycaster = new THREE.Raycaster();
@@ -649,7 +651,7 @@
 
     let _letzteWolkenZeit = performance.now();
     let _kameraInitialisiert = false;
-    function loopGestenProjektion() {
+    async function loopGestenProjektion() {
       requestAnimationFrame(loopGestenProjektion);
       const szene = window.__himmelsSzene;
       if (!szene) return;
@@ -659,10 +661,19 @@
         if (!window.__himmelsKamera) return;
       }
 
-      // Einmalig: Kamera in Kuppelmitte platzieren für Himmelskuppel-Innenansicht
-      if (!_kameraInitialisiert && window.__himmelsKamera) {
-        window.__himmelsKamera.position.set(0, 0, 0);
-        window.__himmelsKamera.lookAt(0, 0, -1);
+      // Einmalig: Kamera in Kuppelmitte platzieren für Himmelskuppel-Innenansicht und Sterne erzeugen
+      if (!_kameraInitialisiert) {
+        if (!window.__himmelsSzene) {
+           const buehneModule = await import('./buehne.js');
+           if (buehneModule.buehne) buehneModule.buehne(0x030714);
+        }
+        if (window.erzeugeSternenfeld && window.__himmelsSzene) {
+            window.erzeugeSternenfeld(window.__himmelsSzene, 800);
+        }
+        if (window.__himmelsKamera) {
+            window.__himmelsKamera.position.set(0, 0, 0);
+            window.__himmelsKamera.lookAt(0, 0, -1);
+        }
         _kameraInitialisiert = true;
       }
 
