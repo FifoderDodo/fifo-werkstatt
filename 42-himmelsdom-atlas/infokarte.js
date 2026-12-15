@@ -147,9 +147,11 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
 
     // M160-4: Mehrstimmige Spektral-Synthese mit Oberton-Reihe
     const klassen = (sternbild.spektralKlassen || ['G']).slice(0, 3);
+    const stereoPan = berechneKlangPan(sternbild);
+
     klassen.forEach((kl, voiceIdx) => {
       const freq = SPEKTRAL_TONE[kl[0]] || 440;
-      const h = [1, 1.5, 2, 3, 4.2]; // Harmonische Oberton-Struktur
+      const h = [1, 1.5, 2, 3, 4.2, 5.06]; // Erweiterte harmonische Oberton-Struktur
       
       h.forEach((mult, i) => {
         const osc = ctx.createOscillator();
@@ -157,12 +159,14 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
         osc.type = i === 0 ? 'sine' : 'triangle';
         osc.frequency.setValueAtTime(freq * mult + (voiceIdx * 2), jetzt);
         
-        const vol = (0.04 / (i + 1)) / klassen.length;
+        const vol = (0.038 / (i + 1)) / klassen.length;
         g.gain.setValueAtTime(0, jetzt);
-        g.gain.linearRampToValueAtTime(vol, jetzt + 0.15 + voiceIdx * 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.8 + voiceIdx * 0.4);
+        g.gain.linearRampToValueAtTime(vol, jetzt + 0.12 + voiceIdx * 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, jetzt + 1.9 + voiceIdx * 0.4);
         
         osc.connect(g);
+        // Stereo-Verschiebung basierend auf der berechneten Pan-Position
+        panner.positionX.setValueAtTime(zentrum.x * 0.2 + (stereoPan * 5.0), jetzt);
         g.connect(panner);
         osc.start(jetzt);
         osc.stop(jetzt + 2.5);
