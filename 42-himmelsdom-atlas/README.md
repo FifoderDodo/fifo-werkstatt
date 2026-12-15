@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 381 von etwa 9999
+Stand: in Arbeit, Teil 382 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 381 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer, der momentan eine komplett leere, dunkle Fläche zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und zeigt keine Sterne oder Himmelskörper. Es sind keine Inhalte vorhanden, die bewertet werden könnten. Der Anzeigebereich ist funktionslos und leer. Behebe genau das.
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leerer, dunkelblauer Bildschirm ohne jegliche Stern- oder Teilchendarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Es sind keinerlei astronomische Inhalte oder Teilchen sichtbar. Das Bild ist inhaltsleer, wodurch die Kernfunktionalität der Szene fehlt. Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
