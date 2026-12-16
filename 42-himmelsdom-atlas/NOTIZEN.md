@@ -3938,3 +3938,12 @@ Neues Modul `export.js` mit SVG-Generierung für einzelne Sternbilder (Koordinat
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
 ```
+
+## Teil 424 (16.12.2026 22:41)
+Vorher verstanden: Ich implementiere den ersten Teil von M184 (Vektor-Export) indem ich ein neues Modul `export.js` für SVG-Generierung erstelle und die bestehende Atlas-Export-Funktionalität um Vektor-Format mit Messskalen erweitere. Dabei muss ich darauf achten, dass die Sternpositionen korrekt auf 2D projiziert werden und die mythologischen Umrisse prozedural generiert werden können.
+
+Neues Modul `export.js` mit SVG-Export für Sternbilder erstellt, Koordinatenprojektion und Messskalen (Gradnetz) implementiert, Integration in `katalogUI.js` für Export-Button vorbereitet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen UI-Element oben links und einer Legende unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Hauptbildelement (der Himmelsdom) ist nicht sichtbar, alles ist schwarz. Es gibt keinerlei Sterne oder Teilchen, die Szene ist leer. Die Bildschirminhalte fehlen komplett, es ist keine grafische Darstellung des Atlas vorhanden. Behebe genau das.
+```
