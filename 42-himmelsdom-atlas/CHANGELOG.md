@@ -726,3 +726,7 @@
 ## Version 181 – 16.12.2026
 - Meilenstein: M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
 - Audio-adaptive Nebel-Resonanz und Aura-Pulse im Funkel- und Cluster-Shader integriert; PLAN.md aktualisiert und M179 abgehakt.
+
+## Version 182 – 16.12.2026
+- Meilenstein: M181: Himmelskoordinaten-Projektion & Hemisphären-Tiefendämpfung – Koordinatengetreue Tiefenstaffelung der Himmelskuppel im Sternen-Shader zur Entzerrung der überlappenden Konstellationen im Sphärenzentrum.
+- Hemisphären-Tiefenstaffelung in die Sternen- und Cluster-Shader integriert, um Überlagerungen im Sphärenzentrum zu entzerren, und atmosphaere.js unter 300 Zeilen gestrafft. FRAGE: Welches Äquinoktium (J2000.0 oder J2025.0) soll als Standard-Epoche für die Himmelskoordinaten-Präzession herangezogen werden?
