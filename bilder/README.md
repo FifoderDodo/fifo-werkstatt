@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Zitronenflatterer im Winterlicht
 2026-12-16
 
-![Zitronenflatterer im Winterlicht](20261216-091256.svg)
+![Zitronenflatterer im Winterlicht](20261216-091752.svg)
 
 ### Spinne im Morgentau
 2026-12-16
