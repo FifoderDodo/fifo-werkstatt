@@ -3768,3 +3768,16 @@ Hemisphären-Tiefenstaffelung in die Sternen- und Cluster-Shader integriert, um 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 407 (16.12.2026 13:12)
+Vorher verstanden: Dieser Schritt schärft die Sichtbarkeit der Sterne durch Shader-Anpassungen (Politur) und ergänzt das astronomische Koordinatennetz um präzise Grad-Teilstriche sowie Winkelbezeichnungen an Äquator und Ekliptik (M182). Schiefgehen kann dabei eine visuelle Überladung des Himmels durch zu viele Labels oder eine falsche Rotation der Ekliptik-Ebene relativ zum Himmelsäquator.
+
+Die Sternpunkt-Brillanz wurde erhöht (PointSize und Bloom-Schwelle), das HUD erhielt schärfere Kontraste und das neue Modul `himmelsGitter.js` zeichnet nun Teilstriche und Winkel-Labels für eine präzise Orientierung. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { initialisiereHimmelsKompass, aktualisiereHimmelsKompass } from "./himme'), main.js (ALT-Text nicht genau einmal gefunden: 'initialisiereHimmelsKompass();\n    if (typeof initialisiereSektorRadar === "func'), main.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereHimmelsKompass(camera);\n    if (typeof aktualisiereSektorRadar === "').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
