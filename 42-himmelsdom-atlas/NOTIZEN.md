@@ -3960,3 +3960,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 426 (17.12.2026 00:27, von Fifos KI)
+Vorher verstanden: Ich erstelle ein neues Modul `export.js` für den Vektor-Export (SVG/Canvas) mit Messskalen und mythologischen Umrisszeichnungen, als ersten Schritt zu M184, ohne bestehende Module zu brechen.
+
+Neues Modul export.js angelegt mit SVG-Export-Funktionen für Sternkarten, mythologischen Umrissen und Koordinaten-Gitternetz; UI-Buttons in index.html werden später angebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
