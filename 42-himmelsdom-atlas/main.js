@@ -61,10 +61,11 @@ aktiviereSpektralFarben(true);
 // M175: Optimierung der Punkt-Brillanz für nadelscharfe Sterne & klumpfreie Sicht
 function aktualisiereDisplayBrillanz(kontrastHoch = false) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const dprFaktor = dpr > 1.5 ? 1.08 : 1.0;
-  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.38 : 0.56, leuchtStaerke: (kontrastHoch ? 1.45 : 0.88) * dprFaktor });
-  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 12.0 : 14.0, fernDistanz: kontrastHoch ? 440.0 : 380.0, minOpazitaet: kontrastHoch ? 0.95 : 0.78 });
-  justiereClusterHalo({ weichheit: kontrastHoch ? 0.45 : 0.54, kernKontrast: kontrastHoch ? 1.75 : 1.52 });
+  const dprFaktor = dpr > 1.5 ? 1.12 : 1.0;
+  // Gestärkte Sternpunkt-Leuchtkraft gegen zu subtile Darstellung vor dunklem Hintergrund
+  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.32 : 0.44, leuchtStaerke: (kontrastHoch ? 1.65 : 1.22) * dprFaktor });
+  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 10.0 : 12.0, fernDistanz: kontrastHoch ? 450.0 : 400.0, minOpazitaet: kontrastHoch ? 0.98 : 0.88 });
+  justiereClusterHalo({ weichheit: kontrastHoch ? 0.42 : 0.48, kernKontrast: kontrastHoch ? 1.85 : 1.64 });
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
@@ -435,8 +436,8 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
     const mythosBonus = fokussiertesSternbild ? 0.04 : 0.0;
     const _haloPuls = Math.sin(jetzt * 0.58) * (0.025 + mythosBonus);
     justiereClusterHalo({ 
-      weichheit: 0.66 + _haloPuls, 
-      kernKontrast: 1.32 - _haloPuls * 0.6 
+      weichheit: 0.50 + _haloPuls, 
+      kernKontrast: 1.60 - _haloPuls * 0.4 
     });
   }
 
