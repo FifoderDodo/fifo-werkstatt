@@ -296,7 +296,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
       transparent: true,
-      opacity: basisOpazitaet,
+      opacity: basisOpazitaet + 0.14,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
