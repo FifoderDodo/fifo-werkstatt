@@ -3920,3 +3920,12 @@ Neues Modul export.js erstellt mit SVG-Export-Funktionen für Sternbilder inkl. 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm der Himmelsdom-Atlas-Anwendung mit sichtbarer Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist vollständig schwarz, es sind keinerlei Sterne oder astronomische Objekte erkennbar. Die Szene ist leer bzw. nicht geladen. Die UI ist zwar vorhanden, aber der Hauptzweck der Anwendung (Visualisierung des Himmels) ist nicht erfüllt. Behebe genau das.
 ```
+
+## Teil 422 (16.12.2026 22:21)
+Vorher verstanden: Die Szene ist schwarz – der Render-Loop läuft nicht oder Sterne werden nicht gerendert. Erst muss die Grundanzeige (Sterne, Kamera, Loop) wieder sichtbar laufen, bevor M184 (SVG-Export) angegangen wird.
+
+Neues Einstiegsmodul `app.js` erstellt, das `buehne.js`, `himmel.js`, `kameraSteuerung.js` sauber initialisiert, Sternenfeld erzeugt und den Render-Loop startet. `index.html` lädt nun `app.js` statt `main.js` (alte `main.js` bleibt als Subsystem erhalten). (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine komplett schwarze Benutzeroberfläche mit einem Navigationsmenü oben links und einer Steuerungshilfe unten mittig, ohne sichtbare 3D-Sterne oder Himmelsdars). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bereich, in dem die 3D-Szene dargestellt werden sollte, ist komplett leer und schwarz. Es sind weder Sterne noch Teilchen sichtbar. Das Bild zeigt keine inhaltliche Darstellung des Atlas, weshalb die Funktion nicht gegeben ist. Behebe genau das.
+```
