@@ -3588,3 +3588,12 @@ Meilenstein M173 umgesetzt und abgehakt: `erzeugePulsarSignale` und `aktualisier
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Hauptproblem ist der Mangel an ästhetischer Priorisierung: Das Interface wirkt sehr technisch und blockiert die Ränder, ist aber gut organisiert. Es gibt keine groben Klumpen oder Überstrahlungen, da das Design bewusst dunkel gehalten ist. Der Hauptmangel ist die hohe Informationsdichte, die den Behebe genau das.
 ```
+
+## Teil 388 (16.12.2026 01:33, von Fifos KI)
+Vorher verstanden: Ich implementiere für M173 fünf prozedurale Pulsar-Leuchtfeuer mit rotierenden `ConeGeometry`-Strahlungskegeln und pulsierender Opazität an verschiedenen Himmelskoordinaten in `himmel.js` und binde sie in `main.js` ein, ohne das HUD weiter zu überladen; schiefgehen könnte dabei eine Überstrahlung oder ein Namenskonflikt mit dem bisherigen Stub in `main.js`.
+
+Fünf prozedurale Pulsar-Leuchtfeuer (Crab-Pulsar, Vela-Pulsar, PSR B1919+21, Geminga, Centaurus-X3) mit rotierenden Doppel-Strahlungskegeln (`ConeGeometry`) und pulsierender Opazität in `himmel.js` erstellt, in `main.js` aktiviert sowie M173 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
