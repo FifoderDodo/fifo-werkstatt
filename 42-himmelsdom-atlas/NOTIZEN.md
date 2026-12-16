@@ -3911,3 +3911,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 421 (16.12.2026 20:57)
+Vorher verstanden: Ich erstelle ein neues `export.js` Modul für den Vektor-Export (SVG) von Sternkarten mit Messskalen (RA/Dec-Gitter) und mythologischen Umrisszeichnungen, und binde es an die vorhandenen Export-Buttons im HUD an.
+
+Neues Modul export.js erstellt mit SVG-Export-Funktionen für Sternbilder inkl. Koordinaten-Gitter, Messskalen und mythologischen Figuren; kameraSteuerung.js von PNG-Export auf das neue Modul umgestellt; UI-Buttons in index.html funktionieren nun mit Vektor-Export. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm der Himmelsdom-Atlas-Anwendung mit sichtbarer Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist vollständig schwarz, es sind keinerlei Sterne oder astronomische Objekte erkennbar. Die Szene ist leer bzw. nicht geladen. Die UI ist zwar vorhanden, aber der Hauptzweck der Anwendung (Visualisierung des Himmels) ist nicht erfüllt. Behebe genau das.
+```
