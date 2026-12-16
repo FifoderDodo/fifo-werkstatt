@@ -3750,3 +3750,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (A
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '* Weichere Halo-Übergänge und reduzierter Kern-Kontrast für 7-Sterne-Gruppierung').)
 ```
+
+## Teil 405 (16.12.2026 12:20)
+Vorher verstanden: Ich kalibriere die Bloom- und Leuchtstärken-Uniforms so, dass sie dynamisch auf Basiskonfigurationen reagieren, statt von hartkodierten Frame-Werten überschrieben zu werden, und schärfe das Canvas-Rendering über feinstufige CSS-Filter für klare, tiefschwarze Sternpunkte. Dabei muss sichergestellt werden, dass alle bestehenden Exporte und Schnittstellen erhalten bleiben und keine ReferenceErrors en
+
+Basiswerte für Bloom- und Leuchtstärke in `atmosphaere.js` entkoppelt und per Pulsation moduliert, Canvas-Filter für Standard- und Kontrast-Modus in `index.html` geschärft und neue Meilensteine in `PLAN.md` verankert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
