@@ -3812,3 +3812,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereDisplayBrillanz(kontrastHoch = false) {\n  const dpr = Math.').)
 ```
+
+## Teil 411 (16.12.2026 14:26)
+Vorher verstanden: In diesem Politur-Schritt wird die visuelle Präsenz der Sterne durch Optimierung der Shader-Parameter und des Hintergrund-Kontrasts geschärft, während gleichzeitig redundante Aufrufe in der Render-Schleife für eine bessere Performance entfernt werden. Es könnte schiefgehen, wenn die neuen Bloom-Werte zu aggressiv sind und die filigranen Sternbilder in Lichtmatsche auflösen.
+
+Die Sternpunkt-Brillanz wurde erhöht, der Hintergrund-Gradient für mehr Tiefe abgedunkelt und eine doppelte Aktualisierungs-Logik in der main.js bereinigt. Ein neuer Politur-Meilenstein wurde im Plan dokumentiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
