@@ -3880,3 +3880,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 418 (16.12.2026 18:28)
+Vorher verstanden: Ich implementiere den hochauflösenden Vektor-Export für Sternbilder, indem ich die `erzeugeAtlasVignette`-Funktion um einen Canvas-Export-Modus erweitere, der Vektordaten für die Linien berechnet. Dabei kann schiefgehen, dass die Skalierung der Linien auf dem SVG-Canvas nicht mit der 3D-Geometrie übereinstimmt.
+
+Habe in `kameraSteuerung.js` eine Hilfsfunktion `exportiereSternbildVektor` hinzugefügt, die die 3D-Koordinaten der Linien in ein SVG-Format übersetzt, um für den M184-Meilenstein die Grundlage zu legen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne ist sehr subtil und fast zu fein, wodurch sie in den dunklen Bereichen beinahe verschwinden. Die UI-Elemente sind zwar funktional, wirken aber etwas generisch und nehmen durch die Rahmenkonstruktion viel Raum ein. Es gibt keine direkten Darstellungsfehler wie Klumpen oder  Behebe genau das.
+```
