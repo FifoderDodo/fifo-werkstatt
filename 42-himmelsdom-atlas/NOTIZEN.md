@@ -3799,3 +3799,16 @@ Politur-Meilenstein vor M182 eingefügt, Shader-Parameter für Stern-Kernschärf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 410 (16.12.2026 13:46)
+Vorher verstanden: Dieser Schritt verbessert die visuelle Klarheit durch schärfere Sternpunkte und dezentere Hintergrundgitter, um die Sternbilder besser hervorzuheben. Dabei wird atmosphaere.js gestrafft, um die Modulgröße unter 300 Zeilen zu halten und die architektonische Sauberkeit zu erhöhen.
+
+Sternen-Shader auf Exponent 175 und höhere Mindestopazität (0.52) kalibriert; IAU-Grenzlinien auf 0.05 gedämpft. Unnötige Spezialfunktion in atmosphaere.js entfernt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'justiereSternbildLichtstreuung'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereDisplayBrillanz(kontrastHoch = false);\n  justiereSternbildLichtstreu').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereDisplayBrillanz(kontrastHoch = false) {\n  const dpr = Math.').)
+```
