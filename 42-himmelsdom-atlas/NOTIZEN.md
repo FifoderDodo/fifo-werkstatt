@@ -3701,3 +3701,12 @@ Attribut `aGroesse` und räumlich erweiterte Radien in `himmel.js` integriert; G
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 400 (16.12.2026 10:59)
+Vorher verstanden: In diesem Schritt werden die HUD-Panels im CSS und HTML entzerrt, indem störende Skalierungs-Transformationen entfernt, die Randeinfassungen komprimiert und flexible Breakpoints definiert werden, damit der 3D-Himmelsdom frei sichtbar bleibt; dabei könnte ein falscher CSS-Transformations-Wert die Z-Index-Reihenfolge oder Klickbarkeit beeinträchtigen.
+
+HUD-Skalierung im CSS auf einen sauberen 1:1-Maßstab vereinheitlicht, Katalog-Container und Hinweis-Boxen schlanker an den Bildschirmrändern positioniert sowie M178 im PLAN.md als erledigt markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
