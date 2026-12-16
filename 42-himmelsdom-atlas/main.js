@@ -424,12 +424,41 @@ los((dt) => {
  * Garantiert Frametimes unter 16 ms bei 5000 Sternen durch Throttling & Entkopplung.
  */
 let _frameZaehler = 0;
+const EKLIPTIK_NEIGUNG = 23.44 * (Math.PI / 180);
+const PREZESSIONS_ZYKLUS = 25772; // Jahre
+
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereHimmel(cam, null, dt);
   _frameZaehler++;
+  
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
-  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
-  himmelRotation.rotation.y = himmelWinkel;
+  const jahr = Store.get("zeit.jahr") || 2000;
+  const speed = Store.get("zeit.speed") || 1;
+  
+  // Tägliche/Jährliche Rotation
+  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
+  
+  // M183: Spektrale Präzessions-Projektion
+  // Die Himmelsachse wandert in ~26k Jahren einmal um den Ekliptikpol
+  const prezessionsWinkel = ((jahr - 2000) / PREZESSIONS_ZYKLUS) * Math.PI * 2;
+  
+  const qPrez = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), prezessionsWinkel);
+  const qEkl = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), EKLIPTIK_NEIGUNG);
+  const qTag = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), himmelWinkel);
+  
+  // Kombination: Erst Ekliptik-Tilt, dann Tagesrotation, dann Präzession
+  const gesamtQuat = qPrez.clone().multiply(qEkl).multiply(qTag);
+  if (window.himmelRotation) window.himmelRotation.quaternion.copy(gesamtQuat);
+
+  // Spektrale Farbanpassung der Ringe basierend auf der Epoche
+  if (_frameZaehler % 60 === 0 && window.__himmelsRinge) {
+    const shift = Math.sin(prezessionsWinkel) * 0.2;
+    window.__himmelsRinge.traverse(obj => {
+      if (obj.isLine && obj.material) {
+        obj.material.color.setHSL(0.58 + shift, 0.7, 0.5);
+      }
+    });
+  }
 
   // Frame-Throttling für sekundäre Halo-Pulsation & Mythologische Story-Aura (M176)
   if (_frameZaehler % 3 === 0) {
