@@ -706,3 +706,7 @@
 ## Version 176 – 16.12.2026
 - Meilenstein: M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
 - Render-Loop in `main.js` durch gezieltes Throttling von Halo-Pulsation optimiert, Export-Funktionen in `kameraSteuerung.js` auf das Wesentliche gestrafft und Sternpunkt-LOD für nadelscharfe Sterne kalibriert.
+
+## Version 177 – 16.12.2026
+- Meilenstein: M176: Mythologische Erzählebene & Interaktiver 3D-Story-Modus – Vertiefung der Sternbild-Lore durch eine prozedural animierte 3D-Erzählebene, bei der mythologische Pfade und Stern-Aura-Effekte organisch aufleuchten.
+- Meilensteine 176–179 in PLAN.md eingetragen, M176 abgeschlossen. HUD-Transparenz und organische Aura-Pulsation für mythologische Sternpfade in main.js und index.html integriert.
