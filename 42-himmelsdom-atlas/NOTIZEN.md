@@ -3710,3 +3710,12 @@ HUD-Skalierung im CSS auf einen sauberen 1:1-Maßstab vereinheitlicht, Katalog-C
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 401 (16.12.2026 11:09)
+Vorher verstanden: In diesem Schritt optimiere ich den Stern-Shader in `atmosphaere.js` für nadelscharfe Lichtpunkte und implementiere das organische Beleuchtungsnetz (M179), indem ich die Linien-Aura und Stern-Helligkeit an die Audio-Resonanz kopple. Ein Risiko ist, dass zu hohe Exponenten-Werte die Sterne auf kleinen Displays verschwinden lassen oder die Pulsation bei schwachen Audio-Signalen unruhig wirkt.
+
+Stern-Kernschärfe in `atmosphaere.js` auf 245.0 erhöht, um „Blob“-Effekte zu eliminieren, und eine dynamische Audio-Kopplung für Linien-Auren und Nebel-Resonanz in die Render-Schleife integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
