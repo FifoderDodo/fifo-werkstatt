@@ -111,7 +111,8 @@ export function initialisiereAtlasExport(sternbilder) {
 
   if (knopf) {
     knopf.addEventListener("click", () => {
-      const aktiv = Store.get("fokus.sternbild") || (sternbilder && sternbilder[0]);
+      const fokus = Store.get("fokus.sternbild");
+      const aktiv = fokus || (sternbilder && sternbilder[0]);
       if (!aktiv) return;
       const url = erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true });
       if (url) {
