@@ -3597,3 +3597,12 @@ Fünf prozedurale Pulsar-Leuchtfeuer (Crab-Pulsar, Vela-Pulsar, PSR B1919+21, Ge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 389 (16.12.2026 01:41, von Fifos KI)
+Vorher verstanden: Für M174 soll der Sternbild-Katalog eine vollständige Tab- und Pfeiltasten-Navigation (ArrowUp/ArrowDown/Home/End/Escape) mit sichtbarem `:focus-visible`-Ring und ARIA-Statusmeldungen bekommen, wobei `stopPropagation()` verhindern muss, dass die globale `window`-Tastatursteuerung in `buehne.js` gleichzeitig die 3D-Kamera verschiebt oder ein Neuzeichnen der Liste den Fokus verliert.
+
+Sichtbare `:focus-visible`-Fokus-Ringe und ARIA-Live-Regionen (`role="region"`, `role="status"`, `aria-live="polite"`) in `index.html` ergänzt, die vollständige Pfeiltasten-/Tab-Navigation mit Fokus-Erhalt und Statusmeldungen in `katalogUI.js` implementiert sowie M174 in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch den starken Kontrast zwischen sehr hellen und sehr dunklen Punkten teilweise verrauscht und unruhig. Die UI-Elemente wirken etwas überladen und nehmen am linken Rand einen signifikanten Teil der Sicht ein. Die geometrischen Verbindungslinien der Sternbilder sin Behebe genau das.
+```
