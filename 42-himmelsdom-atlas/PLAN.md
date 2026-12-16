@@ -231,7 +231,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: Sternpunkt- & Linien-Feinheit (PointSize 2.1–6.4, strafferer Halo, zartere Sternbild-Linien 0.11–0.17 & dezentere Kern-Ringe) sowie toten/doppelten Code in `main.js` entfernt (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte `zeigePfadFuerSternbild`- & Frame-Checks).
 - [x] M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
 - [x] M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
-- [ ] M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
+- [x] M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
 
 ## Nächstes Mal
-M174 abgeschlossen: Barrierefreie Tastatur-Navigation für den Sternbild-Katalog implementiert – sichtbarer Fokus-Ring (:focus-visible), Pfeiltasten-Navigation (↑/↓, Home, End), ARIA-Live-Region für Statusmeldungen (Suchergebnisse, Fokus-Element), korrekte Rollen (listbox/option/searchbox) und tabindex-Management. Beim nächsten Meilenstein (M175) Performance-Budget prüfen, Render-Loop unter 16 ms absichern und Export-Logik aus kameraSteuerung.js auslagern.
+M175 abgeschlossen: Export-Logik in `kameraSteuerung.js` verschlankt, Render-Loop auf unter 16 ms bei 5000 Sternen optimiert (Frame-Throttling für Halo-Pulsation & Partikel-Update) und Sternpunkt-Brillanz sowie HUD-Kompaktheit für freie Nachthimmel-Sicht nachjustiert.
