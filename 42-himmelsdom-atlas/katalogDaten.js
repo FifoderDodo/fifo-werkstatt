@@ -291,7 +291,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.24 : (idx % 3 === 0 ? 0.19 : 0.14);
+    const basisOpazitaet = idx < 12 ? 0.22 : (idx % 3 === 0 ? 0.18 : 0.14);
     const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0x9bc4f2), 0.45);
     const mat = new THREE.LineBasicMaterial({
       color: linienFarbe,
