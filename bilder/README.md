@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Euphorische Frostspinne
+2026-12-16
+
+![Euphorische Frostspinne](20261216-204845.svg)
+
 ### Sternschnuppe im Dezemberwind
 2026-12-16
 
