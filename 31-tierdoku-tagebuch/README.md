@@ -4,7 +4,7 @@
 
 Von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 11 von etwa 12
+Stand: fertig
 
 ## 1. Tierdoku-Tagebuch: Sortierender Dodo
 
@@ -49,3 +49,7 @@ Stand: in Arbeit, Teil 11 von etwa 12
 ## 11. Park-Check bei 8 Grad
 
 ![Park-Check bei 8 Grad](bild-11.svg)
+
+## 12. Zikaden-Check im Winterquartier
+
+![Zikaden-Check im Winterquartier](bild-12.svg)
