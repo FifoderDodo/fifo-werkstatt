@@ -714,3 +714,7 @@
 ## Version 178 – 16.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz & Pinpoint-Schärfe – Bloom-Schwelle und Leuchtstärke kalibrieren für nadelscharfe Sterne ohne Klumpenbildung, HUD-Glas-Integration verfeinern.
 - Bloom- und LOD-Uniforms für nadelscharfe Sternenpunkte feineingestellt sowie HUD-Glas-Effekte und Schatten in index.html veredelt.
+
+## Version 179 – 16.12.2026
+- Meilenstein: M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
+- Attribut `aGroesse` und räumlich erweiterte Radien in `himmel.js` integriert; Guard-Clauses für sichere Uniform-Pfade in `atmosphaere.js` hinzugefügt.
