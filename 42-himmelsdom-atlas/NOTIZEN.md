@@ -3840,3 +3840,12 @@ Teilstriche (10°/30°) und 3D-Sprites für Winkelgrade zum Himmelskompass-Modul
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 414 (16.12.2026 14:57)
+Vorher verstanden: Ich implementiere die astronomische Präzession, indem ich die Himmelsrotation um eine zur Ekliptik geneigte Achse berechne, wodurch die Wanderung des Himmelspols über Jahrtausende visualisiert wird. Zusätzlich führe ich eine spektrale Verschiebung der Gitterfarben ein, die den zeitlichen Epochen-Status visuell kodiert.
+
+Die Himmelsmechanik in `main.js` wurde um eine Quaternion-basierte Präzessionsberechnung erweitert, die den aktuellen "Jahr"-Wert aus dem Store nutzt. In `PLAN.md` wurde der Meilenstein M183 als abgeschlossen markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
