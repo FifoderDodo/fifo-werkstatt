@@ -198,3 +198,69 @@ export function erzeugeIAUGrenzen(szene) {
   szene.add(gruppe);
   return gruppe;
 }
+
+let _pulsarGruppe = null, _pulsare = [];
+
+export function erzeugePulsarLeuchtfeuer(gruppe) {
+  if (_pulsarGruppe) return _pulsarGruppe;
+  _pulsarGruppe = new THREE.Group();
+  _pulsarGruppe.name = "GalaktischePulsare";
+  const koordinaten = [
+    { name: "Crab-Pulsar", pos: [-32, 24, -80], farbe: 0x7ad8ff, tempo: 2.4, freq: 3.8, neigung: 0.55 },
+    { name: "Vela-Pulsar", pos: [40, -18, -78], farbe: 0x9b8cff, tempo: 1.9, freq: 2.9, neigung: 0.72 },
+    { name: "PSR B1919+21", pos: [22, 46, -74], farbe: 0x66e0d0, tempo: 1.5, freq: 2.2, neigung: 0.48 },
+    { name: "Geminga", pos: [-56, -14, 64], farbe: 0x8ce6ff, tempo: 2.1, freq: 3.1, neigung: 0.64 },
+    { name: "Centaurus-X3", pos: [62, 22, 56], farbe: 0xa8c8ff, tempo: 1.7, freq: 2.5, neigung: 0.58 }
+  ];
+  const kernGeo = new THREE.SphereGeometry(0.32, 12, 12);
+  const kegelGeo = new THREE.ConeGeometry(0.85, 7.2, 16, 1, true);
+
+  koordinaten.forEach((k, idx) => {
+    const knoten = new THREE.Group();
+    knoten.name = k.name;
+    knoten.position.set(k.pos[0], k.pos[1], k.pos[2]).normalize().multiplyScalar(89);
+
+    const kernMat = new THREE.MeshBasicMaterial({
+      color: k.farbe, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const kern = new THREE.Mesh(kernGeo, kernMat);
+    knoten.add(kern);
+
+    const strahlGruppe = new THREE.Group();
+    strahlGruppe.rotation.z = k.neigung;
+    const kegelMat = new THREE.MeshBasicMaterial({
+      color: k.farbe, transparent: true, opacity: 0.14,
+      side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+
+    const kegelNord = new THREE.Mesh(kegelGeo, kegelMat);
+    kegelNord.rotation.x = Math.PI;
+    kegelNord.position.y = 3.6;
+    const kegelSued = new THREE.Mesh(kegelGeo, kegelMat);
+    kegelSued.position.y = -3.6;
+
+    strahlGruppe.add(kegelNord, kegelSued);
+    knoten.add(strahlGruppe);
+    _pulsarGruppe.add(knoten);
+    _pulsare.push({
+      knoten, kern, kernMat, strahlGruppe, kegelMat,
+      tempo: k.tempo, freq: k.freq, phase: idx * 1.37
+    });
+  });
+
+  gruppe.add(_pulsarGruppe);
+  return _pulsarGruppe;
+}
+
+export function aktualisierePulsarSignale(dt, jetzt) {
+  const t = typeof jetzt === "number" ? jetzt : performance.now() * 0.001;
+  for (const p of _pulsare) {
+    p.strahlGruppe.rotation.y += dt * p.tempo;
+    p.knoten.rotation.z += dt * 0.15;
+    const puls = Math.pow(0.5 + 0.5 * Math.sin(t * p.freq + p.phase), 2.0);
+    p.kegelMat.opacity = 0.04 + puls * 0.16;
+    p.kernMat.opacity = 0.55 + puls * 0.4;
+    p.kern.scale.setScalar(0.85 + puls * 0.35);
+  }
+}
