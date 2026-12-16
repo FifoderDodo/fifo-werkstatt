@@ -26,6 +26,8 @@ let _clusterLeuchten = null;
 let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
 let _geglaetteteBewegung = 0.0;
+let _basisBloomSchwelle = 0.42;
+let _basisLeuchtStaerke = 1.0;
 
 /**
  * Rüstet das vorhandene Sternen-Points-Mesh mit einem individuellen Funkel-Radial-Shader aus.
@@ -128,25 +130,21 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, mix(0.28, 0.20, vBewegungsStabil), d);
+        float randWeich = smoothstep(1.0, 0.15, d);
         float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
         float kernExp = uKernExponent * taaDaempfung;
         float kern = exp(-d * d * kernExp);
-        float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
-        float halo = exp(-d * d * 9.5) * (0.14 + 0.10 * hellFaktor);
+        float hellFaktor = smoothstep(0.5, 1.2, vIntensitaet);
+        float halo = exp(-d * d * 5.0) * (0.15 + 0.10 * hellFaktor);
 
-        // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
         vec3 spektralFarbe = mix(vFarbe, spektralBerechnet, uSpektralAktiv);
         spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
 
-        // Subtile Farbtrennung bei hellen Sternen: weißer Kern, spektral betonte Korona
-        float kernMix = kern * (0.60 + 0.25 * hellFaktor);
-        vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
-        vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 4.4 + halo * 0.95) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-        float alpha = clamp(staerke, 0.0, 1.0);
-        gl_FragColor = vec4(leuchten, alpha);
+        float kernMix = smoothstep(0.0, 0.8, kern);
+        vec3 leuchten = mix(spektralFarbe, vec3(1.0), kernMix * 0.4);
+        float staerke = (kern * 2.5 + halo * 0.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
       }
     `,
     transparent: true,
@@ -284,8 +282,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
  * Konfiguriert die vorbereiteten Bloom-Uniforms für Sterne und Cluster-Leuchten.
  */
 export function konfiguriereBloomUniforms(opt = {}) {
-  if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = opt.bloomSchwelle ?? 0.72;
-  if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = opt.leuchtStaerke ?? 0.45;
+  if (opt.bloomSchwelle !== undefined) _basisBloomSchwelle = opt.bloomSchwelle;
+  if (opt.leuchtStaerke !== undefined) _basisLeuchtStaerke = opt.leuchtStaerke;
+  if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
+  if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
 }
 
 /**
