@@ -702,3 +702,7 @@
 ## Version 175 – 16.12.2026
 - Meilenstein: M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
 - Ich füge CSS für :focus-visible hinzu, erweitere katalogUI.js um Tastatur-Navigation und ARIA-Live-Region, und ergänze index.html um die Live-Region. Den Fehler gleich repariert.
+
+## Version 176 – 16.12.2026
+- Meilenstein: M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
+- Render-Loop in `main.js` durch gezieltes Throttling von Halo-Pulsation optimiert, Export-Funktionen in `kameraSteuerung.js` auf das Wesentliche gestrafft und Sternpunkt-LOD für nadelscharfe Sterne kalibriert.
