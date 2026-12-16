@@ -3929,3 +3929,12 @@ Neues Einstiegsmodul `app.js` erstellt, das `buehne.js`, `himmel.js`, `kameraSte
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine komplett schwarze Benutzeroberfläche mit einem Navigationsmenü oben links und einer Steuerungshilfe unten mittig, ohne sichtbare 3D-Sterne oder Himmelsdars). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bereich, in dem die 3D-Szene dargestellt werden sollte, ist komplett leer und schwarz. Es sind weder Sterne noch Teilchen sichtbar. Das Bild zeigt keine inhaltliche Darstellung des Atlas, weshalb die Funktion nicht gegeben ist. Behebe genau das.
 ```
+
+## Teil 423 (16.12.2026 22:28)
+Vorher verstanden: Ich erstelle ein neues Modul `export.js` für Vektor-Export (SVG) von Sternkarten mit Koordinatengitter und mythologischen Umrissen, als ersten kleinen Schritt Richtung M184, ohne die laufende 3D-Szene zu berühren.
+
+Neues Modul `export.js` mit SVG-Generierung für einzelne Sternbilder (Koordinaten, Messskalen, mythische Figur) angelegt; in `main.js` importiert und über Konsole testbar (`window.exportSternkarteSVG('Orion')`), damit die Render-Schleife ungestört bleibt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
+```
