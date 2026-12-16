@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kosmische Dodo-Evolution im Park
+2026-12-16
+
+![Kosmische Dodo-Evolution im Park](20261216-150527.svg)
+
 ### Käferkurs
 2026-12-16
 
