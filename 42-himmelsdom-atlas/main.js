@@ -36,33 +36,14 @@ import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
 
 window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
-window.sternenSlerp = function(v1, v2, t) {
-  const a = new THREE.Vector3(v1.x, v1.y, v1.z).normalize();
-  const b = new THREE.Vector3(v2.x, v2.y, v2.z).normalize();
-  const dot = Math.max(-1, Math.min(1, a.dot(b)));
-  const omega = Math.acos(dot);
-  if (omega < 0.0001) return a.clone().lerp(b, t).normalize();
-  const sinOmega = Math.sin(omega);
-  return a.multiplyScalar(Math.sin((1 - t) * omega) / sinOmega).add(b.multiplyScalar(Math.sin(t * omega) / sinOmega)).normalize();
-};
 new MutationObserver(() => {
   document.querySelectorAll("canvas").forEach((c) => { if (c !== renderer.domElement) c.remove(); });
 }).observe(document.body, { childList: true });
-
-// AmbientLight zur Aufhellung der Szene
-const ambLight = new THREE.AmbientLight(0x404040, 2.0);
-szene.add(ambLight);
-
-// DirectionalLight für kräftigere Farben auf Nebel/Partikeln
-const dirLight = new THREE.DirectionalLight(0x88aaff, 0.6);
-dirLight.position.set(100, 200, 100);
-szene.add(dirLight);
 
 // Steuerziel im Zentrum (0,0,0) – Kamera leicht nach hinten versetzt für Überblick
 const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
 // Sterne visuell akzentuieren
-konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 500.0, minOpazitaet: 1.0 });
 konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
 const sternMesh = erzeugeSternenfeld(szene, 5000);
@@ -72,12 +53,6 @@ himmelRotation.add(sternMesh);
 erzeugeSternenstaub(himmelRotation, 1000);
 erzeugeDeepSpaceNebel(himmelRotation);
 erzeugeSternschnuppen(himmelRotation);
-
-let mausOffset = { x: 0, y: 0 };
-window.addEventListener("pointermove", (e) => {
-  mausOffset.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mausOffset.y = -(e.clientY / window.innerHeight) * 2 + 1;
-});
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
@@ -268,7 +243,7 @@ const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
     const th = (s / 64) * Math.PI * 2;
     pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
   }
-  const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.14 - i * 0.02, blending: THREE.AdditiveBlending, depthWrite: false });
+  const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.10 - i * 0.018, blending: THREE.AdditiveBlending, depthWrite: false });
   const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
   ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
   _resonanzRinge.push(ring);
@@ -366,7 +341,7 @@ initialisiereHoverTooltip({
 });
 
 // M172: Atlas-Export-Buttons initialisieren
-initialisiereAtlasExport(STERNBILDER, renderer, szene, kamera, _sternZuSternbild);
+initialisiereAtlasExport(STERNBILDER);
 
 // Hinweis-Box
 let _hinweisTimer = null;
@@ -406,15 +381,6 @@ if (Number.isNaN(kamera.position.x)) {
     kamera.lookAt(0, 0, -1);
 }
 
-// An Store-Fokus koppeln
-try {
-  Store.on(Events.FOKUS_WECHSEL, (sternbild) => {
-    if (sternbild && sternbild.name && typeof zeigePfadFuerSternbild !== 'undefined') {
-      zeigePfadFuerSternbild(sternbild.name);
-    }
-  });
-} catch (_) {}
-
 Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
   aktiviereSpektralFarben(payload?.aktiv !== false);
 });
@@ -440,24 +406,13 @@ Store.hydriere();
 hinweisBoxZuruecksetzen();
 
 los((dt) => {
-  window.__himmelsSzene = szene;
-  window.__himmelsKamera = kamera;
-  const cam = kamera;
   const jetzt = performance.now() / 1000;
   const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
   _letzteFrameZeit = jetzt;
 
-  // Safety: Ensure star mesh is in scene and visible
-  if (sternMesh && sternMesh.parent !== himmelRotation) {
-    himmelRotation.add(sternMesh);
-  }
-  if (sternMesh) sternMesh.visible = true;
-
-  aktualisiereHimmelsMechanik(cam, dtSafe, jetzt);
-  
-  // Explicit clear color to avoid black frame
+  aktualisiereHimmelsMechanik(kamera, dtSafe, jetzt);
   renderer.setClearColor(0x030714, 1);
-  renderer.render(szene, cam);
+  renderer.render(szene, kamera);
 });
 
 /**
@@ -480,7 +435,7 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereSektorRadar(cam, himmelWinkel);
   aktualisiereSternenLabels(cam);
   aktualisiereAtmosphaere(cam, dt);
-  aktualisiereHimmel(cam, mausOffset, dt);
+  aktualisiereHimmel(cam, null, dt);
   aktualisiereHimmelHighlight(dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
