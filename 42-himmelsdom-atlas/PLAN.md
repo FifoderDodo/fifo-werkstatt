@@ -238,7 +238,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: Sternpunkt-Brillanz & Pinpoint-Schärfe – Bloom-Schwelle und Leuchtstärke kalibrieren für nadelscharfe Sterne ohne Klumpenbildung, HUD-Glas-Integration verfeinern.
 - [x] M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
 - [x] M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
-- [ ] M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
+- [x] M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
 
 ## Nächstes Mal
-M178 abgeschlossen: HUD-Panels responsive entzerrt, Skalierungs-Transformationen bereinigt und Randeinfassungen optimiert für maximalen, unversperrten Blick auf den 3D-Himmelsdom. Beim nächsten Meilenstein (M179) dynamisches Beleuchtungsnetz und adaptive Audio-Resonanz verfeinern.
+M179 abgeschlossen: Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen an den Audio-Resonanzwert gekoppelt. Beim nächsten Meilenstein die visuellen Kontraste der Sternbilder und UI-Komponenten weiter harmonisieren.
