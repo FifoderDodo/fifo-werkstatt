@@ -92,22 +92,57 @@ function _erzeugeKreisPunkte(radius, segmente = 128) {
   return pts;
 }
 
+function _erzeugeTeilstriche(radius, anzahl, laenge, farbe, opazitaet) {
+  const pts = [];
+  for (let i = 0; i < anzahl; i++) {
+    const w = (i / anzahl) * Math.PI * 2;
+    const c = Math.cos(w), s = Math.sin(w);
+    pts.push(
+      new THREE.Vector3(c * radius, -laenge * 0.5, s * radius),
+      new THREE.Vector3(c * radius, laenge * 0.5, s * radius)
+    );
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: opazitaet, depthWrite: false }));
+}
+
+function _erzeugeGradLabelSprite(grad, radius, farbe) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 32;
+  const x = c.getContext("2d"); x.font = "bold 22px monospace"; x.fillStyle = farbe;
+  x.textAlign = "center"; x.fillText(grad + "°", 32, 24);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, depthTest: false }));
+  const w = (grad * Math.PI) / 180;
+  s.position.set(Math.cos(w) * radius, 0, Math.sin(w) * radius);
+  s.scale.set(1.8, 0.9, 1);
+  return s;
+}
+
 export function erzeugeHimmelsRinge(szene) {
   if (!szene) return null;
-  _ringeGruppe = new THREE.Group();
-  _ringeGruppe.name = "HimmelsRinge";
-  _ringeGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(57.0)), new THREE.LineBasicMaterial({ color: 0x5a8ccc, transparent: true, opacity: 0.08, depthWrite: false })));
+  _ringeGruppe = new THREE.Group(); _ringeGruppe.name = "HimmelsRinge";
 
+  // Himmelsäquator
+  const rA = 57.0;
+  _ringeGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(rA)), new THREE.LineBasicMaterial({ color: 0x5a8ccc, transparent: true, opacity: 0.12, depthWrite: false })));
+  _ringeGruppe.add(_erzeugeTeilstriche(rA, 36, 0.9, 0x5a8ccc, 0.18)); // 10° Intervalle
+  _ringeGruppe.add(_erzeugeTeilstriche(rA, 12, 1.6, 0x5a8ccc, 0.35)); // 30° Hauptmarken
+  for (let g = 0; g < 360; g += 30) _ringeGruppe.add(_erzeugeGradLabelSprite(g, rA + 2.2, "#8bbaff"));
+
+  // Ekliptik
   const ekliptikGruppe = new THREE.Group();
   ekliptikGruppe.rotation.z = THREE.MathUtils.degToRad(23.44);
-  ekliptikGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(57.5)), new THREE.LineBasicMaterial({ color: 0xc4964a, transparent: true, opacity: 0.08, depthWrite: false })));
+  const rE = 57.5;
+  ekliptikGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(rE)), new THREE.LineBasicMaterial({ color: 0xc4964a, transparent: true, opacity: 0.12, depthWrite: false })));
+  ekliptikGruppe.add(_erzeugeTeilstriche(rE, 36, 0.9, 0xc4964a, 0.18));
+  ekliptikGruppe.add(_erzeugeTeilstriche(rE, 12, 1.6, 0xc4964a, 0.35));
+  for (let g = 0; g < 360; g += 30) ekliptikGruppe.add(_erzeugeGradLabelSprite(g, rE + 2.2, "#ffcc66"));
   _ringeGruppe.add(ekliptikGruppe);
 
-  _meridianGruppe = new THREE.Group();
-  _meridianGruppe.name = "HimmelsMeridian";
+  _meridianGruppe = new THREE.Group(); _meridianGruppe.name = "HimmelsMeridian";
   for (let i = 1; i < 6; i++) {
     const r = 58.0 * Math.sin((i * Math.PI) / 6), h = 58.0 * Math.cos((i * Math.PI) / 6);
-    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(r)), new THREE.LineBasicMaterial({ color: 0x3d5a8a, transparent: true, opacity: 0.05, depthWrite: false }));
+    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(_erzeugeKreisPunkte(r)), new THREE.LineBasicMaterial({ color: 0x3d5a8a, transparent: true, opacity: 0.06, depthWrite: false }));
     ring.position.y = h;
     _meridianGruppe.add(ring);
   }
