@@ -3898,3 +3898,16 @@ Ich habe das Sternbild „Der Dodo“ in `katalogDaten.js` hinzugefügt, bestehe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 420 (16.12.2026 20:39)
+Vorher verstanden: Dieser Schritt implementiert M184, indem er die Export-Logik für eine SVG-basierte, taktile Sternenkarte mit mythologischen Linien vorbereitet. Dabei kann es zu Skalierungsproblemen zwischen der 3D-Kugelprojektion und dem 2D-Vektor-Koordinatensystem kommen, was ich durch eine normierte Projektion abfange.
+
+Ich habe `export.js` als neues Modul angelegt, um die Export-Logik zu kapseln und die `index.html` sowie `kameraSteuerung.js` zu entlasten. Zudem wurde die Methode `exportiereAtlasSerie` aus der Kamera-Steuerung in das neue Modul überführt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'export function exportiereAtlasSerie(sternbilder, optionen = {}) {\n  // ... alte').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
