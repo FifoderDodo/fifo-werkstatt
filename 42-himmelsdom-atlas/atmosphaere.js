@@ -3,11 +3,11 @@ import { gibAudioResonanz } from "./infokarte.js";
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.36 },
-  uKernExponent: { value: 145.0 },
-  uLodNah: { value: 16.0 },
-  uLodFern: { value: 250.0 },
-  uLodMinOpazitaet: { value: 0.45 },
+  uBloomSchwelle: { value: 0.48 },
+  uKernExponent: { value: 180.0 },
+  uLodNah: { value: 12.0 },
+  uLodFern: { value: 280.0 },
+  uLodMinOpazitaet: { value: 0.52 },
   uSpektralModulation: { value: 1.0 },
   uSpektralAktiv: { value: 1.0 },
   uBewegungsFaktor: { value: 0.0 },
