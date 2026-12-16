@@ -3728,3 +3728,12 @@ Audio-adaptive Nebel-Resonanz und Aura-Pulse im Funkel- und Cluster-Shader integ
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 403 (16.12.2026 12:02)
+Vorher verstanden: Wir schlagen neue Meilensteine für Hauptversion 190 auf und implementieren M180: Audio-adaptive Nebel-Resonanz mit Web-Audio-Synthesizer, der die Aura-Pulse der Sterne klanglich erfahrbar macht und optisch rückkoppelt. Dabei darf die AudioNode-Kette bei stummem Audio keinen Fehler werfen und das 12-Dateien-Limit muss eingehalten werden.
+
+Meilensteine für Version 190 in PLAN.md ergänzt und M180 implementiert: Audio-adaptive Nebel-Resonanz mit harmonischer Web-Audio-Filterung und synchroner Aura-Pulsation verknüpft. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die grobe, pixelige Textur eher wie helle Klumpen als wie feine Lichtpunkte. Die Interface-Elemente sind sehr großflächig und drücken das eigentliche Hauptobjekt stark in den Hintergrund. Die Farbwahl ist zwar stimmig, wirkt jedoch etwas eintönig. Die UI-Elemen Behebe genau das.
+```
