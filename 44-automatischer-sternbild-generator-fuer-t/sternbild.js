@@ -36,30 +36,28 @@ function holeSternTextur() {
   const ctx = canvas.getContext("2d");
   const m = groesse / 2;
 
-  // Exponentiell abfallender Glanz für punktförmige Sterne statt großer Scheiben
-  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.9);
+  // Scharfer, punktförmiger Kern mit sehr feinem Glanz-Abfall
+  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.8);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.025, "rgba(245, 250, 255, 0.85)");
-  grad.addColorStop(0.075, "rgba(195, 224, 255, 0.28)");
-  grad.addColorStop(0.2, "rgba(140, 185, 255, 0.055)");
-  grad.addColorStop(0.48, "rgba(100, 150, 255, 0.01)");
+  grad.addColorStop(0.05, "rgba(200, 230, 255, 0.6)");
+  grad.addColorStop(0.2, "rgba(100, 150, 255, 0.1)");
   grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, groesse, groesse);
 
-  // Zarte, nadelspitze 4-fach Beugungsspikes
+  // Extrem feine Beugungsspikes
   for (const winkel of [0, Math.PI / 2]) {
     ctx.save();
     ctx.translate(m, m);
     ctx.rotate(winkel);
-    const spike = ctx.createLinearGradient(-m * 0.88, 0, m * 0.88, 0);
+    const spike = ctx.createLinearGradient(-m * 0.9, 0, m * 0.9, 0);
     spike.addColorStop(0.0, "rgba(255,255,255,0)");
-    spike.addColorStop(0.42, "rgba(205,232,255,0.14)");
-    spike.addColorStop(0.5, "rgba(255,255,255,0.75)");
-    spike.addColorStop(0.58, "rgba(205,232,255,0.14)");
+    spike.addColorStop(0.48, "rgba(200,230,255,0.3)");
+    spike.addColorStop(0.5, "rgba(255,255,255,0.8)");
+    spike.addColorStop(0.52, "rgba(200,230,255,0.3)");
     spike.addColorStop(1.0, "rgba(255,255,255,0)");
     ctx.fillStyle = spike;
-    ctx.fillRect(-m * 0.88, -0.45, m * 1.76, 0.9);
+    ctx.fillRect(-m * 0.9, -0.3, m * 1.8, 0.6);
     ctx.restore();
   }
 
@@ -177,6 +175,7 @@ export function verbindeSterne(group, daten) {
     opacity: 0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
+    linewidth: 1,
   });
   linienMat.userData.zielOpacity = 0.45;
 
