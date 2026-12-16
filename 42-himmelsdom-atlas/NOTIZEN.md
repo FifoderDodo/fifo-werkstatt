@@ -3867,3 +3867,16 @@ Habe in `infokarte.js` eine neue Struktur für die narrativen 3D-Skizzen impleme
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 417 (16.12.2026 16:13)
+Vorher verstanden: Der Fokus liegt auf der Implementierung des taktilen Vektor-Exports (M184), wobei die Export-Logik aus der überlangen `kameraSteuerung.js` in ein neues Modul `exportSystem.js` ausgelagert wird, um die 300-Zeilen-Regel einzuhalten. Dabei wird eine hochauflösende Vektor-Projektion mit Gradnetz und Messskalen erstellt, die eine präzise taktile Erfassbarkeit der Sternbilder ermöglicht.
+
+Neues Modul `exportSystem.js` für den Hochauflösungs-Export erstellt und Messskalen-Logik (Vektor-Gitter) implementiert; Export-Funktionen aus `kameraSteuerung.js` entfernt, um die Modularität zu erhöhen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    // ... restlicher Code ...\n  }\n\n  '), katalogUI.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\nimport { waehleSternbild, exp').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
