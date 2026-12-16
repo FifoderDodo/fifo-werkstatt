@@ -3737,3 +3737,16 @@ Meilensteine für Version 190 in PLAN.md ergänzt und M180 implementiert: Audio-
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die grobe, pixelige Textur eher wie helle Klumpen als wie feine Lichtpunkte. Die Interface-Elemente sind sehr großflächig und drücken das eigentliche Hauptobjekt stark in den Hintergrund. Die Farbwahl ist zwar stimmig, wirkt jedoch etwas eintönig. Die UI-Elemen Behebe genau das.
 ```
+
+## Teil 404 (16.12.2026 12:14)
+Vorher verstanden: Das Audio-Resonanz-Modul wird von der direkten Funktionsabhängigkeit entkoppelt und die Sternen-Visuals werden auf die stabilen Parameter (nadelscharfe Kerne, moderater Bloom) zurückgesetzt, um die Bildqualität zu sichern. Neue Meilensteine für die Version 200 werden definiert, um das Archiv um Deep-Space-Objekte und mobile Optimierungen zu erweitern.
+
+Audio-Resonanz in der Galaxien-Logik entkoppelt, Stern-Parameter auf Exponent 48 und PointSize 2.2-6.4 zurückgesetzt und PLAN.md um die nächste Hauptversion erweitert. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: justiereSternbildLichtstreuung is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereAtmosphaere(kamera = null, dt = 0.016)').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '/**\n * Feinjustiert die Lichtstreuung für ein spezifisches Sternbild (z. B. „Der').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '* Weichere Halo-Übergänge und reduzierter Kern-Kontrast für 7-Sterne-Gruppierung').)
+```
