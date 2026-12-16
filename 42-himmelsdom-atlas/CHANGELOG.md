@@ -698,3 +698,7 @@
 ## Version 174 – 16.12.2026
 - Meilenstein: M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
 - Fünf prozedurale Pulsar-Leuchtfeuer (Crab-Pulsar, Vela-Pulsar, PSR B1919+21, Geminga, Centaurus-X3) mit rotierenden Doppel-Strahlungskegeln (`ConeGeometry`) und pulsierender Opazität in `himmel.js` erstellt, in `main.js` aktiviert sowie M173 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 175 – 16.12.2026
+- Meilenstein: M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
+- Ich füge CSS für :focus-visible hinzu, erweitere katalogUI.js um Tastatur-Navigation und ARIA-Live-Region, und ergänze index.html um die Live-Region. Den Fehler gleich repariert.
