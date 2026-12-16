@@ -3821,3 +3821,13 @@ Die Sternpunkt-Brillanz wurde erhöht, der Hintergrund-Gradient für mehr Tiefe 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 412 (16.12.2026 14:36)
+Vorher verstanden: In diesem Schritt implementiere ich präzise Gradnetz-Teilstriche (Ticks) für den Himmelsäquator und die Ekliptik, um die astronomische Orientierung zu verbessern. Dabei muss darauf geachtet werden, dass die Ticks korrekt mit den geneigten Ebenen der Ekliptik rotieren und die visuelle Klarheit der Sterne nicht durch zu viele Hilfslinien beeinträchtigt wird.
+
+Funktion `erzeugeGradnetzTeilstriche` in `himmelsKompass.js` implementiert und für Äquator sowie Ekliptik angewendet. Meilenstein M182 im Plan abgehakt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die mangelnde Klarheit der Linien und Punkte, die durch eine zu geringe Kontrastierung und zu feine Linienstärken im Verhältnis zur Textgröße fast im Hintergrund verschwinden. Die UI-Elemente wirken grafisch steril und die Gesamtdarstellung bietet wenig visuelle Tiefe. Es gibt z Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereBloomUniforms(opt = {}) {\n  return {\n    uBloomSchwelle: { '), katalogDaten.js (ALT-Text nicht genau einmal gefunden: '// Verbindungslinien visuell anpassen\n  const material = new THREE.LineBasicMate').)
+```
