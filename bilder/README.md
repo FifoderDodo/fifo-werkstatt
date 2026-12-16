@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Spinne im Morgentau
+2026-12-16
+
+![Spinne im Morgentau](20261216-085031.svg)
+
 ### Himmelsdom 5: Der Große Dodo-Bär in der Milchstraße
 2026-12-15
 
