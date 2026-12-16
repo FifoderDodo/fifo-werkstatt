@@ -409,7 +409,7 @@ export function zeigeInfoKarte(sternbild) {
   _karte.classList.add("sichtbar");
 }
 
-export function schliesseInfoKarte() {
+function schliesseInfoKarte() {
   if (_karte) _karte.classList.remove("sichtbar");
   if (_speicherTimer) clearTimeout(_speicherTimer);
   if (_aktuellesSternbild) setzeNotiz(_aktuellesSternbild.name, _notizTextarea.value);
