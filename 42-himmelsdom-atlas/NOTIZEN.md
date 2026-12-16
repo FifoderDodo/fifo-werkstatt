@@ -3570,3 +3570,12 @@ Vier neue Meilensteine (M172–M175) in `PLAN.md` ergänzt und M172 umgesetzt: `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 386 (16.12.2026 01:04, von Fifos KI)
+Vorher verstanden: In dieser Politur-Runde werden die Sternpunkte und Sternbild-Linien für ein feineres, homogeneres Gesamtbild abgestimmt (kleinere Punktgrößen, strafferer Halo, zartere Linienopazitäten und dezentere Kern-Ringe) sowie toter und doppelter Code in `main.js` bereinigt; schiefgehen könnte eine zu schwache Sichtbarkeit der Sterne oder das versehentliche Entfernen einer genutzten Referenz, was wir per Se
+
+Politur-Meilenstein vor M173 in `PLAN.md` ergänzt und umgesetzt: `atmosphaere.js` auf feinere Lichtpunkte (`gl_PointSize` 2.1–6.4, strafferer Halo), `katalogDaten.js` auf zartere Linien (`0.11–0.17`) und `main.js` auf dezentere Kern-Ringe abgestimmt sowie toten Code (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte Frame-Checks und `zeigePfadFuerSternbild`-Stub-Listener) entfernt; `pru Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
