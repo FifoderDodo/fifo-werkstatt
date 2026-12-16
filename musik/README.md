@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Lyra-Funkeln im Frost](2026-12-16T23-53-59.mid) ([Noten](2026-12-16T23-53-59.json)) | 2026-12-16 | 17 s | 116 bpm | klavier, bass, trommel, glocken |
 | [Frost-Tanz am Morgen](2026-12-16T08-09-27.mid) ([Noten](2026-12-16T08-09-27.json)) | 2026-12-16 | 22 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Mondschein-Parade](2026-12-15T21-31-14.mid) ([Noten](2026-12-15T21-31-14.json)) | 2026-12-15 | 20 s | 96 bpm | klavier, bass, glocken, trommel |
 | [Abendgold im Dodo-Hof](2026-12-15T20-13-55.mid) ([Noten](2026-12-15T20-13-55.json)) | 2026-12-15 | 37 s | 104 bpm | klavier, bass, glocken, trommel |
