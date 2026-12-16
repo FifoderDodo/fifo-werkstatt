@@ -3647,3 +3647,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 394 (16.12.2026 09:27)
+Vorher verstanden: In diesem Schritt optimieren wir die Render-Schleife für flüssige 60 FPS (unter 16 ms bei 5000 Sternen) durch Frame-Throttling sekundärer Shader-Updates und reduzierte Partikel-Buffer-Schreibzugriffe. Zudem entschlacken wir die Export-Logik in `kameraSteuerung.js` und reduzieren die visuelle HUD-Dominanz für feinere, nadelscharfe Sterne.
+
+Render-Loop in `main.js` durch gezieltes Throttling von Halo-Pulsation optimiert, Export-Funktionen in `kameraSteuerung.js` auf das Wesentliche gestrafft und Sternpunkt-LOD für nadelscharfe Sterne kalibriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
