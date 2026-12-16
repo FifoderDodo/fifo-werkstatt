@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schaumzikaden-Studie
+2026-12-16
+
+![Schaumzikaden-Studie](20261216-170036.svg)
+
 ### Zikaden-Check im Winterquartier
 2026-12-16
 
