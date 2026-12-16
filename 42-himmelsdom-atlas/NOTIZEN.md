@@ -3665,3 +3665,12 @@ Meilensteine 176–179 in PLAN.md eingetragen, M176 abgeschlossen. HUD-Transpare
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 396 (16.12.2026 10:06)
+Vorher verstanden: In dieser Politur-Runde schärfen wir die Sternpunkt-Brillanz und reduzieren übermäßigen Bloom-Glanz, um unnatürlich große Lichtklumpen zu nadelscharfen Sternenpunkte zu transformieren, und harmonisieren die HUD-Glaselemente im visuellen Raum. Wenn die Bloom-Schwelle zu hoch angesetzt wird oder Halo-Parameter verwaschen sind, könnten Sterne unsichtbar werden, was durch ausgewogene Schwellenwerte ab
+
+Bloom- und LOD-Uniforms für nadelscharfe Sternenpunkte feineingestellt sowie HUD-Glas-Effekte und Schatten in index.html veredelt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
