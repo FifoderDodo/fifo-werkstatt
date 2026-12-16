@@ -175,11 +175,10 @@ export function verbindeSterne(group, daten) {
     vertexColors: true,
     transparent: true,
     opacity: 0,
-    linewidth: 2,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  linienMat.userData.zielOpacity = 0.58;
+  linienMat.userData.zielOpacity = 0.45;
 
   const linien = new THREE.LineSegments(linienGeo, linienMat);
   linien.name = "sternbild-linien";
@@ -246,9 +245,9 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.45 : Math.max(0.45, 0.92 - s.mag * 0.09);
+    haloMat.userData.zielOpacity = s.nebel ? 0.18 : Math.max(0.45, 0.92 - s.mag * 0.09);
 
-    const haloWelt = s.nebel ? 1.85 : Math.max(0.48, 1.45 - s.mag * 0.18);
+    const haloWelt = s.nebel ? 2.2 : Math.max(0.48, 1.45 - s.mag * 0.18);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
     stern.add(halo);
