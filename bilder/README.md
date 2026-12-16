@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Park-Check bei 8 Grad
 2026-12-16
 
-![Park-Check bei 8 Grad](20261216-101341.svg)
+![Park-Check bei 8 Grad](20261216-101905.svg)
 
 ### Zitronenflatterer im Winterlicht
 2026-12-16
