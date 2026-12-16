@@ -722,3 +722,7 @@
 ## Version 180 – 16.12.2026
 - Meilenstein: M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
 - HUD-Skalierung im CSS auf einen sauberen 1:1-Maßstab vereinheitlicht, Katalog-Container und Hinweis-Boxen schlanker an den Bildschirmrändern positioniert sowie M178 im PLAN.md als erledigt markiert.
+
+## Version 181 – 16.12.2026
+- Meilenstein: M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
+- Audio-adaptive Nebel-Resonanz und Aura-Pulse im Funkel- und Cluster-Shader integriert; PLAN.md aktualisiert und M179 abgehakt.
