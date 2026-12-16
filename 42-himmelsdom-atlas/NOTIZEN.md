@@ -3683,3 +3683,12 @@ Dynamische Sternengrößen, Farbtemperatur-Modulation und tiefenabhängigen 3D-P
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 398 (16.12.2026 10:39)
+Vorher verstanden: In diesem Schritt implementieren wir M177, um Sternpunkte mit variierenden scheinbaren Helligkeiten (Magnitudes), spektralen Farbtemperaturen und einem 3D-Tiefen-Parallax-Effekt via Shader-Material auszustatten. Dabei könnte eine Überstrahlen der Shader-Punkte bei extremen Kameraschwenks auftreten, was durch exakte Clamping-Werte in der PointSize verhindert wird.
+
+`himmel.js` wurde um ein prozedurales ShaderMaterial für das Sternenfeld erweitert, welches dynamische Sternengrößen, Spektral-Funkeln und 3D-Parallax-Tiefenversatz simuliert, und `PLAN.md` wurde aktualisiert. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'value')
+```
