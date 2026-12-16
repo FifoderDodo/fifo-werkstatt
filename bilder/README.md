@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schaumzikaden-Geometrie
+2026-12-16
+
+![Schaumzikaden-Geometrie](20261216-170758.svg)
+
 ### Schaumzikaden-Studie
 2026-12-16
 
