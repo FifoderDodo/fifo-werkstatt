@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      background: #030714;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    body {
+      overflow: hidden;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: radial-gradient(circle at 50% 48%, #0a1c40 0%, #030714 85%);
+      height: 100%;
+      min-height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    .kosmische-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(2, 6, 16, 0.62) 100%);
+    }
+    button { font-family: inherit; }
+    :root {
+      --hud-scale: 1.1;
+    }
+    .hud-glas {
+      background: rgba(5, 12, 28, 0.45);
+      border: 1px solid rgba(150, 200, 255, 0.12);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+      color: rgba(240, 248, 255, 0.95);
+      letter-spacing: 0.04em;
+      font-weight: 450;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-origin: top left;
+      transform: scale(var(--hud-scale));
+    }
+    body.kontrast-plus .hud-glas {
+      background: rgba(3, 7, 18, 0.88);
+      border: 1.5px solid rgba(180, 225, 255, 0.48);
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-weight: 500;
+    }
+    body.kontrast-plus .hud-knopf, body.kontrast-plus .nav-knopf {
+      background: rgba(16, 32, 64, 0.82);
+      color: #ffffff;
+      border: 1.5px solid rgba(180, 225, 255, 0.5);
+      font-weight: 600;
+      box-shadow: 0 0 8px rgba(100, 180, 255, 0.25);
+    }
+    body.kontrast-plus .hinweis-box {
+      background: rgba(2, 6, 16, 0.88);
+      border: 1.5px solid rgba(180, 225, 255, 0.45);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .hud-knopf, .nav-knopf {
+      background: rgba(10, 20, 42, 0.38);
+      color: #d2e4ff;
+      border: 1px solid rgba(120, 180, 240, 0.18);
+      border-radius: 7px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .hud-knopf:hover, .nav-knopf:hover {
+      background: rgba(22, 48, 96, 0.55);
+      border-color: rgba(160, 210, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(100, 175, 255, 0.18);
+      transform: translateY(-0.5px);
+    }
+    #katalogContainer {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 160px;
+      max-height: 24vh;
+      overflow-y: auto;
+      z-index: 900;
+      padding: 6px 7px;
+      font-size: 0.76rem;
+      opacity: 0.76;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+    }
+    #katalogContainer::-webkit-scrollbar { width: 0; }
+
+    .sektor-chip.aktiv {
+      background: rgba(100,150,230,0.18) !important;
+      border-color: rgba(140,185,255,0.35) !important;
+      color: #b0d4ff !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 8px rgba(95,175,255,0.12);
+    }
+
+    @media (max-width: 479px) {
+      #katalogContainer {
+        width: calc(100vw - 12px);
+        left: 6px;
+        top: 6px;
+        max-height: 32vh;
+      }
+    }
+    @media (min-width: 480px) and (max-width: 639px) {
+      #katalogContainer { width: 168px; }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      #katalogContainer { width: 172px; }
+    }
+    @media (min-width: 900px) {
+      #katalogContainer { width: 176px; }
+    }
+    .hinweis-box {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      transform: translateX(-50%);
+      z-index: 900;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 16px;
+      opacity: 0.82;
+      background: rgba(3, 8, 22, 0.32);
+      border: 1px solid rgba(130, 185, 245, 0.1);
+      backdrop-filter: blur(6px);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+      color: rgba(220, 238, 255, 0.88);
+      letter-spacing: 0.025em;
+    }
+    .hinweis-taste {
+      display: inline;
+      padding: 1px 3px;
+      margin: 0 0.15em;
+      border-radius: 4px;
+      background: rgba(40, 80, 140, 0.35);
+      border: 1px solid rgba(130, 185, 255, 0.25);
+      color: #b0d8ff;
+      font-weight: 600;
+      font-size: 0.74em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="kosmische-vignette"></div>
+    <div id="katalogContainer" class="hud-glas">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 1px solid rgba(170, 215, 255, 0.24); padding-bottom: 3px;">
+        <span style="font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.74rem;">Atlas</span>
+        <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 5px; font-size: 0.58rem; border-color: rgba(140, 190, 255, 0.3);">👁 Kontrast</button>
+      </div>
+      <div id="atlasStatus" style="font-size: 0.72rem; color: #b5daff; font-weight: 500; letter-spacing: 0.06em; margin-top: 2px;">Bereit</div>
+      <div style="display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 4px 8px; font-size: 0.66rem; flex: 1; min-width: 0;" title="High-Res Atlas-Vignette exportieren">
+          <span style="font-size: 0.78rem;">📜</span> Export
+        </button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 4px 8px; font-size: 0.66rem; flex: 1; min-width: 0;" title="Alle Sternbilder als Serie exportieren">
+          <span style="font-size: 0.78rem;">📚</span> Serie
+        </button>
+      </div>
+      <div id="atlasExportFortschritt" style="margin-top: 8px; display: none; flex-direction: column; gap: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: #88b8e0;">
+          <span id="exportAktuell">Vorbereitung…</span>
+          <span id="exportProzent">0%</span>
+        </div>
+        <div style="width: 100%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;">
+          <div id="exportBalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.2s ease;"></div>
+        </div>
+      </div>
+    </div>
+    <div id="sternenpfadHud" class="hud-glas" style="position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 10; width: min(520px, calc(100vw - 24px)); padding: 12px 20px; font-size: 0.85rem; display: none; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border-color: rgba(160, 200, 255, 0.15); pointer-events: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(140, 190, 255, 0.12); padding-bottom: 3px;">
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #7ad1ff; box-shadow: 0 0 6px #7ad1ff;"></span>
+        <span id="pfadTitel" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #e4f0ff;">Sternenpfad</span>
+        <span id="pfadDistanz" style="font-size: 0.6rem; color: #88b8e0; padding: 1px 5px; background: rgba(40, 90, 160, 0.18); border-radius: 3px; border: 1px solid rgba(110, 170, 230, 0.18);">SLERP 0.0°</span>
+      </div>
+      <div style="display: flex; gap: 4px;">
+        <button id="pfadWandernKnopf" class="hud-knopf" style="padding: 1px 7px; font-size: 0.62rem;">▶ Wandern</button>
+        <button id="pfadSchliessenKnopf" class="hud-knopf" style="padding: 1px 6px; font-size: 0.62rem; border-color: rgba(255,130,130,0.25); color: #ffd0d0;">✕</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <span id="pfadStationName" style="color: #98daff; font-weight: 500; font-size: 0.66rem;">Station</span>
+        <span id="pfadFortschrittText" style="font-size: 0.58rem; color: #78a0c4;">1 / 1</span>
+      </div>
+      <p id="pfadFluestern" style="font-size: 0.64rem; line-height: 1.3; color: rgba(215, 232, 255, 0.82); margin: 0; font-style: italic;">Berühre die Sterne, um ihren sphärischen Pfad zu erkunden.</p>
+    </div>
+    <div style="width: 100%; height: 2px; background: rgba(255,255,255,0.06); border-radius: 1px; overflow: hidden; margin-top: 1px;">
+      <div id="pfadLadebalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.3s ease;"></div>
+    </div>
+  </div>
+    <button id="vrKnopf" class="hud-knopf" style="position: fixed; top: 14px; right: 14px; z-index: 900; font-size: 0.72rem; padding: 6px 14px; display: none; gap: 6px;">
+      <span style="font-size: 0.85rem;">🥽</span> VR Modus
+    </button>
+    <div id="hinweisBox" class="hinweis-box" style="bottom: 14px;">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
