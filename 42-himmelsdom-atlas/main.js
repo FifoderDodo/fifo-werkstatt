@@ -32,7 +32,7 @@ import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExpo
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
-import { initialisiereSektorHighlights, erzeugeIAUGrenzen } from "./himmel.js";
+import { initialisiereSektorHighlights, erzeugeIAUGrenzen, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale } from "./himmel.js";
 
 window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
@@ -53,6 +53,7 @@ himmelRotation.add(sternMesh);
 erzeugeSternenstaub(himmelRotation, 1000);
 erzeugeDeepSpaceNebel(himmelRotation);
 erzeugeSternschnuppen(himmelRotation);
+erzeugePulsarLeuchtfeuer(himmelRotation);
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
@@ -440,9 +441,5 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
   aktualisiereMeteorSchauer(dt);
-  if (typeof aktualisierePulsarSignale === 'function') aktualisierePulsarSignale(dt, jetzt);
-}
-
-function aktualisierePulsarSignale(dt, jetzt) {
-  // Stub für zukünftige Pulsar-Visualisierung
+  aktualisierePulsarSignale(dt, jetzt);
 }
