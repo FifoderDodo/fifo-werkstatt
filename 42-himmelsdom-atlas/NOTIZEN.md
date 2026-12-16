@@ -3831,3 +3831,12 @@ Funktion `erzeugeGradnetzTeilstriche` in `himmelsKompass.js` implementiert und f
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die mangelnde Klarheit der Linien und Punkte, die durch eine zu geringe Kontrastierung und zu feine Linienstärken im Verhältnis zur Textgröße fast im Hintergrund verschwinden. Die UI-Elemente wirken grafisch steril und die Gesamtdarstellung bietet wenig visuelle Tiefe. Es gibt z Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereBloomUniforms(opt = {}) {\n  return {\n    uBloomSchwelle: { '), katalogDaten.js (ALT-Text nicht genau einmal gefunden: '// Verbindungslinien visuell anpassen\n  const material = new THREE.LineBasicMate').)
 ```
+
+## Teil 413 (16.12.2026 14:46)
+Vorher verstanden: Ich werde das Gradnetz des Himmelsdoms um interaktive Teilstriche und Winkelbezeichnungen für den Äquator und die Ekliptik erweitern, um die astronomische Orientierung zu präzisieren. Dabei nutze ich Liniensegmente für die Ticks und Billboarding-Sprites für die Beschriftungen, um eine klare Lesbarkeit aus allen Winkeln zu gewährleisten.
+
+Teilstriche (10°/30°) und 3D-Sprites für Winkelgrade zum Himmelskompass-Modul hinzugefügt; Sichtbarkeit ist an den Gradnetz-Schalter gekoppelt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
