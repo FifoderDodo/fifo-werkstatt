@@ -7,7 +7,7 @@ const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd
 
 export function erzeugeSternenfeld(szene, anzahl = 5000) {
   const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), spektral = new Float32Array(anzahl);
+  const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), spektral = new Float32Array(anzahl), groessen = new Float32Array(anzahl);
   _sternPositionen = new Array(anzahl);
   _spektralDaten = new Array(anzahl);
   const farbe = new THREE.Color(), radius = 99.5;
@@ -16,27 +16,30 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     let x, y, z;
     if (i < 500) {
       const phi = Math.acos(1 - 2 * ((i + 0.5) / 500)), theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      x = Math.sin(phi) * Math.cos(theta) * radius;
-      y = Math.cos(phi) * radius;
-      z = Math.sin(phi) * Math.sin(theta) * radius;
+      const r = radius + (Math.random() - 0.5) * 8.0;
+      x = Math.sin(phi) * Math.cos(theta) * r;
+      y = Math.cos(phi) * r;
+      z = Math.sin(phi) * Math.sin(theta) * r;
     } else {
       const u = Math.random() * 2 - 1, theta = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      const r = radius + (Math.random() - 0.5) * 28;
+      const r = radius + (Math.random() - 0.5) * 36.0;
       x = s * Math.cos(theta) * r; y = u * r; z = s * Math.sin(theta) * r;
     }
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
     _sternPositionen[i] = new THREE.Vector3(x, y, z);
-    const spIdx = Math.floor(Math.random() * SPEKTRAL_FARBEN.length);
+    const spIdx = Math.floor(Math.pow(Math.random(), 1.4) * SPEKTRAL_FARBEN.length);
     _spektralDaten[i] = spIdx;
     spektral[i] = spIdx;
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
+    groessen[i] = 1.3 + Math.pow(Math.random(), 3.2) * 3.8;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
-  const sterne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 1.8, vertexColors: true, transparent: true, opacity: 0.92 }));
+  geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+  const sterne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.94 }));
   sterne.name = "Sternenfeld";
   _sternMesh = sterne;
   szene.add(sterne);
