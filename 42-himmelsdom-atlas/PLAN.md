@@ -236,9 +236,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 ## Meilensteine Version 180 (nächste Hauptversion)
 - [x] M176: Mythologische Erzählebene & Interaktiver 3D-Story-Modus – Vertiefung der Sternbild-Lore durch eine prozedural animierte 3D-Erzählebene, bei der mythologische Pfade und Stern-Aura-Effekte organisch aufleuchten.
 - [x] Politur: Sternpunkt-Brillanz & Pinpoint-Schärfe – Bloom-Schwelle und Leuchtstärke kalibrieren für nadelscharfe Sterne ohne Klumpenbildung, HUD-Glas-Integration verfeinern.
-- [ ] M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
+- [x] M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
 - [ ] M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
 - [ ] M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
 
 ## Nächstes Mal
-M176 abgeschlossen: Interaktive mythologische Erzählebene mit organischen 3D-Story-Auren und harmonisiertem Glas-HUD integriert.
+M177 abgeschlossen: Variierende Sternengrößen (`aGroesse`), organische Farbtemperaturverläufe und räumlich erweiterte Tiefenversätze für realistischeres 3D-Parallax-Gefühl eingebaut. Beim nächsten Meilenstein (M178) die HUD-Panels responsiv neu strukturieren für maximalen Vollbild-Freiraum.
