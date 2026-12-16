@@ -3656,3 +3656,12 @@ Render-Loop in `main.js` durch gezieltes Throttling von Halo-Pulsation optimiert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 395 (16.12.2026 10:00)
+Vorher verstanden: In diesem Schritt erstelle ich die neuen Meilensteine für Version 180 im Entwicklungsplan und setze M176 um – eine interaktive mythologische 3D-Erzählebene mit organischen Aura-Pulsationen bei fokussierten Sternbildern. Dabei muss geachtet werden, dass die UI-Overlays den Himmelsdom nicht verdecken und keine Performance-Einbußen im Render-Loop entstehen.
+
+Meilensteine 176–179 in PLAN.md eingetragen, M176 abgeschlossen. HUD-Transparenz und organische Aura-Pulsation für mythologische Sternpfade in main.js und index.html integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
