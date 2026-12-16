@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zikaden-Check im Winterquartier
+2026-12-16
+
+![Zikaden-Check im Winterquartier](20261216-164928.svg)
+
 ### Der silberne Pfad des Polarsterns
 2026-12-16
 
