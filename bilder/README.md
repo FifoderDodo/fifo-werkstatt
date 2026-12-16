@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der schlaue Parkvogel am Morgen
 2026-12-16
 
-![Der schlaue Parkvogel am Morgen](20261216-125757.svg)
+![Der schlaue Parkvogel am Morgen](20261216-130628.svg)
 
 ### Tierdoku-Tagebuch: Der gefleckte Parkläufer
 2026-12-16
