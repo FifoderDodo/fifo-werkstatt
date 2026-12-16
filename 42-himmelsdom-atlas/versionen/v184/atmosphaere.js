@@ -1,0 +1,307 @@
+// Modul für visuelle Politur: Funkel-Shader für Sterne und sphärische Himmelsdom-Projektion
+import { gibAudioResonanz } from "./infokarte.js";
+
+export const _funkelUniforms = {
+  uZeit: { value: 0 },
+  uBloomSchwelle: { value: 0.48 },
+  uKernExponent: { value: 180.0 },
+  uLodNah: { value: 12.0 },
+  uLodFern: { value: 280.0 },
+  uLodMinOpazitaet: { value: 0.52 },
+  uSpektralModulation: { value: 1.0 },
+  uSpektralAktiv: { value: 1.0 },
+  uBewegungsFaktor: { value: 0.0 },
+  uTaaAktiv: { value: 1.0 },
+  uTaaStaerke: { value: 0.85 }
+};
+
+export const _clusterUniforms = {
+  uZeit: { value: 0 },
+  uLeuchtStaerke: { value: 1.05 },
+  uHaloWeichheit: { value: 0.48 },
+  uKernKontrast: { value: 1.62 }
+};
+
+let _clusterLeuchten = null;
+let _vorigeKameraPos = null;
+let _vorigeKameraQuat = null;
+let _geglaetteteBewegung = 0.0;
+let _basisBloomSchwelle = 0.42;
+let _basisLeuchtStaerke = 1.0;
+
+/**
+ * Rüstet das Sternen-Points-Mesh mit Radial-Funkel-Shader und Hemisphären-Tiefendämpfung aus.
+ */
+export function aktiviereSternFunkeln(sternMesh) {
+  if (!sternMesh || !sternMesh.geometry) return;
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahl = posAttr ? posAttr.count : 0;
+  if (anzahl === 0) return;
+
+  const phasen = new Float32Array(anzahl);
+  const tempi = new Float32Array(anzahl);
+  const intensitaeten = new Float32Array(anzahl);
+
+  for (let i = 0; i < anzahl; i++) {
+    phasen[i] = Math.random() * Math.PI * 2;
+    tempi[i] = 1.1 + Math.random() * 1.8;
+    intensitaeten[i] = 0.72 + Math.random() * 0.32;
+  }
+
+  sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
+  sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
+  sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
+
+  const funkelMaterial = new THREE.ShaderMaterial({
+    uniforms: _funkelUniforms,
+    vertexShader: `
+      uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
+      attribute float aPhase, aTempo, aIntensitaet, aSpektral;
+      attribute vec3 color;
+      varying vec3 vFarbe;
+      varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+
+      void main() {
+        vFarbe = color;
+        vSpektral = aSpektral;
+        float bewegung = uBewegungsFaktor * uTaaAktiv;
+        vBewegungsStabil = bewegung;
+
+        float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
+        float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
+        vFunkeln = mix(0.86 + 0.14 * (0.7 * welle + 0.3 * mikro), 0.94, bewegung * 0.72);
+        vIntensitaet = aIntensitaet;
+
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        float dist = length(mvPosition.xyz);
+        float nahSkala = smoothstep(4.0, uLodNah, dist);
+        float fernFaktor = smoothstep(70.0, uLodFern, dist);
+
+        // Hemisphären-Staffelung: Rückwärtige Halbkugel sanft abdunkeln, um Sphärenmitte zu entzerren
+        float domTiefe = smoothstep(-115.0, -45.0, mvPosition.z);
+        float hemiFaktor = mix(0.38, 1.0, domTiefe);
+        vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung) * hemiFaktor;
+
+        float basisGroesse = 560.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.35, nahSkala) * (1.0 + 0.85 * aIntensitaet) * mix(0.72, 1.04, domTiefe);
+        gl_PointSize = clamp(sterngroesse, 1.4, 5.4);
+        vPointSize = gl_PointSize;
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      uniform float uBloomSchwelle, uKernExponent, uSpektralModulation, uSpektralAktiv, uTaaStaerke;
+      varying vec3 vFarbe;
+      varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+
+      vec3 spektralFarbeAusKlasse(float klasse) {
+        if (klasse < 0.5) return vec3(0.60, 0.78, 1.00);
+        else if (klasse < 1.5) return vec3(0.75, 0.88, 1.00);
+        else if (klasse < 2.5) return vec3(0.98, 0.99, 1.00);
+        else if (klasse < 3.5) return vec3(1.00, 0.98, 0.90);
+        else if (klasse < 4.5) return vec3(1.00, 0.94, 0.75);
+        else if (klasse < 5.5) return vec3(1.00, 0.78, 0.50);
+        else return vec3(1.00, 0.60, 0.45);
+      }
+
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+        if (d > 1.0) discard;
+        float randWeich = smoothstep(1.0, 0.15, d);
+        float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
+        float kern = exp(-d * d * (uKernExponent * taaDaempfung));
+        float halo = exp(-d * d * 5.0) * (0.15 + 0.10 * smoothstep(0.5, 1.2, vIntensitaet));
+
+        vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
+        spektral = mix(vec3(1.0), spektral, uSpektralModulation);
+        vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(0.0, 0.8, kern) * 0.4);
+
+        float staerke = (kern * 2.5 + halo * 0.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  if (sternMesh.material) sternMesh.material.dispose();
+  sternMesh.material = funkelMaterial;
+}
+
+/**
+ * Erzeugt sanftes additives Galaxien-Leuchten mit tiefenstaffulierter Himmelskuppel-Ausrichtung.
+ */
+export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, sternPositionen) {
+  if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
+  const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahlSterne = posAttr ? posAttr.count : 0;
+  if (anzahlSterne === 0) return null;
+
+  const sternClusterFaktor = new Float32Array(anzahlSterne);
+  for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.62;
+
+  const clusterPos = [], clusterFarben = [], clusterStaerke = [];
+  const galaxieBasis = new THREE.Color(0x4c78d8);
+
+  sternbilder.forEach((sb) => {
+    const sektor = typeof sb.sektor === "number" ? sb.sektor : 0;
+    const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
+    const magFaktor = Math.max(0.85, Math.min(1.65, 1.55 - (mag - 1.0) * 0.16));
+    const bonus = (sektor >= 4 && sektor <= 7) ? 1.18 : 1.0;
+    const clusterIntensitaet = magFaktor * bonus;
+
+    const zentrum = new THREE.Vector3();
+    const gesehen = new Set();
+    if (sb.indices) {
+      sb.indices.forEach(([a, b]) => {
+        if (!gesehen.has(a)) {
+          gesehen.add(a);
+          if (sternPositionen[a]) zentrum.add(sternPositionen[a]);
+          if (a < anzahlSterne) sternClusterFaktor[a] = Math.max(sternClusterFaktor[a], clusterIntensitaet);
+        }
+        if (!gesehen.has(b)) {
+          gesehen.add(b);
+          if (sternPositionen[b]) zentrum.add(sternPositionen[b]);
+          if (b < anzahlSterne) sternClusterFaktor[b] = Math.max(sternClusterFaktor[b], clusterIntensitaet);
+        }
+      });
+    }
+
+    if (gesehen.size > 0) {
+      zentrum.divideScalar(gesehen.size);
+      clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
+      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
+      clusterFarben.push(farbe.r, farbe.g, farbe.b);
+      clusterStaerke.push(0.085 * clusterIntensitaet);
+    }
+  });
+
+  if (intensitaetAttr) {
+    for (let i = 0; i < anzahlSterne; i++) intensitaetAttr.array[i] = sternClusterFaktor[i];
+    intensitaetAttr.needsUpdate = true;
+  }
+  if (clusterPos.length === 0) return null;
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(clusterPos, 3));
+  geo.setAttribute("aFarbe", new THREE.Float32BufferAttribute(clusterFarben, 3));
+  geo.setAttribute("aStaerke", new THREE.Float32BufferAttribute(clusterStaerke, 1));
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: _clusterUniforms,
+    vertexShader: `
+      uniform float uZeit;
+      attribute vec3 aFarbe;
+      attribute float aStaerke;
+      varying vec3 vFarbe;
+      varying float vStaerke;
+
+      void main() {
+        vFarbe = aFarbe;
+        float atmen = 0.9 + 0.1 * sin(uZeit * 0.45 + position.x * 0.12 + position.z * 0.12);
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        float dist = length(mvPosition.xyz);
+        float clusterLod = 1.0 - 0.55 * smoothstep(55.0, 128.0, dist);
+        float domTiefe = smoothstep(-115.0, -45.0, mvPosition.z);
+        vStaerke = aStaerke * atmen * clusterLod * mix(0.32, 1.0, domTiefe);
+        gl_PointSize = clamp(480.0 / max(-mvPosition.z, 10.0), 8.0, 38.0) * mix(0.75, 1.0, domTiefe);
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      uniform float uLeuchtStaerke, uHaloWeichheit, uKernKontrast;
+      varying vec3 vFarbe;
+      varying float vStaerke;
+
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float dist = length(uv) * 2.0;
+        if (dist > 1.0) discard;
+        float gauss = exp(-dist * dist * (7.2 * uHaloWeichheit)) * (1.0 - dist);
+        float kern = pow(1.0 - dist, uKernKontrast);
+        vec3 farbe = vFarbe * (gauss + kern * 0.18) * vStaerke * uLeuchtStaerke;
+        gl_FragColor = vec4(farbe, (gauss + kern * 0.12) * vStaerke);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  _clusterLeuchten = new THREE.Points(geo, mat);
+  _clusterLeuchten.frustumCulled = false;
+  zielGruppe.add(_clusterLeuchten);
+  return _clusterLeuchten;
+}
+
+export function konfiguriereBloomUniforms(opt = {}) {
+  if (opt.bloomSchwelle !== undefined) _basisBloomSchwelle = opt.bloomSchwelle;
+  if (opt.leuchtStaerke !== undefined) _basisLeuchtStaerke = opt.leuchtStaerke;
+  if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
+  if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
+}
+
+export function konfiguriereSternLOD(opt = {}) {
+  _funkelUniforms.uLodNah.value = opt.nahDistanz || 12.0;
+  _funkelUniforms.uLodFern.value = opt.fernDistanz || 280.0;
+  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet || 0.42;
+}
+
+export function aktiviereSpektralFarben(aktiv = true) {
+  if (_funkelUniforms.uSpektralAktiv) _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
+  if (_funkelUniforms.uSpektralModulation) _funkelUniforms.uSpektralModulation.value = 1.0;
+}
+
+export function justiereClusterHalo(opt = {}) {
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = opt.weichheit || 0.55;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = opt.kernKontrast || 1.45;
+}
+
+export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
+  const { weichheit = 0.55, kernKontrast = 1.45, bloomFaktor = 0.85 } = opt;
+  if (sternbildName !== "Der Himmlische Nusssammler") return;
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
+  if (_clusterUniforms.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value *= bloomFaktor;
+}
+
+export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 } = {}) {
+  _funkelUniforms.uTaaAktiv.value = aktiv ? 1.0 : 0.0;
+  _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
+}
+
+export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
+  const zeit = performance.now() * 0.001;
+  _funkelUniforms.uZeit.value = zeit;
+  _clusterUniforms.uZeit.value = zeit;
+
+  const audioWert = typeof gibAudioResonanz === "function" ? (gibAudioResonanz() || 0) : 0;
+  if (_clusterUniforms.uLeuchtStaerke) {
+    _clusterUniforms.uLeuchtStaerke.value = 1.05 + Math.sin(zeit * 2.4) * 0.1 + audioWert * 0.5;
+  }
+  if (_funkelUniforms.uBloomSchwelle) {
+    _funkelUniforms.uBloomSchwelle.value = 0.36 + Math.sin(zeit * 1.7) * 0.04 + audioWert * 0.15;
+  }
+
+  if (kamera?.position && kamera?.quaternion) {
+    if (!_vorigeKameraPos) {
+      _vorigeKameraPos = kamera.position.clone();
+      _vorigeKameraQuat = kamera.quaternion.clone();
+    } else {
+      const sicherDt = Math.max(0.001, Math.min(0.1, dt));
+      const posDelta = kamera.position.distanceTo(_vorigeKameraPos);
+      const winkelDelta = kamera.quaternion.angleTo(_vorigeKameraQuat);
+      const rohesTempo = (posDelta * 0.08 + winkelDelta * 2.4) / sicherDt;
+      const zielBewegung = Math.min(1.0, rohesTempo * 0.35);
+      const glaettung = Math.min(1.0, sicherDt * 12.0);
+      _geglaetteteBewegung += (zielBewegung - _geglaetteteBewegung) * glaettung;
+      _vorigeKameraPos.copy(kamera.position);
+      _vorigeKameraQuat.copy(kamera.quaternion);
+    }
+  } else {
+    _geglaetteteBewegung *= 0.9;
+  }
+  _funkelUniforms.uBewegungsFaktor.value = _geglaetteteBewegung;
+}
