@@ -730,3 +730,7 @@
 ## Version 182 – 16.12.2026
 - Meilenstein: M181: Himmelskoordinaten-Projektion & Hemisphären-Tiefendämpfung – Koordinatengetreue Tiefenstaffelung der Himmelskuppel im Sternen-Shader zur Entzerrung der überlappenden Konstellationen im Sphärenzentrum.
 - Hemisphären-Tiefenstaffelung in die Sternen- und Cluster-Shader integriert, um Überlagerungen im Sphärenzentrum zu entzerren, und atmosphaere.js unter 300 Zeilen gestrafft. FRAGE: Welches Äquinoktium (J2000.0 oder J2025.0) soll als Standard-Epoche für die Himmelskoordinaten-Präzession herangezogen werden?
+
+## Version 183 – 16.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Punkt-Schärfung (Kern 185) gegen Verwaschenheit, Redundanz in der Render-Schleife entfernt und Himmels-Gradient für maximale Tiefe gedunkelt.
+- Die Sternpunkt-Brillanz wurde erhöht, der Hintergrund-Gradient für mehr Tiefe abgedunkelt und eine doppelte Aktualisierungs-Logik in der main.js bereinigt. Ein neuer Politur-Meilenstein wurde im Plan dokumentiert. Den Fehler gleich repariert.
