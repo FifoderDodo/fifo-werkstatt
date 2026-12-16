@@ -34,7 +34,7 @@ export function initialisiereKatalog(sternbilder, containerEl) {
   containerEl.appendChild(suche);
 
   const liste = document.createElement("div");
-  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:115px;overflow-y:auto;";
+  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:96px;overflow-y:auto;";
   containerEl.appendChild(liste);
 
   const besuchtSet = Store.get("besucht") || new Set();
