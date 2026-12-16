@@ -3781,3 +3781,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 408 (16.12.2026 13:30)
+Vorher verstanden: Die Sterne wirken im Moment zu blass und subtil vor dem dunklen Nachthimmel, während die UI durch redundante CSS-Regeln technisch wirkt; dieser Schritt stärkt die Sternleuchtkraft gezielt über LOD/Bloom/Halo und bereinigt doppelte Stile in index.html, ohne dass Shader-Glitches entstehen.
+
+Sternpunkt-Brillanz und Halo-Kontrast im Render-Loop geschärft, doppelte CSS-Eigenschaften der Hinweisbox konsolidiert und Politur-Meilenstein im Plan abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
