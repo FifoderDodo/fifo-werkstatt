@@ -3790,3 +3790,12 @@ Sternpunkt-Brillanz und Halo-Kontrast im Render-Loop geschärft, doppelte CSS-Ei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 409 (16.12.2026 13:40)
+Vorher verstanden: Dieser Schritt schärft die visuelle Brillanz der Sterne durch Anhebung des Kern-Exponenten auf 220 für nadelscharfe Punkte, um das im Feedback kritisierte "Pfad-Aussehen" zu beheben. Gleichzeitig wird die Modul-Struktur in himmel.js gestrafft und die Politur-Runde im Plan dokumentiert.
+
+Politur-Meilenstein vor M182 eingefügt, Shader-Parameter für Stern-Kernschärfe in atmosphaere.js optimiert und redundante Logik in himmel.js entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
