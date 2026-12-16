@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tierdoku-Tagebuch: Der gefleckte Parkläufer
+2026-12-16
+
+![Tierdoku-Tagebuch: Der gefleckte Parkläufer](20261216-124226.svg)
+
 ### Serie Himmelslicht: Funkelnder Morgenstern im Park
 2026-12-16
 
