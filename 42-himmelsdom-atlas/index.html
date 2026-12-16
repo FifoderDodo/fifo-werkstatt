@@ -40,7 +40,7 @@
     }
     button { font-family: inherit; }
     :root {
-      --hud-scale: 1.1;
+      --hud-scale: 1.0;
     }
     .hud-glas {
       background: rgba(4, 10, 24, 0.65);
@@ -52,8 +52,6 @@
       letter-spacing: 0.05em;
       font-weight: 500;
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      transform-origin: top left;
-      transform: scale(var(--hud-scale));
     }
     body.kontrast-plus .hud-glas {
       background: rgba(3, 7, 18, 0.88);
@@ -100,13 +98,13 @@
     }
     #katalogContainer {
       position: fixed;
-      top: 10px;
-      left: 10px;
-      width: 152px;
-      max-height: 18vh;
+      top: 14px;
+      left: 14px;
+      width: 164px;
+      max-height: 22vh;
       overflow-y: auto;
       z-index: 900;
-      padding: 5px 6px;
+      padding: 6px 8px;
       font-size: 0.72rem;
       opacity: 0.88;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
@@ -123,20 +121,20 @@
 
     @media (max-width: 479px) {
       #katalogContainer {
-        width: calc(100vw - 12px);
-        left: 6px;
-        top: 6px;
-        max-height: 32vh;
+        width: calc(100vw - 24px);
+        left: 12px;
+        top: 12px;
+        max-height: 28vh;
       }
     }
     @media (min-width: 480px) and (max-width: 639px) {
-      #katalogContainer { width: 168px; }
+      #katalogContainer { width: 160px; }
     }
     @media (min-width: 640px) and (max-width: 899px) {
-      #katalogContainer { width: 172px; }
+      #katalogContainer { width: 168px; }
     }
     @media (min-width: 900px) {
-      #katalogContainer { width: 176px; }
+      #katalogContainer { width: 172px; }
     }
     .hinweis-box {
       position: fixed;
