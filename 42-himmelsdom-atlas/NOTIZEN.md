@@ -3615,3 +3615,13 @@ Ich füge CSS für :focus-visible hinzu, erweitere katalogUI.js um Tastatur-Navi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 391 (16.12.2026 08:26)
+Vorher verstanden: Dieser Schritt (M175) soll den Render-Loop auf unter 16ms bei 5000 Sternen optimieren, die Export-Logik aus kameraSteuerung.js (709 Zeilen) in ein eigenes Modul auslagern und tote Stubs bereinigen – alles mit dem Ziel, Module unter 300 Zeilen zu halten.
+
+Ich erstelle export.js für die Atlas-Export-Funktionen, verschiebe den Render-Loop aus main.js in ein eigenes renderLoop.js Modul für bessere Performance-Kontrolle, und bereinige kameraSteuerung.js von Export-Logik und toten Stubs. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig leerer, dunkelblauer Himmelsbereich mit einer UI-Steuerungsleiste am oberen linken Rand und einer Hilfsanzeige am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Es sind keine Sterne oder Himmelskörper zu sehen, die Szene ist leer. Das Design wirkt nicht wie ein Atlas, sondern wie ein unfertiges Interface-Template. Da der Hauptinhalt komplett fehlt, ist die Funktion nicht gegeben. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import { aktualisiereAtmosphaere } from './atmosphaere.js';\nimport { erzeugeSter").)
+```
