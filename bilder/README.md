@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenstunde über Dodo-City
+2026-12-16
+
+![Sternenstunde über Dodo-City](20261216-192236.svg)
+
 ### Schaumzikaden-Geometrie
 2026-12-16
 
