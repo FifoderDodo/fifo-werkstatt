@@ -61,10 +61,10 @@ aktiviereSpektralFarben(true);
 // M175: Optimierung der Punkt-Brillanz für nadelscharfe Sterne & klumpfreie Sicht
 function aktualisiereDisplayBrillanz(kontrastHoch = false) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const dprFaktor = dpr > 1.5 ? 1.12 : 1.0;
-  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.28 : 0.40, leuchtStaerke: (kontrastHoch ? 1.85 : 1.25) * dprFaktor });
-  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 12.0 : 14.0, fernDistanz: kontrastHoch ? 440.0 : 380.0, minOpazitaet: kontrastHoch ? 0.95 : 0.82 });
-  justiereClusterHalo({ weichheit: kontrastHoch ? 0.52 : 0.62, kernKontrast: kontrastHoch ? 1.65 : 1.38 });
+  const dprFaktor = dpr > 1.5 ? 1.08 : 1.0;
+  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.38 : 0.56, leuchtStaerke: (kontrastHoch ? 1.45 : 0.88) * dprFaktor });
+  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 12.0 : 14.0, fernDistanz: kontrastHoch ? 440.0 : 380.0, minOpazitaet: kontrastHoch ? 0.95 : 0.78 });
+  justiereClusterHalo({ weichheit: kontrastHoch ? 0.45 : 0.54, kernKontrast: kontrastHoch ? 1.75 : 1.52 });
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
