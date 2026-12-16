@@ -15,7 +15,7 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -346,6 +346,14 @@ initialisiereHoverTooltip({
 
 // M172: Atlas-Export-Buttons initialisieren
 initialisiereAtlasExport(STERNBILDER);
+const atlasExportKnopf = document.getElementById("atlasExportKnopf");
+atlasExportKnopf.addEventListener("click", async () => {
+  const fokus = Store.get("fokus.sternbild");
+  if (fokus) {
+    const { erzeugeAtlasVignette } = await import("./kameraSteuerung.js");
+    erzeugeAtlasVignette(2048, 2048, { sternbild: fokus });
+  }
+});
 
 // Hinweis-Box
 let _hinweisTimer = null;
