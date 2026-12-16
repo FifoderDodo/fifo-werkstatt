@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternschnuppe im Dezemberwind
+2026-12-16
+
+![Sternschnuppe im Dezemberwind](20261216-200712.svg)
+
 ### Sternenstunde über Dodo-City
 2026-12-16
 
