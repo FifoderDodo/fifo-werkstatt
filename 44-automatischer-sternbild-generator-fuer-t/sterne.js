@@ -32,6 +32,22 @@ export function getSternbild(name) {
         [0, 15], [15, 14],                // Erhobene Keule
       ]
     },
+    dodo: {
+      name: "Dodo",
+      sterne: [
+        { name: "Schnabel", x: -2.2, y: 1.9, z: 0.3, mag: 2.2, farbe: 0xffddaa },
+        { name: "Kopf", x: -1.3, y: 2.1, z: 0.1, mag: 2.0, farbe: 0xffddaa },
+        { name: "Hals", x: -0.8, y: 1.0, z: -0.2, mag: 2.5, farbe: 0xffddaa },
+        { name: "Rücken", x: 0.4, y: 1.2, z: 0.2, mag: 2.3, farbe: 0xffddaa },
+        { name: "Schwanz", x: 1.8, y: 1.6, z: -0.3, mag: 2.6, farbe: 0xffddaa },
+        { name: "Bauch", x: 0.1, y: -0.2, z: 0.1, mag: 2.1, farbe: 0xffddaa },
+        { name: "Fuß 1", x: -0.5, y: -1.3, z: 0.3, mag: 2.8, farbe: 0xffddaa },
+        { name: "Fuß 2", x: 0.7, y: -1.3, z: -0.2, mag: 2.8, farbe: 0xffddaa },
+      ],
+      verbindungen: [
+        [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2], [5, 6], [5, 7]
+      ]
+    },
     grosserwagen: {
       name: "Großer Wagen",
       sterne: [
