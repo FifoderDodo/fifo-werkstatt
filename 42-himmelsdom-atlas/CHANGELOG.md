@@ -690,3 +690,7 @@
 ## Version 172 – 16.12.2026
 - Meilenstein: M172: Atlas-Export-Integration & Serien-Batch – Export- und Serien-Buttons (`atlasExportKnopf`, `atlasBatchKnopf`) mit Fortschrittsbalken und korrigierten Parameter-Aufrufen (`erzeugeAtlasVignette`, `exportiereAtlasSerie`) vollständig ins Haupt-HUD einbinden.
 - Vier neue Meilensteine (M172–M175) in `PLAN.md` ergänzt und M172 umgesetzt: `waehleSternbild` speichert nun `fokus.sternbild` im Store, `katalogUI.js` ruft `erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true })` korrekt auf und verdrahtet `atlasBatchKnopf` mit `exportiereAtlasSerie` inklusive Fortschrittsanzeige. Den Fehler gleich repariert.
+
+## Version 173 – 16.12.2026
+- Meilenstein: Politur: Sternpunkt- & Linien-Feinheit (PointSize 2.1–6.4, strafferer Halo, zartere Sternbild-Linien 0.11–0.17 & dezentere Kern-Ringe) sowie toten/doppelten Code in `main.js` entfernt (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte `zeigePfadFuerSternbild`- & Frame-Checks).
+- Politur-Meilenstein vor M173 in `PLAN.md` ergänzt und umgesetzt: `atmosphaere.js` auf feinere Lichtpunkte (`gl_PointSize` 2.1–6.4, strafferer Halo), `katalogDaten.js` auf zartere Linien (`0.11–0.17`) und `main.js` auf dezentere Kern-Ringe abgestimmt sowie toten Code (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte Frame-Checks und `zeigePfadFuerSternbild`-Stub-Listener) entfernt; `pru Den Fehler gleich repariert.
