@@ -3,7 +3,7 @@
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.32 },
-  uKernExponent: { value: 240.0 },
+  uKernExponent: { value: 68.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.45 },
@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.5, nahSkala) * (1.2 + 0.8 * aIntensitaet);
+        float basisGroesse = 720.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (1.1 + 0.9 * aIntensitaet);
         float minGroesse = 2.8;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 7.5);
+        gl_PointSize = clamp(sterngroesse, minGroesse, 6.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -132,7 +132,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kernExp = uKernExponent * taaDaempfung;
         float kern = exp(-d * d * kernExp);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
-        float halo = exp(-d * d * 4.8) * (0.28 + 0.18 * hellFaktor);
+        float halo = exp(-d * d * 5.2) * (0.24 + 0.14 * hellFaktor);
 
         // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
@@ -143,7 +143,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         float kernMix = kern * (0.55 + 0.25 * hellFaktor);
         vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
         vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 3.4 + halo * 1.6) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 3.2 + halo * 1.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
