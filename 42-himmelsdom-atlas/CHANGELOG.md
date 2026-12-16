@@ -710,3 +710,7 @@
 ## Version 177 – 16.12.2026
 - Meilenstein: M176: Mythologische Erzählebene & Interaktiver 3D-Story-Modus – Vertiefung der Sternbild-Lore durch eine prozedural animierte 3D-Erzählebene, bei der mythologische Pfade und Stern-Aura-Effekte organisch aufleuchten.
 - Meilensteine 176–179 in PLAN.md eingetragen, M176 abgeschlossen. HUD-Transparenz und organische Aura-Pulsation für mythologische Sternpfade in main.js und index.html integriert.
+
+## Version 178 – 16.12.2026
+- Meilenstein: Politur: Sternpunkt-Brillanz & Pinpoint-Schärfe – Bloom-Schwelle und Leuchtstärke kalibrieren für nadelscharfe Sterne ohne Klumpenbildung, HUD-Glas-Integration verfeinern.
+- Bloom- und LOD-Uniforms für nadelscharfe Sternenpunkte feineingestellt sowie HUD-Glas-Effekte und Schatten in index.html veredelt.
