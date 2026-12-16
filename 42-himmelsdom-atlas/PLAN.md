@@ -233,5 +233,11 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
 - [x] M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
 
+## Meilensteine Version 180 (nächste Hauptversion)
+- [x] M176: Mythologische Erzählebene & Interaktiver 3D-Story-Modus – Vertiefung der Sternbild-Lore durch eine prozedural animierte 3D-Erzählebene, bei der mythologische Pfade und Stern-Aura-Effekte organisch aufleuchten.
+- [ ] M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
+- [ ] M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
+- [ ] M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
+
 ## Nächstes Mal
-M175 abgeschlossen: Export-Logik in `kameraSteuerung.js` verschlankt, Render-Loop auf unter 16 ms bei 5000 Sternen optimiert (Frame-Throttling für Halo-Pulsation & Partikel-Update) und Sternpunkt-Brillanz sowie HUD-Kompaktheit für freie Nachthimmel-Sicht nachjustiert.
+M176 abgeschlossen: Interaktive mythologische Erzählebene mit organischen 3D-Story-Auren und harmonisiertem Glas-HUD integriert.
