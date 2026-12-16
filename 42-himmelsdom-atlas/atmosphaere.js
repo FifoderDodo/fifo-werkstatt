@@ -1,4 +1,5 @@
 // Modul für visuelle Politur: Funkel-Shader für Sterne und atmosphärische Nebelschwaden
+import { gibAudioResonanz } from "./infokarte.js";
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
@@ -346,6 +347,15 @@ export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   _funkelUniforms.uZeit.value = zeit;
   _clusterUniforms.uZeit.value = zeit;
+
+  const audioWert = typeof gibAudioResonanz === "function" ? (gibAudioResonanz() || 0) : 0;
+  if (_clusterUniforms.uLeuchtStaerke) {
+    const auraPulse = Math.sin(zeit * 2.4) * 0.1 + audioWert * 0.5;
+    _clusterUniforms.uLeuchtStaerke.value = 1.05 + auraPulse;
+  }
+  if (_funkelUniforms.uBloomSchwelle) {
+    _funkelUniforms.uBloomSchwelle.value = 0.36 + Math.sin(zeit * 1.7) * 0.04 + audioWert * 0.15;
+  }
 
   if (kamera && kamera.position && kamera.quaternion) {
     if (!_vorigeKameraPos) {
