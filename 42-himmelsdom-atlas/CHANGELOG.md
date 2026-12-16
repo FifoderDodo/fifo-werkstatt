@@ -738,3 +738,7 @@
 ## Version 184 – 16.12.2026
 - Meilenstein: M182: Interaktive Äquatorial- & Ekliptik-Grade – Präzise Gradnetz-Teilstriche mit Winkelbezeichnungen entlang des Himmelsäquators und der Ekliptik.
 - Teilstriche (10°/30°) und 3D-Sprites für Winkelgrade zum Himmelskompass-Modul hinzugefügt; Sichtbarkeit ist an den Gradnetz-Schalter gekoppelt.
+
+## Version 185 – 16.12.2026
+- Meilenstein: M183: Spektrale Präzessions-Projektion – Dynamische Neigung der Himmelsachse zur Visualisierung der astronomischen Präzession über Jahrtausende.
+- Die Himmelsmechanik in `main.js` wurde um eine Quaternion-basierte Präzessionsberechnung erweitert, die den aktuellen "Jahr"-Wert aus dem Store nutzt. In `PLAN.md` wurde der Meilenstein M183 als abgeschlossen markiert.
