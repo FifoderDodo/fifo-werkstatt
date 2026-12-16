@@ -440,13 +440,11 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   const beendeTouch = (e) => {
     const punkt = _aktivePunkte.get(e.pointerId);
     if (punkt && _aktivePunkte.size === 1) {
-      // Single-Finger losgelassen: Inertia initialisieren
       const jetzt = performance.now();
       const dt = (jetzt - (punkt.zeit || jetzt)) / 1000;
       if (dt > 0 && dt < 0.1) {
-        // Letzte Bewegung als Velocity übernehmen
-        _velocity.x = (e.clientX - _letzterZeiger?.x || 0) / (dt * 1000) * 0.5;
-        _velocity.y = (e.clientY - _letzterZeiger?.y || 0) / (dt * 1000) * 0.5;
+        _velocity.x = (e.clientX - (_letzterZeiger?.x || 0)) / (dt * 1000) * 0.5;
+        _velocity.y = (e.clientY - (_letzterZeiger?.y || 0)) / (dt * 1000) * 0.5;
       }
     }
     _aktivePunkte.delete(e.pointerId);
