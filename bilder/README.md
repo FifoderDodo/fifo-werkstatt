@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Goldies goldener Moment
+2026-12-16
+
+![Goldies goldener Moment](20261216-135451.svg)
+
 ### Der schlaue Parkvogel am Morgen
 2026-12-16
 
