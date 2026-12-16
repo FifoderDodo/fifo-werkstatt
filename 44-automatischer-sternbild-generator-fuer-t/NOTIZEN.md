@@ -179,3 +179,12 @@ Sternkerne und Stern-Textur in sternbild.js auf feine, punktförmige Lichter mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (16.12.2026 19:03)
+Vorher verstanden: Füge ein drittes Sternbild "Dodo" hinzu (8 Sterne in Dodo-Silhouette) in sterne.js und im Dropdown von index.html, damit der Nutzer zwischen drei Konstellationen wechseln kann – das ist der letzte Schliff für Version 1.
+
+Dodo-Sternbild-Daten in sterne.js ergänzt (8 Sterne mit Namen, Positionen, Helligkeit, Farben, Verbindungen) und Dropdown in index.html um "Dodo" erweitert; PLAN.md auf 15 Punkte erweitert und als fertig markiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Design ist sehr schlicht und weist eine gute Lesbarkeit auf. Allerdings wirken die Linien der Sternverbindungen sehr dünn und pixelig. Es gibt keine nennenswerten Überdeckungen, aber das Interface wirkt insgesamt sehr einfach und wenig atmosphärisch. Der schwarze Streifen am unteren Rand stört d Behebe genau das.
+```
