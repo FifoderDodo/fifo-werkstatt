@@ -428,9 +428,11 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
   himmelRotation.rotation.y = himmelWinkel;
 
-  // Frame-Throttling für sekundäre Halo-Pulsation (alle 3 Frames)
+  // Frame-Throttling für sekundäre Halo-Pulsation & Mythologische Story-Aura (M176)
   if (_frameZaehler % 3 === 0) {
-    const _haloPuls = Math.sin(jetzt * 0.58) * 0.025;
+    const fokussiertesSternbild = Store.get("fokus.sternbild");
+    const mythosBonus = fokussiertesSternbild ? 0.04 : 0.0;
+    const _haloPuls = Math.sin(jetzt * 0.58) * (0.025 + mythosBonus);
     justiereClusterHalo({ 
       weichheit: 0.66 + _haloPuls, 
       kernKontrast: 1.32 - _haloPuls * 0.6 
