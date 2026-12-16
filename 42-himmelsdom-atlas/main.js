@@ -24,6 +24,7 @@ import {
   konfiguriereTemporalStabilitaet,
   aktiviereSpektralFarben,
   justiereClusterHalo,
+  justiereSternbildLichtstreuung,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
@@ -61,11 +62,11 @@ aktiviereSpektralFarben(true);
 // M175: Optimierung der Punkt-Brillanz für nadelscharfe Sterne & klumpfreie Sicht
 function aktualisiereDisplayBrillanz(kontrastHoch = false) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const dprFaktor = dpr > 1.5 ? 1.12 : 1.0;
-  // Gestärkte Sternpunkt-Leuchtkraft gegen zu subtile Darstellung vor dunklem Hintergrund
-  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.32 : 0.44, leuchtStaerke: (kontrastHoch ? 1.65 : 1.22) * dprFaktor });
-  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 10.0 : 12.0, fernDistanz: kontrastHoch ? 450.0 : 400.0, minOpazitaet: kontrastHoch ? 0.98 : 0.88 });
-  justiereClusterHalo({ weichheit: kontrastHoch ? 0.42 : 0.48, kernKontrast: kontrastHoch ? 1.85 : 1.64 });
+  const dprFaktor = dpr > 1.5 ? 1.15 : 1.0;
+  // M182-Politur: Schärfung der Pinpoint-Sterne gegen das "Absaufen" im dunklen Raum
+  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.34 : 0.40, leuchtStaerke: (kontrastHoch ? 1.85 : 1.45) * dprFaktor });
+  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 8.0 : 12.0, fernDistanz: 480.0, minOpazitaet: kontrastHoch ? 1.0 : 0.65 });
+  justiereClusterHalo({ weichheit: kontrastHoch ? 0.38 : 0.52, kernKontrast: kontrastHoch ? 2.10 : 1.85 });
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
@@ -446,7 +447,6 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereSektorRadar(cam, himmelWinkel);
   aktualisiereSternenLabels(cam);
   aktualisiereAtmosphaere(cam, dt);
-  aktualisiereHimmel(cam, null, dt);
   aktualisiereHimmelHighlight(dt);
   aktualisiereLinienWachstum(dt);
   aktualisiereGalaktischerKern(dt);
