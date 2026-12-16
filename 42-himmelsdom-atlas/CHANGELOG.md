@@ -734,3 +734,7 @@
 ## Version 183 – 16.12.2026
 - Meilenstein: Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Punkt-Schärfung (Kern 185) gegen Verwaschenheit, Redundanz in der Render-Schleife entfernt und Himmels-Gradient für maximale Tiefe gedunkelt.
 - Die Sternpunkt-Brillanz wurde erhöht, der Hintergrund-Gradient für mehr Tiefe abgedunkelt und eine doppelte Aktualisierungs-Logik in der main.js bereinigt. Ein neuer Politur-Meilenstein wurde im Plan dokumentiert. Den Fehler gleich repariert.
+
+## Version 184 – 16.12.2026
+- Meilenstein: M182: Interaktive Äquatorial- & Ekliptik-Grade – Präzise Gradnetz-Teilstriche mit Winkelbezeichnungen entlang des Himmelsäquators und der Ekliptik.
+- Teilstriche (10°/30°) und 3D-Sprites für Winkelgrade zum Himmelskompass-Modul hinzugefügt; Sichtbarkeit ist an den Gradnetz-Schalter gekoppelt.
