@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der silberne Pfad des Polarsterns
+2026-12-16
+
+![Der silberne Pfad des Polarsterns](20261216-153534.svg)
+
 ### Kosmische Dodo-Evolution im Park
 2026-12-16
 
