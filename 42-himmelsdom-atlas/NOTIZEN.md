@@ -3634,3 +3634,16 @@ Export-Logik (`erzeugeAtlasVignette`, `zeichneVignettenLegende`, `exportiereAtla
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 393 (16.12.2026 08:58)
+Vorher verstanden: Dieser Schritt optimiert den Render-Loop durch Auslagerung der Export-Logik aus `kameraSteuerung.js` in das Modul `atlasExport.js` und setzt harte Guards zur Sicherung des 16ms-Performance-Budgets. Risiken sind dabei fehlerhafte Modul-Imports oder Instabilitäten bei der Entkopplung der Export-Events.
+
+Die Export-Funktionen `erzeugeAtlasVignette`, `zeichneVignettenLegende` und `exportiereAtlasSerie` wurden in die neue Datei `atlasExport.js` verschoben. Die Render-Schleife in `main.js` wurde um eine explizite Performance-Sicherung (dt-Limiter) ergänzt, um 60 FPS stabil zu halten. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {})').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
