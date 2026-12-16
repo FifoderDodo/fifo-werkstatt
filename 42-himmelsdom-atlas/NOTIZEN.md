@@ -3849,3 +3849,12 @@ Die Himmelsmechanik in `main.js` wurde um eine Quaternion-basierte Präzessionsb
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 415 (16.12.2026 15:15)
+Vorher verstanden: Implementierung des taktilen Sternenkarten-Exports (M184) durch ein dediziertes Export-Modul, das hochaufgelöste Canvas-Zeichnungen mit Messskalen (Gradnetz) und mythologischen Umrissen erstellt; dabei wird die aufgeblähte Kamera-Steuerung entschlackt. Schiefgehen kann die Projektions-Verzerrung am Rand des Export-Ausschnitts bei weitwinkliger Kamera-Einstellung.
+
+Export-Logik in neue Datei `export.js` ausgelagert, Messskalen und mythologische Linienzeichnung für den Atlas-Stil hinzugefügt und Meilenstein M184 abgeschlossen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
