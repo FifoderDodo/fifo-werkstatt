@@ -4,6 +4,7 @@ Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Ste
 - [x] Linien zwischen den Sternen ziehen, um die Dodo-Form zu bilden.
 - [x] Ein sanftes Funkeln der Sterne durch Animation hinzufügen.
 - [x] Hintergrund-Sternenstaub für mehr Tiefe im All hinzufügen.
+- [x] Sternenlicht mit feinen Korona-Texturen, Sternenmeer und Milchstraßenband für echte Nachthimmel-Tiefe verfeinern.
 
 ## Bauplan
 szene.js: erzeugeWeltraum(szene) -> void, gerufen von index.html
