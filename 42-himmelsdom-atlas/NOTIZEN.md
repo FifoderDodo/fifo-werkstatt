@@ -3606,3 +3606,12 @@ Sichtbare `:focus-visible`-Fokus-Ringe und ARIA-Live-Regionen (`role="region"`, 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch den starken Kontrast zwischen sehr hellen und sehr dunklen Punkten teilweise verrauscht und unruhig. Die UI-Elemente wirken etwas überladen und nehmen am linken Rand einen signifikanten Teil der Sicht ein. Die geometrischen Verbindungslinien der Sternbilder sin Behebe genau das.
 ```
+
+## Teil 390 (16.12.2026 08:17)
+Vorher verstanden: Ich implementiere barrierefreie Tastatur-Navigation für den Sternbild-Katalog: sichtbare Fokus-Ringe, Pfeiltasten-Navigation (hoch/runter) durch die Liste, ARIA-Live-Region für Statusmeldungen und korrekte Fokus-Verwaltung beim Filtern.
+
+Ich füge CSS für :focus-visible hinzu, erweitere katalogUI.js um Tastatur-Navigation und ARIA-Live-Region, und ergänze index.html um die Live-Region. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
