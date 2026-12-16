@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sonnenfang im Geäst
+2026-12-16
+
+![Sonnenfang im Geäst](20261216-141015.svg)
+
 ### Goldies goldener Moment
 2026-12-16
 
