@@ -3692,3 +3692,12 @@ Vorher verstanden: In diesem Schritt implementieren wir M177, um Sternpunkte mit
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'value')
 ```
+
+## Teil 399 (16.12.2026 10:49)
+Vorher verstanden: In diesem Schritt bauen wir dynamische Sternengrößen, differenzierte Farbtemperaturen und vertiefte spatial-3D-Parallax-Radien in das Sternenfeld ein. Zudem sichern wir Uniform-Attribute mit Guard-Clauses gegen undefinierte Eigenschafts-Zugriffe ab.
+
+Attribut `aGroesse` und räumlich erweiterte Radien in `himmel.js` integriert; Guard-Clauses für sichere Uniform-Pfade in `atmosphaere.js` hinzugefügt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
