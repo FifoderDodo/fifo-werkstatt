@@ -240,5 +240,11 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
 - [x] M179: Organisches Sternbild-Beleuchtungsnetz & Ambient Audio Resonanz II – Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen.
 
+## Meilensteine Version 185 (nächste Hauptversion)
+- [x] M181: Himmelskoordinaten-Projektion & Hemisphären-Tiefendämpfung – Koordinatengetreue Tiefenstaffelung der Himmelskuppel im Sternen-Shader zur Entzerrung der überlappenden Konstellationen im Sphärenzentrum.
+- [ ] M182: Interaktive Äquatorial- & Ekliptik-Grade – Präzise Gradnetz-Teilstriche mit Winkelbezeichnungen entlang des Himmelsäquators und der Ekliptik.
+- [ ] M183: Spektrale Präzessions-Projektion – Dynamische Neigung der Himmelsachse zur Visualisierung der astronomischen Präzession über Jahrtausende.
+- [ ] M184: Taktiler Sternenkarten-Export im Vektor-Stil – Hochaufgelöster SVG/Canvas-Export mit Messskalen und mythologischer Umrisszeichnung.
+
 ## Nächstes Mal
-M179 abgeschlossen: Dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen an den Audio-Resonanzwert gekoppelt. Beim nächsten Meilenstein die visuellen Kontraste der Sternbilder und UI-Komponenten weiter harmonisieren.
+M181 abgeschlossen: Hemisphären-Tiefenstaffelung in atmosphaere.js integriert, wodurch die Vorderseite glasklar hervortritt und die Sphärenmitte nicht mehr überladen wirkt. Beim nächsten Meilenstein (M182) die Gradnetz-Teilstriche für Äquator und Ekliptik mit Winkelmarkierungen interaktiv ergänzen.
