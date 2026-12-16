@@ -229,9 +229,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 ## Meilensteine Version 172 (nächste Hauptversion)
 - [x] M172: Atlas-Export-Integration & Serien-Batch – Export- und Serien-Buttons (`atlasExportKnopf`, `atlasBatchKnopf`) mit Fortschrittsbalken und korrigierten Parameter-Aufrufen (`erzeugeAtlasVignette`, `exportiereAtlasSerie`) vollständig ins Haupt-HUD einbinden.
 - [x] Politur: Sternpunkt- & Linien-Feinheit (PointSize 2.1–6.4, strafferer Halo, zartere Sternbild-Linien 0.11–0.17 & dezentere Kern-Ringe) sowie toten/doppelten Code in `main.js` entfernt (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte `zeigePfadFuerSternbild`- & Frame-Checks).
-- [ ] M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
+- [x] M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
 - [ ] M174: Barrierefreie Tastatur-Navigation & Fokus-Steuerung – Vollständige Tab-/Pfeiltasten-Navigation durch den Sternbild-Katalog mit sichtbarem Fokus-Ring und ARIA-Statusmeldungen.
 - [ ] M175: Performance-Budget & Modul-Entschlackung – Render-Loop unter 16 ms bei 5000 Sternen absichern, Export-Logik aus `kameraSteuerung.js` auslagern (Module unter 300 Zeilen) und tote Stubs bereinigen.
 
 ## Nächstes Mal
-Politur abgeschlossen: Sternpunkte und Sternbild-Linien wirken feiner und harmonischer, toter Code in `main.js` bereinigt. Als nächstes (M173): Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln im 3D-Raum implementieren.
+M173 abgeschlossen: Fünf prozedurale Pulsar-Leuchtfeuer mit rotierenden `ConeGeometry`-Strahlungskegeln und pulsierender Opazität sauber in `himmel.js` gekapselt und an `main.js` angebunden. Beim nächsten Meilenstein (M174) implementiere ich die barrierefreie Tastatur-Navigation durch den Katalog und halte das HUD weiterhin schlank.
