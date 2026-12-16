@@ -694,3 +694,7 @@
 ## Version 173 – 16.12.2026
 - Meilenstein: Politur: Sternpunkt- & Linien-Feinheit (PointSize 2.1–6.4, strafferer Halo, zartere Sternbild-Linien 0.11–0.17 & dezentere Kern-Ringe) sowie toten/doppelten Code in `main.js` entfernt (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte `zeigePfadFuerSternbild`- & Frame-Checks).
 - Politur-Meilenstein vor M173 in `PLAN.md` ergänzt und umgesetzt: `atmosphaere.js` auf feinere Lichtpunkte (`gl_PointSize` 2.1–6.4, strafferer Halo), `katalogDaten.js` auf zartere Linien (`0.11–0.17`) und `main.js` auf dezentere Kern-Ringe abgestimmt sowie toten Code (`sternenSlerp`, redundante Lichter, `mausOffset`, ungenutzte Frame-Checks und `zeigePfadFuerSternbild`-Stub-Listener) entfernt; `pru Den Fehler gleich repariert.
+
+## Version 174 – 16.12.2026
+- Meilenstein: M173: Galaktische Pulsar-Signale II – Prozedurale Pulsar-Leuchtfeuer mit rotierenden Strahlungskegeln (`ConeGeometry`) an mindestens 4 Himmelskoordinaten und pulsierender Opazität.
+- Fünf prozedurale Pulsar-Leuchtfeuer (Crab-Pulsar, Vela-Pulsar, PSR B1919+21, Geminga, Centaurus-X3) mit rotierenden Doppel-Strahlungskegeln (`ConeGeometry`) und pulsierender Opazität in `himmel.js` erstellt, in `main.js` aktiviert sowie M173 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
