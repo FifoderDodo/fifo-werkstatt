@@ -44,3 +44,12 @@ Hintergrundsterne für mehr Tiefe hinzugefügt und die Linienstärke/Sichtbarkei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 6 (17.12.2026 00:15, von Fifos KI)
+Vorher verstanden: Dieser Schritt ersetzt die klobigen, einheitlichen Stern-Kugeln durch feine Sternkerne mit prozeduraler Korona-Textur und erweitert den Nachthimmel um ein mehrschichtiges Sternenmeer samt Milchstraßenband. Dabei muss die Textur einen steilen Helligkeitsabfall haben, damit keine Pixelklumpen entstehen, und die Linien des Dodo-Sternbilds müssen weiterhin klar erkennbar bleiben.
+
+Die Dodo-Sterne leuchten jetzt mit unterschiedlich hellen Kernen, warmen sowie kühlen Farbtönen und einer zarten Strahlen-Korona vor einem tiefblauen Nachthimmel mit Tausenden Hintergrundsternen und einem sanft rotierenden Milchstraßenband. Die überflüssigen Lichtquellen in szene.js wurden entfernt, und das Projekt ist fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
