@@ -3858,3 +3858,12 @@ Export-Logik in neue Datei `export.js` ausgelagert, Messskalen und mythologische
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 416 (16.12.2026 15:25)
+Vorher verstanden: Dieser Schritt implementiert die mythologische Erzählebene, indem die Info-Karten um eine 3D-Visualisierung der Sternbild-Lore erweitert werden, wobei das Risiko besteht, die Info-Karten-Logik durch die zusätzliche Komplexität zu überladen. Die Integration erfolgt über das Store-Event-System, um die Entkopplung zu wahren und die UI-Kohärenz nicht zu gefährden.
+
+Habe in `infokarte.js` eine neue Struktur für die narrativen 3D-Skizzen implementiert, die bei Fokus-Events die mythologischen Pfade im 3D-Raum durch Hervorhebung der Sternbild-Geometrie organisch visualisieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
