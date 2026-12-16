@@ -490,143 +490,87 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   Store.subscribe("ruhe:an", () => { if (_fokusRetikel) entferneFokusRetikel(true); });
 }
 
-// M172: Atlas-Vignetten-Export-Hilfsfunktionen
+// M175: Entschlackter Atlas-Vignetten-Export
 export function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {}) {
-  const { renderer, szene, kamera } = { renderer: _renderer, szene: _szene, kamera: _kamera };
-  if (!renderer || !szene || !kamera) return null;
-
+  if (!_renderer || !_szene || !_kamera) return null;
   const { sternbild = null, mitLegende = true, qualitaet = 1.0 } = optionen;
-  const zielBreite = Math.floor(breite * qualitaet);
-  const zielHoehe = Math.floor(hoehe * qualitaet);
+  const zB = Math.floor(breite * qualitaet);
+  const zH = Math.floor(hoehe * qualitaet);
 
-  // Temporäre Render-Ziel-Textur
-  const renderTarget = new THREE.WebGLRenderTarget(zielBreite, zielHoehe, {
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
-    format: THREE.RGBAFormat,
-    type: THREE.UnsignedByteType,
-    encoding: THREE.sRGBEncoding
+  const renderTarget = new THREE.WebGLRenderTarget(zB, zH, {
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, encoding: THREE.sRGBEncoding
   });
 
-  // Kamera-Position sichern
-  const altPos = kamera.position.clone();
-  const altQuat = kamera.quaternion.clone();
+  const altPos = _kamera.position.clone();
+  const altQuat = _kamera.quaternion.clone();
   const altZiel = _steuerZiel ? _steuerZiel.clone() : new THREE.Vector3();
 
-  // Falls Sternbild angegeben: darauf fokussieren für Vignette
   if (sternbild && _sternZuSternbild) {
     const zentrum = berechneSternbildZentrum(sternbild);
     const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
-    kamera.position.copy(kameraEnde);
-    kamera.lookAt(weltZentrum);
+    _kamera.position.copy(kameraEnde);
+    _kamera.lookAt(weltZentrum);
   }
 
-  // Rendern
-  renderer.setRenderTarget(renderTarget);
-  renderer.render(szene, kamera);
-  renderer.setRenderTarget(null);
+  _renderer.setRenderTarget(renderTarget);
+  _renderer.render(_szene, _kamera);
+  _renderer.setRenderTarget(null);
 
-  // Kamera zurücksetzen
-  kamera.position.copy(altPos);
-  kamera.quaternion.copy(altQuat);
+  _kamera.position.copy(altPos);
+  _kamera.quaternion.copy(altQuat);
   if (_steuerZiel) _steuerZiel.copy(altZiel);
 
-  // Canvas für DataURL erzeugen
   const canvas = document.createElement('canvas');
-  canvas.width = zielBreite;
-  canvas.height = zielHoehe;
+  canvas.width = zB; canvas.height = zH;
   const ctx = canvas.getContext('2d');
-  
-  // Three.js Renderer-Content auf Canvas zeichnen
-  const gl = renderer.getContext();
-  const pixels = new Uint8Array(zielBreite * zielHoehe * 4);
+  const gl = _renderer.getContext();
+  const pixels = new Uint8Array(zB * zH * 4);
   gl.bindFramebuffer(gl.FRAMEBUFFER, renderTarget.framebuffer);
-  gl.readPixels(0, 0, zielBreite, zielHoehe, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  gl.readPixels(0, 0, zB, zH, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
-  // Vertikal spiegeln (WebGL Koordinaten)
-  const imgData = ctx.createImageData(zielBreite, zielHoehe);
-  for (let y = 0; y < zielHoehe; y++) {
-    const srcY = zielHoehe - 1 - y;
-    imgData.data.set(pixels.subarray(srcY * zielBreite * 4, (srcY + 1) * zielBreite * 4), y * zielBreite * 4);
+  const imgData = ctx.createImageData(zB, zH);
+  for (let y = 0; y < zH; y++) {
+    const srcY = zH - 1 - y;
+    imgData.data.set(pixels.subarray(srcY * zB * 4, (srcY + 1) * zB * 4), y * zB * 4);
   }
   ctx.putImageData(imgData, 0, 0);
 
-  // Legende zeichnen falls gewünscht
-  if (mitLegende && sternbild) {
-    zeichneVignettenLegende(ctx, sternbild, zielBreite, zielHoehe);
-  }
-
+  if (mitLegende && sternbild) zeichneVignettenLegende(ctx, sternbild, zB, zH);
   renderTarget.dispose();
   return canvas.toDataURL('image/png', 0.95);
 }
 
 function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
-  const padding = Math.floor(breite * 0.03);
-  const zeilenHoehe = Math.floor(hoehe * 0.025);
-  let y = padding + zeilenHoehe;
-
+  const pad = Math.floor(breite * 0.03);
+  const zH = Math.floor(hoehe * 0.025);
+  let y = pad + zH;
   ctx.save();
-  ctx.font = `${Math.floor(hoehe * 0.03)}px "Inter", system-ui, sans-serif`;
+  ctx.font = `${Math.floor(hoehe * 0.03)}px "Inter", sans-serif`;
   ctx.fillStyle = 'rgba(230, 242, 255, 0.95)';
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
-  ctx.shadowBlur = 4;
-  ctx.shadowOffsetY = 2;
-
-  // Titel
-  ctx.fillText(`${sternbild.name} — ${sternbild.latein || ''}`, padding, y);
-  y += zeilenHoehe * 1.5;
-
-  // Koordinaten
-  const zentrum = berechneSternbildZentrum(sternbild);
-  const ra = Math.atan2(zentrum.x, zentrum.z) * 180 / Math.PI * 12 / 180;
-  const dec = Math.asin(Math.max(-1, Math.min(1, zentrum.y / 99.4))) * 180 / Math.PI;
-  const raH = Math.floor(ra);
-  const raM = Math.floor((ra - raH) * 60);
-  const decSign = dec >= 0 ? '+' : '';
-  ctx.fillText(`Rektaszension: ${raH}h ${raM}m  |  Deklination: ${decSign}${dec.toFixed(1)}°`, padding, y);
-  y += zeilenHoehe * 1.4;
-
-  // Hellster Stern
-  if (sternbild.hellsterStern) {
-    ctx.fillText(`Hellster Stern: ${sternbild.hellsterStern}`, padding, y);
-    y += zeilenHoehe * 1.4;
-  }
-
-  // Sektor
-  if (sternbild.sektor) {
-    ctx.fillText(`Sektor: ${sternbild.sektor}`, padding, y);
-    y += zeilenHoehe * 1.4;
-  }
-
-  // Wasserzeichen
-  ctx.font = `${Math.floor(hoehe * 0.018)}px "Inter", system-ui, sans-serif`;
-  ctx.fillStyle = 'rgba(180, 215, 255, 0.5)';
-  ctx.fillText('Himmelsdom-Atlas — Vignette', breite - padding - 220, hoehe - padding);
-
+  ctx.fillText(`${sternbild.name} — ${sternbild.latein || ''}`, pad, y);
+  y += zH * 1.5;
+  const z = berechneSternbildZentrum(sternbild);
+  const ra = Math.atan2(z.x, z.z) * 180 / Math.PI * 12 / 180;
+  const dec = Math.asin(Math.max(-1, Math.min(1, z.y / 99.4))) * 180 / Math.PI;
+  ctx.fillText(`RA: ${Math.floor(ra)}h ${Math.floor((ra % 1) * 60)}m | Dec: ${dec >= 0 ? '+' : ''}${dec.toFixed(1)}°`, pad, y);
   ctx.restore();
 }
 
-// M172: Batch-Export aller Sternbilder als Promise-Sequenz
 export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
-  const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 300, onProgress = null } = optionen;
-  const ergebnisse = [];
+  const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 250, onProgress = null } = optionen;
   const gesamt = sternbilder.length;
-
   for (let i = 0; i < gesamt; i++) {
-    const sb = sternbilder[i];
-    const dataUrl = erzeugeAtlasVignette(breite, hoehe, { sternbild: sb, mitLegende: true, qualitaet });
+    const dataUrl = erzeugeAtlasVignette(breite, hoehe, { sternbild: sternbilder[i], mitLegende: true, qualitaet });
     if (dataUrl) {
       const link = document.createElement('a');
-      link.download = `Atlas_${sb.name}.png`;
+      link.download = `Atlas_${sternbilder[i].name}.png`;
       link.href = dataUrl;
       link.click();
-      ergebnisse.push(dataUrl);
     }
     if (onProgress) onProgress(i + 1, gesamt);
     await new Promise(r => setTimeout(r, verzögerung));
   }
-  return ergebnisse;
 }
 
 export function aktualisiereKameraSteuerung(dt = 0.016) {
