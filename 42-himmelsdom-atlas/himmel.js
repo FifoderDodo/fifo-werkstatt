@@ -131,7 +131,7 @@ export function aktualisiereSternschnuppen(dt) {
   }
 }
 
-export function aktualisiereHimmel(cam, mausOffset, dt) {
+export function aktualisiereHimmel(cam, dt) {
   aktualisiereSternenstaub(dt);
   aktualisiereDeepSpaceNebel(dt);
   aktualisiereSternschnuppen(dt);
