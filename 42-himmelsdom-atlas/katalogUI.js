@@ -108,21 +108,19 @@ export function initialisiereAtlasExport(sternbilder) {
   const batchKnopf = document.getElementById("atlasBatchKnopf");
   const statusEl = document.getElementById("atlasStatus");
   const fortschrittBox = document.getElementById("atlasExportFortschritt");
-  const aktuellEl = document.getElementById("exportAktuell");
-  const prozentEl = document.getElementById("exportProzent");
-  const balkenEl = document.getElementById("exportBalken");
 
   if (knopf) {
     knopf.addEventListener("click", () => {
       const aktiv = Store.get("fokus.sternbild") || (sternbilder && sternbilder[0]);
       if (!aktiv) return;
       const url = erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true });
-      if (!url) return;
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `atlas-${(aktiv.name || "sternbild").toLowerCase().replace(/\s+/g, "-")}.png`;
-      a.click();
-      if (statusEl) statusEl.textContent = `Export: ${aktiv.name}`;
+      if (url) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `atlas-${(aktiv.name || "sternbild").toLowerCase().replace(/\s+/g, "-")}.png`;
+        a.click();
+        if (statusEl) statusEl.textContent = `Export: ${aktiv.name}`;
+      }
     });
   }
 
@@ -141,18 +139,17 @@ export function initialisiereAtlasExport(sternbilder) {
           verzögerung: 180,
           onProgress: (nr, gesamt) => {
             const pct = Math.round((nr / gesamt) * 100);
-            if (aktuellEl) aktuellEl.textContent = `${nr} / ${gesamt}`;
-            if (prozentEl) prozentEl.textContent = `${pct}%`;
-            if (balkenEl) balkenEl.style.width = `${pct}%`;
+            const b = document.getElementById("exportBalken");
+            document.getElementById("exportAktuell").textContent = `${nr} / ${gesamt}`;
+            document.getElementById("exportProzent").textContent = `${pct}%`;
+            if (b) b.style.width = `${pct}%`;
           }
         });
         if (statusEl) statusEl.textContent = "Serie fertig";
       } finally {
         laeuft = false;
         batchKnopf.disabled = false;
-        setTimeout(() => {
-          if (fortschrittBox) fortschrittBox.style.display = "none";
-        }, 1200);
+        setTimeout(() => { if (fortschrittBox) fortschrittBox.style.display = "none"; }, 1200);
       }
     });
   }
