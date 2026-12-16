@@ -3674,3 +3674,12 @@ Bloom- und LOD-Uniforms für nadelscharfe Sternenpunkte feineingestellt sowie HU
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 397 (16.12.2026 10:37)
+Vorher verstanden: In Meilenstein M177 werden variierende Sternengrößen nach scheinbarer Helligkeit (Mag 1.0–6.0), organische Farbtemperaturen (O, B, A, F, G, K, M) sowie ein 3D-Tiefen-Parallax-Effekt bei Kamerabewegungen in himmel.js implementiert. Schlägt die Parallax-Interpolation fehl oder ist der Offset zu stark, könnten Sterne bei Kameradrehungen verzerrt wirken oder unnatürlich springen.
+
+Dynamische Sternengrößen, Farbtemperatur-Modulation und tiefenabhängigen 3D-Parallax-Versatz in himmel.js integriert und den Fortschritt in PLAN.md dokumentiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
