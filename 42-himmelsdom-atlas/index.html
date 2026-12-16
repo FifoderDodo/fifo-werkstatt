@@ -40,19 +40,20 @@
     }
     button { font-family: inherit; }
     :root {
-      --hud-scale: 1;
+      --hud-scale: 1.1;
     }
     .hud-glas {
-      background: rgba(3, 7, 18, 0.35);
-      border: 1px solid rgba(130, 185, 245, 0.08);
-      border-radius: 6px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(180, 225, 255, 0.05);
-      color: rgba(230, 242, 255, 0.92);
-      letter-spacing: 0.03em;
-      font-weight: 400;
+      background: rgba(5, 12, 28, 0.45);
+      border: 1px solid rgba(150, 200, 255, 0.12);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+      color: rgba(240, 248, 255, 0.95);
+      letter-spacing: 0.04em;
+      font-weight: 450;
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
       transform-origin: top left;
+      transform: scale(var(--hud-scale));
     }
     body.kontrast-plus .hud-glas {
       background: rgba(3, 7, 18, 0.88);
@@ -99,10 +100,10 @@
     }
     #katalogContainer {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      width: 196px;
-      max-height: 29vh;
+      top: 10px;
+      left: 10px;
+      width: 160px;
+      max-height: 24vh;
       overflow-y: auto;
       z-index: 900;
       padding: 6px 7px;
@@ -129,18 +130,20 @@
       }
     }
     @media (min-width: 480px) and (max-width: 639px) {
-      #katalogContainer { width: 176px; }
+      #katalogContainer { width: 168px; }
     }
     @media (min-width: 640px) and (max-width: 899px) {
-      #katalogContainer { width: 186px; }
+      #katalogContainer { width: 172px; }
     }
     @media (min-width: 900px) {
-      #katalogContainer { width: 196px; }
+      #katalogContainer { width: 176px; }
     }
     .hinweis-box {
       position: fixed;
-      bottom: 14px;
+      bottom: 10px;
       left: 50%;
+      padding: 4px 12px;
+      font-size: 0.75rem;
       transform: translateX(-50%);
       z-index: 900;
       text-align: center;
