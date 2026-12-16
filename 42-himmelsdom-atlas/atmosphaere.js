@@ -2,8 +2,8 @@
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.32 },
-  uKernExponent: { value: 68.0 },
+  uBloomSchwelle: { value: 0.36 },
+  uKernExponent: { value: 145.0 },
   uLodNah: { value: 16.0 },
   uLodFern: { value: 250.0 },
   uLodMinOpazitaet: { value: 0.45 },
@@ -91,10 +91,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung);
 
-        float basisGroesse = 720.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.4, nahSkala) * (1.1 + 0.9 * aIntensitaet);
-        float minGroesse = 2.8;
-        gl_PointSize = clamp(sterngroesse, minGroesse, 6.2);
+        float basisGroesse = 560.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.35, nahSkala) * (1.0 + 0.85 * aIntensitaet);
+        float minGroesse = 1.5;
+        gl_PointSize = clamp(sterngroesse, minGroesse, 5.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -127,12 +127,12 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, mix(0.20, 0.14, vBewegungsStabil), d);
-        float taaDaempfung = mix(1.0, 1.0 - 0.3 * uTaaStaerke, vBewegungsStabil);
+        float randWeich = smoothstep(1.0, mix(0.28, 0.20, vBewegungsStabil), d);
+        float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
         float kernExp = uKernExponent * taaDaempfung;
         float kern = exp(-d * d * kernExp);
         float hellFaktor = smoothstep(0.70, 1.45, vIntensitaet);
-        float halo = exp(-d * d * 5.2) * (0.24 + 0.14 * hellFaktor);
+        float halo = exp(-d * d * 9.5) * (0.14 + 0.10 * hellFaktor);
 
         // Spektrale Farbe: bei aktiv = Mischung aus Shader-Berechnung und Vertex-Farbe
         vec3 spektralBerechnet = spektralFarbeAusKlasse(vSpektral);
@@ -140,10 +140,10 @@ export function aktiviereSternFunkeln(sternMesh) {
         spektralFarbe = mix(vec3(1.0), spektralFarbe, uSpektralModulation);
 
         // Subtile Farbtrennung bei hellen Sternen: weißer Kern, spektral betonte Korona
-        float kernMix = kern * (0.55 + 0.25 * hellFaktor);
+        float kernMix = kern * (0.60 + 0.25 * hellFaktor);
         vec3 koronaFarbe = mix(spektralFarbe, spektralBerechnet, uSpektralAktiv * hellFaktor * 0.48);
         vec3 leuchten = mix(koronaFarbe, vec3(1.0), kernMix);
-        float staerke = (kern * 3.2 + halo * 1.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 4.4 + halo * 0.95) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         float alpha = clamp(staerke, 0.0, 1.0);
         gl_FragColor = vec4(leuchten, alpha);
       }
@@ -211,7 +211,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.135 * clusterIntensitaet);
+      clusterStaerke.push(0.085 * clusterIntensitaet);
     }
   });
 
@@ -245,7 +245,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         float dist = length(mvPosition.xyz);
         float clusterLod = 1.0 - 0.55 * smoothstep(55.0, 128.0, dist);
         vStaerke = aStaerke * atmen * clusterLod;
-        gl_PointSize = clamp(720.0 / max(-mvPosition.z, 10.0), 12.0, 64.0);
+        gl_PointSize = clamp(480.0 / max(-mvPosition.z, 10.0), 8.0, 38.0);
         gl_Position = projectionMatrix * mvPosition;
       }
     `,
