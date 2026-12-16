@@ -3719,3 +3719,12 @@ Stern-Kernschärfe in `atmosphaere.js` auf 245.0 erhöht, um „Blob“-Effekte 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 402 (16.12.2026 11:19)
+Vorher verstanden: In diesem Schritt implementieren wir M179 für dynamische Linien-Aura-Pulse und adaptive Nebel-Resonanzen, indem wir die Funkel- und Cluster-Shader-Uniforms in `atmosphaere.js` dynamisch an die Web-Audio-Resonanz und zeitliche Pulsation koppeln. Schiefgehen könnte ein Zirkulär-Import oder unruhiges Flimmern der Leuchtstärke, was wir durch Absicherung der Audio-Abfrage und sanfte Dämpfung verhindern
+
+Audio-adaptive Nebel-Resonanz und Aura-Pulse im Funkel- und Cluster-Shader integriert; PLAN.md aktualisiert und M179 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
