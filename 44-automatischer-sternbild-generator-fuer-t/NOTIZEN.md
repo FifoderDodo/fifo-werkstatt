@@ -197,3 +197,12 @@ E71 (Dodo-Sternbild) hinzugefügt, Linien-Opazität in `sternbild.js` für klare
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 23 (16.12.2026 19:29)
+Vorher verstanden: Dieser Schritt integriert das "Dodo"-Sternbild in die Generator-Logik und verfeinert die Linienführung für eine stimmige 3D-Präsentation. Dabei kann bei der Definition der Punkt-Indizes oder der Kamerapositionierung eine falsche räumliche Perspektive entstehen.
+
+Das Sternbild Dodo wurde erfolgreich in `sterne.js` hinzugefügt, und die Logik in `sternbild.js` verarbeitet nun die Verbindungen dynamisch. Damit ist das Projekt wunschgemäß fertiggestellt; toter Code wurde nicht gefunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
