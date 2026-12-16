@@ -423,6 +423,7 @@ los((dt) => {
  */
 let _frameZaehler = 0;
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
+  aktualisiereHimmel(cam, null, dt);
   _frameZaehler++;
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * (Store.get("zeit.speed") || 1));
