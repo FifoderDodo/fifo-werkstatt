@@ -259,7 +259,8 @@ export function justiereClusterHalo(opt = {}) {
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = opt.kernKontrast || 1.45;
 }
 
-export function justiereSternbildLichtstreuung(sternbildName, { weichheit = 0.55, kernKontrast = 1.45, bloomFaktor = 0.85 } = {}) {
+export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
+  const { weichheit = 0.55, kernKontrast = 1.45, bloomFaktor = 0.85 } = opt;
   if (sternbildName !== "Der Himmlische Nusssammler") return;
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
   if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
