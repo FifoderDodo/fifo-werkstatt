@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Käferkurs
+2026-12-16
+
+![Käferkurs](20261216-142005.svg)
+
 ### Sonnenfang im Geäst
 2026-12-16
 
