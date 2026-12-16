@@ -4,7 +4,7 @@ import { gibAudioResonanz } from "./infokarte.js";
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.48 },
-  uKernExponent: { value: 180.0 },
+  uKernExponent: { value: 58.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -82,9 +82,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float hemiFaktor = mix(0.38, 1.0, domTiefe);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung) * hemiFaktor;
 
-        float basisGroesse = 560.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.35, nahSkala) * (1.0 + 0.85 * aIntensitaet) * mix(0.72, 1.04, domTiefe);
-        gl_PointSize = clamp(sterngroesse, 1.4, 5.4);
+        float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.25, nahSkala) * (1.0 + 0.5 * aIntensitaet) * mix(0.8, 1.0, domTiefe);
+        gl_PointSize = clamp(sterngroesse, 1.8, 4.8);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -282,7 +282,7 @@ export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
     _clusterUniforms.uLeuchtStaerke.value = 1.05 + Math.sin(zeit * 2.4) * 0.1 + audioWert * 0.5;
   }
   if (_funkelUniforms.uBloomSchwelle) {
-    _funkelUniforms.uBloomSchwelle.value = 0.36 + Math.sin(zeit * 1.7) * 0.04 + audioWert * 0.15;
+    _funkelUniforms.uBloomSchwelle.value = 0.38 + audioWert * 0.05;
   }
 
   if (kamera?.position && kamera?.quaternion) {
