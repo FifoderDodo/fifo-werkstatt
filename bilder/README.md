@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Dezemberkuppel über der Schlafstadt
 2026-12-16
 
-![Dezemberkuppel über der Schlafstadt](20261216-232222.svg)
+![Dezemberkuppel über der Schlafstadt](20261216-232826.svg)
 
 ### Euphorische Frostspinne
 2026-12-16
