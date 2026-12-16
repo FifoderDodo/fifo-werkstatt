@@ -2,8 +2,8 @@
 import { buehne, steuerung } from "./buehne.js";
 import { erzeugeWeltraum, funkleSterne } from "./szene.js";
 
-const { szene, kamera, renderer, los } = buehne(0x020205);
-kamera.position.set(0, 0, 10);
+const { szene, kamera, renderer, los } = buehne(0x030714);
+kamera.position.set(0, 0.5, 9.5);
 steuerung(kamera, renderer);
 
 erzeugeWeltraum(szene);
