@@ -188,3 +188,12 @@ Dodo-Sternbild-Daten in sterne.js ergänzt (8 Sterne mit Namen, Positionen, Hell
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Design ist sehr schlicht und weist eine gute Lesbarkeit auf. Allerdings wirken die Linien der Sternverbindungen sehr dünn und pixelig. Es gibt keine nennenswerten Überdeckungen, aber das Interface wirkt insgesamt sehr einfach und wenig atmosphärisch. Der schwarze Streifen am unteren Rand stört d Behebe genau das.
 ```
+
+## Teil 22 (16.12.2026 19:11)
+Vorher verstanden: Ich integriere das Dodo-Sternbild (E71) in die `sterne.js` und optimiere die Darstellung der Linien, indem ich die Material-Opazität leicht anpasse und den CSS-Container für die UI in der `index.html` sauberer gestalte, um den unschönen Rand zu entfernen. Dabei könnte es zu Clipping-Fehlern kommen, wenn die Koordinaten des neuen Sternbilds zu weit vom Zentrum abweichen, was ich durch eine vorsicht
+
+E71 (Dodo-Sternbild) hinzugefügt, Linien-Opazität in `sternbild.js` für klarere Optik angepasst und CSS-Ränder in `index.html` entfernt. Tests erfolgreich. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
