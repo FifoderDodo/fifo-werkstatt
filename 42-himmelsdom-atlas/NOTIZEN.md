@@ -3579,3 +3579,12 @@ Politur-Meilenstein vor M173 in `PLAN.md` ergänzt und umgesetzt: `atmosphaere.j
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 387 (16.12.2026 01:17, von Fifos KI)
+Vorher verstanden: Für Meilenstein M173 sollen 5 prozedurale Pulsar-Leuchtfeuer mit rotierenden `ConeGeometry`-Strahlungskegeln und pulsierender Opazität an verschiedenen Himmelskoordinaten in `himmel.js` erzeugt und über `main.js` aktualisiert werden; schiefgehen könnten zu dominante oder undurchsichtige Kegel sowie doppelte Funktionsnamen mit dem bisherigen Stub in `main.js`.
+
+Meilenstein M173 umgesetzt und abgehakt: `erzeugePulsarSignale` und `aktualisierePulsarSignale` in `himmel.js` (geteilte `SphereGeometry`/`ConeGeometry` an 5 Koordinaten mit rotierenden Zwillingskegeln und pulsierender Opazität) implementiert, in `main.js` eingebunden, den leeren Stub entfernt und `PLAN.md` aktualisiert (`SELBSTTEST OK`, `BROWSER OK`). (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Hauptproblem ist der Mangel an ästhetischer Priorisierung: Das Interface wirkt sehr technisch und blockiert die Ränder, ist aber gut organisiert. Es gibt keine groben Klumpen oder Überstrahlungen, da das Design bewusst dunkel gehalten ist. Der Hauptmangel ist die hohe Informationsdichte, die den Behebe genau das.
+```
