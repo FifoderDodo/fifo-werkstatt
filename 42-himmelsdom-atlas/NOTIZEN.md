@@ -3759,3 +3759,12 @@ Basiswerte für Bloom- und Leuchtstärke in `atmosphaere.js` entkoppelt und per 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 406 (16.12.2026 12:33)
+Vorher verstanden: Der Himmelsdom zeigt Vorder- und Rückseite der Sternensphäre gleich hell, wodurch sich Sternbilder im Zentrum optisch überlagern und drängen; ich dämpfe die rückwärtige Himmelskalotte tiefenabhängig im Vertex-Shader ab und staffele die Himmelskoordinaten-Projektion, wobei fehlerhafte Z-Werte Punkte unsichtbar machen könnten.
+
+Hemisphären-Tiefenstaffelung in die Sternen- und Cluster-Shader integriert, um Überlagerungen im Sphärenzentrum zu entzerren, und atmosphaere.js unter 300 Zeilen gestrafft. FRAGE: Welches Äquinoktium (J2000.0 oder J2025.0) soll als Standard-Epoche für die Himmelskoordinaten-Präzession herangezogen werden?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
