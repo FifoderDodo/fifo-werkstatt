@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodos Park-Skizze
+2026-12-16
+
+![Dodos Park-Skizze](20261216-113258.svg)
+
 ### Park-Check bei 8 Grad
 2026-12-16
 
