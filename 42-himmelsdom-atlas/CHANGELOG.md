@@ -718,3 +718,7 @@
 ## Version 179 – 16.12.2026
 - Meilenstein: M177: Organic Starlight & Dynamic Stellar Magnitudes – Variierende Sternengrößen, Farbtemperaturen und ein organischeres 3D-Tiefen-Parallax-Gefühl.
 - Attribut `aGroesse` und räumlich erweiterte Radien in `himmel.js` integriert; Guard-Clauses für sichere Uniform-Pfade in `atmosphaere.js` hinzugefügt.
+
+## Version 180 – 16.12.2026
+- Meilenstein: M178: UI-Entzerrung & Immersiver Vollbild-Archivmodus – Responsive Neustrukturierung der HUD-Panels zur Vermeidung von Sicht-Verdeckung des Himmelsdoms.
+- HUD-Skalierung im CSS auf einen sauberen 1:1-Maßstab vereinheitlicht, Katalog-Container und Hinweis-Boxen schlanker an den Bildschirmrändern positioniert sowie M178 im PLAN.md als erledigt markiert.
