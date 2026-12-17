@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wurm im Grashimmel
+2026-12-17
+
+![Wurm im Grashimmel](20261217-080905.svg)
+
 ### Dezemberkuppel über der Schlafstadt
 2026-12-16
 
