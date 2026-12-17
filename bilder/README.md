@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Himmelsdom-Atlas: Version 2
 2026-12-17
 
-![Himmelsdom-Atlas: Version 2](20261217-114319.svg)
+![Himmelsdom-Atlas: Version 2](20261217-115627.svg)
 
 ### Sternenglühen am Himmelsdom-Atlas
 2026-12-17
