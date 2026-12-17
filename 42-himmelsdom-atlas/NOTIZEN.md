@@ -4005,3 +4005,12 @@ Das Atlas-Panel zeigt nun vier Sternbilder sauber ohne Abschneiden (`214px`, `27
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 431 (17.12.2026 08:17)
+Vorher verstanden: Ich implementiere M186 - ein automatisches Performance- & Qualitäts-Budget mit Live-Frametime-Überwachung (Ziel < 16ms bei 5000 Sternen), adaptiver Partikel-Drosselung und automatischer NaN-/WebGL-Kontextverlust-Wiederherstellung. Das System muss in den bestehenden Render-Loop integriert werden und die Partikelsysteme (Sterne, Sternenstaub, Nebel, Meteor-Schauer) dynamisch skalieren können.
+
+Ich erstelle ein neues Modul `performanceBudget.js` für die Überwachung und Drosselung, erweitere `main.js` um die Integration in den Render-Loop, und ergänze `himmel.js` mit dynamischen Partikel-Anzahl-Settern für adaptive Qualität. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
