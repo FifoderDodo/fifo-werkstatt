@@ -3987,3 +3987,12 @@ Vier neue messbare Meilensteine (M185–M188) für Version 190 in `PLAN.md` eing
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 429 (17.12.2026 01:43, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde soll den fehlerhaften Delta-Aufruf von `aktualisiereHimmel(cam, null, dt)` in `main.js` reparieren, doppelte und ungenutzte Imports sowie tote Frame-Allokationen entfernen, die Sternen-Brillanz leicht schärfen und fehlende Emoji-Glyphen im Atlas-HUD durch saubere Unicode-Symbole ersetzen; schiefgehen könnte dabei, dass entfernte Referenzen noch anderswo gebraucht werden oder di
+
+Politur-Meilenstein vor M186 in `PLAN.md` eingetragen und umgesetzt: `aktualisiereHimmel(cam, dt)` erhält nun das echte Zeit-Delta (wodurch Sternenstaub, Deep-Space-Nebel und Sternschnuppen wieder animieren), doppelte/tote Imports und ungenutzte Quaternion-Allokationen pro Frame in `main.js` wurden entfernt, die Sternen-Brillanz leicht geschärft und die fehlenden Emoji-Kästen im Atlas-HUD (`index. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die Skalierung der Sterne: Viele Sterne werden als unnatürliche, leicht blockartige Klumpen statt als feine Lichtpunkte dargestellt, was die Detailtreue mindert. Die Benutzeroberfläche ist zwar funktional, wirkt aber durch die sehr kleinen, gedrängten Bedienelemente und die star Behebe genau das.
+```
