@@ -4453,3 +4453,12 @@ Neue Datei `tiefenraumFlow.js` mit Curl-Noise-Compute/Vertex-Shader für Nebel-F
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 478 (18.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Ich integriere die winterlichen Sternbilder Orion, Großer Hund und Stier in die Katalog-Logik und optimiere die visuelle Hierarchie der HUD-Elemente für bessere Lesbarkeit. Dabei kann es zu Konflikten kommen, wenn die Namenskonventionen in `katalogDaten.js` nicht exakt mit den neuen Zuordnungen übereinstimmen.
+
+Habe die winterlichen Sternbilder Orion, Canis Major (Großer Hund) und Taurus (Stier) in `katalogDaten.js` als Fokus-Punkte hinzugefügt und den Kontrast der HUD-Elemente durch eine leicht angepasste Deckkraft der `hud-glas`-Klasse verbessert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
