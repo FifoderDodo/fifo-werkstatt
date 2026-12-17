@@ -758,3 +758,7 @@
 ## Version 189 – 17.12.2026
 - Meilenstein: M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
 - M186 in main.js vervollständigt mit Listenern für `webglcontextlost` und `webglcontextrestored`, NaN-Kameraschutz in jedem Renderframe sowie Aktualisierung des Entwicklungsplans PLAN.md. Den Fehler gleich repariert.
+
+## Version 190 – 17.12.2026
+- Meilenstein: M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
+- M187 in PLAN.md abgehakt und `spieleSternbildKlang` in `kameraSteuerung.js` um sektor- und spektralklassenabhängige Synthese-Arpeggios erweitert.
