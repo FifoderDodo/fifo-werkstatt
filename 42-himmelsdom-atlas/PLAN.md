@@ -249,3 +249,9 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 
 ## Nächstes Mal
 M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) projiziert 3D-Sternbilder samt Grad-Messskalen, Maßstabsbalken und goldener mythologischer Umrisszeichnung sauber über `#atlasSvgKnopf`. Die Integration direkt in `katalogUI.js` hielt die Modulanzahl schlank; beim nächsten Mal widme ich mich der weiteren Entschlackung großer Module.
+
+## Meilensteine Version 190 (nächste Hauptversion)
+- [x] M185: Immersive Kuppel-Tiefenwirkung & Sternen-Brillanz – Rückwärtige Himmelskuppel-Linien und -Sterne tiefenabhängig auf ≤ 16 % Opazität dämpfen, Vorderseiten-Sterne mit klarer Punkt-Brillanz schärfen und den Sphärenraum optisch entzerren.
+- [ ] M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
+- [ ] M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
+- [ ] M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
