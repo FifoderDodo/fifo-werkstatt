@@ -82,15 +82,16 @@ export function erzeugeDeepSpaceNebel(gruppe) {
   _nebelGruppe = new THREE.Group();
   _nebelGruppe.name = "DeepSpaceNebel";
   const schichten = [
-    { farbe: 0x24468a, anzahl: 220, radiusBasis: 104, radiusVarianz: 14, geschwindigkeit: 0.08, dichte: 0.6 },
-    { farbe: 0x3b246b, anzahl: 180, radiusBasis: 108, radiusVarianz: 18, geschwindigkeit: 0.05, dichte: 0.45 },
-    { farbe: 0x1c5a7a, anzahl: 150, radiusBasis: 112, radiusVarianz: 22, geschwindigkeit: 0.03, dichte: 0.35 }
+    { farbe: 0x24468a, anzahl: 220, radiusBasis: 104, radiusVarianz: 14, geschwindigkeit: 0.08, dichte: 0.6, tiefe: 0.0 },
+    { farbe: 0x3b246b, anzahl: 180, radiusBasis: 108, radiusVarianz: 18, geschwindigkeit: 0.05, dichte: 0.45, tiefe: 0.33 },
+    { farbe: 0x1c5a7a, anzahl: 150, radiusBasis: 112, radiusVarianz: 22, geschwindigkeit: 0.03, dichte: 0.35, tiefe: 0.66 }
   ];
   schichten.forEach((cfg, idx) => {
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(cfg.anzahl * 3);
     const phasen = new Float32Array(cfg.anzahl);
     const amps = new Float32Array(cfg.anzahl);
+    const seeds = new Float32Array(cfg.anzahl * 2);
     const th0 = idx * 2.1;
     for (let i = 0; i < cfg.anzahl; i++) {
       const th = th0 + (Math.random() - 0.5) * 1.4;
@@ -101,10 +102,13 @@ export function erzeugeDeepSpaceNebel(gruppe) {
       pos[i * 3 + 2] = Math.sin(th) * Math.cos(ph) * r;
       phasen[i] = Math.random() * Math.PI * 2;
       amps[i] = 0.5 + Math.random() * 0.5;
+      seeds[i * 2] = Math.random() * 100.0;
+      seeds[i * 2 + 1] = Math.random() * 100.0;
     }
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
     geo.setAttribute("aAmp", new THREE.BufferAttribute(amps, 1));
+    geo.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 2));
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uFarbe: { value: new THREE.Color(cfg.farbe) },
@@ -113,7 +117,8 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uStrömung: { value: new THREE.Vector3(0.02, 0.01, 0.015) },
         uDichte: { value: cfg.dichte },
         uBenutzerEinfluss: { value: 0.0 },
-        uKameraGeschw: { value: 0.0 }
+        uKameraGeschw: { value: 0.0 },
+        uTiefe: { value: cfg.tiefe }
       },
       vertexShader: `
         uniform float uZeit;
@@ -122,24 +127,50 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uniform float uDichte;
         uniform float uBenutzerEinfluss;
         uniform float uKameraGeschw;
+        uniform float uTiefe;
         attribute float aPhase;
         attribute float aAmp;
+        attribute vec2 aSeed;
         varying float vDichte;
         varying float vTurbulenz;
+        varying float vTiefe;
+        // Simple hash for pseudo-random
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        // 2D curl noise for organic flow
+        vec2 curlNoise(vec2 p, float t) {
+          float eps = 0.01;
+          float n1 = hash(p + vec2(eps, 0.0) + t);
+          float n2 = hash(p - vec2(eps, 0.0) + t);
+          float n3 = hash(p + vec2(0.0, eps) + t);
+          float n4 = hash(p - vec2(0.0, eps) + t);
+          return vec2(n2 - n1, n4 - n3) * 0.5;
+        }
         void main(){
           vec3 p = position;
           float t = uZeit * uStrömung.y + aPhase;
+          // Base flow
           p.x += sin(t + p.z * 0.05) * (1.5 + uTurbulenz * 4.0) * aAmp;
           p.y += cos(t * 0.7 + p.x * 0.03) * (1.0 + uTurbulenz * 3.0) * aAmp;
           p.z += sin(t * 1.3 + p.y * 0.04) * (1.2 + uTurbulenz * 3.5) * aAmp;
           p += uStrömung * uZeit * 0.5;
-          float benutzerWelle = sin(uZeit * 2.0 + length(position.xz) * 0.1) * uBenutzerEinfluss * 2.0;
-          p.y += benutzerWelle;
+          // Curl-noise organic flow (layered by depth)
+          vec2 flowPos = p.xz * 0.02 + uZeit * 0.03;
+          vec2 curl = curlNoise(flowPos + aSeed, uZeit * 0.1) * (0.8 + uTiefe * 0.4) * aAmp * (1.0 + uTurbulenz * 2.0);
+          p.x += curl.x;
+          p.z += curl.y;
+          // User presence: radial compression wave
+          float distXZ = length(p.xz);
+          float userWave = sin(uZeit * 1.5 + distXZ * 0.08) * uBenutzerEinfluss * (1.5 + uTiefe * 1.0) * smoothstep(0.0, 80.0, 100.0 - distXZ);
+          p.y += userWave;
+          // Camera turbulence: high-frequency jitter
+          float camJitter = hash(aSeed + uZeit * 10.0) * uKameraGeschw * 0.5 * aAmp;
+          p.xyz += camJitter;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           float dist = max(15.0, -mv.z);
           gl_PointSize = clamp(480.0 / dist * (0.8 + uDichte * 0.4), 2.5, 14.0);
           vDichte = uDichte;
           vTurbulenz = uTurbulenz + uKameraGeschw * 0.5;
+          vTiefe = uTiefe;
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -149,11 +180,13 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uniform float uBenutzerEinfluss;
         varying float vDichte;
         varying float vTurbulenz;
+        varying float vTiefe;
         void main(){
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
           float kern = exp(-d * d * 3.0) * (1.0 - d * 0.7);
-          float rand = 0.06 + vDichte * 0.12 + vTurbulenz * 0.08 + uBenutzerEinfluss * 0.05;
+          // Deeper layers more responsive to turbulence
+          float rand = 0.06 + vDichte * 0.12 + vTurbulenz * 0.08 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
       `,
@@ -174,13 +207,19 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
   _nebelGruppe.rotation.y -= basisRotation + turbulenzRotation;
   _nebelGruppe.children.forEach(c => {
     const u = c.material.uniforms;
-    u.uZeit.value += dt * c.userData.config.geschwindigkeit;
-    u.uTurbulenz.value += (turbulenz - u.uTurbulenz.value) * 0.08;
-    u.uKameraGeschw.value += (kameraGeschw - u.uKameraGeschw.value) * 0.1;
+    const cfg = c.userData.config;
+    u.uZeit.value += dt * cfg.geschwindigkeit;
+    // Smoothed turbulence with depth-dependent responsiveness
+    u.uTurbulenz.value += (turbulenz - u.uTurbulenz.value) * (0.05 + cfg.tiefe * 0.05);
+    u.uKameraGeschw.value += (kameraGeschw - u.uKameraGeschw.value) * 0.08;
+    // Organic user influence: ease-in/out curve for natural swell
     const zielEinfluss = benutzerNahe ? 1.0 : 0.0;
-    u.uBenutzerEinfluss.value += (zielEinfluss - u.uBenutzerEinfluss.value) * 0.05;
-    u.uStrömung.value.x += (Math.sin(u.uZeit.value * 0.3) * 0.005 - u.uStrömung.value.x) * 0.02;
-    u.uStrömung.value.z += (Math.cos(u.uZeit.value * 0.2) * 0.005 - u.uStrömung.value.z) * 0.02;
+    const diff = zielEinfluss - u.uBenutzerEinfluss.value;
+    u.uBenutzerEinfluss.value += diff * (0.03 + Math.abs(diff) * 0.07);
+    // Flow field evolves slowly with time
+    u.uStrömung.value.x += (Math.sin(u.uZeit.value * 0.25) * 0.006 - u.uStrömung.value.x) * 0.015;
+    u.uStrömung.value.z += (Math.cos(u.uZeit.value * 0.18) * 0.006 - u.uStrömung.value.z) * 0.015;
+    u.uStrömung.value.y += (Math.sin(u.uZeit.value * 0.12) * 0.002 - u.uStrömung.value.y) * 0.01;
   });
 }
 
