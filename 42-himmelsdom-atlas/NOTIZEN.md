@@ -4174,3 +4174,12 @@ Export-Logik in `atlasExport.js` ausgelagert, um `kameraSteuerung.js` zu entlast
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 449 (17.12.2026 14:09)
+Vorher verstanden: Dieser Schritt verbessert die visuelle Geschmeidigkeit des Himmelsdom-Atlas durch harmonische Easing-Kurven in der UI und startet Version 192 mit der dynamischen Distanzsteuerung für IAU-Grenzlinien. Schiefgehen kann eine fehlerhafte Tiefensortierung der transparenten Linien, die zu Flackern führt, oder eine Performance-Einbuße durch zu häufige Material-Updates pro Frame.
+
+Die CSS-Übergänge im HUD wurden auf eine harmonische Cubic-Bezier-Kurve umgestellt und die IAU-Grenzlinien in `himmel.js` für das neue dynamische Dämpfungssystem (Meilenstein M194) vorbereitet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
