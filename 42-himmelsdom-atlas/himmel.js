@@ -89,8 +89,8 @@ export function erzeugeDeepSpaceNebel(gruppe) {
     }
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uFarbe: { value: new THREE.Color(hex) } },
-      vertexShader: `void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(520.0/max(15.0,-mv.z),3.0,13.0); gl_Position=projectionMatrix*mv; }`,
+      uniforms: { uFarbe: { value: new THREE.Color(hex) }, uZeit: { value: 0 } },
+      vertexShader: `uniform float uZeit; void main(){ vec3 p = position; p.y += sin(uZeit + position.x * 0.1) * 2.0; vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=clamp(520.0/max(15.0,-mv.z),3.0,13.0); gl_Position=projectionMatrix*mv; }`,
       fragmentShader: `uniform vec3 uFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(uFarbe, exp(-d*d*3.4)*(1.0-d)*0.08); }`,
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
     });
@@ -100,7 +100,12 @@ export function erzeugeDeepSpaceNebel(gruppe) {
   return _nebelGruppe;
 }
 
-export function aktualisiereDeepSpaceNebel(dt) { if (_nebelGruppe) _nebelGruppe.rotation.y -= dt * 0.0012; }
+export function aktualisiereDeepSpaceNebel(dt) { 
+  if (_nebelGruppe) {
+    _nebelGruppe.rotation.y -= dt * 0.0012;
+    _nebelGruppe.children.forEach(c => c.material.uniforms.uZeit.value += dt * 0.5);
+  }
+}
 
 export function erzeugeSternschnuppen(gruppe) {
   _schnuppen = [];
