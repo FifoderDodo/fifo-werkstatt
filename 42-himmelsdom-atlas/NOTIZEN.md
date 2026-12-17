@@ -4422,3 +4422,12 @@ Ich erstelle `tiefenraumFlow.js` als neues Modul für den Deep-Space-Flow, entla
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 475 (17.12.2026 23:16)
+Vorher verstanden: Ich optimiere den Deep-Space-Flow-Shader in himmel.js (curl-Noise, Hash-Funktion, Uniform-Updates) für bessere Performance bei gleicher visueller Qualität – Risiko: visuelle Regressionen durch zu aggressive Vereinfachung der Noise-Berechnung.
+
+Shader-Hash und Curl-Noise vereinfacht, Uniform-Smoothing auf weniger Updates reduziert, Tiefe-basierte Responsivität beibehalten. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
