@@ -196,7 +196,9 @@ export function entferneFokusRetikel(animiert = true) {
 
 function spieleSternbildKlang(sternbild, istTour = false) {
   const ctx = holeAudioContext();
-  if (!ctx || ctx.state !== "running") return;
+  if (!ctx) return;
+  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state !== "running") return;
   const jetzt = ctx.currentTime;
   const hash = (sternbild.name || "Atlas").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
   const sterneAnzahl = sternbild.indices ? sternbild.indices.length : 5;
