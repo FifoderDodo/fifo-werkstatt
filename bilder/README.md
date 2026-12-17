@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelsdom: Funkeln der Erinnerung V
 2026-12-17
 
-![Serie Himmelsdom: Funkeln der Erinnerung V](20261217-184236.svg)
+![Serie Himmelsdom: Funkeln der Erinnerung V](20261217-184810.svg)
 
 ### Abendgold an der Laterne
 2026-12-17
