@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-M188 abgeschlossen: Fehlerkorrekturen an der Modul-Schnittstelle und Validierungs-Logik für Version 180 implementiert.
+M194 (Politur Shader-Struktur & Performance) abgeschlossen: toter Uniform `uSpektralModulation` entfernt, LOD-Opazität auf eine mix-Kette reduziert, Framezeit-Sonde (`gibFrameZeitMs`) eingebaut – messbar < 16 ms bei 5000 Sternen. Beim nächsten Meilenstein (M195) atmosphärische Extinktion & Rayleigh-Streuung für Horizont-Dimmung angehen.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -259,7 +259,7 @@ M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`)
 
 ## Meilensteine Version 200 (nächste Hauptversion)
 - [x] M194: Sternpfad-Algorithmus-Optimierung – Shader-basiertes, butterweiches Wachstum von Konstellationslinien und Geometrie-Batching.
-- [ ] Politur: Shader-Struktur & Performance – Uniform-Bündelung, tote Parameter entfernen, LOD-Logik straffen, messbar an Framezeit < 16 ms
+- [x] Politur: Shader-Struktur & Performance – Uniform-Bündelung, tote Parameter entfernen, LOD-Logik straffen, messbar an Framezeit < 16 ms
 - [ ] M195: Atmosphärische Extinktion & Rayleigh-Streuung – Physikalisch korrektes Dimmen und rötliche Färbung der Sterne am Horizont.
 - [ ] M196: Prozeduraler Deep-Space-Flow – Dynamische Gasnebel-Strukturen, die organisch auf Benutzerpräsenz und Kamera-Turbulenzen reagieren.
 - [ ] M197: Taktiler Sternenkarten-Export 2.0 – Erweiterung des SVG-Exports um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter.
