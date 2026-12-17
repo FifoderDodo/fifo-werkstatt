@@ -4211,3 +4211,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M195; Shader-Uniforms (Bloom, Halo
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Himmelsdom-Atlas-Schnittstelle zeigt, jedoch ohne sichtbare Sterne oder astronomische Inhalte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht geladen. Es sind keine Sterne oder Teilchen erkennbar. Die Szene ist leer, was die Kernfunktion der Anwendung negiert. Das Bedienfeld oben links und die Steuerungsleiste unten sind zwar vorhanden, aber da der eigentliche Inhalt fehlt, ist die  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'export function starteApp() {\n  const { szene, kamera, renderer } = buehne(0x030').)
 ```
+
+## Teil 453 (17.12.2026 15:28)
+Vorher verstanden: Die Sterne sind nicht sichtbar (schwarzer Bildschirm), likely weil die Kamera zu nah am Zentrum steht und/oder die Sternpunkt-Shader-Parameter zu dunkel sind. Ich korrigiere zuerst die Kamera-Position und Bloom/Halo-Parameter für sichtbare Sterne, dann füge ich einen Politur-Meilenstein vor M195 ein und arbeite daran (Code-Säuberung, Shader-Schärfe, HUD-Lesbarkeit).
+
+Kamera von (0,2,24) auf (0,0,60) gesetzt für besseren Überblick, Bloom-Schwelle gesenkt & Stärke erhöht, Kern-Exponent angepasst, toter Code in main.js bereinigt, Politur-Meilenstein in PLAN.md eingefügt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist der Mangel an ästhetischer Detailtiefe: Die Sterne wirken teils wie willkürliche, unscharfe Pixelgruppen statt wie leuchtende Himmelskörper. Die Menüelemente sind funktional, aber sehr schlicht gehalten. Die visuelle Komposition ist zwar aufgeräumt, aber die Farbwahl wirkt flach Behebe genau das.
+```
