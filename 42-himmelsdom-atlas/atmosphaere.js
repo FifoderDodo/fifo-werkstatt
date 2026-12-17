@@ -4,7 +4,7 @@ import { gibAudioResonanz } from "./infokarte.js";
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.48 },
-  uKernExponent: { value: 58.0 },
+  uKernExponent: { value: 32.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -77,14 +77,20 @@ export function aktiviereSternFunkeln(sternMesh) {
         float nahSkala = smoothstep(4.0, uLodNah, dist);
         float fernFaktor = smoothstep(70.0, uLodFern, dist);
 
-        // Hemisphären-Staffelung: Rückwärtige Halbkugel sanft abdunkeln, um Sphärenmitte zu entzerren
-        float domTiefe = smoothstep(-115.0, -45.0, mvPosition.z);
-        float hemiFaktor = mix(0.38, 1.0, domTiefe);
+        // Hemisphären-Staffelung relativ zum Kuppel-Zentrum: Vorderseite klar, Rückseite sanft gedämpft
+        vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float zentrumDist = length(zentrumMV.xyz);
+        vec3 vomZentrum = normalize(mvPosition.xyz - zentrumMV.xyz);
+        vec3 zurKamera = normalize(-zentrumMV.xyz);
+        float seite = dot(vomZentrum, zurKamera);
+        float aussen = smoothstep(85.0, 115.0, zentrumDist);
+        float domTiefe = mix(1.0, smoothstep(-0.30, 0.45, seite), aussen);
+        float hemiFaktor = mix(0.16, 1.0, domTiefe);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung) * hemiFaktor;
 
-        float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.25, nahSkala) * (1.0 + 0.5 * aIntensitaet) * mix(0.8, 1.0, domTiefe);
-        gl_PointSize = clamp(sterngroesse, 1.8, 4.8);
+        float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.25, nahSkala) * (1.0 + 0.55 * aIntensitaet) * mix(0.75, 1.0, domTiefe);
+        gl_PointSize = clamp(sterngroesse, 2.2, 6.4);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -116,7 +122,7 @@ export function aktiviereSternFunkeln(sternMesh) {
         spektral = mix(vec3(1.0), spektral, uSpektralModulation);
         vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(0.0, 0.8, kern) * 0.4);
 
-        float staerke = (kern * 2.5 + halo * 0.5) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+        float staerke = (kern * 3.1 + halo * 0.95) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
         gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
       }
     `,
