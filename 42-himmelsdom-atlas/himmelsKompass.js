@@ -213,7 +213,7 @@ export function initialisiereSektorRadar(sternbilder, sternPositionen) {
 
   const box = document.createElement("div");
   box.id = "sektor-radar-hud"; box.className = "hud-glas";
-  box.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:900;padding:7px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto;user-select:none;";
+  box.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:900;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0.72;pointer-events:auto;user-select:none;";
 
   const titel = document.createElement("div");
   titel.textContent = "SEKTOR-RADAR";
