@@ -774,3 +774,7 @@
 ## Version 193 – 17.12.2026
 - Meilenstein: Politur: Shader-Struktur & Performance – Uniform-Bündelung, tote Parameter entfernen, LOD-Logik straffen, messbar an Framezeit < 16 ms
 - uSpektralModulation aus Uniforms und Fragment-Shader entfernt (war No-Op), LOD-Logik im Vertex-Shader leicht vereinfacht, Performance-Messpunkt in aktualisiereAtmosphaere eingebaut.
+
+## Version 194 – 17.12.2026
+- Meilenstein: M195: Atmosphärische Extinktion & Rayleigh-Streuung – Physikalisch korrektes Dimmen und rötliche Färbung der Sterne am Horizont.
+- SHADER_KONSTANTEN um EXTINKTION/RAYLEIGH-Parameter erweitert, _funkelUniforms um uExtinktionsFaktor, uRayleighStaerke, uHorizontHoehe ergänzt, Vertex-Shader berechnet vAltitude (Höhenwinkel in Grad), Fragment-Shader nutzt Extinktionsgesetz (Mag-Absorption ~ sec(z)) und Rayleigh-Streuung (~λ⁻⁴) für rötliches Dimmen am Horizont.
