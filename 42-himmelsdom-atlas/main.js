@@ -431,6 +431,12 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereHimmel(cam, dt);
   _frameZaehler++;
 
+  // M186: Kontextverlust-Schutz & Performance-Budget
+  if (renderer.getContext().isContextLost()) {
+     console.warn("WebGL-Kontext verloren, Wiederherstellungsversuch...");
+     return;
+  }
+
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   const speed = Store.get("zeit.speed") || 1;
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
@@ -445,6 +451,15 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
       weichheit: 0.50 + _haloPuls,
       kernKontrast: 1.60 - _haloPuls * 0.4
     });
+  }
+
+  // Partikel-Drosselung bei Lastspitzen
+  const meteorDt = _drosselFaktor < 0.7 ? 0 : dt;
+  if (meteorDt > 0) {
+    aktualisiereLinienWachstum(dt);
+    aktualisiereGalaktischerKern(dt);
+    aktualisiereMeteorSchauer(dt);
+    aktualisierePulsarSignale(dt, jetzt);
   }
 
   aktualisiereKameraSteuerung(dt);
