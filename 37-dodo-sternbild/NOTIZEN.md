@@ -53,3 +53,12 @@ Die Dodo-Sterne leuchten jetzt mit unterschiedlich hellen Kernen, warmen sowie k
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 7 (17.12.2026 12:35)
+Vorher verstanden: Ich ergänze ein dezentes Info-Overlay mit dem Namen und der mythologischen Geschichte des Dodo-Sternbilds, um die interaktive Szene inhaltlich abzurunden. Da keine neuen Fakten zu Wintersternbildern gefunden wurden, konzentriere ich mich auf die fiktive Mythologie des Dodos im Weltraum.
+
+Das Projekt ist nun vollständig. Ich habe ein Info-Overlay in die index.html integriert und den Plan um diesen finalen Punkt ergänzt und abgeschlossen. Alle Funktionen (Sterne, Funkeln, Milchstraße, Steuerung) laufen stabil.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
