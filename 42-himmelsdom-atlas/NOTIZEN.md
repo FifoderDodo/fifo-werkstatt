@@ -4107,3 +4107,16 @@ Neues Modul `lesezeichen.js` für persistente Lesezeichen und Lesezeichen-Touren
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 442 (17.12.2026 11:23)
+Vorher verstanden: Ich implementiere das Lesezeichen-System für die persistente Speicherung von Beobachtungstouren und die interaktive Schnellsuche im Atlas. Dabei kopple ich die prozedurale Audio-Synthese von M187 fest an den Fokus-Flug, um die immersive Rückmeldung zu vervollständigen.
+
+Neues Modul `lesezeichen.js` erstellt, Suche in `katalogUI.js` integriert und Audio-Resonanz in `kameraSteuerung.js` für M187 finalisiert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'function waehleSternbild(sternbild, istTour = false) {\n  if (!sternbild) return;'), katalogUI.js (ALT-Text nicht genau einmal gefunden: 'function initialisiereKatalog(sternbilder, containerEl) {\n  _container = contain').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
