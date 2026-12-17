@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Wurm-Architekt
+2026-12-17
+
+![Der Wurm-Architekt](20261217-155104.svg)
+
 ### Geometrischer Funkel-Winkel
 2026-12-17
 
