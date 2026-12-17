@@ -31,11 +31,11 @@ export function initialisiereKatalog(sternbilder, containerEl) {
   const suche = document.createElement("input");
   suche.type = "search";
   suche.placeholder = "Sternbild suchen…";
-  suche.style.cssText = "width:100%;margin-top:6px;padding:3px 7px;border-radius:5px;border:1px solid rgba(130,185,245,0.22);background:rgba(6,14,32,0.55);color:#e6f2ff;font-size:0.7rem;outline:none;";
+  suche.style.cssText = "width:100%;margin-top:5px;padding:3px 7px;border-radius:5px;border:1px solid rgba(130,185,245,0.16);background:rgba(6,14,32,0.48);color:#e6f2ff;font-size:0.68rem;outline:none;";
   containerEl.appendChild(suche);
 
   const liste = document.createElement("div");
-  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:96px;overflow-y:auto;";
+  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:52px;overflow-y:auto;";
   containerEl.appendChild(liste);
 
   const besuchtSet = Store.get("besucht") || new Set();
@@ -47,7 +47,7 @@ export function initialisiereKatalog(sternbilder, containerEl) {
       if (q && !sb.name.toLowerCase().includes(q) && !(sb.latein || "").toLowerCase().includes(q)) return;
       const btn = document.createElement("button");
       btn.className = "nav-knopf";
-      btn.style.cssText = "justify-content:space-between;width:100%;padding:3px 7px;font-size:0.68rem;text-align:left;";
+      btn.style.cssText = "justify-content:space-between;width:100%;padding:2px 6px;font-size:0.66rem;text-align:left;";
       const mark = besuchtSet.has(sb.name) ? "✦" : "○";
       btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sb.name}</span><span style="opacity:0.65;font-size:0.65rem;">${mark}</span>`;
       btn.addEventListener("click", () => {
