@@ -3,8 +3,8 @@ import { gibAudioResonanz } from "./infokarte.js";
 
 export const _funkelUniforms = {
   uZeit: { value: 0 },
-  uBloomSchwelle: { value: 0.48 },
-  uKernExponent: { value: 30.0 },
+  uBloomSchwelle: { value: 0.38 },
+  uKernExponent: { value: 48.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -115,8 +115,8 @@ export function aktiviereSternFunkeln(sternMesh) {
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, 0.12, d);
         float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
-        float kern = exp(-d * d * (uKernExponent * taaDaempfung));
-        float halo = exp(-d * d * 5.0) * (0.15 + 0.10 * smoothstep(0.5, 1.2, vIntensitaet));
+        float kern = exp(-d * d * (uKernExponent * 0.5 * taaDaempfung));
+        float halo = exp(-d * d * 4.0) * (0.12 + 0.08 * smoothstep(0.5, 1.2, vIntensitaet));
 
         vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
         spektral = mix(vec3(1.0), spektral, uSpektralModulation);
@@ -285,10 +285,7 @@ export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
 
   const audioWert = typeof gibAudioResonanz === "function" ? (gibAudioResonanz() || 0) : 0;
   if (_clusterUniforms.uLeuchtStaerke) {
-    _clusterUniforms.uLeuchtStaerke.value = 1.05 + Math.sin(zeit * 2.4) * 0.1 + audioWert * 0.5;
-  }
-  if (_funkelUniforms.uBloomSchwelle) {
-    _funkelUniforms.uBloomSchwelle.value = 0.38 + audioWert * 0.05;
+    _clusterUniforms.uLeuchtStaerke.value = 1.05 + Math.sin(zeit * 2.4) * 0.05 + audioWert * 0.2;
   }
 
   if (kamera?.position && kamera?.quaternion) {
