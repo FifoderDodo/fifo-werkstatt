@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Funkelnder Polarstern
+2026-12-17
+
+![Serie Himmelsdom: Funkelnder Polarstern](20261217-085742.svg)
+
 ### Wurm im Grashimmel
 2026-12-17
 
