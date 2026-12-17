@@ -378,11 +378,22 @@ window.addEventListener("keydown", (e) => {
 renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
 renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
 
-// Sicherstellen, dass die Kamera nicht direkt bei Start NaN-Werte bekommt
-if (Number.isNaN(kamera.position.x)) {
-    kamera.position.set(0, 0, 0);
-    kamera.lookAt(0, 0, -1);
+// M186: Robustheits-Schutz – Sicherstellen, dass die Kamera nicht bei Start NaN-Werte bekommt
+if (Number.isNaN(kamera.position.x) || Number.isNaN(kamera.position.y) || Number.isNaN(kamera.position.z)) {
+    kamera.position.set(0, 2, 24);
+    kamera.lookAt(0, 0, 0);
 }
+
+// M186: Automatische WebGL-Kontextverlust- und Wiederherstellungsevent-Behandlung
+renderer.domElement.addEventListener("webglcontextlost", (ev) => {
+  ev.preventDefault();
+  console.warn("[Himmelsdom] WebGL-Kontext verloren. Pausiere Render-Operationen...");
+}, false);
+
+renderer.domElement.addEventListener("webglcontextrestored", () => {
+  console.info("[Himmelsdom] WebGL-Kontext wiederhergestellt. Erneuere Shader & Brillanz...");
+  aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
+}, false);
 
 Store.subscribe(Events.SPEKTRAL_TOGGLE, (payload) => {
   aktiviereSpektralFarben(payload?.aktiv !== false);
@@ -425,16 +436,24 @@ let _frameZaehler = 0;
 let _drosselFaktor = 1.0;
 
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
-  // Performance-Monitor: bei Frametime > 18ms Drosselung aktivieren
-  if (dt > 0.018) _drosselFaktor = Math.max(0.2, _drosselFaktor - 0.1);
-  else if (dt < 0.015) _drosselFaktor = Math.min(1.0, _drosselFaktor + 0.05);
+  // M186: NaN-Absicherung der Kamera-Position vor Berechnungen
+  if (Number.isNaN(cam.position.x) || Number.isNaN(cam.position.y) || Number.isNaN(cam.position.z)) {
+    cam.position.set(0, 2, 24);
+    cam.lookAt(0, 0, 0);
+  }
+
+  // Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) & adaptive Drosselung
+  if (dt > 0.016) {
+    _drosselFaktor = Math.max(0.2, _drosselFaktor - 0.08);
+  } else if (dt < 0.014) {
+    _drosselFaktor = Math.min(1.0, _drosselFaktor + 0.04);
+  }
 
   aktualisiereHimmel(cam, dt);
   _frameZaehler++;
 
-  // M186: Kontextverlust-Schutz & Performance-Budget
-  if (renderer.getContext().isContextLost()) {
-     console.warn("WebGL-Kontext verloren, Wiederherstellungsversuch...");
+  // M186: Kontextverlust-Check & Guard-Clause
+  if (renderer.getContext() && renderer.getContext().isContextLost()) {
      return;
   }
 
