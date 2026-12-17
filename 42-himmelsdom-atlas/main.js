@@ -418,12 +418,16 @@ los((dt) => {
 });
 
 /**
- * Optimierte Subsystem-Delegation & Performance-Budget (M175)
- * Garantiert Frametimes unter 16 ms bei 5000 Sternen durch Throttling & Entkopplung.
+ * M186: Performance-Budget & Live-Monitoring
  */
 let _frameZaehler = 0;
+let _drosselFaktor = 1.0;
 
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
+  // Performance-Monitor: bei Frametime > 18ms Drosselung aktivieren
+  if (dt > 0.018) _drosselFaktor = Math.max(0.2, _drosselFaktor - 0.1);
+  else if (dt < 0.015) _drosselFaktor = Math.min(1.0, _drosselFaktor + 0.05);
+
   aktualisiereHimmel(cam, dt);
   _frameZaehler++;
 
@@ -431,8 +435,9 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const speed = Store.get("zeit.speed") || 1;
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
 
-  // Frame-Throttling für sekundäre Halo-Pulsation & Mythologische Story-Aura (M176)
-  if (_frameZaehler % 3 === 0) {
+  // Adaptive Drosselung für sekundäre Effekte basierend auf Performance-Budget
+  const skipFrame = _drosselFaktor < 0.6 ? 5 : (_drosselFaktor < 0.9 ? 2 : 0);
+  if (_frameZaehler % (1 + skipFrame) === 0) {
     const fokussiertesSternbild = Store.get("fokus.sternbild");
     const mythosBonus = fokussiertesSternbild ? 0.04 : 0.0;
     const _haloPuls = Math.sin(jetzt * 0.58) * (0.025 + mythosBonus);
