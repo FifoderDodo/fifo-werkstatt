@@ -766,3 +766,7 @@
 ## Version 191 – 17.12.2026
 - Meilenstein: M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
 - Suche in `katalogUI.js` um Tastatur-Fokus erweitert, Lesezeichen-Logik mit localStorage-Anbindung integriert und HUD-CSS für bessere Abhebung optimiert.
+
+## Version 192 – 17.12.2026
+- Meilenstein: M194: Sternpfad-Algorithmus-Optimierung – Shader-basiertes, butterweiches Wachstum von Konstellationslinien und Geometrie-Batching.
+- Der Sternpfad-Algorithmus wurde auf ein performantes `ShaderMaterial` umgestellt, das flüssige Übergänge (Growth-Animation) ermöglicht; der `PLAN.md` enthält nun die Roadmap für die Version 200 inklusive Braille-Export-Plänen. FRAGE: Welchen Braille-Standard (z. B. Marburg Medium) bevorzugst du für den taktil optimierten Sternenkarten-Export?
