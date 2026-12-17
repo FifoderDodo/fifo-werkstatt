@@ -4089,3 +4089,12 @@ M188 umgesetzt: Interaktive Schnellsuche mit Sofort-Kameraflug, Lesezeichen-Verw
 Auf dem Bild ist kaum etwas zu erkennen (Eine komplett leere, schwarze 3D-Welt ohne jegliche Sterne oder astronomische Objekte, mit einer eingeblendeten Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Es sind absolut keine Sterne, Teilchen oder astronomische Inhalte erkennbar; der Darstellungsbereich ist komplett leer und dunkel. Da der Hauptinhalt der Szene fehlt, ist die Funktion nicht gegeben. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import { buehne, groesse, los, steuerung, setzen } from './buehne.js';\nimport { ").)
 ```
+
+## Teil 440 (17.12.2026 10:57)
+Vorher verstanden: Ich implementiere ein sofortiges Rollback- und Validierungssystem für Kamera und Sternenkarte, damit bei ungültigen Vektoren oder leeren Frames sofort die Standardposition wiederhergestellt wird. Zudem hebe ich die Sternpunkt-Brillanz und Mindest-Opazität an, damit keine Sterne im Dunkeln absaufen.
+
+Kamera-Rollback auf Standardposition (0, 2, 24) via Guard-Clause und Taste '0'/'R' integriert sowie Shader-Brillanz und Mindestopazität der Sternenkarte gegen Verblassen nachgeschärft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
