@@ -252,6 +252,7 @@ M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`)
 
 ## Meilensteine Version 190 (nächste Hauptversion)
 - [x] M185: Immersive Kuppel-Tiefenwirkung & Sternen-Brillanz – Rückwärtige Himmelskuppel-Linien und -Sterne tiefenabhängig auf ≤ 16 % Opazität dämpfen, Vorderseiten-Sterne mit klarer Punkt-Brillanz schärfen und den Sphärenraum optisch entzerren.
+- [x] Politur: Atlas-Panel entzerrt (214px, 27vh ohne Abschneiden), aktualisiereHimmel-dt-Bug behoben sowie tote Imports, ungenutztes #sternenpfadHud/#vrKnopf-Markup und toten Präzessions-Block in main.js/index.html entfernt.
 - [ ] M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
 - [ ] M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
 - [ ] M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
