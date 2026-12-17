@@ -4,7 +4,7 @@ import { gibAudioResonanz } from "./infokarte.js";
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 48.0 },
+  uKernExponent: { value: 162.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -251,8 +251,8 @@ export function konfiguriereBloomUniforms(opt = {}) {
 
 export function konfiguriereSternLOD(opt = {}) {
   _funkelUniforms.uLodNah.value = opt.nahDistanz || 12.0;
-  _funkelUniforms.uLodFern.value = opt.fernDistanz || 280.0;
-  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet || 0.42;
+  _funkelUniforms.uLodFern.value = opt.fernDistanz || 300.0;
+  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet || 0.48;
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
