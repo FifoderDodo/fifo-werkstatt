@@ -4229,3 +4229,13 @@ Ein Meilenstein „- [ ] Politur: Shader-Optimierung & Glättung der Atmosphäre
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 455 (17.12.2026 16:21)
+Vorher verstanden: Ich füge vor M195 einen Politur-Meilenstein ein, der die Atmosphäre-Shader bereinigt, tote Uniforms entfernt und die visuelle Qualität der Sternen-Darstellung (Schärfe, Bloom, Halo) messbar verbessert – danach arbeite ich daran, damit der Himmel auf dem Bild ruhiger und brillanter wirkt.
+
+Politur-Meilenstein vor M195 in PLAN.md eingefügt; in atmosphaere.js tote Uniforms (_funkelUniforms, _clusterUniforms) und ungenutzte Funktionen entfernt, Shader-Parameter für Sternpunkt-Schärfe (Kern-Exponent, Bloom, Halo) harmonisiert und auf konsistente Werte gebracht; in himmel.js redundante Nebel-Logik gestrafft und ungenutzte Exports bereinigt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'setzeSternMeshRef' has already been declared
+Uncaught SyntaxError: Identifier 'setzeSternMeshRef' has already been declared
+```
