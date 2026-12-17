@@ -15,7 +15,7 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, aktualisiereHimmelHighlight, erzeugeSternenstaub, aktualisiereSternenstaub, erzeugeSternschnuppen, aktualisiereSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereDeepSpaceNebel, aktualisiereHimmel } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -24,16 +24,14 @@ import {
   konfiguriereTemporalStabilitaet,
   aktiviereSpektralFarben,
   justiereClusterHalo,
-  justiereSternbildLichtstreuung,
   aktualisiereAtmosphaere
 } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport } from "./katalogUI.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
-import { initialisiereSektorHighlights, erzeugeIAUGrenzen, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale } from "./himmel.js";
 
 window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
@@ -424,50 +422,23 @@ los((dt) => {
  * Garantiert Frametimes unter 16 ms bei 5000 Sternen durch Throttling & Entkopplung.
  */
 let _frameZaehler = 0;
-const EKLIPTIK_NEIGUNG = 23.44 * (Math.PI / 180);
-const PREZESSIONS_ZYKLUS = 25772; // Jahre
 
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
-  aktualisiereHimmel(cam, null, dt);
+  aktualisiereHimmel(cam, dt);
   _frameZaehler++;
-  
-  const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
-  const jahr = Store.get("zeit.jahr") || 2000;
-  const speed = Store.get("zeit.speed") || 1;
-  
-  // Tägliche/Jährliche Rotation
-  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
-  
-  // M183: Spektrale Präzessions-Projektion
-  // Die Himmelsachse wandert in ~26k Jahren einmal um den Ekliptikpol
-  const prezessionsWinkel = ((jahr - 2000) / PREZESSIONS_ZYKLUS) * Math.PI * 2;
-  
-  const qPrez = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), prezessionsWinkel);
-  const qEkl = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), EKLIPTIK_NEIGUNG);
-  const qTag = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), himmelWinkel);
-  
-  // Kombination: Erst Ekliptik-Tilt, dann Tagesrotation, dann Präzession
-  const gesamtQuat = qPrez.clone().multiply(qEkl).multiply(qTag);
-  if (window.himmelRotation) window.himmelRotation.quaternion.copy(gesamtQuat);
 
-  // Spektrale Farbanpassung der Ringe basierend auf der Epoche
-  if (_frameZaehler % 60 === 0 && window.__himmelsRinge) {
-    const shift = Math.sin(prezessionsWinkel) * 0.2;
-    window.__himmelsRinge.traverse(obj => {
-      if (obj.isLine && obj.material) {
-        obj.material.color.setHSL(0.58 + shift, 0.7, 0.5);
-      }
-    });
-  }
+  const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
+  const speed = Store.get("zeit.speed") || 1;
+  const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
 
   // Frame-Throttling für sekundäre Halo-Pulsation & Mythologische Story-Aura (M176)
   if (_frameZaehler % 3 === 0) {
     const fokussiertesSternbild = Store.get("fokus.sternbild");
     const mythosBonus = fokussiertesSternbild ? 0.04 : 0.0;
     const _haloPuls = Math.sin(jetzt * 0.58) * (0.025 + mythosBonus);
-    justiereClusterHalo({ 
-      weichheit: 0.50 + _haloPuls, 
-      kernKontrast: 1.60 - _haloPuls * 0.4 
+    justiereClusterHalo({
+      weichheit: 0.50 + _haloPuls,
+      kernKontrast: 1.60 - _haloPuls * 0.4
     });
   }
 
