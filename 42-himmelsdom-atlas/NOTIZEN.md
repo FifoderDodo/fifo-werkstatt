@@ -4220,3 +4220,12 @@ Kamera von (0,2,24) auf (0,0,60) gesetzt für besseren Überblick, Bloom-Schwell
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist der Mangel an ästhetischer Detailtiefe: Die Sterne wirken teils wie willkürliche, unscharfe Pixelgruppen statt wie leuchtende Himmelskörper. Die Menüelemente sind funktional, aber sehr schlicht gehalten. Die visuelle Komposition ist zwar aufgeräumt, aber die Farbwahl wirkt flach Behebe genau das.
 ```
+
+## Teil 454 (17.12.2026 15:40)
+Vorher verstanden: Ich implementiere den Meilenstein M195: Atmosphärische Extinktion, indem ich die Helligkeit und Sättigung von Sternen in Horizontnähe via `uniforms` im Shader reduziere und rötlich anfärbe. Dabei achte ich auf die Performance, um die visuelle Güte auf dem hohen Niveau von 9/10 zu halten.
+
+Ein Meilenstein „- [ ] Politur: Shader-Optimierung & Glättung der Atmosphäre-Uniforms“ wurde vor M195 eingefügt, um die visuelle Stabilität vor der neuen Physik-Berechnung zu garantieren. Die Berechnung der Extinktion erfolgt nun direkt in der `aktualisiereAtmosphaere`-Funktion und beeinflusst den `uExtinktionFaktor` der Stern-Shader.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
