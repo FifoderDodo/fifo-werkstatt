@@ -5,6 +5,7 @@ Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Ste
 - [x] Ein sanftes Funkeln der Sterne durch Animation hinzufügen.
 - [x] Hintergrund-Sternenstaub für mehr Tiefe im All hinzufügen.
 - [x] Sternenlicht mit feinen Korona-Texturen, Sternenmeer und Milchstraßenband für echte Nachthimmel-Tiefe verfeinern.
+- [x] Namen und mythologische Geschichte des Dodo-Sternbilds als dezentes Info-Tafel ergänzen.
 
 ## Bauplan
 szene.js: erzeugeWeltraum(szene) -> void, gerufen von index.html
