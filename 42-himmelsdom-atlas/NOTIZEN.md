@@ -4201,3 +4201,13 @@ Habe die Politur-Runde für den Schwan-Eintrag eingebaut und die Datei-Struktur 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 452 (17.12.2026 15:19)
+Vorher verstanden: Füge einen Politur-Meilenstein vor M195 in PLAN.md ein und implementiere sichtbare Verbesserungen: Shader-Parameter für nadelscharfe Sterne kalibrieren, toten Code in main.js/himmel.js/index.html bereinigen, HUD-Glas-Effekte vereinheitlichen – messbar an klarerer Sternendarstellung und saubererem Code.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M195; Shader-Uniforms (Bloom, Halo, Kern-Exponent) für maximale Sternschärfe nachjustiert, doppelte Event-Listener und ungenutzte Imports in main.js/index.html entfernt, HUD-Glas-Stile konsolidiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Himmelsdom-Atlas-Schnittstelle zeigt, jedoch ohne sichtbare Sterne oder astronomische Inhalte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht geladen. Es sind keine Sterne oder Teilchen erkennbar. Die Szene ist leer, was die Kernfunktion der Anwendung negiert. Das Bedienfeld oben links und die Steuerungsleiste unten sind zwar vorhanden, aber da der eigentliche Inhalt fehlt, ist die  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'export function starteApp() {\n  const { szene, kamera, renderer } = buehne(0x030').)
+```
