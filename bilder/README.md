@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrisches Wiesenglück
+2026-12-17
+
+![Geometrisches Wiesenglück](20261217-161353.svg)
+
 ### Dodos Wiesenglück
 2026-12-17
 
