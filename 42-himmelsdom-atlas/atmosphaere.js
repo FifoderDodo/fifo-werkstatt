@@ -4,7 +4,7 @@ import { gibAudioResonanz } from "./infokarte.js";
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.38 },
-  uKernExponent: { value: 162.0 },
+  uKernExponent: { value: 48.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -88,9 +88,9 @@ export function aktiviereSternFunkeln(sternMesh) {
         float hemiFaktor = mix(0.16, 1.0, domTiefe);
         vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, 0.90, bewegung) * hemiFaktor;
 
-        float basisGroesse = 640.0 / max(10.0, -mvPosition.z);
-        float sterngroesse = basisGroesse * mix(1.0, 1.25, nahSkala) * (1.0 + 0.55 * aIntensitaet) * mix(0.75, 1.0, domTiefe);
-        gl_PointSize = clamp(sterngroesse, 2.2, 6.4);
+        float basisGroesse = 480.0 / max(10.0, -mvPosition.z);
+        float sterngroesse = basisGroesse * mix(1.0, 1.15, nahSkala) * (1.0 + 0.45 * aIntensitaet) * mix(0.8, 1.0, domTiefe);
+        gl_PointSize = clamp(sterngroesse, 2.8, 7.2);
         vPointSize = gl_PointSize;
         gl_Position = projectionMatrix * mvPosition;
       }
@@ -115,8 +115,8 @@ export function aktiviereSternFunkeln(sternMesh) {
         if (d > 1.0) discard;
         float randWeich = smoothstep(1.0, 0.12, d);
         float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
-        float kern = exp(-d * d * (uKernExponent * 0.5 * taaDaempfung));
-        float halo = exp(-d * d * 4.0) * (0.12 + 0.08 * smoothstep(0.5, 1.2, vIntensitaet));
+        float kern = exp(-d * d * uKernExponent * taaDaempfung);
+        float halo = exp(-d * d * 2.0) * (0.15 + 0.1 * smoothstep(0.3, 1.0, vIntensitaet));
 
         vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
         spektral = mix(vec3(1.0), spektral, uSpektralModulation);
