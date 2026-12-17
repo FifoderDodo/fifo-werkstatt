@@ -138,6 +138,7 @@ export function aktualisiereHimmel(cam, dt) {
   aktualisiereSternenstaub(dt);
   aktualisiereDeepSpaceNebel(dt);
   aktualisiereSternschnuppen(dt);
+  aktualisiereIAUGrenzen(cam);
 }
 
 export function initialisiereSektorHighlights(szene) {
@@ -190,16 +191,25 @@ export function aktualisiereHimmelHighlight(dt) {
   }
 }
 
+let _iauGruppe = null;
+
 export function erzeugeIAUGrenzen(szene) {
-  const gruppe = new THREE.Group(); gruppe.name = "IAUGrenzen";
-  const mat = new THREE.LineBasicMaterial({ color: 0x335588, transparent: true, opacity: 0.1, depthWrite: false });
+  _iauGruppe = new THREE.Group(); _iauGruppe.name = "IAUGrenzen";
+  const mat = new THREE.LineBasicMaterial({ color: 0x335588, transparent: true, opacity: 0.08, depthWrite: false });
   for (let i = 0; i < 6; i++) {
     const pts = [], phi = (i / 6) * Math.PI;
-    for (let s = 0; s <= 48; s++) { const th = (s / 48) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(th) * Math.sin(phi) * 99, Math.cos(phi) * 99, Math.sin(th) * Math.sin(phi) * 99)); }
-    gruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    for (let s = 0; s <= 48; s++) { const th = (s / 48) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(th) * Math.sin(phi) * 99.2, Math.cos(phi) * 99.2, Math.sin(th) * Math.sin(phi) * 99.2)); }
+    _iauGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
   }
-  szene.add(gruppe);
-  return gruppe;
+  szene.add(_iauGruppe);
+  return _iauGruppe;
+}
+
+export function aktualisiereIAUGrenzen(kamera) {
+  if (!_iauGruppe || !kamera) return;
+  const dist = kamera.position.length();
+  const dämpfung = Math.max(0.02, Math.min(0.12, 1.0 - (dist / 180)));
+  _iauGruppe.children.forEach(c => { if (c.material) c.material.opacity = dämpfung; });
 }
 
 let _pulsarGruppe = null, _pulsare = [];
