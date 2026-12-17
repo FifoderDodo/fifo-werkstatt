@@ -1,0 +1,290 @@
+// himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen & Sektor-Highlights
+let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
+let _staubMesh = null, _nebelGruppe = null, _schnuppen = [];
+let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWachstum = 0;
+
+const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
+
+export function erzeugeSternenfeld(szene, anzahl = 5000) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), spektral = new Float32Array(anzahl), groessen = new Float32Array(anzahl);
+  _sternPositionen = new Array(anzahl);
+  _spektralDaten = new Array(anzahl);
+  const farbe = new THREE.Color(), radius = 99.5;
+
+  for (let i = 0; i < anzahl; i++) {
+    let x, y, z;
+    if (i < 500) {
+      const phi = Math.acos(1 - 2 * ((i + 0.5) / 500)), theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = radius + (Math.random() - 0.5) * 8.0;
+      x = Math.sin(phi) * Math.cos(theta) * r;
+      y = Math.cos(phi) * r;
+      z = Math.sin(phi) * Math.sin(theta) * r;
+    } else {
+      const u = Math.random() * 2 - 1, theta = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+      const r = radius + (Math.random() - 0.5) * 36.0;
+      x = s * Math.cos(theta) * r; y = u * r; z = s * Math.sin(theta) * r;
+    }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+    _sternPositionen[i] = new THREE.Vector3(x, y, z);
+    const spIdx = Math.floor(Math.pow(Math.random(), 1.4) * SPEKTRAL_FARBEN.length);
+    _spektralDaten[i] = spIdx;
+    spektral[i] = spIdx;
+    farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
+    farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
+    groessen[i] = 1.3 + Math.pow(Math.random(), 3.2) * 3.8;
+  }
+
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+  geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
+  geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+  const sterne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.94 }));
+  sterne.name = "Sternenfeld";
+  _sternMesh = sterne;
+  szene.add(sterne);
+  return sterne;
+}
+
+export function setzeSternMeshRef(mesh) { _sternMesh = mesh; }
+export function gibSternPositionen() { return _sternPositionen; }
+export function gibSpektralDaten() { return _spektralDaten; }
+
+export function erzeugeSternenstaub(gruppe, anzahl = 1000) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), c = new THREE.Color();
+  for (let i = 0; i < anzahl; i++) {
+    const th = Math.random() * Math.PI * 2, band = (Math.random() + Math.random() - 1) * 0.28, r = 92 + Math.random() * 18;
+    const x = Math.cos(th) * Math.cos(band) * r, y0 = Math.sin(band) * r, z0 = Math.sin(th) * Math.cos(band) * r;
+    pos[i * 3] = x;
+    pos[i * 3 + 1] = y0 * Math.cos(0.49) - z0 * Math.sin(0.49);
+    pos[i * 3 + 2] = y0 * Math.sin(0.49) + z0 * Math.cos(0.49);
+    c.setHSL(0.56 + Math.random() * 0.18, 0.58, 0.52 + Math.random() * 0.28);
+    farben[i * 3] = c.r; farben[i * 3 + 1] = c.g; farben[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uOpazitaet: { value: 0.25 } },
+      vertexShader: `attribute vec3 color; varying vec3 vFarbe; void main(){ vFarbe=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(240.0/max(12.0,-mv.z),1.8,4.4); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(vFarbe, exp(-d*d*4.5)*(1.0-d)*uOpazitaet); }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  _staubMesh = new THREE.Points(geo, mat);
+  _staubMesh.name = "MilchstrassenStaub";
+  gruppe.add(_staubMesh);
+  return _staubMesh;
+}
+
+export function aktualisiereSternenstaub(dt) { if (_staubMesh) _staubMesh.rotation.y += dt * 0.002; }
+
+export function erzeugeDeepSpaceNebel(gruppe) {
+  _nebelGruppe = new THREE.Group();
+  _nebelGruppe.name = "DeepSpaceNebel";
+  [0x24468a, 0x3b246b, 0x1c5a7a].forEach((hex, idx) => {
+    const geo = new THREE.BufferGeometry(), anzahl = 180, pos = new Float32Array(anzahl * 3), th0 = idx * 2.1;
+    for (let i = 0; i < anzahl; i++) {
+      const th = th0 + (Math.random() - 0.5) * 1.4, ph = (Math.random() - 0.5) * 0.65, r = 104 + Math.random() * 14;
+      pos[i * 3] = Math.cos(th) * Math.cos(ph) * r; pos[i * 3 + 1] = Math.sin(ph) * r; pos[i * 3 + 2] = Math.sin(th) * Math.cos(ph) * r;
+    }
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uFarbe: { value: new THREE.Color(hex) } },
+      vertexShader: `void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(520.0/max(15.0,-mv.z),3.0,13.0); gl_Position=projectionMatrix*mv; }`,
+      fragmentShader: `uniform vec3 uFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(uFarbe, exp(-d*d*3.4)*(1.0-d)*0.08); }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    _nebelGruppe.add(new THREE.Points(geo, mat));
+  });
+  gruppe.add(_nebelGruppe);
+  return _nebelGruppe;
+}
+
+export function aktualisiereDeepSpaceNebel(dt) { if (_nebelGruppe) _nebelGruppe.rotation.y -= dt * 0.0012; }
+
+export function erzeugeSternschnuppen(gruppe) {
+  _schnuppen = [];
+  for (let i = 0; i < 3; i++) {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const mat = new THREE.LineBasicMaterial({ color: 0xd8f0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const linie = new THREE.Line(geo, mat);
+    linie.visible = false;
+    gruppe.add(linie);
+    _schnuppen.push({ linie, aktiv: false, warte: 2 + i * 3.5, t: 0, start: new THREE.Vector3(), dir: new THREE.Vector3() });
+  }
+}
+
+export function aktualisiereSternschnuppen(dt) {
+  for (const s of _schnuppen) {
+    if (!s.aktiv) {
+      if ((s.warte -= dt) <= 0) {
+        s.aktiv = true; s.t = 0;
+        const th = Math.random() * Math.PI * 2;
+        s.start.set(Math.cos(th) * 85, 35 + Math.random() * 35, Math.sin(th) * 85);
+        s.dir.set((Math.random() - 0.5) * 40, -35 - Math.random() * 20, (Math.random() - 0.5) * 40);
+        s.linie.visible = true;
+      }
+      continue;
+    }
+    if ((s.t += dt * 1.4) >= 1) { s.aktiv = false; s.linie.visible = false; s.warte = 5 + Math.random() * 8; continue; }
+    const kopf = s.start.clone().addScaledVector(s.dir, s.t), schwanz = s.start.clone().addScaledVector(s.dir, Math.max(0, s.t - 0.18));
+    const attr = s.linie.geometry.attributes.position;
+    attr.setXYZ(0, kopf.x, kopf.y, kopf.z); attr.setXYZ(1, schwanz.x, schwanz.y, schwanz.z); attr.needsUpdate = true;
+    s.linie.material.opacity = Math.sin(s.t * Math.PI) * 0.75;
+  }
+}
+
+export function aktualisiereHimmel(cam, dt) {
+  aktualisiereSternenstaub(dt);
+  aktualisiereDeepSpaceNebel(dt);
+  aktualisiereSternschnuppen(dt);
+  aktualisiereIAUGrenzen(cam);
+}
+
+export function initialisiereSektorHighlights(szene) {
+  if (!_sektorGruppe) { _sektorGruppe = new THREE.Group(); _sektorGruppe.name = "SektorHighlights"; szene.add(_sektorGruppe); }
+}
+
+export function aktiviereSektorHighlight(sektor) {
+  if (!_sektorGruppe) return;
+  deaktiviereSektorHighlights();
+  const pts = [];
+  for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 98.8, 0, Math.sin(a) * 98.8)); }
+  const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x66b8ff, transparent: true, opacity: 0.32, depthWrite: false }));
+  ring.rotation.x = (sektor?.length || 1) * 0.25;
+  _sektorGruppe.add(ring);
+}
+
+export function deaktiviereSektorHighlights() {
+  if (!_sektorGruppe) return;
+  while (_sektorGruppe.children.length > 0) {
+    const k = _sektorGruppe.children[0]; _sektorGruppe.remove(k);
+    if (k.geometry) k.geometry.dispose(); if (k.material) k.material.dispose();
+  }
+}
+
+export function highlightSternbilderIn3D(sternbilder) {
+  if (!_sternMesh || !_sternMesh.parent) return;
+  if (!_highlightGruppe) { _highlightGruppe = new THREE.Group(); _highlightGruppe.name = "SternbildHighlights"; _sternMesh.parent.add(_highlightGruppe); }
+  while (_highlightGruppe.children.length > 0) {
+    const k = _highlightGruppe.children[0]; _highlightGruppe.remove(k);
+    if (k.geometry) k.geometry.dispose(); if (k.material) k.material.dispose();
+  }
+  _pfadWachstum = 0;
+  if (!sternbilder || sternbilder.length === 0) return;
+  for (const sb of sternbilder) {
+    if (!sb?.indices) continue;
+    const pts = [];
+    for (const [a, b] of sb.indices) { if (_sternPositionen[a] && _sternPositionen[b]) pts.push(_sternPositionen[a], _sternPositionen[b]); }
+    if (pts.length === 0) continue;
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uFarbe: { value: new THREE.Color(sb.farbe || 0x88ddff) }, uWachstum: { value: 0 }, uPuls: { value: 1.0 } },
+      vertexShader: `varying float vIdx; void main(){ vIdx = float(gl_VertexID % 2); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform vec3 uFarbe; uniform float uWachstum; uniform float uPuls; varying float vIdx; void main(){ if(vIdx > uWachstum) discard; gl_FragColor = vec4(uFarbe, 0.85 * uPuls); }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    _highlightGruppe.add(new THREE.LineSegments(geo, mat));
+  }
+}
+
+export function aktualisiereHimmelHighlight(dt) {
+  _highlightZeit += dt;
+  _pfadWachstum = Math.min(1.0, _pfadWachstum + dt * 1.45);
+  if (_highlightGruppe) {
+    const puls = 0.72 + 0.28 * Math.sin(_highlightZeit * 3.2);
+    _highlightGruppe.children.forEach((c) => {
+      if (c.material && c.material.uniforms) {
+        c.material.uniforms.uWachstum.value = _pfadWachstum;
+        c.material.uniforms.uPuls.value = puls;
+      }
+    });
+  }
+}
+
+let _iauGruppe = null;
+
+export function erzeugeIAUGrenzen(szene) {
+  _iauGruppe = new THREE.Group(); _iauGruppe.name = "IAUGrenzen";
+  const mat = new THREE.LineBasicMaterial({ color: 0x335588, transparent: true, opacity: 0.08, depthWrite: false });
+  for (let i = 0; i < 6; i++) {
+    const pts = [], phi = (i / 6) * Math.PI;
+    for (let s = 0; s <= 48; s++) { const th = (s / 48) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(th) * Math.sin(phi) * 99.2, Math.cos(phi) * 99.2, Math.sin(th) * Math.sin(phi) * 99.2)); }
+    _iauGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+  }
+  szene.add(_iauGruppe);
+  return _iauGruppe;
+}
+
+export function aktualisiereIAUGrenzen(kamera) {
+  if (!_iauGruppe || !kamera) return;
+  const dist = kamera.position.length();
+  const dämpfung = Math.max(0.02, Math.min(0.12, 1.0 - (dist / 180)));
+  _iauGruppe.children.forEach(c => { if (c.material) c.material.opacity = dämpfung; });
+}
+
+let _pulsarGruppe = null, _pulsare = [];
+
+export function erzeugePulsarLeuchtfeuer(gruppe) {
+  if (_pulsarGruppe) return _pulsarGruppe;
+  _pulsarGruppe = new THREE.Group();
+  _pulsarGruppe.name = "GalaktischePulsare";
+  const koordinaten = [
+    { name: "Crab-Pulsar", pos: [-32, 24, -80], farbe: 0x7ad8ff, tempo: 2.4, freq: 3.8, neigung: 0.55 },
+    { name: "Vela-Pulsar", pos: [40, -18, -78], farbe: 0x9b8cff, tempo: 1.9, freq: 2.9, neigung: 0.72 },
+    { name: "PSR B1919+21", pos: [22, 46, -74], farbe: 0x66e0d0, tempo: 1.5, freq: 2.2, neigung: 0.48 },
+    { name: "Geminga", pos: [-56, -14, 64], farbe: 0x8ce6ff, tempo: 2.1, freq: 3.1, neigung: 0.64 },
+    { name: "Centaurus-X3", pos: [62, 22, 56], farbe: 0xa8c8ff, tempo: 1.7, freq: 2.5, neigung: 0.58 }
+  ];
+  const kernGeo = new THREE.SphereGeometry(0.32, 12, 12);
+  const kegelGeo = new THREE.ConeGeometry(0.85, 7.2, 16, 1, true);
+
+  koordinaten.forEach((k, idx) => {
+    const knoten = new THREE.Group();
+    knoten.name = k.name;
+    knoten.position.set(k.pos[0], k.pos[1], k.pos[2]).normalize().multiplyScalar(89);
+
+    const kernMat = new THREE.MeshBasicMaterial({
+      color: k.farbe, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const kern = new THREE.Mesh(kernGeo, kernMat);
+    knoten.add(kern);
+
+    const strahlGruppe = new THREE.Group();
+    strahlGruppe.rotation.z = k.neigung;
+    const kegelMat = new THREE.MeshBasicMaterial({
+      color: k.farbe, transparent: true, opacity: 0.14,
+      side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+
+    const kegelNord = new THREE.Mesh(kegelGeo, kegelMat);
+    kegelNord.rotation.x = Math.PI;
+    kegelNord.position.y = 3.6;
+    const kegelSued = new THREE.Mesh(kegelGeo, kegelMat);
+    kegelSued.position.y = -3.6;
+
+    strahlGruppe.add(kegelNord, kegelSued);
+    knoten.add(strahlGruppe);
+    _pulsarGruppe.add(knoten);
+    _pulsare.push({
+      knoten, kern, kernMat, strahlGruppe, kegelMat,
+      tempo: k.tempo, freq: k.freq, phase: idx * 1.37
+    });
+  });
+
+  gruppe.add(_pulsarGruppe);
+  return _pulsarGruppe;
+}
+
+export function aktualisierePulsarSignale(dt, jetzt) {
+  const t = typeof jetzt === "number" ? jetzt : performance.now() * 0.001;
+  for (const p of _pulsare) {
+    p.strahlGruppe.rotation.y += dt * p.tempo;
+    p.knoten.rotation.z += dt * 0.15;
+    const puls = Math.pow(0.5 + 0.5 * Math.sin(t * p.freq + p.phase), 2.0);
+    p.kegelMat.opacity = 0.04 + puls * 0.16;
+    p.kernMat.opacity = 0.55 + puls * 0.4;
+    p.kern.scale.setScalar(0.85 + puls * 0.35);
+  }
+}
