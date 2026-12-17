@@ -4384,3 +4384,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 471 (17.12.2026 21:51)
+Vorher verstanden: Ich verbessere den prozeduralen Deep-Space-Flow in himmel.js durch verfeinerte Strömungs-Simulation im Shader (Curl-Noise für organische Wirbel) und stärkere Reaktion auf Benutzerpräsenz/Kamera-Turbulenzen – ein kleiner, messbarer Schritt Richtung M196.
+
+Shader der Nebel-Layer um Curl-Noise-Flow und adaptive Turbulenz-Dämpfung erweitert; Update-Logik mit geglätteter Benutzereinfluss-Kurve verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
