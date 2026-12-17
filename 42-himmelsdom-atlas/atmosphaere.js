@@ -3,7 +3,7 @@
 
 // Shader-Konstanten für Performance & Wartbarkeit
 const SHADER_KONSTANTEN = {
-  // Funkel-Shader
+  // Shader-Konstanten für Performance & Wartbarkeit
   FUNKEL: {
     KERN_EXPONENT: 180.0,
     BLOOM_SCHWELLE: 0.28,
