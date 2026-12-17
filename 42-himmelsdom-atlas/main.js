@@ -472,12 +472,8 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
 
   aktualisiereHimmel(cam, dt);
   aktualisiereAtmosphaere(cam, dt);
-  _frameZaehler++;
 
-  // M186: Kontextverlust-Check & Guard-Clause
-  if (renderer.getContext() && renderer.getContext().isContextLost()) {
-     return;
-  }
+  if (renderer.getContext()?.isContextLost()) return;
 
   const zeitBasis = Store.get("zeit.ephemeridenOffset") || 0;
   const speed = Store.get("zeit.speed") || 1;
