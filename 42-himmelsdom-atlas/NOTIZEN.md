@@ -4129,3 +4129,12 @@ Neues Modul lesezeichen.js für localStorage-persistente Sternbild-Lesezeichen e
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 444 (17.12.2026 12:47)
+Vorher verstanden: In diesem Schritt implementiere ich die Schnellsuche mit Kameraflug bei Enter sowie eine persistente Lesezeichen-Sammlung im Katalog, um Milestone M188 zu erfüllen. Dabei verbessere ich die visuelle Trennung des HUDs vom Sternenhimmel durch einen stärkeren Glas-Kontrast, um die Lesbarkeit bei hoher Sterndichte zu gewährleisten.
+
+Suche in `katalogUI.js` um Tastatur-Fokus erweitert, Lesezeichen-Logik mit localStorage-Anbindung integriert und HUD-CSS für bessere Abhebung optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
