@@ -4,15 +4,19 @@ import { erzeugeAtlasVignette, exportiereAtlasSerie } from "./kameraSteuerung.js
 import { gibSternPositionen } from "./himmel.js";
 
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
+const STORAGE_LESEZEICHEN = "himmelsdom-lesezeichen";
 let _notizen = {};
+let _lesezeichen = new Set();
 
-function ladeNotizen() {
+function ladeDaten() {
   try {
-    const raw = localStorage.getItem(STORAGE_NOTIZEN);
-    if (raw) _notizen = JSON.parse(raw);
+    const n = localStorage.getItem(STORAGE_NOTIZEN);
+    if (n) _notizen = JSON.parse(n);
+    const l = localStorage.getItem(STORAGE_LESEZEICHEN);
+    if (l) _lesezeichen = new Set(JSON.parse(l));
   } catch (_) {}
 }
-ladeNotizen();
+ladeDaten();
 
 export function gibNotiz(name) {
   return _notizen[name] || "";
@@ -27,43 +31,52 @@ export function setzeNotiz(name, text) {
 
 export function initialisiereKatalog(sternbilder, containerEl) {
   if (!containerEl || !Array.isArray(sternbilder)) return;
-
   const suche = document.createElement("input");
-  suche.type = "search";
-  suche.placeholder = "Sternbild suchen…";
-  suche.style.cssText = "width:100%;margin-top:5px;padding:3px 7px;border-radius:5px;border:1px solid rgba(130,185,245,0.16);background:rgba(6,14,32,0.48);color:#e6f2ff;font-size:0.68rem;outline:none;";
+  suche.type = "search"; suche.placeholder = "Suchen (Enter)...";
+  suche.style.cssText = "width:100%;margin-top:5px;padding:3px 7px;border-radius:5px;border:1px solid rgba(130,185,245,0.2);background:rgba(6,14,32,0.6);color:#fff;font-size:0.7rem;";
   containerEl.appendChild(suche);
 
   const liste = document.createElement("div");
-  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:52px;overflow-y:auto;";
+  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:64px;overflow-y:auto;";
   containerEl.appendChild(liste);
 
   const besuchtSet = Store.get("besucht") || new Set();
+  const filterMatch = (sb, q) => !q || sb.name.toLowerCase().includes(q) || (sb.latein || "").toLowerCase().includes(q);
 
   function zeichneListe(filter = "") {
     liste.innerHTML = "";
     const q = filter.trim().toLowerCase();
     sternbilder.forEach((sb) => {
-      if (q && !sb.name.toLowerCase().includes(q) && !(sb.latein || "").toLowerCase().includes(q)) return;
+      if (!filterMatch(sb, q)) return;
+      const row = document.createElement("div");
+      row.style.display = "flex"; row.style.gap = "2px";
       const btn = document.createElement("button");
-      btn.className = "nav-knopf";
-      btn.style.cssText = "justify-content:space-between;width:100%;padding:2px 6px;font-size:0.66rem;text-align:left;";
-      const mark = besuchtSet.has(sb.name) ? "✦" : "○";
-      btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sb.name}</span><span style="opacity:0.65;font-size:0.65rem;">${mark}</span>`;
-      btn.addEventListener("click", () => {
-        Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
-      });
-      liste.appendChild(btn);
+      btn.className = "nav-knopf"; btn.style.flex = "1"; btn.style.fontSize = "0.64rem";
+      const istFav = _lesezeichen.has(sb.name);
+      btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;">${istFav ? '⭐ ' : ''}${sb.name}</span> <small style="opacity:0.5">${besuchtSet.has(sb.name) ? '✦' : ''}</small>`;
+      btn.onclick = () => Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
+      
+      const fav = document.createElement("button");
+      fav.className = "hud-knopf"; fav.innerHTML = istFav ? "★" : "☆";
+      fav.style.padding = "0 4px"; fav.onclick = (e) => {
+        e.stopPropagation();
+        if (istFav) _lesezeichen.delete(sb.name); else _lesezeichen.add(sb.name);
+        localStorage.setItem(STORAGE_LESEZEICHEN, JSON.stringify([..._lesezeichen]));
+        zeichneListe(suche.value);
+        Store.emit(Events.LESEZEICHEN_AENDERUNG, { name: sb.name, aktiv: !istFav });
+      };
+      row.append(btn, fav); liste.appendChild(row);
     });
   }
 
-  suche.addEventListener("input", () => zeichneListe(suche.value));
-  Store.subscribe(Events.BESUCHT_AENDERUNG, ({ name, besucht }) => {
-    if (besucht) besuchtSet.add(name);
-    else besuchtSet.delete(name);
-    zeichneListe(suche.value);
-  });
-
+  suche.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      const treffer = sternbilder.find(sb => filterMatch(sb, suche.value.trim().toLowerCase()));
+      if (treffer) Store.emit(Events.FOKUS_WECHSEL, { sternbild: treffer });
+    }
+  };
+  suche.oninput = () => zeichneListe(suche.value);
+  Store.subscribe(Events.BESUCHT_AENDERUNG, () => zeichneListe(suche.value));
   zeichneListe();
 }
 
