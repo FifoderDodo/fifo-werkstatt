@@ -44,29 +44,48 @@ export function initialisiereKatalog(sternbilder, containerEl) {
   const filterMatch = (sb, q) => !q || sb.name.toLowerCase().includes(q) || (sb.latein || "").toLowerCase().includes(q);
 
   function zeichneListe(filter = "") {
-    liste.innerHTML = "";
     const q = filter.trim().toLowerCase();
-    sternbilder.forEach((sb) => {
+    const fragment = document.createDocumentFragment();
+    
+    // Sortierung: Favoriten zuerst, dann Name
+    const sortiert = [...sternbilder].sort((a, b) => {
+      const favA = _lesezeichen.has(a.name), favB = _lesezeichen.has(b.name);
+      if (favA !== favB) return favB ? 1 : -1;
+      return a.name.localeCompare(b.name);
+    });
+
+    sortiert.forEach((sb) => {
       if (!filterMatch(sb, q)) return;
       const row = document.createElement("div");
       row.style.display = "flex"; row.style.gap = "2px";
+      row.style.marginBottom = "1px";
+      
       const btn = document.createElement("button");
-      btn.className = "nav-knopf"; btn.style.flex = "1"; btn.style.fontSize = "0.64rem";
+      btn.className = "nav-knopf"; btn.style.flex = "1"; btn.style.fontSize = "0.62rem";
       const istFav = _lesezeichen.has(sb.name);
-      btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;">${istFav ? '⭐ ' : ''}${sb.name}</span> <small style="opacity:0.5">${besuchtSet.has(sb.name) ? '✦' : ''}</small>`;
-      btn.onclick = () => Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
+      btn.innerHTML = `<span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${istFav ? '★ ' : ''}${sb.name}</span> <small style="opacity:0.4">${besuchtSet.has(sb.name) ? '✦' : ''}</small>`;
+      btn.onclick = () => {
+        Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
+        const st = document.getElementById("atlasStatus");
+        if (st) { st.textContent = sb.name; st.classList.add("status-puls"); setTimeout(() => st.classList.remove("status-puls"), 3000); }
+      };
       
       const fav = document.createElement("button");
       fav.className = "hud-knopf"; fav.innerHTML = istFav ? "★" : "☆";
-      fav.style.padding = "0 4px"; fav.onclick = (e) => {
+      fav.style.fontSize = "0.6rem"; fav.style.padding = "0 5px";
+      fav.title = istFav ? "Von Lesezeichen entfernen" : "Zu Lesezeichen hinzufügen";
+      fav.onclick = (e) => {
         e.stopPropagation();
         if (istFav) _lesezeichen.delete(sb.name); else _lesezeichen.add(sb.name);
         localStorage.setItem(STORAGE_LESEZEICHEN, JSON.stringify([..._lesezeichen]));
         zeichneListe(suche.value);
         Store.emit(Events.LESEZEICHEN_AENDERUNG, { name: sb.name, aktiv: !istFav });
       };
-      row.append(btn, fav); liste.appendChild(row);
+      row.append(btn, fav); fragment.appendChild(row);
     });
+    
+    liste.innerHTML = "";
+    liste.appendChild(fragment);
   }
 
   suche.onkeydown = (e) => {
