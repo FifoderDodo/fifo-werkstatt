@@ -5,8 +5,8 @@
 const SHADER_KONSTANTEN = {
   // Funkel-Shader
   FUNKEL: {
-    KERN_EXPONENT: 48.0,
-    BLOOM_SCHWELLE: 0.38,
+    KERN_EXPONENT: 180.0,
+    BLOOM_SCHWELLE: 0.28,
     LOD_NAH: 12.0,
     LOD_FERN: 280.0,
     LOD_MIN_OPAZITAET: 0.52,
@@ -70,8 +70,8 @@ const SHADER_KONSTANTEN = {
     DOM_TIEFE_MIN: 0.32,
     PUNKTGROESSE_BASE: 480.0,
     PUNKTGROESSE_MIN_Z: 10.0,
-    PUNKTGROESSE_MIN: 8.0,
-    PUNKTGROESSE_MAX: 38.0,
+    PUNKTGROESSE_MIN: 2.0,
+    PUNKTGROESSE_MAX: 12.0,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
     GAUSS_FAKTOR: 7.2,
     GAUSS_ABFALL: 1.0,
@@ -379,11 +379,6 @@ export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   _funkelUniforms.uZeit.value = zeit;
   _clusterUniforms.uZeit.value = zeit;
-
-  const audioWert = typeof gibAudioResonanz === "function" ? (gibAudioResonanz() || 0) : 0;
-  if (_clusterUniforms.uLeuchtStaerke) {
-    _clusterUniforms.uLeuchtStaerke.value = 1.05 + Math.sin(zeit * 2.4) * 0.05 + audioWert * 0.2;
-  }
 
   if (kamera?.position && kamera?.quaternion) {
     if (!_vorigeKameraPos) {
