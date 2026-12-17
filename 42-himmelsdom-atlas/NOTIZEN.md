@@ -4294,3 +4294,12 @@ In `atmosphaere.js` die Shader-Konstanten um Extinktions-/Rayleigh-Uniforms erwe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 462 (17.12.2026 18:19)
+Vorher verstanden: Ich implementiere M195 - atmosphärische Extinktion & Rayleigh-Streuung in `atmosphaere.js`: Shader-Uniforms für Extinktions-Dämpfung und Rayleigh-Farbverschiebung hinzufügen, Vertex-Shader berechnet Höhenwinkel (Altitude) jedes Sterns relativ zum Horizont, Fragment-Shader wendet physikalisch korrektes Dimmen und rötliche Färbung am Horizont an. Risiko: Zu starke Abschwächung macht Horizontsterne u
+
+SHADER_KONSTANTEN um EXTINKTION/RAYLEIGH-Parameter erweitert, _funkelUniforms um uExtinktionsFaktor, uRayleighStaerke, uHorizontHoehe ergänzt, Vertex-Shader berechnet vAltitude (Höhenwinkel in Grad), Fragment-Shader nutzt Extinktionsgesetz (Mag-Absorption ~ sec(z)) und Rayleigh-Streuung (~λ⁻⁴) für rötliches Dimmen am Horizont.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
