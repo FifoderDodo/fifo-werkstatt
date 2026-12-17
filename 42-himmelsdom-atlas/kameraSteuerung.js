@@ -266,13 +266,8 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   });
 }
 
-export function gibKamera() {
-  return _kamera;
-}
-
-export function gibSteuerZiel() {
-  return _steuerZiel;
-}
+export function gibKamera() { return _kamera; }
+export function gibSteuerZiel() { return _steuerZiel; }
 
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
