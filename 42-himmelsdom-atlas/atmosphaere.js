@@ -278,7 +278,7 @@ export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 }
   _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
 }
 
-export function aktualisiereAtmosphaere(kamera = null, dt = 0.016) {
+export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   _funkelUniforms.uZeit.value = zeit;
   _clusterUniforms.uZeit.value = zeit;
