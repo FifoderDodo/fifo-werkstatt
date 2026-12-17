@@ -4098,3 +4098,12 @@ Kamera-Rollback auf Standardposition (0, 2, 24) via Guard-Clause und Taste '0'/'
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 441 (17.12.2026 11:17)
+Vorher verstanden: In diesem Schritt bauen wir M188: eine tastatur- und mausgestützte Schnellsuche mit Fokusflug sowie eine persistente Lesezeichen-Verwaltung für eigene Himmelsbeobachtungstouren. Dabei muss geachtet werden, dass Suchfeld-Tastatureingaben nicht mit globalen Shortcuts (wie 0, P, K, H) kollidieren und die bisher ungenutzten Kamera-Getter sinnvoll integriert werden.
+
+Neues Modul `lesezeichen.js` für persistente Lesezeichen und Lesezeichen-Touren hinzugefügt, Tastaturkürzel 'S'/'/' für Schnellsuche eingerichtet und ungenutzte Getter `gibKamera`/`gibSteuerZiel` angebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
