@@ -4025,3 +4025,12 @@ Uncaught ReferenceError: _partikelSkalierung is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '_funkelUniforms = {…}; _clusterUniforms = {…}; aktiviereSternFunkeln(sternMesh);').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 433 (17.12.2026 08:37)
+Vorher verstanden: Ich implementiere eine Frametime-Überwachung in der `main.js`, um die Render-Performance auf unter 16 ms zu stabilisieren, und füge eine automatische Bereinigung von WebGL-Kontextverlusten hinzu. Dabei kann es zu Rucklern kommen, wenn das Performance-Budget zu aggressiv durch Drosselung (z.B. Reduktion der Sternbild-Highlight-Frequenz) korrigiert wird.
+
+Implementierung von `PerformanceMonitor` in `main.js` mit Frametime-Messung (16ms Ziel) und Partikel-Drosselung bei Lastspitzen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
