@@ -4147,3 +4147,12 @@ Neue Meilensteine in PLAN.md eingetragen, Katalog-Rendering in katalogUI.js auf 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 446 (17.12.2026 13:07)
+Vorher verstanden: Ich starte die Version 200 mit Fokus auf mythologische Erzähltiefe und visueller Entschlackung. Dabei korrigiere ich die kleinteilige UI-Struktur und lege den Grundstein für immersive "Geschichten-Vignetten", während ich ungenutzte Export-Stubs entferne.
+
+Neue Meilensteine für Version 200 in PLAN.md ergänzt; UI-Skalierung in index.html für weniger Gedränge optimiert und Vorbereitung für narrative Story-Hooks in katalogUI.js implementiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem kleinen UI-Panel in der oberen linken Ecke und einer schmalen Bedienungsanleitung am unteren Rand. Es sind kein). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Hauptinhalt (der Himmelsdom) fehlt vollständig oder ist zu dunkel, um dargestellt zu werden. Es ist lediglich ein leeres, schwarzes Bild sichtbar. Die Anwendung zeigt keine grafischen Inhalte der Sternenkarte, was die Grundfunktion unbrauchbar macht. Behebe genau das.
+```
