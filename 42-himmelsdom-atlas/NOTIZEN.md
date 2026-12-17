@@ -4120,3 +4120,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 443 (17.12.2026 12:05)
+Vorher verstanden: Dieser Schritt ergänzt eine interaktive Schnellsuche mit Tastatur-Steuerung (Enter-Taste führt direkten 3D-Kameraflug aus) und ein persistenes Lesezeichen-System für eigene Beobachtungstouren. Dabei könnte ein Zeilenüberlauf in katalogUI.js auftreten oder der Kontextabgleich bei ALT-Blöcken fehlschlagen, was durch präzise Textmuster und Straffung verhindert wird.
+
+Neues Modul lesezeichen.js für localStorage-persistente Sternbild-Lesezeichen erstellt und die Katalog-Suche in katalogUI.js um 3D-Kameraflug per Enter sowie Tour-Filter erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
