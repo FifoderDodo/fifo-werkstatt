@@ -471,6 +471,7 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   }
 
   aktualisiereHimmel(cam, dt);
+  aktualisiereAtmosphaere(cam, dt);
   _frameZaehler++;
 
   // M186: Kontextverlust-Check & Guard-Clause
