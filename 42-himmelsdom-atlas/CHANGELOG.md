@@ -742,3 +742,7 @@
 ## Version 185 – 16.12.2026
 - Meilenstein: M183: Spektrale Präzessions-Projektion – Dynamische Neigung der Himmelsachse zur Visualisierung der astronomischen Präzession über Jahrtausende.
 - Die Himmelsmechanik in `main.js` wurde um eine Quaternion-basierte Präzessionsberechnung erweitert, die den aktuellen "Jahr"-Wert aus dem Store nutzt. In `PLAN.md` wurde der Meilenstein M183 als abgeschlossen markiert.
+
+## Version 186 – 17.12.2026
+- Meilenstein: M184: Taktiler Sternenkarten-Export im Vektor-Stil – Hochaufgelöster SVG/Canvas-Export mit Messskalen und mythologischer Umrisszeichnung.
+- Taktilen SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) mit 5°/30°-Messskalen, Maßstabsbalken, RA/Dec-Anzeige und organischer mythologischer Umrisszeichnung in `katalogUI.js` implementiert, `#atlasSvgKnopf` in `index.html` integriert, den doppelten Export-Listener in `main.js` entfernt und M184 in `PLAN.md` samt Rückblick abgehakt.
