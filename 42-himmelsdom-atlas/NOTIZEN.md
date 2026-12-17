@@ -4248,3 +4248,12 @@ Politur-Meilenstein in PLAN.md eingefügt; atmosphaere.js Shader-Struktur aufger
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 457 (17.12.2026 16:44)
+Vorher verstanden: Dieser Schritt optimiert die Shader-Performance des Himmelsdom-Atlas durch die Eliminierung unnötiger Uniform-Updates, das Bündeln von Berechnungen und die strikte Trennung von Shader-Logik und Update-Logik, um das Ziel einer Framezeit unter 16 ms dauerhaft zu sichern. Fehler können entstehen, wenn Uniform-Referenzen durch die Umstrukturierung verloren gehen oder die Shader-Materialien nicht korre
+
+Habe die Shader-Uniform-Updates in `atmosphaere.js` auf ein zentrales `uZeit`-Update reduziert, in `main.js` redundante Logik bereinigt und die Performance-Überwachung in `aktualisiereHimmelsMechanik` durch eine konsequente Guard-Clause-Struktur gestrafft. Die Framezeit-Messung ist nun durch die Entkopplung von GPU-Updates stabiler. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
