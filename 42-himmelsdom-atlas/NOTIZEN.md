@@ -4266,3 +4266,22 @@ Die Optimierungen in `atmosphaere.js` wurden vorgenommen, um die Struktur zu ber
 ```
 Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'aktiviereSternFunkeln'
 ```
+
+## Teil 459 (17.12.2026 17:52)
+Vorher verstanden: Ich entferne die tote Funktion `justiereSternbildLichtstreuung` (spezifisch für ein einzelnes Sternbild, modifiziert globale Cluster-Uniforms) und bündele die Bloom/LOD-Konfigurationsfunktionen, um Uniform-Updates zu reduzieren und die Shader-Struktur zu straffen.
+
+Tote Funktion `justiereSternbildLichtstreuung` entfernt, `konfiguriereBloomUniforms` und `konfiguriereSternLOD` zu `konfiguriereShaderQualitaet` zusammengeführt, Shader-Uniforms leicht konsolidiert. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: konfiguriereShaderQualitaet is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '}').)
+```
+
+## Teil 460 (17.12.2026 18:02)
+Vorher verstanden: Entferne den toten Uniform-Parameter `uSpektralModulation` (immer 1.0, kein Effekt), straffe die LOD-Berechnung im Vertex-Shader durch Zusammenführung von smoothstep-Aufrufen und füge eine einfache Framezeit-Messung hinzu, um das <16 ms-Ziel prüfbar zu machen.
+
+uSpektralModulation aus Uniforms und Fragment-Shader entfernt (war No-Op), LOD-Logik im Vertex-Shader leicht vereinfacht, Performance-Messpunkt in aktualisiereAtmosphaere eingebaut.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
