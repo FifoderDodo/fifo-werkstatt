@@ -4,7 +4,7 @@ import { gibAudioResonanz } from "./infokarte.js";
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: 0.48 },
-  uKernExponent: { value: 32.0 },
+  uKernExponent: { value: 30.0 },
   uLodNah: { value: 12.0 },
   uLodFern: { value: 280.0 },
   uLodMinOpazitaet: { value: 0.52 },
@@ -113,7 +113,7 @@ export function aktiviereSternFunkeln(sternMesh) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float randWeich = smoothstep(1.0, 0.15, d);
+        float randWeich = smoothstep(1.0, 0.12, d);
         float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
         float kern = exp(-d * d * (uKernExponent * taaDaempfung));
         float halo = exp(-d * d * 5.0) * (0.15 + 0.10 * smoothstep(0.5, 1.2, vIntensitaet));
