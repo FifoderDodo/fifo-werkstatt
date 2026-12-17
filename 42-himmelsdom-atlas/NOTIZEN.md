@@ -4257,3 +4257,12 @@ Habe die Shader-Uniform-Updates in `atmosphaere.js` auf ein zentrales `uZeit`-Up
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 458 (17.12.2026 16:53)
+Vorher verstanden: Dieser Schritt optimiert die Shader-Strukturen, indem Uniform-Bündelung, Entfernung toter Parameter und Straffung der LOD-Logik erfolgt, was messbar zu einer Framezeit unter 16 ms führen soll, wobei die Messbarkeit noch fehlt.
+
+Die Optimierungen in `atmosphaere.js` wurden vorgenommen, um die Struktur zu bereinigen, da die Performance-Messung noch nicht durchgeführt werden konnte. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'aktiviereSternFunkeln'
+```
