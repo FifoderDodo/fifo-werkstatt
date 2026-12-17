@@ -265,27 +265,10 @@ export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibStern
 }
 
 export function initialisiereAtlasExport(sternbilder) {
-  const knopf = document.getElementById("atlasExportKnopf");
   const svgKnopf = document.getElementById("atlasSvgKnopf");
   const batchKnopf = document.getElementById("atlasBatchKnopf");
   const statusEl = document.getElementById("atlasStatus");
   const fortschrittBox = document.getElementById("atlasExportFortschritt");
-
-  if (knopf) {
-    knopf.addEventListener("click", () => {
-      const fokus = Store.get("fokus.sternbild");
-      const aktiv = fokus || (sternbilder && sternbilder[0]);
-      if (!aktiv) return;
-      const url = erzeugeAtlasVignette(1024, 1024, { sternbild: aktiv, mitLegende: true });
-      if (url) {
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `atlas-${(aktiv.name || "sternbild").toLowerCase().replace(/\s+/g, "-")}.png`;
-        a.click();
-        if (statusEl) statusEl.textContent = `Export: ${aktiv.name}`;
-      }
-    });
-  }
 
   if (svgKnopf) {
     svgKnopf.addEventListener("click", () => {
