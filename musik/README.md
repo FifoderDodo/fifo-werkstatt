@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Raupenkrabbeln im Kaltnebel](2026-12-17T09-13-42.mid) ([Noten](2026-12-17T09-13-42.json)) | 2026-12-17 | 23 s | 84 bpm | floete, marimba, bass, trommel |
 | [Lyra-Funkeln im Frost](2026-12-16T23-53-59.mid) ([Noten](2026-12-16T23-53-59.json)) | 2026-12-16 | 17 s | 116 bpm | klavier, bass, trommel, glocken |
 | [Frost-Tanz am Morgen](2026-12-16T08-09-27.mid) ([Noten](2026-12-16T08-09-27.json)) | 2026-12-16 | 22 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Mondschein-Parade](2026-12-15T21-31-14.mid) ([Noten](2026-12-15T21-31-14.json)) | 2026-12-15 | 20 s | 96 bpm | klavier, bass, glocken, trommel |
