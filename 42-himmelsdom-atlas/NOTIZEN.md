@@ -4014,3 +4014,14 @@ Ich erstelle ein neues Modul `performanceBudget.js` für die Überwachung und Dr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 432 (17.12.2026 08:27)
+Vorher verstanden: Der aktuelle Schritt implementiert ein Performance-Budget in `main.js`, das die Framerate überwacht und bei Unterschreiten von 16ms dynamisch die Partikelanzahl drosselt. Dabei kann es zu einem unvorhergesehenen Flimmern kommen, wenn die Drosselung zu abrupt erfolgt, was durch eine geglättete Adaptive-Schrittweite gelöst werden muss.
+
+Implementierung der `PerformanceMonitor`-Logik im `los`-Loop in `main.js` und Integration einer `setzePartikelBudget`-Funktion in `himmel.js`. Reduzierung der Sternenanzahl erfolgt prozentual, um die 16ms-Marke zu halten. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: _partikelSkalierung is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '_funkelUniforms = {…}; _clusterUniforms = {…}; aktiviereSternFunkeln(sternMesh);').)
+Deine Reparatur ließ sich nicht anwenden.
+```
