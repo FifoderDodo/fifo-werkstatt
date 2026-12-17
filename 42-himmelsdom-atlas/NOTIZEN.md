@@ -4462,3 +4462,12 @@ Habe die winterlichen Sternbilder Orion, Canis Major (Großer Hund) und Taurus (
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 479 (18.12.2026 00:32, von Fifos KI)
+Vorher verstanden: Implementiere den prozeduralen Deep-Space-Flow (M196) als neue Modul-Datei `tiefenraumFlow.js`, die dynamische Gasnebel per Shader erzeugt und auf Kamera-Turbulenz sowie Benutzer-Nähe reagiert; Risiko: Performance-Einbruch bei zu vielen Partikeln oder fehlende Integration in den Render-Loop.
+
+Neue Datei `tiefenraumFlow.js` mit Shader-basierten Nebel-Strukturen erstellt, die über Uniforms auf Turbulenz und Nähe reagieren; Exportiert Erzeuger- und Updater-Funktionen für `himmel.js`. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
