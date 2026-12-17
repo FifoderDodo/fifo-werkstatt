@@ -88,7 +88,6 @@ export const _funkelUniforms = {
   uLodNah: { value: SHADER_KONSTANTEN.FUNKEL.LOD_NAH },
   uLodFern: { value: SHADER_KONSTANTEN.FUNKEL.LOD_FERN },
   uLodMinOpazitaet: { value: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET },
-  uSpektralModulation: { value: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_MODULATION },
   uSpektralAktiv: { value: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV },
   uBewegungsFaktor: { value: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR },
   uTaaAktiv: { value: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV },
@@ -141,7 +140,8 @@ const FUNKEL_VERTEX_SHADER = `
     float aussen = smoothstep(${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_ENDE.toFixed(1)}, zentrumDist);
     float domTiefe = mix(1.0, smoothstep(${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_START.toFixed(2)}, ${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_ENDE.toFixed(2)}, seite), aussen);
     float hemiFaktor = mix(${SHADER_KONSTANTEN.FUNKEL.HEMI_FAKTOR_MIN.toFixed(2)}, 1.0, domTiefe);
-    vLodOpazitaet = mix(1.0, uLodMinOpazitaet, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung) * hemiFaktor;
+    // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
+    vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
 
     float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / max(${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, -mvPosition.z);
     float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
@@ -151,9 +151,9 @@ const FUNKEL_VERTEX_SHADER = `
   }
 `;
 
-// Fragment-Shader optimiert: weniger Branching, vorgebackene Spektral-Farben als Array
+  // Fragment-Shader optimiert: weniger Branching, vorgebackene Spektral-Farben als Array, toter uSpektralModulation entfernt
 const FUNKEL_FRAGMENT_SHADER = `
-  uniform float uBloomSchwelle, uKernExponent, uSpektralModulation, uSpektralAktiv, uTaaStaerke;
+  uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
 
@@ -184,7 +184,6 @@ const FUNKEL_FRAGMENT_SHADER = `
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${SHADER_KONSTANTEN.FUNKEL.HALO_BASE.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(1)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    spektral = mix(vec3(1.0), spektral, uSpektralModulation);
     vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
 
     float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(1)} + halo * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
@@ -375,6 +374,10 @@ export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 }
   _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
 }
 
+let _frameTimeMs = 0;
+let _frameCount = 0;
+let _lastPerfLog = 0;
+
 export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   _funkelUniforms.uZeit.value = zeit;
@@ -399,4 +402,18 @@ export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
     _geglaetteteBewegung *= 0.9;
   }
   _funkelUniforms.uBewegungsFaktor.value = _geglaetteteBewegung;
+
+  // Framezeit-Messung für Performance-Budget (< 16 ms)
+  const jetzt = performance.now();
+  _frameTimeMs += jetzt - (zeit * 1000);
+  _frameCount++;
+  if (jetzt - _lastPerfLog > 1000) {
+    _frameTimeMs = _frameTimeMs / _frameCount;
+    _frameCount = 0;
+    _lastPerfLog = jetzt;
+  }
+}
+
+export function gibFrameZeitMs() {
+  return _frameTimeMs;
 }
