@@ -15,7 +15,7 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -441,6 +441,7 @@ Store.subscribe("ruhe:aus", () => {
 });
 
 let _letzteFrameZeit = performance.now() / 1000;
+let _letzteKameraPos = new THREE.Vector3();
 Store.hydriere();
 hinweisBoxZuruecksetzen();
 
@@ -448,6 +449,11 @@ los((dt) => {
   const jetzt = performance.now() / 1000;
   const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
   _letzteFrameZeit = jetzt;
+
+  // Kamera-Geschwindigkeit für Turbulenz berechnen
+  const aktuellePos = kamera.position.clone();
+  kamera.userData.geschw = _letzteKameraPos.distanceTo(aktuellePos) / dtSafe;
+  _letzteKameraPos.copy(aktuellePos);
 
   aktualisiereHimmelsMechanik(kamera, dtSafe, jetzt);
   renderer.setClearColor(0x030714, 1);
@@ -479,6 +485,10 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   const speed = Store.get("zeit.speed") || 1;
   const himmelWinkel = zeitBasis + (jetzt * 0.0000727 * speed);
 
+  // Kamera-Turbulenz & Benutzer-Nähe für Deep-Space-Flow berechnen
+  const kameraGeschw = kamera.userData?.geschw || 0;
+  const benutzerNahe = kamera.position.length() < 30;
+
   // Adaptive Drosselung für sekundäre Effekte basierend auf Performance-Budget
   const skipFrame = _drosselFaktor < 0.6 ? 5 : (_drosselFaktor < 0.9 ? 2 : 0);
   if (_frameZaehler % (1 + skipFrame) === 0) {
@@ -489,6 +499,8 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
       weichheit: 0.50 + _haloPuls,
       kernKontrast: 1.60 - _haloPuls * 0.4
     });
+    // Deep-Space-Flow nur bei ausreichender Performance aktualisieren
+    aktualisiereDeepSpaceNebel(dt, 0.1, kameraGeschw, benutzerNahe);
   }
 
   // Partikel-Drosselung bei Lastspitzen
