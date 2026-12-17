@@ -4034,3 +4034,12 @@ Implementierung von `PerformanceMonitor` in `main.js` mit Frametime-Messung (16m
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 434 (17.12.2026 08:47)
+Vorher verstanden: Der aktuelle Schritt implementiert ein robustes Performance-Budget durch aktive Frametime-Überwachung im Render-Loop. Dabei wird bei Engpässen die Partikel-Drosselung (Himmelsstaub, Meteor-Updates) adaptiv angepasst und der WebGL-Kontext auf Fehler geprüft, um einen Absturz zu verhindern.
+
+Implementierung von `PerformanceMonitor` zur Live-Überwachung in `main.js`. Drosselungslogik für nicht-kritische Effekte hinzugefügt, um das 16ms-Budget einzuhalten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
