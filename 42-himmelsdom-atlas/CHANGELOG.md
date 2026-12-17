@@ -750,3 +750,7 @@
 ## Version 187 – 17.12.2026
 - Meilenstein: M185: Immersive Kuppel-Tiefenwirkung & Sternen-Brillanz – Rückwärtige Himmelskuppel-Linien und -Sterne tiefenabhängig auf ≤ 16 % Opazität dämpfen, Vorderseiten-Sterne mit klarer Punkt-Brillanz schärfen und den Sphärenraum optisch entzerren.
 - Vier neue messbare Meilensteine (M185–M188) für Version 190 in `PLAN.md` eingetragen und M185 umgesetzt: In `atmosphaere.js` und `katalogDaten.js` dämpfen Sterne und Sternbild-Linien auf der Rückseite der Himmelskuppel nun relativ zum Sphärenzentrum sauber ab (≤ 16 % bzw. 10 %), wodurch die Vorderseite mit klaren, funkelnden Sternen deutlich plastischer wirkt.
+
+## Version 188 – 17.12.2026
+- Meilenstein: Politur: Atlas-Panel entzerrt (214px, 27vh ohne Abschneiden), aktualisiereHimmel-dt-Bug behoben sowie tote Imports, ungenutztes #sternenpfadHud/#vrKnopf-Markup und toten Präzessions-Block in main.js/index.html entfernt.
+- Das Atlas-Panel zeigt nun vier Sternbilder sauber ohne Abschneiden (`214px`, `27vh`), `aktualisiereHimmel(cam, dt)` animiert Sternenstaub, Nebel und Sternschnuppen wieder korrekt, und tote Imports, ungenutztes HTML/CSS sowie der wirkungslose `window.himmelRotation`-Präzessionsblock wurden entfernt. Den Fehler gleich repariert.
