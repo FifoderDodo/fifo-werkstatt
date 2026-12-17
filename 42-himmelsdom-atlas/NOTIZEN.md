@@ -3996,3 +3996,12 @@ Politur-Meilenstein vor M186 in `PLAN.md` eingetragen und umgesetzt: `aktualisie
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die Skalierung der Sterne: Viele Sterne werden als unnatürliche, leicht blockartige Klumpen statt als feine Lichtpunkte dargestellt, was die Detailtreue mindert. Die Benutzeroberfläche ist zwar funktional, wirkt aber durch die sehr kleinen, gedrängten Bedienelemente und die star Behebe genau das.
 ```
+
+## Teil 430 (17.12.2026 01:58, von Fifos KI)
+Vorher verstanden: Ich poliere das Atlas-Panel (etwas breiter und höher ohne Abschneiden der Katalogeinträge), behebe den `aktualisiereHimmel(cam, dt)`-Parameterbug in `main.js` und entferne tote Imports sowie ungenutztes `#sternenpfadHud`/`#vrKnopf`-Markup aus `index.html`, ohne die scharfe Sternpunkt-Darstellung zu verändern.
+
+Das Atlas-Panel zeigt nun vier Sternbilder sauber ohne Abschneiden (`214px`, `27vh`), `aktualisiereHimmel(cam, dt)` animiert Sternenstaub, Nebel und Sternschnuppen wieder korrekt, und tote Imports, ungenutztes HTML/CSS sowie der wirkungslose `window.himmelRotation`-Präzessionsblock wurden entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
