@@ -464,11 +464,10 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   // M188: Frame-Validierung & Rollback-Schutz
   validiereUndSichereKamera(cam, steuerZiel);
 
-  // Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) & adaptive Drosselung
   if (dt > 0.016) {
-    _drosselFaktor = Math.max(0.2, _drosselFaktor - 0.08);
-  } else if (dt < 0.014) {
-    _drosselFaktor = Math.min(1.0, _drosselFaktor + 0.04);
+    _drosselFaktor = Math.max(0.3, _drosselFaktor - 0.05);
+  } else if (dt < 0.015) {
+    _drosselFaktor = Math.min(1.0, _drosselFaktor + 0.02);
   }
 
   aktualisiereHimmel(cam, dt);
