@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Schaumzikade im Morgentau
 2026-12-17
 
-![Schaumzikade im Morgentau](20261217-103019.svg)
+![Schaumzikade im Morgentau](20261217-103542.svg)
 
 ### Polarstern über dem Himmelsdom
 2026-12-17
