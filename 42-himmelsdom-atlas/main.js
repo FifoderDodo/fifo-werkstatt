@@ -58,14 +58,13 @@ erzeugeIAUGrenzen(himmelRotation);
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
 
-// M175: Optimierung der Punkt-Brillanz für nadelscharfe Sterne & klumpfreie Sicht
+// M175 & M188: Optimierung der Punkt-Brillanz für nadelscharfe, präsente Sterne ohne Verblassen
 function aktualisiereDisplayBrillanz(kontrastHoch = false) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const dprFaktor = dpr > 1.5 ? 1.15 : 1.0;
-  // M182-Politur: Schärfung der Pinpoint-Sterne gegen das "Absaufen" im dunklen Raum
-  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.34 : 0.40, leuchtStaerke: (kontrastHoch ? 1.85 : 1.45) * dprFaktor });
-  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 8.0 : 12.0, fernDistanz: 480.0, minOpazitaet: kontrastHoch ? 1.0 : 0.65 });
-  justiereClusterHalo({ weichheit: kontrastHoch ? 0.38 : 0.52, kernKontrast: kontrastHoch ? 2.10 : 1.85 });
+  const dprFaktor = dpr > 1.5 ? 1.18 : 1.05;
+  konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.28 : 0.35, leuchtStaerke: (kontrastHoch ? 2.05 : 1.68) * dprFaktor });
+  konfiguriereSternLOD({ nahDistanz: kontrastHoch ? 6.0 : 10.0, fernDistanz: 500.0, minOpazitaet: kontrastHoch ? 1.0 : 0.78 });
+  justiereClusterHalo({ weichheit: kontrastHoch ? 0.42 : 0.55, kernKontrast: kontrastHoch ? 2.15 : 1.95 });
 }
 aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
 Store.subscribe("ansicht:kontrast", (p) => aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
@@ -366,11 +365,34 @@ function hinweisBoxZuruecksetzen() {
   }, 4000);
 }
 
+// M188: Sofortiges Rollback- & Validierungssystem für Kamera & Ziel
+export function resetKameraAufStandard() {
+  kamera.position.set(0, 2, 24);
+  kamera.lookAt(0, 0, 0);
+  if (steuerZiel) steuerZiel.set(0, 0, 0);
+  kamera.updateProjectionMatrix();
+}
+
+function validiereUndSichereKamera(cam, ziel) {
+  const posUngueltig = Number.isNaN(cam.position.x) || Number.isNaN(cam.position.y) || Number.isNaN(cam.position.z) ||
+                       !Number.isFinite(cam.position.lengthSq()) || cam.position.lengthSq() < 0.04 || cam.position.lengthSq() > 90000;
+  const zielUngueltig = ziel && (Number.isNaN(ziel.x) || Number.isNaN(ziel.y) || Number.isNaN(ziel.z) || !Number.isFinite(ziel.lengthSq()));
+  if (posUngueltig || zielUngueltig) {
+    resetKameraAufStandard();
+    return true;
+  }
+  return false;
+}
+
 window.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() === "h") {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const taste = e.key.toLowerCase();
+  if (taste === "h") {
     const aktuell = Store.get("ruhe.aktiv") || false;
     Store.set("ruhe.aktiv", !aktuell);
     Store.emit(!aktuell ? "ruhe:an" : "ruhe:aus");
+  } else if (taste === "0" || taste === "r") {
+    resetKameraAufStandard();
   }
   hinweisBoxZuruecksetzen();
 });
@@ -378,11 +400,8 @@ window.addEventListener("keydown", (e) => {
 renderer.domElement.addEventListener("pointerdown", () => versteckeHinweisBox());
 renderer.domElement.addEventListener("pointermove", () => versteckeHinweisBox());
 
-// M186: Robustheits-Schutz – Sicherstellen, dass die Kamera nicht bei Start NaN-Werte bekommt
-if (Number.isNaN(kamera.position.x) || Number.isNaN(kamera.position.y) || Number.isNaN(kamera.position.z)) {
-    kamera.position.set(0, 2, 24);
-    kamera.lookAt(0, 0, 0);
-}
+// Initiales Validieren
+validiereUndSichereKamera(kamera, steuerZiel);
 
 // M186: Automatische WebGL-Kontextverlust- und Wiederherstellungsevent-Behandlung
 renderer.domElement.addEventListener("webglcontextlost", (ev) => {
@@ -436,11 +455,8 @@ let _frameZaehler = 0;
 let _drosselFaktor = 1.0;
 
 function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
-  // M186: NaN-Absicherung der Kamera-Position vor Berechnungen
-  if (Number.isNaN(cam.position.x) || Number.isNaN(cam.position.y) || Number.isNaN(cam.position.z)) {
-    cam.position.set(0, 2, 24);
-    cam.lookAt(0, 0, 0);
-  }
+  // M188: Frame-Validierung & Rollback-Schutz
+  validiereUndSichereKamera(cam, steuerZiel);
 
   // Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) & adaptive Drosselung
   if (dt > 0.016) {
