@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Abendgold an der Laterne
+2026-12-17
+
+![Abendgold an der Laterne](20261217-183702.svg)
+
 ### Wiesenhüpfer im Himmelsdom
 2026-12-17
 
