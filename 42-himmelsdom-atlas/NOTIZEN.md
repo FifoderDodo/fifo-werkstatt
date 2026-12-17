@@ -3978,3 +3978,12 @@ Taktilen SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) mit 5°/30°-Messskale
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 428 (17.12.2026 01:38, von Fifos KI)
+Vorher verstanden: Die Hemisphären-Tiefendämpfung im Stern-Shader bezog sich bisher auf starre `mvPosition.z`-Werte und dunkelte bei Kameradistanz 200 fast die gesamte Vorderseite ab, während alle Sternbild-Linien vorn und hinten gleich hell überlagerten; ich beziehe die Tiefendämpfung in `atmosphaere.js` und `katalogDaten.js` nun dynamisch auf das Kuppelzentrum und trage die nächsten 4 Meilensteine in `PLAN.md` ein
+
+Vier neue messbare Meilensteine (M185–M188) für Version 190 in `PLAN.md` eingetragen und M185 umgesetzt: In `atmosphaere.js` und `katalogDaten.js` dämpfen Sterne und Sternbild-Linien auf der Rückseite der Himmelskuppel nun relativ zum Sphärenzentrum sauber ab (≤ 16 % bzw. 10 %), wodurch die Vorderseite mit klaren, funkelnden Sternen deutlich plastischer wirkt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
