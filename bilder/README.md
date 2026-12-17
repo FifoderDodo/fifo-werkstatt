@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenglühen am Himmelsdom-Atlas
+2026-12-17
+
+![Sternenglühen am Himmelsdom-Atlas](20261217-113318.svg)
+
 ### Schaumzikade im Morgentau
 2026-12-17
 
