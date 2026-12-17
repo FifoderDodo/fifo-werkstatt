@@ -4079,3 +4079,13 @@ M187 in PLAN.md abgehakt und `spieleSternbildKlang` in `kameraSteuerung.js` um s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 439 (17.12.2026 10:43)
+Vorher verstanden: Schnellsuche und Himmelspfad-Lesezeichen mit Tastaturkürzel (/ oder S) und Klick-Führung für direkten 3D-Kameraflug einführen, inklusive persistenter Speicherung in localStorage und individueller Beobachtungstour. Es muss darauf geachtet werden, dass Tastatureingaben in Textfeldern die Schnellsuche nicht versehentlich triggern und die ungenutzten Funktionen sauber bereinigt werden.
+
+M188 umgesetzt: Interaktive Schnellsuche mit Sofort-Kameraflug, Lesezeichen-Verwaltung mit localStorage-Persistenz und eigene Beobachtungstour integriert; ungenutzte Exporte gibKamera/gibSteuerZiel bereinigt; Hinweis-Leiste mit Tastatur-Shortcut aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine komplett leere, schwarze 3D-Welt ohne jegliche Sterne oder astronomische Objekte, mit einer eingeblendeten Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Es sind absolut keine Sterne, Teilchen oder astronomische Inhalte erkennbar; der Darstellungsbereich ist komplett leer und dunkel. Da der Hauptinhalt der Szene fehlt, ist die Funktion nicht gegeben. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: "import { buehne, groesse, los, steuerung, setzen } from './buehne.js';\nimport { ").)
+```
