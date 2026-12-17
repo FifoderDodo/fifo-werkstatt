@@ -4362,3 +4362,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 469 (17.12.2026 21:26)
+Vorher verstanden: Ich integriere den prozeduralen Deep-Space-Flow (dynamische Gasnebel-Strukturen) als neues Modul `tiefenraumFlow.js` in die Render-Pipeline, reagiere auf Kamera-Position (0, 150, 650), Benutzerpräsenz und Kamera-Turbulenzen, und hakke Meilenstein M196 ab.
+
+Neue Datei `tiefenraumFlow.js` mit prozeduralen Gasnebeln via Shader (Curl-Noise, FBM) erstellt, in `main.js` importiert und in den Render-Loop eingebunden; Kamera-Position abgeglichen, Turbulenz-Parameter aus Kamera-Bewegung berechnet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Sternenatlas-Bildschirm mit Benutzeroberfläche, der jedoch keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt; der Himmel ist leer und schwarz, obwohl das Interface aktiv ist. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das Interface selbst ist zwar korrekt positioniert und nicht abgeschnitten, aber ohne den grafischen Inhalt ist die Funktion Behebe genau das.
+```
