@@ -762,3 +762,7 @@
 ## Version 190 – 17.12.2026
 - Meilenstein: M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
 - M187 in PLAN.md abgehakt und `spieleSternbildKlang` in `kameraSteuerung.js` um sektor- und spektralklassenabhängige Synthese-Arpeggios erweitert.
+
+## Version 191 – 17.12.2026
+- Meilenstein: M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
+- Suche in `katalogUI.js` um Tastatur-Fokus erweitert, Lesezeichen-Logik mit localStorage-Anbindung integriert und HUD-CSS für bessere Abhebung optimiert.
