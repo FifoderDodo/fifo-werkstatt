@@ -4183,3 +4183,12 @@ Die CSS-Übergänge im HUD wurden auf eine harmonische Cubic-Bezier-Kurve umgest
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 450 (17.12.2026 14:17)
+Vorher verstanden: In diesem Schritt optimieren wir das Zeichnen der Sternbild-Pfade durch ein Shader-basiertes Wachstumssystem in `himmel.js` für flüssigere Animationen und aktualisieren den Projektplan mit neuen Fernzielen für Version 200.
+
+Der Sternpfad-Algorithmus wurde auf ein performantes `ShaderMaterial` umgestellt, das flüssige Übergänge (Growth-Animation) ermöglicht; der `PLAN.md` enthält nun die Roadmap für die Version 200 inklusive Braille-Export-Plänen. FRAGE: Welchen Braille-Standard (z. B. Marburg Medium) bevorzugst du für den taktil optimierten Sternenkarten-Export?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
