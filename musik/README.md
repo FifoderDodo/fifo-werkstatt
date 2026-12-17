@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub am Himmelsdom](2026-12-17T21-03-56.mid) ([Noten](2026-12-17T21-03-56.json)) | 2026-12-17 | 28 s | 104 bpm | klavier, bass, glocken, trommel |
 | [Raupenkrabbeln im Kaltnebel](2026-12-17T09-19-51.mid) ([Noten](2026-12-17T09-19-51.json)) | 2026-12-17 | 26 s | 110 bpm | trompete, klavier, bass, glocken, trommel |
 | [Raupenkrabbeln im Kaltnebel](2026-12-17T09-13-42.mid) ([Noten](2026-12-17T09-13-42.json)) | 2026-12-17 | 23 s | 84 bpm | floete, marimba, bass, trommel |
 | [Lyra-Funkeln im Frost](2026-12-16T23-53-59.mid) ([Noten](2026-12-16T23-53-59.json)) | 2026-12-16 | 17 s | 116 bpm | klavier, bass, trommel, glocken |
