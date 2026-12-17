@@ -4061,3 +4061,12 @@ M186 in main.js vervollständigt mit Listenern für `webglcontextlost` und `webg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 437 (17.12.2026 10:05)
+Vorher verstanden: M187 implementiert eine prozedurale Web-Audio-Klanglandschaft für die Sternbild-Mythologie, die beim Fokussieren eines Sternbilds eine individuell abgestimmte harmonische Melodie basierend auf Spektralklassen und Himmelssektoren synthetisiert. Bei unvollständigen Audio-Kontexten oder fehlenden Spektraldaten wird die Klangsynthese durch mathematische Absicherung und sanfte Fallbacks geschützt.
+
+Erstellung der prozeduralen Web-Audio-Melodie-Synthese in kameraSteuerung.js passend zu Spektralklasse, Sektor-Halbtönen und 3D-Kuppel-Koordinaten sowie Bereinigung ungenutzter Stubs. Aktualisierung von PLAN.md für Meilenstein M187. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
