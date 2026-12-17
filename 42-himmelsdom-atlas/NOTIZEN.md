@@ -4285,3 +4285,12 @@ uSpektralModulation aus Uniforms und Fragment-Shader entfernt (war No-Op), LOD-L
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 461 (17.12.2026 18:11)
+Vorher verstanden: Implementiere atmosphärische Extinktion und Rayleigh-Streuung im Sternen-Shader – Sterne nah am Horizont werden physikalisch korrekt gedimmt und rötlich gefärbt (Extinktion ~1/sin(altitude), Rayleigh streut Blau weg). Gefahr: Shader-Kompilierfehler, falsche Koordinatensysteme (Welt vs. Kamera), Überstrahlung bei Zenit-Sternen.
+
+In `atmosphaere.js` die Shader-Konstanten um Extinktions-/Rayleigh-Uniforms erweitert, Vertex-Shader berechnet Höhenwinkel jeder Sternen-Position relativ zum Horizont (Y-Achse), Fragment-Shader wendet Dimmung und Farbverschiebung an; `aktualisiereAtmosphaere` aktualisiert Uniforms pro Frame. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
