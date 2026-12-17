@@ -33,6 +33,12 @@ import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kam
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 
+// Hilfsfunktion zur Auswahl eines Sternbilds über das System
+function waehleSternbildGlobal(sb) {
+  if (!sb) return;
+  Store.emit("fokus:wechsel", { sternbild: sb });
+}
+
 window.__himmelsSzene = szene;
 window.__himmelsKamera = kamera;
 new MutationObserver(() => {
@@ -333,7 +339,7 @@ initialisiereKameraSteuerung({
   sternbilder: STERNBILDER
 });
 
-initialisiereKatalog(STERNBILDER, katalogEl);
+initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
 initialisiereHoverTooltip({
   renderer,
   kamera,
