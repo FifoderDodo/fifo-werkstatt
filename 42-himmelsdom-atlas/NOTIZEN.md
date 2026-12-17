@@ -4349,3 +4349,16 @@ Sternenstaub-Shader um Density/Flow-Uniforms erweitert, Deep-Space-Nebel-Turbule
 Uncaught TypeError: Cannot set properties of undefined (setting 'value')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereAtlasExport(sternbilder)').)
 ```
+
+## Teil 468 (17.12.2026 21:19)
+Vorher verstanden: Ich implementiere M196 (Prozeduraler Deep-Space-Flow) – eine neue Modul-Datei `tiefenraumFlow.js` für dynamische Gasnebel-Strukturen, die per Shader organisch auf Benutzerpräsenz (Mausnähe) und Kamera-Turbulenzen (Geschwindigkeit/Rotation) reagieren, und binde sie in den Render-Loop ein.
+
+Neue Datei `tiefenraumFlow.js` erstellt mit prozeduralem Nebel-Shader (Simplex-Noise, Flow-Field), Uniforms für Benutzerpräsenz & Kamera-Turbulenzen, Export-Funktionen für Erstellung/Update; in `main.js` Import und Aufruf in `aktualisiereHimmelsMechanik` ergänzt. (Versuch verworfen)
+
+```
+leSternbildGlobal, aktualisiereDisplayBrillanz, stoesseMeteorStaub,'), main.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereHimmelsMechanik(cam, dt, jetzt) {\n  const turbulenz = Math.').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { waehleSternbildGlobal, aktualisiereDisplayBrillanz, stoesseMeteorStaub,'), main.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereHimmelsMechanik(cam, dt, jetzt) {\n  const turbulenz = Math.').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { waehleSternbildGlobal, aktualisiereDisplayBrillanz, stoesseMeteorStaub,'), main.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereHimmelsMechanik(cam, dt, jetzt) {\n  const turbulenz = Math.').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
