@@ -754,3 +754,7 @@
 ## Version 188 – 17.12.2026
 - Meilenstein: Politur: Atlas-Panel entzerrt (214px, 27vh ohne Abschneiden), aktualisiereHimmel-dt-Bug behoben sowie tote Imports, ungenutztes #sternenpfadHud/#vrKnopf-Markup und toten Präzessions-Block in main.js/index.html entfernt.
 - Das Atlas-Panel zeigt nun vier Sternbilder sauber ohne Abschneiden (`214px`, `27vh`), `aktualisiereHimmel(cam, dt)` animiert Sternenstaub, Nebel und Sternschnuppen wieder korrekt, und tote Imports, ungenutztes HTML/CSS sowie der wirkungslose `window.himmelRotation`-Präzessionsblock wurden entfernt. Den Fehler gleich repariert.
+
+## Version 189 – 17.12.2026
+- Meilenstein: M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
+- M186 in main.js vervollständigt mit Listenern für `webglcontextlost` und `webglcontextrestored`, NaN-Kameraschutz in jedem Renderframe sowie Aktualisierung des Entwicklungsplans PLAN.md. Den Fehler gleich repariert.
