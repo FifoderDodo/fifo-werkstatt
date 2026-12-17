@@ -4303,3 +4303,12 @@ SHADER_KONSTANTEN um EXTINKTION/RAYLEIGH-Parameter erweitert, _funkelUniforms um
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 463 (17.12.2026 19:07)
+Vorher verstanden: Dieser Schritt implementiert ein prozedurales Deep-Space-Nebel-System, das mithilfe von fragment-shader-basiertem Rauschen dynamisch auf Kamera-Turbulenzen reagiert. Mögliche Fehler sind Performance-Einbußen durch zu komplexe Shader-Berechnungen oder visuelle Störungen (Z-Fighting) bei der Überlagerung mit der Himmelskuppel.
+
+Ich habe `himmel.js` um den Shader-Flow-Mechanismus erweitert, der über eine `uTime` Uniform und einen Noise-Faktor die Nebelschleier organisch atmen lässt. Die Nebel-Geometrie reagiert nun direkt auf die Kamera-Velocity, um den Eindruck einer vorbeiziehenden Gaswolke zu erzeugen. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'aktiviereSektorHighlight'
+```
