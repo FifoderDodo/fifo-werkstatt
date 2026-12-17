@@ -4393,3 +4393,14 @@ Shader der Nebel-Layer um Curl-Noise-Flow und adaptive Turbulenz-Dämpfung erwei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 472 (17.12.2026 22:01)
+Vorher verstanden: Der aktuelle Deep-Space-Nebel-Code wird um einen prozeduralen Curl-Noise-Flow erweitert, der in Echtzeit auf Kamerabewegungen und die Nähe des Nutzers zu Objekten reagiert, um organische, lebendige Strukturen zu erzeugen. Dabei besteht das Risiko, dass durch zu komplexe Shader-Berechnungen die Framerate sinkt, weshalb die Turbulenz-Gleichungen effizient auf die GPU-Uniforms begrenzt werden.
+
+Implementierung der `aktualisiereDeepSpaceNebel` Logik in `himmel.js` sowie Vorbereitung der Datenstruktur für dynamische Turbulenz-Parameter, um die lebendige Interaktion mit dem Raum zu ermöglichen. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: diff is not defined
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
