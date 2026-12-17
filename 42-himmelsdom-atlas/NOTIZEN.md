@@ -4413,3 +4413,12 @@ Verfeinerte die Benutzereinfluss-Glättung mit klarem Scoping, fügte Dodo-Schwi
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind teilweise zu groß und ungleichmäßig in ihrer visuellen Gewichtung, was teilweise 'klumpig' wirkt. Die UI-Elemente sind zwar funktional, wirken aber sehr technisch und distanziert vom visuellen Thema. Es gibt keine direkten Überlappungen, aber das Interface wirkt aufgesetzt und nimmt  Behebe genau das.
 ```
+
+## Teil 474 (17.12.2026 22:58)
+Vorher verstanden: Ich verfeinere den prozeduralen Deep-Space-Flow (M196) – die Gasnebel-Strukturen sollen organischer auf Kamera-Bewegung und Benutzerpräsenz reagieren, Stern-Punktgrößen dynamisch skalieren (gegen Klumpenbildung), und die visuelle Hierarchie zwischen Nebel (Hintergrund) und Sternen (Vordergrund) durch Kontrastabstufung schärfen. Risiko: Zu viele Partikel/Uniforms töten die Framezeit; Shader-Paramet
+
+Ich erstelle `tiefenraumFlow.js` als neues Modul für den Deep-Space-Flow, entlaste `himmel.js` von Nebel-Logik, führe dynamische Punktgrößen-Skalierung über Camera-Distanz ein, und binde das Modul in den Render-Loop über `main.js` ein. Hardcoded Shader-Konstanten werden durch Uniforms ersetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
