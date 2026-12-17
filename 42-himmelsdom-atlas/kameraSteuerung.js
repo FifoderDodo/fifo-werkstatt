@@ -52,9 +52,18 @@ let _tourTimer = null;
 let _tourSternbilder = [];
 let _reiseBtn = null;
 
-// Audio-Klang
+// Audio-Klang & Mythologie-Synthesizer
 let _audioCtx = null;
 const PENTATONIK = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+const SPEKTRAL_PROFILE = {
+  O: { pitchShift: 12, oscType: "sine", filterFreq: 2400 },
+  B: { pitchShift: 7,  oscType: "sine", filterFreq: 2000 },
+  A: { pitchShift: 4,  oscType: "triangle", filterFreq: 1600 },
+  F: { pitchShift: 2,  oscType: "triangle", filterFreq: 1400 },
+  G: { pitchShift: 0,  oscType: "sine", filterFreq: 1200 },
+  K: { pitchShift: -3, oscType: "triangle", filterFreq: 900 },
+  M: { pitchShift: -5, oscType: "sine", filterFreq: 700 }
+};
 
 function holeAudioContext() {
   if (!_audioCtx) {
@@ -200,16 +209,22 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   if (ctx.state === "suspended") ctx.resume();
   if (ctx.state !== "running") return;
   const jetzt = ctx.currentTime;
-  const hash = (sternbild.name || "Atlas").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  const sterneAnzahl = sternbild.indices ? sternbild.indices.length : 5;
-  const basisIdx = hash % (PENTATONIK.length - 4);
   const zentrum = berechneSternbildZentrum(sternbild);
+
+  const azim = Math.atan2(zentrum.x, zentrum.z);
+  const sektorIdx = Math.floor(((azim + Math.PI) / (Math.PI * 2)) * 12) % 12;
+
+  const spektralKey = (sternbild.spektralKlasse || sternbild.hauptSternKlasse || "G")[0].toUpperCase();
+  const spektral = SPEKTRAL_PROFILE[spektralKey] || SPEKTRAL_PROFILE.G;
+
+  const hash = (sternbild.name || "Atlas").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
+  const basisScaleIdx = (hash + sektorIdx) % (PENTATONIK.length - 4);
   const panWert = Math.max(-0.85, Math.min(0.85, zentrum.x / 42));
 
   const masterGain = ctx.createGain();
   masterGain.gain.setValueAtTime(0.0001, jetzt);
-  masterGain.gain.linearRampToValueAtTime(istTour ? 0.08 : 0.06, jetzt + 0.12);
-  masterGain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 2.0);
+  masterGain.gain.linearRampToValueAtTime(istTour ? 0.085 : 0.065, jetzt + 0.1);
+  masterGain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 2.4);
 
   if (ctx.createStereoPanner) {
     const panner = ctx.createStereoPanner();
@@ -222,23 +237,32 @@ function spieleSternbildKlang(sternbild, istTour = false) {
 
   const filter = ctx.createBiquadFilter();
   filter.type = "lowpass";
-  filter.frequency.setValueAtTime(istTour ? 1400 : 1100, jetzt);
-  filter.frequency.exponentialRampToValueAtTime(280, jetzt + 1.8);
+  filter.frequency.setValueAtTime(spektral.filterFreq, jetzt);
+  filter.frequency.exponentialRampToValueAtTime(300, jetzt + 2.2);
   filter.connect(masterGain);
 
-  [PENTATONIK[basisIdx], PENTATONIK[basisIdx + 2], PENTATONIK[basisIdx + (sterneAnzahl > 6 ? 4 : 3)]].forEach((freq, idx) => {
+  const melodieStufen = [0, 2, 4, (sternbild.indices ? sternbild.indices.length : 5) % 5 + 2];
+  melodieStufen.forEach((stufe, idx) => {
+    const pIdx = Math.min(PENTATONIK.length - 1, Math.max(0, basisScaleIdx + stufe));
+    const rawFreq = PENTATONIK[pIdx];
+    const freq = rawFreq * Math.pow(2, spektral.pitchShift / 12);
+
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
-    const del = idx * 0.06;
-    osc.type = idx === 0 ? "sine" : "triangle";
+    const del = idx * 0.14;
+
+    osc.type = spektral.oscType;
     osc.frequency.setValueAtTime(freq, jetzt + del);
+
     g.gain.setValueAtTime(0.0001, jetzt + del);
-    g.gain.linearRampToValueAtTime(0.32 / (idx + 1), jetzt + del + 0.15);
-    g.gain.exponentialRampToValueAtTime(0.0001, jetzt + del + 1.7);
+    g.gain.linearRampToValueAtTime(0.28 / (idx + 1), jetzt + del + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, jetzt + del + 1.4);
+
     osc.connect(g);
     g.connect(filter);
+
     osc.start(jetzt + del);
-    osc.stop(jetzt + del + 1.75);
+    osc.stop(jetzt + del + 1.5);
   });
 }
 
