@@ -1,5 +1,6 @@
 // Modul für visuelle Politur: Funkel-Shader für Sterne und sphärische Himmelsdom-Projektion
 // Refactored: Uniform-Bündelung, Magic Numbers → Konstanten, Fragment-Shader optimiert, toter Import entfernt
+// M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
 
 // Shader-Konstanten für Performance & Wartbarkeit
 const SHADER_KONSTANTEN = {
@@ -78,6 +79,24 @@ const SHADER_KONSTANTEN = {
     KERN_POTENZ_BASE: 1.0,
     KERN_FAKTOR: 0.18,
     ALPHA_KERN_FAKTOR: 0.12
+  },
+  // M195: Atmosphärische Extinktion & Rayleigh-Streuung
+  ATMOSPHAERE: {
+    // Extinktion: Magnituden-Verlust pro Luftmasse (mag/airmass)
+    EXTINKTIONSKOEFFIZIENT: 0.25,      // typisch ~0.2-0.3 mag/airmass im Visuellen
+    // Rayleigh-Streuung: Wellenlängenabhängigkeit ~ λ^-4
+    // Relativer Blau-Verlust vs Rot bei Horizont (Zentrum=1.0, Horizont~0.3)
+    RAYLEIGH_BLAU_VERLUST: 0.65,       // Blau-Kanal wird stärker gestreut
+    RAYLEIGH_GRUEN_VERLUST: 0.35,      // Grün moderat
+    RAYLEIGH_ROT_VERLUST: 0.10,        // Rot am wenigsten
+    // Horizont-Höhe in Weltkoordinaten (Y=0), Sternkuppel Radius ~100
+    HORIZONT_HOEHE: 0.0,
+    // Minimale Transmission am Horizont (verhindert komplettes Verschwinden)
+    MIN_TRANSMISSION: 0.08,
+    // Zenit-Transmission (über Kopf ~keine Extinktion)
+    ZENIT_TRANSMISSION: 0.98,
+    // Aktivierungsschalter (1.0 = an, 0.0 = aus)
+    AKTIV: 1.0
   }
 };
 
@@ -91,7 +110,16 @@ export const _funkelUniforms = {
   uSpektralAktiv: { value: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV },
   uBewegungsFaktor: { value: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR },
   uTaaAktiv: { value: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV },
-  uTaaStaerke: { value: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE }
+  uTaaStaerke: { value: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE },
+  // M195: Atmosphärische Extinktion & Rayleigh
+  uExtinktionsKoef: { value: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT },
+  uRayleighBlauVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST },
+  uRayleighGruenVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST },
+  uRayleighRotVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_ROT_VERLUST },
+  uHorizontHoehe: { value: SHADER_KONSTANTEN.ATMOSPHAERE.HORIZONT_HOEHE },
+  uMinTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION },
+  uZenitTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION },
+  uAtmosphaereAktiv: { value: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV }
 };
 
 export const _clusterUniforms = {
@@ -109,12 +137,15 @@ let _basisBloomSchwelle = SHADER_KONSTANTEN.CLUSTER.BASIS_BLOOM_SCHWELLE;
 let _basisLeuchtStaerke = SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE;
 
 // Vertex-Shader als Konstante (wiederverwendbar, besser cachebar)
+// M195: vAltitude (Höhenwinkel in Grad) für atmosphärische Extinktion berechnet
 const FUNKEL_VERTEX_SHADER = `
   uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
+  uniform float uHorizontHoehe;
   attribute float aPhase, aTempo, aIntensitaet, aSpektral;
   attribute vec3 color;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vAltitude;  // M195: Höhenwinkel über Horizont in Grad (-90..+90)
 
   void main() {
     vFarbe = color;
@@ -147,15 +178,31 @@ const FUNKEL_VERTEX_SHADER = `
     float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
     gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
+
+    // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
+    // position ist in Weltkoordinaten (da modelMatrix = Identity für Sterne auf Kugel)
+    // Horizont bei Y = uHorizontHoehe, Zenit bei Y = +Radius
+    vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
+    float hoeheUeberHorizont = weltPos.y - uHorizontHoehe;
+    float radius = length(weltPos);
+    // sin(Altitude) = Höhe / Radius
+    float sinAlt = clamp(hoeheUeberHorizont / max(0.001, radius), -1.0, 1.0);
+    vAltitude = degrees(asin(sinAlt));  // -90° (Nadir) bis +90° (Zenit)
+
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
   // Fragment-Shader optimiert: weniger Branching, vorgebackene Spektral-Farben als Array, toter uSpektralModulation entfernt
+// M195: Atmosphärische Extinktion (Dimmen) & Rayleigh-Streuung (rötliche Färbung am Horizont)
 const FUNKEL_FRAGMENT_SHADER = `
   uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
+  // M195: Atmosphäre-Uniforms
+  uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
+  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vAltitude;  // M195: Höhenwinkel in Grad
 
   // Spektral-Farben als Const-Array (schneller als if-Kette)
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
@@ -173,6 +220,35 @@ const FUNKEL_FRAGMENT_SHADER = `
     return SPEKTRAL_FARBEN[idx];
   }
 
+  // M195: Extinktion & Rayleigh für gegebenen Höhenwinkel (Grad)
+  vec3 wendeAtmosphaereAn(vec3 farbe, float altitudeDeg) {
+    if (uAtmosphaereAktiv < 0.5) return farbe;
+
+    // Höhenwinkel in Bogenmaß
+    float alt = radians(max(-85.0, min(85.0, altitudeDeg)));
+    float sinAlt = max(0.001, sin(alt));  // vermeide Division durch 0 am Horizont
+
+    // Luftmasse (Airmass) nach Pickering (2002) - gut für alle Höhenwinkel
+    // X = 1 / (sin(alt) + 244/(165+47*alt_deg)^1.1)  - vereinfacht:
+    float altDeg = degrees(alt);
+    float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.15 * altDeg));
+
+    // Extinktion: Transmission = 10^(-0.4 * k * X)
+    // k = Extinktionskoeffizient (mag/airmass), X = Luftmasse
+    float transmission = pow(10.0, -0.4 * uExtinktionsKoef * airmass);
+    transmission = max(uMinTransmission, min(uZenitTransmission, transmission));
+
+    // Rayleigh-Streuung: wellenlängenabhängig ~ λ^-4
+    // Blau (kurzwellig) wird stärker gestreut = mehr verloren -> rötlicher
+    // Wir modellieren als unterschiedliche Transmission pro Kanal
+    float blauTrans  = transmission * (1.0 - uRayleighBlauVerlust  * (1.0 - transmission));
+    float gruenTrans = transmission * (1.0 - uRayleighGruenVerlust * (1.0 - transmission));
+    float rotTrans   = transmission * (1.0 - uRayleighRotVerlust   * (1.0 - transmission));
+
+    vec3 transVec = vec3(rotTrans, gruenTrans, blauTrans);
+    return farbe * transVec;
+  }
+
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
     float d = length(uv) * 2.0;
@@ -185,6 +261,9 @@ const FUNKEL_FRAGMENT_SHADER = `
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
+
+    // M195: Atmosphärische Extinktion & Rayleigh anwenden
+    leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
     float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(1)} + halo * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
@@ -354,6 +433,18 @@ export function konfiguriereSternLOD(opt = {}) {
 export function aktiviereSpektralFarben(aktiv = true) {
   if (_funkelUniforms.uSpektralAktiv) _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
   if (_funkelUniforms.uSpektralModulation) _funkelUniforms.uSpektralModulation.value = 1.0;
+}
+
+// M195: Atmosphäre-Parameter zur Laufzeit anpassen
+export function konfiguriereAtmosphaere(opt = {}) {
+  if (opt.extinktionsKoef !== undefined) _funkelUniforms.uExtinktionsKoef.value = opt.extinktionsKoef;
+  if (opt.rayleighBlauVerlust !== undefined) _funkelUniforms.uRayleighBlauVerlust.value = opt.rayleighBlauVerlust;
+  if (opt.rayleighGruenVerlust !== undefined) _funkelUniforms.uRayleighGruenVerlust.value = opt.rayleighGruenVerlust;
+  if (opt.rayleighRotVerlust !== undefined) _funkelUniforms.uRayleighRotVerlust.value = opt.rayleighRotVerlust;
+  if (opt.horizontHoehe !== undefined) _funkelUniforms.uHorizontHoehe.value = opt.horizontHoehe;
+  if (opt.minTransmission !== undefined) _funkelUniforms.uMinTransmission.value = opt.minTransmission;
+  if (opt.zenitTransmission !== undefined) _funkelUniforms.uZenitTransmission.value = opt.zenitTransmission;
+  if (opt.aktiv !== undefined) _funkelUniforms.uAtmosphaereAktiv.value = opt.aktiv ? 1.0 : 0.0;
 }
 
 export function justiereClusterHalo(opt = {}) {
