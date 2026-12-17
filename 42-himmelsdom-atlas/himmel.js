@@ -309,7 +309,7 @@ export function highlightSternbilderIn3D(sternbilder) {
     if (pts.length === 0) continue;
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uFarbe: { value: new THREE.Color(sb.farbe || 0x88ddff) }, uWachstum: { value: 0 }, uPuls: { value: 1.0 } },
+      uniforms: { uFarbe: { value: new THREE.Color(sb.farbe || 0x88ddff) }, uWachstum: { value: _pfadWachstum }, uPuls: { value: 1.0 } },
       vertexShader: `varying float vIdx; void main(){ vIdx = float(gl_VertexID % 2); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: `uniform vec3 uFarbe; uniform float uWachstum; uniform float uPuls; varying float vIdx; void main(){ if(vIdx > uWachstum) discard; gl_FragColor = vec4(uFarbe, 0.85 * uPuls); }`,
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
