@@ -1,7 +1,7 @@
 // himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen & Sektor-Highlights
 let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
 let _staubMesh = null, _nebelGruppe = null, _schnuppen = [];
-let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0;
+let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWachstum = 0;
 
 const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
 
@@ -170,24 +170,35 @@ export function highlightSternbilderIn3D(sternbilder) {
     const k = _highlightGruppe.children[0]; _highlightGruppe.remove(k);
     if (k.geometry) k.geometry.dispose(); if (k.material) k.material.dispose();
   }
+  _pfadWachstum = 0;
   if (!sternbilder || sternbilder.length === 0) return;
   for (const sb of sternbilder) {
     if (!sb?.indices) continue;
     const pts = [];
     for (const [a, b] of sb.indices) { if (_sternPositionen[a] && _sternPositionen[b]) pts.push(_sternPositionen[a], _sternPositionen[b]); }
     if (pts.length === 0) continue;
-    _highlightGruppe.add(new THREE.LineSegments(
-      new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: sb.farbe || 0x88ddff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })
-    ));
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uFarbe: { value: new THREE.Color(sb.farbe || 0x88ddff) }, uWachstum: { value: 0 }, uPuls: { value: 1.0 } },
+      vertexShader: `varying float vIdx; void main(){ vIdx = float(gl_VertexID % 2); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform vec3 uFarbe; uniform float uWachstum; uniform float uPuls; varying float vIdx; void main(){ if(vIdx > uWachstum) discard; gl_FragColor = vec4(uFarbe, 0.85 * uPuls); }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    _highlightGruppe.add(new THREE.LineSegments(geo, mat));
   }
 }
 
 export function aktualisiereHimmelHighlight(dt) {
   _highlightZeit += dt;
+  _pfadWachstum = Math.min(1.0, _pfadWachstum + dt * 1.45);
   if (_highlightGruppe) {
-    const puls = 0.7 + 0.25 * Math.sin(_highlightZeit * 3.0);
-    _highlightGruppe.children.forEach((c) => { if (c.material) c.material.opacity = puls; });
+    const puls = 0.72 + 0.28 * Math.sin(_highlightZeit * 3.2);
+    _highlightGruppe.children.forEach((c) => {
+      if (c.material && c.material.uniforms) {
+        c.material.uniforms.uWachstum.value = _pfadWachstum;
+        c.material.uniforms.uPuls.value = puls;
+      }
+    });
   }
 }
 
