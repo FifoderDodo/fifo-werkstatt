@@ -4070,3 +4070,12 @@ Erstellung der prozeduralen Web-Audio-Melodie-Synthese in kameraSteuerung.js pas
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 438 (17.12.2026 10:12)
+Vorher verstanden: Für Schritt 438 bauen wir die prozedurale Web-Audio-Klanglandschaft (M187), welche beim Fokussieren eines Sternbilds eine mythologische Melodie basierend auf Spektralklasse und Himmelssektor erzeugt. Dabei kann ein nicht aktiver AudioContext oder fehlende Spektraldaten stumm bleiben, was wir durch Fallbacks abfangen.
+
+M187 in PLAN.md abgehakt und `spieleSternbildKlang` in `kameraSteuerung.js` um sektor- und spektralklassenabhängige Synthese-Arpeggios erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
