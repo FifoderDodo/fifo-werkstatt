@@ -4444,3 +4444,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 477 (17.12.2026 23:50)
+Vorher verstanden: Erstelle das fehlende Modul `tiefenraumFlow.js` mit Curl-Noise-Shadern für prozedurale Gasnebel-Strukturen und binde es in `himmel.js` ein, damit `aktualisiereDeepSpaceNebel` die Flow-Felder nutzt.
+
+Neue Datei `tiefenraumFlow.js` mit Curl-Noise-Compute/Vertex-Shader für Nebel-Flow; `himmel.js` um Import und Nutzung in `erzeugeDeepSpaceNebel`/`aktualisiereDeepSpaceNebel` erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
