@@ -1,6 +1,7 @@
 // katalogUI.js – Katalog-Liste, Notiz-Persistenz, Hover-Tooltip & Atlas-Export
 import { Store, Events } from "./stateMachine.js";
 import { erzeugeAtlasVignette, exportiereAtlasSerie } from "./kameraSteuerung.js";
+import { gibSternPositionen } from "./himmel.js";
 
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
 let _notizen = {};
@@ -103,8 +104,137 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
   });
 }
 
+function _escapeXml(str = "") {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// M184: Taktiler Sternenkarten-Export im Vektor-Stil (SVG mit Messskalen & mythologischer Umrisszeichnung)
+export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibSternPositionen(), groesse = 1200) {
+  if (!sternbild || !sternPositionen) return "";
+  const cx = groesse / 2, cy = groesse / 2, radius = groesse * 0.41;
+  const paare = sternbild.indices || [];
+  const punktMap = new Map();
+
+  for (const [a, b] of paare) {
+    for (const idx of [a, b]) {
+      if (!punktMap.has(idx) && idx * 3 + 2 < sternPositionen.length) {
+        punktMap.set(idx, new THREE.Vector3(sternPositionen[idx * 3], sternPositionen[idx * 3 + 1], sternPositionen[idx * 3 + 2]));
+      }
+    }
+  }
+
+  const zentrum3D = new THREE.Vector3();
+  punktMap.forEach((v) => zentrum3D.add(v));
+  if (punktMap.size > 0) zentrum3D.divideScalar(punktMap.size);
+  else zentrum3D.set(0, 0, -1);
+
+  const norm = zentrum3D.clone().normalize();
+  const upRef = Math.abs(norm.y) > 0.92 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+  const achseX = new THREE.Vector3().crossVectors(upRef, norm).normalize();
+  const achseY = new THREE.Vector3().crossVectors(norm, achseX).normalize();
+
+  const roh2D = new Map();
+  let maxDist = 0.001;
+  punktMap.forEach((v, idx) => {
+    const rel = v.clone().sub(zentrum3D);
+    const px = rel.dot(achseX), py = -rel.dot(achseY);
+    roh2D.set(idx, { x: px, y: py });
+    maxDist = Math.max(maxDist, Math.hypot(px, py));
+  });
+
+  const skalierung = (radius * 0.62) / maxDist;
+  const punkte2D = new Map();
+  roh2D.forEach((p, idx) => punkte2D.set(idx, { x: cx + p.x * skalierung, y: cy + p.y * skalierung }));
+
+  // Messskala: Teilstriche alle 5°, Beschriftung alle 30°
+  let skalaMarkup = "";
+  for (let grad = 0; grad < 360; grad += 5) {
+    const rad = (grad - 90) * (Math.PI / 180);
+    const haupt = grad % 30 === 0;
+    const rInnen = radius - (haupt ? 16 : 8);
+    const x1 = (cx + Math.cos(rad) * rInnen).toFixed(1), y1 = (cy + Math.sin(rad) * rInnen).toFixed(1);
+    const x2 = (cx + Math.cos(rad) * radius).toFixed(1), y2 = (cy + Math.sin(rad) * radius).toFixed(1);
+    skalaMarkup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#88b8e0" stroke-width="${haupt ? 1.8 : 0.9}" opacity="${haupt ? 0.85 : 0.45}"/>`;
+    if (haupt) {
+      const tx = (cx + Math.cos(rad) * (radius + 22)).toFixed(1);
+      const ty = (cy + Math.sin(rad) * (radius + 22) + 4).toFixed(1);
+      skalaMarkup += `<text x="${tx}" y="${ty}" fill="#9ec8ee" font-size="15" font-family="Georgia,serif" text-anchor="middle">${grad}°</text>`;
+    }
+  }
+
+  // Mythologische Umrisszeichnung (organische Hüllkurve um die Sterne)
+  let umrissPfad = "";
+  const liste = Array.from(punkte2D.values());
+  if (liste.length >= 3) {
+    const hull = liste
+      .map((p) => ({ ...p, w: Math.atan2(p.y - cy, p.x - cx) }))
+      .sort((a, b) => a.w - b.w)
+      .map((p) => ({
+        x: cx + (p.x - cx) * 1.24 + Math.cos(p.w) * 28,
+        y: cy + (p.y - cy) * 1.24 + Math.sin(p.w) * 28
+      }));
+    const n = hull.length;
+    const startMitteX = ((hull[n - 1].x + hull[0].x) / 2).toFixed(1);
+    const startMitteY = ((hull[n - 1].y + hull[0].y) / 2).toFixed(1);
+    let d = `M ${startMitteX} ${startMitteY}`;
+    for (let i = 0; i < n; i++) {
+      const aktuell = hull[i], naechster = hull[(i + 1) % n];
+      const mx = ((aktuell.x + naechster.x) / 2).toFixed(1);
+      const my = ((aktuell.y + naechster.y) / 2).toFixed(1);
+      d += ` Q ${aktuell.x.toFixed(1)} ${aktuell.y.toFixed(1)} ${mx} ${my}`;
+    }
+    umrissPfad = `<path d="${d} Z" fill="rgba(212,175,55,0.06)" stroke="#d4af37" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.78"/>`;
+  }
+
+  const linienMarkup = paare.map(([a, b]) => {
+    const p1 = punkte2D.get(a), p2 = punkte2D.get(b);
+    if (!p1 || !p2) return "";
+    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#cce6ff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>`;
+  }).join("");
+
+  const sterneMarkup = Array.from(punkte2D.entries()).map(([idx, p], i) => {
+    const r = i === 0 ? 7.5 : (i % 3 === 0 ? 5.8 : 4.4);
+    const x = p.x.toFixed(1), y = p.y.toFixed(1);
+    return `<g><circle cx="${x}" cy="${y}" r="${(r * 1.9).toFixed(1)}" fill="#7ad1ff" opacity="0.22"/><path d="M ${x} ${(p.y - r * 1.7).toFixed(1)} L ${(p.x + r * 0.45).toFixed(1)} ${(p.y - r * 0.45).toFixed(1)} L ${(p.x + r * 1.7).toFixed(1)} ${y} L ${(p.x + r * 0.45).toFixed(1)} ${(p.y + r * 0.45).toFixed(1)} L ${x} ${(p.y + r * 1.7).toFixed(1)} L ${(p.x - r * 0.45).toFixed(1)} ${(p.y + r * 0.45).toFixed(1)} L ${(p.x - r * 1.7).toFixed(1)} ${y} L ${(p.x - r * 0.45).toFixed(1)} ${(p.y - r * 0.45).toFixed(1)} Z" fill="#ffffff"/><title>Stern #${idx}</title></g>`;
+  }).join("");
+
+  const ra = ((Math.atan2(zentrum3D.x, zentrum3D.z) * 12 / Math.PI) + 24) % 24;
+  const dec = Math.asin(Math.max(-1, Math.min(1, zentrum3D.y / Math.max(0.001, zentrum3D.length())))) * 180 / Math.PI;
+  const koordText = `RA ${Math.floor(ra)}h ${Math.floor((ra % 1) * 60)}m · Dec ${dec >= 0 ? "+" : ""}${dec.toFixed(1)}°`;
+  const geschichte = _escapeXml((sternbild.geschichte || "").slice(0, 110));
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${groesse} ${groesse}" width="${groesse}" height="${groesse}">
+  <rect width="${groesse}" height="${groesse}" fill="#040a1a"/>
+  <rect x="24" y="24" width="${groesse - 48}" height="${groesse - 48}" fill="none" stroke="#4a7ab0" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="${cx}" cy="${cy}" r="${radius}" fill="#061028" stroke="#78aee0" stroke-width="2" opacity="0.9"/>
+  <circle cx="${cx}" cy="${cy}" r="${(radius * 0.66).toFixed(1)}" fill="none" stroke="#4672a0" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <circle cx="${cx}" cy="${cy}" r="${(radius * 0.33).toFixed(1)}" fill="none" stroke="#4672a0" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <line x1="${cx - radius}" y1="${cy}" x2="${cx + radius}" y2="${cy}" stroke="#4672a0" stroke-width="0.9" opacity="0.45"/>
+  <line x1="${cx}" y1="${cy - radius}" x2="${cx}" y2="${cy + radius}" stroke="#4672a0" stroke-width="0.9" opacity="0.45"/>
+  ${skalaMarkup}
+  ${umrissPfad}
+  ${linienMarkup}
+  ${sterneMarkup}
+  <text x="52" y="72" fill="#eef6ff" font-size="34" font-family="Georgia,serif" font-weight="bold">${_escapeXml(sternbild.name)}</text>
+  <text x="52" y="102" fill="#9ec8ee" font-size="20" font-family="Georgia,serif" font-style="italic">${_escapeXml(sternbild.latein || "")}</text>
+  <text x="${groesse - 52}" y="72" fill="#d4af37" font-size="18" font-family="monospace" text-anchor="end">${koordText}</text>
+  <g transform="translate(52, ${groesse - 86})">
+    <line x1="0" y1="0" x2="180" y2="0" stroke="#9ec8ee" stroke-width="2"/>
+    <line x1="0" y1="-6" x2="0" y2="6" stroke="#9ec8ee" stroke-width="2"/>
+    <line x1="90" y1="-4" x2="90" y2="4" stroke="#9ec8ee" stroke-width="1.5"/>
+    <line x1="180" y1="-6" x2="180" y2="6" stroke="#9ec8ee" stroke-width="2"/>
+    <text x="0" y="22" fill="#9ec8ee" font-size="14" font-family="monospace">0°</text>
+    <text x="82" y="22" fill="#9ec8ee" font-size="14" font-family="monospace">5°</text>
+    <text x="168" y="22" fill="#9ec8ee" font-size="14" font-family="monospace">10°</text>
+  </g>
+  <text x="${groesse - 52}" y="${groesse - 64}" fill="#b8d4f0" font-size="15" font-family="Georgia,serif" text-anchor="end">${geschichte}</text>
+</svg>`;
+}
+
 export function initialisiereAtlasExport(sternbilder) {
   const knopf = document.getElementById("atlasExportKnopf");
+  const svgKnopf = document.getElementById("atlasSvgKnopf");
   const batchKnopf = document.getElementById("atlasBatchKnopf");
   const statusEl = document.getElementById("atlasStatus");
   const fortschrittBox = document.getElementById("atlasExportFortschritt");
@@ -122,6 +252,24 @@ export function initialisiereAtlasExport(sternbilder) {
         a.click();
         if (statusEl) statusEl.textContent = `Export: ${aktiv.name}`;
       }
+    });
+  }
+
+  if (svgKnopf) {
+    svgKnopf.addEventListener("click", () => {
+      const fokus = Store.get("fokus.sternbild");
+      const aktiv = fokus || (sternbilder && sternbilder[0]);
+      if (!aktiv) return;
+      const svg = erzeugeVektorSternkarteSVG(aktiv);
+      if (!svg) return;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `atlas-vektor-${(aktiv.name || "sternbild").toLowerCase().replace(/\s+/g, "-")}.svg`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (statusEl) statusEl.textContent = `SVG: ${aktiv.name}`;
     });
   }
 
