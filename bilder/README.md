@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wiesenhüpfer im Himmelsdom
+2026-12-17
+
+![Wiesenhüpfer im Himmelsdom](20261217-170354.svg)
+
 ### Geometrisches Wiesenglück
 2026-12-17
 
