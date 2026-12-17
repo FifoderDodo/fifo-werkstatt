@@ -15,7 +15,7 @@ const himmelRotation = new THREE.Group();
 himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen } from "./himmel.js";
 import {
   aktiviereSternFunkeln,
   verfeinereClusterLeuchten,
@@ -53,6 +53,7 @@ erzeugeSternenstaub(himmelRotation, 1000);
 erzeugeDeepSpaceNebel(himmelRotation);
 erzeugeSternschnuppen(himmelRotation);
 erzeugePulsarLeuchtfeuer(himmelRotation);
+erzeugeIAUGrenzen(himmelRotation);
 
 aktiviereSternFunkeln(sternMesh);
 aktiviereSpektralFarben(true);
