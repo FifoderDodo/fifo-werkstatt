@@ -1,4 +1,4 @@
-// main.js – Einstiegspunkt für Himmelsdom-Atlas
+// main.js – Haupteinstiegspunkt
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
