@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-M186 abgeschlossen: Live-Frametime-Überwachung (Frametime-Target < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie robuster WebGL-Kontextverlust- und NaN-Kamera-Wiederherstellung vollständig in main.js umgesetzt.
+M187 abgeschlossen: Prozedurale Mythologie-Klanglandschaft mit Spektralklassen- und Sektor-Arpeggio-Synthese in `kameraSteuerung.js` beim Sternbild-Fokus implementiert.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
@@ -254,5 +254,5 @@ M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`)
 - [x] M185: Immersive Kuppel-Tiefenwirkung & Sternen-Brillanz – Rückwärtige Himmelskuppel-Linien und -Sterne tiefenabhängig auf ≤ 16 % Opazität dämpfen, Vorderseiten-Sterne mit klarer Punkt-Brillanz schärfen und den Sphärenraum optisch entzerren.
 - [x] Politur: Atlas-Panel entzerrt (214px, 27vh ohne Abschneiden), aktualisiereHimmel-dt-Bug behoben sowie tote Imports, ungenutztes #sternenpfadHud/#vrKnopf-Markup und toten Präzessions-Block in main.js/index.html entfernt.
 - [x] M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
-- [ ] M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
+- [x] M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
 - [ ] M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
