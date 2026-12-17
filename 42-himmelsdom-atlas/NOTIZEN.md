@@ -4043,3 +4043,12 @@ Implementierung von `PerformanceMonitor` zur Live-Überwachung in `main.js`. Dro
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 435 (17.12.2026 09:34)
+Vorher verstanden: In diesem Schritt implementieren wir das automatische Performance- und Qualitäts-Budget (M186) mit gleitender Live-Frametime-Überwachung (Ziel < 16 ms), adaptiver Partikel-Drosselung sowie robuster WebGL-Kontextverlust- und NaN-Kamera-Wiederherstellung. Schiefgehen könnte ein ungleichmäßiges Drosseln bei kurzen Lag-Spitzen, weshalb ein exponentieller gleitender Mittelwert genutzt wird.
+
+M186 vollständig in `main.js` umgesetzt mit Event-Listenern für WebGL-Kontextverlust, NaN-Kameraschutz sowie gleitender Frametime-Drosselung; IAU-Grenzen eingebunden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
