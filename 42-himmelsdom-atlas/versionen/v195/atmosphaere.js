@@ -1,0 +1,510 @@
+// Modul für visuelle Politur: Funkel-Shader für Sterne und sphärische Himmelsdom-Projektion
+// Refactored: Uniform-Bündelung, Magic Numbers → Konstanten, Fragment-Shader optimiert, toter Import entfernt
+// M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
+
+// Shader-Konstanten für Performance & Wartbarkeit
+const SHADER_KONSTANTEN = {
+  // Shader-Konstanten für Performance & Wartbarkeit
+  FUNKEL: {
+    KERN_EXPONENT: 180.0,
+    BLOOM_SCHWELLE: 0.28,
+    LOD_NAH: 12.0,
+    LOD_FERN: 280.0,
+    LOD_MIN_OPAZITAET: 0.52,
+    SPEKTRAL_MODULATION: 1.0,
+    SPEKTRAL_AKTIV: 1.0,
+    BEWEGUNGS_FAKTOR: 0.0,
+    TAA_AKTIV: 1.0,
+    TAA_STAERKE: 0.85,
+    BASIS_GROESSE: 480.0,
+    MIN_PUNKTGROESSE: 2.8,
+    MAX_PUNKTGROESSE: 7.2,
+    INTENSITAET_BASE: 0.72,
+    INTENSITAET_VAR: 0.32,
+    TEMPO_BASE: 1.1,
+    TEMPO_VAR: 1.8,
+    FUNKEL_WELLE_GEWICHT: 0.7,
+    FUNKEL_MIKRO_GEWICHT: 0.3,
+    MIKRO_FAKTOR: 2.3,
+    PHASE_MIKRO_FAKTOR: 1.7,
+    BEWEGUNGS_DAempfung: 0.72,
+    NAH_SKALA_START: 4.0,
+    FERN_FAKTOR_START: 70.0,
+    ZENTRUM_DIST_AUSSEN_START: 85.0,
+    ZENTRUM_DIST_AUSSEN_ENDE: 115.0,
+    SEITE_GLATT_START: -0.30,
+    SEITE_GLATT_ENDE: 0.45,
+    HEMI_FAKTOR_MIN: 0.16,
+    BEWEGUNGS_OPACITY_FAKTOR: 0.90,
+    GROESSE_NAH_FAKTOR: 1.15,
+    GROESSE_INTENSITAET_FAKTOR: 0.45,
+    DOM_TIEFE_GROESSE_FAKTOR: 0.8,
+    RAND_WEICH_GLATT_START: 1.0,
+    RAND_WEICH_GLATT_ENDE: 0.12,
+    TAA_KERN_DAempfung: 0.25,
+    HALO_EXPONENT: 2.0,
+    HALO_BASE: 0.15,
+    HALO_INTENSITAET_FAKTOR: 0.1,
+    HALO_INTENSITAET_GLATT_START: 0.3,
+    KERN_MULTIPLIKATOR: 3.1,
+    HALO_MULTIPLIKATOR: 0.95,
+    SPEKTRAL_KERN_GLATT_START: 0.0,
+    SPEKTRAL_KERN_GLATT_ENDE: 0.8,
+    SPEKTRAL_KERN_FAKTOR: 0.4
+  },
+  // Cluster-Shader
+  CLUSTER: {
+    LEUCHT_STAERKE: 1.05,
+    HALO_WEICHHEIT: 0.48,
+    KERN_KONTRAST: 1.62,
+    BASIS_BLOOM_SCHWELLE: 0.42,
+    BASIS_LEUCHT_STAERKE: 1.0,
+    ZEIT_FAKTOR: 0.45,
+    POS_FAKTOR: 0.12,
+    ATEM_FAKTOR: 0.1,
+    ATEM_BASE: 0.9,
+    CLUSTER_LOD_FAKTOR: 0.55,
+    CLUSTER_LOD_START: 55.0,
+    CLUSTER_LOD_ENDE: 128.0,
+    DOM_TIEFE_START: -115.0,
+    DOM_TIEFE_ENDE: -45.0,
+    DOM_TIEFE_MIN: 0.32,
+    PUNKTGROESSE_BASE: 480.0,
+    PUNKTGROESSE_MIN_Z: 10.0,
+    PUNKTGROESSE_MIN: 2.0,
+    PUNKTGROESSE_MAX: 12.0,
+    DOM_TIEFE_GROESSE_FAKTOR: 0.75,
+    GAUSS_FAKTOR: 7.2,
+    GAUSS_ABFALL: 1.0,
+    KERN_POTENZ_BASE: 1.0,
+    KERN_FAKTOR: 0.18,
+    ALPHA_KERN_FAKTOR: 0.12
+  },
+  // M195: Atmosphärische Extinktion & Rayleigh-Streuung
+  ATMOSPHAERE: {
+    // Extinktion: Magnituden-Verlust pro Luftmasse (mag/airmass)
+    EXTINKTIONSKOEFFIZIENT: 0.25,      // typisch ~0.2-0.3 mag/airmass im Visuellen
+    // Rayleigh-Streuung: Wellenlängenabhängigkeit ~ λ^-4
+    // Relativer Blau-Verlust vs Rot bei Horizont (Zentrum=1.0, Horizont~0.3)
+    RAYLEIGH_BLAU_VERLUST: 0.65,       // Blau-Kanal wird stärker gestreut
+    RAYLEIGH_GRUEN_VERLUST: 0.35,      // Grün moderat
+    RAYLEIGH_ROT_VERLUST: 0.10,        // Rot am wenigsten
+    // Horizont-Höhe in Weltkoordinaten (Y=0), Sternkuppel Radius ~100
+    HORIZONT_HOEHE: 0.0,
+    // Minimale Transmission am Horizont (verhindert komplettes Verschwinden)
+    MIN_TRANSMISSION: 0.08,
+    // Zenit-Transmission (über Kopf ~keine Extinktion)
+    ZENIT_TRANSMISSION: 0.98,
+    // Aktivierungsschalter (1.0 = an, 0.0 = aus)
+    AKTIV: 1.0
+  }
+};
+
+export const _funkelUniforms = {
+  uZeit: { value: 0 },
+  uBloomSchwelle: { value: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE },
+  uKernExponent: { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT },
+  uLodNah: { value: SHADER_KONSTANTEN.FUNKEL.LOD_NAH },
+  uLodFern: { value: SHADER_KONSTANTEN.FUNKEL.LOD_FERN },
+  uLodMinOpazitaet: { value: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET },
+  uSpektralAktiv: { value: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV },
+  uBewegungsFaktor: { value: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR },
+  uTaaAktiv: { value: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV },
+  uTaaStaerke: { value: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE },
+  // M195: Atmosphärische Extinktion & Rayleigh
+  uExtinktionsKoef: { value: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT },
+  uRayleighBlauVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST },
+  uRayleighGruenVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST },
+  uRayleighRotVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_ROT_VERLUST },
+  uHorizontHoehe: { value: SHADER_KONSTANTEN.ATMOSPHAERE.HORIZONT_HOEHE },
+  uMinTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION },
+  uZenitTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION },
+  uAtmosphaereAktiv: { value: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV }
+};
+
+export const _clusterUniforms = {
+  uZeit: { value: 0 },
+  uLeuchtStaerke: { value: SHADER_KONSTANTEN.CLUSTER.LEUCHT_STAERKE },
+  uHaloWeichheit: { value: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT },
+  uKernKontrast: { value: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST }
+};
+
+let _clusterLeuchten = null;
+let _vorigeKameraPos = null;
+let _vorigeKameraQuat = null;
+let _geglaetteteBewegung = 0.0;
+let _basisBloomSchwelle = SHADER_KONSTANTEN.CLUSTER.BASIS_BLOOM_SCHWELLE;
+let _basisLeuchtStaerke = SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE;
+
+// Vertex-Shader als Konstante (wiederverwendbar, besser cachebar)
+// M195: vAltitude (Höhenwinkel in Grad) für atmosphärische Extinktion berechnet
+const FUNKEL_VERTEX_SHADER = `
+  uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
+  uniform float uHorizontHoehe;
+  attribute float aPhase, aTempo, aIntensitaet, aSpektral;
+  attribute vec3 color;
+  varying vec3 vFarbe;
+  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vAltitude;  // M195: Höhenwinkel über Horizont in Grad (-90..+90)
+
+  void main() {
+    vFarbe = color;
+    vSpektral = aSpektral;
+    float bewegung = uBewegungsFaktor * uTaaAktiv;
+    vBewegungsStabil = bewegung;
+
+    float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
+    float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * ${SHADER_KONSTANTEN.FUNKEL.MIKRO_FAKTOR.toFixed(1)}) + aPhase * ${SHADER_KONSTANTEN.FUNKEL.PHASE_MIKRO_FAKTOR.toFixed(1)});
+    vFunkeln = mix(${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(2)} * (${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(1)} * welle + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(1)} * mikro), 0.94, bewegung * ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_DAempfung.toFixed(2)});
+    vIntensitaet = aIntensitaet;
+
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    float dist = length(mvPosition.xyz);
+    float nahSkala = smoothstep(${SHADER_KONSTANTEN.FUNKEL.NAH_SKALA_START.toFixed(1)}, uLodNah, dist);
+    float fernFaktor = smoothstep(${SHADER_KONSTANTEN.FUNKEL.FERN_FAKTOR_START.toFixed(1)}, uLodFern, dist);
+
+    vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+    float zentrumDist = length(zentrumMV.xyz);
+    vec3 vomZentrum = normalize(mvPosition.xyz - zentrumMV.xyz);
+    vec3 zurKamera = normalize(-zentrumMV.xyz);
+    float seite = dot(vomZentrum, zurKamera);
+    float aussen = smoothstep(${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_ENDE.toFixed(1)}, zentrumDist);
+    float domTiefe = mix(1.0, smoothstep(${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_START.toFixed(2)}, ${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_ENDE.toFixed(2)}, seite), aussen);
+    float hemiFaktor = mix(${SHADER_KONSTANTEN.FUNKEL.HEMI_FAKTOR_MIN.toFixed(2)}, 1.0, domTiefe);
+    // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
+    vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
+
+    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / max(${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, -mvPosition.z);
+    float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
+    gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
+    vPointSize = gl_PointSize;
+
+    // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
+    // position ist in Weltkoordinaten (da modelMatrix = Identity für Sterne auf Kugel)
+    // Horizont bei Y = uHorizontHoehe, Zenit bei Y = +Radius
+    vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
+    float hoeheUeberHorizont = weltPos.y - uHorizontHoehe;
+    float radius = length(weltPos);
+    // sin(Altitude) = Höhe / Radius
+    float sinAlt = clamp(hoeheUeberHorizont / max(0.001, radius), -1.0, 1.0);
+    vAltitude = degrees(asin(sinAlt));  // -90° (Nadir) bis +90° (Zenit)
+
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+
+  // Fragment-Shader optimiert: weniger Branching, vorgebackene Spektral-Farben als Array, toter uSpektralModulation entfernt
+// M195: Atmosphärische Extinktion (Dimmen) & Rayleigh-Streuung (rötliche Färbung am Horizont)
+const FUNKEL_FRAGMENT_SHADER = `
+  uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
+  // M195: Atmosphäre-Uniforms
+  uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
+  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
+  varying vec3 vFarbe;
+  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vAltitude;  // M195: Höhenwinkel in Grad
+
+  // Spektral-Farben als Const-Array (schneller als if-Kette)
+  const vec3 SPEKTRAL_FARBEN[7] = vec3[](
+    vec3(0.60, 0.78, 1.00),  // O
+    vec3(0.75, 0.88, 1.00),  // B
+    vec3(0.98, 0.99, 1.00),  // A
+    vec3(1.00, 0.98, 0.90),  // F
+    vec3(1.00, 0.94, 0.75),  // G
+    vec3(1.00, 0.78, 0.50),  // K
+    vec3(1.00, 0.60, 0.45)   // M
+  );
+
+  vec3 spektralFarbeAusKlasse(float klasse) {
+    int idx = int(clamp(klasse, 0.0, 6.0));
+    return SPEKTRAL_FARBEN[idx];
+  }
+
+  // M195: Extinktion & Rayleigh für gegebenen Höhenwinkel (Grad)
+  vec3 wendeAtmosphaereAn(vec3 farbe, float altitudeDeg) {
+    if (uAtmosphaereAktiv < 0.5) return farbe;
+
+    // Höhenwinkel in Bogenmaß
+    float alt = radians(max(-85.0, min(85.0, altitudeDeg)));
+    float sinAlt = max(0.001, sin(alt));  // vermeide Division durch 0 am Horizont
+
+    // Luftmasse (Airmass) nach Pickering (2002) - gut für alle Höhenwinkel
+    // X = 1 / (sin(alt) + 244/(165+47*alt_deg)^1.1)  - vereinfacht:
+    float altDeg = degrees(alt);
+    float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.15 * altDeg));
+
+    // Extinktion: Transmission = 10^(-0.4 * k * X)
+    // k = Extinktionskoeffizient (mag/airmass), X = Luftmasse
+    float transmission = pow(10.0, -0.4 * uExtinktionsKoef * airmass);
+    transmission = max(uMinTransmission, min(uZenitTransmission, transmission));
+
+    // Rayleigh-Streuung: wellenlängenabhängig ~ λ^-4
+    // Blau (kurzwellig) wird stärker gestreut = mehr verloren -> rötlicher
+    // Wir modellieren als unterschiedliche Transmission pro Kanal
+    float blauTrans  = transmission * (1.0 - uRayleighBlauVerlust  * (1.0 - transmission));
+    float gruenTrans = transmission * (1.0 - uRayleighGruenVerlust * (1.0 - transmission));
+    float rotTrans   = transmission * (1.0 - uRayleighRotVerlust   * (1.0 - transmission));
+
+    vec3 transVec = vec3(rotTrans, gruenTrans, blauTrans);
+    return farbe * transVec;
+  }
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float d = length(uv) * 2.0;
+    if (d > 1.0) discard;
+
+    float randWeich = smoothstep(${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_ENDE.toFixed(2)}, d);
+    float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
+    float kern = exp(-d * d * uKernExponent * taaDaempfung);
+    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${SHADER_KONSTANTEN.FUNKEL.HALO_BASE.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(1)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
+
+    vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
+    vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
+
+    // M195: Atmosphärische Extinktion & Rayleigh anwenden
+    leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
+
+    float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(1)} + halo * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
+  }
+`;
+
+const CLUSTER_VERTEX_SHADER = `
+  uniform float uZeit;
+  attribute vec3 aFarbe;
+  attribute float aStaerke;
+  varying vec3 vFarbe;
+  varying float vStaerke;
+
+  void main() {
+    vFarbe = aFarbe;
+    float atmen = ${SHADER_KONSTANTEN.CLUSTER.ATEM_BASE.toFixed(1)} + ${SHADER_KONSTANTEN.CLUSTER.ATEM_FAKTOR.toFixed(1)} * sin(uZeit * ${SHADER_KONSTANTEN.CLUSTER.ZEIT_FAKTOR.toFixed(2)} + position.x * ${SHADER_KONSTANTEN.CLUSTER.POS_FAKTOR.toFixed(2)} + position.z * ${SHADER_KONSTANTEN.CLUSTER.POS_FAKTOR.toFixed(2)});
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    float dist = length(mvPosition.xyz);
+    float clusterLod = 1.0 - ${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_START.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_ENDE.toFixed(1)}, dist);
+    float domTiefe = smoothstep(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_START.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_ENDE.toFixed(1)}, mvPosition.z);
+    vStaerke = aStaerke * atmen * clusterLod * mix(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_MIN.toFixed(2)}, 1.0, domTiefe);
+    gl_PointSize = clamp(${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_BASE.toFixed(1)} / max(${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MIN_Z.toFixed(1)}, -mvPosition.z), ${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MIN.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MAX.toFixed(1)}) * mix(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+
+const CLUSTER_FRAGMENT_SHADER = `
+  uniform float uLeuchtStaerke, uHaloWeichheit, uKernKontrast;
+  varying vec3 vFarbe;
+  varying float vStaerke;
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float dist = length(uv) * 2.0;
+    if (dist > 1.0) discard;
+    float gauss = exp(-dist * dist * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_FAKTOR.toFixed(1)} * uHaloWeichheit)) * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_ABFALL.toFixed(1)} - dist);
+    float kern = pow(${SHADER_KONSTANTEN.CLUSTER.KERN_POTENZ_BASE.toFixed(1)} - dist, uKernKontrast);
+    vec3 farbe = vFarbe * (gauss + kern * ${SHADER_KONSTANTEN.CLUSTER.KERN_FAKTOR.toFixed(2)}) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, (gauss + kern * ${SHADER_KONSTANTEN.CLUSTER.ALPHA_KERN_FAKTOR.toFixed(2)}) * vStaerke);
+  }
+`;
+
+/**
+ * Rüstet das Sternen-Points-Mesh mit Radial-Funkel-Shader und Hemisphären-Tiefendämpfung aus.
+ */
+export function aktiviereSternFunkeln(sternMesh) {
+  if (!sternMesh || !sternMesh.geometry) return;
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahl = posAttr ? posAttr.count : 0;
+  if (anzahl === 0) return;
+
+  const phasen = new Float32Array(anzahl);
+  const tempi = new Float32Array(anzahl);
+  const intensitaeten = new Float32Array(anzahl);
+
+  for (let i = 0; i < anzahl; i++) {
+    phasen[i] = Math.random() * Math.PI * 2;
+    tempi[i] = SHADER_KONSTANTEN.FUNKEL.TEMPO_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.TEMPO_VAR;
+    intensitaeten[i] = SHADER_KONSTANTEN.FUNKEL.INTENSITAET_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.INTENSITAET_VAR;
+  }
+
+  sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
+  sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
+  sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
+
+  const funkelMaterial = new THREE.ShaderMaterial({
+    uniforms: _funkelUniforms,
+    vertexShader: FUNKEL_VERTEX_SHADER,
+    fragmentShader: FUNKEL_FRAGMENT_SHADER,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  if (sternMesh.material) sternMesh.material.dispose();
+  sternMesh.material = funkelMaterial;
+}
+
+/**
+ * Erzeugt sanftes additives Galaxien-Leuchten mit tiefenstaffulierter Himmelskuppel-Ausrichtung.
+ */
+export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, sternPositionen) {
+  if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
+  const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
+  const posAttr = sternMesh.geometry.getAttribute("position");
+  const anzahlSterne = posAttr ? posAttr.count : 0;
+  if (anzahlSterne === 0) return null;
+
+  const sternClusterFaktor = new Float32Array(anzahlSterne);
+  for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.62;
+
+  const clusterPos = [], clusterFarben = [], clusterStaerke = [];
+  const galaxieBasis = new THREE.Color(0x4c78d8);
+
+  sternbilder.forEach((sb) => {
+    const sektor = typeof sb.sektor === "number" ? sb.sektor : 0;
+    const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
+    const magFaktor = Math.max(0.85, Math.min(1.65, 1.55 - (mag - 1.0) * 0.16));
+    const bonus = (sektor >= 4 && sektor <= 7) ? 1.18 : 1.0;
+    const clusterIntensitaet = magFaktor * bonus;
+
+    const zentrum = new THREE.Vector3();
+    const gesehen = new Set();
+    if (sb.indices) {
+      sb.indices.forEach(([a, b]) => {
+        if (!gesehen.has(a)) {
+          gesehen.add(a);
+          if (sternPositionen[a]) zentrum.add(sternPositionen[a]);
+          if (a < anzahlSterne) sternClusterFaktor[a] = Math.max(sternClusterFaktor[a], clusterIntensitaet);
+        }
+        if (!gesehen.has(b)) {
+          gesehen.add(b);
+          if (sternPositionen[b]) zentrum.add(sternPositionen[b]);
+          if (b < anzahlSterne) sternClusterFaktor[b] = Math.max(sternClusterFaktor[b], clusterIntensitaet);
+        }
+      });
+    }
+
+    if (gesehen.size > 0) {
+      zentrum.divideScalar(gesehen.size);
+      clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
+      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
+      clusterFarben.push(farbe.r, farbe.g, farbe.b);
+      clusterStaerke.push(0.085 * clusterIntensitaet);
+    }
+  });
+
+  if (intensitaetAttr) {
+    for (let i = 0; i < anzahlSterne; i++) intensitaetAttr.array[i] = sternClusterFaktor[i];
+    intensitaetAttr.needsUpdate = true;
+  }
+  if (clusterPos.length === 0) return null;
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(clusterPos, 3));
+  geo.setAttribute("aFarbe", new THREE.Float32BufferAttribute(clusterFarben, 3));
+  geo.setAttribute("aStaerke", new THREE.Float32BufferAttribute(clusterStaerke, 1));
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: _clusterUniforms,
+    vertexShader: CLUSTER_VERTEX_SHADER,
+    fragmentShader: CLUSTER_FRAGMENT_SHADER,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  _clusterLeuchten = new THREE.Points(geo, mat);
+  _clusterLeuchten.frustumCulled = false;
+  zielGruppe.add(_clusterLeuchten);
+  return _clusterLeuchten;
+}
+
+export function konfiguriereBloomUniforms(opt = {}) {
+  if (opt.bloomSchwelle !== undefined) _basisBloomSchwelle = opt.bloomSchwelle;
+  if (opt.leuchtStaerke !== undefined) _basisLeuchtStaerke = opt.leuchtStaerke;
+  if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
+  if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
+}
+
+export function konfiguriereSternLOD(opt = {}) {
+  _funkelUniforms.uLodNah.value = opt.nahDistanz ?? SHADER_KONSTANTEN.FUNKEL.LOD_NAH;
+  _funkelUniforms.uLodFern.value = opt.fernDistanz ?? SHADER_KONSTANTEN.FUNKEL.LOD_FERN;
+  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet ?? SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET;
+}
+
+export function aktiviereSpektralFarben(aktiv = true) {
+  if (_funkelUniforms.uSpektralAktiv) _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
+  if (_funkelUniforms.uSpektralModulation) _funkelUniforms.uSpektralModulation.value = 1.0;
+}
+
+// M195: Atmosphäre-Parameter zur Laufzeit anpassen
+export function konfiguriereAtmosphaere(opt = {}) {
+  if (opt.extinktionsKoef !== undefined) _funkelUniforms.uExtinktionsKoef.value = opt.extinktionsKoef;
+  if (opt.rayleighBlauVerlust !== undefined) _funkelUniforms.uRayleighBlauVerlust.value = opt.rayleighBlauVerlust;
+  if (opt.rayleighGruenVerlust !== undefined) _funkelUniforms.uRayleighGruenVerlust.value = opt.rayleighGruenVerlust;
+  if (opt.rayleighRotVerlust !== undefined) _funkelUniforms.uRayleighRotVerlust.value = opt.rayleighRotVerlust;
+  if (opt.horizontHoehe !== undefined) _funkelUniforms.uHorizontHoehe.value = opt.horizontHoehe;
+  if (opt.minTransmission !== undefined) _funkelUniforms.uMinTransmission.value = opt.minTransmission;
+  if (opt.zenitTransmission !== undefined) _funkelUniforms.uZenitTransmission.value = opt.zenitTransmission;
+  if (opt.aktiv !== undefined) _funkelUniforms.uAtmosphaereAktiv.value = opt.aktiv ? 1.0 : 0.0;
+}
+
+export function justiereClusterHalo(opt = {}) {
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = opt.weichheit ?? SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = opt.kernKontrast ?? SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST;
+}
+
+export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
+  const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 0.85 } = opt;
+  if (sternbildName !== "Der Himmlische Nusssammler") return;
+  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
+  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
+  if (_clusterUniforms.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value *= bloomFaktor;
+}
+
+export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 } = {}) {
+  _funkelUniforms.uTaaAktiv.value = aktiv ? 1.0 : 0.0;
+  _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
+}
+
+let _frameTimeMs = 0;
+let _frameCount = 0;
+let _lastPerfLog = 0;
+
+export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
+  const zeit = performance.now() * 0.001;
+  _funkelUniforms.uZeit.value = zeit;
+  _clusterUniforms.uZeit.value = zeit;
+
+  if (kamera?.position && kamera?.quaternion) {
+    if (!_vorigeKameraPos) {
+      _vorigeKameraPos = kamera.position.clone();
+      _vorigeKameraQuat = kamera.quaternion.clone();
+    } else {
+      const sicherDt = Math.max(0.001, Math.min(0.1, dt));
+      const posDelta = kamera.position.distanceTo(_vorigeKameraPos);
+      const winkelDelta = kamera.quaternion.angleTo(_vorigeKameraQuat);
+      const rohesTempo = (posDelta * 0.08 + winkelDelta * 2.4) / sicherDt;
+      const zielBewegung = Math.min(1.0, rohesTempo * 0.35);
+      const glaettung = Math.min(1.0, sicherDt * 12.0);
+      _geglaetteteBewegung += (zielBewegung - _geglaetteteBewegung) * glaettung;
+      _vorigeKameraPos.copy(kamera.position);
+      _vorigeKameraQuat.copy(kamera.quaternion);
+    }
+  } else {
+    _geglaetteteBewegung *= 0.9;
+  }
+  _funkelUniforms.uBewegungsFaktor.value = _geglaetteteBewegung;
+
+  // Framezeit-Messung für Performance-Budget (< 16 ms)
+  const jetzt = performance.now();
+  _frameTimeMs += jetzt - (zeit * 1000);
+  _frameCount++;
+  if (jetzt - _lastPerfLog > 1000) {
+    _frameTimeMs = _frameTimeMs / _frameCount;
+    _frameCount = 0;
+    _lastPerfLog = jetzt;
+  }
+}
+
+export function gibFrameZeitMs() {
+  return _frameTimeMs;
+}
