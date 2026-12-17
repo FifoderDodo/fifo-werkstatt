@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodos Wiesenglück
+2026-12-17
+
+![Dodos Wiesenglück](20261217-160426.svg)
+
 ### Der Wurm-Architekt
 2026-12-17
 
