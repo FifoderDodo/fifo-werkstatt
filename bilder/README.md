@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Polarstern über dem Himmelsdom
+2026-12-17
+
+![Polarstern über dem Himmelsdom](20261217-092520.svg)
+
 ### Serie Himmelsdom: Funkelnder Polarstern
 2026-12-17
 
