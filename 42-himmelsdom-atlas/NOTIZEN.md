@@ -4165,3 +4165,12 @@ Das Sternbild „Der Frostige Nachtschwan“ wurde mit mythologischem Begleittex
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 448 (17.12.2026 14:02)
+Vorher verstanden: Implementierung einer speziellen Pulsations-Logik für das Sternbild 'Der Frostige Nachtschwan' und Start der Version 192 (Galaktischer Kern & Spektral-Analyse). Zur Einhaltung der 300-Zeilen-Regel lagere ich die Export-Logik in ein neues Modul aus und bereinige tote Funktionen in der Kamerasteuerung.
+
+Export-Logik in `atlasExport.js` ausgelagert, um `kameraSteuerung.js` zu entlasten; Pulsations-Shader-Effekt für den Nachtschwan in `katalogDaten.js` ergänzt; V192 Meilensteine in `PLAN.md` definiert und Kern-Pulsation in `himmel.js` gestartet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
