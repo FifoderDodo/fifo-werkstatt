@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      background: #030714;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    body {
+      overflow: hidden;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%);
+      height: 100%;
+      min-height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    .kosmische-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 50%, rgba(3, 7, 18, 0) 30%, rgba(3, 7, 18, 0.85) 100%);
+    }
+    button { font-family: inherit; }
+    :root {
+      --hud-scale: 1.0;
+    }
+    .hud-glas {
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.75), rgba(5, 10, 20, 0.85));
+      border: 1px solid rgba(150, 200, 255, 0.15);
+      border-radius: 16px;
+      backdrop-filter: blur(32px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      color: #d0e0ff;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.kontrast-plus .hud-glas {
+      background: rgba(5, 10, 25, 0.95);
+      border: 1.5px solid rgba(200, 240, 255, 0.5);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      color: #ffffff;
+      font-weight: 400;
+    }
+    body.kontrast-plus .hud-knopf, body.kontrast-plus .nav-knopf {
+      background: rgba(16, 32, 64, 0.82);
+      color: #ffffff;
+      border: 1.5px solid rgba(180, 225, 255, 0.5);
+      font-weight: 600;
+      box-shadow: 0 0 8px rgba(100, 180, 255, 0.25);
+    }
+    body.kontrast-plus .hinweis-box {
+      background: rgba(2, 6, 16, 0.88);
+      border: 1.5px solid rgba(180, 225, 255, 0.45);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .hud-knopf, .nav-knopf {
+      background: rgba(14, 30, 60, 0.42);
+      color: #e6f2ff;
+      border: 1px solid rgba(160, 210, 255, 0.16);
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .hud-knopf:hover, .nav-knopf:hover {
+      background: rgba(22, 48, 96, 0.72);
+      border-color: rgba(175, 220, 255, 0.42);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(100, 175, 255, 0.18);
+      transform: translateY(-0.5px);
+    }
+    #katalogContainer {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 214px;
+      max-height: 28vh;
+      overflow-y: auto;
+      z-index: 900;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      opacity: 0.92;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    #katalogContainer::-webkit-scrollbar { width: 0; }
+
+    .sektor-chip.aktiv {
+      background: rgba(100,150,230,0.18) !important;
+      border-color: rgba(140,185,255,0.35) !important;
+      color: #b0d4ff !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 8px rgba(95,175,255,0.12);
+    }
+
+    @media (max-width: 479px) {
+      #katalogContainer {
+        width: calc(100vw - 24px);
+        left: 12px;
+        top: 12px;
+        max-height: 24vh;
+      }
+    }
+    @media (min-width: 480px) and (max-width: 639px) {
+      #katalogContainer { width: 176px; }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      #katalogContainer { width: 180px; }
+    }
+    @media (min-width: 900px) {
+      #katalogContainer { width: 184px; }
+    }
+    .hinweis-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 800;
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      opacity: 0.85;
+      background: rgba(2, 6, 16, 0.75);
+      border: 1px solid rgba(150, 200, 255, 0.25);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      color: rgba(224, 238, 255, 0.84);
+      letter-spacing: 0.03em;
+    }
+    @keyframes atlas-puls {
+      0% { text-shadow: 0 0 2px rgba(122, 209, 255, 0.2); opacity: 0.8; }
+      50% { text-shadow: 0 0 8px rgba(122, 209, 255, 0.7); opacity: 1.0; }
+      100% { text-shadow: 0 0 2px rgba(122, 209, 255, 0.2); opacity: 0.8; }
+    }
+    .status-puls {
+      animation: atlas-puls 2s infinite ease-in-out;
+    }
+    .hinweis-taste {
+      display: inline;
+      padding: 1px 3px;
+      margin: 0 0.15em;
+      border-radius: 4px;
+      background: rgba(40, 80, 140, 0.35);
+      border: 1px solid rgba(130, 185, 255, 0.25);
+      color: #b0d8ff;
+      font-weight: 600;
+      font-size: 0.74em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* Barrierefreie Fokus-Styles */
+    .nav-knopf:focus-visible,
+    .hud-knopf:focus-visible,
+    #kontrastKnopf:focus-visible,
+    #atlasExportKnopf:focus-visible,
+    #atlasSvgKnopf:focus-visible,
+    #atlasBatchKnopf:focus-visible,
+    #katalogContainer:focus-visible,
+    #katalogContainer input:focus-visible {
+      outline: 2px solid #7ad1ff;
+      outline-offset: 2px;
+      box-shadow: 0 0 8px rgba(122, 209, 255, 0.6), 0 0 0 2px rgba(2, 6, 16, 0.9);
+    }
+
+    body.kontrast-plus .nav-knopf:focus-visible,
+    body.kontrast-plus .hud-knopf:focus-visible,
+    body.kontrast-plus #kontrastKnopf:focus-visible,
+    body.kontrast-plus #atlasExportKnopf:focus-visible,
+    body.kontrast-plus #atlasSvgKnopf:focus-visible,
+    body.kontrast-plus #atlasBatchKnopf:focus-visible,
+    body.kontrast-plus #katalogContainer:focus-visible,
+    body.kontrast-plus #katalogContainer input:focus-visible {
+      outline: 3px solid #ffdc78;
+      outline-offset: 2px;
+      box-shadow: 0 0 10px rgba(255, 220, 120, 0.8), 0 0 0 3px rgba(2, 6, 16, 0.95);
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="kosmische-vignette"></div>
+    <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog" tabindex="0">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 1px solid rgba(170, 215, 255, 0.24); padding-bottom: 3px;">
+        <span style="font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.74rem;">Atlas</span>
+        <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 5px; font-size: 0.58rem; border-color: rgba(140, 190, 255, 0.3);">👁 Kontrast</button>
+      </div>
+      <div id="atlasStatus" style="font-size: 0.68rem; color: #88aaff; font-weight: 400; letter-spacing: 0.1em; margin-top: 4px; text-transform: uppercase;">Status: Bereit</div>
+      <div style="display: flex; gap: 6px; margin-top: 10px;">
+        <button id="atlasExportKnopf" class="hud-knopf" title="Exportieren"><span style="font-size: 0.7rem;">📜</span></button>
+        <button id="atlasSvgKnopf" class="hud-knopf" title="Vektor"><span style="font-size: 0.7rem;">📐</span></button>
+        <button id="atlasBatchKnopf" class="hud-knopf" title="Serie"><span style="font-size: 0.7rem;">📚</span></button>
+      </div>
+      <div id="atlasExportFortschritt" style="margin-top: 8px; display: none; flex-direction: column; gap: 4px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: #88b8e0;">
+          <span id="exportAktuell">Vorbereitung…</span>
+          <span id="exportProzent">0%</span>
+        </div>
+        <div style="width: 100%; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;">
+          <div id="exportBalken" style="width: 0%; height: 100%; background: linear-gradient(90deg, #48a0f0, #98d8ff); transition: width 0.2s ease;"></div>
+        </div>
+      </div>
+      <div id="katalogStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">0</span> Reset • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
