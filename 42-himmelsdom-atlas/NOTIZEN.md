@@ -4330,3 +4330,12 @@ Implementierung von `_nebelTurbulenz` und Verknüpfung mit dem Store-Zustand. Di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 466 (17.12.2026 19:38)
+Vorher verstanden: Dieser Schritt soll die Shader-Uniforms für den Deep-Space-Flow final prüfen und erweitern, damit Gasnebel prozedural, organisch und reaktiv auf Kamera-Turbulenzen sowie Benutzerpräsenz reagieren – der letzte Schliff für M196.
+
+Ich erweitere die Nebel-Shader in himmel.js um weitere Uniforms (uStrömung, uDichte, uBenutzerEinfluss) und verfeinere die Turbulenz-Logik für organischeres Fließen; die Store-Anbindung für Kamera-Bewegung bleibt bestehen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
