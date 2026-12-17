@@ -4239,3 +4239,12 @@ Politur-Meilenstein vor M195 in PLAN.md eingefügt; in atmosphaere.js tote Unifo
 Uncaught SyntaxError: Identifier 'setzeSternMeshRef' has already been declared
 Uncaught SyntaxError: Identifier 'setzeSternMeshRef' has already been declared
 ```
+
+## Teil 456 (17.12.2026 16:29)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M195 in PLAN.md ein und refactoriere die Shader-Klasse in atmosphaere.js für bessere Performance (Uniform-Bündelung, tote Parameter entfernen, LOD-Logik straffen), wobei ich Namenskollisionen wie `setzeSternMeshRef` vermeide.
+
+Politur-Meilenstein in PLAN.md eingefügt; atmosphaere.js Shader-Struktur aufgeräumt (Uniforms gebündelt, Magic Numbers als Konstanten, Fragment-Shader optimiert, tote Imports entfernt).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
