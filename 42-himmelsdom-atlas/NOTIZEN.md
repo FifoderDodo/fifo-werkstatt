@@ -3969,3 +3969,12 @@ Neues Modul export.js angelegt mit SVG-Export-Funktionen für Sternkarten, mytho
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 427 (17.12.2026 00:54, von Fifos KI)
+Vorher verstanden: Dieser Schritt vollendet Meilenstein M184, indem ein hochaufgelöster SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) mit Grad-Messskalen, Maßstabsbalken und goldener mythologischer Umrisszeichnung in `katalogUI.js` ergänzt und über den neuen Knopf `#atlasSvgKnopf` in `index.html` angebunden wird. Dabei könnte ein doppelter Click-Listener in `main.js` oder zu schmaler Platz im Katalog-Panel zu Übe
+
+Taktilen SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) mit 5°/30°-Messskalen, Maßstabsbalken, RA/Dec-Anzeige und organischer mythologischer Umrisszeichnung in `katalogUI.js` implementiert, `#atlasSvgKnopf` in `index.html` integriert, den doppelten Export-Listener in `main.js` entfernt und M184 in `PLAN.md` samt Rückblick abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
