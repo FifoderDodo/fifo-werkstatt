@@ -256,3 +256,9 @@ M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`)
 - [x] M186: Automatisches Performance- & Qualitäts-Budget – Live-Frametime-Überwachung (Ziel < 16 ms bei 5000 Sternen) mit adaptiver Partikel-Drosselung sowie automatische NaN-/WebGL-Kontextverlust-Wiederherstellung.
 - [x] M187: Sternbild-Mythologie-Audio-Erzähler – Prozedurale Web-Audio-Klanglandschaft, die beim Fokussieren eines Sternbilds eine individuelle harmonische Melodie passend zu Spektralklasse und Sektor spielt.
 - [x] M188: Interaktive Sternen-Suche & Himmelspfad-Lesezeichen – Tastatur- und Maus-gestützte Schnellsuche mit direktem 3D-Kameraflug sowie persistente Lesezeichen-Sammlung für eigene Beobachtungstouren.
+
+## Meilensteine Version 200 (nächste Hauptversion)
+- [x] M194: Sternpfad-Algorithmus-Optimierung – Shader-basiertes, butterweiches Wachstum von Konstellationslinien und Geometrie-Batching.
+- [ ] M195: Atmosphärische Extinktion & Rayleigh-Streuung – Physikalisch korrektes Dimmen und rötliche Färbung der Sterne am Horizont.
+- [ ] M196: Prozeduraler Deep-Space-Flow – Dynamische Gasnebel-Strukturen, die organisch auf Benutzerpräsenz und Kamera-Turbulenzen reagieren.
+- [ ] M197: Taktiler Sternenkarten-Export 2.0 – Erweiterung des SVG-Exports um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter.
