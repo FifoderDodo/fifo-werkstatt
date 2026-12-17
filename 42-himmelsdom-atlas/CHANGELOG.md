@@ -778,3 +778,7 @@
 ## Version 194 – 17.12.2026
 - Meilenstein: M195: Atmosphärische Extinktion & Rayleigh-Streuung – Physikalisch korrektes Dimmen und rötliche Färbung der Sterne am Horizont.
 - SHADER_KONSTANTEN um EXTINKTION/RAYLEIGH-Parameter erweitert, _funkelUniforms um uExtinktionsFaktor, uRayleighStaerke, uHorizontHoehe ergänzt, Vertex-Shader berechnet vAltitude (Höhenwinkel in Grad), Fragment-Shader nutzt Extinktionsgesetz (Mag-Absorption ~ sec(z)) und Rayleigh-Streuung (~λ⁻⁴) für rötliches Dimmen am Horizont.
+
+## Version 195 – 17.12.2026
+- Meilenstein: M196: Prozeduraler Deep-Space-Flow – Dynamische Gasnebel-Strukturen, die organisch auf Benutzerpräsenz und Kamera-Turbulenzen reagieren.
+- Shader der Nebel-Layer um Curl-Noise-Flow und adaptive Turbulenz-Dämpfung erweitert; Update-Logik mit geglätteter Benutzereinfluss-Kurve verfeinert.
