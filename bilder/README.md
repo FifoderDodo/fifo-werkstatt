@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Funkel-Winkel
+2026-12-17
+
+![Geometrischer Funkel-Winkel](20261217-142959.svg)
+
 ### Morgendlicher Himmelsdom
 2026-12-17
 
