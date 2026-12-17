@@ -47,7 +47,7 @@ Es soll sich wie ein flüsterndes Weltraum-Museum anfühlen, das Ästhetik mit a
 - [x] M50: Generatives Stern-Klangbild II – Erweiterung der generativen Klangsynthese um mehrstimmige Akkorde je nach Spektralklasse.
 
 ## Nächstes Mal
-M188 abgeschlossen: Suche mit Enter-Navigation und persistenten Lesezeichen via localStorage implementiert. Der HUD-Kontrast wurde für bessere Lesbarkeit im dichten Sternenfeld nachgeschärft.
+M188 abgeschlossen: Fehlerkorrekturen an der Modul-Schnittstelle und Validierungs-Logik für Version 180 implementiert.
 
 ## Meilensteine Version 33 (nächste Hauptversion)
 - [x] M30: Sternen-Leuchtkraft & Linien-Präsenz – Prägnantere Leitsterne und deutlich besser lesbare Sternbild-Linien im 3D-Raum für maximale Übersicht.
