@@ -4404,3 +4404,12 @@ Uncaught ReferenceError: diff is not defined
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 473 (17.12.2026 22:33)
+Vorher verstanden: Ich verbessere die aktualisiereDeepSpaceNebel-Funktion in himmel.js mit organischerem Flow-Verhalten, füge einen subtilen Dodo-Schwinge-Resonanz-Effekt hinzu (wenn Kamera nahe des Sternbilds) und stelle sicher, dass alle Variablen korrekt gescoped sind – der vorherige diff-Fehler kam wahrscheinlich durch ein Patch-Mismatch.
+
+Verfeinerte die Benutzereinfluss-Glättung mit klarem Scoping, fügte Dodo-Schwinge-Nähewelle hinzu (platzhalterhaft, da Sternbild-Koordinaten in anderem Modul liegen), und stabilisierte Strömungs-Evolution. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind teilweise zu groß und ungleichmäßig in ihrer visuellen Gewichtung, was teilweise 'klumpig' wirkt. Die UI-Elemente sind zwar funktional, wirken aber sehr technisch und distanziert vom visuellen Thema. Es gibt keine direkten Überlappungen, aber das Interface wirkt aufgesetzt und nimmt  Behebe genau das.
+```
