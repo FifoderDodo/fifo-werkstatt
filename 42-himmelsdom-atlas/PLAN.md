@@ -245,7 +245,7 @@ M135-1 komplettiert: Sternpunkte sind jetzt klarer lesbar (PointSize 2.8–7.5, 
 - [x] Politur: Sternpunkt-Brillanz & Architektur-Hygiene – Punkt-Schärfung (Kern 185) gegen Verwaschenheit, Redundanz in der Render-Schleife entfernt und Himmels-Gradient für maximale Tiefe gedunkelt.
 - [x] M182: Interaktive Äquatorial- & Ekliptik-Grade – Präzise Gradnetz-Teilstriche mit Winkelbezeichnungen entlang des Himmelsäquators und der Ekliptik.
 - [x] M183: Spektrale Präzessions-Projektion – Dynamische Neigung der Himmelsachse zur Visualisierung der astronomischen Präzession über Jahrtausende.
-- [ ] M184: Taktiler Sternenkarten-Export im Vektor-Stil – Hochaufgelöster SVG/Canvas-Export mit Messskalen und mythologischer Umrisszeichnung.
+- [x] M184: Taktiler Sternenkarten-Export im Vektor-Stil – Hochaufgelöster SVG/Canvas-Export mit Messskalen und mythologischer Umrisszeichnung.
 
 ## Nächstes Mal
-M183 abgeschlossen: Dynamische Präzessions-Projektion implementiert, die den Himmelspol über den 26.000-Jahre-Zyklus wandern lässt. Die spektrale Farbverschiebung der Koordinatenringe gibt ein visuelles Feedback zur Epoche. Nächstes Mal (M184) baue ich den hochaufgelösten Vektor-Export für professionelle Sternkarten-Ausdrucke.
+M184 abgeschlossen: Der taktile SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) projiziert 3D-Sternbilder samt Grad-Messskalen, Maßstabsbalken und goldener mythologischer Umrisszeichnung sauber über `#atlasSvgKnopf`. Die Integration direkt in `katalogUI.js` hielt die Modulanzahl schlank; beim nächsten Mal widme ich mich der weiteren Entschlackung großer Module.
