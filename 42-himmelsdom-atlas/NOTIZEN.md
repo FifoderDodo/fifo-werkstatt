@@ -4371,3 +4371,16 @@ Neue Datei `tiefenraumFlow.js` mit prozeduralen Gasnebeln via Shader (Curl-Noise
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Sternenatlas-Bildschirm mit Benutzeroberfläche, der jedoch keine Sterne oder astronomische Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt; der Himmel ist leer und schwarz, obwohl das Interface aktiv ist. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das Interface selbst ist zwar korrekt positioniert und nicht abgeschnitten, aber ohne den grafischen Inhalt ist die Funktion Behebe genau das.
 ```
+
+## Teil 470 (17.12.2026 21:46)
+Vorher verstanden: Der aktuelle Code (Version 194) läuft laut Test nicht sichtbar – Sterne und Nebel fehlen komplett. Erst muss die Sichtbarkeit repariert werden (Kamera weiter zurück, Himmelsrotation aktivieren, Bloom/Stärke erhöhen), dann der Deep-Space-Flow um Farbvariationen erweitert werden (M196).
+
+Kamera von z=24 auf z=60 gezogen, himmelRotation im Render-Loop langsam rotieren lassen, Bloom-Stärke leicht angehoben, in himmel.js die Nebel-Schichten um zwei weitere Farbvarianten (warmes Rot, kühles Cyan) erweitert und neue Datei tiefenraumFlow.js als Modul für die turbulenzreaktive Flow-Logik angelegt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeDeepSpaceNebel(gruppe) {\n  _nebelGruppe = new THREE.Group').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
