@@ -293,12 +293,44 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
     const basisOpazitaet = idx < 12 ? 0.28 : (idx % 3 === 0 ? 0.22 : 0.18);
     const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0x9bc4f2), 0.45);
-    const mat = new THREE.LineBasicMaterial({
-      color: linienFarbe,
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uFarbe: { value: linienFarbe },
+        uOpazitaet: { value: basisOpazitaet + 0.16 }
+      },
+      vertexShader: `
+        varying float vTiefe;
+        void main() {
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          float zentrumDist = length(zentrumMV.xyz);
+          vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
+          vec3 zurKamera = normalize(-zentrumMV.xyz);
+          float seite = dot(vomZentrum, zurKamera);
+          float aussen = smoothstep(85.0, 115.0, zentrumDist);
+          vTiefe = mix(1.0, mix(0.10, 1.0, smoothstep(-0.30, 0.45, seite)), aussen);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uFarbe;
+        uniform float uOpazitaet;
+        varying float vTiefe;
+        void main() {
+          gl_FragColor = vec4(uFarbe, clamp(uOpazitaet * vTiefe, 0.0, 1.0));
+        }
+      `,
       transparent: true,
-      opacity: basisOpazitaet + 0.14,
       blending: THREE.AdditiveBlending,
       depthWrite: false
+    });
+    Object.defineProperty(mat, "opacity", {
+      get: () => mat.uniforms.uOpazitaet.value,
+      set: (v) => { mat.uniforms.uOpazitaet.value = v; }
+    });
+    Object.defineProperty(mat, "color", {
+      get: () => mat.uniforms.uFarbe.value,
+      set: (v) => { mat.uniforms.uFarbe.value.copy(v); }
     });
     const linien = new THREE.LineSegments(geo, mat);
     linien.userData.basisOpazitaet = basisOpazitaet;
