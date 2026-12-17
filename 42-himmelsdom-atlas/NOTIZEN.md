@@ -4431,3 +4431,16 @@ Shader-Hash und Curl-Noise vereinfacht, Uniform-Smoothing auf weniger Updates re
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 476 (17.12.2026 23:24)
+Vorher verstanden: Ich implementiere M196 "Prozeduraler Deep-Space-Flow" – ein System für dynamische Gasnebel, die auf Kamera-Turbulenzen und Benutzer-Nähe organisch reagieren, integriert in den bestehenden Render-Loop und über `tiefenraumFlow.js` als eigenes Modul gekapselt.
+
+Erstelle `tiefenraumFlow.js` als neues Modul mit Curl-Noise-basierten Nebel-Strukturen, binde es in main.js ein, aktualisiere PLAN.md mit Häkchen für M196. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, gibSpektralD'), main.js (ALT-Text nicht genau einmal gefunden: 'const sternMesh = erzeugeSternenfeld(szene, 5000);\n  sternMesh.frustumCulled = f').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
