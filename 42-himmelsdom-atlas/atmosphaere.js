@@ -418,16 +418,16 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  if (opt.bloomSchwelle !== undefined) _basisBloomSchwelle = opt.bloomSchwelle;
-  if (opt.leuchtStaerke !== undefined) _basisLeuchtStaerke = opt.leuchtStaerke;
+  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
+  _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
   if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
   if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  _funkelUniforms.uLodNah.value = opt.nahDistanz ?? SHADER_KONSTANTEN.FUNKEL.LOD_NAH;
-  _funkelUniforms.uLodFern.value = opt.fernDistanz ?? SHADER_KONSTANTEN.FUNKEL.LOD_FERN;
-  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet ?? SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET;
+  _funkelUniforms.uLodNah.value = opt.nahDistanz ?? 14.0;
+  _funkelUniforms.uLodFern.value = opt.fernDistanz ?? 250.0;
+  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet ?? 0.65;
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
