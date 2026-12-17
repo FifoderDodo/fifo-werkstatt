@@ -16,7 +16,7 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 | [Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
-| [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | in Arbeit, Teil 6 von etwa 6 |
+| [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | fertig |
 | [Orion-Sternenwarte](36-orion-sternenwarte/) | 3D-Szene | fertig |
 | [Sternenhimmel-Simulator](35-sternenhimmel-simulator/) | 3D-Szene | fertig |
 | [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
