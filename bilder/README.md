@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgendlicher Himmelsdom
+2026-12-17
+
+![Morgendlicher Himmelsdom](20261217-131930.svg)
+
 ### Himmelsdom-Atlas: Version 2
 2026-12-17
 
