@@ -746,3 +746,7 @@
 ## Version 186 – 17.12.2026
 - Meilenstein: M184: Taktiler Sternenkarten-Export im Vektor-Stil – Hochaufgelöster SVG/Canvas-Export mit Messskalen und mythologischer Umrisszeichnung.
 - Taktilen SVG-Vektor-Export (`erzeugeVektorSternkarteSVG`) mit 5°/30°-Messskalen, Maßstabsbalken, RA/Dec-Anzeige und organischer mythologischer Umrisszeichnung in `katalogUI.js` implementiert, `#atlasSvgKnopf` in `index.html` integriert, den doppelten Export-Listener in `main.js` entfernt und M184 in `PLAN.md` samt Rückblick abgehakt.
+
+## Version 187 – 17.12.2026
+- Meilenstein: M185: Immersive Kuppel-Tiefenwirkung & Sternen-Brillanz – Rückwärtige Himmelskuppel-Linien und -Sterne tiefenabhängig auf ≤ 16 % Opazität dämpfen, Vorderseiten-Sterne mit klarer Punkt-Brillanz schärfen und den Sphärenraum optisch entzerren.
+- Vier neue messbare Meilensteine (M185–M188) für Version 190 in `PLAN.md` eingetragen und M185 umgesetzt: In `atmosphaere.js` und `katalogDaten.js` dämpfen Sterne und Sternbild-Linien auf der Rückseite der Himmelskuppel nun relativ zum Sphärenzentrum sauber ab (≤ 16 % bzw. 10 %), wodurch die Vorderseite mit klaren, funkelnden Sternen deutlich plastischer wirkt.
