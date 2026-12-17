@@ -4321,3 +4321,12 @@ Vorher verstanden: Dieser Schritt implementiert den prozeduralen Deep-Space-Flow
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 465 (17.12.2026 19:32)
+Vorher verstanden: M196 implementiert dynamische Gasnebel-Strukturen in `himmel.js`, die via Shader-Uniforms auf Kamera-Turbulenzen (Distanz/Bewegung) und Nutzerpräsenz (retikelAktiv-Status aus dem Store) reagieren. Dabei kann es zu Shader-Artefakten kommen, wenn die Uniform-Werte instabil werden, was durch eine Clamp-Funktion im Vertex-Shader abgefangen wird.
+
+Implementierung von `_nebelTurbulenz` und Verknüpfung mit dem Store-Zustand. Die Shader für die Deep-Space-Nebel in `himmel.js` wurden um `uTurbulenz` erweitert, um ein organisches „Atmen“ der Nebel bei Kamera-Interaktion zu erzeugen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
