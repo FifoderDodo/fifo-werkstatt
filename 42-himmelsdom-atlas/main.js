@@ -344,16 +344,8 @@ initialisiereHoverTooltip({
   istZiehenAktiv: () => false
 });
 
-// M172: Atlas-Export-Buttons initialisieren
+// M172 & M184: Atlas-Export-Buttons initialisieren
 initialisiereAtlasExport(STERNBILDER);
-const atlasExportKnopf = document.getElementById("atlasExportKnopf");
-atlasExportKnopf.addEventListener("click", async () => {
-  const fokus = Store.get("fokus.sternbild");
-  if (fokus) {
-    const { erzeugeAtlasVignette } = await import("./kameraSteuerung.js");
-    erzeugeAtlasVignette(2048, 2048, { sternbild: fokus });
-  }
-});
 
 // Hinweis-Box
 let _hinweisTimer = null;
