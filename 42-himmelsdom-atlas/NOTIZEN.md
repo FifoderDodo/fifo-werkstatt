@@ -4339,3 +4339,13 @@ Ich erweitere die Nebel-Shader in himmel.js um weitere Uniforms (uStrömung, uDi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 467 (17.12.2026 20:56)
+Vorher verstanden: Ich erweitere die Nebel-Shader in himmel.js um weitere Uniforms (uDichte, uTurbulenz, uBenutzerEinfluss, uZeit) für den Sternenstaub (Milchstraßen-Staub), verfeinere die Deep-Space-Nebel-Flow-Logik für organischere Reaktion auf Kamera-Turbulenzen und Benutzerpräsenz, und füge das benutzerdefinierte Sternbild "Der Neugierige Dodo-Forscher" (9 Sterne) in den Katalog ein. Risiko: Shader-Änderungen kö
+
+Sternenstaub-Shader um Density/Flow-Uniforms erweitert, Deep-Space-Nebel-Turbulenz-Logik verfeinert mit mehrschichtigem Noise und Benutzer-Reaktion, Dodo-Forscher-Sternbild (9 Sterne, Seite 28) in katalogDaten.js integriert mit Verbindungen und Metadaten. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot set properties of undefined (setting 'value')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereAtlasExport(sternbilder)').)
+```
