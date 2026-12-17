@@ -4052,3 +4052,12 @@ M186 vollständig in `main.js` umgesetzt mit Event-Listenern für WebGL-Kontextv
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 436 (17.12.2026 09:51)
+Vorher verstanden: In diesem Schritt implementieren wir das automatische Performance- & Qualitäts-Budget (M186) mit Event-Listenern für WebGL-Kontextverlust/Wiederherstellung, mathematischem NaN-Kameraschutz in der Render-Schleife sowie Frametime-Überwachung für die adaptive Partikeldrosselung bei Lastspitzen. Dabei könnte bei Kontextverlust ein unvollständiger Canvas-State entstehen, was wir durch eine saubere Neu-
+
+M186 in main.js vervollständigt mit Listenern für `webglcontextlost` und `webglcontextrestored`, NaN-Kameraschutz in jedem Renderframe sowie Aktualisierung des Entwicklungsplans PLAN.md. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
