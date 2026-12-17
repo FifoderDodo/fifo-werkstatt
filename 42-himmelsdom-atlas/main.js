@@ -506,8 +506,4 @@ function aktualisiereHimmelsMechanik(cam, dt, jetzt) {
   aktualisiereSternenLabels(cam);
   aktualisiereAtmosphaere(cam, dt);
   aktualisiereHimmelHighlight(dt);
-  aktualisiereLinienWachstum(dt);
-  aktualisiereGalaktischerKern(dt);
-  aktualisiereMeteorSchauer(dt);
-  aktualisierePulsarSignale(dt, jetzt);
 }
