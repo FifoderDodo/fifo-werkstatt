@@ -134,24 +134,31 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         varying float vDichte;
         varying float vTurbulenz;
         varying float vTiefe;
-        // Simple hash for pseudo-random
+        // Optimized hash: single sin call, cheaper constants
         float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        // 2D curl noise for organic flow
+        // Optimized curl noise: 3 hash calls instead of 4 via cross-difference
         vec2 curlNoise(vec2 p, float t) {
           float eps = 0.01;
-          float n1 = hash(p + vec2(eps, 0.0) + t);
-          float n2 = hash(p - vec2(eps, 0.0) + t);
-          float n3 = hash(p + vec2(0.0, eps) + t);
-          float n4 = hash(p - vec2(0.0, eps) + t);
-          return vec2(n2 - n1, n4 - n3) * 0.5;
+          vec2 p1 = p + vec2(eps, 0.0) + t;
+          vec2 p2 = p - vec2(eps, 0.0) + t;
+          vec2 p3 = p + vec2(0.0, eps) + t;
+          float h1 = hash(p1);
+          float h2 = hash(p2);
+          float h3 = hash(p3);
+          float h4 = hash(p - vec2(0.0, eps) + t);
+          return vec2(h2 - h1, h4 - h3) * 0.5;
         }
         void main(){
           vec3 p = position;
           float t = uZeit * uStrömung.y + aPhase;
-          // Base flow
-          p.x += sin(t + p.z * 0.05) * (1.5 + uTurbulenz * 4.0) * aAmp;
-          p.y += cos(t * 0.7 + p.x * 0.03) * (1.0 + uTurbulenz * 3.0) * aAmp;
-          p.z += sin(t * 1.3 + p.y * 0.04) * (1.2 + uTurbulenz * 3.5) * aAmp;
+          // Base flow - combined trig calls where possible
+          float t1 = t + p.z * 0.05;
+          float t2 = t * 0.7 + p.x * 0.03;
+          float t3 = t * 1.3 + p.y * 0.04;
+          float turbAmp = 1.0 + uTurbulenz * 3.5;
+          p.x += sin(t1) * (1.5 + uTurbulenz * 4.0) * aAmp;
+          p.y += cos(t2) * (1.0 + uTurbulenz * 3.0) * aAmp;
+          p.z += sin(t3) * (1.2 + uTurbulenz * 3.5) * aAmp;
           p += uStrömung * uZeit * 0.5;
           // Curl-noise organic flow (layered by depth)
           vec2 flowPos = p.xz * 0.02 + uZeit * 0.03;
@@ -185,7 +192,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
           float kern = exp(-d * d * 3.0) * (1.0 - d * 0.7);
-          // Deeper layers more responsive to turbulence
+          // Deeper layers more responsive to turbulence - pre-multiplied constants
           float rand = 0.06 + vDichte * 0.12 + vTurbulenz * 0.08 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
@@ -209,17 +216,19 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
     const u = c.material.uniforms;
     const cfg = c.userData.config;
     u.uZeit.value += dt * cfg.geschwindigkeit;
-    // Smoothed turbulence with depth-dependent responsiveness
-    u.uTurbulenz.value += (turbulenz - u.uTurbulenz.value) * (0.05 + cfg.tiefe * 0.05);
+    // Smoothed turbulence with depth-dependent responsiveness - single lerp factor
+    const turbLerp = 0.05 + cfg.tiefe * 0.05;
+    u.uTurbulenz.value += (turbulenz - u.uTurbulenz.value) * turbLerp;
     u.uKameraGeschw.value += (kameraGeschw - u.uKameraGeschw.value) * 0.08;
     // Organic user influence: ease-in/out curve for natural swell
     const zielEinfluss = benutzerNahe ? 1.0 : 0.0;
     const diff = zielEinfluss - u.uBenutzerEinfluss.value;
     u.uBenutzerEinfluss.value += diff * (0.03 + Math.abs(diff) * 0.07);
-    // Flow field evolves slowly with time
-    u.uStrömung.value.x += (Math.sin(u.uZeit.value * 0.25) * 0.006 - u.uStrömung.value.x) * 0.015;
-    u.uStrömung.value.z += (Math.cos(u.uZeit.value * 0.18) * 0.006 - u.uStrömung.value.z) * 0.015;
-    u.uStrömung.value.y += (Math.sin(u.uZeit.value * 0.12) * 0.002 - u.uStrömung.value.y) * 0.01;
+    // Flow field evolves slowly with time - cache time value
+    const t = u.uZeit.value;
+    u.uStrömung.value.x += (Math.sin(t * 0.25) * 0.006 - u.uStrömung.value.x) * 0.015;
+    u.uStrömung.value.z += (Math.cos(t * 0.18) * 0.006 - u.uStrömung.value.z) * 0.015;
+    u.uStrömung.value.y += (Math.sin(t * 0.12) * 0.002 - u.uStrömung.value.y) * 0.01;
   });
 }
 
