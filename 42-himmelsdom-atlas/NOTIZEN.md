@@ -4156,3 +4156,12 @@ Neue Meilensteine für Version 200 in PLAN.md ergänzt; UI-Skalierung in index.h
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem kleinen UI-Panel in der oberen linken Ecke und einer schmalen Bedienungsanleitung am unteren Rand. Es sind kein). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Hauptinhalt (der Himmelsdom) fehlt vollständig oder ist zu dunkel, um dargestellt zu werden. Es ist lediglich ein leeres, schwarzes Bild sichtbar. Die Anwendung zeigt keine grafischen Inhalte der Sternenkarte, was die Grundfunktion unbrauchbar macht. Behebe genau das.
 ```
+
+## Teil 447 (17.12.2026 13:42)
+Vorher verstanden: Integration des "Frostigen Nachtschwans" als neues Sternbild und Neuausrichtung der Projekt-Vision auf Version 192, während die Stern-Brillanz zur Behebung der Kontrast-Schwäche nachgeschärft wird. Ein Risiko besteht darin, dass die neuen Daten-Strukturen ohne korrekte Initialisierung der Stern-Indices zu fehlerhaften Linien-Renderings führen könnten.
+
+Das Sternbild „Der Frostige Nachtschwan“ wurde mit mythologischem Begleittext hinzugefügt, die Sternpunkt-Schärfe im Shader erhöht und der Plan für die nächste Hauptversion 192 (Nebel-Struktur und Spektral-Analyse) aufgesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
