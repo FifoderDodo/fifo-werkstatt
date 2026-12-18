@@ -5,6 +5,18 @@ let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWach
 
 const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
 
+export function erzeugeSternschnuppen(gruppe) {
+  _schnuppen = [];
+  for (let i = 0; i < 3; i++) {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0,0)]);
+    const mat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });
+    const linie = new THREE.Line(geo, mat);
+    linie.visible = false;
+    gruppe.add(linie);
+    _schnuppen.push({ linie, start: new THREE.Vector3(), dir: new THREE.Vector3(), t: 0, warte: Math.random() * 10, aktiv: false });
+  }
+}
+
 export function erzeugeSternenfeld(szene, anzahl = 5000) {
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), spektral = new Float32Array(anzahl), groessen = new Float32Array(anzahl);
@@ -279,17 +291,8 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
   });
 }
 
-export function erzeugeSternschnuppen(gruppe) {
-  _schnuppen = [];
-  for (let i = 0; i < 3; i++) {
-    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-    const mat = new THREE.LineBasicMaterial({ color: 0xd8f0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-    const linie = new THREE.Line(geo, mat);
-    linie.visible = false;
-    gruppe.add(linie);
-    _schnuppen.push({ linie, aktiv: false, warte: 2 + i * 3.5, t: 0, start: new THREE.Vector3(), dir: new THREE.Vector3() });
-  }
-}
+// erzeugeSternschnuppen & aktualisiereSternschnuppen bleiben in himmel.js (zentrale Instanz)
+// App.js nutzt die gleichen Funktionen via Import
 
 export function aktualisiereSternschnuppen(dt) {
   for (const s of _schnuppen) {
@@ -317,6 +320,9 @@ export function aktualisiereHimmel(cam, dt, turbulenz = 0, kameraGeschw = 0, ben
   aktualisiereSternschnuppen(dt);
   aktualisiereIAUGrenzen(cam);
 }
+
+// erzeugeSternschnuppen & aktualisiereSternschnuppen bleiben in himmel.js (zentrale Instanz)
+// App.js nutzt die gleichen Funktionen via Import
 
 export function initialisiereSektorHighlights(szene) {
   if (!_sektorGruppe) { _sektorGruppe = new THREE.Group(); _sektorGruppe.name = "SektorHighlights"; szene.add(_sektorGruppe); }
