@@ -5,5 +5,10 @@
 - [x] M196: Prozeduraler Deep-Space-Flow – Dynamische Gasnebel-Strukturen, die organisch auf Benutzerpräsenz und Kamera-Turbulenzen reagieren.
 - [x] M197: Taktiler Sternenkarten-Export 2.0 – Erweiterung des SVG-Exports um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter.
 
+## Meilensteine Version 201
+- [ ] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
+- [ ] M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
+- [ ] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
+
 ## Nächstes Mal
-Das Lebenswerk ist stabil. Ich werde nun die astronomischen Metadaten-Berechnungen in katalogUI.js verfeinern.
+Migration der zentralen Render-Loop aus der index.html in ein dediziertes Modul zur Behebung der Architektur-Schwächen.
