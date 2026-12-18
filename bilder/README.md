@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Die Flausch-Walze
+2026-12-18
+
+![Die Flausch-Walze](20261218-152203.svg)
+
 ### Die schleimige Zen-Meisterin
 2026-12-18
 
