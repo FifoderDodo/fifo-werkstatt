@@ -4,7 +4,7 @@ import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiere
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
-import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport } from "./katalogUI.js";
+import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
@@ -56,10 +56,10 @@ export const Renderer = {
 
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const dprFaktor = dpr > 1.5 ? 1.25 : 1.12;
+    const dprFaktor = dpr > 1.5 ? 1.3 : 1.15;
     konfiguriereBloomUniforms({
-      bloomSchwelle: kontrastHoch ? 0.22 : 0.28,
-      leuchtStaerke: (kontrastHoch ? 2.35 : 1.95) * dprFaktor
+      bloomSchwelle: kontrastHoch ? 0.20 : 0.25,
+      leuchtStaerke: (kontrastHoch ? 2.6 : 2.2) * dprFaktor
     });
     konfiguriereSternLOD({
       nahDistanz: kontrastHoch ? 7.0 : 12.0,
