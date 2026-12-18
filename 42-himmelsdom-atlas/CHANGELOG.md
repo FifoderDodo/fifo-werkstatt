@@ -798,3 +798,7 @@
 ## Version 199 – 18.12.2026
 - Meilenstein: M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
 - Frame-Zeit-Messung, geglätteter FPS-Zähler im ATLAS-HUD und dynamische LOD-Steuerung in app.js sowie HTML-Badge integriert. Den Fehler gleich repariert.
+
+## Version 200 – 18.12.2026
+- Meilenstein: M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
+- `katalogUI.js` wurde um eine vollständige Such- und Filter-Logik erweitert, inklusive Kategorisierung (Zodiak/Nord/Süd/Fav), Favoriten-Funktion und dynamischer Trefferanzeige. `index.html` und `PLAN.md` wurden entsprechend aktualisiert.
