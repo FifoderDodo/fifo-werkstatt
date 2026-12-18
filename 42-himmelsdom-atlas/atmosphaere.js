@@ -171,9 +171,9 @@ const FUNKEL_VERTEX_SHADER = `
     // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
     vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
 
-    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / max(${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, -mvPosition.z);
+    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + length(mvPosition.xyz) * 0.15);
     float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
+    gl_PointSize = clamp(sterngroesse, 1.8, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
 
     // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
@@ -230,10 +230,9 @@ const FUNKEL_FRAGMENT_SHADER = `
     float altDeg = degrees(alt);
     float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.15 * altDeg));
 
-    // Extinktion: Transmission = 10^(-0.4 * k * X)
-    // k = Extinktionskoeffizient (mag/airmass), X = Luftmasse
-    float transmission = pow(10.0, -0.4 * uExtinktionsKoef * airmass);
-    transmission = max(uMinTransmission, min(uZenitTransmission, transmission));
+    // Extinktion: Transmission angepasst für weicheren Übergang
+    float transmission = exp(-uExtinktionsKoef * airmass * 0.4);
+    transmission = smoothstep(uMinTransmission, uZenitTransmission, transmission);
 
     // Rayleigh-Streuung: wellenlängenabhängig ~ λ^-4
     // Blau (kurzwellig) wird stärker gestreut = mehr verloren -> rötlicher
