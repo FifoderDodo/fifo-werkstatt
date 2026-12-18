@@ -116,6 +116,10 @@ export const App = {
   kernHalo: null,
   kernZeit: 0,
   letzteKameraPos: new THREE.Vector3(),
+  letzterFrameStempel: performance.now(),
+  geglaetteteFrameZeit: 16.6,
+  drosselFaktor: 1.0,
+  _frameZaehler: 0,
 
   starte() {
     Renderer.initialisiere();
@@ -253,7 +257,7 @@ export const App = {
         Store.set("ruhe.aktiv", !akt);
         Store.emit(!akt ? "ruhe:an" : "ruhe:aus");
       } else if (t === "0" || t === "r") {
-        Renderer.resetKamera();
+        resetKameraAufStandard();
       }
       resetHinweis();
     });
@@ -273,7 +277,37 @@ export const App = {
   },
 
   frame(dt) {
-    const jetzt = performance.now() * 0.001;
+    const jetztMs = performance.now();
+    const frameZeitMs = Math.max(0.1, jetztMs - this.letzterFrameStempel);
+    this.letzterFrameStempel = jetztMs;
+
+    this.geglaetteteFrameZeit += (frameZeitMs - this.geglaetteteFrameZeit) * 0.1;
+    const fps = Math.round(1000 / Math.max(1, this.geglaetteteFrameZeit));
+
+    if (this.geglaetteteFrameZeit > 18.0) {
+      this.drosselFaktor = Math.max(0.4, this.drosselFaktor - 0.02);
+    } else if (this.geglaetteteFrameZeit < 15.0) {
+      this.drosselFaktor = Math.min(1.0, this.drosselFaktor + 0.01);
+    }
+    Renderer.drosselFaktor = this.drosselFaktor;
+
+    konfiguriereSternLOD({
+      nahDistanz: 12.0 * this.drosselFaktor,
+      fernDistanz: 550.0 * this.drosselFaktor,
+      minOpazitaet: 0.7 + 0.22 * this.drosselFaktor
+    });
+
+    this._frameZaehler++;
+    if (this._frameZaehler % 15 === 0) {
+      const perfEl = document.getElementById("perfMonitor");
+      if (perfEl) {
+        const lodProzent = Math.round(this.drosselFaktor * 100);
+        perfEl.textContent = `${this.geglaetteteFrameZeit.toFixed(1)} ms | ${fps} FPS (${lodProzent}%)`;
+        perfEl.style.color = fps < 45 ? "#ffaa88" : fps < 55 ? "#ffd066" : "#7fa8ff";
+      }
+    }
+
+    const jetzt = jetztMs * 0.001;
     Renderer.validiereKamera();
 
     const camPos = Renderer.kamera.position;
