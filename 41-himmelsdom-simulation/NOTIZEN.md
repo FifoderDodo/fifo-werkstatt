@@ -173,3 +173,12 @@ Sternbild-Linien in erzeugeSternbilder() auf Opazität 0.04 reduziert, Farbe auf
 Das Bild ist überstrahlt (Eine Darstellung eines Sternenhimmels oder Partikelsystems, das als unsauberer, verwaschener Effekt gerendert wird.). Lichtstärken, Exposure, Emissive, Bloom und die Größe heller Körper deutlich senken, bis Formen und Farben zu sehen sind. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Die Partikel sind keine feinen, präzisen Lichtpunkte, sondern wirken wie verwaschene, unscharfe Lichtklumpen. Die Darstellung leidet massiv unter Überstrahlung (Bloom-Effekt), wodurch Details verloren gehen und alles ineinander verschwimmt. Es fehlt an Tiefe und Brillanz; die 'Sterne' wirken eher wi Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sterneMaterial = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size:'), stern.js (ALT-Text nicht genau einmal gefunden: 'const linienMaterial = new THREE.LineBasicMaterial({\n    color: 0x4444ff,\n    tr').)
 ```
+
+## Teil 20 (18.12.2026 02:42, von Fifos KI)
+Vorher verstanden: Das Bild ist überstrahlt – additive Blending-Layer stapeln sich zu hellen, verwaschenen Klumpen statt feiner Lichtpunkte. Ich reduziere Opazitäten, Partikelgrößen und die Anzahl überlagerter Layer bei Sternen, Milchstraße, Sternbildern und dem Extra-Stern, damit Kontrast und Brillanz zurückkehren.
+
+Opazitäten und Größen in stern.js global gesenkt: Sternen-Ebenen (0.75→0.55, 0.9→0.65, 1.0→0.75), Milchstraße (0.14/0.48→0.06/0.22), Sternbild-Sterne (0.9/0.98→0.6/0.85), Extra-Stern (0.22/1.0→0.12/0.7), Sternschnuppen-Opazität leicht gedämpft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
