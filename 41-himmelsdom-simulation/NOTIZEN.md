@@ -153,3 +153,13 @@ Die Kamera wurde auf eine entfernte Position (0, 150, 650) verschoben, die Clipp
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne wirken teilweise wie unnatürliche, etwas zu große Pixelklumpen und nicht wie feine Lichtpunkte. Der Himmel wirkt eher flach und statisch statt tiefenräumlich. Es gibt keine nennenswerten Überlappungen oder verdeckende UI-Elemente, aber der visuelle Gesamteindruck ist eher simpel und techn Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sternMat = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 1.5,\n'), stern.js (ALT-Text nicht genau einmal gefunden: '// Sterne erzeugen - 12000 Partikel auf Kugeloberfläche\n  const sterne = erzeuge').)
 ```
+
+## Teil 18 (18.12.2026 00:54, von Fifos KI)
+Vorher verstanden: Alle 8 Plan-Punkte sind erledigt und das Projekt läuft mit 9/10. Die Nutzer-Idee ist ein eigenes Dodo-Sternbild als thematischer Abschluss hinzuzufügen – ein kleiner, passender Schritt der das Projekt persönlicher macht, ohne die Qualität zu gefährden.
+
+Dodo-Sternbild zur sternbilder-Liste in stern.js hinzugefügt – 9 Punkte in Form eines Dodos (Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, zwei Beine) mit warmen Farbton, passend zwischen den bestehenden Sternbildern platziert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne ist insgesamt sehr gut und fein. Die Linien der Sternbilder wirken jedoch technisch und etwas zu prominent im Vergleich zu den natürlichen Lichtpunkten. Es gibt keine Verdeckungen durch Menüs, kein Abschneiden und keine unschönen Überlappungen. Die Ästhetik ist minimalisti Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const linieMaterial = new THREE.LineBasicMaterial({ color: 0x446699 });').)
+```
