@@ -4570,3 +4570,12 @@ Unbenutzte Funktionen bereinigt, PLAN.md um Version 210-Meilensteine erweitert, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 491 (18.12.2026 08:06)
+Vorher verstanden: Ich aktualisiere PLAN.md mit 5 neuen Meilensteinen für Version 210 (fokus: astronomische Metadaten-Präzision, modulare Architektur, Performance-Budget, Barrierefreiheit, wissenschaftliche Visualisierung) und beginne sofort mit M210 – Verfeinerung der astronomischen Metadaten in katalogUI.js (Ephemeriden, Eigenbewegung, Parallaxe, Auf/Untergangszeiten).
+
+PLAN.md um Version 210-Meilensteine erweitert; katalogUI.js um präzise astronomische Berechnungen (Equatorial→Horizontal, Eigenbewegung, Parallaxe, Magnituden-Korrektur, IAU-Grenzen) erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
