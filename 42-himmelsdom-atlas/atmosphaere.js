@@ -1,5 +1,4 @@
 // Modul für visuelle Politur: Funkel-Shader für Sterne und sphärische Himmelsdom-Projektion
-// Refactored: Uniform-Bündelung, Magic Numbers → Konstanten, Fragment-Shader optimiert, toter Import entfernt
 // M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
 
 export const SHADER_KONSTANTEN = {
