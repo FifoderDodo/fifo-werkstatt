@@ -26,6 +26,8 @@
     .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
     .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
     .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 10px #ffffff, 0 0 20px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
     .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
@@ -35,10 +37,10 @@
   </style>
 </head>
 <body>
-  <div id="katalogContainer" class="hud-glas">
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-      <span style="font-weight: 700; color: #ffffff; font-size: 0.76rem; letter-spacing: 0.04em;">ATLAS</span>
-      <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten">👁</button>
+      <span style="font-weight: 700; color: #ffffff; font-size: 0.76rem; letter-spacing: 0.04em;" aria-hidden="true">ATLAS</span>
+      <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten" aria-label="Hohen Kontrast umschalten">👁</button>
     </div>
     <div id="atlasStatus" style="font-size: 0.66rem; color: #7fa8ff; margin-top: 1px;">Bereit</div>
     <div id="perfMonitor" style="font-size: 0.64rem; color: #60a0e0; margin-top: 2px; font-family: monospace;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
