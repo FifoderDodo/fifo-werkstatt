@@ -4480,3 +4480,12 @@ Braille-Logik und taktiles Gitter in den SVG-Export integriert, neue Optionen ü
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 481 (18.12.2026 01:16, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll den SVG-Export um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter erweitern (M197). Zuerst prüfe ich, ob die Szene fehlerfrei läuft, dann füge ich UI-Steuerung für die taktilen Export-Optionen hinzu und hakke den Meilenstein ab, wenn die Braille-Logik im Code sichtbar ist.
+
+Data-Attribute für Braille/Tastil-Gitter am SVG-Export-Knopf hinzugefügt, Umschaltknopf für taktilen Export in den Katalog integriert, PLAN.md auf M197 abgeschlossen gesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
