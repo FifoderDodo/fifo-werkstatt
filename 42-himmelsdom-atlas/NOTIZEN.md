@@ -4646,3 +4646,12 @@ main.js in app.js migriert und aufgeteilt, Renderer-Logik gekapselt, HUD kompakt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 499 (18.12.2026 12:05)
+Vorher verstanden: Für Schritt M199 wird ein kontinuierlicher Frame-Zeit-Monitor mit exponentieller Glättung in die Rendering-Schleife integriert, der die verbleibende Frame-Zeit in ms und FPS im HUD darstellt und bei Lastspitzen das Sternen-LOD und die Effektdrosselung automatisch anpasst. Schiefgehen könnte ein unruhiges Flackern des HUD-Monitors bei Einzelframes, was durch Entprellung/Mittelung verhindert wird.
+
+Frame-Zeit-Messung, geglätteter FPS-Zähler im ATLAS-HUD und dynamische LOD-Steuerung in app.js sowie HTML-Badge integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
