@@ -16,7 +16,7 @@
 - [x] Politur: Visuelle Tiefe, CSS-Bereinigung & HUD-Glanz – Doppelte HUD-Klassen eliminiert, Kontraste und Schimmer geschärft, Filterchips und Interaktions-Glow visuell hervorgehoben.
 - [x] M202: Visuelle Tiefe & Nebel-Glow – Subtile Farbabstufungen für Sternenkonstellationen, glänzendes Bloom-Glow und verbessertes HUD-Styling für bessere Lesbarkeit.
 - [x] M203: Interaktives Tour-System & Pfad-Interpolation – Automatische Sternbild-Rundreise mit sanfter 3D-Kamerafahrt und situativen Mythologie-Popups.
-- [ ] M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
+- [x] M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
 
 ## Nächstes Mal
-Die Tour-Automatik und die visuelle Kraft der Sterne sind nun deutlich immersiver. Als nächstes konzentrieren wir uns auf M204 (Barrierefreiheit), um die Navigation auch für Screenreader intuitiv und informativ zu gestalten.
+Die Barrierefreiheit wurde durch ARIA-Live-Regionen und semantische Attribute gestärkt. Im nächsten Meilenstein (M205) planen wir eine Erweiterung der Simulation um dynamische Kometenbahnen und eine verbesserte Zeit-Steuerung.
