@@ -4762,3 +4762,16 @@ Toter Code (gibKamera, gibSteuerZiel, zeichneVignettenLegende, konfiguriereAtmos
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
 ```
+
+## Teil 511 (18.12.2026 18:12)
+Vorher verstanden: Der Schritt entkoppelt die Vignetten-Logik für die Sternen-Legende aus der `kameraSteuerung.js` in eine eigene Struktur, um die Komplexität der Steuerung zu reduzieren und die Wartbarkeit zu erhöhen. Dabei kann es zu Problemen bei der Instanziierung der Legenden-Canvas-Elemente kommen, wenn der Export-Kontext nicht korrekt initialisiert wird.
+
+Die Vignetten-Logik wurde aus `kameraSteuerung.js` extrahiert und in ein neues Modul `vignetten.js` überführt, um den `kameraSteuerung.js` von reinen UI-Zeichenoperationen zu befreien. Zudem wurde der Meilensteinplan um drei neue, messbare Ziele für Version 205 ergänzt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016)').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
