@@ -4606,3 +4606,12 @@ Politur-Meilenstein in PLAN.md eingefügt; Shader-Parameter für feinere Sternpu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 495 (18.12.2026 09:58)
+Vorher verstanden: In diesem Schritt entkoppeln wir die Render-Schleife und die Anwendungs-Initialisierung sauber in die neuen Module renderer.js und app.js. Schiefgehen kann dabei eine unterbrochene Render-Schleife oder ein fehlerhafter Aufruf-Kontext bei der Ausführung der Frame-Updates.
+
+Module `renderer.js` und `app.js` erstellt und die Initialisierungslogik aus `main.js` sowie der HTML-Ebene entkoppelt. `PLAN.md` aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
