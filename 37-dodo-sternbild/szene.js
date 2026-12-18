@@ -128,7 +128,7 @@ const sterne = [];
 
 function platziereSterne(szene) {
     sterne.length = 0;
-    const kernGeo = new THREE.SphereGeometry(0.052, 12, 12);
+    const kernGeo = new THREE.SphereGeometry(0.028, 12, 12);
     const koronaTextur = erzeugeSternTextur(true);
 
     DODO_PUNKTE.forEach((p, index) => {
@@ -143,13 +143,13 @@ function platziereSterne(szene) {
             map: koronaTextur,
             color: STERN_FARBEN[index],
             transparent: true,
-            opacity: 0.9,
+            opacity: 0.85,
             blending: THREE.AdditiveBlending,
             depthWrite: false
         });
         const schein = new THREE.Sprite(scheinMat);
         schein.position.set(...p);
-        schein.scale.setScalar(0.62 * helligkeit);
+        schein.scale.setScalar(0.38 * helligkeit);
         szene.add(schein);
 
         sterne.push({
@@ -165,9 +165,9 @@ export function funkleSterne() {
     const zeit = performance.now() * 0.001;
     sterne.forEach(s => {
         const welle = Math.sin(zeit * 2.2 + s.versatz);
-        s.kern.scale.setScalar(s.basisHelligkeit * (1.0 + 0.1 * welle));
-        s.schein.scale.setScalar(0.62 * s.basisHelligkeit * (1.0 + 0.18 * welle));
-        s.schein.material.opacity = 0.78 + 0.18 * welle;
+        s.kern.scale.setScalar(s.basisHelligkeit * (1.0 + 0.08 * welle));
+        s.schein.scale.setScalar(0.38 * s.basisHelligkeit * (1.0 + 0.15 * welle));
+        s.schein.material.opacity = 0.72 + 0.18 * welle;
     });
     if (hintergrundGruppe) {
         hintergrundGruppe.rotation.y = zeit * 0.006;
@@ -175,21 +175,26 @@ export function funkleSterne() {
 }
 
 function verbindeSterne(szene) {
-    const mat = new THREE.LineBasicMaterial({
-        color: 0x7cb4ff,
+    const mat = new THREE.MeshBasicMaterial({
+        color: 0x84bcff,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.55
     });
 
-    const pfad = [];
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, dann Bauch-Füße
     const verbindungen = [0,1, 1,2, 2,3, 3,4, 4,5, 5,2, 5,6, 5,7];
+    const oben = new THREE.Vector3(0, 1, 0);
 
-    verbindungen.forEach(index => {
-        pfad.push(new THREE.Vector3(...DODO_PUNKTE[index]));
-    });
+    for (let i = 0; i < verbindungen.length; i += 2) {
+        const start = new THREE.Vector3(...DODO_PUNKTE[verbindungen[i]]);
+        const ende = new THREE.Vector3(...DODO_PUNKTE[verbindungen[i + 1]]);
+        const richtung = new THREE.Vector3().subVectors(ende, start);
+        const laenge = richtung.length();
 
-    const geo = new THREE.BufferGeometry().setFromPoints(pfad);
-    const linien = new THREE.LineSegments(geo, mat);
-    szene.add(linien);
+        const geo = new THREE.CylinderGeometry(0.01, 0.01, laenge, 8);
+        const linie = new THREE.Mesh(geo, mat);
+        linie.position.copy(start).addScaledVector(richtung, 0.5);
+        linie.quaternion.setFromUnitVectors(oben, richtung.normalize());
+        szene.add(linie);
+    }
 }
