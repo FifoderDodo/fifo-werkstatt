@@ -58,7 +58,7 @@ export const Renderer = {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const dprFaktor = dpr > 1.5 ? 1.3 : 1.15;
     konfiguriereBloomUniforms({
-      bloomSchwelle: kontrastHoch ? 0.20 : 0.25,
+      bloomSchwelle: kontrastHoch ? 0.88 : 0.72,
       leuchtStaerke: (kontrastHoch ? 2.6 : 2.2) * dprFaktor
     });
     konfiguriereSternLOD({
@@ -186,8 +186,12 @@ export const App = {
     this.verbindeEvents();
     Store.hydriere();
 
-    Renderer.los((dt) => {
-      this.frame(Math.min(0.05, Math.max(0.001, dt)));
+    let _letzteZeit = performance.now();
+    Renderer.los(() => {
+      const jetzt = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
+      _letzteZeit = jetzt;
+      this.frame(dt);
       Renderer.rendere();
     });
   },
