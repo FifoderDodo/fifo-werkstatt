@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gefrorener Glimmer-Galopp](2026-12-18T13-30-16.mid) ([Noten](2026-12-18T13-30-16.json)) | 2026-12-18 | 14 s | 124 bpm | bass, synth_lead, marimba, trommel, glocken |
 | [Gefrorener Glimmer-Galopp](2026-12-18T13-12-17.mid) ([Noten](2026-12-18T13-12-17.json)) | 2026-12-18 | 27 s | 142 bpm | bass, synth_lead, marimba, trommel, glocken |
 | [Morgenfrost im Nebelglanz](2026-12-18T09-08-41.mid) ([Noten](2026-12-18T09-08-41.json)) | 2026-12-18 | 30 s | 130 bpm | floete, marimba, synth_flaeche, bass, trommel |
 | [Orion-Tanz auf Eis](2026-12-17T23-08-57.mid) ([Noten](2026-12-17T23-08-57.json)) | 2026-12-17 | 9 s | 108 bpm | klavier, bass, glocken, trommel, geige |
