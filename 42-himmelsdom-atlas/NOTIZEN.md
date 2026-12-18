@@ -4673,3 +4673,12 @@ Katalog-UI um Kategorie-Filterchips erweitert und neue Meilensteine für Hauptve
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 502 (18.12.2026 13:00)
+Vorher verstanden: Wir entfernen redundante CSS-Klassen in index.html, verfeinern das HUD mit brillanterem kosmischem Glanz und Kontrasten und tragen den geforderten Politur-Schritt vor M202 in PLAN.md ein. Dabei muss darauf geachtet werden, dass die exakten String-Grenzen in den Ändern-Blöcken erhalten bleiben und keine IDs oder Funktionalitäten beeinträchtigt werden.
+
+Doppelte CSS-Klassen für HUD-Glas und Buttons in index.html bereinigt, visuelle Tiefenwirkung und Leuchtkraft des Interfaces optimiert sowie den Meilensteinplan um den Politur-Schritt aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
