@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Punktkäferchen im Morgennebel
+2026-12-18
+
+![Punktkäferchen im Morgennebel](20261218-104226.svg)
+
 ### Morgendämmerung der Gestirne
 2026-12-18
 
