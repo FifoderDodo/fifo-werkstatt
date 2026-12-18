@@ -828,3 +828,7 @@
 ## Version 206 – 19.12.2026
 - Meilenstein: Fix: GLSL-Shader-Fehler (uStroemung) im DeepSpaceNebel behoben, Stern-Funkel-Shader (Kern/Halo) wieder sichtbar gemacht und Katalog-Buttons auf dunkles Glas-Design umgestellt.
 - In `himmel.js` `uStrömung` zu `uStroemung` umbenannt, in `app.js` echtes `dt` berechnet (da `buehne.los()` kein `dt` übergibt, was bisher `NaN` erzeugte und Sterne sowie Nebel unsichtbar machte), in `atmosphaere.js` den Funkel-Shader (`KERN_EXPONENT`, `BLOOM_SCHWELLE`, `HALO_*`) ausbalanciert, in `katalogUI.js` die Listen-Buttons auf `hud-knopf katalog-eintrag` umgestellt und in `PLAN.md` die Meil
+
+## Version 207 – 19.12.2026
+- Meilenstein: Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere, zeichneVignettenLegende), doppelte Sternschnuppen zusammengeführt (nur in himmel.js), Shader-Uniforms geglättet (MIKRO_DAempfung), Framezeit < 16 ms gehalten, sichtbar ruhigeres Funkeln.
+- Politur-Meilenstein in PLAN.md eingefügt; toten Code aus atmosphaere.js, app.js, kameraSteuerung.js entfernt; doppelte Sternschnuppen-Logik in himmel.js belassen, App-Version bereinigt; Shader-Uniforms leicht geglättet für ruhigere Sterne. Den Fehler gleich repariert.
