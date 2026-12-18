@@ -4882,3 +4882,12 @@ PLAN.md um Version 206-Meilensteine erweitert (M212–M216), Dodo-Sternbild-Date
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 523 (19.12.2026 00:20, von Fifos KI)
+Vorher verstanden: Alle Meilensteine bis Version 205 sind erledigt; ich füge Version 206 mit 5 neuen Architektur-Meilensteinen hinzu und beginne M212 (zentrale RenderPipeline-Klasse), während ich toten Code (gibFrameZeitMs, konfiguriereAtmosphaere, gibKamera, gibSteuerZiel, zeichneVignettenLegende, doppelte erzeugeSternschnuppen, ungenutzte Imports/Events) entferne.
+
+PLAN.md um Version 206 (M212–M216) erweitert, RenderPipeline-Klasse als neue Datei angelegt, tote Exporte/Imports in atmosphaere.js, kameraSteuerung.js, app.js, himmel.js bereinigt, stateMachine.js Events gestrafft. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
