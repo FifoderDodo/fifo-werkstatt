@@ -4489,3 +4489,12 @@ Data-Attribute für Braille/Tastil-Gitter am SVG-Export-Knopf hinzugefügt, Umsc
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 482 (18.12.2026 01:39, von Fifos KI)
+Vorher verstanden: Ich muss den taktilen SVG-Export (M197) implementieren: Braille-Beschriftung nach Marburg-Standard und taktile Orientierungsgitter in `erzeugeVektorSternkarteSVG` einbauen, die UI-Knöpfe (`atlasSvgKnopf`, `atlasTactileToggle`) damit verknüpfen, testen und den Meilenstein abhaken.
+
+Erweitere katalogUI.js um Braille-Encoding, taktiles Gitter und Marburg-konforme Strichstärken im SVG-Export; verbinde die Export-UI im Inline-Script der index.html mit den neuen Optionen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
