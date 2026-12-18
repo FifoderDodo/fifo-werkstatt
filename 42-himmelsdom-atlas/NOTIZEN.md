@@ -4691,3 +4691,16 @@ HUD-Typografie auf lesbare Mindestgrößen angehoben, kosmischen Nebel-Glow-Hint
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 504 (18.12.2026 14:28)
+Vorher verstanden: Dieser Schritt entkoppelt die mathematische Pfad-Berechnung (SLERP) in ein neues Modul, um flüssige Kamerafahrten für das Tour-System zu ermöglichen, ohne die Rendering-Logik zu belasten. Dabei muss sichergestellt werden, dass die zeitliche Steuerung der Animation stabil bleibt, um Ruckler bei der Übergabe zwischen Wegpunkten zu vermeiden.
+
+Modul `pfadLogik.js` für sphärische Interpolation erstellt und in `kameraSteuerung.js` integriert; ungenutzte Funktionen in `atmosphaere.js` und `kameraSteuerung.js` zur Code-Hygiene entfernt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereAtmosphaere(opt = {});\njustiereClusterHalo(opt = {});\njustiereSternb'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);\nerzeugeRetikelMesh').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, ').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);\n  zeigeFokusRetike').)
+```
