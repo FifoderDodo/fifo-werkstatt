@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Walzer](2026-12-18T21-44-37.mid) ([Noten](2026-12-18T21-44-37.json)) | 2026-12-18 | 24 s | 118 bpm | klavier, bass, glocken, floete |
 | [Die kichernde Distel](2026-12-18T16-12-41.mid) ([Noten](2026-12-18T16-12-41.json)) | 2026-12-18 | 49 s | 78 bpm | harfe, cello, glocken, synth_flaeche |
 | [Die kichernde Distel](2026-12-18T15-43-25.mid) ([Noten](2026-12-18T15-43-25.json)) | 2026-12-18 | 17 s | 112 bpm | klavier, bass, trommel, floete, geige, harfe |
 | [Die kichernde Distel](2026-12-18T15-36-47.mid) ([Noten](2026-12-18T15-36-47.json)) | 2026-12-18 | 21 s | 92 bpm | klavier, bass, trommel, floete, geige, glocken |
