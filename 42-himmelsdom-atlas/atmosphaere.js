@@ -437,13 +437,8 @@ export function aktiviereSpektralFarben(aktiv = true) {
 
 // M195: Atmosphäre-Parameter zur Laufzeit anpassen
 export function konfiguriereAtmosphaere(opt = {}) {
-  if (opt.extinktionsKoef !== undefined) _funkelUniforms.uExtinktionsKoef.value = opt.extinktionsKoef;
-  if (opt.rayleighBlauVerlust !== undefined) _funkelUniforms.uRayleighBlauVerlust.value = opt.rayleighBlauVerlust;
-  if (opt.rayleighGruenVerlust !== undefined) _funkelUniforms.uRayleighGruenVerlust.value = opt.rayleighGruenVerlust;
-  if (opt.rayleighRotVerlust !== undefined) _funkelUniforms.uRayleighRotVerlust.value = opt.rayleighRotVerlust;
-  if (opt.horizontHoehe !== undefined) _funkelUniforms.uHorizontHoehe.value = opt.horizontHoehe;
-  if (opt.minTransmission !== undefined) _funkelUniforms.uMinTransmission.value = opt.minTransmission;
-  if (opt.zenitTransmission !== undefined) _funkelUniforms.uZenitTransmission.value = opt.zenitTransmission;
+  const keys = ['extinktionsKoef', 'rayleighBlauVerlust', 'rayleighGruenVerlust', 'rayleighRotVerlust', 'horizontHoehe', 'minTransmission', 'zenitTransmission'];
+  keys.forEach(key => { if (opt[key] !== undefined) _funkelUniforms['u' + key.charAt(0).toUpperCase() + key.slice(1)].value = opt[key]; });
   if (opt.aktiv !== undefined) _funkelUniforms.uAtmosphaereAktiv.value = opt.aktiv ? 1.0 : 0.0;
 }
 
