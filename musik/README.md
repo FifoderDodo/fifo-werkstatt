@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Reise zum Himmelsdom](2026-12-18T23-11-12.mid) ([Noten](2026-12-18T23-11-12.json)) | 2026-12-18 | 21 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T22-59-49.mid) ([Noten](2026-12-18T22-59-49.json)) | 2026-12-18 | 37 s | 105 bpm | klavier, bass, glocken |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T22-52-22.mid) ([Noten](2026-12-18T22-52-22.json)) | 2026-12-18 | 27 s | 72 bpm | klavier, bass, floete, glocken |
 | [Sternenstaub-Walzer](2026-12-18T21-44-37.mid) ([Noten](2026-12-18T21-44-37.json)) | 2026-12-18 | 24 s | 118 bpm | klavier, bass, glocken, floete |
