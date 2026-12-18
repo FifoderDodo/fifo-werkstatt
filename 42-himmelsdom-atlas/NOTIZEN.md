@@ -4860,3 +4860,16 @@ Sternen-Rendering in himmel.js repariert (ShaderMaterial mit aGroesse-Support, g
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 521 (18.12.2026 22:44)
+Vorher verstanden: Ich beginne Version 205 mit M207 (dynamische Kometenbahnen via Splines), räume zuvor toten Code auf (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere, zeichneVignettenLegende) und erweitere PLAN.md um messbare Meilensteine für V206.
+
+Tote Exporte aus atmosphaere.js und kameraSteuerung.js entfernt, Spline-basierte Kometenbahnen in himmel.js implementiert, PLAN.md um V206-Meilensteine erweitert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token '==='
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: ''), atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: WebXR/AR-Modus – Immersive Passthrough-Sternkarte, Handtracking-Steueru').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
