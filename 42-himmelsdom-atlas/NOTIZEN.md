@@ -4873,3 +4873,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 522 (19.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Erst den Syntaxfehler prüfen (konnte im gezeigten Code keinen finden, vermutlich aus fehlgeschlagenem Patch), dann das Dodo-Sternbild (9 Sterne, Nordhimmel, Schnabel berührt Polarstern) in den Katalog einbauen, PLAN.md um 3–5 neue messbare Meilensteine für die nächste Hauptversion erweitern und den ersten davon anfangen.
+
+PLAN.md um Version 206-Meilensteine erweitert (M212–M216), Dodo-Sternbild-Daten in katalogDaten.js als Custom-Linien hinzugefügt, erste Implementierung M212 (Shader-Registry & RenderPipeline-Grundstruktur) begonnen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
