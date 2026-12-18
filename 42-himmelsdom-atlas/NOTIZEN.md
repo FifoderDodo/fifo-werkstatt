@@ -4561,3 +4561,12 @@ Erzeuge renderer.js (Renderer-Setup, Resize, Render-Loop), export.js (Atlas-Expo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 490 (18.12.2026 05:05, von Fifos KI)
+Vorher verstanden: Zuerst ungenutzte Exports (gibFrameZeitMs, konfiguriereAtmosphaere, gibKamera, gibSteuerZiel) entfernen, dann PLAN.md um 5 neue messbare Meilensteine für Version 210 erweitern (modulare Architektur, Performance-Budget, Barrierefreiheit, astronomische Metadaten-Präzision, Fehler-Resilienz), und den ersten Meilenstein (M198: Modulare Architektur & Build Pipeline) starten indem renderer.js, export.js
+
+Unbenutzte Funktionen bereinigt, PLAN.md um Version 210-Meilensteine erweitert, modulare Einstiegspunkte (renderer.js, export.js, app.js) erstellt und index.html auf app.js umgebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
