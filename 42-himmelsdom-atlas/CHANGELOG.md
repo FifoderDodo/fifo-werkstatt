@@ -807,3 +807,7 @@
 - Meilenstein: M201: Modulare Sternkatalog-Filterung 2.0 – Dynamische Filter-Chips (Alle, Favoriten, Zodiak, Nord, Süd), Schnellsuche und Echtzeit-Statistikanzeige.
 - Meilenstein: Politur: Visuelle Tiefe, CSS-Bereinigung & HUD-Glanz – Doppelte HUD-Klassen eliminiert, Kontraste und Schimmer geschärft, Filterchips und Interaktions-Glow visuell hervorgehoben.
 - Doppelte CSS-Klassen für HUD-Glas und Buttons in index.html bereinigt, visuelle Tiefenwirkung und Leuchtkraft des Interfaces optimiert sowie den Meilensteinplan um den Politur-Schritt aktualisiert.
+
+## Version 202 – 18.12.2026
+- Meilenstein: M202: Visuelle Tiefe & Nebel-Glow – Subtile Farbabstufungen für Sternenkonstellationen, glänzendes Bloom-Glow und verbessertes HUD-Styling für bessere Lesbarkeit.
+- HUD-Typografie auf lesbare Mindestgrößen angehoben, kosmischen Nebel-Glow-Hintergrundschimmer und subtile Konstellationsfarben integriert, M202 in PLAN.md abgehakt.
