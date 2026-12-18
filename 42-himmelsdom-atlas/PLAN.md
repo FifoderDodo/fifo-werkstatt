@@ -12,7 +12,8 @@
 - [x] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
 
 ## Meilensteine Version 202 (nächste Hauptversion)
-- [/] M201: Modulare Sternkatalog-Filterung 2.0 – Dynamische Filter-Chips (Alle, Favoriten, Zodiak, Nord, Süd), Schnellsuche und Echtzeit-Statistikanzeige.
+- [x] M201: Modulare Sternkatalog-Filterung 2.0 – Dynamische Filter-Chips (Alle, Favoriten, Zodiak, Nord, Süd), Schnellsuche und Echtzeit-Statistikanzeige.
+- [x] Politur: Visuelle Tiefe, CSS-Bereinigung & HUD-Glanz – Doppelte HUD-Klassen eliminiert, Kontraste und Schimmer geschärft, Filterchips und Interaktions-Glow visuell hervorgehoben.
 - [ ] M202: Visuelle Tiefe & Nebel-Glow – Subtile Farbabstufungen für Sternenkonstellationen, glänzendes Bloom-Glow und verbessertes HUD-Styling für bessere Lesbarkeit.
 - [ ] M203: Interaktives Tour-System & Pfad-Interpolation – Automatische Sternbild-Rundreise mit sanfter 3D-Kamerafahrt und situativen Mythologie-Popups.
 - [ ] M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
