@@ -4,6 +4,7 @@
 - [x] M195: Atmosphärische Extinktion & Rayleigh-Streuung – Physikalisch korrektes Dimmen und rötliche Färbung der Sterne am Horizont.
 - [x] M196: Prozeduraler Deep-Space-Flow – Dynamische Gasnebel-Strukturen, die organisch auf Benutzerpräsenz und Kamera-Turbulenzen reagieren.
 - [x] M197: Taktiler Sternenkarten-Export 2.0 – Erweiterung des SVG-Exports um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter.
+- [x] Politur: Visuelle Feinschliff – Sternpunkte feiner/weniger klumpig (Kern/Halo-Balance, Punktgrößen), HUD-Menü kompakter & lesbarer (Schrift ≥ 0.75rem, Padding reduziert), toter Code entfernen (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere), GPU-Instacing für Sternenfeld geprüft (siehe gpu-instancing-notizen.md: Points bleiben optimal, InstancedMesh lohnt für Linien/Partikel).
 
 ## Meilensteine Version 201
 - [ ] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
