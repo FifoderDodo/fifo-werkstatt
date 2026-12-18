@@ -163,3 +163,13 @@ Dodo-Sternbild zur sternbilder-Liste in stern.js hinzugefügt – 9 Punkte in Fo
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne ist insgesamt sehr gut und fein. Die Linien der Sternbilder wirken jedoch technisch und etwas zu prominent im Vergleich zu den natürlichen Lichtpunkten. Es gibt keine Verdeckungen durch Menüs, kein Abschneiden und keine unschönen Überlappungen. Die Ästhetik ist minimalisti Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const linieMaterial = new THREE.LineBasicMaterial({ color: 0x446699 });').)
 ```
+
+## Teil 19 (18.12.2026 02:02, von Fifos KI)
+Vorher verstanden: Die Sternbild-Linien wirken zu technisch und prominent (Note 7 statt 9). Ich mache sie feiner, transparenter und poetischer – geringere Opazität, weichere Farbe, zartere Linienbreite.
+
+Sternbild-Linien in erzeugeSternbilder() auf Opazität 0.04 reduziert, Farbe auf zartes 0x88aaff gewechselt, LineBasicMaterial beibehalten für Performanz. (Versuch verworfen)
+
+```
+Das Bild ist überstrahlt (Eine Darstellung eines Sternenhimmels oder Partikelsystems, das als unsauberer, verwaschener Effekt gerendert wird.). Lichtstärken, Exposure, Emissive, Bloom und die Größe heller Körper deutlich senken, bis Formen und Farben zu sehen sind. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Die Partikel sind keine feinen, präzisen Lichtpunkte, sondern wirken wie verwaschene, unscharfe Lichtklumpen. Die Darstellung leidet massiv unter Überstrahlung (Bloom-Effekt), wodurch Details verloren gehen und alles ineinander verschwimmt. Es fehlt an Tiefe und Brillanz; die 'Sterne' wirken eher wi Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sterneMaterial = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size:'), stern.js (ALT-Text nicht genau einmal gefunden: 'const linienMaterial = new THREE.LineBasicMaterial({\n    color: 0x4444ff,\n    tr').)
+```
