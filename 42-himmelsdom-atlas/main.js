@@ -17,16 +17,7 @@ himmelRotation.name = "HimmelRotation";
 szene.add(himmelRotation);
 
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, aktualisiereHimmelHighlight, erzeugeSternenstaub, erzeugeSternschnuppen, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel } from "./himmel.js";
-import {
-  aktiviereSternFunkeln,
-  verfeinereClusterLeuchten,
-  konfiguriereBloomUniforms,
-  konfiguriereSternLOD,
-  konfiguriereTemporalStabilitaet,
-  aktiviereSpektralFarben,
-  justiereClusterHalo,
-  aktualisiereAtmosphaere
-} from "./atmosphaere.js";
+import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport } from "./katalogUI.js";
@@ -448,7 +439,7 @@ hinweisBoxZuruecksetzen();
 
 los((dt) => {
   const jetzt = performance.now() / 1000;
-  const dtSafe = Math.min(0.05, Math.max(0.001, dt || (jetzt - _letzteFrameZeit)));
+  const dtSafe = Math.min(0.05, Math.max(0.001, dt));
   _letzteFrameZeit = jetzt;
 
   // Kamera-Geschwindigkeit für Turbulenz berechnen
