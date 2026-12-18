@@ -32,14 +32,61 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     spektral[i] = spIdx;
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
-    groessen[i] = 1.3 + Math.pow(Math.random(), 3.2) * 3.8;
+    // Größere Basis, sanftere Verteilung – mehr markante Sternpunkte
+    groessen[i] = 2.0 + Math.pow(Math.random(), 2.8) * 5.5;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
-  const sterne = new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.94 }));
+
+  // ShaderMaterial nutzt aGroesse für individuelle Punktgrößen + weicher Halo
+  const sterne = new THREE.Points(geo, new THREE.ShaderMaterial({
+    uniforms: {
+      uGlobalSize: { value: 1.0 },
+      uOpazitaet: { value: 0.92 }
+    },
+    vertexShader: `
+      attribute vec3 color;
+      attribute float aSpektral;
+      attribute float aGroesse;
+      varying vec3 vFarbe;
+      varying float vSpektral;
+      varying float vGroesse;
+      void main() {
+        vFarbe = color;
+        vSpektral = aSpektral;
+        vGroesse = aGroesse;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        // Perspektivische Skalierung mit Mindestgröße
+        gl_PointSize = clamp(aGroesse * uGlobalSize * (300.0 / max(10.0, -mv.z)), 2.0, 18.0);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpazitaet;
+      varying vec3 vFarbe;
+      varying float vSpektral;
+      varying float vGroesse;
+      void main() {
+        vec2 p = gl_PointCoord - 0.5;
+        float d = length(p) * 2.0;
+        if (d > 1.0) discard;
+        // Kern + sanfter Halo für leuchtende Sternwirkung
+        float kern = exp(-d * d * 4.0);
+        float halo = exp(-d * d * 1.2) * 0.35;
+        float alpha = (kern + halo) * uOpazitaet;
+        // Spektrale Farbnuance im Halo
+        vec3 farbe = mix(vFarbe, vec3(1.0, 0.95, 0.85), halo * 0.5);
+        gl_FragColor = vec4(farbe, alpha);
+      }
+    `,
+    transparent: true,
+    vertexColors: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
   sterne.name = "Sternenfeld";
   _sternMesh = sterne;
   szene.add(sterne);
