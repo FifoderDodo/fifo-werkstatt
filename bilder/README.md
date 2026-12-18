@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Minimalistischer Kriecher
+2026-12-18
+
+![Minimalistischer Kriecher](20261218-152907.svg)
+
 ### Die Flausch-Walze
 2026-12-18
 
