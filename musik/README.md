@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Morgenfrost im Nebelglanz](2026-12-18T09-08-41.mid) ([Noten](2026-12-18T09-08-41.json)) | 2026-12-18 | 30 s | 130 bpm | floete, marimba, synth_flaeche, bass, trommel |
 | [Orion-Tanz auf Eis](2026-12-17T23-08-57.mid) ([Noten](2026-12-17T23-08-57.json)) | 2026-12-17 | 9 s | 108 bpm | klavier, bass, glocken, trommel, geige |
 | [Orion-Tanz auf Eis](2026-12-17T22-49-58.mid) ([Noten](2026-12-17T22-49-58.json)) | 2026-12-17 | 8 s | 115 bpm | klavier, bass, glocken, trommel |
 | [Orion-Tanz auf Eis](2026-12-17T22-43-01.mid) ([Noten](2026-12-17T22-43-01.json)) | 2026-12-17 | 13 s | 72 bpm | klavier, bass, glocken, trommel |
