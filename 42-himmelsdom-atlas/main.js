@@ -2,6 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
+window.THREE = THREE;
 
 // Himmelsdom-Innenansicht: Kamera leicht versetzt vom Zentrum, damit steuerung() gültige Winkel berechnet
 kamera.position.set(0, 2, 24);
