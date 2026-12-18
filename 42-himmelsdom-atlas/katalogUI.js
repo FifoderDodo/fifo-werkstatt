@@ -29,19 +29,32 @@ export function setzeNotiz(name, text) {
   } catch (_) {}
 }
 
-export function initialisiereKatalog(sternbilder, containerEl) {
+export function aktualisiereStatus(text, istPuls = false) {
+  const st = document.getElementById("atlasStatus");
+  if (!st) return;
+  st.textContent = text;
+  if (istPuls) {
+    st.classList.add("status-puls");
+    setTimeout(() => st.classList.remove("status-puls"), 3000);
+  }
+}
+
+export function initialisiereKatalog(sternbilder, containerEl, onWaehle = null) {
   if (!containerEl || !Array.isArray(sternbilder)) return;
   
   const suche = document.createElement("input");
   suche.type = "search";
   suche.className = "katalog-suche";
   suche.placeholder = "Suchen (Enter)...";
+  suche.setAttribute("aria-label", "Sternbilder suchen");
   containerEl.appendChild(suche);
 
   let aktiverKategorieFilter = "alle";
 
   const filterBar = document.createElement("div");
   filterBar.className = "filter-bar";
+  filterBar.setAttribute("role", "group");
+  filterBar.setAttribute("aria-label", "Filterkategorien");
   
   const kategorien = [
     { id: "alle", label: "Alle" },
@@ -53,13 +66,20 @@ export function initialisiereKatalog(sternbilder, containerEl) {
 
   kategorien.forEach((kat) => {
     const chip = document.createElement("button");
-    chip.className = `filter-chip ${kat.id === aktiverKategorieFilter ? "aktiv" : ""}`;
+    const istAktiv = kat.id === aktiverKategorieFilter;
+    chip.className = `filter-chip ${istAktiv ? "aktiv" : ""}`;
     chip.textContent = kat.label;
+    chip.setAttribute("aria-pressed", istAktiv ? "true" : "false");
     chip.onclick = () => {
       aktiverKategorieFilter = kat.id;
-      filterBar.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("aktiv"));
+      filterBar.querySelectorAll(".filter-chip").forEach(c => {
+        c.classList.remove("aktiv");
+        c.setAttribute("aria-pressed", "false");
+      });
       chip.classList.add("aktiv");
+      chip.setAttribute("aria-pressed", "true");
       zeichneListe(suche.value);
+      aktualisiereStatus(`Filter: ${kat.label}`);
     };
     filterBar.appendChild(chip);
   });
@@ -104,10 +124,11 @@ export function initialisiereKatalog(sternbilder, containerEl) {
       btn.className = "nav-knopf"; btn.style.flex = "1"; btn.style.fontSize = "0.62rem";
       const istFav = _lesezeichen.has(sb.name);
       btn.innerHTML = `<span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${istFav ? '★ ' : ''}${sb.name}</span> <small style="opacity:0.4">${besuchtSet.has(sb.name) ? '✦' : ''}</small>`;
+      btn.setAttribute("aria-label", `${sb.name} anzeigen`);
       btn.onclick = () => {
-        Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
-        const st = document.getElementById("atlasStatus");
-        if (st) { st.textContent = sb.name; st.classList.add("status-puls"); setTimeout(() => st.classList.remove("status-puls"), 3000); }
+        if (onWaehle) onWaehle(sb);
+        else Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
+        aktualisiereStatus(sb.name, true);
       };
       
       const fav = document.createElement("button");
