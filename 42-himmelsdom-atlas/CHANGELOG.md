@@ -794,3 +794,7 @@
 ## Version 198 – 18.12.2026
 - Meilenstein: M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
 - main.js in app.js migriert und aufgeteilt, Renderer-Logik gekapselt, HUD kompakter und transparenter gestaltet und Stern-Brillanz hervorgehoben.
+
+## Version 199 – 18.12.2026
+- Meilenstein: M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
+- Frame-Zeit-Messung, geglätteter FPS-Zähler im ATLAS-HUD und dynamische LOD-Steuerung in app.js sowie HTML-Badge integriert. Den Fehler gleich repariert.
