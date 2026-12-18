@@ -9,7 +9,6 @@ export const SHADER_KONSTANTEN = {
     LOD_NAH: 12.0,
     LOD_FERN: 280.0,
     LOD_MIN_OPAZITAET: 0.52,
-    SPEKTRAL_MODULATION: 1.0,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
@@ -430,7 +429,6 @@ export function konfiguriereSternLOD(opt = {}) {
 
 export function aktiviereSpektralFarben(aktiv = true) {
   if (_funkelUniforms.uSpektralAktiv) _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
-  if (_funkelUniforms.uSpektralModulation) _funkelUniforms.uSpektralModulation.value = 1.0;
 }
 
 // M195: Atmosphäre-Parameter zur Laufzeit anpassen
