@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Himmelsnacht 1: Gläserner Regenschauer über dem Dom
 2026-12-18
 
-![Himmelsnacht 1: Gläserner Regenschauer über dem Dom](20261218-200401.svg)
+![Himmelsnacht 1: Gläserner Regenschauer über dem Dom](20261218-200947.svg)
 
 ### Geburt des Polarsterns über Schrottstadt
 2026-12-18
