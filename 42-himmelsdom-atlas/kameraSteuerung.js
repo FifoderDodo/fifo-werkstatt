@@ -1,4 +1,7 @@
 // kameraSteuerung.js – Modulares Kamera- & Interaktions-Subsystem
+export const _startMitte = { x: 0, y: 0 };
+export const _zielPanOffset = { x: 0, y: 0 };
+export const _aktuellePanOffset = { x: 0, y: 0 };
 import { easeInOutCubic, starteLinienWachstum } from "./katalogDaten.js";
 import { highlightSternbilderIn3D } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
@@ -25,11 +28,8 @@ const RETIKEL_EINBLEND_DAUER = 0.55;
 // Gesten-State
 const _aktivePunkte = new Map();
 let _startAbstand = 0;
-let _startMitte = { x: 0, y: 0 };
 let _zielZoomFaktor = 1.0;
 let _aktuelleZoomFaktor = 1.0;
-let _zielPanOffset = { x: 0, y: 0 };
-let _aktuellePanOffset = { x: 0, y: 0 };
 
 // Inertia & Single-Finger-Drag
 const _velocity = new THREE.Vector2();
