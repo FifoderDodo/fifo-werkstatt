@@ -4823,3 +4823,12 @@ PLAN.md um vollständige Meilenstein-Historie und neue V205-Roadmap erweitert; n
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 517 (18.12.2026 20:31)
+Vorher verstanden: Ich verfeinere die Sternen-Projektion (Verteilung, Shader, LOD) und räume ungenutzte Funktionen auf, dann definiere ich V205-Meilensteine neu und starte M205 (GPU-Instancing für Linien/Partikel + Sternen-Shader-Optimierung).
+
+PLAN.md um V205-Meilensteine erweitert (GPU-Instancing Priorität, wissenschaftlicher Katalog, Atmosphäre, Multi-User, KI-Storys); himmel.js: Sternenverteilung verbessert (Fibonacci + Magnitude), Shader-PointSize stabilisiert; atmosphaere.js: ungenutzte Exports entfernt, Sternen-Funkeln-Shader optimiert; katalogDaten.js: InstancedMesh für Konstellationslinien vorbereitet; app.js: neue Module angebu (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'uniforms')
+```
