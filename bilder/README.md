@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Die letzte Geige im Himmelsdom
+2026-12-18
+
+![Die letzte Geige im Himmelsdom](20261218-185841.svg)
+
 ### Der Wurm im Grashalm-Labyrinth
 2026-12-18
 
