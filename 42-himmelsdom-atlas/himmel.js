@@ -161,7 +161,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uFarbe: { value: new THREE.Color(cfg.farbe) },
         uZeit: { value: 0 },
         uTurbulenz: { value: 0.1 },
-        uStrömung: { value: new THREE.Vector3(0.02, 0.01, 0.015) },
+        uStroemung: { value: new THREE.Vector3(0.02, 0.01, 0.015) },
         uDichte: { value: cfg.dichte },
         uBenutzerEinfluss: { value: 0.0 },
         uKameraGeschw: { value: 0.0 },
@@ -170,7 +170,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
       vertexShader: `
         uniform float uZeit;
         uniform float uTurbulenz;
-        uniform vec3 uStrömung;
+        uniform vec3 uStroemung;
         uniform float uDichte;
         uniform float uBenutzerEinfluss;
         uniform float uKameraGeschw;
@@ -197,7 +197,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         }
         void main(){
           vec3 p = position;
-          float t = uZeit * uStrömung.y + aPhase;
+          float t = uZeit * uStroemung.y + aPhase;
           // Base flow - combined trig calls where possible
           float t1 = t + p.z * 0.05;
           float t2 = t * 0.7 + p.x * 0.03;
@@ -206,7 +206,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           p.x += sin(t1) * (1.5 + uTurbulenz * 4.0) * aAmp;
           p.y += cos(t2) * (1.0 + uTurbulenz * 3.0) * aAmp;
           p.z += sin(t3) * (1.2 + uTurbulenz * 3.5) * aAmp;
-          p += uStrömung * uZeit * 0.5;
+          p += uStroemung * uZeit * 0.5;
           // Curl-noise organic flow (layered by depth)
           vec2 flowPos = p.xz * 0.02 + uZeit * 0.03;
           vec2 curl = curlNoise(flowPos + aSeed, uZeit * 0.1) * (0.8 + uTiefe * 0.4) * aAmp * (1.0 + uTurbulenz * 2.0);
@@ -273,9 +273,9 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
     u.uBenutzerEinfluss.value += diff * (0.03 + Math.abs(diff) * 0.07);
     // Flow field evolves slowly with time - cache time value
     const t = u.uZeit.value;
-    u.uStrömung.value.x += (Math.sin(t * 0.25) * 0.006 - u.uStrömung.value.x) * 0.015;
-    u.uStrömung.value.z += (Math.cos(t * 0.18) * 0.006 - u.uStrömung.value.z) * 0.015;
-    u.uStrömung.value.y += (Math.sin(t * 0.12) * 0.002 - u.uStrömung.value.y) * 0.01;
+    u.uStroemung.value.x += (Math.sin(t * 0.25) * 0.006 - u.uStroemung.value.x) * 0.015;
+    u.uStroemung.value.z += (Math.cos(t * 0.18) * 0.006 - u.uStroemung.value.z) * 0.015;
+    u.uStroemung.value.y += (Math.sin(t * 0.12) * 0.002 - u.uStroemung.value.y) * 0.01;
   });
 }
 
