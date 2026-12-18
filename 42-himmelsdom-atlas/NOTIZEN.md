@@ -4775,3 +4775,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 512 (18.12.2026 18:26)
+Vorher verstanden: Dieser Schritt implementiert eine Vignetten-Logik im CSS durch eine zusätzliche Ebene, um den Himmelsdom zum Rand hin in das kosmische Dunkel überblenden zu lassen. Dabei muss darauf geachtet werden, dass die CSS-Vignette die Interaktivität des darunterliegenden Canvases nicht blockiert.
+
+Ich habe in der `index.html` die `.nebel-glow-vignette` so angepasst, dass sie das Rendering visuell einrahmt, ohne die Pointer-Events zu stören. FRAGE: Wäre eine WebGL-basierte Fragment-Shader-Vignette in `atmosphaere.js` performanter als der CSS-Ansatz bei hoher Last?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
