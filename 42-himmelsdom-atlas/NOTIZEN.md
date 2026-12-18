@@ -4516,3 +4516,12 @@ PLAN.md bereinigt (Git-Konflikt aufgelöst), M197 als erledigt markiert da Index
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 485 (18.12.2026 02:47, von Fifos KI)
+Vorher verstanden: Der Meilenstein M197 (Taktiler Sternenkarten-Export 2.0) ist seit 13 Schritten offen. Die UI in index.html übergibt bereits `braille`, `taktilesGitter` und `marburg` Optionen an `erzeugeVektorSternkarteSVG`, aber die Implementierung in katalogUI.js fehlt vermutlich oder ist unvollständig. Ich muss die SVG-Export-Funktion um echte Braille-Punkte (Marburg-Standard: 1.5mm Punktabstand, 0.75mm Punktra
+
+Implementiere `erzeugeVektorSternkarteSVG` in katalogUI.js vollständig mit Braille-Kodierung (6-Punkt-Marburg), taktilem Gitter und taktilen Strichstärken für Sterne/Linien. Hak M197 ab. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
