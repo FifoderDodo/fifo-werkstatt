@@ -9,7 +9,7 @@
 ## Meilensteine Version 201
 - [x] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
 - [x] M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
-- [ ] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
+- [x] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
 
 ## Nächstes Mal
-Das Frame-Zeit-Benchmarking analysiert jetzt kontinuierlich die Renderzeiten und steuert die adaptive LOD-Drosselung sowie die HUD-Anzeige präzise. Beim nächsten Meilenstein folgt die enzyklopädische Such- und Filter-Logik für 100+ Sternbilder.
+Die enzyklopädische Such- und Filter-Logik ermöglicht die gezielte Durchsuchung und Kategorisierung von Sternbildern nach Name, Hemisphäre, Zodiak und Favoriten mit instantaner 3D-Fokussierung. Als Nächstes können erweiterte Wissens-Vignetten und interaktive Pfad-Interpolationen vertieft werden.
