@@ -4793,3 +4793,12 @@ Die Sternbild-Verbindungen nutzen nun `THREE.CylinderGeometry` statt `LineBasicM
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 514 (18.12.2026 19:05)
+Vorher verstanden: Dieser Schritt optimiert die visuelle Kohärenz durch die Beseitigung des störenden unteren schwarzen Bereichs durch eine dynamische Vignettenanpassung und die Einführung von InstancedMesh für Sternbild-Linien, um die Performance bei 100+ Konstellationen sicherzustellen. Dabei könnte durch die Umstellung von einfachen Linien auf Instancing die Objekt-Hierarchie korrupt werden, weshalb die Verknüpfu
+
+Implementierung von `InstancedMesh` für Sternbild-Linien in `katalogDaten.js` und Korrektur der visuellen Tiefe durch eine verfeinerte Vignetten-Logik in `index.html`. FRAGE: Ist für eine flüssigere Animation der Sternen-Übergänge die Verwendung eines `BufferGeometry` mit `drawRange` performanter als der ständige Austausch von `instancedMatrix`? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
