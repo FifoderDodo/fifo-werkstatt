@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild Dodo am nächtlichen Teich
+2026-12-18
+
+![Sternbild Dodo am nächtlichen Teich](20261218-183226.svg)
+
 ### Euphorisches Glühen
 2026-12-18
 
