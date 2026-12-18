@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Morgen am Himmelsdom
+2026-12-18
+
+![Frostiger Morgen am Himmelsdom](20261218-082610.svg)
+
 ### Serie Himmelsdom: Funkeln der Erinnerung V
 2026-12-17
 
