@@ -140,8 +140,17 @@ function _escapeXml(str = "") {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// M197: Taktiler Sternenkarten-Export 2.0 (SVG mit Messskalen & mythologischer Umrisszeichnung)
-export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibSternPositionen(), groesse = 1200) {
+// M197: Taktiler Sternenkarten-Export 2.0 – Braille (Marburg), taktiles Gitter, taktile Strichstärken
+export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibSternPositionen(), optionen = {}) {
+  const {
+    braille = false,
+    taktilesGitter = false,
+    marburg = true,
+    umriss = true,
+    breite = 1200,
+    hoehe = 1200
+  } = optionen;
+  const groesse = Math.max(breite, hoehe);
   if (!sternbild || !sternPositionen) return "";
   const cx = groesse / 2, cy = groesse / 2, radius = groesse * 0.41;
   const paare = sternbild.indices || [];
