@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kellerspinne im geometrischen Nebel
+2026-12-18
+
+![Kellerspinne im geometrischen Nebel](20261218-210831.svg)
+
 ### Himmelsnacht 1: Gläserner Regenschauer über dem Dom
 2026-12-18
 
