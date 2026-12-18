@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geburt des Polarsterns über Schrottstadt
+2026-12-18
+
+![Geburt des Polarsterns über Schrottstadt](20261218-194306.svg)
+
 ### Die letzte Geige im Himmelsdom
 2026-12-18
 
