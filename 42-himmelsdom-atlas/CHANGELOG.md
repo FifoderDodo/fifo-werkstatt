@@ -811,3 +811,7 @@
 ## Version 202 – 18.12.2026
 - Meilenstein: M202: Visuelle Tiefe & Nebel-Glow – Subtile Farbabstufungen für Sternenkonstellationen, glänzendes Bloom-Glow und verbessertes HUD-Styling für bessere Lesbarkeit.
 - HUD-Typografie auf lesbare Mindestgrößen angehoben, kosmischen Nebel-Glow-Hintergrundschimmer und subtile Konstellationsfarben integriert, M202 in PLAN.md abgehakt.
+
+## Version 203 – 18.12.2026
+- Meilenstein: M203: Interaktives Tour-System & Pfad-Interpolation – Automatische Sternbild-Rundreise mit sanfter 3D-Kamerafahrt und situativen Mythologie-Popups.
+- Stern-Konstanten in atmosphaere.js für bessere Sichtbarkeit angepasst (größer, hellerer Bloom). Tour-Logik in kameraSteuerung.js um Mythologie-Popups über die hinweisBox erweitert.
