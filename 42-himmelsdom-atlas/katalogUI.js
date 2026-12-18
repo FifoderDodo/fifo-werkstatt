@@ -140,7 +140,7 @@ function _escapeXml(str = "") {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// M184: Taktiler Sternenkarten-Export im Vektor-Stil (SVG mit Messskalen & mythologischer Umrisszeichnung)
+// M197: Taktiler Sternenkarten-Export 2.0 (SVG mit Messskalen & mythologischer Umrisszeichnung)
 export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibSternPositionen(), groesse = 1200) {
   if (!sternbild || !sternPositionen) return "";
   const cx = groesse / 2, cy = groesse / 2, radius = groesse * 0.41;
