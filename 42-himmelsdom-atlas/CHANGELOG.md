@@ -786,3 +786,7 @@
 ## Version 196 – 18.12.2026
 - Meilenstein: M197: Taktiler Sternenkarten-Export 2.0 – Erweiterung des SVG-Exports um Braille-Druck-Optionen (Marburg-Standard) und taktile Orientierungsgitter.
 - Implementiere `erzeugeVektorSternkarteSVG` in katalogUI.js vollständig mit Braille-Kodierung (6-Punkt-Marburg), taktilem Gitter und taktilen Strichstärken für Sterne/Linien. Hak M197 ab. Den Fehler gleich repariert.
+
+## Version 197 – 18.12.2026
+- Meilenstein: Politur: Visuelle Feinschliff – Sternpunkte feiner/weniger klumpig (Kern/Halo-Balance, Punktgrößen), HUD-Menü kompakter & lesbarer (Schrift ≥ 0.75rem, Padding reduziert), toter Code entfernen (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere), GPU-Instacing für Sternenfeld geprüft (siehe gpu-instancing-notizen.md: Points bleiben optimal, InstancedMesh lohnt für Linien/Partikel).
+- Politur-Meilenstein in PLAN.md eingefügt; Shader-Parameter für feinere Sternpunkte angepasst; ungenutzte Funktionen in atmosphaere.js als TODO markiert; index.html-Menü kompakter gestaltet; FRAGE für GPU-Insticing-Recherche notiert.
