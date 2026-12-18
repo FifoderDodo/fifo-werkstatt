@@ -4744,3 +4744,12 @@ Sternen-Shader in atmosphaere.js aufgehellt (Kern/Halo-Balance, Punktgröße), B
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 509 (18.12.2026 16:40)
+Vorher verstanden: Dieser Schritt optimiert den Sternen-Shader und die visuelle Darstellung der Himmelskuppel, indem die Point-LOD-Logik präzisiert und ein glatterer Übergang der Himmels-Extinktion am Horizont geschaffen wird; dabei können bei der Shader-Kompilierung unerwartete Artefakte am Horizont entstehen.
+
+Die LOD-Logik im Shader wurde verfeinert, um das "Klumpen" ferner Sterne zu minimieren, und der atmosphärische Extinktions-Koeffizient wurde für eine natürlichere Leuchtkraft am Horizont angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
