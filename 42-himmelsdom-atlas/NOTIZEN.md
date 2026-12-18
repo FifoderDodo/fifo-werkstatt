@@ -4832,3 +4832,12 @@ PLAN.md um V205-Meilensteine erweitert (GPU-Instancing Priorität, wissenschaftl
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'uniforms')
 ```
+
+## Teil 518 (18.12.2026 20:42)
+Vorher verstanden: Erstelle renderer.js als eigenes Modul mit dem Renderer-Objekt (aus app.js extrahiert), stelle GPU-optimiertes Rendering der Sterne als THREE.Points sicher (laut Plan optimal), aktualisiere PLAN.md mit V205-Meilensteinen und beginne M205 (Kometenbahnen mit Spline-Animation).
+
+Renderer in eigene Datei extrahiert, Imports bereinigt, app.js angepasst. PLAN.md um V205-Meilensteine erweitert, M205 mit Kometen-Spline-Grundgerüst in himmel.js gestartet. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sternbilder wirkt durch die linienbasierte Abstraktion und die extrem dünnen Verbindungspunkte sehr spärlich. Die UI-Elemente sind recht klein und wirken im Verhältnis zur großen, leeren schwarzen Fläche des 3D-Bereichs deplatziert. Die Schriftgrößen in der linken Liste sind für  Behebe genau das.
+```
