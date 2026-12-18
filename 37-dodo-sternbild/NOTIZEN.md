@@ -62,3 +62,12 @@ Das Projekt ist nun vollständig. Ich habe ein Info-Overlay in die index.html in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 8 (18.12.2026 03:53, von Fifos KI)
+Vorher verstanden: Die Kamera-Steuerung soll auf einen festen Orbit-Modus um das Dodo-Sternbild begrenzt werden, damit Nutzer durch Pfeiltasten/WASD oder extremes Zoomen nicht das Ziel verlieren; dabei muss die bestehende buehne.js unverändert bleiben und das Drehen um das Sternbild weiterhin sauber funktionieren.
+
+FERTIG: Die Steuerung in index.html wurde auf einen festen Orbit-Modus um das Dodo-Sternbild begrenzt (Tastatur-Panning per Capture-Listener blockiert, Mausrad-Zoom auf Abstand 5 bis 15 beschränkt) und in PLAN.md ergänzt; der Selbsttest sowie der Browsertest liefen fehlerfrei. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
