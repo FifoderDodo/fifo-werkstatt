@@ -15,7 +15,25 @@ import { erzeugeWeltraum, funkleSterne } from "./szene.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
 kamera.position.set(0, 0.5, 9.5);
-steuerung(kamera, renderer);
+const ziel = new THREE.Vector3(0, 0.5, 0);
+
+// Fester Orbit-Modus: kein Verschieben des Ziels per Tastatur, Zoom im sicheren Bereich halten
+window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (k === "w" || k === "a" || k === "s" || k === "d" || k.startsWith("arrow")) {
+        e.stopImmediatePropagation();
+    }
+}, { capture: true });
+
+renderer.domElement.addEventListener("wheel", (e) => {
+    const abstand = kamera.position.distanceTo(ziel);
+    if ((e.deltaY > 0 && abstand >= 15) || (e.deltaY < 0 && abstand <= 5)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+}, { capture: true, passive: false });
+
+steuerung(kamera, renderer, ziel);
 
 erzeugeWeltraum(szene);
 
