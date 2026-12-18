@@ -7,9 +7,9 @@
 - [x] Politur: Visuelle Feinschliff – Sternpunkte feiner/weniger klumpig (Kern/Halo-Balance, Punktgrößen), HUD-Menü kompakter & lesbarer (Schrift ≥ 0.75rem, Padding reduziert), toter Code entfernen (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere), GPU-Instacing für Sternenfeld geprüft (siehe gpu-instancing-notizen.md: Points bleiben optimal, InstancedMesh lohnt für Linien/Partikel).
 
 ## Meilensteine Version 201
-- [ ] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
+- [x] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
 - [ ] M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
 - [ ] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
 
 ## Nächstes Mal
-Migration der zentralen Render-Loop aus der index.html in ein dediziertes Modul zur Behebung der Architektur-Schwächen.
+Die saubere Trennung von Renderer und App in app.js lief reibungslos und reduzierte Dateigröße und UI-Last drastisch. Beim nächsten Meilenstein integrieren wir ein diskretes Frame-Zeit-Monitoring mit automatischer LOD-Drosselung bei Lastspitzen.
