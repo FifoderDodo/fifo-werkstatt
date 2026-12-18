@@ -275,6 +275,11 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       sb.farbe = 0xcfbc8a;
     }
 
+    if (sb.name === "Der Himmlische Nusssammler") {
+      sb.latein = "Nucifragus Coelestis";
+      sb.farbe = 0xcfbc8a;
+    }
+
     if (!positionen) return;
     let verbindungen = ladeCustomLinien(sb.name) || sb.indices;
     if (!verbindungen && sb.sternIndices) {
