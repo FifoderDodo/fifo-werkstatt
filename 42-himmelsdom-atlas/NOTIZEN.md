@@ -4471,3 +4471,12 @@ Neue Datei `tiefenraumFlow.js` mit Shader-basierten Nebel-Strukturen erstellt, d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 480 (18.12.2026 01:11, von Fifos KI)
+Vorher verstanden: Dieser Schritt erweitert den SVG-Export (erzeugeVektorSternkarteSVG in katalogUI.js) um taktile Braille-Punkte nach Marburg-Standard (6-Punkt-Zellen, 2,5 mm Abstand) und taktile Orientierungsgitter (Koordinatengitter, Maßstabsbalken, Nordpfeil) für blindenfreundlichen Druck; dabei darf die bestehende Export-Funktion nicht brechen und die neuen Optionen müssen über die Export-UI wählbar sein.
+
+Braille-Logik und taktiles Gitter in den SVG-Export integriert, neue Optionen über data-Attribute am Export-Knopf steuerbar, Marburg-konforme Punktgrößen und -abstände implementiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
