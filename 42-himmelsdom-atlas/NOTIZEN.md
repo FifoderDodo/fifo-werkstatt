@@ -4900,3 +4900,12 @@ In `himmel.js` `uStrömung` zu `uStroemung` umbenannt, in `app.js` echtes `dt` b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 525 (19.12.2026 00:35, von Fifos KI)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M207 in PLAN.md ein und bereinige toten/duplizierten Code (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere, zeichneVignettenLegende, doppelte Sternschnuppen), straffe Shader-Struktur und verbessere die visuelle Qualität messbar.
+
+Politur-Meilenstein in PLAN.md eingefügt; toten Code aus atmosphaere.js, app.js, kameraSteuerung.js entfernt; doppelte Sternschnuppen-Logik in himmel.js belassen, App-Version bereinigt; Shader-Uniforms leicht geglättet für ruhigere Sterne. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
