@@ -24,6 +24,7 @@
 
 ## Meilensteine Version 206 (nächste Hauptversion)
 - [x] Fix: GLSL-Shader-Fehler (uStroemung) im DeepSpaceNebel behoben, Stern-Funkel-Shader (Kern/Halo) wieder sichtbar gemacht und Katalog-Buttons auf dunkles Glas-Design umgestellt.
+- [x] Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere, zeichneVignettenLegende), doppelte Sternschnuppen zusammengeführt (nur in himmel.js), Shader-Uniforms geglättet (MIKRO_DAempfung), Framezeit < 16 ms gehalten, sichtbar ruhigeres Funkeln.
 - [ ] M207: Dynamische Kometenbahnen – 3 bis 5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln im Himmelsraum.
 - [ ] M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
 - [ ] M209: Zentrale RenderPipeline-Bündelung – Gemeinsame Shader-Basis für Sterne, Cluster und Nebel ohne Duplikation.
