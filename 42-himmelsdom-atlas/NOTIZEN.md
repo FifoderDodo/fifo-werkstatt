@@ -4588,3 +4588,12 @@ Implementierung von Cylinder-basierten Linien zur Verbesserung der 3D-Wahrnehmun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 493 (18.12.2026 08:40)
+Vorher verstanden: Dieser Schritt optimiert die Shader-Struktur durch die Entsorgung toter Parameter und verfeinert die Linien-Rendering-Logik in katalogDaten.js, um die Framezeit stabil unter 16ms zu halten. Dabei kann es zu zirkulären Abhängigkeiten kommen, wenn die Modul-Logik nicht sauber getrennt bleibt, daher achte ich strikt auf die Datenfluss-Richtung.
+
+Ich habe die Shader-Konstanten in atmosphaere.js bereinigt und redundante Berechnungen in katalogDaten.js entfernt, um die Pipeline zu straffen. FRAGE: Wäre eine Umstellung auf GPU-Instancing für die Sternbildlinien performanter als das aktuelle Geometry-Batching bei mehr als 500 Sternbildern?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
