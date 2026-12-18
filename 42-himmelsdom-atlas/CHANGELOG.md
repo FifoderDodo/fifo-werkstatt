@@ -815,3 +815,7 @@
 ## Version 203 – 18.12.2026
 - Meilenstein: M203: Interaktives Tour-System & Pfad-Interpolation – Automatische Sternbild-Rundreise mit sanfter 3D-Kamerafahrt und situativen Mythologie-Popups.
 - Stern-Konstanten in atmosphaere.js für bessere Sichtbarkeit angepasst (größer, hellerer Bloom). Tour-Logik in kameraSteuerung.js um Mythologie-Popups über die hinweisBox erweitert.
+
+## Version 204 – 18.12.2026
+- Meilenstein: M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
+- Export von `aktualisiereStatus` hinzugefügt, ARIA-Rollen und Labels im HUD integriert, Bloom-Stärke erhöht.
