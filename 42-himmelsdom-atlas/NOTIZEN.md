@@ -4891,3 +4891,12 @@ PLAN.md um Version 206 (M212–M216) erweitert, RenderPipeline-Klasse als neue D
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 524 (19.12.2026 00:30, von Fifos KI)
+Vorher verstanden: Ich behebe zuerst die sichtbaren Fehler in der 3D-Szene und UI (GLSL-Syntaxfehler `uStrömung`, `NaN`-Delta-Time aus `buehne.los()`, zu stark gedimmter Funkel-Shader und ungestylte weiße Katalog-Buttons) und aktualisiere `PLAN.md` mit den neuen Meilensteinen für Version 206. Dabei kann schiefgehen, dass eine zu hohe Stern-Opazität oder falsche Uniform-Namen die Szene überstrahlen oder das Kompilier
+
+In `himmel.js` `uStrömung` zu `uStroemung` umbenannt, in `app.js` echtes `dt` berechnet (da `buehne.los()` kein `dt` übergibt, was bisher `NaN` erzeugte und Sterne sowie Nebel unsichtbar machte), in `atmosphaere.js` den Funkel-Shader (`KERN_EXPONENT`, `BLOOM_SCHWELLE`, `HALO_*`) ausbalanciert, in `katalogUI.js` die Listen-Buttons auf `hud-knopf katalog-eintrag` umgestellt und in `PLAN.md` die Meil
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
