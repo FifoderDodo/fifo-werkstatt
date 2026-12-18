@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Atlas-Kugel im Wolkenatelier
+2026-12-18
+
+![Atlas-Kugel im Wolkenatelier](20261218-233224.svg)
+
 ### Kellerspinne im geometrischen Nebel
 2026-12-18
 
