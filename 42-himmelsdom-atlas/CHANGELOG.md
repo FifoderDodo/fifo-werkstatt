@@ -819,3 +819,8 @@
 ## Version 204 – 18.12.2026
 - Meilenstein: M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
 - Export von `aktualisiereStatus` hinzugefügt, ARIA-Rollen und Labels im HUD integriert, Bloom-Stärke erhöht.
+
+## Version 205 – 18.12.2026
+- Meilenstein: M205: README.md initialisieren – Projektüberblick, Architektur, Quickstart, Meilensteine, Debug-Hooks, Lizenz.
+- Meilenstein: M206: Sternen-Darstellung reparieren – ShaderMaterial mit aGroesse-Support, größere Basisgrößen, Kern/Halo-Balance für markante Punkte.
+- Sternen-Rendering in himmel.js repariert (ShaderMaterial mit aGroesse-Support, größere Basisgrößen, sanfterer Halo), README.md neu angelegt mit Projektüberblick, Architektur, Meilensteinen und Entwickler-Hinweisen.
