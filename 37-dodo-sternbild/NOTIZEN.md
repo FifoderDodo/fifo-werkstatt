@@ -71,3 +71,12 @@ FERTIG: Die Steuerung in index.html wurde auf einen festen Orbit-Modus um das Do
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 9 (18.12.2026 16:32)
+Vorher verstanden: Ich baue die vier "Wiesenhüpfer"-Punkte als spezielle Sterne in die Dodo-Konstellation ein, um die Figur zu vervollständigen, wobei die Koordinaten und deren Integration in `DODO_PUNKTE` präzise sein müssen.
+
+Die `DODO_PUNKTE` Konstante in `szene.js` wurde um vier neue Koordinaten für die Wiesenhüpfer erweitert und die entsprechenden Stellwerte in `STERN_HELLIGKEIT` und `STERN_FARBEN` hinzugefügt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein sehr dunkler Hintergrund, der fast vollständig schwarz ist, mit einem kleinen Infokasten unten links, der den Text 'DODO (RAPHUS)' und eine kurze Beschreibu). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist extrem leer; von der eigentlichen Szene (dem Dodo-Sternbild) ist absolut nichts zu sehen. Der Bildschirm ist fast vollständig dunkel, was das Informationsbedürfnis einer 3D-Szene nicht erfüllt. Der Infokasten ist lesbar, aber das Fehlen des eigentlichen Inhalts (der Sterne) ist ein mass Behebe genau das.
+```
