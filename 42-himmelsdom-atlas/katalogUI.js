@@ -31,17 +31,55 @@ export function setzeNotiz(name, text) {
 
 export function initialisiereKatalog(sternbilder, containerEl) {
   if (!containerEl || !Array.isArray(sternbilder)) return;
+  
   const suche = document.createElement("input");
-  suche.type = "search"; suche.placeholder = "Suchen (Enter)...";
-  suche.style.cssText = "width:100%;margin-top:5px;padding:3px 7px;border-radius:5px;border:1px solid rgba(130,185,245,0.2);background:rgba(6,14,32,0.6);color:#fff;font-size:0.7rem;";
+  suche.type = "search";
+  suche.className = "katalog-suche";
+  suche.placeholder = "Suchen (Enter)...";
   containerEl.appendChild(suche);
 
+  let aktiverKategorieFilter = "alle";
+
+  const filterBar = document.createElement("div");
+  filterBar.className = "filter-bar";
+  
+  const kategorien = [
+    { id: "alle", label: "Alle" },
+    { id: "fav", label: "★ Fav" },
+    { id: "zodiak", label: "Zodiak" },
+    { id: "nord", label: "Nord" },
+    { id: "sued", label: "Süd" }
+  ];
+
+  kategorien.forEach((kat) => {
+    const chip = document.createElement("button");
+    chip.className = `filter-chip ${kat.id === aktiverKategorieFilter ? "aktiv" : ""}`;
+    chip.textContent = kat.label;
+    chip.onclick = () => {
+      aktiverKategorieFilter = kat.id;
+      filterBar.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("aktiv"));
+      chip.classList.add("aktiv");
+      zeichneListe(suche.value);
+    };
+    filterBar.appendChild(chip);
+  });
+  containerEl.appendChild(filterBar);
+
   const liste = document.createElement("div");
-  liste.style.cssText = "display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:64px;overflow-y:auto;";
+  liste.className = "katalog-liste";
   containerEl.appendChild(liste);
 
+  const zodiakNamen = new Set(["Widder", "Stier", "Zwillinge", "Krebs", "Löwe", "Jungfrau", "Waage", "Skorpion", "Schütze", "Steinbock", "Wassermann", "Fische"]);
   const besuchtSet = Store.get("besucht") || new Set();
-  const filterMatch = (sb, q) => !q || sb.name.toLowerCase().includes(q) || (sb.latein || "").toLowerCase().includes(q);
+
+  const filterMatch = (sb, q, kat) => {
+    if (q && !sb.name.toLowerCase().includes(q) && !(sb.latein || "").toLowerCase().includes(q)) return false;
+    if (kat === "fav") return _lesezeichen.has(sb.name);
+    if (kat === "zodiak") return sb.zodiak || sb.kategorie === "zodiak" || zodiakNamen.has(sb.name);
+    if (kat === "nord") return sb.hemisphaere === "nord" || (sb.sektor !== undefined && sb.sektor < 6) || (sb.deklinationsGrad !== undefined && sb.deklinationsGrad >= 0);
+    if (kat === "sued") return sb.hemisphaere === "sued" || (sb.sektor !== undefined && sb.sektor >= 6) || (sb.deklinationsGrad !== undefined && sb.deklinationsGrad < 0);
+    return true;
+  };
 
   function zeichneListe(filter = "") {
     const q = filter.trim().toLowerCase();
@@ -54,8 +92,10 @@ export function initialisiereKatalog(sternbilder, containerEl) {
       return a.name.localeCompare(b.name);
     });
 
+    let anzTreffer = 0;
     sortiert.forEach((sb) => {
-      if (!filterMatch(sb, q)) return;
+      if (!filterMatch(sb, q, aktiverKategorieFilter)) return;
+      anzTreffer++;
       const row = document.createElement("div");
       row.style.display = "flex"; row.style.gap = "2px";
       row.style.marginBottom = "1px";
@@ -86,6 +126,9 @@ export function initialisiereKatalog(sternbilder, containerEl) {
     
     liste.innerHTML = "";
     liste.appendChild(fragment);
+
+    const stEl = document.getElementById("katalogStatus");
+    if (stEl) stEl.textContent = `${anzTreffer} Sternbilder gelistet`;
   }
 
   suche.onkeydown = (e) => {
