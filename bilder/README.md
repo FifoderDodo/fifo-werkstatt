@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Morgendämmerung der Gestirne
+2026-12-18
+
+![Morgendämmerung der Gestirne](20261218-092445.svg)
+
 ### Frostiger Morgen am Himmelsdom
 2026-12-18
 
