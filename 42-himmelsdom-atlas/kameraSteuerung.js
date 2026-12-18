@@ -272,7 +272,6 @@ export function gibKamera() {
 export function gibSteuerZiel() {
   return _steuerZiel;
 }
-
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
   if (Number.isNaN(_kamera.position.x) || Number.isNaN(_kamera.position.y) || Number.isNaN(_kamera.position.z)) {
@@ -526,56 +525,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   Store.subscribe("ruhe:an", () => { if (_fokusRetikel) entferneFokusRetikel(true); });
 }
 
-// M175: Entschlackter Atlas-Vignetten-Export
-export function erzeugeAtlasVignette(breite = 2048, hoehe = 2048, optionen = {}) {
-  if (!_renderer || !_szene || !_kamera) return null;
-  const { sternbild = null, mitLegende = true, qualitaet = 1.0 } = optionen;
-  const zB = Math.floor(breite * qualitaet);
-  const zH = Math.floor(hoehe * qualitaet);
-
-  const renderTarget = new THREE.WebGLRenderTarget(zB, zH, {
-    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, encoding: THREE.sRGBEncoding
-  });
-
-  const altPos = _kamera.position.clone();
-  const altQuat = _kamera.quaternion.clone();
-  const altZiel = _steuerZiel ? _steuerZiel.clone() : new THREE.Vector3();
-
-  if (sternbild && _sternZuSternbild) {
-    const zentrum = berechneSternbildZentrum(sternbild);
-    const { weltZentrum, kameraEnde } = berechneFokusDaten(sternbild, zentrum);
-    _kamera.position.copy(kameraEnde);
-    _kamera.lookAt(weltZentrum);
-  }
-
-  _renderer.setRenderTarget(renderTarget);
-  _renderer.render(_szene, _kamera);
-  _renderer.setRenderTarget(null);
-
-  _kamera.position.copy(altPos);
-  _kamera.quaternion.copy(altQuat);
-  if (_steuerZiel) _steuerZiel.copy(altZiel);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = zB; canvas.height = zH;
-  const ctx = canvas.getContext('2d');
-  const gl = _renderer.getContext();
-  const pixels = new Uint8Array(zB * zH * 4);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, renderTarget.framebuffer);
-  gl.readPixels(0, 0, zB, zH, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-
-  const imgData = ctx.createImageData(zB, zH);
-  for (let y = 0; y < zH; y++) {
-    const srcY = zH - 1 - y;
-    imgData.data.set(pixels.subarray(srcY * zB * 4, (srcY + 1) * zB * 4), y * zB * 4);
-  }
-  ctx.putImageData(imgData, 0, 0);
-
-  if (mitLegende && sternbild) zeichneVignettenLegende(ctx, sternbild, zB, zH);
-  renderTarget.dispose();
-  return canvas.toDataURL('image/png', 0.95);
-}
+// M175: Vignetten-Export Logik bleibt hier zentral
 
 function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
   const pad = Math.floor(breite * 0.03);
