@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kosmische Dodo-Reflektion
+2026-12-18
+
+![Kosmische Dodo-Reflektion](20261218-122055.svg)
+
 ### Schneckenruhe im Morgendunst
 2026-12-18
 
