@@ -1,6 +1,6 @@
 // katalogUI.js – Katalog-Liste, Notiz-Persistenz, Hover-Tooltip & Atlas-Export
 import { Store, Events } from "./stateMachine.js";
-import { erzeugeAtlasVignette, exportiereAtlasSerie } from "./kameraSteuerung.js";
+import { exportiereAtlasSerie } from "./kameraSteuerung.js";
 import { gibSternPositionen } from "./himmel.js";
 
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
