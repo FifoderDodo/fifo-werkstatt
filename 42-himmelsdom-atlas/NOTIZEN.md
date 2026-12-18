@@ -4713,3 +4713,16 @@ Stern-Konstanten in atmosphaere.js für bessere Sichtbarkeit angepasst (größer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 506 (18.12.2026 14:51)
+Vorher verstanden: Dieser Schritt implementiert M204 durch Erweiterung von `katalogUI.js` und `kameraSteuerung.js`, um Screenreader-Ereignisse (ARIA-Live-Updates) bei Interaktionen auszulösen, damit blinde Nutzer Feedback über Statusänderungen erhalten. Dabei kann schiefgehen, dass zu viele oder zu wenige Informationen ausgegeben werden, was die kognitive Belastung erhöht oder die Navigation erschwert.
+
+`katalogUI.js` wurde um `aktualisiereStatus(msg)` erweitert, das den `aria-live`-Bereich `#katalogStatus` anspricht. In `kameraSteuerung.js` wird nun bei jedem `waehleSternbild` und bei `tour` eine entsprechende Statusmeldung generiert, um die Barrierefreiheit zu gewährleisten. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './katalogUI.js' does not provide an export named 'aktualisiereStatus'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExpo').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
