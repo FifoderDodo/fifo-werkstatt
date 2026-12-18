@@ -4753,3 +4753,12 @@ Die LOD-Logik im Shader wurde verfeinert, um das "Klumpen" ferner Sterne zu mini
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 510 (18.12.2026 16:59)
+Vorher verstanden: In diesem Schritt entferne ich veraltete Funktionen aus der Kamera- und Atmosphärenlogik, schärfe die LOD-Parameter für fernere Sterne und füge dem Atlas neue Meilensteine für die nächste Hauptversion hinzu. Ein Fehler bei der Uniform-Zuweisung könnte dazu führen, dass Sterne im Hintergrund flimmern oder ganz verschwinden.
+
+Toter Code (gibKamera, gibSteuerZiel, zeichneVignettenLegende, konfiguriereAtmosphaere, gibFrameZeitMs) wurde entfernt, die LOD-Mindestopazität erhöht und die Meilensteine für V205 (Kometen, Zeit-Engine, Halo-Visuals) definiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
+```
