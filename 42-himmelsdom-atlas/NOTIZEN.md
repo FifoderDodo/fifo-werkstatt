@@ -4664,3 +4664,12 @@ Vorher verstanden: In diesem Schritt wird die enzyklopädische Such- und Filter-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 501 (18.12.2026 12:34)
+Vorher verstanden: In diesem Schritt wird das modulare Sternkatalog-Filtersystem um interaktive Kategorie-Chips (Alle, Favoriten, Zodiak, Nord, Süd) sowie barrierefreie Status-Updates erweitert. Bei Fehlen von Kategoriematchern oder falschen Filterkriterien könnten Einträge unbeabsichtigt ausgeblendet werden, weshalb robuste Fallbacks für Sektor- und Hemisphärenzuordnungen integriert werden.
+
+Katalog-UI um Kategorie-Filterchips erweitert und neue Meilensteine für Hauptversion 202 in PLAN.md definiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
