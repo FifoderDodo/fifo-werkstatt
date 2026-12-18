@@ -4552,3 +4552,12 @@ Tote Exports aus atmosphaere.js und kameraSteuerung.js gelöscht, PLAN.md auf Ve
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 489 (18.12.2026 04:47, von Fifos KI)
+Vorher verstanden: Die Codebasis hat ungenutzte Exports (bereits bereinigt laut letztem Commit) und eine monolithische main.js (522 Zeilen), die laut Lehrer-Feedback in dedizierte Module (renderer.js, export.js, app.js) aufgeteilt werden soll. Index.html ist bereits sauber (43 Zeilen), aber der Einstieg läuft noch über main.js statt einer modularen Architektur. Ziel: Neue Module anlegen, PLAN.md mit messbaren Meilen
+
+Erzeuge renderer.js (Renderer-Setup, Resize, Render-Loop), export.js (Atlas-Export aus kameraSteuerung.js extrahiert), app.js (zentraler Koordinator), aktualisiere PLAN.md mit 5 neuen messbaren Meilensteinen, stelle index.html auf app.js um. Bestehende Module bleiben unangetastet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
