@@ -4655,3 +4655,12 @@ Frame-Zeit-Messung, geglätteter FPS-Zähler im ATLAS-HUD und dynamische LOD-Ste
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 500 (18.12.2026 12:13)
+Vorher verstanden: In diesem Schritt wird die enzyklopädische Such- und Filter-Logik für Sternbilder (M200) implementiert. Das UI wird um ein Suchfeld, Filter-Chips (Alle, Zodiak, Nord, Süd, Favoriten) und Favoriten-Markierungen erweitert, um das schnelle Finden von Sternbildern im 3D-Himmelsdom zu ermöglichen.
+
+`katalogUI.js` wurde um eine vollständige Such- und Filter-Logik erweitert, inklusive Kategorisierung (Zodiak/Nord/Süd/Fav), Favoriten-Funktion und dynamischer Trefferanzeige. `index.html` und `PLAN.md` wurden entsprechend aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
