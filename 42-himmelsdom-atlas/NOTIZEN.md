@@ -4579,3 +4579,12 @@ PLAN.md um Version 210-Meilensteine erweitert; katalogUI.js um präzise astronom
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 492 (18.12.2026 08:16)
+Vorher verstanden: In diesem Schritt optimiere ich die Shader für das Sternenleuchten und die visuelle Tiefe durch den Übergang von flachen Linien zu 3D-Zylinder-Strukturen, um die Wahrnehmung des 3D-Raums zu verbessern. Ein potenzielles Risiko ist die Performance-Einbuße durch die höhere Komplexität der 3D-Geometrie, die ich durch Batching und LOD-Strategien aus `katalogDaten.js` abfedere.
+
+Implementierung von Cylinder-basierten Linien zur Verbesserung der 3D-Wahrnehmung und Shader-Feinschliff in atmosphaere.js. Aktualisierung der Meilensteine in PLAN.md zur Vorbereitung der Architektur-Refaktorisierung. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
