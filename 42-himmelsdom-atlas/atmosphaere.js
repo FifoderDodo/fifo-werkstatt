@@ -2,8 +2,7 @@
 // Refactored: Uniform-Bündelung, Magic Numbers → Konstanten, Fragment-Shader optimiert, toter Import entfernt
 // M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
 
-// Shader-Konstanten für Performance & Wartbarkeit
-const SHADER_KONSTANTEN = {
+export const SHADER_KONSTANTEN = {
   // Shader-Konstanten für Performance & Wartbarkeit
   FUNKEL: {
     KERN_EXPONENT: 180.0,
