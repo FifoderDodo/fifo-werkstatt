@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Wurm im Grashalm-Labyrinth
+2026-12-18
+
+![Der Wurm im Grashalm-Labyrinth](20261218-185018.svg)
+
 ### Sternbild Dodo am nächtlichen Teich
 2026-12-18
 
