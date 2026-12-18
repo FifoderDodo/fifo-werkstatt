@@ -4841,3 +4841,13 @@ Renderer in eigene Datei extrahiert, Imports bereinigt, app.js angepasst. PLAN.m
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sternbilder wirkt durch die linienbasierte Abstraktion und die extrem dünnen Verbindungspunkte sehr spärlich. Die UI-Elemente sind recht klein und wirken im Verhältnis zur großen, leeren schwarzen Fläche des 3D-Bereichs deplatziert. Die Schriftgrößen in der linken Liste sind für  Behebe genau das.
 ```
+
+## Teil 519 (18.12.2026 20:51)
+Vorher verstanden: Ich dokumentiere die neue Shader-Struktur im README.md, aktualisiere PLAN.md mit neuen Meilensteinen für V206 und beginne mit M205 (Dynamische Kometenbahnen). Dabei muss ich die bestehenden Shader-Module (atmosphaere.js, himmel.js) analysieren und verständlich beschreiben.
+
+README.md neu erstellt mit Shader-Dokumentation, PLAN.md um V206-Meilensteine erweitert, M205 (Kometenbahnen) als erste Aufgabe angefangen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt sehr dünn und unterrepräsentiert für einen Himmelsatlas; sie sind kaum als markante Punkte wahrnehmbar. Das Interface ist funktional, jedoch sehr reduziert. Es gibt keine direkten Darstellungsfehler, aber die ästhetische Balance zwischen dem extrem dunklen Hintergrun Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternenfeld(szene, anzahl = 5000) {\n  const geom = new THREE.Buf').)
+```
