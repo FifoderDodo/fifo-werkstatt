@@ -328,8 +328,19 @@ function schreiteTourVor() {
   if (!_tourAktiv) return;
   const sb = _tourSternbilder[_tourIdx % _tourSternbilder.length];
   waehleSternbild(sb, true);
+  
+  // Mythologie-Popup einblenden
+  const hinweis = document.getElementById("hinweisBox");
+  if (hinweis) {
+    hinweis.textContent = `Reise: ${sb.name} — ${sb.mythos || 'Ein kosmisches Wunder am Nachthimmel.'}`;
+    hinweis.style.opacity = "1";
+    setTimeout(() => { 
+      if (_tourAktiv) hinweis.style.opacity = "0.7"; 
+    }, 7000);
+  }
+
   _tourIdx++;
-  _tourTimer = setTimeout(schreiteTourVor, 9500);
+  _tourTimer = setTimeout(schreiteTourVor, 11000); // Längere Verweildauer für Texte
 }
 
 export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZiel, sternPositionen, linienGruppe, linienProSternbild, sternMesh, sternZuSternbild, sternbilder }) {
@@ -352,8 +363,10 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
     _steuerZiel.set(0, 0, 0);
   }
 
-  // Tour-Katalog
-  _tourSternbilder = (sternbilder || []).filter(sb => ["Orion", "Grosse Baerin", "Kassiopeia", "Schwan", "Zwillinge", "Der Himmlische Nusssammler"].includes(sb.name));
+  // Tour-Katalog (gefiltert auf Highlights für die Rundreise)
+  _tourSternbilder = (sternbilder || []).filter(sb => 
+    ["Orion", "Grosse Baerin", "Kassiopeia", "Schwan", "Zwillinge", "Stier", "Andromeda", "Adler"].includes(sb.name)
+  );
 
   // Tour Button
   _reiseBtn = document.createElement("button");
