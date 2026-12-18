@@ -437,7 +437,10 @@ export function aktiviereSpektralFarben(aktiv = true) {
 // M195: Atmosphäre-Parameter zur Laufzeit anpassen
 export function konfiguriereAtmosphaere(opt = {}) {
   const keys = ['extinktionsKoef', 'rayleighBlauVerlust', 'rayleighGruenVerlust', 'rayleighRotVerlust', 'horizontHoehe', 'minTransmission', 'zenitTransmission'];
-  keys.forEach(key => { if (opt[key] !== undefined) _funkelUniforms['u' + key.charAt(0).toUpperCase() + key.slice(1)].value = opt[key]; });
+  keys.forEach(key => { 
+    const uName = 'u' + key.charAt(0).toUpperCase() + key.slice(1);
+    if (opt[key] !== undefined && _funkelUniforms[uName]) _funkelUniforms[uName].value = opt[key]; 
+  });
   if (opt.aktiv !== undefined) _funkelUniforms.uAtmosphaereAktiv.value = opt.aktiv ? 1.0 : 0.0;
 }
 
