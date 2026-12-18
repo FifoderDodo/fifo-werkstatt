@@ -227,10 +227,12 @@
       </div>
       <div id="atlasStatus" style="font-size: 0.68rem; color: #88aaff; font-weight: 400; letter-spacing: 0.1em; margin-top: 4px; text-transform: uppercase;">Status: Bereit</div>
       <div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;">
-        <button id="atlasExportKnopf" class="hud-knopf" title="Exportieren"><span style="font-size: 0.7rem;">📜</span></button>
+        <button id="atlasExportKnopf" class="hud-knopf" title="Exportieren (PNG)"><span style="font-size: 0.7rem;">📜</span></button>
         <button id="atlasSvgKnopf" class="hud-knopf" title="Vektor (SVG)" data-braille="false" data-tactile-grid="false" data-marburg="true"><span style="font-size: 0.7rem;">📐</span></button>
-        <button id="atlasBatchKnopf" class="hud-knopf" title="Serie"><span style="font-size: 0.7rem;">📚</span></button>
+        <button id="atlasBatchKnopf" class="hud-knopf" title="Serie (alle Sternbilder)"><span style="font-size: 0.7rem;">📚</span></button>
         <button id="atlasTactileToggle" class="hud-knopf" title="Taktiler Export: Braille & Gitter (Marburg-Standard)" style="font-size: 0.65rem; padding: 2px 6px;" aria-pressed="false">⠃ Taktil</button>
+        <button id="atlasBrailleToggle" class="hud-knopf" title="Braille-Beschriftung ein/aus" style="font-size: 0.65rem; padding: 2px 6px;" aria-pressed="false">⠁ Braille</button>
+        <button id="atlasGridToggle" class="hud-knopf" title="Taktiles Orientierungsgitter ein/aus" style="font-size: 0.65rem; padding: 2px 6px;" aria-pressed="false">⬚ Gitter</button>
       </div>
       <div id="atlasExportFortschritt" style="margin-top: 8px; display: none; flex-direction: column; gap: 4px;">
         <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: #88b8e0;">
@@ -246,5 +248,142 @@
     <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen • <span class="hinweis-taste">0</span> Reset • <span class="hinweis-taste">P</span> Pfad • <span class="hinweis-taste">K</span> Kontrast • <span class="hinweis-taste">H</span> Ruhe</div>
   <script type="module" src="./main.js"></script>
   <script type="module" src="./tiefenraumFlow.js"></script>
+  <script type="module">
+    // UI-Handler für taktilen SVG-Export (M197)
+    import { erzeugeVektorSternkarteSVG, initialisiereAtlasExport } from './katalogUI.js';
+    import { gibSternPositionen } from './himmel.js';
+    import { Store } from './stateMachine.js';
+
+    const svgKnopf = document.getElementById('atlasSvgKnopf');
+    const tactileToggle = document.getElementById('atlasTactileToggle');
+    const brailleToggle = document.getElementById('atlasBrailleToggle');
+    const gridToggle = document.getElementById('atlasGridToggle');
+    const batchKnopf = document.getElementById('atlasBatchKnopf');
+    const exportKnopf = document.getElementById('atlasExportKnopf');
+    const fortschrittBox = document.getElementById('atlasExportFortschritt');
+    const exportAktuell = document.getElementById('exportAktuell');
+    const exportProzent = document.getElementById('exportProzent');
+    const exportBalken = document.getElementById('exportBalken');
+    const statusEl = document.getElementById('atlasStatus');
+    const katalogStatus = document.getElementById('katalogStatus');
+
+    let tactileEnabled = false;
+    let brailleEnabled = false;
+    let gridEnabled = false;
+
+    function updateButtonStates() {
+      tactileToggle.setAttribute('aria-pressed', tactileEnabled);
+      brailleToggle.setAttribute('aria-pressed', brailleEnabled);
+      gridToggle.setAttribute('aria-pressed', gridEnabled);
+      svgKnopf.dataset.braille = brailleEnabled;
+      svgKnopf.dataset.tactileGrid = gridEnabled;
+      tactileToggle.classList.toggle('aktiv', tactileEnabled);
+      brailleToggle.classList.toggle('aktiv', brailleEnabled);
+      gridToggle.classList.toggle('aktiv', gridEnabled);
+    }
+
+    function speak(msg) {
+      katalogStatus.textContent = msg;
+    }
+
+    tactileToggle.addEventListener('click', () => {
+      tactileEnabled = !tactileEnabled;
+      brailleEnabled = tactileEnabled; // Braille impliziert taktil
+      gridEnabled = tactileEnabled;    // Gitter impliziert taktil
+      updateButtonStates();
+      speak(tactileEnabled ? 'Taktiler Export aktiviert' : 'Taktiler Export deaktiviert');
+    });
+
+    brailleToggle.addEventListener('click', () => {
+      brailleEnabled = !brailleEnabled;
+      if (brailleEnabled) tactileEnabled = true;
+      updateButtonStates();
+      speak(brailleEnabled ? 'Braille-Beschriftung an' : 'Braille-Beschriftung aus');
+    });
+
+    gridToggle.addEventListener('click', () => {
+      gridEnabled = !gridEnabled;
+      if (gridEnabled) tactileEnabled = true;
+      updateButtonStates();
+      speak(gridEnabled ? 'Orientierungsgitter an' : 'Orientierungsgitter aus');
+    });
+
+    async function exportCurrentSVG() {
+      const fokus = Store.get('fokus.sternbild');
+      if (!fokus) { speak('Kein Sternbild gewählt'); return; }
+
+      const svgString = erzeugeVektorSternkarteSVG(fokus, gibSternPositionen(), {
+        braille: brailleEnabled,
+        taktilesGitter: gridEnabled,
+        marburg: true,
+        umriss: true,
+        breite: 1050,
+        hoehe: 700
+      });
+
+      const blob = new Blob([svgString], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${fokus.name.replace(/\s+/g, '_')}_tactile.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+      speak(`SVG exportiert: ${fokus.name}`);
+    }
+
+    svgKnopf.addEventListener('click', exportCurrentSVG);
+
+    batchKnopf.addEventListener('click', async () => {
+      const { STERNBILDER } = await import('./katalogDaten.js');
+      const alle = Object.values(STERNBILDER).filter(sb => sb.indices && sb.indices.length);
+      fortschrittBox.style.display = 'flex';
+      statusEl.textContent = 'Status: Exportiere Serie…';
+
+      for (let i = 0; i < alle.length; i++) {
+        const sb = alle[i];
+        exportAktuell.textContent = sb.name;
+        exportProzent.textContent = `${Math.round((i + 1) / alle.length * 100)}%`;
+        exportBalken.style.width = `${(i + 1) / alle.length * 100}%`;
+
+        const svgString = erzeugeVektorSternkarteSVG(sb, gibSternPositionen(), {
+          braille: brailleEnabled,
+          taktilesGitter: gridEnabled,
+          marburg: true,
+          umriss: true,
+          breite: 1050,
+          hoehe: 700
+        });
+
+        const blob = new Blob([svgString], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${sb.name.replace(/\s+/g, '_')}_tactile.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        await new Promise(r => setTimeout(r, 50)); // Browser Atemzug
+      }
+
+      fortschrittBox.style.display = 'none';
+      statusEl.textContent = `Status: ${alle.length} SVG exportiert`;
+      speak(`${alle.length} taktile SVG-Karten exportiert`);
+    });
+
+    // PNG-Export (Canvas-Render)
+    exportKnopf.addEventListener('click', () => {
+      const canvas = document.querySelector('canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'himmelsdom-atlas.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      speak('PNG exportiert');
+    });
+
+    // Initialisierung
+    initialisiereAtlasExport({});
+    updateButtonStates();
+  </script>
 </body>
 </html>
