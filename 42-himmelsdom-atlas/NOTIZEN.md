@@ -4735,3 +4735,12 @@ Export von `aktualisiereStatus` hinzugefügt, ARIA-Rollen und Labels im HUD inte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 508 (18.12.2026 15:51)
+Vorher verstanden: Sterne sind auf dem Screenshot kaum sichtbar (zu dunkel/kontrastarm) und das HUD ist zu klein – erst Sichtbarkeit & Lesbarkeit reparieren, dann Version 205 mit 3–5 neuen messbaren Meilensteinen anlegen und M205 (Kometenbahnen + Zeitsteuerung) beginnen.
+
+Sternen-Shader in atmosphaere.js aufgehellt (Kern/Halo-Balance, Punktgröße), Bloom-Stärke erhöht, HUD-Schrift & Padding in index.html vergrößert, tote Exporte (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere) aus himmel.js/atmosphaere.js/kameraSteuerung.js entfernt, PLAN.md um Version 205 mit 5 Meilensteinen erweitert, M205-Skeleton in neue Module kometen.js & zeitSteuerung.js ge Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
