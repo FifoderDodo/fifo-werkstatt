@@ -802,3 +802,8 @@
 ## Version 200 – 18.12.2026
 - Meilenstein: M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
 - `katalogUI.js` wurde um eine vollständige Such- und Filter-Logik erweitert, inklusive Kategorisierung (Zodiak/Nord/Süd/Fav), Favoriten-Funktion und dynamischer Trefferanzeige. `index.html` und `PLAN.md` wurden entsprechend aktualisiert.
+
+## Version 201 – 18.12.2026
+- Meilenstein: M201: Modulare Sternkatalog-Filterung 2.0 – Dynamische Filter-Chips (Alle, Favoriten, Zodiak, Nord, Süd), Schnellsuche und Echtzeit-Statistikanzeige.
+- Meilenstein: Politur: Visuelle Tiefe, CSS-Bereinigung & HUD-Glanz – Doppelte HUD-Klassen eliminiert, Kontraste und Schimmer geschärft, Filterchips und Interaktions-Glow visuell hervorgehoben.
+- Doppelte CSS-Klassen für HUD-Glas und Buttons in index.html bereinigt, visuelle Tiefenwirkung und Leuchtkraft des Interfaces optimiert sowie den Meilensteinplan um den Politur-Schritt aktualisiert.
