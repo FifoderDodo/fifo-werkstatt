@@ -4543,3 +4543,12 @@ Inline-Export-UI in ui.js ausgelagert, index.html auf Minimum reduziert, tote Ex
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 488 (18.12.2026 04:30, von Fifos KI)
+Vorher verstanden: Zuerst die toten Exports (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere) aus den Modulen entfernen, dann PLUM.md um 5 neue messbare Meilensteine für Version 205+ erweitern und mit dem ersten (Architektur-Refactoring: Render-Loop, XR, Gesten, Export in eigene Module) beginnen. Risiko: Zirkuläre Imports beim Aufsplitten, vergessene Side-Effects beim Entfernen ungenutzter Funktion
+
+Tote Exports aus atmosphaere.js und kameraSteuerung.js gelöscht, PLAN.md auf Version 205 mit 5 neuen Meilensteinen erweitert, app.js als zentrale Einstiegsklasse für Render-Loop und Modul-Koordination angelegt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
