@@ -47,7 +47,9 @@ export const SHADER_KONSTANTEN = {
     HALO_MULTIPLIKATOR: 0.85,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
-    SPEKTRAL_KERN_FAKTOR: 0.4
+    SPEKTRAL_KERN_FAKTOR: 0.4,
+    // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
+    MIKRO_DAempfung: 0.85
   },
   // Cluster-Shader
   CLUSTER: {
@@ -152,7 +154,8 @@ const FUNKEL_VERTEX_SHADER = `
 
     float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
     float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * ${SHADER_KONSTANTEN.FUNKEL.MIKRO_FAKTOR.toFixed(1)}) + aPhase * ${SHADER_KONSTANTEN.FUNKEL.PHASE_MIKRO_FAKTOR.toFixed(1)});
-    vFunkeln = mix(${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(2)} * (${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(1)} * welle + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(1)} * mikro), 0.94, bewegung * ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_DAempfung.toFixed(2)});
+    float mikroGedaempft = mikro * ${SHADER_KONSTANTEN.FUNKEL.MIKRO_DAempfung.toFixed(2)};
+    vFunkeln = mix(${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(2)} * (${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(1)} * welle + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(1)} * mikroGedaempft), 0.94, bewegung * ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_DAempfung.toFixed(2)});
     vIntensitaet = aIntensitaet;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
@@ -431,14 +434,7 @@ export function aktiviereSpektralFarben(aktiv = true) {
 }
 
 // M195: Atmosphäre-Parameter zur Laufzeit anpassen
-export function konfiguriereAtmosphaere(opt = {}) {
-  const keys = ['extinktionsKoef', 'rayleighBlauVerlust', 'rayleighGruenVerlust', 'rayleighRotVerlust', 'horizontHoehe', 'minTransmission', 'zenitTransmission'];
-  keys.forEach(key => { 
-    const uName = 'u' + key.charAt(0).toUpperCase() + key.slice(1);
-    if (opt[key] !== undefined && _funkelUniforms[uName]) _funkelUniforms[uName].value = opt[key]; 
-  });
-  if (opt.aktiv !== undefined) _funkelUniforms.uAtmosphaereAktiv.value = opt.aktiv ? 1.0 : 0.0;
-}
+// konfiguriereAtmosphaere entfernt (ungenutzt)
 
 export function justiereClusterHalo(opt = {}) {
   if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = opt.weichheit ?? SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT;
@@ -496,8 +492,4 @@ export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
     _frameCount = 0;
     _lastPerfLog = jetzt;
   }
-}
-
-export function gibFrameZeitMs() {
-  return _frameTimeMs;
 }
