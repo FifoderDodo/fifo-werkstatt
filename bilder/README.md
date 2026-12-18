@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Lichtspiel im Regen
+2026-12-18
+
+![Lichtspiel im Regen](20261218-124138.svg)
+
 ### Kosmische Dodo-Reflektion
 2026-12-18
 
