@@ -16,8 +16,8 @@
     .hud-knopf { background: rgba(14, 28, 56, 0.5); color: #e2eeff; border: 1px solid rgba(140, 190, 255, 0.22); border-radius: 4px; cursor: pointer; padding: 3px 6px; font-size: 0.7rem; line-height: 1.15; transition: background 0.2s; }
     .hud-knopf:hover { background: rgba(30, 60, 110, 0.7); }
     .hud-knopf.aktiv { background: rgba(90, 145, 230, 0.35); border-color: rgba(160, 205, 255, 0.6); color: #fff; }
-    #katalogContainer { position: fixed; top: 12px; left: 12px; width: 145px; z-index: 900; padding: 7px 9px; font-size: 0.72rem; }
-    .hinweis-box { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 4px 12px; border-radius: 16px; background: rgba(2, 6, 16, 0.55); border: 1px solid rgba(150, 200, 255, 0.18); color: #d8e8ff; font-size: 0.72rem; pointer-events: none; }
+    #katalogContainer { position: fixed; top: 20px; left: 20px; width: 220px; z-index: 900; padding: 12px 14px; font-size: 0.85rem; }
+    .hinweis-box { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 8px 20px; border-radius: 20px; background: rgba(2, 6, 16, 0.7); border: 1px solid rgba(150, 200, 255, 0.3); color: #fff; font-size: 0.9rem; pointer-events: none; letter-spacing: 0.05em; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   </style>
 </head>
@@ -28,6 +28,7 @@
       <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten">👁</button>
     </div>
     <div id="atlasStatus" style="font-size: 0.66rem; color: #7fa8ff; margin-top: 1px;">Bereit</div>
+    <div id="perfMonitor" style="font-size: 0.64rem; color: #60a0e0; margin-top: 2px; font-family: monospace;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
     <div style="display: flex; gap: 3px; margin-top: 6px; flex-wrap: wrap;">
       <button id="atlasExportKnopf" class="hud-knopf" title="Exportieren">📜</button>
       <button id="atlasSvgKnopf" class="hud-knopf" title="SVG">📐</button>
