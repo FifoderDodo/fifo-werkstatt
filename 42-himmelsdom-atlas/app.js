@@ -187,8 +187,7 @@ export const App = {
     Store.hydriere();
 
     Renderer.los((dt) => {
-      const dtSafe = Math.min(0.05, Math.max(0.001, dt));
-      this.frame(dtSafe);
+      this.frame(Math.min(0.05, Math.max(0.001, dt)));
       Renderer.rendere();
     });
   },
