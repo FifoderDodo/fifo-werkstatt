@@ -4726,3 +4726,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 507 (18.12.2026 15:03)
+Vorher verstanden: Der Schritt behebt den fehlenden Export von `aktualisiereStatus` in `katalogUI.js`, der zuvor zu einem Syntaxfehler führte, und implementiert den Meilenstein M204 durch ARIA-Attribute und verbesserte Screenreader-Rückmeldungen. Zudem wird die visuelle Leuchtkraft der Bloom-Effekte leicht angehoben, um der minimalistischen Darstellung mehr Tiefe zu verleihen.
+
+Export von `aktualisiereStatus` hinzugefügt, ARIA-Rollen und Labels im HUD integriert, Bloom-Stärke erhöht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
