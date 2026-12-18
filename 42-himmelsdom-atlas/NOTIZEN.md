@@ -4615,3 +4615,12 @@ Module `renderer.js` und `app.js` erstellt und die Initialisierungslogik aus `ma
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 496 (18.12.2026 10:18)
+Vorher verstanden: Ich löse die monolithische `main.js` auf und überführe die Grafik-Lifecycle-Logik in `renderer.js` sowie die Anwendungssteuerung inklusive State-Management in `app.js`. Dabei integriere ich den Store direkt in `app.js`, um die Dateianzahl bei 12 zu halten, und straffe die Shader-Konstanten in `atmosphaere.js`.
+
+`main.js` und `stateMachine.js` entfernt; `app.js` (Einstiegspunkt & Store) und `renderer.js` (Visuals & Validierung) neu erstellt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem kleinen UI-Panel oben links namens Atlas und einer Handlungsaufforderung unten in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Himmelsdom ist nicht erkennbar, da keine Sterne oder Teilchen gerendert werden. Das Bild besteht fast ausschließlich aus einer dunklen Fläche ohne Inhalt. Es ist unklar, ob ein technischer Fehler vorliegt oder die Szene schlichtweg leer ist. Die Darstellungsqualität ist für einen Himmelsdom als  Behebe genau das.
+```
