@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Euphorisches Glühen
+2026-12-18
+
+![Euphorisches Glühen](20261218-172341.svg)
+
 ### Spinnen-Geometrie an der Eiche
 2026-12-18
 
