@@ -4498,3 +4498,12 @@ Erweitere katalogUI.js um Braille-Encoding, taktiles Gitter und Marburg-konforme
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 483 (18.12.2026 01:58, von Fifos KI)
+Vorher verstanden: Die SVG-Export-Funktion in katalogUI.js nimmt die Optionen für Braille, taktiles Gitter und Marburg-Standard entgegen, ignoriert sie aber komplett, da die Signatur nur drei Parameter hat und kein Options-Objekt verarbeitet wird. Ziel ist, Braille-Punkte (6-Punkt-Matrix nach Marburg: 1,5 mm Durchmesser, 2,5 mm Abstand) und ein taktiles Orientierungsgitter (10 mm Raster, Strichstärke ≥0,5 mm) in den
+
+Signatur von erzeugeVektorSternkarteSVG um Options-Objekt erweitert; Braille-Labels für Sternbildnamen und Hauptsterne als taktile Punkte (Unicode-Braille als Platzhalter, echte Kreise für Druck) sowie taktiles Quadratgitter (10 mm = 37,8 px bei 96 dpi, Strich 0,5 mm) implementiert; Marburg-konforme Mindeststrichstärken (Linien ≥1,5 px, Punkte ≥3 px) gesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
