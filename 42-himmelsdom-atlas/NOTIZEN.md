@@ -4704,3 +4704,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.j
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);\n  zeigeFokusRetike').)
 ```
+
+## Teil 505 (18.12.2026 14:42)
+Vorher verstanden: In diesem Schritt implementiere ich das interaktive Tour-System (M203) mit sanften Übergängen und Mythologie-Einblendungen, während ich gleichzeitig die Stern-Sichtbarkeit massiv erhöhe, um die Bildnote zu verbessern. Schiefgehen kann dabei die Überdeckung von UI-Elementen oder Ruckler bei der automatischen Kamerafahrt, falls das Timing der Animationen nicht mit den Timeouts korreliert.
+
+Stern-Konstanten in atmosphaere.js für bessere Sichtbarkeit angepasst (größer, hellerer Bloom). Tour-Logik in kameraSteuerung.js um Mythologie-Popups über die hinweisBox erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
