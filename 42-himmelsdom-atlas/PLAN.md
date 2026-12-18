@@ -18,9 +18,14 @@
 - [x] M203: Interaktives Tour-System & Pfad-Interpolation – Automatische Sternbild-Rundreise mit sanfter 3D-Kamerafahrt und situativen Mythologie-Popups.
 - [x] M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
 
-## Nächstes Mal
-Die Vignetten-Logik ist integriert und sorgt für einen weichen Übergang zum Rand.
+## Meilensteine Version 203 (Dokumentation & Qualitätssicherung)
+- [x] M205: README.md initialisieren – Projektüberblick, Architektur, Quickstart, Meilensteine, Debug-Hooks, Lizenz.
+- [x] M206: Sternen-Darstellung reparieren – ShaderMaterial mit aGroesse-Support, größere Basisgrößen, Kern/Halo-Balance für markante Punkte.
+
+## Nächstes Mal (Version 204 → 205)
 Meilensteine für V205:
-1. M205: Dynamische Kometenbahnen (Spline-Animationen im Himmelsraum).
-2. M206: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige.
-3. M207: GPU-Instancing-Refactoring für das Sternenfeld (Performance-Puffer).
+1. M207: Dynamische Kometenbahnen (Spline-Animationen im Himmelsraum).
+2. M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige.
+3. M209: GPU-Instancing-Refactoring für das Sternenfeld (Performance-Puffer).
+4. M210: Shader-basierte atmosphärische Extinktion (Horizont-Dimmung + Rayleigh-Färbung) – Fortsetzung von M195.
+5. M211: Barrierefreiheits-Audit: Tastatur-Fokus-Reihenfolge, Screenreader-Tests, Braille-Export validieren.
