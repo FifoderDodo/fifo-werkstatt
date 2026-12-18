@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Das euphorische Glüh-Ding
+2026-12-18
+
+![Das euphorische Glüh-Ding](20261218-170524.svg)
+
 ### Kalter Blick im Gras
 2026-12-18
 
