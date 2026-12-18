@@ -4851,3 +4851,12 @@ README.md neu erstellt mit Shader-Dokumentation, PLAN.md um V206-Meilensteine er
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt sehr dünn und unterrepräsentiert für einen Himmelsatlas; sie sind kaum als markante Punkte wahrnehmbar. Das Interface ist funktional, jedoch sehr reduziert. Es gibt keine direkten Darstellungsfehler, aber die ästhetische Balance zwischen dem extrem dunklen Hintergrun Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternenfeld(szene, anzahl = 5000) {\n  const geom = new THREE.Buf').)
 ```
+
+## Teil 520 (18.12.2026 21:30)
+Vorher verstanden: Die Sterne wirken zu dünn, weil das PointsMaterial die aGroesse-Attribut nicht nutzt – ich muss entweder ein ShaderMaterial mit Größen-Support nutzen oder die Point-Größen im Material deutlich erhöhen; parallel erstelle ich die fehlende README.md als Dokumentations-Grundlage.
+
+Sternen-Rendering in himmel.js repariert (ShaderMaterial mit aGroesse-Support, größere Basisgrößen, sanfterer Halo), README.md neu angelegt mit Projektüberblick, Architektur, Meilensteinen und Entwickler-Hinweisen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
