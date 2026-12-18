@@ -4802,3 +4802,15 @@ Implementierung von `InstancedMesh` für Sternbild-Linien in `katalogDaten.js` u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 515 (18.12.2026 19:18)
+Vorher verstanden: Dieser Schritt bereinigt toten Code (gibFrameZeitMs, konfiguriereAtmosphaere, zeichneVignettenLegende), finalisiert die Sternpositionen durch eine feinere Verteilung im Zentrum, implementiert einen sanften Rotations-Effekt für Videoaufnahmen und definiert 4 neue messbare Meilensteine für Version 206.
+
+Drei nicht aufgerufene Funktionen entfernt, Sternverteilung im Zentrum verdichtet, Auto-Rotations-Modus mit einstellbarer Geschwindigkeit hinzugefügt, Meilensteine V206 geplant und ersten (M208: Narrative Sternenreise) gestartet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler 3D-Himmelsdom-Atlas mit einer Sternenkarte in der Mitte und einem Navigationspanel auf der linken Seite.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'const kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerH').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  const scene = new THREE.Scene();\n  scene.'), buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.AmbientLight(0xffffff, 0.8);\n  scene.add(licht);').)
+```
