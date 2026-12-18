@@ -81,9 +81,9 @@ export function erzeugeSterne(anzahl) {
     return new THREE.Points(geometrie, material);
   };
 
-  gruppe.add(erstelleEbene(feineAnzahl, 1.5, 0.75));
-  gruppe.add(erstelleEbene(mittelAnzahl, 2.4, 0.9));
-  gruppe.add(erstelleEbene(helleAnzahl, 3.6, 1.0));
+    gruppe.add(erstelleEbene(feineAnzahl, 1.3, 0.55));
+  gruppe.add(erstelleEbene(mittelAnzahl, 2.0, 0.65));
+  gruppe.add(erstelleEbene(helleAnzahl, 2.8, 0.75));
 
   // Atmosphärisches Milchstraßen-Band diagonal über den sichtbaren Nachthimmel
   const milchMenge = Math.floor(anzahl * 0.32);
@@ -123,10 +123,10 @@ export function erzeugeSterne(anzahl) {
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
   gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 3.5, map: textur, vertexColors: true, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false,
+    size: 2.8, map: textur, vertexColors: true, transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
   gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false,
+    size: 1.2, map: textur, vertexColors: true, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
 
   return gruppe;
@@ -173,12 +173,12 @@ export function erzeugeSternbilder() {
     // Leuchtende Hauptsterne des Sternbilds mit hellem Kern
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: sb.farbe, size: 4.2, map: textur,
-      transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, size: 3.2, map: textur,
+      transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xffffff, size: 2.2, map: textur,
-      transparent: true, opacity: 0.98, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: 0xffffff, size: 1.8, map: textur,
+      transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
 
     // Hauchzarte, poetische Verbindungslinien
@@ -197,10 +197,10 @@ export function erzeugeSternbilder() {
   const extraPos = [new THREE.Vector3(0.02, 0.34, -0.94).normalize().multiplyScalar(STERN_RADIUS * 0.95)];
   const extraGeo = new THREE.BufferGeometry().setFromPoints(extraPos);
   gruppe.add(new THREE.Points(extraGeo, new THREE.PointsMaterial({
-    color: 0xb8d8ff, size: 11.0, map: textur, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false,
+    color: 0xb8d8ff, size: 8.0, map: textur, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
   gruppe.add(new THREE.Points(extraGeo, new THREE.PointsMaterial({
-    color: 0xfffaf0, size: 4.6, map: textur, transparent: true, opacity: 1.0, blending: THREE.AdditiveBlending, depthWrite: false,
+    color: 0xfffaf0, size: 3.6, map: textur, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
 
   return gruppe;
@@ -243,7 +243,7 @@ export function erzeugeSternschnuppe(sichtbar = false, basisRichtung = null) {
   geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array([1, 1, 1, 0.75, 0.88, 1, 0, 0, 0]), 3));
 
   const mat = new THREE.LineBasicMaterial({
-    vertexColors: true, transparent: true, opacity: 1.0, blending: THREE.AdditiveBlending, depthWrite: false,
+    vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false,
   });
   const linie = new THREE.Line(geo, mat);
   linie.position.copy(startPos);
@@ -277,7 +277,7 @@ export function updateSternschnuppen(delta, gruppe) {
     const s = sternschnuppen[i];
     s.mesh.position.add(s.v.clone().multiplyScalar(delta));
     s.life -= delta * s.zerfall;
-    s.mesh.material.opacity = Math.max(0, Math.min(1, s.life * 1.3));
+    s.mesh.material.opacity = Math.max(0, Math.min(1, s.life * 1.1));
 
     if (s.life <= 0) {
       gruppe.remove(s.mesh);
