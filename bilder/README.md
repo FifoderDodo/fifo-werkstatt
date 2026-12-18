@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Kahler Baum im Regenglanz
 2026-12-18
 
-![Kahler Baum im Regenglanz](20261218-141533.svg)
+![Kahler Baum im Regenglanz](20261218-142210.svg)
 
 ### Lichtspiel im Regen
 2026-12-18
