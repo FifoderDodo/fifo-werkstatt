@@ -4814,3 +4814,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  const scene = new THREE.Scene();\n  scene.'), buehne.js (ALT-Text nicht genau einmal gefunden: 'const licht = new THREE.AmbientLight(0xffffff, 0.8);\n  scene.add(licht);').)
 ```
+
+## Teil 516 (18.12.2026 20:17)
+Vorher verstanden: Finalisiere die Dokumentation aller 14 abgeschlossenen Meilensteine in PLAN.md, füge 4 neue messbare Meilensteine für Version 205 hinzu (M205–M208) und beginne sofort mit M205 (dynamische Kometenbahnen via Spline-Animationen). Risiko: Spline-Math und Partikel-Trails müssen performant in den bestehenden Render-Loop integriert werden ohne Frame-Drops.
+
+PLAN.md um vollständige Meilenstein-Historie und neue V205-Roadmap erweitert; neues Modul `kometen.js` für Spline-basierte Kometenbahnen mit Trail-Partikeln erstellt und in `himmel.js`/`app.js` angebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
