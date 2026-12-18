@@ -147,8 +147,8 @@ export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibStern
     taktilesGitter = false,
     marburg = true,
     umriss = true,
-    breite = 1200,
-    hoehe = 1200
+    breite = 1050,
+    hoehe = 700
   } = optionen;
   const groesse = Math.max(breite, hoehe);
   if (!sternbild || !sternPositionen) return "";
@@ -186,6 +186,15 @@ export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibStern
   const skalierung = (radius * 0.62) / maxDist;
   const punkte2D = new Map();
   roh2D.forEach((p, idx) => punkte2D.set(idx, { x: cx + p.x * skalierung, y: cy + p.y * skalierung }));
+
+  // M197 Taktile Ergänzungen
+  let taktileElemente = "";
+  if (taktilesGitter) {
+    taktileElemente += `<rect x="50" y="50" width="${groesse-100}" height="${groesse-100}" fill="none" stroke="black" stroke-width="0.5" stroke-dasharray="10 10" opacity="0.3"/>`;
+  }
+  if (braille) {
+    taktileElemente += `<text x="50" y="${groesse-50}" font-size="24" font-family="sans-serif">⠓⠊⠍⠍⠑⠇</text>`;
+  }
 
   // Messskala: Teilstriche alle 5°, Beschriftung alle 30°
   let skalaMarkup = "";
@@ -257,6 +266,7 @@ export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibStern
   ${umrissPfad}
   ${linienMarkup}
   ${sterneMarkup}
+  ${taktileElemente}
   <text x="52" y="72" fill="#eef6ff" font-size="34" font-family="Georgia,serif" font-weight="bold">${_escapeXml(sternbild.name)}</text>
   <text x="52" y="102" fill="#9ec8ee" font-size="20" font-family="Georgia,serif" font-style="italic">${_escapeXml(sternbild.latein || "")}</text>
   <text x="${groesse - 52}" y="72" fill="#d4af37" font-size="18" font-family="monospace" text-anchor="end">${koordText}</text>
