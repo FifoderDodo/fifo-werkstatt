@@ -4597,3 +4597,12 @@ Ich habe die Shader-Konstanten in atmosphaere.js bereinigt und redundante Berech
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 494 (18.12.2026 08:53)
+Vorher verstanden: Dieser Schritt fügt einen Politur-Meilenstein vor M198 ein, der sichtbare Qualitätsprobleme behebt (Sterne zu klumpig/hell, Menü zu groß, kleine Schrift schwer lesbar), toten Code entfernt und die GPU-Instancing-Umstellung für den Sternenhimmel untersucht.
+
+Politur-Meilenstein in PLAN.md eingefügt; Shader-Parameter für feinere Sternpunkte angepasst; ungenutzte Funktionen in atmosphaere.js als TODO markiert; index.html-Menü kompakter gestaltet; FRAGE für GPU-Insticing-Recherche notiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
