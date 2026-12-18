@@ -22,10 +22,9 @@
 - [x] M205: README.md initialisieren – Projektüberblick, Architektur, Quickstart, Meilensteine, Debug-Hooks, Lizenz.
 - [x] M206: Sternen-Darstellung reparieren – ShaderMaterial mit aGroesse-Support, größere Basisgrößen, Kern/Halo-Balance für markante Punkte.
 
-## Nächstes Mal (Version 204 → 205)
-Meilensteine für V205:
-1. M207: Dynamische Kometenbahnen (Spline-Animationen im Himmelsraum).
-2. M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige.
-3. M209: GPU-Instancing-Refactoring für das Sternenfeld (Performance-Puffer).
-4. M210: Shader-basierte atmosphärische Extinktion (Horizont-Dimmung + Rayleigh-Färbung) – Fortsetzung von M195.
-5. M211: Barrierefreiheits-Audit: Tastatur-Fokus-Reihenfolge, Screenreader-Tests, Braille-Export validieren.
+## Meilensteine Version 206 (nächste Hauptversion)
+- [x] Fix: GLSL-Shader-Fehler (uStroemung) im DeepSpaceNebel behoben, Stern-Funkel-Shader (Kern/Halo) wieder sichtbar gemacht und Katalog-Buttons auf dunkles Glas-Design umgestellt.
+- [ ] M207: Dynamische Kometenbahnen – 3 bis 5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln im Himmelsraum.
+- [ ] M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
+- [ ] M209: Zentrale RenderPipeline-Bündelung – Gemeinsame Shader-Basis für Sterne, Cluster und Nebel ohne Duplikation.
+- [ ] M210: Barrierefreiheits-Audit – Vollständige Tastatur-Fokus-Reihenfolge, Screenreader-Ansagen und Braille-Export-Prüfung.
