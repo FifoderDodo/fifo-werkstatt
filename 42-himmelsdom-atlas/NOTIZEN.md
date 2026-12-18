@@ -4534,3 +4534,12 @@ Tote Exports aus atmosphaere.js und kameraSteuerung.js entfernt, Inline-Export-U
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 487 (18.12.2026 04:11, von Fifos KI)
+Vorher verstanden: Extrahiere das gesamte Inline-Skript aus index.html in dedizierte Module (ui.js für Export-UI, app.js für Initialisierung), entferne tote Exports und Duplicate, repariere Kontrast der Sternbild-Linien, und lege 5 neue messbare Meilensteine für Version 205 an.
+
+Inline-Export-UI in ui.js ausgelagert, index.html auf Minimum reduziert, tote Exports (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere) entfernt, Sternbild-Linien-Kontrast durch additive Blending + Opazität erhöht, PLAN.md auf Version 205 mit 5 neuen Meilensteinen erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
