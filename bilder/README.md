@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schneckenruhe im Morgendunst
+2026-12-18
+
+![Schneckenruhe im Morgendunst](20261218-113405.svg)
+
 ### Punktkäferchen im Morgennebel
 2026-12-18
 
