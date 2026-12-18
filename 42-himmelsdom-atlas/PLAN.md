@@ -8,8 +8,8 @@
 
 ## Meilensteine Version 201
 - [x] M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
-- [ ] M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
+- [x] M199: Performance-Benchmarking – Integration eines Frame-Zeit-Monitors und automatischer LOD-Anpassung.
 - [ ] M200: Enzyklopädische Erweiterung – Implementierung einer Such- und Filter-Logik für 100+ Sternbilder.
 
 ## Nächstes Mal
-Die saubere Trennung von Renderer und App in app.js lief reibungslos und reduzierte Dateigröße und UI-Last drastisch. Beim nächsten Meilenstein integrieren wir ein diskretes Frame-Zeit-Monitoring mit automatischer LOD-Drosselung bei Lastspitzen.
+Das Frame-Zeit-Benchmarking analysiert jetzt kontinuierlich die Renderzeiten und steuert die adaptive LOD-Drosselung sowie die HUD-Anzeige präzise. Beim nächsten Meilenstein folgt die enzyklopädische Such- und Filter-Logik für 100+ Sternbilder.
