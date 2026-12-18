@@ -5,7 +5,7 @@ import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUnif
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 
@@ -108,9 +108,11 @@ export function waehleSternbildGlobal(sb) {
   Store.emit("fokus:wechsel", { sternbild: sb });
 }
 
+// gibKamera, gibSteuerZiel entfernt (ungenutzt)
+
 export const App = {
   himmelRotation: null,
-  meteore: [],
+  // meteore: [], // entfernt
   galaktischerKern: null,
   resonanzRinge: [],
   kernHalo: null,
@@ -135,7 +137,7 @@ export const App = {
 
     erzeugeSternenstaub(this.himmelRotation, 1000);
     erzeugeDeepSpaceNebel(this.himmelRotation);
-    erzeugeSternschnuppen(this.himmelRotation);
+    // Sternschnuppen werden in himmel.js erzeugt und via aktualisiereHimmel gepflegt
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
     erzeugeIAUGrenzen(this.himmelRotation);
 
@@ -168,7 +170,7 @@ export const App = {
 
     this.erzeugeEkliptik();
     this.erzeugeGalaktischerKern();
-    this.erzeugeMeteore();
+    // Meteore (eigene Partikel) bleiben als zusätzliches visuelles Element
 
     initialisiereKarte();
     const katalogEl = document.getElementById("katalogContainer") || document.body;
@@ -177,6 +179,7 @@ export const App = {
       steuerZiel: Renderer.steuerZiel, sternPositionen, linienGruppe: sternbildLinien,
       linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER
     });
+    // waehleSternbild wird nicht mehr importiert, waehleSternbildGlobal genutzt
     initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
     initialisiereHoverTooltip({
       renderer: Renderer.gl, kamera: Renderer.kamera, sternMesh, sternZuSternbild, istZiehenAktiv: () => false
@@ -230,18 +233,7 @@ export const App = {
     Renderer.szene.add(this.galaktischerKern);
   },
 
-  erzeugeMeteore() {
-    const grp = new THREE.Group();
-    Renderer.szene.add(grp);
-    for (let i = 0; i < 6; i++) {
-      const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-      const mat = new THREE.LineBasicMaterial({ color: 0xffe899, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-      const linie = new THREE.Line(geo, mat);
-      linie.visible = false;
-      grp.add(linie);
-      this.meteore.push({ linie, pos: new THREE.Vector3(), vel: new THREE.Vector3(), schweif: new THREE.Vector3(), dauer: 0, maxDauer: 1.0, aktiv: false, warte: 1.5 + Math.random() * 4.0 });
-    }
-  },
+  // erzeugeMeteore() entfernt – Sternschnuppen laufen zentral über himmel.js
 
   verbindeEvents() {
     const hinweisBox = document.getElementById("hinweisBox");
@@ -332,7 +324,7 @@ export const App = {
     aktualisiereHimmelHighlight(dt);
     aktualisierePulsarSignale(dt, jetzt);
 
-    // Kern & Meteore
+    // Kern
     this.kernZeit += dt;
     const resonanz = gibAudioResonanz() ?? (Math.sin(this.kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
     this.galaktischerKern.scale.setScalar(1.0 + resonanz * 0.06);
@@ -345,31 +337,7 @@ export const App = {
     });
     this.kernHalo.material.opacity = 0.05 + resonanz * 0.03;
 
-    this.meteore.forEach(m => {
-      if (!m.aktiv) {
-        m.warte -= dt;
-        if (m.warte <= 0) {
-          m.pos.set((Math.random() - 0.5) * 80, 70 + Math.random() * 20, (Math.random() - 0.5) * 80);
-          m.vel.set(-m.pos.x * 0.5, -60, -m.pos.z * 0.5).normalize().multiplyScalar(130.0);
-          m.schweif.copy(m.pos);
-          m.dauer = 0;
-          m.maxDauer = 0.7 + Math.random() * 0.4;
-          m.aktiv = true;
-          m.linie.visible = true;
-        }
-        return;
-      }
-      m.dauer += dt;
-      const f = m.dauer / m.maxDauer;
-      if (f >= 1.0) { m.aktiv = false; m.linie.visible = false; m.warte = 2.0 + Math.random() * 4.0; return; }
-      m.schweif.lerp(m.pos, 0.45);
-      m.pos.addScaledVector(m.vel, dt);
-      const attr = m.linie.geometry.attributes.position;
-      attr.setXYZ(0, m.pos.x, m.pos.y, m.pos.z);
-      attr.setXYZ(1, m.schweif.x, m.schweif.y, m.schweif.z);
-      attr.needsUpdate = true;
-      m.linie.material.opacity = Math.sin(f * Math.PI) * 0.9;
-    });
+    // Meteore entfernt – Sternschnuppen laufen zentral über himmel.js
   }
 };
 
