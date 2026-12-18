@@ -116,13 +116,14 @@ function erzeugeHintergrund(szene) {
     szene.add(hintergrundGruppe);
 }
 
-// Feste 3D-Koordinaten für die Dodo-Silhouette: Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, Fuß1, Fuß2
+// Feste 3D-Koordinaten für die Dodo-Silhouette: Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, Fuß1, Fuß2, Flügel
 const DODO_PUNKTE = [
     [-2.2, 1.9, 0.3], [-1.3, 2.1, 0.1], [-0.8, 1.0, -0.2], [0.4, 1.2, 0.2],
-    [1.8, 1.6, -0.3], [0.1, -0.2, 0.1], [-0.5, -1.3, 0.3], [0.7, -1.3, -0.2]
+    [1.8, 1.6, -0.3], [0.1, -0.2, 0.1], [-0.5, -1.3, 0.3], [0.7, -1.3, -0.2],
+    [0.9, 0.5, 0.2]
 ];
-const STERN_HELLIGKEIT = [0.85, 1.2, 0.9, 1.15, 1.0, 1.25, 0.85, 0.85];
-const STERN_FARBEN = [0xffe7b3, 0xfff3d1, 0xd8e8ff, 0xffe2a8, 0xe0ecff, 0xfff0c4, 0xd8e8ff, 0xffe7b3];
+const STERN_HELLIGKEIT = [0.85, 1.2, 0.9, 1.15, 1.0, 1.25, 0.85, 0.85, 0.95];
+const STERN_FARBEN = [0xffe7b3, 0xfff3d1, 0xd8e8ff, 0xffe2a8, 0xe0ecff, 0xfff0c4, 0xd8e8ff, 0xffe7b3, 0xcce2ff];
 
 const sterne = [];
 
@@ -181,8 +182,8 @@ function verbindeSterne(szene) {
         opacity: 0.55
     });
 
-    // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, dann Bauch-Füße
-    const verbindungen = [0,1, 1,2, 2,3, 3,4, 4,5, 5,2, 5,6, 5,7];
+    // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
+    const verbindungen = [0,1, 1,2, 2,3, 3,4, 4,5, 5,2, 5,6, 5,7, 3,8, 8,5];
     const oben = new THREE.Vector3(0, 1, 0);
 
     for (let i = 0; i < verbindungen.length; i += 2) {
