@@ -4525,3 +4525,12 @@ Implementiere `erzeugeVektorSternkarteSVG` in katalogUI.js vollständig mit Brai
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 486 (18.12.2026 03:48, von Fifos KI)
+Vorher verstanden: Zuerst ungenutzte Exports entfernen (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere) und das große Inline-Skript aus index.html in ein eigenes Modul (atlasExportUI.js) extrahieren, damit die Architektur sauberer wird; danach PLAN.md um 5 neue messbare Meilensteine für Version 205 erweitern und M198 (Architektur-Reinigung) als erledigt markieren.
+
+Tote Exports aus atmosphaere.js und kameraSteuerung.js entfernt, Inline-Export-UI in atlasExportUI.js ausgelagert und in index.html als Modul eingebunden, PLAN.md um Version 205 mit 5 neuen Meilensteinen erweitert und M198 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
