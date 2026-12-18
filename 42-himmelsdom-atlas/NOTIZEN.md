@@ -4624,3 +4624,16 @@ Vorher verstanden: Ich löse die monolithische `main.js` auf und überführe die
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast komplett schwarzer Bildschirm mit einem kleinen UI-Panel oben links namens Atlas und einer Handlungsaufforderung unten in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Himmelsdom ist nicht erkennbar, da keine Sterne oder Teilchen gerendert werden. Das Bild besteht fast ausschließlich aus einer dunklen Fläche ohne Inhalt. Es ist unklar, ob ein technischer Fehler vorliegt oder die Szene schlichtweg leer ist. Die Darstellungsqualität ist für einen Himmelsdom als  Behebe genau das.
 ```
+
+## Teil 497 (18.12.2026 10:27)
+Vorher verstanden: In diesem Schritt entkoppeln wir die Anwendung modular, indem das Hauptskript über app.js und renderer.js geladen wird und die Hintergrundfarbe auf ein tiefes Nachtblau (0x061126) mit erhöhter Sternbrillanz gesetzt wird. Dabei könnte ein Verweisfehler beim Importieren der WebGL-Renderschleife oder der Store-Events entstehen, den wir sauber durch explizite Modul-Exports abfangen.
+
+Modulare Entkopplung in `app.js` und `renderer.js` umgesetzt. Clear-Farbe des Renderers auf tiefes Nachtblau gesetzt und Starthelligkeit der Sterne sowie Bloom-Intensität angehoben. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js.)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\n\n// ... (Rest der Datei)').)
+Deine Reparatur ließ sich nicht anwenden.
+```
