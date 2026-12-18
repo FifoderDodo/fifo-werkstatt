@@ -824,3 +824,7 @@
 - Meilenstein: M205: README.md initialisieren – Projektüberblick, Architektur, Quickstart, Meilensteine, Debug-Hooks, Lizenz.
 - Meilenstein: M206: Sternen-Darstellung reparieren – ShaderMaterial mit aGroesse-Support, größere Basisgrößen, Kern/Halo-Balance für markante Punkte.
 - Sternen-Rendering in himmel.js repariert (ShaderMaterial mit aGroesse-Support, größere Basisgrößen, sanfterer Halo), README.md neu angelegt mit Projektüberblick, Architektur, Meilensteinen und Entwickler-Hinweisen.
+
+## Version 206 – 19.12.2026
+- Meilenstein: Fix: GLSL-Shader-Fehler (uStroemung) im DeepSpaceNebel behoben, Stern-Funkel-Shader (Kern/Halo) wieder sichtbar gemacht und Katalog-Buttons auf dunkles Glas-Design umgestellt.
+- In `himmel.js` `uStrömung` zu `uStroemung` umbenannt, in `app.js` echtes `dt` berechnet (da `buehne.los()` kein `dt` übergibt, was bisher `NaN` erzeugte und Sterne sowie Nebel unsichtbar machte), in `atmosphaere.js` den Funkel-Shader (`KERN_EXPONENT`, `BLOOM_SCHWELLE`, `HALO_*`) ausbalanciert, in `katalogUI.js` die Listen-Buttons auf `hud-knopf katalog-eintrag` umgestellt und in `PLAN.md` die Meil
