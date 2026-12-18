@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Die kichernde Distel](2026-12-18T15-43-25.mid) ([Noten](2026-12-18T15-43-25.json)) | 2026-12-18 | 17 s | 112 bpm | klavier, bass, trommel, floete, geige, harfe |
 | [Die kichernde Distel](2026-12-18T15-36-47.mid) ([Noten](2026-12-18T15-36-47.json)) | 2026-12-18 | 21 s | 92 bpm | klavier, bass, trommel, floete, geige, glocken |
 | [Gefrorener Glimmer-Galopp](2026-12-18T13-30-16.mid) ([Noten](2026-12-18T13-30-16.json)) | 2026-12-18 | 14 s | 124 bpm | bass, synth_lead, marimba, trommel, glocken |
 | [Gefrorener Glimmer-Galopp](2026-12-18T13-12-17.mid) ([Noten](2026-12-18T13-12-17.json)) | 2026-12-18 | 27 s | 142 bpm | bass, synth_lead, marimba, trommel, glocken |
