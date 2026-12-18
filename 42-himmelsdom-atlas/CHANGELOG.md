@@ -790,3 +790,7 @@
 ## Version 197 – 18.12.2026
 - Meilenstein: Politur: Visuelle Feinschliff – Sternpunkte feiner/weniger klumpig (Kern/Halo-Balance, Punktgrößen), HUD-Menü kompakter & lesbarer (Schrift ≥ 0.75rem, Padding reduziert), toter Code entfernen (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere), GPU-Instacing für Sternenfeld geprüft (siehe gpu-instancing-notizen.md: Points bleiben optimal, InstancedMesh lohnt für Linien/Partikel).
 - Politur-Meilenstein in PLAN.md eingefügt; Shader-Parameter für feinere Sternpunkte angepasst; ungenutzte Funktionen in atmosphaere.js als TODO markiert; index.html-Menü kompakter gestaltet; FRAGE für GPU-Insticing-Recherche notiert.
+
+## Version 198 – 18.12.2026
+- Meilenstein: M198: Modulare Entkopplung – Migration des Inline-Skripts aus index.html in app.js und renderer.js.
+- main.js in app.js migriert und aufgeteilt, Renderer-Logik gekapselt, HUD kompakter und transparenter gestaltet und Stern-Brillanz hervorgehoben.
