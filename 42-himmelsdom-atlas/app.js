@@ -5,7 +5,7 @@ import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUnif
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild, gibKamera, gibSteuerZiel } from "./kameraSteuerung.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js";
 import { Store, Events } from "./stateMachine.js";
 
@@ -34,7 +34,7 @@ export const Renderer = {
     this.kamera.far = 500;
     this.kamera.updateProjectionMatrix();
 
-    this.steuerZiel = steuerung(this.kamera, this.gl, new THREE.Vector3(0, 0, 0));
+    this.steuerZiel = steuerung(this.kamera, this.gl);
 
     window.__himmelsSzene = this.szene;
     window.__himmelsKamera = this.kamera;
