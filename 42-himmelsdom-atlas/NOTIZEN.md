@@ -4784,3 +4784,12 @@ Ich habe in der `index.html` die `.nebel-glow-vignette` so angepasst, dass sie d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 513 (18.12.2026 18:43)
+Vorher verstanden: Ich implementiere die Verbindung der Sternbilder als 3D-Zylinder statt als 1-Pixel-Linien, um die visuelle Stabilität und Klarheit bei der Navigation zu verbessern. Dabei wird `katalogDaten.js` so erweitert, dass es die Verbindungsgruppen effizient verwaltet, ohne die Performance durch zu viele Draw-Calls zu gefährden.
+
+Die Sternbild-Verbindungen nutzen nun `THREE.CylinderGeometry` statt `LineBasicMaterial`, um die visuelle Präsenz im 3D-Raum zu stärken. FRAGE: Wäre für eine noch bessere Performance bei 100+ Sternbildern ein `InstancedMesh` für alle Zylinder-Verbindungen eine sinnvolle nächste Optimierung? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
