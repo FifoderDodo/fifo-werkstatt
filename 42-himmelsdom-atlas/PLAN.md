@@ -19,4 +19,8 @@
 - [x] M204: Barrierefreiheit & ARIA-Updates – Optimierte Screenreader-Rückmeldungen bei Filterwechsel und Fokusaktionen.
 
 ## Nächstes Mal
-Die Barrierefreiheit wurde durch ARIA-Live-Regionen und semantische Attribute gestärkt. Im nächsten Meilenstein (M205) planen wir eine Erweiterung der Simulation um dynamische Kometenbahnen und eine verbesserte Zeit-Steuerung.
+Die Vignetten-Logik ist integriert und sorgt für einen weichen Übergang zum Rand.
+Meilensteine für V205:
+1. M205: Dynamische Kometenbahnen (Spline-Animationen im Himmelsraum).
+2. M206: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige.
+3. M207: GPU-Instancing-Refactoring für das Sternenfeld (Performance-Puffer).
