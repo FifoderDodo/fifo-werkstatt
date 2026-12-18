@@ -121,7 +121,8 @@ export function initialisiereKatalog(sternbilder, containerEl, onWaehle = null) 
       row.style.marginBottom = "1px";
       
       const btn = document.createElement("button");
-      btn.className = "nav-knopf"; btn.style.flex = "1"; btn.style.fontSize = "0.62rem";
+      btn.className = "hud-knopf katalog-eintrag";
+      btn.style.flex = "1"; btn.style.fontSize = "0.72rem"; btn.style.textAlign = "left";
       const istFav = _lesezeichen.has(sb.name);
       btn.innerHTML = `<span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${istFav ? '★ ' : ''}${sb.name}</span> <small style="opacity:0.4">${besuchtSet.has(sb.name) ? '✦' : ''}</small>`;
       btn.setAttribute("aria-label", `${sb.name} anzeigen`);
