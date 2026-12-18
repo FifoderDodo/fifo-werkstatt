@@ -4682,3 +4682,12 @@ Doppelte CSS-Klassen für HUD-Glas und Buttons in index.html bereinigt, visuelle
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 503 (18.12.2026 13:42)
+Vorher verstanden: M202 umsetzen: HUD-Lesbarkeit durch optimierte Typografie und Farbkontraste stärken, subtile Farbcodierungen für Konstellationen einbinden und einen atmosphärischen Nebel-Glow-Effekt ergänzen; dabei dürfen existierende HUD-IDs und Handler nicht gebrochen werden.
+
+HUD-Typografie auf lesbare Mindestgrößen angehoben, kosmischen Nebel-Glow-Hintergrundschimmer und subtile Konstellationsfarben integriert, M202 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
