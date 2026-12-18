@@ -4637,3 +4637,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: main.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\n\n// ... (Rest der Datei)').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 498 (18.12.2026 11:49)
+Vorher verstanden: Wir entkoppeln den Haupteinstiegspunkt modular in app.js mit klarer Trennung zwischen Renderer-Verwaltung und Anwendungslogik, löschen die überlange main.js, verfeinern das HUD-Design und verstärken die Leuchtkraft der Sterne.
+
+main.js in app.js migriert und aufgeteilt, Renderer-Logik gekapselt, HUD kompakter und transparenter gestaltet und Stern-Brillanz hervorgehoben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
