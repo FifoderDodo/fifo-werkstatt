@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kalter Blick im Gras
+2026-12-18
+
+![Kalter Blick im Gras](20261218-160017.svg)
+
 ### Minimalistischer Kriecher
 2026-12-18
 
