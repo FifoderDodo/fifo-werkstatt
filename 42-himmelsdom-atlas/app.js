@@ -17,19 +17,28 @@ window.THREE = THREE;
 // ==========================================
 // RENDERER-MODUL: Grafische Ausgabe & WebGL
 // ==========================================
-export const Renderer = {
-  szene: null,
-  kamera: null,
-  gl: null,
-  steuerZiel: null,
-  drosselFaktor: 1.0,
+export class RenderPipeline {
+  constructor(szene, kamera, renderer) {
+    this.szene = szene;
+    this.kamera = kamera;
+    this.renderer = renderer;
+    this.drosselFaktor = 1.0;
+  }
+  rendere() {
+    if (this.renderer.getContext()?.isContextLost()) return;
+    this.renderer.setClearColor(0x030714, 1);
+    this.renderer.render(this.szene, this.kamera);
+  }
+}
 
+export const Renderer = {
+  szene: null, kamera: null, gl: null, pipeline: null,
   initialisiere() {
     const setup = buehne(0x030714);
     this.szene = setup.szene;
     this.kamera = setup.kamera;
     this.gl = setup.renderer;
-    this.los = setup.los;
+    this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
 
     this.kamera.position.set(0, 2, 24);
     this.kamera.lookAt(0, 0, 0);
@@ -207,7 +216,7 @@ export const App = {
 
     const me = this;
     let _letzteZeit = performance.now();
-    Renderer.los(() => {
+    Renderer.gl.setAnimationLoop(() => {
       const jetzt = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
       _letzteZeit = jetzt;
