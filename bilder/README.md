@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenglanz im Winterdodo-Nest
+2026-12-19
+
+![Sternenglanz im Winterdodo-Nest](20261219-174137.svg)
+
 ### Glasflügel im Sternenatlas
 2026-12-19
 
