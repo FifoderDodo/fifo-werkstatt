@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenstaub 1: Morgenregen
 2026-12-19
 
-![Sternenstaub 1: Morgenregen](20261219-090539.svg)
+![Sternenstaub 1: Morgenregen](20261219-091145.svg)
 
 ### Regenleuchten
 2026-12-19
