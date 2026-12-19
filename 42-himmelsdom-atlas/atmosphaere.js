@@ -417,8 +417,9 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
-  _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
+  const bloom = { bloomSchwelle: opt.bloomSchwelle ?? 0.35, leuchtStaerke: opt.leuchtStaerke ?? 1.4 };
+  _basisBloomSchwelle = bloom.bloomSchwelle;
+  _basisLeuchtStaerke = bloom.leuchtStaerke;
   if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
   if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
 }
