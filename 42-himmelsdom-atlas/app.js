@@ -188,6 +188,16 @@ export const App = {
 
     this.verbindeEvents();
     Store.hydriere();
+    
+    // Zeit-Knopf Event-Handling
+    ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
+      document.getElementById(id).addEventListener("click", () => {
+        const speeds = [0, 1, 10, 100];
+        Store.set("zeit.speed", speeds[i]);
+        document.querySelectorAll("#zeitSteuerung .hud-knopf").forEach(b => b.classList.remove("aktiv"));
+        document.getElementById(id).classList.add("aktiv");
+      });
+    });
 
     let _letzteZeit = performance.now();
     Renderer.los(() => {
@@ -309,13 +319,15 @@ export const App = {
     Renderer.kamera.userData.geschw = this.letzteKameraPos.distanceTo(camPos) / dt;
     this.letzteKameraPos.copy(camPos);
 
-    aktualisiereHimmel(Renderer.kamera, dt);
-    aktualisiereAtmosphaere(Renderer.kamera, dt);
+    const zeitSpeed = Store.get("zeit.speed") ?? 1;
+    const simDt = dt * zeitSpeed;
 
-    const speed = Store.get("zeit.speed") || 1;
-    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (jetzt * 0.0000727 * speed);
+    aktualisiereHimmel(Renderer.kamera, simDt);
+    aktualisiereAtmosphaere(Renderer.kamera, simDt);
 
-    aktualisiereDeepSpaceNebel(dt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
+    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (jetzt * 0.0000727 * zeitSpeed);
+
+    aktualisiereDeepSpaceNebel(simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereLinienWachstum(dt);
     aktualisiereKameraSteuerung(dt);
     aktualisiereHimmelsKompass(Renderer.kamera);
