@@ -840,3 +840,7 @@
 ## Version 209 – 19.12.2026
 - Meilenstein: M207: Dynamische Kometenbahnen – 3 bis 5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln.
 - Comet-System in himmel.js implementiert (erzeugeKometen, aktualisiereKometen) mit elliptischen Bahnen via CatmullRomCurve3 und Partikel-Schweifen; in app.js importiert und im Loop aufgerufen; PLAN.md M207 abgehakt.
+
+## Version 210 – 19.12.2026
+- Meilenstein: M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
+- Zeitraffer mit dynamischer Ephemeriden-Datumsanzeige gekoppelt, Himmelskuppel-Rotation angebunden und Kometenaufrufe in den Render-Loop integriert.
