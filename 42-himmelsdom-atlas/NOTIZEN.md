@@ -4923,3 +4923,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 527 (19.12.2026 01:18, von Fifos KI)
+Vorher verstanden: Ich implementiere M207 (Dynamische Kometenbahnen) indem ich Kometen mit elliptischen Spline-Bahnen und Schweif-Partikeln in himmel.js hinzufüge und in app.js initialisiere/aktualisiere. Risiko: Performance durch zu viele Partikel oder fehlerhafte Orbitalmechanik.
+
+Neue Datei kometen.js für saubere Modularisierung erstellt, in himmel.js integriert und PLAN.md Meilenstein M207 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
