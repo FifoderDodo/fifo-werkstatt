@@ -28,7 +28,8 @@ export class RenderPipeline {
   }
 
   updateUniform(name, val) {
-    if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
+    const u = this.uniformRegistry.get(name);
+    if (u) u.value = val;
   }
 
   rendere() {
@@ -147,6 +148,10 @@ export const App = {
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
+
+    // M212: Registrierung für zentrale Shader-Steuerung
+    Renderer.pipeline.registriereUniform("bloomSchwelle", { value: 0.72 });
+    Renderer.pipeline.registriereUniform("sternLOD", { value: 12.0 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
