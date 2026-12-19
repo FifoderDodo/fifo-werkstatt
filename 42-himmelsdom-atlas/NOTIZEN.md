@@ -5220,3 +5220,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 558 (19.12.2026 21:27)
+Vorher verstanden: Ich implementiere eine zentrale Uniform-Registry in der `RenderPipeline`, um Shader-Variablen konsistent über alle Komponenten hinweg zu verwalten und so Redundanz zu reduzieren. Es kann schiefgehen, wenn Referenzen im `App`-Objekt oder in `atmosphaere.js` nicht korrekt auf das neue `uniformRegistry`-System umgestellt werden, was zu fehlenden Uniform-Updates (z.B. bei LOD oder Bloom) führen würde.
+
+Die `RenderPipeline` wurde um eine `Map` namens `uniformRegistry` erweitert, die `registriereUniform` und `updateUniform` Methoden bietet, um Shader-Parameter zentral zu steuern, statt sie über viele einzelne Funktionen zu verstreuen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
