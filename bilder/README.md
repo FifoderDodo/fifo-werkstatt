@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regenleuchten
+2026-12-19
+
+![Regenleuchten](20261219-081423.svg)
+
 ### Atlas-Kugel im Wolkenatelier
 2026-12-18
 
