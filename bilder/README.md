@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostschnecke
+2026-12-19
+
+![Frostschnecke](20261219-192115.svg)
+
 ### Froststern-Erwachen
 2026-12-19
 
