@@ -28,6 +28,7 @@
 - [x] M207: Dynamische Kometenbahnen implementiert.
 - [x] M208: Zeit-Steuerung und Datums-HUD fertiggestellt.
 - [x] M209: Zentrale Render-Pipeline bündeln.
+- [ ] Politur: HUD-Layout-Optimierung, Toter-Code-Bereinigung und Pipeline-Stärkung.
 - [ ] M210: Barrierefreiheits-Audit durchführen.
 
 ## Nächstes Mal
