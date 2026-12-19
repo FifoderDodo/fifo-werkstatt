@@ -5238,3 +5238,12 @@ Ich habe die `RenderPipeline` in eine dedizierte Klasse umgewandelt, die als zen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 560 (19.12.2026 21:39)
+Vorher verstanden: Ich führe die Klasse `RenderPipeline` ein, um Shader-Materialien, Uniforms und LOD-Logik zentral zu verwalten und so das "God-Object" App zu entlasten. Dabei besteht das Risiko, dass durch die Entkopplung der `atmosphaere.js` vom direkten Zugriff auf globale Konstanten Shader-Uniforms nicht korrekt initialisiert werden oder Referenzen verloren gehen.
+
+Habe `RenderPipeline` als zentrale Registry in `app.js` etabliert und die `atmosphaere.js` so umgestellt, dass sie Uniforms über diese Pipeline bezieht. Die `RenderPipeline` verwaltet nun die Shader-Instanzen und die LOD-Konfiguration zentral. FRAGE: Wäre eine automatische Beobachtung (Proxy) für die Uniform-Werte effizienter als das manuelle Update in der `aktualisiereAtmosphaere` Schleife?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
