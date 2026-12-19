@@ -5274,3 +5274,12 @@ Die `RenderPipeline` ist nun in `app.js` verankert, verwaltet eine globale Unifo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 564 (19.12.2026 23:43)
+Vorher verstanden: Der Schritt M212 implementiert eine zentrale Shader-Registry in `RenderPipeline`, um Uniform-Updates konsistent über das gesamte Projekt zu führen. Es besteht das Risiko, dass durch die Umstellung bestehende Shader-Referenzen in `atmosphaere.js` oder `himmel.js` temporär ins Leere laufen, falls sie nicht korrekt neu registriert werden.
+
+Ich habe die `RenderPipeline` um eine `uniformRegistry` erweitert und die `App` sowie `Renderer`-Methoden angepasst, um Bloom- und Stern-LOD-Uniforms direkt über diese zentrale Registry zu verwalten, statt sie über separate Funktionen zu streuen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
