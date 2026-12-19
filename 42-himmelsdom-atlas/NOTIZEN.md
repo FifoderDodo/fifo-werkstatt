@@ -5176,3 +5176,12 @@ Ich habe die Tastatur-Shortcuts in eine eigene `KeyboardManager`-Struktur innerh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 554 (19.12.2026 19:36)
+Vorher verstanden: Refactoring der Shader-Logik durch Einführung einer zentralen Shader-Registry in `renderer.js` (als neue Datei), um Shader-Duplikate in `atmosphaere.js` und `himmel.js` zu eliminieren und die Render-Pipeline zu entschlacken. Es kann dabei schiefgehen, dass Uniforms bei der Migration verloren gehen, was zu schwarzen Sternen oder fehlenden Effekten führen könnte.
+
+Erstellt `renderer.js` zur Konsolidierung der Shader-Material-Erstellung und Uniform-Verwaltung; `atmosphaere.js` und `himmel.js` nutzen nun diesen zentralen Pool, um redundante Definitionen zu vermeiden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
