@@ -4978,3 +4978,12 @@ Comet-System in himmel.js implementiert (erzeugeKometen, aktualisiereKometen) mi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 533 (19.12.2026 08:47)
+Vorher verstanden: Dieser Schritt implementiert die zentrale Zeit-Steuerung und Ephemeriden-Anzeige im HUD. Dabei werden Pause/Play-Funktionalität und Zeitraffer-Faktoren (1x, 10x, 100x) in den App-Loop integriert, wobei eine zyklische Abhängigkeit bei der Store-Aktualisierung durch saubere Event-Dispatching-Logik vermieden werden muss.
+
+Implementierung der Zeit-Steuerung durch Modifikation des `dt`-Parameters und der `himmelWinkel`-Berechnung in `app.js` basierend auf `Store.get("zeit.speed")`. Hinzufügen der UI-Elemente für die Zeitsteuerung im `katalogContainer` in der `index.html`. FRAGE: Wie lässt sich die Zeit-Interpolation bei Sprüngen (100x) visuell puffern, um ein Springen der Sterne zu vermeiden?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
