@@ -214,7 +214,7 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   const azim = Math.atan2(zentrum.x, zentrum.z);
   const sektorIdx = Math.floor(((azim + Math.PI) / (Math.PI * 2)) * 12) % 12;
 
-  const spektralKey = (sternbild.spektralKlasse || sternbild.hauptSternKlasse || "G")[0].toUpperCase();
+  const spektralKey = (sternbild.spektralKlasse || sternbild.hauptSternKlasse || "G") ? (sternbild.spektralKlasse || sternbild.hauptSternKlasse || "G")[0].toUpperCase() : "G";
   const spektral = SPEKTRAL_PROFILE[spektralKey] || SPEKTRAL_PROFILE.G;
 
   const hash = (sternbild.name || "Atlas").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
