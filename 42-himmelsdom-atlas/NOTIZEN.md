@@ -5092,3 +5092,12 @@ Habe die HUD-CSS-Struktur durch `grid`-Layouts kompakter gestaltet, `MutationObs
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 545 (19.12.2026 16:02)
+Vorher verstanden: Ich implementiere eine zentrale `RenderPipeline` in einer neuen Datei, um Shader-Logik aus `himmel.js` und `atmosphaere.js` zu bündeln und Duplikate zu entfernen. Dabei besteht das Risiko, dass durch die Entkopplung von `app.js` Referenzen verloren gehen, weshalb ich die Initialisierung streng auf die neue Pipeline ausrichte.
+
+Einführung der `RenderPipeline` zur Bündelung von `ShaderMaterial`-Updates und LOD-Logik, um die "God-Object"-Problematik in `app.js` zu reduzieren und Shader-Duplikate zu eliminieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
