@@ -5110,3 +5110,12 @@ Ich habe `gibKamera`, `gibSteuerZiel` und `konfiguriereAtmosphaere` entfernt, di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 547 (19.12.2026 16:54)
+Vorher verstanden: In diesem Schritt führen wir das Barrierefreiheits-Audit durch, indem wir ARIA-Live-Regionen, Tastatur-Fokus-Handhaber und ein sichtbares Accessibility-Badge im HUD verknüpfen. Dabei könnte schiefgehen, dass Screenreader-Meldungen DOM-Flackern auslösen oder Event-Listener für den Kontrast-Modus fehlschlagen.
+
+ARIA-Live-Attribute, barrierefreie Tastaturnavigation und ein sichtbares Accessibility-Status-Badge wurden im HUD und App-Core verankert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
