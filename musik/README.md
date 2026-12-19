@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdom-Schlummer](2026-12-19T22-51-50.mid) ([Noten](2026-12-19T22-51-50.json)) | 2026-12-19 | 10 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Himmelsdom-Schlummer](2026-12-19T22-45-48.mid) ([Noten](2026-12-19T22-45-48.json)) | 2026-12-19 | 8 s | 126 bpm | klavier, bass, trommel, glocken, cello |
 | [Himmelsdom-Schlummer](2026-12-19T22-32-39.mid) ([Noten](2026-12-19T22-32-39.json)) | 2026-12-19 | 21 s | 92 bpm | klavier, bass, glocken, cello |
 | [Orion-Funkeln im Frost](2026-12-19T20-12-42.mid) ([Noten](2026-12-19T20-12-42.json)) | 2026-12-19 | 36 s | 108 bpm | klavier, bass, glocken, trommel |
