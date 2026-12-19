@@ -4987,3 +4987,12 @@ Implementierung der Zeit-Steuerung durch Modifikation des `dt`-Parameters und de
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 534 (19.12.2026 09:20)
+Vorher verstanden: In diesem Schritt schließen wir Meilenstein M208 ab, indem wir die Ephemeriden-Zeit dynamisch fortschreiben, die Himmelskuppel rotieren und das HUD-Datum samt Uhrzeit live aktualisieren; dabei müssen wir auch die bisher ungenutzten Kometen-Funktionen aus M207 in app.js einbinden, damit keine ungenutzten Exporte verwaisen.
+
+Zeitraffer mit dynamischer Ephemeriden-Datumsanzeige gekoppelt, Himmelskuppel-Rotation angebunden und Kometenaufrufe in den Render-Loop integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
