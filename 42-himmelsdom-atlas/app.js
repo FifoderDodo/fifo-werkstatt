@@ -47,17 +47,9 @@ export const Renderer = {
     this.kamera.updateProjectionMatrix();
 
     this.steuerZiel = steuerung(this.kamera, this.gl);
-
-    window.__himmelsSzene = this.szene;
-    window.__himmelsKamera = this.kamera;
-
-    new MutationObserver(() => {
-      document.querySelectorAll("canvas").forEach(c => { if (c !== this.gl.domElement) c.remove(); });
-    }).observe(document.body, { childList: true });
-
     this.gl.domElement.addEventListener("webglcontextlost", (ev) => {
       ev.preventDefault();
-      console.warn("[Himmelsdom] WebGL-Kontext verloren.");
+      console.warn("[Himmelsdom] Kontext verloren.");
     });
     this.gl.domElement.addEventListener("webglcontextrestored", () => {
       this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
@@ -97,14 +89,7 @@ export const Renderer = {
   resetKamera() {
     this.kamera.position.set(0, 2, 24);
     this.kamera.lookAt(0, 0, 0);
-    if (this.steuerZiel) this.steuerZiel.set(0, 0, 0);
     this.kamera.updateProjectionMatrix();
-  },
-
-  rendere() {
-    if (this.gl.getContext()?.isContextLost()) return;
-    this.gl.setClearColor(0x030714, 1);
-    this.gl.render(this.szene, this.kamera);
   }
 };
 
@@ -221,7 +206,7 @@ export const App = {
       const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
       _letzteZeit = jetzt;
       me.frame(dt);
-      Renderer.rendere();
+      Renderer.pipeline.rendere();
     });
   },
 
