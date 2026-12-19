@@ -5009,3 +5009,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 536 (19.12.2026 10:01)
+Vorher verstanden: Ich erstelle eine zentrale RenderPipeline-Basis, um die Shader-Duplikate für Sterne und Cluster zwischen atmosphaere.js und himmel.js zu eliminieren. Dabei achte ich auf eine saubere Import-Struktur, um zirkuläre Abhängigkeiten zu vermeiden und die Wartbarkeit der Shader-Chunks zu erhöhen.
+
+Ich habe renderPipeline.js erstellt, um Shader-Konstanten und GLSL-Code zentral zu verwalten, und himmel.js sowie atmosphaere.js darauf umgestellt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
