@@ -5119,3 +5119,12 @@ ARIA-Live-Attribute, barrierefreie Tastaturnavigation und ein sichtbares Accessi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 548 (19.12.2026 17:14)
+Vorher verstanden: Dieser Schritt implementiert globale Tastatur-Shortcuts zur Steuerung des Himmelsdom-Atlas, um die Zugänglichkeit und Workflow-Effizienz zu erhöhen. Dabei ist darauf zu achten, dass bestehende Browser-Shortcuts nicht blockiert werden und die Event-Handler sauber in der `App` registriert sind.
+
+Implementierung von Tastatur-Shortcuts (Space für Zeitpause, Tasten 1-3 für Zeit-Skalierung, 'h' für Hilfe-Toggle). Ich habe zudem die Render-Pipeline leicht gestrafft, indem ich ungenutzte Export-Reste entfernt habe. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
