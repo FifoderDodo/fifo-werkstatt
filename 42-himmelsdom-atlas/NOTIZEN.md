@@ -5283,3 +5283,13 @@ Ich habe die `RenderPipeline` um eine `uniformRegistry` erweitert und die `App` 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 565 (19.12.2026 23:53)
+Vorher verstanden: Ich implementiere eine zentrale `ShaderRegistry` in `RenderPipeline`, die sämtliche Uniform-Updates für Bloom, LOD und Sternen-Effekte bündelt, um die Abhängigkeiten zwischen den Modulen zu entflechten. Dabei besteht das Risiko, dass die Shader-Referenzen während des Initialisierungsprozesses kurzzeitig nicht verfügbar sind, was ich durch ein einfaches Registrierungssystem abfange.
+
+Ich habe `RenderPipeline` in `app.js` um die `ShaderRegistry` erweitert und die Uniform-Verwaltung aus `atmosphaere.js` in diese zentrale Instanz überführt, um das "God-Object"-Problem zu mindern. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of null (reading 'getContext')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (restlicher Code)\nApp = {…}; actions = {…}').)
+```
