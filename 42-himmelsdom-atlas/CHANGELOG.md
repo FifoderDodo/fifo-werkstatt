@@ -859,3 +859,7 @@
 ## Version 213 – 19.12.2026
 - Meilenstein: Politur: HUD-Layout-Optimierung, Toter-Code-Bereinigung und Pipeline-Stärkung.
 - Ich habe `gibKamera`, `gibSteuerZiel` und `konfiguriereAtmosphaere` entfernt, die HUD-Styles in `index.html` auf eine kompaktere Grid-Struktur umgestellt und in `app.js` den Fokus-Code sowie ungenutzte Importe bereinigt. Der `RenderPipeline`-Ansatz ist nun zentraler verankert.
+
+## Version 214 – 19.12.2026
+- Meilenstein: M210: Barrierefreiheits-Audit durchführen.
+- ARIA-Live-Attribute, barrierefreie Tastaturnavigation und ein sichtbares Accessibility-Status-Badge wurden im HUD und App-Core verankert.
