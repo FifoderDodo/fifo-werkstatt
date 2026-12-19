@@ -246,6 +246,28 @@ export const App = {
       timer = setTimeout(() => { if (hinweisBox && !Store.get("ruhe.aktiv")) hinweisBox.style.opacity = "0.75"; }, 4000);
     };
 
+    const kontrastKnopf = document.getElementById("kontrastKnopf");
+    if (kontrastKnopf) {
+      kontrastKnopf.addEventListener("click", () => {
+        const akt = !Store.get("ansicht.kontrastHoch");
+        Store.set("ansicht.kontrastHoch", akt);
+        Store.emit("ansicht:kontrast", { aktiv: akt });
+        kontrastKnopf.classList.toggle("aktiv", akt);
+        const a11yEl = document.getElementById("a11yText");
+        if (a11yEl) a11yEl.textContent = akt ? "Hoher Kontrast aktiv" : "ARIA & Screenreader bereit";
+      });
+    }
+
+    Store.subscribe("fokus:wechsel", (p) => {
+      if (p?.sternbild) {
+        const a11yEl = document.getElementById("a11yText");
+        const katStatus = document.getElementById("katalogStatus");
+        const msg = `Sternbild: ${p.sternbild.name}`;
+        if (a11yEl) a11yEl.textContent = msg;
+        if (katStatus) katStatus.textContent = msg;
+      }
+    });
+
     window.addEventListener("keydown", (e) => {
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       const t = e.key.toLowerCase();
