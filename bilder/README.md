@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenstaub-Walzer: Regenbogen-Metamorphose
+2026-12-19
+
+![Sternenstaub-Walzer: Regenbogen-Metamorphose](20261219-104521.svg)
+
 ### Sternenstaub-Walzer
 2026-12-19
 
