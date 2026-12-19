@@ -4941,3 +4941,12 @@ Neue Datei kometen.js erstellt mit Kometen-Klasse (elliptische Bahnen via Catmul
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 529 (19.12.2026 01:55, von Fifos KI)
+Vorher verstanden: Implementiere M207 (dynamische Kometenbahnen) ordnungsgemäß, da die Datei kometen.js fehlt und der Meilenstein im PLAN.md noch nicht abgehakt ist; gleichzeitig toten Code (zeichneVignettenLegende) bereinigen und visuell prüfen, ob die Szene sauber läuft.
+
+kometen.js neu erstellt mit 4 Kometen auf elliptischen Bahnen (Catmull-Rom-Splines) und Partikel-Schweifen; in himmel.js importiert, initialisiert und im Update-Loop aufgerufen; ungenutzten Export zeichneVignettenLegende aus kameraSteuerung.js entfernt; PLAN.md M207 abgehakt und Nächstes-Mal-Eintrag ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
