@@ -5128,3 +5128,12 @@ Implementierung von Tastatur-Shortcuts (Space für Zeitpause, Tasten 1-3 für Ze
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 549 (19.12.2026 17:35)
+Vorher verstanden: Ich implementiere ein zentrales `RenderPipeline`-Modul, um die Shader-Logik zu bündeln und die Zirkularität in `app.js` aufzulösen, während ich Tastatur-Shortcuts für die Kamera- und Zeitsteuerung ergänze. Dabei besteht das Risiko, dass durch die Umstrukturierung der Render-Pipeline die initialisierten 3D-Objekte kurzzeitig nicht mehr korrekt mit der Kamera oder der `requestAnimationFrame`-Schleif
+
+`RenderPipeline` als zentrale Klasse angelegt, `app.js` bereinigt, um Abhängigkeiten zu entkoppeln; Shortcuts (Pfeiltasten, Leertaste, Zeit-Tasten) direkt in die `RenderPipeline` integriert. FRAGE: Wäre eine generische Shader-Registry zur Verwaltung der `uniforms` performanter als das direkte Update über die Pipeline-Klasse? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
