@@ -4959,3 +4959,13 @@ Erstelle kometen.js mit Spline-Bahnen und Partikel-System, binde es in himmel.js
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine leere, nahezu schwarze 3D-Szene, in der das angekündigte Sternenfeld komplett fehlt. Es ist lediglich ein UI-Panel oben links mit Systeminformationen sowie). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der 'Himmelsdom-Atlas') ist nicht vorhanden; das Bild zeigt keine Sterne oder Teilchen, sondern nur eine schwarze Fläche. Die Szene ist inhaltlich leer und zeigt somit eine kritische Fehlfunktion der Darstellung. Behebe genau das.
 ```
+
+## Teil 531 (19.12.2026 08:31)
+Vorher verstanden: Ich implementiere M207 (dynamische Kometenbahnen) als neuen Meilenstein, indem ich in `himmel.js` ein Kometen-System mit 3–5 Kometen auf elliptischen Spline-Bahnen und Schweif-Partikeln hinzufüge, ohne die bestehende Sternenfeld-Darstellung zu brechen.
+
+Neue Datei `kometen.js` erstellt für saubere Modultrennung; `himmel.js` importiert und nutzt die Kometen-Funktionen im bestehenden Update-Loop; Camera-Position und Shader bleiben unberührt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeSternschnuppen is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeKometen(gruppe); aktualisiereKometen(dt); erzeugeSternschnuppen(gruppe); ').)
+```
