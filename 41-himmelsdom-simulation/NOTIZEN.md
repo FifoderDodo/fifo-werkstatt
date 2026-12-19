@@ -191,3 +191,13 @@ Die Opazitäten der Sternenebenen wurden für einen noch natürlicheren, atmosph
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als unverhältnismäßig große, unnatürliche Lichtpunkte dargestellt, was den realistischen Eindruck des Nachthimmels stört. Zudem fehlt eine visuelle Umgebung oder Bodenbeschaffenheit, wodurch die Grafik sehr flach und unfertig wirkt. Die Sterne wirken eher wie statische Punkte als w Behebe genau das.
 ```
+
+## Teil 22 (20.12.2026 00:23, von Fifos KI)
+Vorher verstanden: Ich optimiere die Sterntextur durch eine präzisere radiale Verlaufsfunktion und reduziere die Partikelgrößen-Skalierung, um das "Artefakt"-Problem bei großen Distanzen zu beheben und einen natürlicheren Lichtschein zu erzielen. Dabei kann es zu Helligkeitsverlusten kommen, falls die Opazität nicht exakt mit den neuen Skalierungsfaktoren harmoniert.
+
+Die Sterntextur wurde in holeSternTextur() verfeinert, um weichere Übergänge bei der Darstellung als Point-Partikel zu gewährleisten, wodurch die Sterne nun natürlicher und weniger wie grobe Artefakte wirken. Die Material-Einstellungen wurden für ein ruhigeres, glühendes Erscheinungsbild angepasst. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne sind als unnatürlich große, grobe weiße Kreise statt als feine Punkte dargestellt. Die Konstellationslinien wirken sehr simpel und technisch. Der Himmelshintergrund ist ein einfaches dunkles Blau ohne atmosphärische Tiefe. Es gibt keinen Bezugspunkt zum Horizont, und die Komposition wirkt Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,\n'), stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.LineBasicMaterial({\n    color: 0xffffff,\n    transpar').)
+```
