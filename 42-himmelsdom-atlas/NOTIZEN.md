@@ -4996,3 +4996,16 @@ Zeitraffer mit dynamischer Ephemeriden-Datumsanzeige gekoppelt, Himmelskuppel-Ro
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 535 (19.12.2026 09:43)
+Vorher verstanden: Wir führen eine modulare Shader-Pipeline-Basisklasse `renderPipeline.js` ein, die Shader-Chunks (wie radiale Halo/Kern-Berechnung, atmosphärische Extinktion und Rayleigh-Streuung) sowie einheitliche Uniform-Verwaltung bündelt; dabei müssen die Shader-Materialien in `himmel.js` und `atmosphaere.js` die gemeinsamen Chunks nutzen, ohne dass Syntaxfehler in den GLSL-Shader-Strings auftreten.
+
+`renderPipeline.js` geschaffen, um wiederkehrende GLSL-Shader-Snippets (Kern/Halo-Berechnung, atmosphärische Streuung) und Uniforms zentral zu bündeln, `atmosphaere.js` und `himmel.js` daran angebunden und PLAN.md für M209 aktualisiert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'import { SHADER_KONSTANTEN } from "./atmosphaere.js";').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
