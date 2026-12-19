@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Käfers Abendregen im Abendlicht
+2026-12-19
+
+![Serie Himmelsdom: Käfers Abendregen im Abendlicht](20261219-181545.svg)
+
 ### Sternenglanz im Winterdodo-Nest
 2026-12-19
 
