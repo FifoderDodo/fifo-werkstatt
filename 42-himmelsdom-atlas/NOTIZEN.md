@@ -5101,3 +5101,12 @@ Einführung der `RenderPipeline` zur Bündelung von `ShaderMaterial`-Updates und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 546 (19.12.2026 16:25)
+Vorher verstanden: Ich optimiere das HUD-Layout durch CSS-Anpassungen für bessere Lesbarkeit und räume in app.js und atmosphaere.js nicht genutzten Code auf, um die Render-Pipeline zu entschlacken. Dabei muss ich vorsichtig sein, die `RenderPipeline` nicht durch zu radikale Entkoppelung von den Shader-Uniforms zu beschädigen, die für das visuelle Erscheinungsbild kritisch sind.
+
+Ich habe `gibKamera`, `gibSteuerZiel` und `konfiguriereAtmosphaere` entfernt, die HUD-Styles in `index.html` auf eine kompaktere Grid-Struktur umgestellt und in `app.js` den Fokus-Code sowie ungenutzte Importe bereinigt. Der `RenderPipeline`-Ansatz ist nun zentraler verankert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
