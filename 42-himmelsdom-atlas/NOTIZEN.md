@@ -4909,3 +4909,17 @@ Politur-Meilenstein in PLAN.md eingefügt; toten Code aus atmosphaere.js, app.js
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 526 (19.12.2026 00:59, von Fifos KI)
+Vorher verstanden: Ich implementiere M207: 3-5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln. Dazu erstelle ich ein neues Modul `kometen.js` mit orbitaler Mechanik (Kepler-Gleichung für elliptische Bahnen), Spline-Interpolation für glatte Pfade und einem Partikelsystem für die Schweife, das sich vom Zentrum weg orientiert. Integration in `app.js` und `himmel.js` für den Render-Loop.
+
+Neues Modul `kometen.js` erstellt mit elliptischen Orbits (Kepler), Catmull-Rom-Splines für Bahnvisualisierung, Partikel-Schweife mit Billboard-Orientierung zum Zentrum. In `app.js` importiert, initialisiert und im Frame-Loop aktualisiert. PLAN.md: M207 abgehakt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 206 (nächste Hauptversion)\n- [x] Fix: GLSL-Shader-Fehler').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
