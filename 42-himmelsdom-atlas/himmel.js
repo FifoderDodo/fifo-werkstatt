@@ -126,9 +126,9 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1000) {
     const mat = new THREE.ShaderMaterial({
       uniforms: { uOpazitaet: { value: 0.25 } },
       vertexShader: `attribute vec3 color; varying vec3 vFarbe; void main(){ vFarbe=color; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp(240.0/max(12.0,-mv.z),1.8,4.4); gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(vFarbe, exp(-d*d*4.5)*(1.0-d)*uOpazitaet); }`,
-    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-  });
+      fragmentShader: `uniform float uOpazitaet; varying vec3 vFarbe; void main(){ float d=length(gl_PointCoord-0.5)*2.0; if(d>1.0) discard; gl_FragColor=vec4(vFarbe, exp(-d*d*4.5)*(1.0-d)*uOpazitaet); }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    });
   _staubMesh = new THREE.Points(geo, mat);
   _staubMesh.name = "MilchstrassenStaub";
   gruppe.add(_staubMesh);
