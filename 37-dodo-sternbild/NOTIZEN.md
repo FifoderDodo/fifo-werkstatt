@@ -89,3 +89,12 @@ Ich habe den neunten Stern für den Flügel in die Koordinatenliste aufgenommen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 11 (19.12.2026 17:02)
+Vorher verstanden: Dieser Schritt benennt das Sternbild in der Infobox offiziell als „Der Große Dodo-Bär“ um, um den Bezug zum Sternenbuch zu festigen. Dabei muss darauf geachtet werden, dass die HTML-Struktur der Infobox sauber bleibt und das CSS-Layout die etwas längere Überschrift korrekt umbricht.
+
+Ich habe den Titel in der Infobox zu „Der Große Dodo-Bär (Raphus)“ aktualisiert, damit er nun exakt mit dem Eintrag auf Seite 25 des Sternenbuchs übereinstimmt. Das Projekt ist damit abgeschlossen und vollständig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
