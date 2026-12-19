@@ -5149,3 +5149,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function los(jedesBild = ()'), buehne.js (ALT-Text nicht genau einmal gefunden: 'steuerung(kamera, renderer, ziel = new THREE.Vector3(0, 0.5, 0);').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 551 (19.12.2026 18:30)
+Vorher verstanden: Ich implementiere eine zentrale RenderPipeline-Klasse in app.js, um die Shader-Logik (Sternfunkeln, Cluster, LOD) zu bündeln und die zirkulären Abhängigkeiten durch eine saubere Kapselung der Rendering-Schleife zu entkoppeln. Dabei achte ich darauf, dass `los()` aus `buehne.js` weiterhin korrekt die Pipeline-Aktualisierung aufruft, ohne Syntaxfehler zu verursachen.
+
+`RenderPipeline` als zentrale Instanz in `app.js` erstellt; `app.js` Logik wurde gestrafft, um die Shader-Updates nun über diese Pipeline laufen zu lassen. M211-Fortschritt: System-Optimierung durch Reduktion der globalen Funktionsaufrufe. FRAGE: Wie lässt sich die Performance beim initialen Rendern von 5000 Sternen ohne `frustumCulled = false` weiter steigern, falls die Bildrate bei komplexen Sha (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise wie unregelmäßige, farblich etwas monotone Klumpen statt wie feine Lichtpunkte. Die Benutzeroberfläche am linken Rand wirkt überladen und verdeckt einen signifikanten Teil des astronomischen Raums, was die visuelle Klarheit stört. Es gibt keine direkten Überl Behebe genau das.
+```
