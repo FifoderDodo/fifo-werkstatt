@@ -1,6 +1,6 @@
 // app.js – Haupteinstiegspunkt mit modularer Trennung von Renderer und Anwendungslogik
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js";
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
@@ -121,6 +121,8 @@ export const App = {
   letzterFrameStempel: performance.now(),
   geglaetteteFrameZeit: 16.6,
   drosselFaktor: 1.0,
+  simulierteSekunden: 0,
+  basisDatum: new Date(2026, 4, 12, 22, 0, 0).getTime(),
   _frameZaehler: 0,
 
   starte() {
@@ -140,6 +142,7 @@ export const App = {
     // Sternschnuppen werden in himmel.js erzeugt und via aktualisiereHimmel gepflegt
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
     erzeugeIAUGrenzen(this.himmelRotation);
+    erzeugeKometen(this.himmelRotation);
 
     aktiviereSternFunkeln(sternMesh);
     aktiviereSpektralFarben(true);
@@ -321,11 +324,29 @@ export const App = {
 
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
     const simDt = dt * zeitSpeed;
+    this.simulierteSekunden += simDt * 120.0; // 1 Sekunde Echtzeit = 2 Minuten Himmelslauf bei 1x
+
+    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (this.simulierteSekunden * 0.0000727);
+    if (this.himmelRotation) {
+      this.himmelRotation.rotation.y = himmelWinkel;
+    }
+
+    if (this._frameZaehler % 10 === 0) {
+      const datumEl = document.getElementById("datumAnzeige");
+      if (datumEl) {
+        const aktZeit = new Date(this.basisDatum + this.simulierteSekunden * 1000);
+        const y = aktZeit.getFullYear();
+        const m = String(aktZeit.getMonth() + 1).padStart(2, "0");
+        const d = String(aktZeit.getDate()).padStart(2, "0");
+        const hh = String(aktZeit.getHours()).padStart(2, "0");
+        const mm = String(aktZeit.getMinutes()).padStart(2, "0");
+        datumEl.textContent = `${y}-${m}-${d} ${hh}:${mm}`;
+      }
+    }
 
     aktualisiereHimmel(Renderer.kamera, simDt);
+    aktualisiereKometen(simDt);
     aktualisiereAtmosphaere(Renderer.kamera, simDt);
-
-    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (jetzt * 0.0000727 * zeitSpeed);
 
     aktualisiereDeepSpaceNebel(simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereLinienWachstum(dt);
