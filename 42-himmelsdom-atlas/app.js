@@ -20,7 +20,17 @@ export class RenderPipeline {
     this.kamera = kamera;
     this.renderer = renderer;
     this.drosselFaktor = 1.0;
+    this.uniformRegistry = new Map();
   }
+  
+  registriereUniform(name, uniform) {
+    this.uniformRegistry.set(name, uniform);
+  }
+
+  updateUniform(name, val) {
+    if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
+  }
+
   rendere() {
     if (this.renderer.getContext()?.isContextLost()) return;
     this.renderer.setClearColor(0x030714, 1);
