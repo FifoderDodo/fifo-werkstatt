@@ -276,16 +276,19 @@ export const App = {
 
     window.addEventListener("keydown", (e) => {
       if (e.target?.tagName === "INPUT" || e.target?.tagName === "TEXTAREA") return;
-      const t = e.key.toLowerCase();
-      const shortcuts = {
-        "h": () => { const akt = !Store.get("ruhe.aktiv"); Store.set("ruhe.aktiv", akt); Store.emit(akt ? "ruhe:an" : "ruhe:aus"); },
+      const k = e.key.toLowerCase();
+      const actions = {
+        "h": () => { const a = !Store.get("ruhe.aktiv"); Store.set("ruhe.aktiv", a); Store.emit(a ? "ruhe:an" : "ruhe:aus"); },
         "r": () => resetKameraAufStandard(),
         "0": () => resetKameraAufStandard(),
-        "+": () => { const s = Store.get("zeit.speed") || 1; Store.set("zeit.speed", s * 2); },
-        "-": () => { const s = Store.get("zeit.speed") || 1; Store.set("zeit.speed", Math.max(0, s * 0.5)); }
+        "+": () => Store.set("zeit.speed", (Store.get("zeit.speed") ?? 1) * 2),
+        "-": () => Store.set("zeit.speed", Math.max(0, (Store.get("zeit.speed") ?? 1) * 0.5)),
+        "escape": () => { if(Store.get("ruhe.aktiv")) { Store.set("ruhe.aktiv", false); Store.emit("ruhe:aus"); } }
       };
-      if (shortcuts[t]) shortcuts[t]();
-      this.resetHinweis();
+      if (actions[k]) {
+        actions[k]();
+        this.resetHinweis();
+      }
     });
 
     Renderer.gl.domElement.addEventListener("pointerdown", () => this.hideHinweis());
