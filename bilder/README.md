@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Atlas des Regens
 2026-12-19
 
-![Atlas des Regens](20261219-124852.svg)
+![Atlas des Regens](20261219-125400.svg)
 
 ### Regendodo 2: Der leuchtende Horizont
 2026-12-19
