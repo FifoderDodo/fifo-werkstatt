@@ -420,8 +420,10 @@ export function konfiguriereBloomUniforms(opt = {}) {
   const bloom = { bloomSchwelle: opt.bloomSchwelle ?? 0.35, leuchtStaerke: opt.leuchtStaerke ?? 1.4 };
   _basisBloomSchwelle = bloom.bloomSchwelle;
   _basisLeuchtStaerke = bloom.leuchtStaerke;
-  if (_funkelUniforms?.uBloomSchwelle) _funkelUniforms.uBloomSchwelle.value = _basisBloomSchwelle;
-  if (_clusterUniforms?.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value = _basisLeuchtStaerke;
+  if (window.APP_PIPELINE) {
+    window.APP_PIPELINE.updateUniform("bloomSchwelle", _basisBloomSchwelle);
+    window.APP_PIPELINE.updateUniform("leuchtStaerke", _basisLeuchtStaerke);
+  }
 }
 
 export function konfiguriereSternLOD(opt = {}) {
