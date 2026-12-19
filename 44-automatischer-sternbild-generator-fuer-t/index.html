@@ -24,8 +24,8 @@ function waehleSternbild(name) {
 const auswahl = document.createElement("select");
 auswahl.style.cssText = [
   "position:fixed", "top:18px", "left:18px", "z-index:20",
-  "padding:10px 16px", "border-radius:12px",
-  "background:rgba(12, 18, 44, 0.78)",
+  "padding:6px 12px", "border-radius:8px",
+  "background:rgba(12, 18, 44, 0.85)",
   "backdrop-filter:blur(10px)",
   "border:1px solid rgba(140, 175, 255, 0.38)",
   "box-shadow:0 6px 20px rgba(0, 0, 0, 0.45)",
@@ -50,15 +50,15 @@ document.body.appendChild(auswahl);
 const info = document.createElement("div");
 info.style.cssText = [
   "position:fixed", "top:18px", "right:18px", "z-index:20",
-  "padding:10px 16px", "border-radius:12px", "text-align:right",
-  "background:rgba(12, 18, 44, 0.66)",
+  "padding:6px 12px", "border-radius:8px", "text-align:right",
+  "background:rgba(12, 18, 44, 0.85)",
   "backdrop-filter:blur(10px)",
   "border:1px solid rgba(140, 175, 255, 0.28)",
   "box-shadow:0 6px 20px rgba(0, 0, 0, 0.4)",
   "color:#c8daff", "font-family:system-ui, -apple-system, sans-serif",
   "pointer-events:none"
 ].join(";");
-info.innerHTML = `<div style="font-weight:600;font-size:14px;letter-spacing:1.3px;color:#f2f7ff;">FIFOS STERNEN-ATLAS</div><div style="font-size:12px;opacity:0.86;margin-top:3px;">Ziehen: Drehen · Rad: Zoomen · Hover: Sternname</div>`;
+info.innerHTML = `<div style="font-weight:600;font-size:12px;letter-spacing:1px;color:#f2f7ff;">FIFOS STERNEN-ATLAS</div><div style="font-size:10px;opacity:0.86;margin-top:2px;">Ziehen: Drehen · Rad: Zoomen · Hover: Sternname</div>`;
 document.body.appendChild(info);
 
 // Sanfte Rotation für räumliche Dynamik
