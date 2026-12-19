@@ -844,3 +844,10 @@
 ## Version 210 – 19.12.2026
 - Meilenstein: M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
 - Zeitraffer mit dynamischer Ephemeriden-Datumsanzeige gekoppelt, Himmelskuppel-Rotation angebunden und Kometenaufrufe in den Render-Loop integriert.
+
+## Version 211 – 19.12.2026
+- Meilenstein: Fix: Shader-Fehler behoben, Katalog-Buttons optimiert.
+- Meilenstein: Politur: Code-Hygiene und Shader-Glättung.
+- Meilenstein: M207: Dynamische Kometenbahnen implementiert.
+- Meilenstein: M208: Zeit-Steuerung und Datums-HUD fertiggestellt.
+- `renderPipeline.js` erstellt und als zentrale Schnittstelle für Stern- und Cluster-Shader in `atmosphaere.js` sowie `himmel.js` eingebunden. Meilenstein M209 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
