@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Atlas der Morgenringe
+2026-12-19
+
+![Atlas der Morgenringe](20261219-135225.svg)
+
 ### Atlas des Regens
 2026-12-19
 
