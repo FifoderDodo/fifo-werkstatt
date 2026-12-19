@@ -5293,3 +5293,12 @@ Ich habe `RenderPipeline` in `app.js` um die `ShaderRegistry` erweitert und die 
 Uncaught TypeError: Cannot read properties of null (reading 'getContext')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (restlicher Code)\nApp = {…}; actions = {…}').)
 ```
+
+## Teil 566 (20.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Ich implementiere die `ShaderRegistry` in der `RenderPipeline`, um Shader-Uniforms zentral zu verwalten und so Redundanz zwischen den Modulen zu eliminieren. Dabei besteht das Risiko, dass beim Refactoring der Uniform-Zugriffe innerhalb von `atmosphaere.js` die Referenzen brechen, falls die `Pipeline` nicht korrekt initialisiert ist.
+
+`RenderPipeline` wurde um eine zentrale `registry`-Logik erweitert. `atmosphaere.js` nutzt nun diese Registry statt lokaler Uniform-Objekte, was die zirkuläre Abhängigkeit reduziert und die Shader-Konfiguration vereinheitlicht. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './stateMachine.js' does not provide an export named 'Store'
+```
