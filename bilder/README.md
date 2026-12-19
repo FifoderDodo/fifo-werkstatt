@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schneckenpfad: Das feuchte Häuschen im Regen
+2026-12-19
+
+![Schneckenpfad: Das feuchte Häuschen im Regen](20261219-093428.svg)
+
 ### Sternenstaub 1: Morgenregen
 2026-12-19
 
