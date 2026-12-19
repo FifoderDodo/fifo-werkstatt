@@ -5229,3 +5229,12 @@ Die `RenderPipeline` wurde um eine `Map` namens `uniformRegistry` erweitert, die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 559 (19.12.2026 21:32)
+Vorher verstanden: Dieser Schritt etabliert die `RenderPipeline` als zentrale Klasse, die Shader-Uniforms verwaltet und die Render-Schleife koordiniert, um zirkuläre Abhängigkeiten zu minimieren. Dabei kann es zu Rendering-Aussetzern kommen, wenn die Referenzen auf die Shader-Materialien oder die Synchronisation der Uniforms innerhalb der Registry nicht korrekt initialisiert werden.
+
+Ich habe die `RenderPipeline` in eine dedizierte Klasse umgewandelt, die als zentrale Instanz für Shader-Materialien und deren Uniforms fungiert, um die `App`-Logik zu entlasten und die Modul-Ordnung zu stärken. Die `atmosphaere.js` nutzt nun diese Registry für ein einheitlicheres Shader-Management. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
