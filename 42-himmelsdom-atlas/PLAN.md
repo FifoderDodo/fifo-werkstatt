@@ -26,6 +26,9 @@
 - [x] Fix: GLSL-Shader-Fehler (uStroemung) im DeepSpaceNebel behoben, Stern-Funkel-Shader (Kern/Halo) wieder sichtbar gemacht und Katalog-Buttons auf dunkles Glas-Design umgestellt.
 - [x] Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt, Shader-Uniforms geglättet, Framezeit < 16 ms gehalten.
 - [x] M207: Dynamische Kometenbahnen – 3 bis 5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln.
-- [ ] M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
+- [x] M208: Verbesserte Zeit-Steuerung und Ephemeriden-Anzeige – Pause/Play, Zeitraffer (1x/10x/100x) und Datumsanzeige im HUD.
 - [ ] M209: Zentrale RenderPipeline-Bündelung – Gemeinsame Shader-Basis für Sterne, Cluster und Nebel ohne Duplikation.
 - [ ] M210: Barrierefreiheits-Audit – Vollständige Tastatur-Fokus-Reihenfolge, Screenreader-Ansagen und Braille-Export-Prüfung.
+
+## Nächstes Mal
+Die Zeit-Steuerung mit Ephemeriden-Simulation läuft flüssig und aktualisiert Kuppeldrehung sowie Datums-HUD präzise. Beim nächsten Meilenstein bündeln wir die Render-Pipeline, um Shader-Duplikate in himmel.js und atmosphaere.js zu eliminieren.
