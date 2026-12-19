@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Froststern
+2026-12-19
+
+![Froststern](20261219-185645.svg)
+
 ### Serie Himmelsdom: Käfers Abendregen im Abendlicht
 2026-12-19
 
