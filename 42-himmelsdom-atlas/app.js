@@ -1,4 +1,4 @@
-// app.js – Haupteinstiegspunkt mit modularer Trennung von Renderer und Anwendungslogik
+// app.js – Haupteinstiegspunkt für die Himmelsdom-Simulation
 import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js";
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js";
@@ -206,6 +206,7 @@ export const App = {
     const me = this;
     let _letzteZeit = performance.now();
     Renderer.gl.setAnimationLoop(() => {
+      if (Renderer.gl.getContext()?.isContextLost()) return;
       const jetzt = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
       _letzteZeit = jetzt;
