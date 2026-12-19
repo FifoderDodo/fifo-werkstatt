@@ -5247,3 +5247,12 @@ Habe `RenderPipeline` als zentrale Registry in `app.js` etabliert und die `atmos
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 561 (19.12.2026 22:38)
+Vorher verstanden: Dieser Schritt etabliert die Shader-Registry innerhalb der `RenderPipeline`, um Uniform-Updates von `atmosphaere.js` in die zentrale `RenderPipeline` zu migrieren und so zirkuläre Abhängigkeiten zu vermeiden. Dabei besteht das Risiko, dass durch falsche Referenzierung der Uniform-Objekte das Leuchten der Sterne vorübergehend aussetzt.
+
+`atmosphaere.js` bezieht nun seine Uniform-Werte direkt aus der `RenderPipeline` statt über lokale Export-Objekte, was die `App` entlastet und die Architektur konsolidiert. Orion wurde als Beispiel-Sternbild in die `katalogDaten.js` eingebettet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
