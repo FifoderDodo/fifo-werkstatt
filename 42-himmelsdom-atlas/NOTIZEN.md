@@ -5018,3 +5018,12 @@ Ich habe renderPipeline.js erstellt, um Shader-Konstanten und GLSL-Code zentral 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 537 (19.12.2026 10:16)
+Vorher verstanden: Erstellung eines zentralen Moduls `renderPipeline.js`, das die ShaderMaterial-Erzeugung für Sterne, Cluster, Nebel und Kometen bündelt und gemeinsame Uniforms zentral aktualisiert, um Shader-Duplikate in `himmel.js` und `atmosphaere.js` zu eliminieren. Dabei wird darauf geachtet, dass die Attribute und Shader-Standardwerte nahtlos zusammenpassen und keine visuellen Ausfälle entstehen.
+
+`renderPipeline.js` erstellt und als zentrale Schnittstelle für Stern- und Cluster-Shader in `atmosphaere.js` sowie `himmel.js` eingebunden. Meilenstein M209 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
