@@ -4950,3 +4950,12 @@ kometen.js neu erstellt mit 4 Kometen auf elliptischen Bahnen (Catmull-Rom-Splin
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 530 (19.12.2026 08:07)
+Vorher verstanden: Ich implementiere M207 (Dynamische Kometenbahnen) wirklich – 4 Kometen auf elliptischen Catmull-Rom-Spline-Bahnen mit Partikel-Schweifen, integriert in himmel.js, ungenutzten Code entferne, Meilenstein abhaken. Dabei achte ich auf Performanz (<16ms) und saubere Modulgrenzen.
+
+Erstelle kometen.js mit Spline-Bahnen und Partikel-System, binde es in himmel.js ein (Initialisierung + Update), entferne zeichneVignettenLegende aus kameraSteuerung.js, hacke M207 in PLAN.md ab und füge Rückblick hinzu. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine leere, nahezu schwarze 3D-Szene, in der das angekündigte Sternenfeld komplett fehlt. Es ist lediglich ein UI-Panel oben links mit Systeminformationen sowie). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der 'Himmelsdom-Atlas') ist nicht vorhanden; das Bild zeigt keine Sterne oder Teilchen, sondern nur eine schwarze Fläche. Die Szene ist inhaltlich leer und zeigt somit eine kritische Fehlfunktion der Darstellung. Behebe genau das.
+```
