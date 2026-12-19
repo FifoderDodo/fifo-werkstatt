@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Gefrorenes Geleucht](2026-12-19T15-11-56.mid) ([Noten](2026-12-19T15-11-56.json)) | 2026-12-19 | 60 s | 64 bpm | klavier, bass, glocken, cello, floete |
 | [Atlas-Glitzern zum Morgen](2026-12-19T08-23-39.mid) ([Noten](2026-12-19T08-23-39.json)) | 2026-12-19 | 46 s | 84 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T23-11-12.mid) ([Noten](2026-12-18T23-11-12.json)) | 2026-12-18 | 21 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T22-59-49.mid) ([Noten](2026-12-18T22-59-49.json)) | 2026-12-18 | 37 s | 105 bpm | klavier, bass, glocken |
