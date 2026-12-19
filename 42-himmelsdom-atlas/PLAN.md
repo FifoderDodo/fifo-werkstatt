@@ -5,7 +5,8 @@
 - [x] M208: Zeit-Steuerung und Datums-HUD fertiggestellt.
 - [x] M209: Zentrale Render-Pipeline bündeln.
 - [x] Politur: HUD-Layout-Optimierung, Toter-Code-Bereinigung und Pipeline-Stärkung.
-- [ ] M210: Barrierefreiheits-Audit durchführen.
+- [x] M210: Barrierefreiheits-Audit durchführen.
+- [ ] M211: Finale System-Optimierung und Tastatur-Shortcuts.
 
 ## Nächstes Mal
-Das HUD ist nun deutlich aufgeräumter und die Pipeline-Struktur robuster. Im nächsten Schritt steht das Barrierefreiheits-Audit an, um die Bedienbarkeit für alle Nutzergruppen zu gewährleisten.
+Das Barrierefreiheits-Audit wurde erfolgreich durchgeführt. Screenreader-Labels, ARIA-Live-Regionen und ein visuelles Accessibility-Badge wurden in den Atlas integriert. Beim nächsten Schritt erfolgt die finale System-Optimierung.
