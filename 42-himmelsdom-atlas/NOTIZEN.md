@@ -5265,3 +5265,12 @@ Die `RenderPipeline` Klasse wurde um eine `shaderRegistry` erweitert, die Unifor
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 563 (19.12.2026 23:33)
+Vorher verstanden: Ich implementiere heute die `RenderPipeline` Klasse als zentrale Registry, um `atmosphaere.js` von direkten `uniforms`-Referenzen zu entkoppeln und die Shader-Verwaltung zu vereinheitlichen. Dabei kann es zu Synchronisationsfehlern kommen, wenn die Shader-Initialisierung und die Pipeline-Registrierung zeitlich auseinanderfallen oder Referenzen verloren gehen.
+
+Die `RenderPipeline` ist nun in `app.js` verankert, verwaltet eine globale Uniform-Registry und ermöglicht das Update von Shadern über einen zentralen `updateUniform` Aufruf. Das bereinigt die Abhängigkeiten und löst die Modul-Kopplung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
