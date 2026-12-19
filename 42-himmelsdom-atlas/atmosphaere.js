@@ -2,7 +2,6 @@
 // M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
 
 export const SHADER_KONSTANTEN = {
-  // Shader-Konstanten für Performance & Wartbarkeit
   FUNKEL: {
     KERN_EXPONENT: 14.0,
     BLOOM_SCHWELLE: 0.72,
