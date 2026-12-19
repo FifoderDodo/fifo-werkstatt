@@ -206,3 +206,12 @@ Das Sternbild Dodo wurde erfolgreich in `sterne.js` hinzugefügt, und die Logik 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (19.12.2026 11:55)
+Vorher verstanden: Alle 14 Schritte sind erfolgreich umgesetzt und der Code wurde auf ungenutzte Fragmente geprüft; im letzten Schritt wird die Dokumentation um das Dodo-Sternbild aktualisiert und das Projekt als final fertiggestellt bestätigt.
+
+Tote Codefragmente geprüft und die Dokumentation in PLAN.md finalisiert. Das Projekt ist komplett fertig und läuft stabil. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
