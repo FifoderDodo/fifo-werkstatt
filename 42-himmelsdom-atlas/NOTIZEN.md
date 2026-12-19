@@ -5074,3 +5074,12 @@ Uncaught SyntaxError: The requested module './buehne.js' does not provide an exp
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 543 (19.12.2026 15:40)
+Vorher verstanden: Ich bündele die Render-Pipeline in eine neue Klasse `RenderPipeline`, um die Shader-Logik zentral zu verwalten und die `app.js` von Render-Aufgaben zu entlasten, wobei darauf geachtet wird, die Modul-Exports in `buehne.js` für Kompatibilität beizubehalten. Dabei besteht das Risiko, dass durch falsche Referenzierung der `Renderer`-Instanz innerhalb der Pipeline die Szene nicht mehr korrekt gezeichn
+
+Einführung der Klasse `RenderPipeline` in `app.js` zur Verwaltung von Uniforms und Shadern, um `atmosphaere.js` und `himmel.js` zu entkoppeln; `buehne.js` wurde um den Export der `renderer`-Instanz erweitert, damit diese korrekt an die Pipeline übergeben werden kann. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
