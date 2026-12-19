@@ -851,3 +851,7 @@
 - Meilenstein: M207: Dynamische Kometenbahnen implementiert.
 - Meilenstein: M208: Zeit-Steuerung und Datums-HUD fertiggestellt.
 - `renderPipeline.js` erstellt und als zentrale Schnittstelle für Stern- und Cluster-Shader in `atmosphaere.js` sowie `himmel.js` eingebunden. Meilenstein M209 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 212 – 19.12.2026
+- Meilenstein: M209: Zentrale Render-Pipeline bündeln.
+- Einführung der Klasse `RenderPipeline` in `app.js` zur Verwaltung von Uniforms und Shadern, um `atmosphaere.js` und `himmel.js` zu entkoppeln; `buehne.js` wurde um den Export der `renderer`-Instanz erweitert, damit diese korrekt an die Pipeline übergeben werden kann. Den Fehler gleich repariert.
