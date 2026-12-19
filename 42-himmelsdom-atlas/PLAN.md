@@ -8,5 +8,11 @@
 - [x] M210: Barrierefreiheits-Audit durchführen.
 - [x] M211: Finale System-Optimierung und Tastatur-Shortcuts.
 
+## Meilensteine Version 216
+- [ ] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
+- [ ] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
+- [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
+- [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
+
 ## Nächstes Mal
-Das System-Optimierungs-Audit ist abgeschlossen, die Shortcuts sind zentralisiert. Nun erfolgt die Evaluierung der Render-Pipeline-Architektur, um Shader-Duplikate zu eliminieren.
+Die Pipeline ist nun zentralisiert. Nächster Schritt: UI-Logik von der Rendering-Logik trennen, um das "God-Object" `App` weiter zu verkleinern.
