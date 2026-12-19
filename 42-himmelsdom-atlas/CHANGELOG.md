@@ -836,3 +836,7 @@
 ## Version 208 – 19.12.2026
 - Meilenstein: Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt, Shader-Uniforms geglättet, Framezeit < 16 ms gehalten.
 - Neue Datei kometen.js für saubere Modularisierung erstellt, in himmel.js integriert und PLAN.md Meilenstein M207 abgehakt. Den Fehler gleich repariert.
+
+## Version 209 – 19.12.2026
+- Meilenstein: M207: Dynamische Kometenbahnen – 3 bis 5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln.
+- Comet-System in himmel.js implementiert (erzeugeKometen, aktualisiereKometen) mit elliptischen Bahnen via CatmullRomCurve3 und Partikel-Schweifen; in app.js importiert und im Loop aufgerufen; PLAN.md M207 abgehakt.
