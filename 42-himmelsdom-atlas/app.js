@@ -275,15 +275,16 @@ export const App = {
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.target?.tagName === "INPUT" || e.target?.tagName === "TEXTAREA") return;
       const t = e.key.toLowerCase();
-      if (t === "h") {
-        const akt = Store.get("ruhe.aktiv") || false;
-        Store.set("ruhe.aktiv", !akt);
-        Store.emit(!akt ? "ruhe:an" : "ruhe:aus");
-      } else if (t === "0" || t === "r") {
-        resetKameraAufStandard();
-      }
+      const shortcuts = {
+        "h": () => { const akt = !Store.get("ruhe.aktiv"); Store.set("ruhe.aktiv", akt); Store.emit(akt ? "ruhe:an" : "ruhe:aus"); },
+        "r": () => resetKameraAufStandard(),
+        "0": () => resetKameraAufStandard(),
+        "+": () => { const s = Store.get("zeit.speed") || 1; Store.set("zeit.speed", s * 2); },
+        "-": () => { const s = Store.get("zeit.speed") || 1; Store.set("zeit.speed", Math.max(0, s * 0.5)); }
+      };
+      if (shortcuts[t]) shortcuts[t]();
       this.resetHinweis();
     });
 
