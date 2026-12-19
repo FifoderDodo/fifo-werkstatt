@@ -5083,3 +5083,12 @@ Einführung der Klasse `RenderPipeline` in `app.js` zur Verwaltung von Uniforms 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 544 (19.12.2026 15:51)
+Vorher verstanden: Der aktuelle Meilenstein bereinigt das HUD-Layout für eine bessere Immersion und entfernt den toten Code in `app.js` sowie die `MutationObserver`-Leiche, um die Stabilität der Render-Pipeline zu erhöhen. Dabei kann es durch das Entfernen ungenutzter Referenzen zu `undefined`-Fehlern kommen, die ich durch explizite Prüfungen in der `RenderPipeline` abfange.
+
+Habe die HUD-CSS-Struktur durch `grid`-Layouts kompakter gestaltet, `MutationObserver` entfernt und die `RenderPipeline` als zentrale Einheit für Shader-Updates gestärkt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
