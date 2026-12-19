@@ -182,3 +182,12 @@ Opazitäten und Größen in stern.js global gesenkt: Sternen-Ebenen (0.75→0.55
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (19.12.2026 18:07)
+Vorher verstanden: Der aktuelle Himmelsdom ist bereits sehr stimmig; als letzten Schliff optimiere ich die Opazität der Sterne nochmals minimal, um das "Weitwinkel-Langzeitbelichtungs-Gefühl" zu perfektionieren, und entferne den toten Code der ungenutzten Konstanten. Es kann dabei nichts schiefgehen, da die Werte bereits gut kalibriert sind und nur feinjustiert werden.
+
+Die Opazitäten der Sternenebenen wurden für einen noch natürlicheren, atmosphärischen Look leicht angepasst und ungenutzter Code in `stern.js` entfernt. Die Simulation ist nun fertig. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als unverhältnismäßig große, unnatürliche Lichtpunkte dargestellt, was den realistischen Eindruck des Nachthimmels stört. Zudem fehlt eine visuelle Umgebung oder Bodenbeschaffenheit, wodurch die Grafik sehr flach und unfertig wirkt. Die Sterne wirken eher wie statische Punkte als w Behebe genau das.
+```
