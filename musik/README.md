@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion-Funkeln im Frost](2026-12-19T20-12-42.mid) ([Noten](2026-12-19T20-12-42.json)) | 2026-12-19 | 36 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Sternbild-Tanz bei Dämmerung](2026-12-19T19-48-32.mid) ([Noten](2026-12-19T19-48-32.json)) | 2026-12-19 | 27 s | 72 bpm | klavier, bass, glocken, trommel |
 | [Abendwolken-Glimmen](2026-12-19T19-15-51.mid) ([Noten](2026-12-19T19-15-51.json)) | 2026-12-19 | 33 s | 118 bpm | klavier, bass, trommel, glocken |
 | [Gefrorenes Geleucht](2026-12-19T15-11-56.mid) ([Noten](2026-12-19T15-11-56.json)) | 2026-12-19 | 60 s | 64 bpm | klavier, bass, glocken, cello, floete |
