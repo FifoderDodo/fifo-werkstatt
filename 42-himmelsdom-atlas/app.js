@@ -152,6 +152,8 @@ export const App = {
 
     Renderer.pipeline.registriereUniform("bloomSchwelle", { value: 0.72 });
     Renderer.pipeline.registriereUniform("leuchtStaerke", { value: 2.2 });
+    Renderer.pipeline.registriereUniform("nahDistanz", { value: 12.0 });
+    Renderer.pipeline.registriereUniform("fernDistanz", { value: 550.0 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
@@ -335,9 +337,11 @@ export const App = {
     }
     Renderer.drosselFaktor = this.drosselFaktor;
 
+    Renderer.pipeline.updateUniform("nahDistanz", 12.0 * this.drosselFaktor);
+    Renderer.pipeline.updateUniform("fernDistanz", 550.0 * this.drosselFaktor);
     konfiguriereSternLOD({
-      nahDistanz: 12.0 * this.drosselFaktor,
-      fernDistanz: 550.0 * this.drosselFaktor,
+      nahDistanz: Renderer.pipeline.uniformRegistry.get("nahDistanz").value,
+      fernDistanz: Renderer.pipeline.uniformRegistry.get("fernDistanz").value,
       minOpazitaet: 0.7 + 0.22 * this.drosselFaktor
     });
 
