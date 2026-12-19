@@ -205,12 +205,13 @@ export const App = {
       });
     });
 
+    const me = this;
     let _letzteZeit = performance.now();
     Renderer.los(() => {
       const jetzt = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
       _letzteZeit = jetzt;
-      this.frame(dt);
+      me.frame(dt);
       Renderer.rendere();
     });
   },
