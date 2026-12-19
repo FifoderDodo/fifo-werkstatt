@@ -104,7 +104,7 @@ export function waehleSternbildGlobal(sb) {
 
 export const App = {
   himmelRotation: null,
-  // meteore: [], // entfernt
+  hinweisTimer: null,
   galaktischerKern: null,
   resonanzRinge: [],
   kernHalo: null,
@@ -116,6 +116,19 @@ export const App = {
   simulierteSekunden: 0,
   basisDatum: new Date(2026, 4, 12, 22, 0, 0).getTime(),
   _frameZaehler: 0,
+
+  hideHinweis() {
+    const hinweisBox = document.getElementById("hinweisBox");
+    if (hinweisBox) hinweisBox.style.opacity = "0";
+  },
+
+  resetHinweis() {
+    const hinweisBox = document.getElementById("hinweisBox");
+    if (this.hinweisTimer) clearTimeout(this.hinweisTimer);
+    this.hinweisTimer = setTimeout(() => {
+      if (hinweisBox && !Store.get("ruhe.aktiv")) hinweisBox.style.opacity = "0.75";
+    }, 4000);
+  },
 
   starte() {
     Renderer.initialisiere();
@@ -238,14 +251,6 @@ export const App = {
   // erzeugeMeteore() entfernt – Sternschnuppen laufen zentral über himmel.js
 
   verbindeEvents() {
-    const hinweisBox = document.getElementById("hinweisBox");
-    let timer = null;
-    const hideHinweis = () => { if (hinweisBox) hinweisBox.style.opacity = "0"; };
-    const resetHinweis = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => { if (hinweisBox && !Store.get("ruhe.aktiv")) hinweisBox.style.opacity = "0.75"; }, 4000);
-    };
-
     const kontrastKnopf = document.getElementById("kontrastKnopf");
     if (kontrastKnopf) {
       kontrastKnopf.addEventListener("click", () => {
@@ -278,11 +283,11 @@ export const App = {
       } else if (t === "0" || t === "r") {
         resetKameraAufStandard();
       }
-      resetHinweis();
+      this.resetHinweis();
     });
 
-    Renderer.gl.domElement.addEventListener("pointerdown", hideHinweis);
-    Renderer.gl.domElement.addEventListener("pointermove", hideHinweis);
+    Renderer.gl.domElement.addEventListener("pointerdown", () => this.hideHinweis());
+    Renderer.gl.domElement.addEventListener("pointermove", () => this.hideHinweis());
 
     Store.subscribe(Events.SPEKTRAL_TOGGLE, (p) => aktiviereSpektralFarben(p?.aktiv !== false));
     Store.subscribe("ansicht:kontrast", (p) => Renderer.aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
@@ -291,7 +296,7 @@ export const App = {
     });
     Store.subscribe("ruhe:aus", () => {
       document.querySelectorAll(".hud-glas, #hinweisBox, #katalogContainer").forEach(el => { el.style.opacity = "1"; el.style.pointerEvents = "auto"; });
-      resetHinweis();
+      this.resetHinweis();
     });
   },
 
