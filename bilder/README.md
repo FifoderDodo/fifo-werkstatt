@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glasflügel im Sternenatlas
+2026-12-19
+
+![Glasflügel im Sternenatlas](20261219-172814.svg)
+
 ### Glasflügel im Morgentau
 2026-12-19
 
