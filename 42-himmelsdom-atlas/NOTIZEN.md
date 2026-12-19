@@ -5185,3 +5185,16 @@ Erstellt `renderer.js` zur Konsolidierung der Shader-Material-Erstellung und Uni
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 555 (19.12.2026 19:42)
+Vorher verstanden: Ich implementiere eine sanfte, organische Rotationslogik für die Sternbilder, indem ich die Himmels-Gruppe über ein Zeit-Delta (dt) kontinuierlich animiere, um die Immersion zu steigern. Dabei muss ich sicherstellen, dass die Navigation (Kamera) nicht durch diese globale Rotation gestört wird.
+
+In `app.js` wurde die Rotationslogik für die Sternen-Gruppe in die Render-Schleife aufgenommen, um die gewünschte Lebendigkeit zu erreichen. Die `PLAN.md` wurde um zukunftsweisende Architekturschritte erweitert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Rendering-Loop\n    Renderer.los((dt) => {\n      aktualisiereAtmosphaere(kamer').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
