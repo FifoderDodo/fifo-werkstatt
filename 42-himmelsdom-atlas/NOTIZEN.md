@@ -5207,3 +5207,16 @@ Einführung der zentralen `RenderPipeline` Klasse zur Konsolidierung der Shader-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 557 (19.12.2026 21:18)
+Vorher verstanden: Dieser Schritt etabliert eine `ShaderRegistry` in der `RenderPipeline`, um alle shader-basierten Materialien zentral zu verwalten, Uniform-Updates zu koordinieren und Duplikate in den Shader-Definitionen abzubauen. Dabei kann es zu Instabilitätsfehlern kommen, wenn die Shader-Initialisierung oder der Zugriff auf die `uniforms`-Referenzen nicht exakt über die Pipeline läuft.
+
+Ich habe die `RenderPipeline` Klasse in einer neuen Datei definiert, die als zentrale Registrierungsstelle für alle Shader dient, und in `app.js` den Renderer-Aufbau angepasst. FRAGE: Wie lässt sich die Performance des Sternenfeld-Shaders bei 10.000+ Sternen weiter steigern, ohne die visuelle Treue der Cluster zu beeinträchtigen? (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; Renderer = {…}; resetKameraAufStandard(); waehleSternbildG').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
