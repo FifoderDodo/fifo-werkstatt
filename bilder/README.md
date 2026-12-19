@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glasflügel im Morgentau
+2026-12-19
+
+![Glasflügel im Morgentau](20261219-164537.svg)
+
 ### Dodo Major überm Kahlschlag
 2026-12-19
 
