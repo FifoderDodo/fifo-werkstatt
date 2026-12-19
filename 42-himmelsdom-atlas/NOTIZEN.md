@@ -4969,3 +4969,12 @@ Neue Datei `kometen.js` erstellt für saubere Modultrennung; `himmel.js` importi
 Uncaught ReferenceError: erzeugeSternschnuppen is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeKometen(gruppe); aktualisiereKometen(dt); erzeugeSternschnuppen(gruppe); ').)
 ```
+
+## Teil 532 (19.12.2026 08:39)
+Vorher verstanden: Ich füge M207 (Dynamische Kometenbahnen) hinzu – 3-5 Kometen auf elliptischen Spline-Bahnen mit Schweif-Partikeln in himmel.js, exportiere die Funktionen und binde sie in app.js in den Render-Loop ein; dabei achte ich darauf, dass bestehende Exporte (Sternschnuppen) intakt bleiben und keine zirkulären Abhängigkeiten entstehen.
+
+Comet-System in himmel.js implementiert (erzeugeKometen, aktualisiereKometen) mit elliptischen Bahnen via CatmullRomCurve3 und Partikel-Schweifen; in app.js importiert und im Loop aufgerufen; PLAN.md M207 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
