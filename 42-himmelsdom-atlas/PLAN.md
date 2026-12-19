@@ -27,7 +27,7 @@
 - [x] Politur: Code-Hygiene und Shader-Glättung.
 - [x] M207: Dynamische Kometenbahnen implementiert.
 - [x] M208: Zeit-Steuerung und Datums-HUD fertiggestellt.
-- [ ] M209: Zentrale Render-Pipeline bündeln.
+- [x] M209: Zentrale Render-Pipeline bündeln.
 - [ ] M210: Barrierefreiheits-Audit durchführen.
 
 ## Nächstes Mal
