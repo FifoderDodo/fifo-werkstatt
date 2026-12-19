@@ -5036,3 +5036,12 @@ Vorher verstanden: Dieser Schritt bündelt Shader-Uniform-Updates, Framezeit-Mes
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 539 (19.12.2026 10:53)
+Vorher verstanden: Wir erstellen `renderPipeline.js`, um Shader-Materialien, adaptive LOD-Dynamik und Post-Processing-Uniforms zentral zu bündeln, binden sie in `app.js` ein und bereinigen die ungenutzte Hilfsfunktion `zeichneVignettenLegende` in `kameraSteuerung.js`. Dabei muss die Render-Schleife fehlerfrei weiterlaufen und das visuelle Bild stabil bleiben.
+
+`renderPipeline.js` implementiert, Shader- und LOD-Updates dort gebündelt, in `app.js` integriert, ungenutzte Funktion `zeichneVignettenLegende` entfernt und Meilenstein M209 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
