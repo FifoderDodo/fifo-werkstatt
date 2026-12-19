@@ -5137,3 +5137,15 @@ Vorher verstanden: Ich implementiere ein zentrales `RenderPipeline`-Modul, um di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 550 (19.12.2026 18:22)
+Vorher verstanden: In diesem Schritt optimiere ich die Kontur-Berechnung der Sternbilder, indem ich eine gezielte Filterung für den Dezember-Nachthimmel (Orion, Stier, Zwillinge) in `katalogDaten.js` implementiere. Dabei kann es zu Performance-Einbußen kommen, wenn die Filterung in jedem Frame erneut stattfindet, daher nutze ich ein statisches Flag-System.
+
+Implementierung der historischen Dezember-Sternbild-Logik und Vorbereitung für die finale System-Optimierung (M211). FRAGE: Wäre eine generische Shader-Registry zur Verwaltung der `uniforms` performanter als das direkte Update über die Pipeline-Klasse? (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token ')'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'groesse(); los(jedesBild = (); steuerung(kamera, renderer, ziel = new THREE.Vect').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function los(jedesBild = ()'), buehne.js (ALT-Text nicht genau einmal gefunden: 'steuerung(kamera, renderer, ziel = new THREE.Vector3(0, 0.5, 0);').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
