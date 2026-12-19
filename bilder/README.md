@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Froststern-Erwachen
+2026-12-19
+
+![Froststern-Erwachen](20261219-191010.svg)
+
 ### Froststern
 2026-12-19
 
