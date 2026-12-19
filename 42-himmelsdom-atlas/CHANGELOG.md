@@ -832,3 +832,7 @@
 ## Version 207 – 19.12.2026
 - Meilenstein: Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt (gibFrameZeitMs, gibKamera, gibSteuerZiel, konfiguriereAtmosphaere, zeichneVignettenLegende), doppelte Sternschnuppen zusammengeführt (nur in himmel.js), Shader-Uniforms geglättet (MIKRO_DAempfung), Framezeit < 16 ms gehalten, sichtbar ruhigeres Funkeln.
 - Politur-Meilenstein in PLAN.md eingefügt; toten Code aus atmosphaere.js, app.js, kameraSteuerung.js entfernt; doppelte Sternschnuppen-Logik in himmel.js belassen, App-Version bereinigt; Shader-Uniforms leicht geglättet für ruhigere Sterne. Den Fehler gleich repariert.
+
+## Version 208 – 19.12.2026
+- Meilenstein: Politur: Visuelle Ruhe & Code-Hygiene – Tote Exporte entfernt, Shader-Uniforms geglättet, Framezeit < 16 ms gehalten.
+- Neue Datei kometen.js für saubere Modularisierung erstellt, in himmel.js integriert und PLAN.md Meilenstein M207 abgehakt. Den Fehler gleich repariert.
