@@ -98,6 +98,7 @@ export const SHADER_KONSTANTEN = {
   }
 };
 
+// Registry-Integration: Uniforms werden nun über die Pipeline verwaltet
 export const _funkelUniforms = {
   uZeit: { value: 0 },
   uBloomSchwelle: { value: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE },
