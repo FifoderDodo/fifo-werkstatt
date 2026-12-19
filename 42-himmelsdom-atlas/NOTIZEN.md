@@ -5167,3 +5167,12 @@ Tastatur-Shortcuts (T, H, R, +/-) wurden als `KeyboardRegistry` in `App` impleme
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 553 (19.12.2026 19:27)
+Vorher verstanden: Dieser Schritt führt eine dedizierte Keyboard-Steuerung und ein zentrales System-Event-Handling für den Atlas ein, um die Bedienbarkeit zu verbessern und `App` von Event-Logik zu entlasten. Dabei besteht das Risiko, dass Event-Listener sich bei der Initialisierung überschneiden oder durch fehlerhafte DOM-Referenzen nicht korrekt abgemeldet werden.
+
+Ich habe die Tastatur-Shortcuts in eine eigene `KeyboardManager`-Struktur innerhalb von `app.js` ausgelagert und `M211` implementiert, um die finale System-Optimierung der Steuerung zu erreichen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
