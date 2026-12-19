@@ -47,8 +47,8 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     spektral[i] = spIdx;
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
-    // Größere Basis, sanftere Verteilung – mehr markante Sternpunkte
-    groessen[i] = 2.0 + Math.pow(Math.random(), 2.8) * 5.5;
+        // Feinere Basis für Sternenfeld-Punktgrößen zur Vermeidung von Klumpenbildung
+    groessen[i] = 0.8 + Math.pow(Math.random(), 3.2) * 3.5;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -74,8 +74,8 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
         vSpektral = aSpektral;
         vGroesse = aGroesse;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        // Perspektivische Skalierung mit Mindestgröße
-        gl_PointSize = clamp(aGroesse * uGlobalSize * (300.0 / max(10.0, -mv.z)), 2.0, 18.0);
+        // Perspektivische Skalierung mit angepassten Limits für feinere Darstellung
+        gl_PointSize = clamp(aGroesse * uGlobalSize * (240.0 / max(12.0, -mv.z)), 1.2, 8.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -88,9 +88,9 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
         vec2 p = gl_PointCoord - 0.5;
         float d = length(p) * 2.0;
         if (d > 1.0) discard;
-        // Kern + sanfter Halo für leuchtende Sternwirkung
-        float kern = exp(-d * d * 4.0);
-        float halo = exp(-d * d * 1.2) * 0.35;
+        // Kern + subtilerer Halo zur Vermeidung von Überstrahlung
+        float kern = exp(-d * d * 6.0);
+        float halo = exp(-d * d * 1.5) * 0.25;
         float alpha = (kern + halo) * uOpazitaet;
         // Spektrale Farbnuance im Halo
         vec3 farbe = mix(vFarbe, vec3(1.0, 0.95, 0.85), halo * 0.5);
