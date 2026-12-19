@@ -5256,3 +5256,12 @@ Vorher verstanden: Dieser Schritt etabliert die Shader-Registry innerhalb der `R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 562 (19.12.2026 23:06)
+Vorher verstanden: Ich implementiere eine zentrale `ShaderRegistry` in `RenderPipeline` innerhalb der `app.js`, um Shader-Materialien und Uniforms zentral zu verwalten und die Duplikation zu reduzieren. Dabei kann es zu Problemen bei der Referenzierung der `_funkelUniforms` aus `atmosphaere.js` kommen, wenn die Modulreihenfolge nicht korrekt ist.
+
+Die `RenderPipeline` Klasse wurde um eine `shaderRegistry` erweitert, die Uniforms von `atmosphaere.js` registriert und für die App verfügbar macht. Das reduziert die Abhängigkeit von `App` als God-Object und schafft eine zentrale Schnittstelle für Material-Updates. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
