@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotwurm im Frost
+2026-12-19
+
+![Rotwurm im Frost](20261219-221428.svg)
+
 ### Frostnacht im Sternenwald
 2026-12-19
 
