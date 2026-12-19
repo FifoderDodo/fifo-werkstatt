@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Spinnennetz im Nebel
+2026-12-19
+
+![Frostiges Spinnennetz im Nebel](20261219-200651.svg)
+
 ### Frostschnecke
 2026-12-19
 
