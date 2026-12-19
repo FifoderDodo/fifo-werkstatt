@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regendodo 1: Der nasse Park
+2026-12-19
+
+![Regendodo 1: Der nasse Park](20261219-113254.svg)
+
 ### Sternenstaub-Walzer: Version 3
 2026-12-19
 
