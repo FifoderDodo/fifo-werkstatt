@@ -5198,3 +5198,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 556 (19.12.2026 19:57)
+Vorher verstanden: Ich optimiere die Rendering-Pipeline durch eine zentrale `RenderPipeline`-Klasse in `app.js` und löse die zirkulären Abhängigkeiten auf, indem ich Shader-Logik direkt im Renderer-Kontext statt in `atmosphaere.js` bündele. Dabei kann es zu Fehlern kommen, wenn die Referenzen auf die Shader-Uniforms nicht korrekt übertragen werden, was ich durch explizite Initialisierung abfange.
+
+Einführung der zentralen `RenderPipeline` Klasse zur Konsolidierung der Shader-Uniform-Updates, Reduzierung der App-Logik durch Auslagerung der Frame-Schleifen-Konfiguration und Bereinigung der zirkulären Imports durch stärkere Kapselung im `Renderer`. FRAGE: Wie lässt sich die Performance des Sternenfeld-Shaders bei 10.000+ Sternen weiter steigern, ohne die visuelle Treue der Cluster zu beeinträc
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
