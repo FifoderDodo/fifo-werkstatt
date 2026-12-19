@@ -5045,3 +5045,12 @@ Vorher verstanden: Wir erstellen `renderPipeline.js`, um Shader-Materialien, ada
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 540 (19.12.2026 11:47)
+Vorher verstanden: Ich erstelle das neue Modul `renderPipeline.js`, welches die LOD-Berechnung, Performance-Messung und das Rendering zentralisiert und strukturiert. Gleichzeitig wird der bisherige Zustand aus `stateMachine.js` dort integriert, um die Gesamtanzahl der Dateien strikt unter dem Limit von 12 zu halten.
+
+`renderPipeline.js` neu angelegt, `stateMachine.js` entfernt, `app.js` an die neue `RenderPipeline` angebunden und Meilenstein M209 im `PLAN.md` als abgeschlossen eingetragen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem Interface-Panel oben links und einer Anweisung in der unteren Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 7 von 10): Das Bild ist extrem dunkel, es sind keine Sterne oder Himmelskörper erkennbar, was den Zweck einer Atlas-Anzeige komplett verfehlt. Der Inhalt ist leer. Das Interface ist funktional, aber der eigentliche Inhalt (der Sternenhimmel) fehlt vollständig. Behebe genau das.
+```
