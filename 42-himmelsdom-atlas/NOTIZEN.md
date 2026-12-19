@@ -5027,3 +5027,12 @@ Vorher verstanden: Erstellung eines zentralen Moduls `renderPipeline.js`, das di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 538 (19.12.2026 10:36)
+Vorher verstanden: Dieser Schritt bündelt Shader-Uniform-Updates, Framezeit-Messungen und adaptives LOD in einer zentralen RenderPipeline-Klasse in `renderPipeline.js`, um Rendering-Logik aus `app.js` zu entlasten. Schiefgehen könnte ein Import-Fehler oder fehlerhaftes Uniform-Updating bei unvollständiger Übergabe des Kamera-Objekts.
+
+`renderPipeline.js` zur zentralen Steuerung der Render-Pipeline, Shader-Uniforms und adaptiven LOD-Steuerung erstellt und in `app.js` eingebunden. Meilenstein M209 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
