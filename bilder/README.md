@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regendodo 2: Der leuchtende Horizont
+2026-12-19
+
+![Regendodo 2: Der leuchtende Horizont](20261219-122552.svg)
+
 ### Regendodo 1: Der nasse Park
 2026-12-19
 
