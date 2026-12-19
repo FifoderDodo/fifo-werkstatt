@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostnacht im Sternenwald
 2026-12-19
 
-![Frostnacht im Sternenwald](20261219-215741.svg)
+![Frostnacht im Sternenwald](20261219-220226.svg)
 
 ### Frostige Schnecke im Dämmerlicht
 2026-12-19
