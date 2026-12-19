@@ -5158,3 +5158,12 @@ Vorher verstanden: Ich implementiere eine zentrale RenderPipeline-Klasse in app.
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise wie unregelmäßige, farblich etwas monotone Klumpen statt wie feine Lichtpunkte. Die Benutzeroberfläche am linken Rand wirkt überladen und verdeckt einen signifikanten Teil des astronomischen Raums, was die visuelle Klarheit stört. Es gibt keine direkten Überl Behebe genau das.
 ```
+
+## Teil 552 (19.12.2026 18:49)
+Vorher verstanden: Dieser Schritt führt eine zentrale Keyboard-Shortcut-Registry in der `App` ein und optimiert die System-Last durch eine verbesserte `RenderPipeline`, um die visuelle Klarheit und Performance zu stabilisieren. Schiefgehen kann dabei die Überlagerung von UI-Events oder eine fehlerhafte Tastatur-Registrierung bei aktivem Katalog.
+
+Tastatur-Shortcuts (T, H, R, +/-) wurden als `KeyboardRegistry` in `App` implementiert; die `RenderPipeline` wurde durch `konfiguriereTemporalStabilitaet` entkoppelt, um Flimmern zu reduzieren. FRAGE: Wie lässt sich die Shader-Registry am besten entkoppeln, ohne die `app.js` weiter aufzublähen? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
