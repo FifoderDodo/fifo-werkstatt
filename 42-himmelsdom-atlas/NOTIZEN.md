@@ -5063,3 +5063,14 @@ Neues Modul `renderPipeline.js` erstellt und die Frame-Update- und Pipeline-Steu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 542 (19.12.2026 12:33)
+Vorher verstanden: Zentralisierung der Loop-Steuerung und LOD-Logik in ein neues Modul `renderPipeline.js`, um das God-Object `App` zu entschlacken und Shader-Parameter-Updates zu bündeln; dabei muss die Simulationszeit-Kontinuität gewahrt bleiben.
+
+`renderPipeline.js` eingeführt, Performance-Überwachung und adaptives LOD dorthin ausgelagert und `app.js` auf eine Hook-basierte Struktur umgestellt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
