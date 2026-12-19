@@ -4932,3 +4932,12 @@ Neue Datei kometen.js für saubere Modularisierung erstellt, in himmel.js integr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 528 (19.12.2026 01:37, von Fifos KI)
+Vorher verstanden: Ich implementiere M207 (dynamische Kometenbahnen) – erstelle kometen.js mit 3-5 Kometen auf elliptischen Spline-Bahnen und Schweif-Partikeln, binde es in himmel.js ein, prüfe ob es läuft, dann hake ich den Meilenstein in PLAN.md ab.
+
+Neue Datei kometen.js erstellt mit Kometen-Klasse (elliptische Bahnen via Catmull-Rom-Splines, Partikel-Schweife), in himmel.js importiert und im Update-Loop aufgerufen, PLAN.md Meilenstein M207 abgehakt und Nächstes-Mal-Eintrag hinzugefügt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
