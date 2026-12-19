@@ -34,7 +34,7 @@ Benötigt: Three.js r170 als globale Variable `THREE` (kein Build, keine Depende
 | Modul | Export | Beschreibung |
 |-------|--------|--------------|
 | `buehne.js` | `buehne(himmel?)`, `steuerung(kamera, renderer, ziel?)`, `los(fn)`, `drehen(obj, tempo?)`, `boden(szene, größe?, farbe?)` | Szene, Kamera, Renderer, Loop, Orbit-Steuerung, Hilfsfunktionen |
-| `sterne.js` | `getSternbild(name)` | Liefert `{ name, sterne: [{name,x,y,z,mag,farbe,nebel?}], verbindungen: [[i,j],…] }` für `orion` / `grosserwagen` |
+| `sterne.js` | `getSternbild(name)` | Liefert `{ name, sterne: [{name,x,y,z,mag,farbe,nebel?}], verbindungen: [[i,j],…] }` für `orion` / `grosserwagen` / `dodo` |
 | `sternbild.js` | `erzeugeSternbild(szene, name)` → `THREE.Group` | Baut Sterne (Mesh + Glow), Verbindungslinien, startet Einblend-Animation |
 | `sternbild.js` | `erzeugeHintergrundSterne(szene, anzahl?)` → `THREE.Group` | 3D-Sternenfeld mit Parallax-Tiefe |
 | `sternbild.js` | `zeigeTooltip(stern?, position?)` | Blendet Sternnamen-Tooltip ein/aus (DOM) |
