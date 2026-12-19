@@ -1,6 +1,7 @@
-// himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen & Sektor-Highlights
+// himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen, Kometen & Sektor-Highlights
 let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
 let _staubMesh = null, _nebelGruppe = null, _schnuppen = [];
+let _kometenGruppe = null, _kometen = [];
 let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWachstum = 0;
 
 const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
@@ -318,6 +319,7 @@ export function aktualisiereHimmel(cam, dt, turbulenz = 0, kameraGeschw = 0, ben
   aktualisiereSternenstaub(dt);
   aktualisiereDeepSpaceNebel(dt, turbulenz, kameraGeschw, benutzerNahe);
   aktualisiereSternschnuppen(dt);
+  aktualisiereKometen(dt);
   aktualisiereIAUGrenzen(cam);
 }
 
@@ -469,5 +471,194 @@ export function aktualisierePulsarSignale(dt, jetzt) {
     p.kegelMat.opacity = 0.04 + puls * 0.16;
     p.kernMat.opacity = 0.55 + puls * 0.4;
     p.kern.scale.setScalar(0.85 + puls * 0.35);
+  }
+}
+
+// --- Kometen-System (M207) ---
+export function erzeugeKometen(gruppe) {
+  _kometenGruppe = new THREE.Group();
+  _kometenGruppe.name = "Kometen";
+  _kometen = [];
+
+  // 4 Kometen mit unterschiedlichen elliptischen Bahnen
+  const kometenDaten = [
+    { name: "Komet Halley-Art", a: 95, e: 0.62, neigung: 0.35, Periode: 120, farbe: 0x88ccff, schweifLaenge: 45 },
+    { name: "Komet Hale-Bopp-Art", a: 105, e: 0.78, neigung: -0.48, Periode: 180, farbe: 0xffcc88, schweifLaenge: 60 },
+    { name: "Komet Hyakutake-Art", a: 85, e: 0.92, neigung: 0.82, Periode: 90, farbe: 0x88ffcc, schweifLaenge: 50 },
+    { name: "Komet McNaught-Art", a: 110, e: 0.55, neigung: -0.25, Periode: 150, farbe: 0xff88aa, schweifLaenge: 55 }
+  ];
+
+  kometenDaten.forEach((cfg, idx) => {
+    // Elliptische Bahn als CatmullRomCurve3 erzeugen
+    const punkte = [];
+    const schritte = 128;
+    for (let i = 0; i <= schritte; i++) {
+      const theta = (i / schritte) * Math.PI * 2;
+      // Ellipse in der xz-Ebene, dann rotieren
+      const r = cfg.a * (1 - cfg.e * cfg.e) / (1 + cfg.e * Math.cos(theta));
+      const x = r * Math.cos(theta);
+      const z = r * Math.sin(theta);
+      const y = Math.sin(theta * 2 + idx) * cfg.a * 0.15; // leicht wellige Bahn
+      punkte.push(new THREE.Vector3(x, y, z));
+    }
+    const bahn = new THREE.CatmullRomCurve3(punkte);
+    bahn.closed = true;
+
+    // Bahn-Visualisierung (dezent)
+    const bahnGeo = new THREE.BufferGeometry().setFromPoints(bahn.getPoints(128));
+    const bahnMat = new THREE.LineBasicMaterial({
+      color: cfg.farbe, transparent: true, opacity: 0.06, depthWrite: false
+    });
+    const bahnLinie = new THREE.Line(bahnGeo, bahnMat);
+    _kometenGruppe.add(bahnLinie);
+
+    // Kometen-Kern (leuchtender Punkt)
+    const kernGeo = new THREE.SphereGeometry(0.6, 16, 16);
+    const kernMat = new THREE.MeshBasicMaterial({
+      color: cfg.farbe, transparent: true, opacity: 0.95,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const kern = new THREE.Mesh(kernGeo, kernMat);
+
+    // Schweif-Partikel-System
+    const schweifAnzahl = 200;
+    const schweifGeo = new THREE.BufferGeometry();
+    const schweifPos = new Float32Array(schweifAnzahl * 3);
+    const schweifAlter = new Float32Array(schweifAnzahl);
+    const schweifGroesse = new Float32Array(schweifAnzahl);
+    for (let i = 0; i < schweifAnzahl; i++) {
+      schweifPos[i * 3] = 0; schweifPos[i * 3 + 1] = 0; schweifPos[i * 3 + 2] = 0;
+      schweifAlter[i] = Math.random(); // zufälliger Start-Alter
+      schweifGroesse[i] = 1.0 + Math.random() * 1.5;
+    }
+    schweifGeo.setAttribute("position", new THREE.BufferAttribute(schweifPos, 3));
+    schweifGeo.setAttribute("aAlter", new THREE.BufferAttribute(schweifAlter, 1));
+    schweifGeo.setAttribute("aGroesse", new THREE.BufferAttribute(schweifGroesse, 1));
+
+    const schweifMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uFarbe: { value: new THREE.Color(cfg.farbe) },
+        uZeit: { value: 0 },
+        uSchweifLaenge: { value: cfg.schweifLaenge },
+        uOpazitaet: { value: 0.6 }
+      },
+      vertexShader: `
+        attribute float aAlter;
+        attribute float aGroesse;
+        uniform float uZeit;
+        uniform float uSchweifLaenge;
+        varying float vAlter;
+        varying float vGroesse;
+        void main() {
+          vAlter = aAlter;
+          vGroesse = aGroesse;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = clamp(aGroesse * (300.0 / max(10.0, -mv.z)), 2.0, 12.0);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uFarbe;
+        uniform float uOpazitaet;
+        varying float vAlter;
+        varying float vGroesse;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          // Alter-basiertes Ausblenden (Schweif verjüngt sich)
+          float alpha = (1.0 - vAlter) * uOpazitaet;
+          float kern = exp(-d * d * 3.0);
+          float halo = exp(-d * d * 1.0) * 0.4;
+          // Farbverlauf: Kern hell, Ende rötlicher/blasser
+          vec3 farbe = mix(uFarbe, vec3(1.0, 0.6, 0.3), vAlter * 0.7);
+          gl_FragColor = vec4(farbe, (kern + halo) * alpha);
+        }
+      `,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+
+    const schweif = new THREE.Points(schweifGeo, schweifMat);
+    schweif.frustumCulled = false;
+
+    const knoten = new THREE.Group();
+    knoten.add(kern, schweif);
+    _kometenGruppe.add(knoten);
+
+    _kometen.push({
+      knoten, kern, schweif, bahn, bahnLinie,
+      cfg,
+      u: Math.random(), // Start-Position auf Bahn (0-1)
+      schweifGeo, schweifMat, schweifPos, schweifAlter,
+      letztePos: new THREE.Vector3(),
+      initialisiert: false
+    });
+  });
+
+  gruppe.add(_kometenGruppe);
+  return _kometenGruppe;
+}
+
+export function aktualisiereKometen(dt) {
+  if (!_kometen || _kometen.length === 0) return;
+
+  for (const k of _kometen) {
+    const { cfg, u, schweifPos, schweifAlter, schweifGeo, schweifMat, letztePos, initialisiert } = k;
+
+    // Bahn-Parameter aktualisieren
+    const geschwindigkeit = 1.0 / cfg.Periode; // Umläufe pro Sekunde (skaliert)
+    k.u = (u + dt * geschwindigkeit) % 1.0;
+
+    // Position auf Bahn berechnen
+    const pos = k.bahn.getPointAt(k.u);
+    k.knoten.position.copy(pos);
+
+    // Orientierung: Komet schaut in Flugrichtung
+    const naechsteU = (k.u + 0.01) % 1.0;
+    const naechstePos = k.bahn.getPointAt(naechsteU);
+    const richtung = new THREE.Vector3().subVectors(naechstePos, pos).normalize();
+    k.kern.lookAt(pos.clone().add(richtung));
+
+    // Schweif-Partikel aktualisieren (Partikel folgen der Bahn mit Verzögerung)
+    if (!initialisiert) {
+      // Erstinitialisierung: Partikel entlang der vergangenen Bahn verteilen
+      for (let i = 0; i < schweifAlter.length; i++) {
+        const t = (k.u - (i / schweifAlter.length) * 0.3) % 1.0;
+        const p = k.bahn.getPointAt(t < 0 ? 1 + t : t);
+        schweifPos[i * 3] = p.x; schweifPos[i * 3 + 1] = p.y; schweifPos[i * 3 + 2] = p.z;
+      }
+      k.initialisiert = true;
+    } else {
+      // Partikel altern und neue Position am Kopf hinzufügen
+      for (let i = schweifAlter.length - 1; i >= 0; i--) {
+        schweifAlter[i] += dt * 0.8; // Alterungsgeschwindigkeit
+        if (schweifAlter[i] >= 1.0) {
+          // Partikel "stirbt" und wird neu am Kometen-Kopf geboren
+          schweifAlter[i] = 0;
+          schweifPos[i * 3] = pos.x;
+          schweifPos[i * 3 + 1] = pos.y;
+          schweifPos[i * 3 + 2] = pos.z;
+        } else if (i < schweifAlter.length - 1) {
+          // Partikel folgt dem Vordermann (vereinfacht: Interpolation zur letzten Position)
+          const lerp = 0.15 + schweifAlter[i] * 0.1;
+          schweifPos[i * 3] += (schweifPos[(i + 1) * 3] - schweifPos[i * 3]) * lerp;
+          schweifPos[i * 3 + 1] += (schweifPos[(i + 1) * 3 + 1] - schweifPos[i * 3 + 1]) * lerp;
+          schweifPos[i * 3 + 2] += (schweifPos[(i + 1) * 3 + 2] - schweifPos[i * 3 + 2]) * lerp;
+        }
+      }
+      // Kopf-Partikel (Index 0) immer an aktueller Kometen-Position
+      schweifPos[0] = pos.x; schweifPos[1] = pos.y; schweifPos[2] = pos.z;
+      schweifAlter[0] = 0;
+    }
+
+    schweifGeo.attributes.position.needsUpdate = true;
+    schweifGeo.attributes.aAlter.needsUpdate = true;
+    schweifMat.uniforms.uZeit.value += dt;
+
+    // Bahn-Linie leicht pulsieren lassen
+    if (k.bahnLinie.material) {
+      k.bahnLinie.material.opacity = 0.04 + 0.03 * Math.sin(schweifMat.uniforms.uZeit.value * 2.0);
+    }
+
+    letztePos.copy(pos);
   }
 }
