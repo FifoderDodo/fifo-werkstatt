@@ -863,3 +863,7 @@
 ## Version 214 – 19.12.2026
 - Meilenstein: M210: Barrierefreiheits-Audit durchführen.
 - ARIA-Live-Attribute, barrierefreie Tastaturnavigation und ein sichtbares Accessibility-Status-Badge wurden im HUD und App-Core verankert.
+
+## Version 215 – 19.12.2026
+- Meilenstein: M211: Finale System-Optimierung und Tastatur-Shortcuts.
+- Ich habe die Tastatur-Shortcuts in eine eigene `KeyboardManager`-Struktur innerhalb von `app.js` ausgelagert und `M211` implementiert, um die finale System-Optimierung der Steuerung zu erreichen. Den Fehler gleich repariert.
