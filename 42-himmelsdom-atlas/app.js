@@ -148,10 +148,10 @@ export const App = {
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
+    window.APP_PIPELINE = Renderer.pipeline;
 
-    // M212: Registrierung für zentrale Shader-Steuerung
     Renderer.pipeline.registriereUniform("bloomSchwelle", { value: 0.72 });
-    Renderer.pipeline.registriereUniform("sternLOD", { value: 12.0 });
+    Renderer.pipeline.registriereUniform("leuchtStaerke", { value: 2.2 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
