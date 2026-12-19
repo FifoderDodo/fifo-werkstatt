@@ -102,8 +102,6 @@ export function waehleSternbildGlobal(sb) {
   Store.emit("fokus:wechsel", { sternbild: sb });
 }
 
-// gibKamera, gibSteuerZiel entfernt (ungenutzt)
-
 export const App = {
   himmelRotation: null,
   // meteore: [], // entfernt
@@ -176,11 +174,7 @@ export const App = {
       steuerZiel: Renderer.steuerZiel, sternPositionen, linienGruppe: sternbildLinien,
       linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER
     });
-    // waehleSternbild wird nicht mehr importiert, waehleSternbildGlobal genutzt
     initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
-    initialisiereHoverTooltip({
-      renderer: Renderer.gl, kamera: Renderer.kamera, sternMesh, sternZuSternbild, istZiehenAktiv: () => false
-    });
     initialisiereAtlasExport(STERNBILDER);
 
     this.verbindeEvents();
