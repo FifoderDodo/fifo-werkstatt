@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Frostige Sternenkarte
+2026-12-19
+
+![Himmelsdom: Frostige Sternenkarte](20261219-151830.svg)
+
 ### Atlas der klebrigen Sterne
 2026-12-19
 
