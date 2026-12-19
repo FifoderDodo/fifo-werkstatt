@@ -421,8 +421,8 @@ export function konfiguriereBloomUniforms(opt = {}) {
   _basisBloomSchwelle = bloom.bloomSchwelle;
   _basisLeuchtStaerke = bloom.leuchtStaerke;
   if (window.APP_PIPELINE) {
-    window.APP_PIPELINE.updateUniform("bloomSchwelle", _basisBloomSchwelle);
-    window.APP_PIPELINE.updateUniform("leuchtStaerke", _basisLeuchtStaerke);
+    window.APP_PIPELINE.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
+    window.APP_PIPELINE.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
   }
 }
 
