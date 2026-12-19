@@ -1,4 +1,6 @@
 // himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen, Kometen & Sektor-Highlights
+import { SHADER_KONSTANTEN, _funkelUniforms } from "./atmosphaere.js";
+
 let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
 let _staubMesh = null, _nebelGruppe = null, _schnuppen = [];
 let _kometenGruppe = null, _kometen = [];
