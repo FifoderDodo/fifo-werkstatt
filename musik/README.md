@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas-Glitzern zum Morgen](2026-12-19T08-23-39.mid) ([Noten](2026-12-19T08-23-39.json)) | 2026-12-19 | 46 s | 84 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T23-11-12.mid) ([Noten](2026-12-18T23-11-12.json)) | 2026-12-18 | 21 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T22-59-49.mid) ([Noten](2026-12-18T22-59-49.json)) | 2026-12-18 | 37 s | 105 bpm | klavier, bass, glocken |
 | [Sternenstaub-Reise zum Himmelsdom](2026-12-18T22-52-22.mid) ([Noten](2026-12-18T22-52-22.json)) | 2026-12-18 | 27 s | 72 bpm | klavier, bass, floete, glocken |
