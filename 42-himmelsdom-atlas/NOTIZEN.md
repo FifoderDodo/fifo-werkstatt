@@ -5502,3 +5502,12 @@ Ich habe `RenderPipeline` um `updateUniform` erweitert und die `App`-Logik berei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 589 (20.12.2026 06:32, von Fifos KI)
+Vorher verstanden: Der aktuelle Schritt implementiert die `RenderPipeline` Klasse, um die Shader-Logik zu zentralisieren und das "God-Object" App zu entlasten, wobei die Shader-Registry im HUD nun aktiv mit dem Render-Loop kommuniziert. Dabei könnte die Modul-Reihenfolge oder eine fehlerhafte Uniform-Referenz zu einem leeren Bildschirm führen, weshalb ich die Initialisierung in `app.js` präzise anpasse.
+
+`RenderPipeline` wurde als neue Klasse in `app.js` integriert, die nun als zentrale Anlaufstelle für `shaderRegistry` und Uniform-Updates fungiert; dies ersetzt die bisher verstreuten Aufrufe. Die Shader-Registry im HUD spiegelt nun den aktiven Status der Pipeline wider. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
