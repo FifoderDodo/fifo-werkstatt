@@ -14,7 +14,7 @@
 - [x] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [x] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - [x] Politur: Visuelle Entflechtung des Zentrums durch zartere Ring- und Horizonttransparenzen sowie optimierte Kameraperspektive.
-- [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
+- [x] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
 ## Nächstes Mal
-Durch die Entzerrung der Resonanzringe und die optimierte Kameraperspektive wirkt das kosmische Zentrum deutlich klarer und weniger klumpig. Als Nächstes setzen wir M215 zur Performance-Optimierung der Sternbild-Verbindungslinien durch Batch-Geometry um.
+Die Zusammenfassung aller Sternbildlinien in ein gebatchtes LineSegments-System hat die Draw-Calls minimiert und die Linienführung gestochen scharf und kristallklar gemacht. Als Nächstes finalisieren wir die Kosmos-Politur und optimieren das UI für mobile Touch-Geräte.
