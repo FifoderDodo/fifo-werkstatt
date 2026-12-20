@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternbild
+2026-12-20
+
+![Frostiges Sternbild](20261220-100646.svg)
+
 ### Frostiger Morgen am Zeitungsstand
 2026-12-20
 
