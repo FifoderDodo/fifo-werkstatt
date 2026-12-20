@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blaufrack: Wolkenstudie am Morgen
+2026-12-20
+
+![Blaufrack: Wolkenstudie am Morgen](20261220-155033.svg)
+
 ### Blaufrack auf kühlem Teppich
 2026-12-20
 
