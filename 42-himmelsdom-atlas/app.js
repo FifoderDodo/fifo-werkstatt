@@ -178,11 +178,11 @@ export const App = {
     pipe.registriereUniform("uMinTransmission", { value: 0.08 });
     pipe.registriereUniform("uZenitTransmission", { value: 0.98 });
 
-    const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
-    sternMesh.frustumCulled = false;
-    this.himmelRotation.add(sternMesh);
+  const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
+  sternMesh.frustumCulled = false;
+  this.himmelRotation.add(sternMesh);
 
-    erzeugeSternenstaub(this.himmelRotation, 1000);
+  erzeugeSternenstaub(this.himmelRotation, 1000);
     erzeugeDeepSpaceNebel(this.himmelRotation);
     // Sternschnuppen werden in himmel.js erzeugt und via aktualisiereHimmel gepflegt
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
@@ -248,11 +248,10 @@ export const App = {
 
     const me = this;
     let _letzteZeit = performance.now();
-    Renderer.gl.setAnimationLoop(() => {
+    Renderer.gl.setAnimationLoop((time) => {
       if (Renderer.gl.getContext()?.isContextLost()) return;
-      const jetzt = performance.now();
-      const dt = Math.min(0.05, Math.max(0.001, (jetzt - _letzteZeit) * 0.001));
-      _letzteZeit = jetzt;
+      const dt = Math.min(0.05, Math.max(0.001, (time - _letzteZeit) * 0.001));
+      _letzteZeit = time;
       me.frame(dt);
       Renderer.pipeline.rendere();
     });
