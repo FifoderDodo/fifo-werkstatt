@@ -173,11 +173,10 @@ export const App = {
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
 
-    // M216: Anti-Fuzzy-Filter in Registry verankert
-    Renderer.pipeline.registriereUniform("uAntiFuzzy", { value: 1.2 });
-    const linienBatch = this.sternbildLinienBatch;
-    if (linienBatch) {
-      Renderer.pipeline.registriereShader("SternbildBatchShader", linienBatch.material, { typ: "Lines", modul: "katalog" });
+    // M216: Anti-Fuzzy-Filter in Registry verankert und Shader-Bindung sichergestellt
+    Renderer.pipeline.registriereUniform("uAntiFuzzy", { value: 2.4 });
+    if (this.sternbildLinienBatch) {
+      Renderer.pipeline.registriereShader("SternbildBatchShader", this.sternbildLinienBatch.material, { typ: "Lines", modul: "katalog" });
     }
 
     const pipe = Renderer.pipeline;
