@@ -5,13 +5,9 @@ body{margin:0;overflow:hidden;background:#030714;color:#eef4ff;font-family:syste
 h1{margin:0 0 6px 0;font-size:18px;letter-spacing:1.2px;color:#7cb4ff;font-weight:400;text-transform:uppercase}
 p{margin:0;font-size:12.5px;line-height:1.5;opacity:0.85;font-weight:300;font-style:italic}
 </style><body>
-<div id="info">
-    <h1>Der Große Dodo-Bär (Raphus)</h1>
-    <p>Einst am Boden vergessen, wacht der Große Dodo-Bär nun als ewiges Sternbild über die Weiten des Alls – ein Symbol für das, was verloren schien und doch unvergessen bleibt.</p>
-</div>
 <script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeWeltraum, funkleSterne } from "./szene.js";
+import { erzeugeWeltraum, funkleSterne, erzeugeInfotafel } from "./szene.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
 kamera.position.set(0, 0.5, 9.5);
@@ -36,6 +32,7 @@ renderer.domElement.addEventListener("wheel", (e) => {
 steuerung(kamera, renderer, ziel);
 
 erzeugeWeltraum(szene);
+erzeugeInfotafel(szene);
 
 los(() => {
     funkleSterne();
