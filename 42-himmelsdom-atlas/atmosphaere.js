@@ -450,8 +450,8 @@ export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
 }
 
 export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 } = {}) {
-  _funkelUniforms.uTaaAktiv.value = aktiv ? 1.0 : 0.0;
-  _funkelUniforms.uTaaStaerke.value = Math.max(0.0, Math.min(1.0, staerke));
+  window.APP_PIPELINE?.updateUniform("uTaaAktiv", aktiv ? 1.0 : 0.0);
+  window.APP_PIPELINE?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
 }
 
 let _frameTimeMs = 0;
