@@ -5556,3 +5556,12 @@ Habe einen Politur-Meilenstein in `PLAN.md` hinzugefügt, um visuelle Unordnung 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 595 (20.12.2026 08:16)
+Vorher verstanden: Dieser Schritt optimiert die visuelle Klarheit des Sternenhimmels durch die Reduktion von übermäßigem Halo-Glühen und die Anpassung der Kontrastwerte für die Verbindungslinien, um die Pixel-Artefakte zu reduzieren. Es besteht das Risiko, dass bei zu starker Reduktion die Sterne zu flach wirken oder die Orientierung durch zu schwache Linien verloren geht.
+
+In `atmosphaere.js` wurden `HALO_BASE`, `HALO_MULTIPLIKATOR` und `KERN_EXPONENT` angepasst, um die Sterne präziser und weniger "klumpig" wirken zu lassen. In `katalogDaten.js` wurde die visuelle Präsenz der Linien dezent gedämpft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
