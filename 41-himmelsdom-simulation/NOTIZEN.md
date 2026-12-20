@@ -247,3 +247,12 @@ Habe die Opazität der Verbindungslinien in `erzeugeSternbilder` auf 0.4 angehob
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 4 statt 9 von 10): Die Sterne werden als große, unscharfe Lichtklumpen dargestellt, statt als präzise, punktförmige Sterne. Die Darstellung wirkt daher verwaschen und unnatürlich. Die Linien und Textelemente sind extrem minimalistisch und klein, was in der weiten, dunklen Fläche die Lesbarkeit und Ästhetik einschränkt Behebe genau das.
 ```
+
+## Teil 28 (20.12.2026 03:27, von Fifos KI)
+Vorher verstanden: Die Sterne sollen eine subtile, nächtliche Atmosphäre erhalten, indem ich die Punktgröße leicht variiere und eine sanfte Dämpfung bei der Helligkeit einbaue, damit sie weniger wie "Klumpen" wirken. Dabei muss ich darauf achten, dass die Shader-Eigenschaften (SizeAttenuation) korrekt gesetzt bleiben, sonst werden die Sterne bei Kamerabewegung unnatürlich groß.
+
+In `stern.js` die Punktgröße der Sterne angepasst und eine leichte Zufälligkeit in die Helligkeit gebracht, um den "glitzernden" Effekt des Nachthimmels natürlicher wirken zu lassen. Die Sternbilder wurden zudem etwas subtiler in ihrer Deckkraft angepasst. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Simulationselemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild ist vollständig schwarz, es sind keinerlei Sterne, Teilchen oder Benutzeroberflächenelemente zu sehen. Die visuelle Darstellung ist komplett ausgefallen. Behebe genau das.
+```
