@@ -287,12 +287,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("color", colAttr);
 
     // M217: Verschärfte Kontrast-Parameter für die Linien-Batching-Shader
-    const batchMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uZeit: { value: 0 },
-        uOpazitaetGlobal: { value: 0.85 }
-      },
-      vertexShader: `
+    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 } }, vertexShader: `
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
