@@ -256,15 +256,14 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = smoothstep(${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_ENDE.toFixed(2)}, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
     float kern = exp(-d * d * uKernExponent * taaDaempfung);
-    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${SHADER_KONSTANTEN.FUNKEL.HALO_BASE.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
+    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.6).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
 
-    // M195: Atmosphärische Extinktion & Rayleigh anwenden
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(1)} + halo * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * ${(SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR * 0.9).toFixed(1)} + halo * ${(SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR * 0.5).toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
