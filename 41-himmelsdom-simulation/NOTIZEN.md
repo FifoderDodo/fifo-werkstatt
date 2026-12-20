@@ -228,3 +228,13 @@ Die Intensität der Sternbilder wurde leicht reduziert und ein subtiler Puls-Eff
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 26 (20.12.2026 02:27, von Fifos KI)
+Vorher verstanden: Der aktuelle Himmelsdom ist solide, aber die Sterne wirken als Partikel noch zu statisch; ich werde eine leichte "Atmungs-Animation" (Skalierungs-Oszillation) für die Sterne hinzufügen, damit der Nachthimmel lebendiger wirkt, ohne die Performance durch zu viele Berechnungen zu gefährden. Dabei kann das Timing der Oszillation bei zu vielen Sternen die Bildrate drücken, weshalb ich eine einfache Sin
+
+Die `animate`-Funktion in `himmel.js` wurde um eine leichte Oszillation der Stern-Skalierung erweitert, was dem Nachthimmel ein subtiles Glitzern verleiht. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne sind als extrem feine, kaum sichtbare Punkte dargestellt, was in einer dunklen Umgebung schwer erkennbar ist. Die Linien zur Verbindung der Sterne sind sehr dünn und wirken instabil. Es gibt keine klare Struktur oder Benennung, die den didaktischen Zweck der Simulation unterstreicht. Der  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,\n'), stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.LineBasicMaterial({\n    color: 0x4488ff,\n    transpar').)
+```
