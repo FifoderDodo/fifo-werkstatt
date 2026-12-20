@@ -5712,3 +5712,12 @@ Die `erzeugeSternbildLinienLegacy` wurde entfernt und die Batch-Geometrie in `ka
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die mangelnde visuelle Klarheit: Die Sterne und Verbindungslinien im Zentrum verschwimmen zu einem unübersichtlichen, feinen Gitter-Gewirr, das wenig 'sternenhaft' wirkt. Es gibt keine ausgeprägten Klumpen, aber die Informationsdichte ist so hoch, dass die ästhetische Trennung z Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {\n   ').)
 ```
+
+## Teil 612 (20.12.2026 14:41)
+Vorher verstanden: Einführung einer dynamischen Linien-Dämpfung im Batch-Shader, um durch Tiefen- und Radial-Maskierung „negative Räume“ im Zentrum der Sphäre zu schaffen. Das Risiko besteht darin, dass die Sternbilder bei zu starker Filterung ihre Form verlieren oder die Performance durch komplexe Shader-Berechnungen in den Batch-Draw-Calls sinkt.
+
+Das `LineBasicMaterial` des Linien-Batches wurde durch ein `ShaderMaterial` ersetzt, das die Opazität basierend auf der radialen Distanz und der Sichtrichtung moduliert, um das optische Gewirr im Zentrum zu entzerren. Die `PLAN.md` wurde um die Meilensteine für Version 221 erweitert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch ihre leuchtenden, teils leicht ausgefransten Punkte optisch uneinheitlich; einige Icons und Schriftzüge am linken Rand wirken etwas gedrängt; das Interface belegt zwar Platz, verdeckt aber nicht mehr als ein Drittel des Bildschirms; die grafische Konsistenz ist Behebe genau das.
+```
