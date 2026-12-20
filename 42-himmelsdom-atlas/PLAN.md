@@ -9,7 +9,7 @@
 - [x] M211: Finale System-Optimierung und Tastatur-Shortcuts.
 
 ## Meilensteine Version 216
-- [ ] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
+- [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - [ ] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
