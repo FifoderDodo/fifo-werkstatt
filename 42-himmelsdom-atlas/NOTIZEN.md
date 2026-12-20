@@ -5404,3 +5404,12 @@ Vorher verstanden: Ich implementiere eine zentrale Shader-Registry in `RenderPip
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 578 (20.12.2026 03:34, von Fifos KI)
+Vorher verstanden: Ich implementiere die `ShaderRegistry` in der `RenderPipeline`, um die Duplikation von Uniforms zwischen den Shader-Materialien zu beseitigen. Dabei besteht das Risiko, dass durch die Entkopplung Referenzen verloren gehen oder Material-Updates nicht mehr korrekt an die GPU übertragen werden.
+
+Die `RenderPipeline` besitzt nun eine `syncAllUniforms`-Methode. Alle Shader-Materialien (Funkel & Cluster) wurden auf die `RenderPipeline` als zentrale Quelle für Uniform-Werte umgestellt. Die Shader-Registry ist damit funktional etabliert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
