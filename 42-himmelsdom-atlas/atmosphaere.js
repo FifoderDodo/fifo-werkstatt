@@ -99,35 +99,37 @@ export const SHADER_KONSTANTEN = {
 };
 
 // Registry-Integration: Uniforms werden nun über die Pipeline verwaltet
-export const _funkelUniforms = {
-  uZeit: { value: 0 },
-  uBloomSchwelle: { value: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE },
-  uKernExponent: { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT },
-  uLodNah: { value: SHADER_KONSTANTEN.FUNKEL.LOD_NAH },
-  uLodFern: { value: SHADER_KONSTANTEN.FUNKEL.LOD_FERN },
-  uLodMinOpazitaet: { value: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET },
-  uSpektralAktiv: { value: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV },
-  uBewegungsFaktor: { value: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR },
-  uTaaAktiv: { value: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV },
-  uTaaStaerke: { value: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE },
-  uExtinktionsKoef: { value: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT },
-  uRayleighBlauVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST },
-  uRayleighGruenVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST },
-  uRayleighRotVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_ROT_VERLUST },
-  uHorizontHoehe: { value: SHADER_KONSTANTEN.ATMOSPHAERE.HORIZONT_HOEHE },
-  uMinTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION },
-  uZenitTransmission: { value: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION },
-  uAtmosphaereAktiv: { value: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV }
-};
+// Registry-Integration: Alle Uniforms werden jetzt über die globale Registry in der App referenziert
+const getPipe = () => window.APP_PIPELINE;
 
-export const _clusterUniforms = {
-  uZeit: { value: 0 },
-  uLeuchtStaerke: { value: SHADER_KONSTANTEN.CLUSTER.LEUCHT_STAERKE },
-  uHaloWeichheit: { value: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT },
-  uKernKontrast: { value: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST }
+export const _funkelUniforms = {
+  get uZeit() { return { value: getPipe()?.uniformRegistry.get("uZeit")?.value ?? 0 }; },
+  get uBloomSchwelle() { return { value: getPipe()?.uniformRegistry.get("uBloomSchwelle")?.value ?? 0.72 }; },
+  get uKernExponent() { return { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT }; },
+  get uLodNah() { return { value: getPipe()?.uniformRegistry.get("uNahDistanz")?.value ?? 12.0 }; },
+  get uLodFern() { return { value: getPipe()?.uniformRegistry.get("uFernDistanz")?.value ?? 550.0 }; },
+  get uLodMinOpazitaet() { return { value: 0.92 }; },
+  get uSpektralAktiv() { return { value: 1.0 }; },
+  get uBewegungsFaktor() { return { value: getPipe()?.uniformRegistry.get("uBewegungsFaktor")?.value ?? 0 }; },
+  get uTaaAktiv() { return { value: getPipe()?.uniformRegistry.get("uTaaAktiv")?.value ?? 1.0 }; },
+  get uTaaStaerke() { return { value: getPipe()?.uniformRegistry.get("uTaaStaerke")?.value ?? 0.88 }; },
+  get uExtinktionsKoef() { return { value: getPipe()?.uniformRegistry.get("uExtinktionsKoef")?.value ?? 0.25 }; },
+  get uRayleighBlauVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighBlauVerlust")?.value ?? 0.65 }; },
+  get uRayleighGruenVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighGruenVerlust")?.value ?? 0.35 }; },
+  get uRayleighRotVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighRotVerlust")?.value ?? 0.10 }; },
+  get uHorizontHoehe() { return { value: getPipe()?.uniformRegistry.get("uHorizontHoehe")?.value ?? 0 }; },
+  get uMinTransmission() { return { value: getPipe()?.uniformRegistry.get("uMinTransmission")?.value ?? 0.08 }; },
+  get uZenitTransmission() { return { value: getPipe()?.uniformRegistry.get("uZenitTransmission")?.value ?? 0.98 }; },
+  get uAtmosphaereAktiv() { return { value: getPipe()?.uniformRegistry.get("uAtmosphaereAktiv")?.value ?? 1.0 }; }
 };
 
 let _clusterLeuchten = null;
+const _clusterUniforms = {
+  get uLeuchtStaerke() { return { value: _basisLeuchtStaerke }; },
+  get uHaloWeichheit() { return { value: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT }; },
+  get uKernKontrast() { return { value: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST }; },
+  get uZeit() { return { value: 0 }; }
+};
 let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
 let _geglaetteteBewegung = 0.0;
