@@ -5873,3 +5873,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 629 (20.12.2026 19:21)
+Vorher verstanden: Dieser Schritt implementiert den Anti-Fuzzy-Filter durch eine dynamische Schärfungs-Logik im Fragment-Shader, die basierend auf der Punktgröße und der Distanz die Randunschärfe reduziert, um ein "messerscharfes" Bild zu erhalten. Dabei besteht das Risiko, dass durch zu hohe Kontraste Aliasing-Artefakte entstehen, weshalb ich die Uniform-Registry für `uAntiFuzzy` nutze.
+
+Implementierung der Schärfungs-Logik in `atmosphaere.js` durch `uAntiFuzzy` Uniform und Anpassung der Shader-Berechnung. FRAGE: Wäre eine zusätzliche Depth-Prepass-Lösung für die Linien-Geometrie bei sehr vielen Sternbildern performanter als die Shader-Präzision?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
