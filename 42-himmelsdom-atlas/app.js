@@ -24,6 +24,10 @@ export class RenderPipeline {
     this.uniformRegistry.set(name, uniform);
   }
 
+  registriereShader(name, shader) {
+    this.uniformRegistry.set(name, shader);
+  }
+
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
     if (u) {
