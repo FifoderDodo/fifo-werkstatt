@@ -5601,3 +5601,13 @@ Funkel- und Cluster-Uniforms in `atmosphaere.js` an die zentrale Uniform-Registr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 600 (20.12.2026 09:47)
+Vorher verstanden: Schnittstellen für `atmosphaere.js` zur vollständigen Entkopplung über die RenderPipeline definieren und visuell im HUD sowie durch kristallklare Sternen-Shader sichtbar machen; Fehlerquelle wäre eine Desynchronisation zwischen Pipeline-Registry und lokalen Material-Uniforms.
+
+AtmoUniform-Schnittstelle in `atmosphaere.js` implementiert, Shader-Konstanten für knackig scharfe Sternpunkte optimiert und sichtbaren Uniform-Registry-Indikator im HUD platziert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler 3D-Himmelsdom-Atlas in einer technischen Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Bildschirm ist fast vollständig leer und schwarz; es sind keine Sterne oder Himmelskörper erkennbar, wodurch der Zweck der Anwendung nicht erfüllt wird. Es wirkt wie ein Fehlerzustand oder ein nicht geladenes Asset. Die Benutzeroberfläche ist zwar funktional und sauber, aber das zentrale Element Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld } from "./sternenfeld.js";\n\nclass RenderPipeline {\n '), app.js (ALT-Text nicht genau einmal gefunden: '// ... (440 Zeilen): class RenderPipeline; Renderer = {…}; resetKameraAufStandar').)
+```
