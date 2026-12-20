@@ -5592,3 +5592,12 @@ Halo-Intensität und Maximalgröße der Sterne im Shader stark reduziert, Linien
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 599 (20.12.2026 09:40)
+Vorher verstanden: In diesem Schritt entkoppeln wir `atmosphaere.js` vollständig, indem alle Funkel- und Cluster-Uniforms über die zentrale `RenderPipeline`-Uniform-Registrierung verwaltet werden. Dadurch entfallen verstreute lokaler Status und fehleranfällige Ad-hoc-Uniform-Objekte, während die flüssige Shader-Darstellung vollständig erhalten bleibt.
+
+Funkel- und Cluster-Uniforms in `atmosphaere.js` an die zentrale Uniform-Registrierung der Pipeline angebunden und Meilenstein M213 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
