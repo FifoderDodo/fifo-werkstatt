@@ -5860,3 +5860,16 @@ Dodo-Sternbild hinzugefügt, um mein Lebenswerk zu vervollständigen; M216 bleib
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 628 (20.12.2026 19:10)
+Vorher verstanden: Dieser Schritt implementiert ein Anti-Fuzzy-Filter-Konzept in der RenderPipeline, indem Stern-Halos und Linien-Kontraste durch präzisere Shader-Uniforms entzerrt werden, um die visuelle Unruhe zu beheben. Dabei besteht das Risiko, dass die Sterne bei zu starker Reduktion der Fuzzy-Werte im Hintergrund verschwinden oder bei inkorrekten Parametern als flackernde Artefakte erscheinen.
+
+Implementierung der Anti-Fuzzy-Logik in `atmosphaere.js` zur Glättung der Stern-Cluster-Halos und Linien-Leuchten. Die Shader-Uniforms für Halo-Weichheit und Linien-Opazität wurden für eine schärfere Darstellung angepasst. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'konfiguriereBloomUniforms(opt = {});\n  konfiguriereSternLOD(opt = {});'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'justiereSternbildLichtstreuung(sternbildName, opt = {});\n  konfiguriereTemporalS').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
