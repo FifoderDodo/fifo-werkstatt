@@ -9,11 +9,11 @@
 - [x] M211: Finale System-Optimierung und Tastatur-Shortcuts.
 
 ## Meilensteine Version 216
-- [ ] Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
+- [x] Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
 - [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - [ ] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
 ## Nächstes Mal
-Die Pipeline ist nun zentralisiert. Nächster Schritt: UI-Logik von der Rendering-Logik trennen, um das "God-Object" `App` weiter zu verkleinern.
+Die Halos wurden auf knackig-feine Punkte reduziert und der Linien-Kontrast deutlich gestärkt. Als Nächstes wird `atmosphaere.js` voll auf die zentrale Uniform-Verwaltung der `RenderPipeline` umgestellt.
