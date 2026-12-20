@@ -5784,3 +5784,12 @@ Der Stern-Shader in `atmosphaere.js` nutzt nun das `uAntiFuzzy`-Uniform zur dyna
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 620 (20.12.2026 16:44)
+Vorher verstanden: Ich implementiere den Anti-Fuzzy-Filter im Stern-Shader, um die Sternenpunkte bei hohem Kontrast diamantenscharf zu zeichnen, und integriere die Uniform-Steuerung tiefer in die Render-Pipeline. Schiefgehen kann, dass die Sterne bei zu geringem Kanten-Smoothing (Edge) auf niedrigen Auflösungen anfangen zu flimmern (Aliasing).
+
+Die Berechnung der Kantenweichheit im `atmosphaere.js` Shader wurde invertiert und optimiert, sodass ein höherer `uAntiFuzzy`-Wert die Sterne signifikant schärfer zeichnet. In `app.js` wird dieser Parameter nun im Kontrast-Modus aktiv gesteigert, um die visuelle Präzision zu erhöhen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
