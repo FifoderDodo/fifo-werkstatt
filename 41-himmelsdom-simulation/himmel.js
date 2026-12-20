@@ -38,47 +38,11 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Tiefer Horizont bleibt fest, während der Himmel darüber rotiert
-  szene.add(erzeugeHorizont());
-
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
 
   return { szene, kamera, renderer, himmelGruppe };
 }
 
-// Erzeugt einen tiefen, weichen Horizont-Verlauf mit dezentem Nachtleuchten
-function erzeugeHorizont() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 4;
-  canvas.height = 128;
-  const ctx = canvas.getContext("2d");
-  const grad = ctx.createLinearGradient(0, 0, 0, 128);
-  grad.addColorStop(0.0, "rgba(12, 32, 68, 0)");
-  grad.addColorStop(0.5, "rgba(16, 42, 86, 0.16)");
-  grad.addColorStop(0.85, "rgba(10, 26, 56, 0.24)");
-  grad.addColorStop(1.0, "rgba(4, 10, 24, 0.35)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 4, 128);
-  const glowTextur = new THREE.CanvasTexture(canvas);
-
-  const glowGeo = new THREE.SphereGeometry(
-    345,
-    64,
-    24,
-    0,
-    Math.PI * 2,
-    Math.PI * 0.55,
-    Math.PI * 0.16
-  );
-  const glowMat = new THREE.MeshBasicMaterial({
-    map: glowTextur,
-    side: THREE.BackSide,
-    transparent: true,
-    depthWrite: false,
-  });
-
-  return new THREE.Mesh(glowGeo, glowMat);
-}
 
 // Fenstergröße ändern -> Kamera & Renderer anpassen
 function aufResize() {
