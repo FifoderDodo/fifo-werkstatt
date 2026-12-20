@@ -337,12 +337,13 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Anti-Fuzzy: Dynamische Schärfung durch uAntiFuzzy-Uniform für 4K-Präzision
-    float edge = (0.12 * clamp(uAntiFuzzy, 0.5, 2.0)) / max(0.8, vPointSize); 
+    // Anti-Fuzzy: Dynamische Schärfung durch uAntiFuzzy-Uniform für diamantenscharfe Kanten (M216)
+    float edge = 0.08 / (max(0.4, uAntiFuzzy) * max(0.6, vPointSize)); 
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * uKernExponent * taaDaempfung);
+    // Erhöhter Kern-Kontrast bei Anti-Fuzzy für mehr Brillanz
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * clamp(uAntiFuzzy, 1.0, 1.5));
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.6).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
