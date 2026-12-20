@@ -290,12 +290,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     }
     if (punkte.length === 0) return;
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.06 : 0.03;
-    const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0xffffff), 0.2);
+    const basisOpazitaet = idx < 12 ? 0.24 : 0.16;
+    const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0xffffff), 0.35);
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uFarbe: { value: linienFarbe },
-        uOpazitaet: { value: basisOpazitaet + 0.08 }
+        uOpazitaet: { value: basisOpazitaet + 0.18 }
       },
       vertexShader: `
         varying float vTiefe;
