@@ -338,14 +338,13 @@ const FUNKEL_FRAGMENT_SHADER = `
     if (d > 1.0) discard;
 
     // Anti-Fuzzy: Drastische Schärfung von Kern und Rand (M216)
-    float praezision = clamp(uAntiFuzzy, 0.5, 4.5);
-    float edge = 0.045 / (praezision * max(0.5, vPointSize)); 
+    float praezision = clamp(uAntiFuzzy, 0.8, 3.5);
+    float edge = 0.025 / (praezision * max(0.8, vPointSize)); 
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    // Kern-Kompression: Höhere Präzision macht den Punkt "härter"
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * praezision);
-    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.6).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.5));
+    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.5).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
