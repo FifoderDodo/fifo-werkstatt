@@ -126,6 +126,7 @@ const STERN_HELLIGKEIT = [0.85, 1.2, 0.9, 1.15, 1.0, 1.25, 0.85, 0.85, 0.95];
 const STERN_FARBEN = [0xffe7b3, 0xfff3d1, 0xd8e8ff, 0xffe2a8, 0xe0ecff, 0xfff0c4, 0xd8e8ff, 0xffe7b3, 0xcce2ff];
 
 const sterne = [];
+let verbindungsGruppe = null;
 
 function platziereSterne(szene) {
     sterne.length = 0;
@@ -162,22 +163,12 @@ function platziereSterne(szene) {
     });
 }
 
-const raycaster = new THREE.Raycaster();
-const maus = new THREE.Vector2();
-window.addEventListener('mousemove', (e) => {
-    maus.x = (e.clientX / window.innerWidth) * 2 - 1;
-    maus.y = -(e.clientY / window.innerHeight) * 2 + 1;
-});
-
 export function funkleSterne(kamera) {
     const zeit = performance.now() * 0.001;
-    raycaster.setFromCamera(maus, kamera);
-    const intersects = raycaster.intersectObjects(sterne.map(s => s.kern));
 
     sterne.forEach(s => {
-        const istHover = intersects.some(i => i.object === s.kern);
         const welle = Math.sin(zeit * 2.2 + s.versatz);
-        const zielSkala = s.basisHelligkeit * (1.0 + 0.08 * welle) * (istHover ? 1.8 : 1.0);
+        const zielSkala = s.basisHelligkeit * (1.0 + 0.08 * welle);
         
         s.kern.scale.setScalar(zielSkala);
         s.schein.scale.setScalar(0.38 * zielSkala * (1.0 + 0.15 * welle));
@@ -189,6 +180,8 @@ export function funkleSterne(kamera) {
 }
 
 function verbindeSterne(szene) {
+    if (verbindungsGruppe) szene.remove(verbindungsGruppe);
+    verbindungsGruppe = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({
         color: 0x84bcff,
         transparent: true,
@@ -209,6 +202,7 @@ function verbindeSterne(szene) {
         const linie = new THREE.Mesh(geo, mat);
         linie.position.copy(start).addScaledVector(richtung, 0.5);
         linie.quaternion.setFromUnitVectors(oben, richtung.normalize());
-        szene.add(linie);
+        verbindungsGruppe.add(linie);
     }
+    szene.add(verbindungsGruppe);
 }
