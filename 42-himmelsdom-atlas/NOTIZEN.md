@@ -5775,3 +5775,12 @@ Ich habe die Bloom-Schwellen und die LOD-Distanzen in `app.js` verschärft und i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 619 (20.12.2026 16:36)
+Vorher verstanden: In diesem Schritt implementiere ich den Anti-Fuzzy-Filter im Stern-Shader durch die Nutzung des neuen `uAntiFuzzy`-Uniforms und füge einen Schwarm von 7 Extra-Sternen als visuelles Detail hinzu. Ein falscher Schwellenwert könnte die Sterne entweder zu hart (Aliasing) oder zu unsichtbar machen.
+
+Der Stern-Shader in `atmosphaere.js` nutzt nun das `uAntiFuzzy`-Uniform zur dynamischen Schärfung der Kanten. In `app.js` wurde ein kleiner Schwarm aus 7 Sternen nahe dem galaktischen Zentrum hinzugefügt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
