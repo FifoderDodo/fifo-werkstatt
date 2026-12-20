@@ -13,7 +13,8 @@
 - [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - [x] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [x] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
+- [x] Politur: Visuelle Entflechtung des Zentrums durch zartere Ring- und Horizonttransparenzen sowie optimierte Kameraperspektive.
 - [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
 ## Nächstes Mal
-Die `UIOverlay`-Klasse bündelt nun sämtliche HUD-Interaktionen, Shortcuts, Datums- und Perf-Anzeigen, wodurch das `App`-Objekt spürbar entlastet und die Architektur modularer wurde. Als Nächstes optimieren wir mit M215 die Performance der Sternbild-Linien durch Batch-Geometry.
+Durch die Entzerrung der Resonanzringe und die optimierte Kameraperspektive wirkt das kosmische Zentrum deutlich klarer und weniger klumpig. Als Nächstes setzen wir M215 zur Performance-Optimierung der Sternbild-Verbindungslinien durch Batch-Geometry um.
