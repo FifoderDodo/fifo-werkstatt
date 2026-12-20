@@ -59,7 +59,7 @@ export const Renderer = {
     this.kamera = setup.kamera;
     this.gl = setup.renderer;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
-    this.kamera.position.set(0, 2, 24);
+    this.kamera.position.set(0, 3.2, 26.5);
     this.kamera.lookAt(0, 0, 0);
     this.kamera.near = 0.1;
     this.kamera.far = 500;
@@ -99,7 +99,7 @@ export const Renderer = {
   },
 
   resetKamera() {
-    this.kamera.position.set(0, 2, 24);
+    this.kamera.position.set(0, 3.2, 26.5);
     this.kamera.lookAt(0, 0, 0);
     this.kamera.updateProjectionMatrix();
   }
@@ -192,7 +192,6 @@ export const App = {
 
     this.erzeugeEkliptik();
     this.erzeugeGalaktischerKern();
-    // Meteore (eigene Partikel) bleiben als zusätzliches visuelles Element
 
     initialisiereKarte();
     const katalogEl = document.getElementById("katalogContainer") || document.body;
@@ -227,7 +226,7 @@ export const App = {
       const th = (i / 128) * Math.PI * 2;
       pts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
     }
-    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.12, depthWrite: false })));
+    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.08, depthWrite: false })));
     this.himmelRotation.add(grp);
   },
 
@@ -235,25 +234,23 @@ export const App = {
     this.galaktischerKern = new THREE.Group();
     this.galaktischerKern.position.set(0, 16, -42);
     this.galaktischerKern.rotation.x = 0.45;
-    const ringFarben = [0x3258a8, 0x4f3ea0, 0x247498];
+    const ringFarben = [0x2a488c, 0x3d3280, 0x1d5d7a];
     [12, 19, 27].forEach((radius, i) => {
       const pts = [];
       for (let s = 0; s <= 64; s++) {
         const th = (s / 64) * Math.PI * 2;
         pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
       }
-      const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.10 - i * 0.018, blending: THREE.AdditiveBlending, depthWrite: false });
+      const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.06 - i * 0.012, blending: THREE.AdditiveBlending, depthWrite: false });
       const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
       ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
       this.resonanzRinge.push(ring);
       this.galaktischerKern.add(ring);
     });
-    this.kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x284488, transparent: true, opacity: 0.07, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x22386e, transparent: true, opacity: 0.045, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
     this.galaktischerKern.add(this.kernHalo);
     Renderer.szene.add(this.galaktischerKern);
   },
-
-  // erzeugeMeteore() entfernt – Sternschnuppen laufen zentral über himmel.js
 
   verbindeEvents() {
     Store.subscribe("kamera:reset", () => resetKameraAufStandard());
@@ -330,17 +327,15 @@ export const App = {
     // Kern
     this.kernZeit += dt;
     const resonanz = gibAudioResonanz() ?? (Math.sin(this.kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
-    this.galaktischerKern.scale.setScalar(1.0 + resonanz * 0.06);
+    this.galaktischerKern.scale.setScalar(1.0 + resonanz * 0.05);
     this.galaktischerKern.rotation.z += dt * 0.015;
     this.resonanzRinge.forEach((ring, idx) => {
       ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
       const puls = Math.sin(this.kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
-      ring.scale.setScalar(1.0 + (puls * 0.02 + resonanz * 0.028) * (1.0 + idx * 0.16));
-      ring.material.opacity = Math.min(0.85, (ring.userData.basisOpazitaet || 0.15) * (0.8 + (resonanz * 0.5 + puls * 0.35) * 0.5));
+      ring.scale.setScalar(1.0 + (puls * 0.02 + resonanz * 0.025) * (1.0 + idx * 0.14));
+      ring.material.opacity = Math.min(0.65, (ring.userData.basisOpazitaet || 0.06) * (0.8 + (resonanz * 0.4 + puls * 0.3) * 0.45));
     });
-    this.kernHalo.material.opacity = 0.05 + resonanz * 0.03;
-
-    // Meteore entfernt – Sternschnuppen laufen zentral über himmel.js
+    this.kernHalo.material.opacity = 0.035 + resonanz * 0.02;
   }
 };
 
