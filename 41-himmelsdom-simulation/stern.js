@@ -68,14 +68,15 @@ export function erzeugeSterne(anzahl) {
     geometrie.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
     const material = new THREE.PointsMaterial({
-      size: groesse,
+      size: groesse * 1.5,
       map: textur,
       vertexColors: true,
       transparent: true,
-      opacity: deckkraft,
+      opacity: deckkraft * 0.8,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
       depthWrite: false,
+      alphaTest: 0.1,
     });
 
     return new THREE.Points(geometrie, material);
@@ -86,15 +87,15 @@ export function erzeugeSterne(anzahl) {
   gruppe.add(erstelleEbene(helleAnzahl, 2.8, 0.75));
 
   // Atmosphärisches Milchstraßen-Band diagonal über den sichtbaren Nachthimmel
-  const milchMenge = Math.floor(anzahl * 0.32);
+  const milchMenge = Math.floor(anzahl * 0.45);
   const milchGeo = new THREE.BufferGeometry();
   const milchPos = new Float32Array(milchMenge * 3);
   const milchFarben = new Float32Array(milchMenge * 3);
   const milchPalette = [
-    new THREE.Color(0x3a5ca8),
-    new THREE.Color(0x5577cc),
-    new THREE.Color(0x7a6eb8),
-    new THREE.Color(0x99bbf2),
+    new THREE.Color(0x4a6eb8),
+    new THREE.Color(0x6080cc),
+    new THREE.Color(0x8a7ec8),
+    new THREE.Color(0xaabbff),
   ];
 
   for (let i = 0; i < milchMenge; i++) {
@@ -123,10 +124,10 @@ export function erzeugeSterne(anzahl) {
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
   gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 2.8, map: textur, vertexColors: true, transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false,
+    size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
   gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 1.2, map: textur, vertexColors: true, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false,
+    size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
 
   return gruppe;
@@ -170,15 +171,15 @@ export function erzeugeSternbilder() {
       new THREE.Vector3(...p).normalize().multiplyScalar(STERN_RADIUS * 0.96)
     );
 
-    // Leuchtende Hauptsterne des Sternbilds mit hellem Kern
+    // Leuchtende Hauptsterne des Sternbilds
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: sb.farbe, size: 3.2, map: textur,
-      transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, size: 6.0, map: textur,
+      transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xffffff, size: 1.8, map: textur,
-      transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: 0xffffff, size: 2.5, map: textur,
+      transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
 
     // Hauchzarte, poetische Verbindungslinien
@@ -186,7 +187,7 @@ export function erzeugeSternbilder() {
     sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: 0x9ab8e6, transparent: true, opacity: 0.08, depthWrite: false,
+      color: 0xffffff, transparent: true, opacity: 0.15, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
