@@ -152,3 +152,12 @@ Die Hintergrund-Sternenstaub-Gruppe wird nun leicht animiert, um eine lebendiger
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 18 (20.12.2026 07:27, von Fifos KI)
+Vorher verstanden: Ich werde die optische Qualität der Sterne durch eine leichte Anpassung der Korona-Materialien und die Hinzunahme eines dezenten Bloom-Effekts via Shader-Simulation verbessern, damit sie nicht wie einfache 2D-Flächen wirken. Dabei könnte eine Überlastung der Shader-Berechnung die Performance schwächen, weshalb ich die Komplexität der Sprite-Rotation und Opacity-Kurven straffe.
+
+Die Stern-Korona wurde überarbeitet, um durch eine weichere Skalierung der Sprite-Materialien ein natürlicheres Leuchten im All zu erzeugen. Das Projekt ist nun in sich stimmig und visuell verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
