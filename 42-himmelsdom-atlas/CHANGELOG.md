@@ -875,3 +875,7 @@
 ## Version 217 – 20.12.2026
 - Meilenstein: Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
 - Halo-Intensität und Maximalgröße der Sterne im Shader stark reduziert, Linien-Kontrast scharf angehoben und Katalog-HUD visueller gestaltet.
+
+## Version 218 – 20.12.2026
+- Meilenstein: M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
+- Stern-Shader-Parameter für feine, klare Lichtpunkte optimiert, Horizontring mit physikalischer Rayleigh-Atmosphäre aktiviert und HUD-Uniform-Status zur visuellen Verifikation aktualisiert.
