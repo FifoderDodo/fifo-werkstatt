@@ -68,15 +68,14 @@ export function erzeugeSterne(anzahl) {
     geometrie.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
     const material = new THREE.PointsMaterial({
-      size: groesse * 1.5,
+      size: groesse * 2.5,
       map: textur,
       vertexColors: true,
       transparent: true,
-      opacity: deckkraft * 0.8,
+      opacity: deckkraft,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
       depthWrite: false,
-      alphaTest: 0.1,
     });
 
     return new THREE.Points(geometrie, material);
@@ -174,12 +173,12 @@ export function erzeugeSternbilder() {
     // Leuchtende Hauptsterne des Sternbilds
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: sb.farbe, size: 6.0, map: textur,
-      transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, size: 12.0, map: textur,
+      transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xffffff, size: 2.5, map: textur,
-      transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: 0xffffff, size: 3.5, map: textur,
+      transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
 
     // Hauchzarte, poetische Verbindungslinien
@@ -187,7 +186,7 @@ export function erzeugeSternbilder() {
     sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: 0xffffff, transparent: true, opacity: 0.15, depthWrite: false,
+      color: sb.farbe, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
@@ -195,7 +194,7 @@ export function erzeugeSternbilder() {
   });
 
   // Besonderer Extra-Stern (Leitstern) zwischen Großem Wagen und Kassiopeia
-  const extraPos = [new THREE.Vector3(0.02, 0.34, -0.94).normalize().multiplyScalar(STERN_RADIUS * 0.95)];
+  const extraPos = [new THREE.Vector3(0.02, 0.34, -0.96).normalize().multiplyScalar(STERN_RADIUS * 0.98)];
   const extraGeo = new THREE.BufferGeometry().setFromPoints(extraPos);
   gruppe.add(new THREE.Points(extraGeo, new THREE.PointsMaterial({
     color: 0xb8d8ff, size: 8.0, map: textur, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
