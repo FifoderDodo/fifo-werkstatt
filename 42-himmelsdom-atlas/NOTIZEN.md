@@ -5656,3 +5656,12 @@ Vorher verstanden: In diesem Schritt erstellen wir die Moduldatei `uiOverlay.js`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 606 (20.12.2026 12:34)
+Vorher verstanden: Wir erstellen die Klasse `UIOverlay` in `katalogUI.js` und binden sie in `app.js` sowie `index.html` ein, um das überladene `App`-Objekt von DOM-Events, Shortcuts, Datums- und Perf-Updates zu entlasten; dabei muss darauf geachtet werden, dass keine Tastatur- oder Pointer-Events verloren gehen und die 12-Dateien-Grenze strikt eingehalten wird.
+
+`UIOverlay`-Klasse implementiert, HUD um Status-Badge erweitert, `App`-Objekt von DOM-Logik entkoppelt und Himmelsatmosphäre aktiviert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
