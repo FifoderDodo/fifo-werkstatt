@@ -219,3 +219,12 @@ Ein zarter atmosphärischer Horizont wurde hinzugefügt, der den unteren Bildran
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 25 (20.12.2026 02:06, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist stabil, jedoch soll die visuelle Qualität der Sternbilder durch eine sanftere Leuchtkraft und eine leichte Animation der Extra-Sterne verfeinert werden, um die Simulation lebendiger wirken zu lassen. Dabei muss darauf geachtet werden, dass die Performance durch die zusätzliche Berechnung der Leuchtintensität nicht beeinträchtigt wird.
+
+Die Intensität der Sternbilder wurde leicht reduziert und ein subtiler Puls-Effekt für den Leitstern implementiert, um den "lebendigen" Charakter der Simulation zu verstärken. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
