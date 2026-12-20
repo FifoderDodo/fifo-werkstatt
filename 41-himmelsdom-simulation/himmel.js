@@ -38,6 +38,13 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
+  // Zarter Horizont-Glanz
+  const horGeom = new THREE.SphereGeometry(390, 64, 32, 0, Math.PI * 2, 0, 0.4);
+  const horMat = new THREE.MeshBasicMaterial({ color: 0x010205, side: THREE.BackSide, transparent: true, opacity: 0.6 });
+  const horizont = new THREE.Mesh(horGeom, horMat);
+  horizont.rotation.x = Math.PI / 2;
+  himmelGruppe.add(horizont);
+
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
 
   return { szene, kamera, renderer, himmelGruppe };
