@@ -5620,3 +5620,12 @@ Vorher verstanden: M213 verlangt die Entkopplung von `atmosphaere.js` über die 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 602 (20.12.2026 10:43)
+Vorher verstanden: M213 entkoppelt `atmosphaere.js` durch zentrale Registrierung aller Uniform-Referenzen in der `RenderPipeline` und macht die Extinktion/Rayleigh-Physik durch einen leuchtenden 3D-Horizontring visuell sichtbar. Zudem wird die Stern- und Linienpräsenz präzisiert und geschärft. Gefahren: Nicht geteilte Uniform-Objekte würden zu fehlender Animation führen.
+
+Zentrale Uniform-Verwaltung für Atmosphären-Shader vervollständigt, 3D-Horizontring für visuelles Feedback hinzugefügt und Sternenpunktgrößen optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
