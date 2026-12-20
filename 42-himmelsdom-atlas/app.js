@@ -173,11 +173,11 @@ export const App = {
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
 
-    // M216: Shader-Registry für Batch-Linien aktualisieren und Präzision setzen
+    // M216: Anti-Fuzzy-Filter in Registry verankert
+    Renderer.pipeline.registriereUniform("uAntiFuzzy", { value: 1.2 });
     const linienBatch = this.sternbildLinienBatch;
     if (linienBatch) {
       Renderer.pipeline.registriereShader("SternbildBatchShader", linienBatch.material, { typ: "Lines", modul: "katalog" });
-      Renderer.pipeline.updateUniform("uAntiFuzzy", 1.2);
     }
 
     const pipe = Renderer.pipeline;
