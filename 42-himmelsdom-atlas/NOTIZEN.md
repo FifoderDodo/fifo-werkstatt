@@ -5820,3 +5820,12 @@ Implementierung der `uPrecision` und `uEdgeSharpness` Uniforms in der `RenderPip
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Partikel wirken an einigen Stellen nicht wie feine Lichtpunkte, sondern bilden unnatürliche Klumpen. Die UI-Elemente wirken teilweise überladen und blockieren die Sicht auf das Zentrum. Einige Grafikelemente überlappen sich bei der Projektion im 3D-Raum, was die Übersicht beeinträchti Behebe genau das.
 ```
+
+## Teil 624 (20.12.2026 17:54)
+Vorher verstanden: Ich implementiere eine zentrale `RenderPipeline` Klasse in `app.js`, um Shader-Uniforms für Sterne und Verbindungslinien zu vereinheitlichen und Duplikate zu entfernen, um die "Fuzzy-Klumpen" durch exakte mathematische Kern-Halo-Übergänge zu ersetzen. Dabei besteht die Gefahr, dass die bestehenden `atmosphaere.js` oder `himmel.js` Referenzen beim Umbau kurzzeitig die Szene schwarz schalten.
+
+`RenderPipeline` als zentrale Instanz in `app.js` integriert, die `konfiguriereSternLOD` und Shader-Uniforms konsolidiert; dies ermöglicht präzisere Kontrolle über den Anti-Fuzzy-Filter und reduziert die Zirkularität. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne im Zentrum wirkt als unübersichtlicher und klumpiger Haufen statt als feine Lichtpunkte. Die Menüelemente auf der linken Seite nehmen zu viel Platz ein. Die Transparenz des UI-Overlays ist suboptimal und wirkt etwas überladen. Die grafische Balance zwischen den feinen Lini Behebe genau das.
+```
