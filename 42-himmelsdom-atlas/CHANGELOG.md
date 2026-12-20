@@ -891,3 +891,7 @@
 ## Version 221 – 20.12.2026
 - Meilenstein: M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 - Batch-Geometry für die Sternbild-Verbindungslinien implementiert, sodass alle Konstellationslinien in einem kohärenten Draw-Call gebündelt und visuell geschärft werden, während individuelle Sternbild-Hervorhebungen erhalten bleiben.
+
+## Version 222 – 21.12.2026
+- Meilenstein: M216: Shader-Präzision für Sternenpunkte und Verbindungslinien (Anti-Fuzzy-Filter).
+- Habe in `atmosphaere.js` den `KERN_EXPONENT` erhöht und die Berechnung des `randWeich` Parameters im Fragment-Shader verfeinert, um Sterne schärfer abzugrenzen. Zusätzlich wurde in `katalogDaten.js` das Batch-Shader-Material für Linien angepasst, um bei Distanzänderung durch `smoothstep` ein sanfteres, aber definiertes Einblenden zu gewährleisten. Den Fehler gleich repariert.
