@@ -154,6 +154,8 @@ export const App = {
     Renderer.pipeline.registriereUniform("leuchtStaerke", { value: 2.2 });
     Renderer.pipeline.registriereUniform("nahDistanz", { value: 12.0 });
     Renderer.pipeline.registriereUniform("fernDistanz", { value: 550.0 });
+    Renderer.pipeline.registriereUniform("uZeit", { value: 0 });
+    Renderer.pipeline.registriereUniform("uBewegungsFaktor", { value: 0 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
