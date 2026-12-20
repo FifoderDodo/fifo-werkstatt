@@ -5684,3 +5684,12 @@ Visuelle Zentrums-Entlastung durch Canvas-Gradationsfilterung und Himmelsvignett
 Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface und Debug-Overlay vor einem komplett schwarzen Hintergrund ohne sichtbare Sterne oder astronomische Objekte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett unsichtbar. Die Szene ist leer. Das UI nimmt zwar keinen großen Platz ein, aber der Zweck der Anwendung (Himmelsdom) wird in diesem Zustand nicht erfüllt. Es wirkt wie ein Fehler oder ein nicht geladener Datenbestand. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'starte() {\n    this.szene = new THREE.Scene();\n    this.renderer = buehne(0x0307').)
 ```
+
+## Teil 609 (20.12.2026 13:28)
+Vorher verstanden: Wir fügen eine Politur-Runde vor M215 ein, um die im Screenshot bemängelte Linien- und Halo-Überladung im Zentrum durch fein abgestimmte Transparenzen, eine leicht erhöhte Kameraperspektive und das Aufräumen von übriggebliebenen Fragmenten zu entzerren. Dabei darf die RenderPipeline und der sichtbare Sternenhimmel keinesfalls gestört werden.
+
+Politur-Meilenstein in PLAN.md ergänzt; im Code die Deckkraft der Resonanz- und Horizontstrukturen im Zentrum abgemildert, die Startkameraposition für eine luftigere Tiefenstaffelung leicht angehoben und ungenutzte Fragmente in app.js aufgeräumt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
