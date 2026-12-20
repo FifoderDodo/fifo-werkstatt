@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wintersonne im Park
+2026-12-20
+
+![Wintersonne im Park](20261220-103447.svg)
+
 ### Frostiges Sternbild
 2026-12-20
 
