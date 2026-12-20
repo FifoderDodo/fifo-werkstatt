@@ -5999,3 +5999,12 @@ Implementierung der Anti-Fuzzy-Glättung mittels `smoothstep` im Fragment-Shader
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 643 (21.12.2026 00:37, von Fifos KI)
+Vorher verstanden: Ich implementiere einen Anti-Fuzzy-Filter für die Shader-Verbindungslinien, indem ich die `uAntiFuzzy`-Uniform in den Fragment-Shader für Linien einbinde, um das Aliasing der glühenden Linien zu minimieren. Dabei darf ich die bestehende Shader-Pipeline nicht durch falsche Uniform-Typen unterbrechen, damit die Performance stabil bleibt.
+
+Habe in `katalogDaten.js` die Shader-Materialien für die Linien um den `uAntiFuzzy`-Parameter ergänzt und `atmosphaere.js` so angepasst, dass dieser Wert als globale Konstante korrekt durchgereicht wird. Damit wird die visuelle Klarheit der Sternbildverbindungen deutlich erhöht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
