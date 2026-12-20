@@ -5674,3 +5674,13 @@ Meilenstein für Politur in PLAN.md ergänzt und erledigt; HUD-Design in index.h
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 608 (20.12.2026 13:12)
+Vorher verstanden: Der Schritt poliert das Erscheinungsbild der 3D-Himmelsdom-Szene, indem das überladene, milchig-graue Zentrum durch Canvas-Kontrastfilter und eine verfeinerte Himmelsvignette entlastet wird, während das HUD mit edlerem Glas-Design, Glanzkanten und klarerer visueller Hierarchie aufgewertet wird; schiefgehen könnte dabei eine Verfälschung der HUD-Proportionen oder übermäßige Abdunklung.
+
+Visuelle Zentrums-Entlastung durch Canvas-Gradationsfilterung und Himmelsvignetten-Optimierung umgesetzt, HUD-Glasoptik mit Innenlicht und Glanzkanten veredelt und Meilenstein in PLAN.md dokumentiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface und Debug-Overlay vor einem komplett schwarzen Hintergrund ohne sichtbare Sterne oder astronomische Objekte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett unsichtbar. Die Szene ist leer. Das UI nimmt zwar keinen großen Platz ein, aber der Zweck der Anwendung (Himmelsdom) wird in diesem Zustand nicht erfüllt. Es wirkt wie ein Fehler oder ein nicht geladener Datenbestand. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'starte() {\n    this.szene = new THREE.Scene();\n    this.renderer = buehne(0x0307').)
+```
