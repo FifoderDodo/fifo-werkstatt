@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostspinnens Sternbild
+2026-12-20
+
+![Frostspinnens Sternbild](20261220-191542.svg)
+
 ### Zenit-Atlas im Zickzack
 2026-12-20
 
