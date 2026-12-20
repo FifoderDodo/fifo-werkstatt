@@ -207,11 +207,13 @@ export const App = {
     
     // Shader-Registry Toggle
     const srKnopf = document.getElementById("shaderRegistryKnopf");
-    if (srKnopf) srKnopf.addEventListener("click", () => {
-      const active = Store.get("shader.debug") || false;
-      Store.set("shader.debug", !active);
-      srKnopf.classList.toggle("aktiv", !active);
-    });
+    if (srKnopf) {
+      srKnopf.addEventListener("click", () => {
+        const active = Store.get("shader.debug") || false;
+        Store.set("shader.debug", !active);
+        srKnopf.classList.toggle("aktiv", !active);
+      });
+    }
 
     // Zeit-Knopf Event-Handling
     ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
