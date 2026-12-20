@@ -5565,3 +5565,12 @@ In `atmosphaere.js` wurden `HALO_BASE`, `HALO_MULTIPLIKATOR` und `KERN_EXPONENT`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 596 (20.12.2026 08:27)
+Vorher verstanden: Ich reduziere die Halo-Intensität und schärfe die Kontrast-Kurven der Sterne und Linien, um das visuelle Rauschen zu verringern und den Atlas klarer wirken zu lassen. Dabei muss ich aufpassen, dass die Sterne nicht komplett verschwinden oder zu "hart" (aliased) aussehen, da die physikalische Dämpfung (Rayleigh) bereits aktiv ist.
+
+In `atmosphaere.js` habe ich `HALO_BASE` und `HALO_MULTIPLIKATOR` reduziert und das `smoothstep` für die Halo-Intensität geschärft; in `katalogDaten.js` wurde die `uOpazitaet` der Verbindungslinien leicht gesenkt, um die 3D-Tiefe besser hervorzuheben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
