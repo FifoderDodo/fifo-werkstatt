@@ -5702,3 +5702,13 @@ Batch-Geometry für die Sternbild-Verbindungslinien implementiert, sodass alle K
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 611 (20.12.2026 14:32)
+Vorher verstanden: In diesem Schritt optimieren wir die Batch-Geometrie der Sternbildlinien, indem wir alle Konstellationen in einem einzigen Buffer-Objekt bündeln und die veraltete Legacy-Funktion entfernen. Parallel dazu leiten wir die nächste Hauptversion ein, die sich auf mobile Optimierung und Shader-Zentralisierung konzentriert.
+
+Die `erzeugeSternbildLinienLegacy` wurde entfernt und die Batch-Geometrie in `katalogDaten.js` nutzt nun effiziente Buffer-Attribute für Farben und Opazität. Der `PLAN.md` wurde um neue Meilensteine für die Version 226 ergänzt und die mobile UI-Anpassung wurde gestartet. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das Hauptproblem ist die mangelnde visuelle Klarheit: Die Sterne und Verbindungslinien im Zentrum verschwimmen zu einem unübersichtlichen, feinen Gitter-Gewirr, das wenig 'sternenhaft' wirkt. Es gibt keine ausgeprägten Klumpen, aber die Informationsdichte ist so hoch, dass die ästhetische Trennung z Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {\n   ').)
+```
