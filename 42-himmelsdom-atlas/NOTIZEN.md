@@ -5909,3 +5909,12 @@ Die `RenderPipeline` wurde um eine sicherere Uniform-Synchronisation erweitert, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 633 (20.12.2026 21:30)
+Vorher verstanden: Dieser Schritt implementiert ein Anti-Fuzzy-Shader-Material für Sternenverbindungen, um Linien in der Ferne durch dynamische Opazitätsanpassung klarer zu definieren. Dabei könnte es zu Performance-Einbußen kommen, wenn die Uniform-Aktualisierungen pro Frame zu viele Shader-Programme neu kompilieren oder die Berechnungen in der Pipeline blockieren.
+
+`M216` wurde durch die Implementierung eines globalen `uAntiFuzzy` Uniforms in der `RenderPipeline` realisiert, das die Alpha-Berechnung in `katalogDaten.js` steuert. Die visuelle Klarheit der Sternbildlinien bei verschiedenen Kameradistanzen wurde durch den Anti-Fuzzy-Filter verbessert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
