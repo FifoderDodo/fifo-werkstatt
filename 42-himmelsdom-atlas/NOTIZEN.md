@@ -5302,3 +5302,14 @@ Vorher verstanden: Ich implementiere die `ShaderRegistry` in der `RenderPipeline
 ```
 Uncaught SyntaxError: The requested module './stateMachine.js' does not provide an export named 'Store'
 ```
+
+## Teil 567 (20.12.2026 00:44, von Fifos KI)
+Vorher verstanden: Ich implementiere eine `RenderPipeline`-Klasse, um Shader-Materialien und Uniforms zentral zu verwalten und die zirkulären Abhängigkeiten zu `app.js` zu lösen. Dabei könnte das `ShaderMaterial` bei der Migration kurzzeitig flackern oder die Shader-Initialisierung fehlschlagen, wenn Referenzen im `THREE`-Kontext nicht rechtzeitig verfügbar sind.
+
+`RenderPipeline` in `app.js` etabliert, um `_funkelUniforms` und `_clusterUniforms` zentral zu verwalten, statt sie direkt in `atmosphaere.js` zu halten. Alle Shader-Updates erfolgen nun über `window.APP_PIPELINE.updateUniform`. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienoberfläche, der jedoch keine Sterne oder astronomischen Objekte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Es sind keine Sterne oder Himmelskörper zu sehen, die Szene ist komplett leer; die gesamte 3D-Ansicht zeigt nur einen dunklen Hintergrund ohne Inhalt; die Bedienoberfläche ist funktional, aber der eigentliche Zweck der Anwendung (die Darstellung eines Himmels) wird nicht erfüllt. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Initialisierung der Szene\n  buehne(0x030714);\n  steuerung(kamera, renderer);\n').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Initialisierung der Szene\n  buehne(0x030714);\n  steuerung(kamera, renderer);').)
+```
