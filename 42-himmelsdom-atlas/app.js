@@ -23,11 +23,12 @@ export class RenderPipeline {
   }
   aktualisiereRegistryPanel() {
     const panel = document.getElementById("shaderRegistryPanel");
-    if (!panel || panel.style.display === "none") return;
-    let html = "<strong>Uniforms:</strong><br>";
+    if (!panel || panel.style.display !== "block") return;
+    let html = "<div style='border-bottom:1px solid #446; margin-bottom:5px; padding-bottom:2px;'><strong>Uniforms:</strong></div>";
     this.uniformRegistry.forEach((u, k) => {
       const val = u.value;
-      html += `${k}: ${typeof val === 'number' ? val.toFixed(4) : val}<br>`;
+      const displayVal = typeof val === 'number' ? val.toFixed(4) : String(val);
+      html += `<div style='display:flex; justify-content:space-between;'><span>${k}:</span><span>${displayVal}</span></div>`;
     });
     panel.innerHTML = html;
   }
@@ -221,11 +222,10 @@ export const App = {
     const srPanel = document.getElementById("shaderRegistryPanel");
     if (srKnopf && srPanel) {
       srKnopf.addEventListener("click", () => {
-        const active = Store.get("shader.debug") || false;
-        Store.set("shader.debug", !active);
-        srKnopf.classList.toggle("aktiv", !active);
-        srPanel.style.display = !active ? "block" : "none";
-        if (!active) Renderer.pipeline.aktualisiereRegistryPanel();
+        const istSichtbar = srPanel.style.display === "block";
+        srPanel.style.display = istSichtbar ? "none" : "block";
+        srKnopf.classList.toggle("aktiv", !istSichtbar);
+        if (!istSichtbar) Renderer.pipeline.aktualisiereRegistryPanel();
       });
     }
 
@@ -393,6 +393,7 @@ export const App = {
     }
 
     if (this._frameZaehler % 10 === 0) {
+      if (document.getElementById("shaderRegistryPanel").style.display === "block") Renderer.pipeline.aktualisiereRegistryPanel();
       const datumEl = document.getElementById("datumAnzeige");
       if (datumEl) {
         const aktZeit = new Date(this.basisDatum + this.simulierteSekunden * 1000);
