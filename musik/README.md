@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenatlas-Wiegenlied](2026-12-20T21-06-49.mid) ([Noten](2026-12-20T21-06-49.json)) | 2026-12-20 | 25 s | 76 bpm | klavier, bass, glocken, trommel |
 | [Sternenatlas-Wiegenlied](2026-12-20T21-01-28.mid) ([Noten](2026-12-20T21-01-28.json)) | 2026-12-20 | 46 s | 84 bpm | klavier, bass, glocken, trommel |
 | [Kassiopeias sanfter Schlaf](2026-12-20T18-51-26.mid) ([Noten](2026-12-20T18-51-26.json)) | 2026-12-20 | 64 s | 60 bpm | klavier, bass, glocken, synth_flaeche |
 | [Perseus im Schlummer](2026-12-20T18-46-12.mid) ([Noten](2026-12-20T18-46-12.json)) | 2026-12-20 | 41 s | 88 bpm | klavier, bass, glocken, cello |
