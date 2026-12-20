@@ -5990,3 +5990,12 @@ Implementierung einer strengeren Grenzwert-Logik für den Anti-Fuzzy-Filter in d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 642 (21.12.2026 00:16, von Fifos KI)
+Vorher verstanden: Ich implementiere eine shader-basierte Anti-Fuzzy-Glättung in der `RenderPipeline`, um die unsauberen Sternen-Cluster zu bereinigen, und bereinige die Shader-Logik für eine einheitliche Präzision. Dabei besteht das Risiko, dass durch zu strikte mathematische Grenzwerte im Fragment-Shader die Sterne bei ungünstigem LOD komplett verschwinden.
+
+Implementierung der Anti-Fuzzy-Glättung mittels `smoothstep` im Fragment-Shader, um hartes Aliasing an Sternkanten zu vermeiden, und Konsolidierung der Uniform-Übergabe in `atmosphaere.js`. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
