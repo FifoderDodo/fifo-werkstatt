@@ -227,44 +227,6 @@ export function aktualisiereLinienWachstum(dt) {
   if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
 }
 
-export function generiereAutomatischeVerbindungen(sternIndices, positionen, maxDistanz = 35.0, maxProStern = 2) {
-  const paare = [];
-  const verknuepft = new Set();
-  for (let i = 0; i < sternIndices.length; i++) {
-    const idxA = sternIndices[i];
-    const pA = positionen[idxA];
-    if (!pA) continue;
-    const kandidaten = [];
-    for (let j = 0; j < sternIndices.length; j++) {
-      if (i === j) continue;
-      const idxB = sternIndices[j];
-      const pB = positionen[idxB];
-      if (!pB) continue;
-      const dist = pA.distanceTo(pB);
-      if (dist <= maxDistanz) kandidaten.push({ idxB, dist });
-    }
-    kandidaten.sort((a, b) => a.dist - b.dist);
-    let anzahl = 0;
-    for (const k of kandidaten) {
-      if (anzahl >= maxProStern) break;
-      const key = idxA < k.idxB ? `${idxA}-${k.idxB}` : `${k.idxB}-${idxA}`;
-      if (!verknuepft.has(key)) {
-        verknuepft.add(key);
-        paare.push([idxA, k.idxB]);
-      }
-      anzahl++;
-    }
-  }
-  return paare;
-}
-
-export function ladeCustomLinien(name) {
-  try {
-    const raw = localStorage.getItem(`himmelsdom_custom_${name}`);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) { return null; }
-}
-
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   // Batch-Geometrie für alle Sternbildlinien in einem einzigen Draw-Call
   const allePunkte = [];
@@ -318,38 +280,42 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-  // M216: Shader-Präzision für Batch-Linien (Anti-Fuzzy & Tiefendämpfung)
-  const batchMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uZeit: { value: 0 },
-      uOpazitaetGlobal: { value: 0.88 }
-    },
-    vertexShader: `
-      varying vec3 vColor;
-      varying float vDistFade;
-      void main() {
-        vColor = color;
-        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-        // Tiefendämpfung basierend auf Kugelzentrum
-        vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        float zDist = length(zentrumMV.xyz);
-        vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
-        vec3 zurKamera = normalize(-zentrumMV.xyz);
-        float seite = dot(vomZentrum, zurKamera);
-        float aussen = smoothstep(85.0, 115.0, zDist);
-        vDistFade = mix(1.0, smoothstep(-0.35, 0.5, seite), aussen);
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: `
-      uniform float uZeit, uOpazitaetGlobal;
-      varying vec3 vColor;
-      varying float vDistFade;
-      void main() {
-        float puls = 0.92 + 0.08 * sin(uZeit * 1.5);
-        gl_FragColor = vec4(vColor, uOpazitaetGlobal * vDistFade * puls);
-      }
-    `,
+    // M216: Shader-Präzision für Batch-Linien (Präziser Anti-Fuzzy & Kontrast-Filter)
+    const batchMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uZeit: { value: 0 },
+        uOpazitaetGlobal: { value: 0.82 }
+      },
+      vertexShader: `
+        varying vec3 vColor;
+        varying float vDistFade;
+        void main() {
+          vColor = color;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          float zDist = length(zentrumMV.xyz);
+          vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
+          vec3 zurKamera = normalize(-zentrumMV.xyz);
+          float seite = dot(vomZentrum, zurKamera);
+          // Schärfere Abgrenzung für Vorder-/Rückseite (Anti-Fuzzy)
+          float aussen = smoothstep(70.0, 130.0, zDist);
+          float fade = mix(1.0, smoothstep(-0.45, 0.35, seite), aussen);
+          vDistFade = clamp(fade, 0.0, 1.0);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform float uZeit, uOpazitaetGlobal;
+        varying vec3 vColor;
+        varying float vDistFade;
+        void main() {
+          float puls = 0.94 + 0.06 * sin(uZeit * 2.1);
+          // Anti-Fuzzy: Kontraststeigerung der Opazität für klare Kanten
+          float alpha = uOpazitaetGlobal * vDistFade * puls;
+          if (alpha < 0.05) discard; 
+          gl_FragColor = vec4(vColor, pow(alpha, 1.25));
+        }
+      `,
     transparent: true,
     vertexColors: true,
     blending: THREE.AdditiveBlending,
@@ -368,5 +334,3 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   gesamtLinienMeshGruppe.userData.batchMesh = batchLineMesh;
   return gesamtLinienMeshGruppe;
 }
-
-// Veraltete Legacy-Funktion (M216: Entfernt zur Code-Hygiene)
