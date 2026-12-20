@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Park in Ocker und Frostblau
+2026-12-20
+
+![Frostiger Park in Ocker und Frostblau](20261220-085449.svg)
+
 ### Winterlicher Park im Dämmerlicht
 2026-12-20
 
