@@ -119,6 +119,7 @@ export function waehleSternbildGlobal(sb) {
 }
 
 export const App = {
+  pipeline: null,
   himmelRotation: null,
   galaktischerKern: null,
   resonanzRinge: [],
@@ -143,11 +144,12 @@ export const App = {
 
   starte() {
     Renderer.initialisiere();
+    this.pipeline = new RenderPipeline(Renderer.renderer, Renderer.szene);
+    window.APP_PIPELINE = this.pipeline;
 
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
-    window.APP_PIPELINE = Renderer.pipeline;
 
     // M216: Shader-Registry für Batch-Linien aktualisieren
     const linienBatch = Renderer.szene.getObjectByName("SternbildLinienBatch");
