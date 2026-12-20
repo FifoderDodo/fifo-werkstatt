@@ -5647,3 +5647,12 @@ Klasse `UIOverlay` erstellt, DOM- und HUD-Verwaltung aus `App` dorthin entkoppel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 605 (20.12.2026 11:05)
+Vorher verstanden: In diesem Schritt erstellen wir die Moduldatei `uiOverlay.js` zur Auslagerung von HUD- und UI-Overlay-Logik aus `app.js`. Wir binden sie ein und fügen ein dezent sichtbares UI-Overlay-Badge hinzu, um den Meilenstein M214 visuell nachweisbar zu machen und die Lesbarkeit des Sternenhimmels zu verbessern.
+
+`uiOverlay.js` erstellt, UI-Verwaltung dort gebündelt, in `app.js` eingebunden und Meilenstein M214 in `PLAN.md` als abgeschlossen markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
