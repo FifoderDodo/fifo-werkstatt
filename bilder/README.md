@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Pegasus im Zenit
+2026-12-20
+
+![Himmelsdom: Pegasus im Zenit](20261220-232513.svg)
+
 ### Frostspinnens Sternbild
 2026-12-20
 
