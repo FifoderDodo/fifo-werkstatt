@@ -298,10 +298,10 @@ const CLUSTER_FRAGMENT_SHADER = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
-    float gauss = exp(-dist * dist * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_FAKTOR.toFixed(1)} * uHaloWeichheit)) * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_ABFALL.toFixed(1)} - dist);
-    float kern = pow(${SHADER_KONSTANTEN.CLUSTER.KERN_POTENZ_BASE.toFixed(1)} - dist, uKernKontrast);
-    vec3 farbe = vFarbe * (gauss + kern * ${SHADER_KONSTANTEN.CLUSTER.KERN_FAKTOR.toFixed(2)}) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, (gauss + kern * ${SHADER_KONSTANTEN.CLUSTER.ALPHA_KERN_FAKTOR.toFixed(2)}) * vStaerke);
+    float gauss = exp(-dist * dist * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_FAKTOR.toFixed(1)} * uHaloWeichheit)) * 0.8;
+    float kern = pow(1.0 - dist, uKernKontrast + 1.0);
+    vec3 farbe = vFarbe * (gauss * 0.6 + kern * 0.4) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, (gauss * 0.7 + kern * 0.3) * vStaerke);
   }
 `;
 
@@ -419,10 +419,8 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 export function konfiguriereBloomUniforms(opt = {}) {
   _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
   _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
-  if (window.APP_PIPELINE) {
-    window.APP_PIPELINE.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
-    window.APP_PIPELINE.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
-  }
+  window.APP_PIPELINE?.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
+  window.APP_PIPELINE?.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
