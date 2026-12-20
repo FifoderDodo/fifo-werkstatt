@@ -287,20 +287,16 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("color", colAttr);
 
     // M217: Verschärfte Kontrast-Parameter für die Linien-Batching-Shader
-    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 }, uAntiFuzzy: { value: 0.15 } }, vertexShader: `
+    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 }, uAntiFuzzy: { value: 0.12 } }, vertexShader: `
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
           vColor = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-          float zDist = length(zentrumMV.xyz);
-          vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
-          vec3 zurKamera = normalize(-zentrumMV.xyz);
-          float seite = dot(vomZentrum, zurKamera);
-          float aussen = smoothstep(60.0, 140.0, zDist);
-          float fade = mix(1.0, smoothstep(-0.25, 0.45, seite), aussen);
-          vDistFade = clamp(fade, 0.0, 1.0);
+          float zDist = distance(mvPos.xyz, zentrumMV.xyz);
+          float fade = smoothstep(20.0, 120.0, zDist);
+          vDistFade = clamp(fade, 0.2, 1.0);
           gl_Position = projectionMatrix * mvPos;
         }
       `,
@@ -309,11 +305,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
-          float puls = 0.98 + 0.02 * sin(uZeit * 2.0);
-          float alpha = uOpazitaetGlobal * vDistFade * puls;
-          float sharpAlpha = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.07, alpha);
-          if (sharpAlpha < 0.01) discard; 
-          gl_FragColor = vec4(vColor, pow(sharpAlpha, 1.2));
+          float alpha = uOpazitaetGlobal * vDistFade;
+          float sharp = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.05, alpha);
+          if (sharp < 0.01) discard; 
+          gl_FragColor = vec4(vColor, sharp * 0.9);
         }
       `,
     transparent: true,
