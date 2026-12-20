@@ -5945,3 +5945,12 @@ Implementierung einer präziseren Alpha-Berechnung im `batchMat` innerhalb von `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 637 (20.12.2026 22:48)
+Vorher verstanden: Dieser Schritt implementiert eine präzise Alpha-Glättung im Shader, um den „Fuzzy“-Look der Sterne und Linien bei verschiedenen Distanzen zu reduzieren. Dabei kann durch zu strikte Werte eine plötzliche Sichtbarkeitslücke entstehen, weshalb die Glättungsfunktion auf die Distanz-Dämpfung abgestimmt wird.
+
+Implementierung von Anti-Fuzzy-Filtern in den Shader-Uniforms und Anpassung der Material-Transparenz in `atmosphaere.js` für eine schärfere Darstellung. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
