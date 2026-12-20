@@ -240,8 +240,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   sternbilder.forEach((sb, idx) => {
     if (!sb.indices || !positionen) return;
     const startIndex = segmentOffset;
-    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.45);
-    const basisOpazitaet = idx < 12 ? 0.42 : (idx % 3 === 0 ? 0.34 : 0.26);
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.25);
+    const basisOpazitaet = idx < 12 ? 0.28 : (idx % 3 === 0 ? 0.22 : 0.18);
 
     let linienPunkteAnzahl = 0;
     for (const [a, b] of sb.indices) {
