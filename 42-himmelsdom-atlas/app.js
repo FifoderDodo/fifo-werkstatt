@@ -26,7 +26,8 @@ export class RenderPipeline {
     if (!panel || panel.style.display === "none") return;
     let html = "<strong>Uniforms:</strong><br>";
     this.uniformRegistry.forEach((u, k) => {
-      html += `${k}: ${typeof u.value === 'number' ? u.value.toFixed(4) : u.value}<br>`;
+      const val = u.value;
+      html += `${k}: ${typeof val === 'number' ? val.toFixed(4) : val}<br>`;
     });
     panel.innerHTML = html;
   }
