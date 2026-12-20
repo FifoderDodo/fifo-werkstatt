@@ -883,3 +883,7 @@
 ## Version 219 – 20.12.2026
 - Meilenstein: M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - `UIOverlay`-Klasse implementiert, HUD um Status-Badge erweitert, `App`-Objekt von DOM-Logik entkoppelt und Himmelsatmosphäre aktiviert.
+
+## Version 220 – 20.12.2026
+- Meilenstein: Politur: Visuelle Entflechtung des Zentrums durch zartere Ring- und Horizonttransparenzen sowie optimierte Kameraperspektive.
+- Politur-Meilenstein in PLAN.md ergänzt; im Code die Deckkraft der Resonanz- und Horizontstrukturen im Zentrum abgemildert, die Startkameraposition für eine luftigere Tiefenstaffelung leicht angehoben und ungenutzte Fragmente in app.js aufgeräumt.
