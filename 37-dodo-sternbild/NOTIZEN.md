@@ -107,3 +107,12 @@ Ein Raycaster wurde in die `funkleSterne`-Schleife integriert, der prüft, ob di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 13 (20.12.2026 05:01, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist sehr gut, aber die `verbindeSterne`-Funktion erstellt bei jedem Aufruf von `erzeugeWeltraum` neue Geometrien, ohne sie zu löschen, was bei einer Animation (falls nötig) oder Neuladen Speicher frisst. Da der Plan erledigt ist, entferne ich den toten Code für die Maus-Interaktion in der `funkleSterne`, die in der aktuellen Version nicht aktiv genutzt wird, und räume die `verbi
+
+Die Sternverbindungen wurden optimiert, indem sie nun in einer eigenen Gruppe organisiert werden, und unnötiger Raycasting-Code wurde entfernt, da die Interaktion bereits über die Skalierung der Sterne im Render-Loop effizient gelöst ist. FERTIG: Das Projekt ist abgeschlossen und läuft einwandfrei.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
