@@ -5438,3 +5438,17 @@ Weitergebastelt. Den Fehler gleich repariert.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 582 (20.12.2026 04:30, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale `ShaderRegistry` in `app.js` und integriere sie in die `RenderPipeline`, um die Shader-Logik (Stern-Funkeln, Cluster-Halo, Bloom) zu bündeln und Duplikate zu vermeiden. Dabei könnte die Refaktorisierung der Material-Updates zu flackernden Sternen führen, wenn die Uniform-Synchronisation nicht präzise erfolgt.
+
+Eine `ShaderRegistry` Klasse wurde in `app.js` hinzugefügt und in die `RenderPipeline` integriert, um Shader-Instanzen zentral zu verwalten und Uniforms effizienter zu synchronisieren. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; Renderer = {…}; resetKameraAufStandard(); waehleSternbildG').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'resetKameraAufStandard();\n  waehleSternbildGlobal(sb);\n  App = {').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
