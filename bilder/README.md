@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zickzack-Dodo im All
+2026-12-20
+
+![Zickzack-Dodo im All](20261220-171517.svg)
+
 ### Blaufrack: Wolkenstudie am Morgen
 2026-12-20
 
