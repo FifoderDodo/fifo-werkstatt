@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Frostiger Morgen: Die baumelnde Spinne
+2026-12-20
+
+![Serie Frostiger Morgen: Die baumelnde Spinne](20261220-081106.svg)
+
 ### Rotwurm im Frost
 2026-12-19
 
