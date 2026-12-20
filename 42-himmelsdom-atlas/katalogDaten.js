@@ -284,7 +284,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     const batchMat = new THREE.ShaderMaterial({
       uniforms: {
         uZeit: { value: 0 },
-        uOpazitaetGlobal: { value: 0.65 }
+        uOpazitaetGlobal: { value: 0.85 }
       },
       vertexShader: `
         varying vec3 vColor;
@@ -297,9 +297,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
           vec3 zurKamera = normalize(-zentrumMV.xyz);
           float seite = dot(vomZentrum, zurKamera);
-          // Schärfere Abgrenzung für Vorder-/Rückseite (Anti-Fuzzy)
-          float aussen = smoothstep(70.0, 130.0, zDist);
-          float fade = mix(1.0, smoothstep(-0.45, 0.35, seite), aussen);
+          float aussen = smoothstep(60.0, 140.0, zDist);
+          float fade = mix(1.0, smoothstep(-0.25, 0.45, seite), aussen);
           vDistFade = clamp(fade, 0.0, 1.0);
           gl_Position = projectionMatrix * mvPos;
         }
@@ -309,12 +308,11 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
-          float puls = 0.96 + 0.04 * sin(uZeit * 2.5);
-          // Anti-Fuzzy: Extrem scharfer Alpha-Cutoff für Linienpräzision
+          float puls = 0.98 + 0.02 * sin(uZeit * 2.0);
           float alpha = uOpazitaetGlobal * vDistFade * puls;
-          float sharpAlpha = smoothstep(0.08, 0.15, alpha);
-          if (sharpAlpha < 0.02) discard; 
-          gl_FragColor = vec4(vColor, pow(sharpAlpha, 1.4));
+          float sharpAlpha = smoothstep(0.05, 0.12, alpha);
+          if (sharpAlpha < 0.01) discard; 
+          gl_FragColor = vec4(vColor, pow(sharpAlpha, 1.2));
         }
       `,
     transparent: true,
