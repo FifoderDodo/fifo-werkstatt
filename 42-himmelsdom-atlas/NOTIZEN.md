@@ -5376,3 +5376,12 @@ Vorher verstanden: Ich implementiere heute die Shader-Registry innerhalb der `Re
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 575 (20.12.2026 02:45, von Fifos KI)
+Vorher verstanden: Dieser Schritt etabliert die Shader-Registry innerhalb der `RenderPipeline` in `app.js`, um die Uniform-Verwaltung zentral zu bündeln und Duplikationen zwischen den Modulen zu vermeiden. Schiefgehen kann dabei die Kopplung, falls Uniforms falsch registriert werden oder die Referenz-Updates nicht sauber durchschlagen.
+
+`RenderPipeline` um `uniformRegistry` und `updateUniform` erweitert, um globale Shader-Werte (Bloom, LOD, Zeit) zentral zu steuern. Die Uniform-Initialisierung in `app.js` nutzt nun diese Registry, um `atmosphaere.js` und andere Module zu entlasten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
