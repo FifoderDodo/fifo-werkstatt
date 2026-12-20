@@ -13,9 +13,9 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
     BASIS_GROESSE: 620.0,
-    MIN_PUNKTGROESSE: 1.2,
-    MAX_PUNKTGROESSE: 4.5,
-    INTENSITAET_BASE: 0.75,
+    MIN_PUNKTGROESSE: 2.2,
+    MAX_PUNKTGROESSE: 6.5,
+    INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
@@ -176,6 +176,51 @@ export const _clusterUniforms = {
   get uKernKontrast() { return holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST); },
   get uZeit() { return holeUniform("uZeit", 0); }
 };
+let _horizontMesh = null;
+
+export function erzeugeAtmosphaerenHorizont(szene) {
+  if (!szene || _horizontMesh) return _horizontMesh;
+  const geo = new THREE.RingGeometry(94, 102, 64);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uZeit: holeUniform("uZeit", 0),
+      uAtmosphaereAktiv: holeUniform("uAtmosphaereAktiv", 1.0),
+      uRayleighBlauVerlust: holeUniform("uRayleighBlauVerlust", 0.65)
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      void main() {
+        vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uZeit, uAtmosphaereAktiv, uRayleighBlauVerlust;
+      varying vec3 vWorldPos;
+      void main() {
+        if (uAtmosphaereAktiv < 0.5) discard;
+        float dist = length(vWorldPos.xz);
+        float rand = smoothstep(94.0, 98.0, dist) * (1.0 - smoothstep(98.0, 102.0, dist));
+        float puls = 0.85 + 0.15 * sin(uZeit * 0.9 + dist * 0.1);
+        vec3 farbe = mix(vec3(0.25, 0.55, 0.95), vec3(0.95, 0.50, 0.25), uRayleighBlauVerlust * 0.75);
+        gl_FragColor = vec4(farbe, rand * 0.35 * puls);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide
+  });
+  _horizontMesh = new THREE.Mesh(geo, mat);
+  _horizontMesh.position.y = 0;
+  szene.add(_horizontMesh);
+  if (typeof getPipe()?.registriereShader === "function") {
+    getPipe().registriereShader("AtmosphaerenHorizont", mat, { typ: "Mesh", modul: "atmosphaere" });
+  }
+  return _horizontMesh;
+}
+
 let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
 let _geglaetteteBewegung = 0.0;
@@ -223,7 +268,7 @@ const FUNKEL_VERTEX_SHADER = `
 
     float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + length(mvPosition.xyz) * 0.15);
     float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, 1.8, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
+    gl_PointSize = clamp(sterngroesse, 2.2, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
 
     // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
