@@ -12,8 +12,8 @@
 - [x] Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
 - [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - [x] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
-- [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
+- [x] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
 ## Nächstes Mal
-Die zentrale Uniform-Verwaltung steuert nun alle Atmosphäre- und Funkel-Shader harmonisch, der Horizontring ist aktiv und die Sternpunkte sind feiner und klarer skaliert. Als Nächstes wird mit M214 eine eigenständige UI-Overlay-Klasse geschaffen, um das überladene `App`-Objekt sauber zu entflechten.
+Die `UIOverlay`-Klasse bündelt nun sämtliche HUD-Interaktionen, Shortcuts, Datums- und Perf-Anzeigen, wodurch das `App`-Objekt spürbar entlastet und die Architektur modularer wurde. Als Nächstes optimieren wir mit M215 die Performance der Sternbild-Linien durch Batch-Geometry.
