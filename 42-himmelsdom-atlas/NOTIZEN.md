@@ -5629,3 +5629,12 @@ Zentrale Uniform-Verwaltung für Atmosphären-Shader vervollständigt, 3D-Horizo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 603 (20.12.2026 10:49)
+Vorher verstanden: Wir koppeln atmosphaere.js über die zentrale Uniform-Verwaltung an die Pipeline, binden den Horizontring automatisch in die Szene ein und verfeinern die Sternpunktgrößen für gestochen scharfe Sterne. Ein Problem könnte sein, dass sternMesh zum Aufrufzeitpunkt noch kein Parent hat, was wir durch eine verzögerte Prüfung beim ersten Frame absichern.
+
+Stern-Shader-Parameter für feine, klare Lichtpunkte optimiert, Horizontring mit physikalischer Rayleigh-Atmosphäre aktiviert und HUD-Uniform-Status zur visuellen Verifikation aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
