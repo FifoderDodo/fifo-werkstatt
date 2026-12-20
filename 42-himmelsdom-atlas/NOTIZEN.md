@@ -5358,3 +5358,12 @@ Habe `konfiguriereTemporalStabilitaet` in die `RenderPipeline` überführt und `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 573 (20.12.2026 02:20, von Fifos KI)
+Vorher verstanden: Ich implementiere die `ShaderRegistry` in der `RenderPipeline`, um Uniform-Updates zu vereinheitlichen und die Shader-Materialien zentral zu verwalten. Dabei besteht das Risiko, dass Referenzen auf existierende Uniforms bei der Migration verloren gehen, was zu Fehlern in der Darstellung führt.
+
+Habe `registriereUniform` und `updateUniform` in `RenderPipeline` als zentrale Registry ausgebaut und `app.js` sowie `atmosphaere.js` angepasst, um diese Registry konsequent zu nutzen, anstatt `window.APP_PIPELINE` direkt anzusprechen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
