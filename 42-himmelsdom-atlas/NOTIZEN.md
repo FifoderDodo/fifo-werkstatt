@@ -5583,3 +5583,12 @@ In `atmosphaere.js` die `HALO_MULTIPLIKATOR` und `KERN_MULTIPLIKATOR` angepasst 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 598 (20.12.2026 09:32)
+Vorher verstanden: Ich werde die Stern-Halos im Shader verfeinern (schärfere Punkte, reduzierter Halo-Abfall) und die Kontrastwirkung der Sternbild-Linien deutlich anheben, damit die Sternbilder im Screenshots sofort crisp und klar hervortreten. Zudem schlanke I-Form des HUDs zur Entlastung des Sichtfelds.
+
+Halo-Intensität und Maximalgröße der Sterne im Shader stark reduziert, Linien-Kontrast scharf angehoben und Katalog-HUD visueller gestaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
