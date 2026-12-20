@@ -43,8 +43,8 @@ assert "Fallback: Timeout" in antwort4["notiz"]
 assert len(antwort4["plan"]) == 1
 assert "neu gestartet" in antwort4["notiz"]
 
-# Test fehlschlag: Fallback bei kritischem Fehler (OOM)
-daten5 = {"aktion": "render_frame", "meldung": "CUDA out of memory", "ki_antwort": "   "}
+# Test fehlschlag: Fallback bei kritischem Fehler (OOM / Shader)
+daten5 = {"aktion": "render_frame", "meldung": "CUDA out of memory or shader compile error", "ki_antwort": "   "}
 antwort5 = fehlschlag(daten5)
 assert "Fallback: Kritischer Fehler" in antwort5["notiz"]
 assert "neu gestartet" in antwort5["notiz"]
