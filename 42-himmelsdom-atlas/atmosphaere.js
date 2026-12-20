@@ -463,37 +463,24 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   const posAttr = sternMesh.geometry.getAttribute("position");
   const anzahlSterne = posAttr ? posAttr.count : 0;
   if (anzahlSterne === 0) return null;
-
   const sternClusterFaktor = new Float32Array(anzahlSterne);
   for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.45;
-
   const clusterPos = [], clusterFarben = [], clusterStaerke = [];
   const galaxieBasis = new THREE.Color(0x3060a0);
-
   sternbilder.forEach((sb) => {
     const sektor = typeof sb.sektor === "number" ? sb.sektor : 0;
     const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
     const magFaktor = Math.max(0.5, Math.min(1.2, 1.2 - (mag - 1.0) * 0.15));
     const bonus = (sektor >= 4 && sektor <= 7) ? 1.05 : 1.0;
     const clusterIntensitaet = magFaktor * bonus;
-
     const zentrum = new THREE.Vector3();
     const gesehen = new Set();
     if (sb.indices) {
       sb.indices.forEach(([a, b]) => {
-        if (!gesehen.has(a)) {
-          gesehen.add(a);
-          if (sternPositionen[a]) zentrum.add(sternPositionen[a]);
-          if (a < anzahlSterne) sternClusterFaktor[a] = Math.max(sternClusterFaktor[a], clusterIntensitaet);
-        }
-        if (!gesehen.has(b)) {
-          gesehen.add(b);
-          if (sternPositionen[b]) zentrum.add(sternPositionen[b]);
-          if (b < anzahlSterne) sternClusterFaktor[b] = Math.max(sternClusterFaktor[b], clusterIntensitaet);
-        }
+        if (!gesehen.has(a)) { gesehen.add(a); if (sternPositionen[a]) zentrum.add(sternPositionen[a]); if (a < anzahlSterne) sternClusterFaktor[a] = Math.max(sternClusterFaktor[a], clusterIntensitaet); }
+        if (!gesehen.has(b)) { gesehen.add(b); if (sternPositionen[b]) zentrum.add(sternPositionen[b]); if (b < anzahlSterne) sternClusterFaktor[b] = Math.max(sternClusterFaktor[b], clusterIntensitaet); }
       });
     }
-
     if (gesehen.size > 0) {
       zentrum.divideScalar(gesehen.size);
       clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
@@ -502,18 +489,12 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
       clusterStaerke.push(0.085 * clusterIntensitaet);
     }
   });
-
-  if (intensitaetAttr) {
-    for (let i = 0; i < anzahlSterne; i++) intensitaetAttr.array[i] = sternClusterFaktor[i];
-    intensitaetAttr.needsUpdate = true;
-  }
+  if (intensitaetAttr) { intensitaetAttr.array.set(sternClusterFaktor); intensitaetAttr.needsUpdate = true; }
   if (clusterPos.length === 0) return null;
-
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(clusterPos, 3));
   geo.setAttribute("aFarbe", new THREE.Float32BufferAttribute(clusterFarben, 3));
   geo.setAttribute("aStaerke", new THREE.Float32BufferAttribute(clusterStaerke, 1));
-
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uLeuchtStaerke: holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE),
@@ -527,13 +508,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
-
   _clusterLeuchten = new THREE.Points(geo, mat);
   _clusterLeuchten.frustumCulled = false;
   zielGruppe.add(_clusterLeuchten);
-  if (typeof getPipe()?.registriereShader === "function") {
-    getPipe().registriereShader("ClusterLeuchten", mat, { typ: "Points", modul: "atmosphaere" });
-  }
+  if (typeof getPipe()?.registriereShader === "function") getPipe().registriereShader("ClusterLeuchten", mat, { typ: "Points", modul: "atmosphaere" });
   return _clusterLeuchten;
 }
 
