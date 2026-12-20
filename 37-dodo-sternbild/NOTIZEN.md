@@ -98,3 +98,12 @@ Ich habe den Titel in der Infobox zu „Der Große Dodo-Bär (Raphus)“ aktuali
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 12 (20.12.2026 04:24, von Fifos KI)
+Vorher verstanden: Ich implementiere eine Hover-Interaktion, bei der beim Bewegen der Maus über die Sterne des Dodo-Sternbilds die Namen der Sternpunkte hervorgehoben werden, um die Interaktivität zu erhöhen. Dabei könnte es zu Problemen bei der Raycasting-Performance oder der korrekten Erfassung der 3D-Objekte kommen, wenn die Skalierung der Sprites nicht exakt mit dem Mauszeiger korrespondiert.
+
+Ein Raycaster wurde in die `funkleSterne`-Schleife integriert, der prüft, ob die Maus über einem Stern schwebt; die Sternpunkte vergrößern sich nun leicht bei Interaktion.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
