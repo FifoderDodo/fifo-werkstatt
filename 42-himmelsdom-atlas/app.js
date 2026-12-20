@@ -149,14 +149,15 @@ export const App = {
     Renderer.szene.add(this.himmelRotation);
     window.APP_PIPELINE = Renderer.pipeline;
 
-    Renderer.pipeline.registriereUniform("uBloomSchwelle", { value: 0.72 });
-    Renderer.pipeline.registriereUniform("uLeuchtStaerke", { value: 2.2 });
-    Renderer.pipeline.registriereUniform("uNahDistanz", { value: 12.0 });
-    Renderer.pipeline.registriereUniform("uFernDistanz", { value: 550.0 });
-    Renderer.pipeline.registriereUniform("uZeit", { value: 0 });
-    Renderer.pipeline.registriereUniform("uBewegungsFaktor", { value: 0 });
-    Renderer.pipeline.registriereUniform("uTaaAktiv", { value: 1.0 });
-    Renderer.pipeline.registriereUniform("uTaaStaerke", { value: 0.88 });
+    const pipe = Renderer.pipeline;
+    pipe.registriereUniform("uBloomSchwelle", { value: 0.72 });
+    pipe.registriereUniform("uLeuchtStaerke", { value: 2.2 });
+    pipe.registriereUniform("uNahDistanz", { value: 12.0 });
+    pipe.registriereUniform("uFernDistanz", { value: 550.0 });
+    pipe.registriereUniform("uZeit", { value: 0 });
+    pipe.registriereUniform("uBewegungsFaktor", { value: 0 });
+    pipe.registriereUniform("uTaaAktiv", { value: 1.0 });
+    pipe.registriereUniform("uTaaStaerke", { value: 0.88 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
@@ -215,12 +216,15 @@ export const App = {
     
     // Zeit-Knopf Event-Handling
     ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
-      document.getElementById(id).addEventListener("click", () => {
-        const speeds = [0, 1, 10, 100];
-        Store.set("zeit.speed", speeds[i]);
-        document.querySelectorAll("#zeitSteuerung .hud-knopf").forEach(b => b.classList.remove("aktiv"));
-        document.getElementById(id).classList.add("aktiv");
-      });
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const speeds = [0, 1, 10, 100];
+          Store.set("zeit.speed", speeds[i]);
+          document.querySelectorAll("#zeitSteuerung .hud-knopf").forEach(b => b.classList.remove("aktiv"));
+          btn.classList.add("aktiv");
+        });
+      }
     });
 
     const me = this;
