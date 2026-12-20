@@ -9,12 +9,12 @@
     html { background: #030714; height: 100%; width: 100%; overflow: hidden; }
     body { overflow: hidden; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%); height: 100%; width: 100vw; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; }
-    .hud-glas { background: rgba(3, 7, 24, 0.32); border: 1px solid rgba(145, 205, 255, 0.12); border-radius: 12px; backdrop-filter: blur(16px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35); color: #c0d8ff; }
-    .hud-knopf { background: rgba(15, 30, 60, 0.45); color: #c0d5f8; border: 1px solid rgba(150, 210, 255, 0.18); border-radius: 6px; cursor: pointer; padding: 4px 8px; font-size: 0.68rem; transition: all 0.25s ease; }
-    .hud-knopf:hover { background: rgba(35, 75, 140, 0.6); border-color: rgba(190, 235, 255, 0.45); color: #fff; }
-    .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(60, 125, 225, 0.72), rgba(30, 80, 170, 0.82)); border-color: rgba(190, 230, 255, 0.85); color: #ffffff; box-shadow: 0 0 12px rgba(100, 180, 255, 0.4); }
-#katalogContainer { position: fixed; top: 12px; left: 12px; width: 130px; max-height: 60vh; z-index: 900; padding: 6px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.78; transition: all 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.55); border: 1px solid rgba(145, 205, 255, 0.18); border-radius: 10px; backdrop-filter: blur(12px); }
-#katalogContainer:hover { opacity: 0.95; border-color: rgba(145, 205, 255, 0.28); background: rgba(4, 10, 24, 0.72); }
+    .hud-glas { background: rgba(4, 10, 26, 0.45); border: 1px solid rgba(145, 205, 255, 0.16); border-radius: 10px; backdrop-filter: blur(18px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); color: #c4dcff; }
+    .hud-knopf { background: rgba(14, 28, 56, 0.5); color: #bcd5f5; border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 5px; cursor: pointer; padding: 3px 7px; font-size: 0.66rem; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hud-knopf:hover { background: rgba(28, 64, 124, 0.65); border-color: rgba(180, 230, 255, 0.4); color: #ffffff; text-shadow: 0 0 6px rgba(160, 215, 255, 0.6); }
+    .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 205, 0.75), rgba(20, 60, 140, 0.85)); border-color: rgba(180, 225, 255, 0.75); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.35); }
+    #katalogContainer { position: fixed; top: 12px; left: 12px; width: 136px; max-height: 60vh; z-index: 900; padding: 8px 7px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.82; transition: opacity 0.25s ease, background-color 0.25s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.52); border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 9px; backdrop-filter: blur(14px); }
+    #katalogContainer:hover { opacity: 0.98; border-color: rgba(145, 210, 255, 0.32); background: rgba(4, 11, 28, 0.75); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; color: #fff; padding: 4px 8px; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -74,7 +74,10 @@
   <div class="nebel-glow-vignette"></div>
   <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:60px;right:16px;z-index:900;padding:4px 10px;font-size:0.66rem;opacity:0.85;" title="Shader-Registry & Uniform-Verwaltung umschalten">Shader: 21 • Uniforms: 18</button>
+  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:62px;right:16px;z-index:900;padding:3px 8px;font-size:0.62rem;opacity:0.75;display:flex;align-items:center;gap:5px;border-radius:6px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+    <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+    <span>Shader-Registry</span>
+  </button>
   <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:92px;right:16px;width:230px;max-height:300px;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.64rem;font-family:monospace;line-height:1.4;"></div>
   <script type="module" src="./app.js"></script>
 </body>
