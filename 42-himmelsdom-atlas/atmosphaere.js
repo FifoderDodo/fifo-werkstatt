@@ -337,13 +337,14 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Anti-Fuzzy: Dynamische Schärfung durch uAntiFuzzy-Uniform für diamantenscharfe Kanten (M216)
-    float edge = 0.08 / (max(0.4, uAntiFuzzy) * max(0.6, vPointSize)); 
+    // Anti-Fuzzy: Drastische Schärfung von Kern und Rand (M216)
+    float praezision = clamp(uAntiFuzzy, 0.5, 4.5);
+    float edge = 0.045 / (praezision * max(0.5, vPointSize)); 
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    // Erhöhter Kern-Kontrast bei Anti-Fuzzy für mehr Brillanz
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * clamp(uAntiFuzzy, 1.0, 1.5));
+    // Kern-Kompression: Höhere Präzision macht den Punkt "härter"
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * praezision);
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.6).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
@@ -352,7 +353,7 @@ const FUNKEL_FRAGMENT_SHADER = `
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
     float staerke = (kern * ${(SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR * 0.9).toFixed(1)} + halo * ${(SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR * 0.5).toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
+    gl_FragColor = vec4(leuchten, clamp(staerke * 0.85, 0.0, 1.0));
   }
 `;
 
@@ -418,8 +419,8 @@ export function aktiviereSternFunkeln(sternMesh) {
   const funkelMaterial = new THREE.ShaderMaterial({
     uniforms: {
       uZeit: holeUniform("uZeit", 0),
-      uBloomSchwelle: holeUniform("uBloomSchwelle", 0.72),
-      uKernExponent: holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT),
+      uBloomSchwelle: holeUniform("uBloomSchwelle", 0.55),
+      uKernExponent: holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
       uNahDistanz: holeUniform("uNahDistanz", 12.0),
       uFernDistanz: holeUniform("uFernDistanz", 550.0),
       uLodMinOpazitaet: holeUniform("uLodMinOpazitaet", 0.92),
