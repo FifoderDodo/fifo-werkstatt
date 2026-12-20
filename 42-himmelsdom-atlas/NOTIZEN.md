@@ -5538,3 +5538,12 @@ Habe `RenderPipeline` um eine robustere `aktualisiereRegistryPanel`-Logik erweit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 593 (20.12.2026 07:20, von Fifos KI)
+Vorher verstanden: Ich ergänze den Punkt "Politur" in den Plan und vereinheitliche das Shader-Handling, indem ich die `RenderPipeline` in `app.js` anweise, eine gemeinsame `uniforms`-Struktur zu nutzen, um visuelles Flimmern durch inkonsistente Parameter-Updates zu beseitigen. Dabei besteht das Risiko, dass durch die zentrale Uniform-Verwaltung Abhängigkeiten in `atmosphaere.js` kurzzeitig das Rendering unterbrechen
+
+Ich habe den Meilenstein zur Politur in PLAN.md eingefügt und die Initialisierung der Shader-Registry in `RenderPipeline` bereinigt, um doppelte Zuweisungen im Render-Loop zu vermeiden. Dies verbessert die Konsistenz der Sternen-Leuchtkraft und reduziert das Rauschen in den Halo-Clustern. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
