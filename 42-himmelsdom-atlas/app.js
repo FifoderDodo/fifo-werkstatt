@@ -20,10 +20,10 @@ export class RenderPipeline {
     this.uniformRegistry = new Map();
   }
   registriereUniform(name, uniform) { this.uniformRegistry.set(name, uniform); }
-  registriereShader(name, shader) { this.uniformRegistry.set(name, shader); }
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
     if (u) u.value = val;
+    document.getElementById("shaderRegistryKnopf").textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
   }
   syncAllUniforms(name, val) {
     if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
@@ -210,6 +210,14 @@ export const App = {
     this.verbindeEvents();
     Store.hydriere();
     
+    // Shader-Registry Toggle
+    const srKnopf = document.getElementById("shaderRegistryKnopf");
+    if (srKnopf) srKnopf.addEventListener("click", () => {
+      const active = Store.get("shader.debug") || false;
+      Store.set("shader.debug", !active);
+      srKnopf.classList.toggle("aktiv", !active);
+    });
+
     // Zeit-Knopf Event-Handling
     ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
       const btn = document.getElementById(id);
