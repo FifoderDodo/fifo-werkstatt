@@ -343,7 +343,7 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.5));
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.65));
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.5).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
@@ -466,16 +466,16 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   if (anzahlSterne === 0) return null;
 
   const sternClusterFaktor = new Float32Array(anzahlSterne);
-  for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.62;
+  for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.45;
 
   const clusterPos = [], clusterFarben = [], clusterStaerke = [];
-  const galaxieBasis = new THREE.Color(0x4c78d8);
+  const galaxieBasis = new THREE.Color(0x3060a0);
 
   sternbilder.forEach((sb) => {
     const sektor = typeof sb.sektor === "number" ? sb.sektor : 0;
     const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
-    const magFaktor = Math.max(0.85, Math.min(1.65, 1.55 - (mag - 1.0) * 0.16));
-    const bonus = (sektor >= 4 && sektor <= 7) ? 1.18 : 1.0;
+    const magFaktor = Math.max(0.5, Math.min(1.2, 1.2 - (mag - 1.0) * 0.15));
+    const bonus = (sektor >= 4 && sektor <= 7) ? 1.05 : 1.0;
     const clusterIntensitaet = magFaktor * bonus;
 
     const zentrum = new THREE.Vector3();
@@ -557,8 +557,8 @@ export function aktiviereSpektralFarben(aktiv = true) {
 }
 
 export function justiereClusterHalo(opt = {}) {
-  const w = opt.weichheit ?? SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT;
-  const k = opt.kernKontrast ?? SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST;
+  const w = opt.weichheit ?? 0.85;
+  const k = opt.kernKontrast ?? 2.2;
   getPipe() ? getPipe().updateUniform("uHaloWeichheit", w) : holeUniform("uHaloWeichheit", w).value = w;
   getPipe() ? getPipe().updateUniform("uKernKontrast", k) : holeUniform("uKernKontrast", k).value = k;
 }
