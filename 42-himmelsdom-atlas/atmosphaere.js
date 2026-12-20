@@ -3,8 +3,8 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 52.0,
-    BLOOM_SCHWELLE: 0.88,
+    KERN_EXPONENT: 72.0, // Schärferer Kern für Anti-Fuzzy Effekt
+    BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.52,
@@ -12,9 +12,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 360.0,
-    MIN_PUNKTGROESSE: 1.4,
-    MAX_PUNKTGROESSE: 4.2,
+    BASIS_GROESSE: 340.0,
+    MIN_PUNKTGROESSE: 1.6, // Minimal vergrößert für bessere Sichtbarkeit bei hoher Res
+    MAX_PUNKTGROESSE: 3.8, // Gedeckelt gegen "klobige" Nahaufnahmen
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -336,7 +336,10 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    float randWeich = smoothstep(${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.RAND_WEICH_GLATT_ENDE.toFixed(2)}, d);
+    // Anti-Fuzzy: Randglättung abhängig von der Punktgröße für konsistente Schärfe
+    float edge = 0.12 / max(1.0, vPointSize); 
+    float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
+    
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
     float kern = exp(-d * d * uKernExponent * taaDaempfung);
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.6).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
