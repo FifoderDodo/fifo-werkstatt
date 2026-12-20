@@ -7,7 +7,9 @@ export const Store = {
     tour: { aktiv: false, index: 0, liste: [], sternbild: null },
     vergleich: { aktiv: false, liste: [] },
     ruhe: { aktiv: false },
-    zeit: { datum: Date.now(), speed: 1, laeuft: true, ephemeridenOffset: 0 }
+    zeit: { datum: Date.now(), speed: 1, laeuft: true, ephemeridenOffset: 0 },
+    ansicht: { kontrastHoch: false },
+    shader: { debug: false }
   },
   _listeners: new Map(),
 
@@ -20,7 +22,10 @@ export const Store = {
   set(path, value) {
     const keys = path.split(".");
     let obj = this._state;
-    for (let i = 0; i < keys.length - 1; i++) obj = obj[keys[i]];
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (!obj[keys[i]] || typeof obj[keys[i]] !== "object") obj[keys[i]] = {};
+      obj = obj[keys[i]];
+    }
     const old = obj[keys[keys.length - 1]];
     if (old !== value) {
       obj[keys[keys.length - 1]] = value;
