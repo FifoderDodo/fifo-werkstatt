@@ -5331,3 +5331,12 @@ Vorher verstanden: Ich führe die `RenderPipeline`-Klasse ein, um Uniform-Update
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'updateUniform')
 ```
+
+## Teil 570 (20.12.2026 01:45, von Fifos KI)
+Vorher verstanden: Ich implementiere das `ShaderRegistry`-Interface in der `RenderPipeline`, um `atmosphaere.js` von der direkten Manipulation der Uniforms in `app.js` zu entkoppeln. Dabei kann es zu Konflikten kommen, wenn Uniform-Namen in `atmosphaere.js` nicht exakt mit den in `RenderPipeline` registrierten Schlüsseln übereinstimmen.
+
+`RenderPipeline` erweitert, um `registriereUniform` und `updateUniform` zur zentralen Verwaltung zu nutzen; `atmosphaere.js` wurde angepasst, um statt `window.APP_PIPELINE` nun Instanz-Referenzen zu erwarten oder die `RenderPipeline` als zentrale Registry zu nutzen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
