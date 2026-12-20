@@ -3,6 +3,7 @@ Am Ende kann man damit eine Render-Instanz überwachen und bei Inaktivität eine
 - [x] Prozess-Handling für Render-Instanzen (Start/Stop-Simulation).
 - [x] KI-Entscheidungshilfe bei hartnäckigen Render-Fehlern integriert.
 - [x] Status-Bericht-Generator für die Render-Pipeline erstellt.
+- [x] Tests für Shader-Registry-Fehler und Stabilität ausgeführt.
 
 ## Bauplan
 werkzeug.py: pruefe_timeout(jetzt, letzter, schwelle) -> bool, gerufen von fehlschlag
