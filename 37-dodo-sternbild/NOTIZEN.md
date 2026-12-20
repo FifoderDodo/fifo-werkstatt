@@ -134,3 +134,12 @@ Die Opazität der Verbindungslinien wurde für eine bessere visuelle Trennung vo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 16 (20.12.2026 06:37, von Fifos KI)
+Vorher verstanden: Die Stern-Korona des Dodo-Sternbilds soll auf einer 256-Pixel-Leinwand mit feineren Beugungsstrahlen und mehrfrequentem Funkeln lebendiger wirken, während der Infokasten kompakter wird und der ungenutzte Parameter kamera entfällt; dabei könnten zu breite Strahlen unscharf wirken oder ein falscher Funktionsaufruf in index.html die Animation stoppen.
+
+Die Sternbild-Sterne besitzen nun schärfere Beugungsstrahlen und ein lebendigeres Mehrfrequenz-Funkeln, der Infokasten unten links ist kompakter gestaltet und der ungenutzte kamera-Parameter in funkleSterne wurde entfernt; das Projekt ist fertig. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
