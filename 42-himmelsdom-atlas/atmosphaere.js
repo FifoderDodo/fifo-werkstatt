@@ -110,7 +110,6 @@ export const _funkelUniforms = {
   uBewegungsFaktor: { value: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR },
   uTaaAktiv: { value: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV },
   uTaaStaerke: { value: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE },
-  // M195: Atmosphärische Extinktion & Rayleigh
   uExtinktionsKoef: { value: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT },
   uRayleighBlauVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST },
   uRayleighGruenVerlust: { value: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST },
@@ -449,7 +448,9 @@ export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
   if (_clusterUniforms.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value *= bloomFaktor;
 }
 
-export function konfiguriereTemporalStabilitaet({ aktiv = true, staerke = 0.85 } = {}) {
+export function konfiguriereTemporalStabilitaet(opt = {}) {
+  const aktiv = opt.aktiv !== undefined ? opt.aktiv : true;
+  const staerke = opt.staerke !== undefined ? opt.staerke : 0.85;
   window.APP_PIPELINE?.updateUniform("uTaaAktiv", aktiv ? 1.0 : 0.0);
   window.APP_PIPELINE?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
 }
