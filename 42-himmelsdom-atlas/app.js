@@ -173,10 +173,11 @@ export const App = {
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
 
-    // M216: Shader-Registry für Batch-Linien aktualisieren
+    // M216: Shader-Registry für Batch-Linien aktualisieren und Präzision setzen
     const linienBatch = Renderer.szene.getObjectByName("SternbildLinienBatch");
-    if (linienBatch && linienBatch.material.type === "ShaderMaterial") {
+    if (linienBatch) {
       Renderer.pipeline.registriereShader("SternbildBatchShader", linienBatch.material, { typ: "Lines", modul: "katalog" });
+      Renderer.pipeline.holeUniform("uAntiFuzzy", 1.2);
     }
 
     const pipe = Renderer.pipeline;
