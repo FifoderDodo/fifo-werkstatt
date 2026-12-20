@@ -339,6 +339,7 @@ export function aktiviereSternFunkeln(sternMesh) {
 
   if (sternMesh.material) sternMesh.material.dispose();
   sternMesh.material = funkelMaterial;
+  getPipe()?.registriereShader("SternFunkeln", funkelMaterial, { typ: "Points", modul: "atmosphaere" });
 }
 
 /**
@@ -413,6 +414,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   _clusterLeuchten = new THREE.Points(geo, mat);
   _clusterLeuchten.frustumCulled = false;
   zielGruppe.add(_clusterLeuchten);
+  getPipe()?.registriereShader("ClusterLeuchten", mat, { typ: "Points", modul: "atmosphaere" });
   return _clusterLeuchten;
 }
 
