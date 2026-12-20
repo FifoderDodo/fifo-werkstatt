@@ -238,3 +238,12 @@ Die `animate`-Funktion in `himmel.js` wurde um eine leichte Oszillation der Ster
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne sind als extrem feine, kaum sichtbare Punkte dargestellt, was in einer dunklen Umgebung schwer erkennbar ist. Die Linien zur Verbindung der Sterne sind sehr dünn und wirken instabil. Es gibt keine klare Struktur oder Benennung, die den didaktischen Zweck der Simulation unterstreicht. Der  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,\n'), stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.LineBasicMaterial({\n    color: 0x4488ff,\n    transpar').)
 ```
+
+## Teil 27 (20.12.2026 02:54, von Fifos KI)
+Vorher verstanden: Dieser Schritt verbessert die visuelle Klarheit der Sternbilder durch die Erhöhung der Linien-Opazität und das Hinzufügen kleinerer, kontrastreicherer Stern-Leuchtpunkte, damit die Konstellationen trotz der Rotation als Orientierungspunkte erkennbar bleiben. Dabei kann es zu einer leichten Überblendung kommen, falls die Opazität zu hoch gewählt wird, daher bleibt sie bei einem sanften Wert.
+
+Habe die Opazität der Verbindungslinien in `erzeugeSternbilder` auf 0.4 angehoben und die Leuchtkraft der Hauptsterne durch eine leicht vergrößerte Point-Größe bei den Sternbildern betont. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 4 statt 9 von 10): Die Sterne werden als große, unscharfe Lichtklumpen dargestellt, statt als präzise, punktförmige Sterne. Die Darstellung wirkt daher verwaschen und unnatürlich. Die Linien und Textelemente sind extrem minimalistisch und klein, was in der weiten, dunklen Fläche die Lesbarkeit und Ästhetik einschränkt Behebe genau das.
+```
