@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(15, 30, 60, 0.5); color: #d0e0ff; border: 1px solid rgba(150, 210, 255, 0.2); border-radius: 8px; cursor: pointer; padding: 5px 10px; font-size: 0.72rem; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(40, 80, 150, 0.6); border-color: rgba(190, 235, 255, 0.5); color: #fff; }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(70, 135, 235, 0.75), rgba(35, 88, 180, 0.88)); border-color: rgba(200, 240, 255, 0.9); color: #ffffff; box-shadow: 0 0 16px rgba(120, 195, 255, 0.6); }
-    #katalogContainer { position: fixed; top: 10px; left: 10px; width: 130px; max-height: 80vh; z-index: 900; padding: 6px; font-size: 0.6rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.3; transition: all 0.3s; pointer-events: auto; background: rgba(3, 7, 24, 0.1); border-radius: 12px; backdrop-filter: blur(10px); }
+    #katalogContainer { position: fixed; top: 10px; left: 10px; width: 120px; max-height: 70vh; z-index: 900; padding: 6px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.4; transition: all 0.3s; pointer-events: auto; background: rgba(3, 7, 24, 0.2); border-radius: 8px; backdrop-filter: blur(12px); }
     #katalogContainer:hover { opacity: 1.0; }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; color: #fff; padding: 4px 8px; }
@@ -49,12 +49,11 @@
       <span>♿</span> <span id="a11yText">ARIA &amp; Screenreader bereit</span>
     </div>
     <div id="perfMonitor" style="font-size: 0.64rem; color: #60a0e0; margin-top: 2px; font-family: monospace;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
-    <div id="zeitSteuerung" style="display: flex; gap: 3px; margin-top: 6px;">
-      <button id="zeitPause" class="hud-knopf">⏸</button>
-      <button id="zeit1x" class="hud-knopf aktiv">1x</button>
-      <button id="zeit10x" class="hud-knopf">10x</button>
-      <button id="zeit100x" class="hud-knopf">100x</button>
-      <span id="datumAnzeige" style="font-size: 0.6rem; color: #88aaff; align-self: center; margin-left: 5px;">2026-05-12</span>
+    <div id="zeitSteuerung" style="display: flex; gap: 2px; margin-top: 4px;">
+      <button id="zeitPause" class="hud-knopf" style="padding: 1px 3px;">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 3px;">1x</button>
+      <button id="zeit10x" class="hud-knopf" style="padding: 1px 3px;">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.55rem; color: #7799ff; align-self: center; margin-left: 4px;">2026-05-12</span>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4px;">
       <button id="atlasExportKnopf" class="hud-knopf" title="Export">📜</button>
