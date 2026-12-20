@@ -143,7 +143,6 @@ export const App = {
 
   starte() {
     Renderer.initialisiere();
-    konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
 
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
@@ -156,6 +155,8 @@ export const App = {
     Renderer.pipeline.registriereUniform("fernDistanz", { value: 550.0 });
     Renderer.pipeline.registriereUniform("uZeit", { value: 0 });
     Renderer.pipeline.registriereUniform("uBewegungsFaktor", { value: 0 });
+    Renderer.pipeline.registriereUniform("uTaaAktiv", { value: 1.0 });
+    Renderer.pipeline.registriereUniform("uTaaStaerke", { value: 0.88 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
