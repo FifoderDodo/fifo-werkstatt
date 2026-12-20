@@ -174,10 +174,10 @@ export const App = {
     Renderer.szene.add(this.himmelRotation);
 
     // M216: Shader-Registry für Batch-Linien aktualisieren und Präzision setzen
-    const linienBatch = Renderer.szene.getObjectByName("SternbildLinienBatch");
+    const linienBatch = this.sternbildLinienBatch;
     if (linienBatch) {
       Renderer.pipeline.registriereShader("SternbildBatchShader", linienBatch.material, { typ: "Lines", modul: "katalog" });
-      Renderer.pipeline.holeUniform("uAntiFuzzy", 1.2);
+      Renderer.pipeline.updateUniform("uAntiFuzzy", 1.2);
     }
 
     const pipe = Renderer.pipeline;
@@ -322,7 +322,7 @@ export const App = {
     const kontrastAktiv = Store.get("ansicht.kontrastHoch") || false;
     Renderer.pipeline.updateUniform("uNahDistanz", kontrastAktiv ? 5.5 : 8.0);
     Renderer.pipeline.updateUniform("uFernDistanz", 500.0);
-    // uAntiFuzzy wird bereits in aktualisiereDisplayBrillanz gesetzt
+    Renderer.pipeline.updateUniform("uAntiFuzzy", kontrastAktiv ? 3.5 : 1.2);
 
     this._frameZaehler++;
     if (this._frameZaehler % 15 === 0) {
