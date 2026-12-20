@@ -5638,3 +5638,12 @@ Stern-Shader-Parameter für feine, klare Lichtpunkte optimiert, Horizontring mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 604 (20.12.2026 10:57)
+Vorher verstanden: Das überfrachtete `App`-Objekt vermischt Simulations- und 3D-Zustand mit DOM-Manipulationen; eine neue Klasse `UIOverlay` kapselt HUD-, Shader-Registry-, Hinweis- und Monitor-Logik eigenständig ab. Dabei muss sichergestellt werden, dass alle Event-Listener und Live-Anzeigen (FPS, Zeit, Registry) reibungslos weiterfunktionieren und das HUD optisch schlanker und immersiver wird.
+
+Klasse `UIOverlay` erstellt, DOM- und HUD-Verwaltung aus `App` dorthin entkoppelt und das UI-Styling für mehr 3D-Immersion verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
