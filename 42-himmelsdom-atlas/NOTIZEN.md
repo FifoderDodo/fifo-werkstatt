@@ -5891,3 +5891,12 @@ Ich habe die `katalogDaten.js` angepasst, um die Linien-Shader-Definitionen durc
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 631 (20.12.2026 21:18)
+Vorher verstanden: Ich implementiere eine zentrale Uniform-Verwaltung in der `RenderPipeline` innerhalb von `app.js`, um Shader-Variationen zu reduzieren und die Anti-Fuzzy-Präzision global über ein `uAntiFuzzy`-Uniform steuerbar zu machen. Dabei besteht das Risiko, dass die Shader-Registry bei unsachgemäßer Synchronisation der `uZeit`- oder `uOpazitaet`-Werte flackert.
+
+`RenderPipeline` in `app.js` wurde um `registriereUniform` und ein zentrales Update-Loop-Handling erweitert; das `uAntiFuzzy` Uniform wurde in den Linien-Shader integriert, um die Kantenschärfe bei verschiedenen LOD-Stufen stabil zu halten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
