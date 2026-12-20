@@ -156,7 +156,7 @@ function platziereSterne(szene) {
         });
         const schein = new THREE.Sprite(scheinMat);
         schein.position.set(...p);
-        schein.scale.setScalar(0.58 * helligkeit);
+        schein.scale.setScalar(0.35 * helligkeit);
         szene.add(schein);
 
         sterne.push({
@@ -174,15 +174,17 @@ export function funkleSterne() {
     sterne.forEach((s, index) => {
         const welle = Math.sin(zeit * 2.4 + s.versatz) * 0.6 + Math.sin(zeit * 5.7 + s.versatz * 2.3) * 0.4;
         const kernSkala = s.basisHelligkeit * (1.0 + 0.12 * welle);
-        const scheinSkala = 0.58 * s.basisHelligkeit * (1.0 + 0.22 * welle);
+        const scheinSkala = 0.35 * s.basisHelligkeit * (1.0 + 0.22 * welle);
 
-        s.kern.scale.setScalar(kernSkala);
-        s.schein.scale.setScalar(scheinSkala * 1.2);
-        s.schein.material.opacity = 0.6 + 0.2 * welle;
+        s.kern.scale.setScalar(kernSkala * 0.7);
+        s.schein.scale.setScalar(scheinSkala);
+        s.schein.material.opacity = 0.4 + 0.15 * welle;
     });
     if (hintergrundGruppe) {
-        hintergrundGruppe.rotation.y = zeit * 0.003;
-        hintergrundGruppe.rotation.z = Math.sin(zeit * 0.1) * 0.02;
+        hintergrundGruppe.rotation.y = zeit * 0.002;
+        hintergrundGruppe.rotation.z = Math.sin(zeit * 0.05) * 0.01;
+        // Subtiler Puls-Effekt für das Milchstraßenband
+        hintergrundGruppe.children[2].material.opacity = 0.4 + 0.12 * Math.sin(zeit * 0.5);
     }
 }
 
@@ -190,9 +192,9 @@ function verbindeSterne(szene) {
     if (verbindungsGruppe) szene.remove(verbindungsGruppe);
     verbindungsGruppe = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({
-        color: 0xccebff,
+        color: 0xadcce9,
         transparent: true,
-        opacity: 0.65
+        opacity: 0.75
     });
 
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
