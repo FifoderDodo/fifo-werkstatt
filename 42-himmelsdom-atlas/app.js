@@ -332,19 +332,19 @@ export const App = {
     this.geglaetteteFrameZeit += (frameZeitMs - this.geglaetteteFrameZeit) * 0.1;
     const fps = Math.round(1000 / Math.max(1, this.geglaetteteFrameZeit));
 
-    if (this.geglaetteteFrameZeit > 18.0) {
-      this.drosselFaktor = Math.max(0.4, this.drosselFaktor - 0.02);
-    } else if (this.geglaetteteFrameZeit < 15.0) {
-      this.drosselFaktor = Math.min(1.0, this.drosselFaktor + 0.01);
+    if (this.geglaetteteFrameZeit > 20.0) {
+      this.drosselFaktor = Math.max(0.6, this.drosselFaktor - 0.01);
+    } else if (this.geglaetteteFrameZeit < 16.0) {
+      this.drosselFaktor = Math.min(1.0, this.drosselFaktor + 0.02);
     }
     Renderer.drosselFaktor = this.drosselFaktor;
 
-    Renderer.pipeline.updateUniform("nahDistanz", 12.0 * this.drosselFaktor);
-    Renderer.pipeline.updateUniform("fernDistanz", 550.0 * this.drosselFaktor);
+    Renderer.pipeline.updateUniform("nahDistanz", 8.0);
+    Renderer.pipeline.updateUniform("fernDistanz", 550.0);
     konfiguriereSternLOD({
-      nahDistanz: Renderer.pipeline.uniformRegistry.get("nahDistanz").value,
-      fernDistanz: Renderer.pipeline.uniformRegistry.get("fernDistanz").value,
-      minOpazitaet: 0.7 + 0.22 * this.drosselFaktor
+      nahDistanz: 8.0,
+      fernDistanz: 550.0,
+      minOpazitaet: 0.85
     });
 
     this._frameZaehler++;
