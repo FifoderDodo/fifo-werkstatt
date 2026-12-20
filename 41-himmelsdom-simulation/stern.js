@@ -196,12 +196,13 @@ export function erzeugeSternbilder() {
   // Besonderer Extra-Stern (Leitstern) zwischen Großem Wagen und Kassiopeia
   const extraPos = [new THREE.Vector3(0.02, 0.34, -0.96).normalize().multiplyScalar(STERN_RADIUS * 0.98)];
   const extraGeo = new THREE.BufferGeometry().setFromPoints(extraPos);
-  gruppe.add(new THREE.Points(extraGeo, new THREE.PointsMaterial({
-    color: 0xb8d8ff, size: 8.0, map: textur, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
-  })));
-  gruppe.add(new THREE.Points(extraGeo, new THREE.PointsMaterial({
-    color: 0xfffaf0, size: 3.6, map: textur, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false,
-  })));
+  const extraMat1 = new THREE.PointsMaterial({ color: 0xb8d8ff, size: 8.0, map: textur, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
+  const extraMat2 = new THREE.PointsMaterial({ color: 0xfffaf0, size: 3.6, map: textur, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false });
+  const leitstern = new THREE.Group();
+  leitstern.add(new THREE.Points(extraGeo, extraMat1));
+  leitstern.add(new THREE.Points(extraGeo, extraMat2));
+  leitstern.userData.puls = 0;
+  gruppe.add(leitstern);
 
   return gruppe;
 }
@@ -271,6 +272,13 @@ export function updateSternschnuppen(delta, gruppe) {
     const s = erzeugeSternschnuppe(false);
     gruppe.add(s.mesh);
     sternschnuppen.push(s);
+  }
+
+  // Pulsierender Leitstern-Effekt
+  const leitstern = gruppe.children.find(c => c.userData && c.userData.puls !== undefined);
+  if (leitstern) {
+    leitstern.userData.puls += delta * 0.002;
+    leitstern.scale.setScalar(1 + Math.sin(leitstern.userData.puls) * 0.05);
   }
 
   for (let i = sternschnuppen.length - 1; i >= 0; i--) {
