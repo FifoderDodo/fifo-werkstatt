@@ -5730,3 +5730,12 @@ Die Breite des Katalog-Containers wurde leicht erhöht und die Abstände der Ste
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 614 (20.12.2026 15:03)
+Vorher verstanden: In diesem Schritt schärfe ich die visuelle Darstellung (Anti-Fuzzy), indem ich die Shader-Parameter für Sterne verenge und die Randglättung dynamisch an die Punktgröße anpasse. Zudem entferne ich toten Code aus der Katalog-Verarbeitung und verfeinere das UI-Layout für eine filigranere Ästhetik.
+
+Shader-Kerne in `atmosphaere.js` präzisiert (Exponent erhöht), Randweichheit der Sterne auf pixel-basierte Glättung umgestellt und veraltete Linien-Funktion in `katalogDaten.js` gelöscht. UI-Kontraste im CSS nachgeschärft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
