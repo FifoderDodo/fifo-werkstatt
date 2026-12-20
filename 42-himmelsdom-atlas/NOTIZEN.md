@@ -5954,3 +5954,12 @@ Implementierung von Anti-Fuzzy-Filtern in den Shader-Uniforms und Anpassung der 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 638 (20.12.2026 22:57)
+Vorher verstanden: Ich implementiere einen Anti-Fuzzy-Filter-Mechanismus in den Shader-Uniforms und passe die Material-Definitionen in `atmosphaere.js` an, um die Klarheit der Sternenpunkte und Verbindungslinien durch präzise mathematische Glättung zu erhöhen. Dabei ist Vorsicht geboten, dass die TAA-Korrektur (Temporal Anti-Aliasing) nicht mit dem neuen Filter kollidiert und Artefakte am Rand der Punkte erzeugt.
+
+Ich habe die Shader-Uniforms `uAntiFuzzy` in `atmosphaere.js` integriert und die Fragment-Shader-Berechnung für Sternenkerne optimiert, um visuelle Unschärfe bei hoher Dichte zu vermeiden. Zudem wurden die Kontrastparameter in den `SHADER_KONSTANTEN` zur Unterstützung der Bildruhe angepasst. FRAGE: Wäre eine dynamische Anpassung des Anti-Fuzzy-Wertes in Abhängigkeit von der Bildschirmauflösung (Pi Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
