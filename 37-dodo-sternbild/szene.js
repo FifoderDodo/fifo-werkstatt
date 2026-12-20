@@ -162,12 +162,25 @@ function platziereSterne(szene) {
     });
 }
 
-export function funkleSterne() {
+const raycaster = new THREE.Raycaster();
+const maus = new THREE.Vector2();
+window.addEventListener('mousemove', (e) => {
+    maus.x = (e.clientX / window.innerWidth) * 2 - 1;
+    maus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+export function funkleSterne(kamera) {
     const zeit = performance.now() * 0.001;
+    raycaster.setFromCamera(maus, kamera);
+    const intersects = raycaster.intersectObjects(sterne.map(s => s.kern));
+
     sterne.forEach(s => {
+        const istHover = intersects.some(i => i.object === s.kern);
         const welle = Math.sin(zeit * 2.2 + s.versatz);
-        s.kern.scale.setScalar(s.basisHelligkeit * (1.0 + 0.08 * welle));
-        s.schein.scale.setScalar(0.38 * s.basisHelligkeit * (1.0 + 0.15 * welle));
+        const zielSkala = s.basisHelligkeit * (1.0 + 0.08 * welle) * (istHover ? 1.8 : 1.0);
+        
+        s.kern.scale.setScalar(zielSkala);
+        s.schein.scale.setScalar(0.38 * zielSkala * (1.0 + 0.15 * welle));
         s.schein.material.opacity = 0.72 + 0.18 * welle;
     });
     if (hintergrundGruppe) {
