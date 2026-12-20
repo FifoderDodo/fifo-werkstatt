@@ -38,9 +38,9 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 14.0, // M216: Engeres Halo für mehr Definition
-    HALO_BASE: 0.0012,
-    HALO_INTENSITAET_FAKTOR: 0.005,
+    HALO_EXPONENT: 22.0, // M226: Schärferes Halo für definierte Lichtpunkte
+    HALO_BASE: 0.0008,
+    HALO_INTENSITAET_FAKTOR: 0.003,
     HALO_INTENSITAET_GLATT_START: 0.7,
     KERN_MULTIPLIKATOR: 2.7,
     HALO_MULTIPLIKATOR: 0.035,
@@ -52,10 +52,10 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader
     CLUSTER: {
-    LEUCHT_STAERKE: 0.95,
-    HALO_WEICHHEIT: 0.55,
-    KERN_KONTRAST: 1.85,
-    BASIS_BLOOM_SCHWELLE: 0.65,
+    LEUCHT_STAERKE: 0.75,
+    HALO_WEICHHEIT: 0.45,
+    KERN_KONTRAST: 2.25,
+    BASIS_BLOOM_SCHWELLE: 0.85,
     BASIS_LEUCHT_STAERKE: 0.88,
     ZEIT_FAKTOR: 0.45,
     POS_FAKTOR: 0.12,
@@ -342,11 +342,11 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.65));
-    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (${(SHADER_KONSTANTEN.FUNKEL.HALO_BASE * 0.5).toFixed(3)} + ${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.FUNKEL.HALO_INTENSITAET_GLATT_START.toFixed(1)}, 1.0, vIntensitaet));
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.85));
+    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * 0.5;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_GLATT_ENDE.toFixed(1)}, kern) * ${SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_KERN_FAKTOR.toFixed(1)});
+    vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(0.2, 0.9, kern) * 0.2);
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
@@ -516,10 +516,16 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.75;
+  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.85;
   _basisLeuchtStaerke = opt.leuchtStaerke ?? 0.75;
-  getPipe() ? getPipe().updateUniform("uBloomSchwelle", _basisBloomSchwelle) : holeUniform("uBloomSchwelle", 0.75).value = _basisBloomSchwelle;
-  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", _basisLeuchtStaerke) : holeUniform("uLeuchtStaerke", 0.75).value = _basisLeuchtStaerke;
+  const p = getPipe();
+  if (p?.updateUniform) {
+    p.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
+    p.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
+  } else {
+    holeUniform("uBloomSchwelle", 0.85).value = _basisBloomSchwelle;
+    holeUniform("uLeuchtStaerke", 0.75).value = _basisLeuchtStaerke;
+  }
 }
 
 export function konfiguriereSternLOD(opt = {}) {
