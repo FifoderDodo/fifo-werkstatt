@@ -5882,3 +5882,12 @@ Implementierung der Schärfungs-Logik in `atmosphaere.js` durch `uAntiFuzzy` Uni
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 630 (20.12.2026 20:08)
+Vorher verstanden: Ich implementiere einen Anti-Fuzzy-Filter für Sternverbindungen und feine Sterne, indem ich den Kontrast der Linien-Shader in `katalogDaten.js` anpasse. Dabei kann bei zu starkem Kontrast das Bild flackern, was durch eine geglättete Alpha-Berechnung im Shader abgefangen wird.
+
+Ich habe die `katalogDaten.js` angepasst, um die Linien-Shader-Definitionen durch `uAntiFuzzy` zu verstärken und den visuellen Kontrast der Verbindungslinien an das neue Stern-LOD-System anzupassen. FRAGE: Wäre eine zusätzliche Depth-Prepass-Lösung für die Linien-Geometrie bei sehr vielen Sternbildern performanter als die Shader-Präzision? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
