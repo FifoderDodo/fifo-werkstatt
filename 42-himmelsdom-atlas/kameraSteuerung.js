@@ -266,12 +266,6 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   });
 }
 
-export function gibKamera() {
-  return _kamera;
-}
-export function gibSteuerZiel() {
-  return _steuerZiel;
-}
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
   if (Number.isNaN(_kamera.position.x) || Number.isNaN(_kamera.position.y) || Number.isNaN(_kamera.position.z)) {
@@ -526,22 +520,6 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
 }
 
 // M175: Vignetten-Export Logik bleibt hier zentral
-
-function zeichneVignettenLegende(ctx, sternbild, breite, hoehe) {
-  const pad = Math.floor(breite * 0.03);
-  const zH = Math.floor(hoehe * 0.025);
-  let y = pad + zH;
-  ctx.save();
-  ctx.font = `${Math.floor(hoehe * 0.03)}px "Inter", sans-serif`;
-  ctx.fillStyle = 'rgba(230, 242, 255, 0.95)';
-  ctx.fillText(`${sternbild.name} — ${sternbild.latein || ''}`, pad, y);
-  y += zH * 1.5;
-  const z = berechneSternbildZentrum(sternbild);
-  const ra = Math.atan2(z.x, z.z) * 180 / Math.PI * 12 / 180;
-  const dec = Math.asin(Math.max(-1, Math.min(1, z.y / 99.4))) * 180 / Math.PI;
-  ctx.fillText(`RA: ${Math.floor(ra)}h ${Math.floor((ra % 1) * 60)}m | Dec: ${dec >= 0 ? '+' : ''}${dec.toFixed(1)}°`, pad, y);
-  ctx.restore();
-}
 
 export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
   const { breite = 2048, hoehe = 2048, qualitaet = 1.0, verzögerung = 250, onProgress = null } = optionen;
