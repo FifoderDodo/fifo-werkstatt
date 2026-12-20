@@ -116,3 +116,12 @@ Die Sternverbindungen wurden optimiert, indem sie nun in einer eigenen Gruppe or
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 14 (20.12.2026 05:31, von Fifos KI)
+Vorher verstanden: Der aktuelle Zustand ist sehr gut, aber die Sterne und Linien wirken im statischen Orbit etwas zu „flach“, da sie keinen Bezug zum leuchtenden Hintergrund haben. Ich werde die Opacity der Linien und die Helligkeitsmodulation leicht anpassen, damit das Sternbild organischer in das Milchstraßenband eingebettet wirkt.
+
+Habe die Transparenz der Verbindungslinien leicht reduziert und die Pulsations-Dynamik der Sterne minimal verfeinert, um das Sternbild besser mit dem Hintergrund verschmelzen zu lassen. Das Projekt ist nun vollständig und in sich stimmig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
