@@ -1,5 +1,5 @@
 // app.js – Haupteinstiegspunkt für die Himmelsdom-Simulation
-import { buehne, steuerung } from "./buehne.js"; import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js"; import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere } from "./atmosphaere.js"; import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js"; import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; import { Store, Events } from "./stateMachine.js";
+import { buehne, steuerung } from "./buehne.js"; import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js"; import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms } from "./atmosphaere.js"; import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js"; import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; import { Store, Events } from "./stateMachine.js";
 
 window.THREE = THREE;
 
@@ -11,7 +11,16 @@ export class RenderPipeline {
     this.drosselFaktor = 1.0;
     this.uniformRegistry = new Map();
   }
-  registriereUniform(name, uniform) { this.uniformRegistry.set(name, uniform); }
+  registriereUniform(name, uniform) {
+    this.uniformRegistry.set(name, uniform);
+    return uniform;
+  }
+  holeUniform(name, standardWert = 0) {
+    if (!this.uniformRegistry.has(name)) {
+      this.uniformRegistry.set(name, { value: standardWert });
+    }
+    return this.uniformRegistry.get(name);
+  }
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
     if (u) {
@@ -145,22 +154,7 @@ export const App = {
     window.APP_PIPELINE = Renderer.pipeline;
 
     const pipe = Renderer.pipeline;
-    pipe.registriereUniform("uBloomSchwelle", { value: 0.72 });
-    pipe.registriereUniform("uLeuchtStaerke", { value: 2.2 });
-    pipe.registriereUniform("uNahDistanz", { value: 12.0 });
-    pipe.registriereUniform("uFernDistanz", { value: 550.0 });
-    pipe.registriereUniform("uZeit", { value: 0 });
-    pipe.registriereUniform("uBewegungsFaktor", { value: 0 });
-    pipe.registriereUniform("uTaaAktiv", { value: 1.0 });
-    pipe.registriereUniform("uTaaStaerke", { value: 0.88 });
-    pipe.registriereUniform("uExtinktionsKoef", { value: 0.25 });
-    pipe.registriereUniform("uAtmosphaereAktiv", { value: 1.0 });
-    pipe.registriereUniform("uRayleighBlauVerlust", { value: 0.65 });
-    pipe.registriereUniform("uRayleighGruenVerlust", { value: 0.35 });
-    pipe.registriereUniform("uRayleighRotVerlust", { value: 0.10 });
-    pipe.registriereUniform("uHorizontHoehe", { value: 0.0 });
-    pipe.registriereUniform("uMinTransmission", { value: 0.08 });
-    pipe.registriereUniform("uZenitTransmission", { value: 0.98 });
+    initialisiereAtmosphaereUniforms(pipe);
 
   const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
   sternMesh.frustumCulled = false;
