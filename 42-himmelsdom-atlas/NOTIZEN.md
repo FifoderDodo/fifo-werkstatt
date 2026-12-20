@@ -5900,3 +5900,12 @@ Vorher verstanden: Ich implementiere eine zentrale Uniform-Verwaltung in der `Re
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 632 (20.12.2026 21:24)
+Vorher verstanden: Dieser Schritt implementiert ein Shader-Präzisions-Update, das die Sternenpunkte und Verbindungslinien mittels einer einheitlichen `uAntiFuzzy`-Uniform steuert, um bei unterschiedlichen LOD-Stufen Kantenschärfe und Flimmern zu unterdrücken. Es besteht das Risiko, dass durch die globale Uniform-Propagierung Shader-Materialien ohne diese Uniform-Definition Fehler werfen, weshalb die Shader-Registry 
+
+Die `RenderPipeline` wurde um eine sicherere Uniform-Synchronisation erweitert, und `app.js` registriert nun aktiv den Batch-Shader, um den Anti-Fuzzy-Filter direkt auf die Liniengeometrie anzuwenden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
