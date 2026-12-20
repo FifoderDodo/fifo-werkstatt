@@ -8,12 +8,12 @@ function erzeugeSternTextur(mitStrahlen = false) {
     const ctx = leinwand.getContext('2d');
     const mitte = groesse / 2;
 
-    // Sanfte gauss-ähnliche Abfallkurve: scharfer Kern, weiche Korona ohne Pixelklumpen
+    // Sanfte gauss-ähnliche Abfallkurve mit noch weicherem Übergang
     const verlauf = ctx.createRadialGradient(mitte, mitte, 0, mitte, mitte, mitte);
     verlauf.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
-    verlauf.addColorStop(0.08, 'rgba(255, 252, 240, 0.95)');
-    verlauf.addColorStop(0.2, 'rgba(205, 226, 255, 0.42)');
-    verlauf.addColorStop(0.45, 'rgba(130, 175, 255, 0.08)');
+    verlauf.addColorStop(0.12, 'rgba(255, 245, 220, 0.85)');
+    verlauf.addColorStop(0.35, 'rgba(150, 190, 255, 0.25)');
+    verlauf.addColorStop(0.7, 'rgba(50, 100, 255, 0.05)');
     verlauf.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
 
     ctx.fillStyle = verlauf;
@@ -177,9 +177,8 @@ export function funkleSterne() {
         const scheinSkala = 0.58 * s.basisHelligkeit * (1.0 + 0.22 * welle);
 
         s.kern.scale.setScalar(kernSkala);
-        s.schein.scale.setScalar(scheinSkala);
-        s.schein.material.opacity = 0.72 + 0.24 * welle;
-        s.schein.material.rotation = Math.sin(zeit * 0.5 + index) * 0.08;
+        s.schein.scale.setScalar(scheinSkala * 1.2);
+        s.schein.material.opacity = 0.6 + 0.2 * welle;
     });
     if (hintergrundGruppe) {
         hintergrundGruppe.rotation.y = zeit * 0.003;
