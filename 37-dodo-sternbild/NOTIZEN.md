@@ -143,3 +143,12 @@ Die Sternbild-Sterne besitzen nun schärfere Beugungsstrahlen und ein lebendiger
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 17 (20.12.2026 07:02, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist exzellent; um die visuelle Tiefe weiter zu steigern, werde ich das Milchstraßenband durch eine subtile Rotation der Hintergrundsterne in Bezug auf die Blickrichtung animieren, um eine dynamische Raumwahrnehmung zu erzeugen, ohne die Stabilität der 3D-Szene zu gefährden. Dabei könnte eine zu hohe Rotationsgeschwindigkeit die Orientierung stören, daher halte ich den Wert minim
+
+Die Hintergrund-Sternenstaub-Gruppe wird nun leicht animiert, um eine lebendigere Atmosphäre des tiefen Alls zu simulieren. Das Projekt ist nun vollständig und in sich abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
