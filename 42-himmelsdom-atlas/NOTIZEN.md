@@ -5927,3 +5927,12 @@ Habe die Shader-Logik für die Sternbildlinien in `katalogDaten.js` verfeinert, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 635 (20.12.2026 22:28)
+Vorher verstanden: Der Schritt M216 soll die Shader-Präzision der Sternenpunkte und Verbindungslinien durch eine zentrale Anti-Fuzzy-Logik verbessern, um die visuelle Klarheit bei Zoom-Vorgängen zu erhöhen. Dabei besteht das Risiko, dass durch zu aggressive Filterung oder Rundungsfehler in den `smoothstep`-Berechnungen die feinen Details der Konstellationen bei weitem Abstand flackern.
+
+Implementierung einer einheitlichen Anti-Fuzzy-Filter-Logik in `katalogDaten.js` innerhalb des `ShaderMaterial` für das Linien-Batching, um die Kantenpräzision zu erhöhen und zitternde Linien bei Kamerabewegungen zu unterbinden. FRAGE: Wie hängen sphärische Trigonometrie und die genaue Projektion von Sternenbildern in einer 3D-Simulation zusammen?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
