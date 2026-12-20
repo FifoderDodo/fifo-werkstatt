@@ -11,9 +11,6 @@ import { Store, Events } from "./stateMachine.js";
 
 window.THREE = THREE;
 
-// ==========================================
-// RENDERER-MODUL: Grafische Ausgabe & WebGL
-// ==========================================
 export class RenderPipeline {
   constructor(szene, kamera, renderer) {
     this.szene = szene;
