@@ -6008,3 +6008,12 @@ Habe in `katalogDaten.js` die Shader-Materialien für die Linien um den `uAntiFu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 644 (21.12.2026 00:41, von Fifos KI)
+Vorher verstanden: Ich optimiere die Fragment-Shader für Sternenpunkte und Verbindungslinien, um durch präzisere Alpha-Interpolation die "Klumpenbildung" zu reduzieren und feinere, schärfere Lichtpunkte zu erhalten. Dabei achte ich darauf, dass das additive Blending die Sterne nicht überstrahlt, was bei unpräziser Skalierung leicht zu Matsch-Optik führen kann.
+
+Habe in `atmosphaere.js` den `KERN_EXPONENT` erhöht und die Berechnung des `randWeich` Parameters im Fragment-Shader verfeinert, um Sterne schärfer abzugrenzen. Zusätzlich wurde in `katalogDaten.js` das Batch-Shader-Material für Linien angepasst, um bei Distanzänderung durch `smoothstep` ein sanfteres, aber definiertes Einblenden zu gewährleisten. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
