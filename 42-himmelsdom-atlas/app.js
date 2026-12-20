@@ -149,10 +149,10 @@ export const App = {
     Renderer.szene.add(this.himmelRotation);
     window.APP_PIPELINE = Renderer.pipeline;
 
-    Renderer.pipeline.registriereUniform("bloomSchwelle", { value: 0.72 });
-    Renderer.pipeline.registriereUniform("leuchtStaerke", { value: 2.2 });
-    Renderer.pipeline.registriereUniform("nahDistanz", { value: 12.0 });
-    Renderer.pipeline.registriereUniform("fernDistanz", { value: 550.0 });
+    Renderer.pipeline.registriereUniform("uBloomSchwelle", { value: 0.72 });
+    Renderer.pipeline.registriereUniform("uLeuchtStaerke", { value: 2.2 });
+    Renderer.pipeline.registriereUniform("uNahDistanz", { value: 12.0 });
+    Renderer.pipeline.registriereUniform("uFernDistanz", { value: 550.0 });
     Renderer.pipeline.registriereUniform("uZeit", { value: 0 });
     Renderer.pipeline.registriereUniform("uBewegungsFaktor", { value: 0 });
     Renderer.pipeline.registriereUniform("uTaaAktiv", { value: 1.0 });
@@ -340,8 +340,8 @@ export const App = {
     }
     Renderer.drosselFaktor = this.drosselFaktor;
 
-    Renderer.pipeline.updateUniform("nahDistanz", 8.0);
-    Renderer.pipeline.updateUniform("fernDistanz", 550.0);
+    Renderer.pipeline.updateUniform("uNahDistanz", 8.0);
+    Renderer.pipeline.updateUniform("uFernDistanz", 550.0);
     konfiguriereSternLOD({
       nahDistanz: 8.0,
       fernDistanz: 550.0,
