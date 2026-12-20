@@ -26,7 +26,11 @@ export class RenderPipeline {
 
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
-    if (u) u.value = val;
+    if (u) {
+      u.value = val;
+    } else {
+      console.warn(`[RenderPipeline] Uniform ${name} nicht gefunden.`);
+    }
   }
 
   syncAllUniforms(name, val) {
