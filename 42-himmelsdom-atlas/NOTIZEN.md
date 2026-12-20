@@ -5511,3 +5511,12 @@ Vorher verstanden: Der aktuelle Schritt implementiert die `RenderPipeline` Klass
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 590 (20.12.2026 06:48, von Fifos KI)
+Vorher verstanden: Ich implementiere das `ShaderRegistryPanel` im `App`-Objekt, damit die zur Laufzeit registrierten Uniforms visualisiert und über das neue UI-Panel als Debug-Informationen ausgegeben werden können. Dabei muss ich sicherstellen, dass das DOM-Element existiert, bevor ich die Inhalte schreibe, um Laufzeitfehler bei der `innerHTML`-Zuweisung zu vermeiden.
+
+Die `RenderPipeline` wurde um eine Methode zur Serialisierung der Uniforms erweitert und das `shaderRegistryPanel` im DOM wird nun bei Änderungen aktualisiert. M212 ist damit visuell im UI (durch das neue Panel) validiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
