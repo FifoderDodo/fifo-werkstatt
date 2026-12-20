@@ -887,3 +887,7 @@
 ## Version 220 – 20.12.2026
 - Meilenstein: Politur: Visuelle Entflechtung des Zentrums durch zartere Ring- und Horizonttransparenzen sowie optimierte Kameraperspektive.
 - Politur-Meilenstein in PLAN.md ergänzt; im Code die Deckkraft der Resonanz- und Horizontstrukturen im Zentrum abgemildert, die Startkameraposition für eine luftigere Tiefenstaffelung leicht angehoben und ungenutzte Fragmente in app.js aufgeräumt.
+
+## Version 221 – 20.12.2026
+- Meilenstein: M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
+- Batch-Geometry für die Sternbild-Verbindungslinien implementiert, sodass alle Konstellationslinien in einem kohärenten Draw-Call gebündelt und visuell geschärft werden, während individuelle Sternbild-Hervorhebungen erhalten bleiben.
