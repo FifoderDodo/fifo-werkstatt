@@ -11,9 +11,9 @@
 ## Meilensteine Version 216
 - [x] Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
 - [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
-- [ ] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
+- [x] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
 - [ ] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
 ## Nächstes Mal
-Die Halos wurden auf knackig-feine Punkte reduziert und der Linien-Kontrast deutlich gestärkt. Als Nächstes wird `atmosphaere.js` voll auf die zentrale Uniform-Verwaltung der `RenderPipeline` umgestellt.
+Die zentrale Uniform-Verwaltung steuert nun alle Atmosphäre- und Funkel-Shader harmonisch, der Horizontring ist aktiv und die Sternpunkte sind feiner und klarer skaliert. Als Nächstes wird mit M214 eine eigenständige UI-Overlay-Klasse geschaffen, um das überladene `App`-Objekt sauber zu entflechten.
