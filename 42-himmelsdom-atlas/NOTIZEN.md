@@ -5972,3 +5972,12 @@ Habe die Shader-Uniforms in `atmosphaere.js` angepasst und den `FUNKEL_FRAGMENT_
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 640 (20.12.2026 23:43)
+Vorher verstanden: Dieser Schritt führt eine zentrale `RenderPipeline` ein, um die Shader-Materialien zu bündeln, die Uniform-Verwaltung zu vereinheitlichen und die Modul-Abhängigkeiten zu entflechten. Dabei kann es zu Rendering-Fehlern kommen, falls Shader-Materialien nach dem Refactoring nicht mehr korrekt mit der Kamera-Matrix verknüpft sind.
+
+Implementierung der `RenderPipeline` Klasse in `app.js` zur Konsolidierung der Shader-Materialien und zur Behebung der zirkulären Abhängigkeiten. Umstellung der Sternen-Shader auf diese Pipeline-Registry für konsistente Performance. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
