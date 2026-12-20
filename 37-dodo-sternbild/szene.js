@@ -182,7 +182,8 @@ export function funkleSterne() {
         s.schein.material.rotation = Math.sin(zeit * 0.5 + index) * 0.08;
     });
     if (hintergrundGruppe) {
-        hintergrundGruppe.rotation.y = zeit * 0.006;
+        hintergrundGruppe.rotation.y = zeit * 0.003;
+        hintergrundGruppe.rotation.z = Math.sin(zeit * 0.1) * 0.02;
     }
 }
 
