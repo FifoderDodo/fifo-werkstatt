@@ -5918,3 +5918,12 @@ Vorher verstanden: Dieser Schritt implementiert ein Anti-Fuzzy-Shader-Material f
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 634 (20.12.2026 21:36)
+Vorher verstanden: Ich implementiere den Anti-Fuzzy-Filter für die Shader-Präzision direkt in `katalogDaten.js` und passe die RenderPipeline an, um Flackern durch präzisere Alpha-Berechnungen bei Zoom-Fahrten zu unterbinden. Dabei achte ich darauf, dass keine zirkulären Abhängigkeiten durch neue Imports entstehen, sondern die bestehende Struktur genutzt wird.
+
+Habe die Shader-Logik für die Sternbildlinien in `katalogDaten.js` verfeinert, indem ich die `uAntiFuzzy`-Berechnung im Fragment-Shader durch ein stufenloses `smoothstep` mit einem Distanz-Bias für höhere Zoom-Stufen optimiert habe.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
