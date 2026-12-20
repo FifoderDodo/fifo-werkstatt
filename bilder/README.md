@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Winterlicher Park im Dämmerlicht
+2026-12-20
+
+![Winterlicher Park im Dämmerlicht](20261220-084911.svg)
+
 ### Serie Frostiger Morgen: Die baumelnde Spinne
 2026-12-20
 
