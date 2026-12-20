@@ -210,3 +210,12 @@ Die Opazität der Sternenebenen wurde leicht reduziert, um das Funkeln natürlic
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (20.12.2026 01:30, von Fifos KI)
+Vorher verstanden: Dieser Schritt verbessert die Atmosphäre des Himmelsdoms durch Hinzufügen einer subtilen Horizont-Silhouette mit einem zarten Glühen, um den leeren unteren Bildrand zu füllen. Dabei kann die Performance durch zu viele neue Geometrien sinken oder das Glühen den Kontrast der Sterne stören.
+
+Ein zarter atmosphärischer Horizont wurde hinzugefügt, der den unteren Bildrand mit einem sanften, tiefblauen Leuchten schließt, um die Tiefe des Raums zu erhöhen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
