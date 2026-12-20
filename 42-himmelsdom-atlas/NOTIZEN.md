@@ -5693,3 +5693,12 @@ Politur-Meilenstein in PLAN.md ergänzt; im Code die Deckkraft der Resonanz- und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 610 (20.12.2026 13:49)
+Vorher verstanden: In diesem Schritt fassen wir die vielen separaten Linien-Draw-Calls aller Sternbilder zu einer einzigen Batch-Geometry (LineSegments) mit gemeinsamen Buffern (Positionen, Farben, Opazitäten/Status) zusammen, wodurch die Render-Last drastisch sinkt und die Linien visuell homogener, leuchtender und klarer gerendert werden. Bei unvorsichtigem Zusammenfassen könnte die gezielte Hervorhebung einzelner 
+
+Batch-Geometry für die Sternbild-Verbindungslinien implementiert, sodass alle Konstellationslinien in einem kohärenten Draw-Call gebündelt und visuell geschärft werden, während individuelle Sternbild-Hervorhebungen erhalten bleiben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
