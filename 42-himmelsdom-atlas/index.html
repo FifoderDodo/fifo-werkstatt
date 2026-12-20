@@ -10,15 +10,15 @@
     body { overflow: hidden; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%); height: 100%; width: 100vw; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; }
     .hud-glas { background: rgba(4, 10, 26, 0.45); border: 1px solid rgba(145, 205, 255, 0.16); border-radius: 10px; backdrop-filter: blur(18px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); color: #c4dcff; }
-    .hud-knopf { background: rgba(14, 28, 56, 0.5); color: #bcd5f5; border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 5px; cursor: pointer; padding: 3px 7px; font-size: 0.66rem; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hud-knopf { background: rgba(14, 28, 56, 0.5); color: #bcd5f5; border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 5px; cursor: pointer; padding: 4px 8px; font-size: 0.68rem; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.65); border-color: rgba(180, 230, 255, 0.4); color: #ffffff; text-shadow: 0 0 6px rgba(160, 215, 255, 0.6); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 205, 0.75), rgba(20, 60, 140, 0.85)); border-color: rgba(180, 225, 255, 0.75); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.35); }
-    #katalogContainer { position: fixed; top: 12px; left: 12px; width: 136px; max-height: 60vh; z-index: 900; padding: 8px 7px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.82; transition: opacity 0.25s ease, background-color 0.25s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.52); border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 9px; backdrop-filter: blur(14px); }
-    #katalogContainer:hover { opacity: 0.98; border-color: rgba(145, 210, 255, 0.32); background: rgba(4, 11, 28, 0.75); }
+    #katalogContainer { position: fixed; top: 12px; left: 12px; width: 154px; max-height: 62vh; z-index: 900; padding: 10px 9px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 6px; opacity: 0.84; transition: opacity 0.25s ease, background-color 0.25s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.58); border: 1px solid rgba(135, 195, 255, 0.18); border-radius: 10px; backdrop-filter: blur(16px); }
+    #katalogContainer:hover { opacity: 0.98; border-color: rgba(145, 210, 255, 0.35); background: rgba(4, 11, 28, 0.80); }
     #katalogContainer * { pointer-events: auto; }
-    .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; color: #fff; padding: 4px 8px; }
+    .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 5px; color: #fff; padding: 5px 10px; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
-    .filter-bar { display: flex; gap: 4px; margin-top: 7px; margin-bottom: 6px; flex-wrap: wrap; }
+    .filter-bar { display: flex; gap: 6px; margin-top: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .filter-chip { background: rgba(24, 48, 90, 0.7); border: 1px solid rgba(140, 185, 245, 0.3); color: #b4d2ff; border-radius: 5px; padding: 3px 8px; font-size: 0.72rem; cursor: pointer; transition: all 0.15s; font-weight: 500; }
     .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
     .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.7), rgba(50, 105, 200, 0.82)); color: #ffffff; border-color: rgba(190, 235, 255, 0.85); font-weight: 600; box-shadow: 0 0 10px rgba(110, 180, 255, 0.45); }
