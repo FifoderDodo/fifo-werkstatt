@@ -337,9 +337,9 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Anti-Fuzzy: Drastische Schärfung von Kern und Rand (M216)
-    float praezision = clamp(uAntiFuzzy, 0.8, 3.5);
-    float edge = 0.025 / (praezision * max(0.8, vPointSize)); 
+    // Anti-Fuzzy: Optimierte Schärfung des Kern-Rands (M216)
+    float praezision = clamp(uAntiFuzzy, 1.0, 2.5);
+    float edge = 0.04 / (praezision * max(1.0, vPointSize)); 
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
