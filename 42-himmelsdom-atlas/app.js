@@ -19,30 +19,15 @@ export class RenderPipeline {
     this.drosselFaktor = 1.0;
     this.uniformRegistry = new Map();
   }
-  
-  registriereUniform(name, uniform) {
-    this.uniformRegistry.set(name, uniform);
-  }
-
-  registriereShader(name, shader) {
-    this.uniformRegistry.set(name, shader);
-  }
-
+  registriereUniform(name, uniform) { this.uniformRegistry.set(name, uniform); }
+  registriereShader(name, shader) { this.uniformRegistry.set(name, shader); }
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
-    if (u) {
-      u.value = val;
-    } else {
-      console.warn(`[RenderPipeline] Uniform ${name} nicht gefunden.`);
-    }
+    if (u) u.value = val;
   }
-
   syncAllUniforms(name, val) {
-    if (this.uniformRegistry.has(name)) {
-      this.uniformRegistry.get(name).value = val;
-    }
+    if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
   }
-
   rendere() {
     if (this.renderer.getContext()?.isContextLost()) return;
     this.renderer.setClearColor(0x030714, 1);
@@ -58,22 +43,14 @@ export const Renderer = {
     this.kamera = setup.kamera;
     this.gl = setup.renderer;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
-
     this.kamera.position.set(0, 2, 24);
     this.kamera.lookAt(0, 0, 0);
     this.kamera.near = 0.1;
     this.kamera.far = 500;
     this.kamera.updateProjectionMatrix();
-
     this.steuerZiel = steuerung(this.kamera, this.gl);
-    this.gl.domElement.addEventListener("webglcontextlost", (ev) => {
-      ev.preventDefault();
-      console.warn("[Himmelsdom] Kontext verloren.");
-    });
-    this.gl.domElement.addEventListener("webglcontextrestored", () => {
-      this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
-    });
-
+    this.gl.domElement.addEventListener("webglcontextlost", (ev) => ev.preventDefault());
+    this.gl.domElement.addEventListener("webglcontextrestored", () => this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch")));
     this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
   },
 
