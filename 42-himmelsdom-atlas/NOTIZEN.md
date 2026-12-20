@@ -5811,3 +5811,12 @@ Die `RenderPipeline` wurde um eine Shader-Registrierung erweitert, die Uniform-U
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 623 (20.12.2026 17:44)
+Vorher verstanden: Ich ergänze den Shader-Code um eine präzisere Kantenbehandlung für Sternenpunkte und Verbindungslinien, um das "Fuzzy"-Glimmen bei hohen Auflösungen zu reduzieren. Dabei darf ich die Shader-Programme nicht durch inkompatible Uniform-Typen oder zu aggressive Clipping-Werte beschädigen.
+
+Implementierung der `uPrecision` und `uEdgeSharpness` Uniforms in der `RenderPipeline`, um die Alpha-Kanten der Sterne und Linien mathematisch zu glätten. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Partikel wirken an einigen Stellen nicht wie feine Lichtpunkte, sondern bilden unnatürliche Klumpen. Die UI-Elemente wirken teilweise überladen und blockieren die Sicht auf das Zentrum. Einige Grafikelemente überlappen sich bei der Projektion im 3D-Raum, was die Übersicht beeinträchti Behebe genau das.
+```
