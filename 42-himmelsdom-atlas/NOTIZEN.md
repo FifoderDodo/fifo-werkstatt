@@ -5963,3 +5963,12 @@ Ich habe die Shader-Uniforms `uAntiFuzzy` in `atmosphaere.js` integriert und die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 639 (20.12.2026 23:37)
+Vorher verstanden: Ich implementiere eine präzisere Anti-Fuzzy-Logik im Funkel-Shader, indem ich die Ränder der Sternpunkte mittels `smoothstep` und einer dynamischen Auflösungsskalierung härter zeichne, um das Verschwimmen bei dichter Sternen-Cluster-Konstellation zu eliminieren. Dabei besteht das Risiko, dass durch zu hartes Clipping Aliasing-Artefakte entstehen, die ich durch eine feinere TAA-Dämpfung abfange.
+
+Habe die Shader-Uniforms in `atmosphaere.js` angepasst und den `FUNKEL_FRAGMENT_SHADER` um eine präzisere `edge`-Berechnung erweitert, die `uAntiFuzzy` direkt zur Schärfung des Kern-Halo-Übergangs nutzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
