@@ -72,19 +72,20 @@ export const Renderer = {
 
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const dprFaktor = dpr > 1.5 ? 1.3 : 1.15;
+    const dprFaktor = dpr > 1.5 ? 1.25 : 1.1;
+    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.0 : 0.45);
     konfiguriereBloomUniforms({
-      bloomSchwelle: kontrastHoch ? 0.88 : 0.72,
-      leuchtStaerke: (kontrastHoch ? 2.6 : 2.2) * dprFaktor
+      bloomSchwelle: kontrastHoch ? 0.94 : 0.82,
+      leuchtStaerke: (kontrastHoch ? 2.8 : 2.0) * dprFaktor
     });
     konfiguriereSternLOD({
-      nahDistanz: kontrastHoch ? 7.0 : 12.0,
-      fernDistanz: 550.0,
-      minOpazitaet: kontrastHoch ? 1.0 : 0.92
+      nahDistanz: kontrastHoch ? 5.5 : 9.0,
+      fernDistanz: 500.0,
+      minOpazitaet: kontrastHoch ? 1.0 : 0.85
     });
     justiereClusterHalo({
-      weichheit: kontrastHoch ? 0.48 : 0.62,
-      kernKontrast: kontrastHoch ? 2.35 : 2.15
+      weichheit: kontrastHoch ? 0.35 : 0.52,
+      kernKontrast: kontrastHoch ? 2.85 : 2.35
     });
   },
 
@@ -284,13 +285,10 @@ export const App = {
     }
     Renderer.drosselFaktor = this.drosselFaktor;
 
-    Renderer.pipeline.updateUniform("uNahDistanz", 8.0);
-    Renderer.pipeline.updateUniform("uFernDistanz", 550.0);
-    konfiguriereSternLOD({
-      nahDistanz: 8.0,
-      fernDistanz: 550.0,
-      minOpazitaet: 0.85
-    });
+    const kontrastAktiv = Store.get("ansicht.kontrastHoch") || false;
+    Renderer.pipeline.updateUniform("uNahDistanz", kontrastAktiv ? 5.5 : 8.0);
+    Renderer.pipeline.updateUniform("uFernDistanz", 500.0);
+    Renderer.pipeline.updateUniform("uAntiFuzzy", 1.0);
 
     this._frameZaehler++;
     if (this._frameZaehler % 15 === 0) {
