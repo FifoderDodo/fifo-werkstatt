@@ -5981,3 +5981,12 @@ Implementierung der `RenderPipeline` Klasse in `app.js` zur Konsolidierung der S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 641 (21.12.2026 00:00, von Fifos KI)
+Vorher verstanden: Ich verbessere die visuelle Klarheit der Sternenpunkte und Verbindungslinien durch eine stärkere Gewichtung des Anti-Fuzzy-Filters im Shader-Material, um die Unschärfe zu reduzieren. Dabei besteht das Risiko, dass bei zu starker Reduktion der Punktgrößen einzelne Sterne bei niedrigen Frameraten flackern oder "verschwinden", daher synchronisiere ich das `uAntiFuzzy` Uniform-Limit vorsichtig mit der
+
+Implementierung einer strengeren Grenzwert-Logik für den Anti-Fuzzy-Filter in der `RenderPipeline` und Anpassung der Material-Initialisierung, damit die `uAntiFuzzy` Uniform direkt in den Vertex-Shader-Berechnungen greift. FRAGE: Wäre eine zusätzliche Depth-Test-Optimierung für die Linien besser, um das "Überlappen" bei hohen Kontrasten zu unterbinden?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
