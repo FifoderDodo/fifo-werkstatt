@@ -266,6 +266,80 @@ export function ladeCustomLinien(name) {
 }
 
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
+  // Batch-Geometrie für alle Sternbildlinien in einem einzigen Draw-Call
+  const allePunkte = [];
+  const alleFarben = [];
+  const alleOpazitaeten = [];
+  const gesamtLinienMeshGruppe = new THREE.Group();
+  gesamtLinienMeshGruppe.name = "SternbildLinienBatchGruppe";
+
+  let segmentOffset = 0;
+
+  sternbilder.forEach((sb, idx) => {
+    if (!sb.indices || !positionen) return;
+    const startIndex = segmentOffset;
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.45);
+    const basisOpazitaet = idx < 12 ? 0.42 : (idx % 3 === 0 ? 0.34 : 0.26);
+
+    let linienPunkteAnzahl = 0;
+    for (const [a, b] of sb.indices) {
+      const pA = positionen[a];
+      const pB = positionen[b];
+      if (pA && pB) {
+        allePunkte.push(pA.x, pA.y, pA.z);
+        allePunkte.push(pB.x, pB.y, pB.z);
+        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b);
+        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b);
+        alleOpazitaeten.push(basisOpazitaet, basisOpazitaet);
+        linienPunkteAnzahl += 2;
+      }
+    }
+
+    if (linienPunkteAnzahl > 0) {
+      const anzahlSegmente = linienPunkteAnzahl;
+      linienProSternbild.set(sb.name, {
+        start: startIndex,
+        count: anzahlSegmente,
+        basisOpazitaet,
+        basisFarbe: farbeBase.clone(),
+        material: {
+          opacity: basisOpazitaet,
+          color: farbeBase.clone()
+        },
+        userData: { sternbild: sb }
+      });
+      segmentOffset += anzahlSegmente;
+    }
+  });
+
+  const batchGeo = new THREE.BufferGeometry();
+  const posAttr = new THREE.Float32BufferAttribute(allePunkte, 3);
+  const colAttr = new THREE.Float32BufferAttribute(alleFarben, 3);
+  batchGeo.setAttribute("position", posAttr);
+  batchGeo.setAttribute("color", colAttr);
+
+  const batchMat = new THREE.LineBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const batchLineMesh = new THREE.LineSegments(batchGeo, batchMat);
+  batchLineMesh.name = "SternbildLinienBatch";
+  batchLineMesh.userData = {
+    linienProSternbild,
+    originalFarben: new Float32Array(alleFarben),
+    originalPositionen: new Float32Array(allePunkte)
+  };
+
+  gesamtLinienMeshGruppe.add(batchLineMesh);
+  gesamtLinienMeshGruppe.userData.batchMesh = batchLineMesh;
+  return gesamtLinienMeshGruppe;
+}
+
+export function erzeugeSternbildLinienLegacy(sternbilder, positionen, szene, linienProSternbild) {
   const gruppe = new THREE.Group();
   gruppe.name = "SternbildLinien";
 
