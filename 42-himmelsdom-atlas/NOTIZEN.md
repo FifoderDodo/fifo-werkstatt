@@ -5936,3 +5936,12 @@ Implementierung einer einheitlichen Anti-Fuzzy-Filter-Logik in `katalogDaten.js`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 636 (20.12.2026 22:34)
+Vorher verstanden: Der aktuelle Shader für die Sternbildlinien erzeugt durch eine unsaubere Alpha-Interpolation ein „fuzzy“ Aussehen bei Kamerabewegungen; M216 korrigiert dies durch eine präzisere, glattere Step-Funktion im Fragment-Shader. Risiken sind Artefakte durch harte Kanten oder ein komplett verschwindendes Liniennetz, falls die Uniform-Werte nicht harmonieren.
+
+Implementierung einer präziseren Alpha-Berechnung im `batchMat` innerhalb von `erzeugeSternbildLinien` und Anpassung der Shader-Logik, um die Stabilität bei Distanzänderungen zu erhöhen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
