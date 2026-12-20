@@ -103,19 +103,49 @@ const getPipe = () => (window.APP_PIPELINE ? window.APP_PIPELINE : null);
 
 const _lokaleUniforms = new Map();
 
-function holeUniform(name, standardWert) {
+export function holeUniform(name, standardWert) {
   const pipe = getPipe();
-  if (pipe?.uniformRegistry?.has(name)) {
-    return pipe.uniformRegistry.get(name);
+  if (pipe?.holeUniform) {
+    return pipe.holeUniform(name, standardWert);
   }
   if (!_lokaleUniforms.has(name)) {
     _lokaleUniforms.set(name, { value: standardWert });
   }
-  const u = _lokaleUniforms.get(name);
-  if (pipe?.uniformRegistry) {
-    pipe.uniformRegistry.set(name, u);
+  return _lokaleUniforms.get(name);
+}
+
+export function initialisiereAtmosphaereUniforms(pipeline) {
+  const pipe = pipeline || getPipe();
+  const defs = {
+    uZeit: 0,
+    uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
+    uKernExponent: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT,
+    uNahDistanz: SHADER_KONSTANTEN.FUNKEL.LOD_NAH,
+    uFernDistanz: SHADER_KONSTANTEN.FUNKEL.LOD_FERN,
+    uLodMinOpazitaet: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET,
+    uSpektralAktiv: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV,
+    uBewegungsFaktor: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR,
+    uTaaAktiv: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV,
+    uTaaStaerke: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE,
+    uExtinktionsKoef: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT,
+    uRayleighBlauVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST,
+    uRayleighGruenVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST,
+    uRayleighRotVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_ROT_VERLUST,
+    uHorizontHoehe: SHADER_KONSTANTEN.ATMOSPHAERE.HORIZONT_HOEHE,
+    uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
+    uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
+    uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
+    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
+    uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
+    uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST
+  };
+  for (const [key, val] of Object.entries(defs)) {
+    if (pipe?.holeUniform) {
+      pipe.holeUniform(key, val);
+    } else {
+      holeUniform(key, val);
+    }
   }
-  return u;
 }
 
 export const _funkelUniforms = {
@@ -241,27 +271,18 @@ const FUNKEL_FRAGMENT_SHADER = `
   vec3 wendeAtmosphaereAn(vec3 farbe, float altitudeDeg) {
     if (uAtmosphaereAktiv < 0.5) return farbe;
 
-    // Höhenwinkel in Bogenmaß
-    float alt = radians(max(-85.0, min(85.0, altitudeDeg)));
-    float sinAlt = max(0.001, sin(alt));  // vermeide Division durch 0 am Horizont
+    float altDeg = max(0.0, altitudeDeg);
+    float sinAlt = sin(radians(max(1.0, altDeg)));
+    float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.05 * altDeg));
 
-    // Luftmasse (Airmass) nach Pickering (2002) - gut für alle Höhenwinkel
-    // X = 1 / (sin(alt) + 244/(165+47*alt_deg)^1.1)  - vereinfacht:
-    float altDeg = degrees(alt);
-    float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.15 * altDeg));
+    float rawTrans = exp(-uExtinktionsKoef * airmass * 0.25);
+    float transmission = mix(uMinTransmission, uZenitTransmission, clamp(rawTrans, 0.0, 1.0));
 
-    // Extinktion: Transmission angepasst für weicheren Übergang
-    float transmission = exp(-uExtinktionsKoef * airmass * 0.4);
-    transmission = smoothstep(uMinTransmission, uZenitTransmission, transmission);
-
-    // Rayleigh-Streuung: wellenlängenabhängig ~ λ^-4
-    // Blau (kurzwellig) wird stärker gestreut = mehr verloren -> rötlicher
-    // Wir modellieren als unterschiedliche Transmission pro Kanal
     float blauTrans  = transmission * (1.0 - uRayleighBlauVerlust  * (1.0 - transmission));
     float gruenTrans = transmission * (1.0 - uRayleighGruenVerlust * (1.0 - transmission));
     float rotTrans   = transmission * (1.0 - uRayleighRotVerlust   * (1.0 - transmission));
 
-    vec3 transVec = vec3(rotTrans, gruenTrans, blauTrans);
+    vec3 transVec = clamp(vec3(rotTrans, gruenTrans, blauTrans), 0.05, 1.0);
     return farbe * transVec;
   }
 
@@ -345,7 +366,26 @@ export function aktiviereSternFunkeln(sternMesh) {
   sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
 
   const funkelMaterial = new THREE.ShaderMaterial({
-    uniforms: _funkelUniforms,
+    uniforms: {
+      uZeit: holeUniform("uZeit", 0),
+      uBloomSchwelle: holeUniform("uBloomSchwelle", 0.72),
+      uKernExponent: holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT),
+      uNahDistanz: holeUniform("uNahDistanz", 12.0),
+      uFernDistanz: holeUniform("uFernDistanz", 550.0),
+      uLodMinOpazitaet: holeUniform("uLodMinOpazitaet", 0.92),
+      uSpektralAktiv: holeUniform("uSpektralAktiv", 1.0),
+      uBewegungsFaktor: holeUniform("uBewegungsFaktor", 0.0),
+      uTaaAktiv: holeUniform("uTaaAktiv", 1.0),
+      uTaaStaerke: holeUniform("uTaaStaerke", 0.88),
+      uExtinktionsKoef: holeUniform("uExtinktionsKoef", 0.25),
+      uRayleighBlauVerlust: holeUniform("uRayleighBlauVerlust", 0.65),
+      uRayleighGruenVerlust: holeUniform("uRayleighGruenVerlust", 0.35),
+      uRayleighRotVerlust: holeUniform("uRayleighRotVerlust", 0.10),
+      uHorizontHoehe: holeUniform("uHorizontHoehe", 0),
+      uMinTransmission: holeUniform("uMinTransmission", 0.08),
+      uZenitTransmission: holeUniform("uZenitTransmission", 0.98),
+      uAtmosphaereAktiv: holeUniform("uAtmosphaereAktiv", 1.0)
+    },
     vertexShader: FUNKEL_VERTEX_SHADER,
     fragmentShader: FUNKEL_FRAGMENT_SHADER,
     transparent: true,
@@ -421,7 +461,12 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   geo.setAttribute("aStaerke", new THREE.Float32BufferAttribute(clusterStaerke, 1));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: _clusterUniforms,
+    uniforms: {
+      uLeuchtStaerke: holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE),
+      uHaloWeichheit: holeUniform("uHaloWeichheit", SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT),
+      uKernKontrast: holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST),
+      uZeit: holeUniform("uZeit", 0)
+    },
     vertexShader: CLUSTER_VERTEX_SHADER,
     fragmentShader: CLUSTER_FRAGMENT_SHADER,
     transparent: true,
