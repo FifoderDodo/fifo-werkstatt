@@ -286,29 +286,32 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-    // M217: Verschärfte Kontrast-Parameter für die Linien-Batching-Shader
-    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 }, uAntiFuzzy: { value: 0.12 } }, vertexShader: `
+    // M216: Zentrale Anti-Fuzzy-Logik für präzise Linienkanten
+    const batchMat = new THREE.ShaderMaterial({ 
+      uniforms: { 
+        uZeit: { value: 0 }, 
+        uOpazitaetGlobal: { value: 0.85 }, 
+        uAntiFuzzy: { value: 0.08 } 
+      }, 
+      vertexShader: `
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
           vColor = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-          float zDist = distance(mvPos.xyz, zentrumMV.xyz);
-          float fade = smoothstep(20.0, 120.0, zDist);
-          vDistFade = clamp(fade, 0.2, 1.0);
+          float zDist = length(mvPos.xyz);
+          vDistFade = smoothstep(150.0, 20.0, zDist);
           gl_Position = projectionMatrix * mvPos;
         }
       `,
       fragmentShader: `
-        uniform float uZeit, uOpazitaetGlobal, uAntiFuzzy;
+        uniform float uOpazitaetGlobal, uAntiFuzzy;
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
-          float alpha = uOpazitaetGlobal * vDistFade;
-          float sharp = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.05, alpha);
-          if (sharp < 0.01) discard; 
-          gl_FragColor = vec4(vColor, sharp * 0.9);
+          float alpha = uOpazitaetGlobal * (0.3 + vDistFade * 0.7);
+          float edge = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.02, alpha);
+          gl_FragColor = vec4(vColor, edge * 0.85);
         }
       `,
     transparent: true,
