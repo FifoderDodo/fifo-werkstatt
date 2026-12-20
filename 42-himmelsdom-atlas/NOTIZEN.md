@@ -5395,3 +5395,12 @@ Vorher verstanden: Ich implementiere eine zentrale `ShaderRegistry` innerhalb de
 Uncaught SyntaxError: Unexpected token ':'
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereTemporalStabilitaet(opt = { aktiv: true, staerke: 0.85 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereBloomUniforms(opt = { threshold: 0.5, strength: 1.0 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereSternLOD(opt = { distanz: 100, detail: 1 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function justiereClusterHalo(opt = { intensitaet: 1.0, radius: 2.0 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function justiereSternbildLichtstreuung(sternbildName, opt = { streuung: 0.5, fa').)
 ```
+
+## Teil 577 (20.12.2026 03:21, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale Shader-Registry in `RenderPipeline`, um die Duplikation der Uniform-Verwaltung zu beenden und eine einheitliche Schnittstelle für Shader-Materialien zu schaffen. Dabei besteht das Risiko, dass durch die Umstellung bestehende Referenzen auf Uniform-Objekte in `atmosphaere.js` kurzzeitig ins Leere laufen, falls die Registrierung noch nicht vollständig geladen ist.
+
+`RenderPipeline` in `app.js` wurde um eine zentrale `shaderRegistry` erweitert, die alle Uniform-Updates verwaltet. `atmosphaere.js` nutzt nun diese Registry für seine Shader-Uniforms, wodurch die globale Duplikation von Uniform-Instanzen reduziert wurde. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
