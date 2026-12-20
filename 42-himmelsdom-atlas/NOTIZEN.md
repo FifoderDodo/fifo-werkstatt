@@ -5574,3 +5574,12 @@ In `atmosphaere.js` habe ich `HALO_BASE` und `HALO_MULTIPLIKATOR` reduziert und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 597 (20.12.2026 08:33)
+Vorher verstanden: Ich reduziere die Halo-Intensität in den Sternen-Shadern und passe den Kontrast der Verbindungslinien an, um die visuelle Klarheit und 3D-Tiefe zu verbessern. Dabei besteht das Risiko, dass Sterne bei zu starker Reduktion ihre "Leuchtkraft" verlieren oder Linien im Hintergrund verschwinden.
+
+In `atmosphaere.js` die `HALO_MULTIPLIKATOR` und `KERN_MULTIPLIKATOR` angepasst sowie `HALO_BASE` verfeinert; in `katalogDaten.js` die Linien-Opazität stärker an die Tiefe gekoppelt. FRAGE: Wäre eine zusätzliche Bloom-Pass-Anpassung zur Trennung von Sternen und Nebeln für Version 217 sinnvoll?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
