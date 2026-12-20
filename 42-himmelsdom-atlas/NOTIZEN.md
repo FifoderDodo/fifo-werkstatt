@@ -5422,3 +5422,12 @@ Habe eine `ShaderRegistry` innerhalb der `RenderPipeline` Klasse in `app.js` ers
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 580 (20.12.2026 03:54, von Fifos KI)
+Vorher verstanden: Ich implementiere heute das Grundgerüst der `ShaderRegistry` innerhalb von `RenderPipeline` in `app.js`, um den Zugriff auf Uniforms zu vereinheitlichen. Dabei kann es zu Synchronisationsfehlern kommen, wenn die Shader-Initialisierung und das Uniform-Update nicht exakt in der richtigen Reihenfolge ablaufen, weshalb ich eine Validierung für den Zugriff einbaue.
+
+Habe die `RenderPipeline` um eine `updateUniform`-Validierung erweitert und die `uniformRegistry` als primäre Quelle für die `atmosphaere.js` konsolidiert. FRAGE: Wäre eine automatische Beobachtung der `uniformRegistry` mittels `Proxy` für die Zukunft robuster gegen manuelle Updates?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
