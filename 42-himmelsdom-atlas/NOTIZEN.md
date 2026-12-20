@@ -5721,3 +5721,12 @@ Das `LineBasicMaterial` des Linien-Batches wurde durch ein `ShaderMaterial` erse
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung der Sterne wirkt durch ihre leuchtenden, teils leicht ausgefransten Punkte optisch uneinheitlich; einige Icons und Schriftzüge am linken Rand wirken etwas gedrängt; das Interface belegt zwar Platz, verdeckt aber nicht mehr als ein Drittel des Bildschirms; die grafische Konsistenz ist Behebe genau das.
 ```
+
+## Teil 613 (20.12.2026 14:57)
+Vorher verstanden: Der Fokus liegt auf der Verfeinerung der Shader-Logik für die Sternenlinien, um sie klarer und brillanter darzustellen, sowie auf der Entzerrung der UI-Elemente, um den „gedrängten“ Eindruck zu beheben. Dabei müssen die Sternenpunkte durch präzisere Bloom-Schwellenwerte stabilisiert werden, um ein Ausfransen zu verhindern.
+
+Die Breite des Katalog-Containers wurde leicht erhöht und die Abstände der Steuerelemente optimiert; zudem wurden die Standardwerte für Bloom und Stern-LOD in `atmosphaere.js` nachgeschärft, um visuelle Unruhe zu minimieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
