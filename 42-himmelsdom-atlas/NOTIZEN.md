@@ -5748,3 +5748,12 @@ Shader-Exponenten für Sterne verschärft, Batch-Linien-System auf ShaderMateria
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 616 (20.12.2026 15:23)
+Vorher verstanden: In diesem Schritt werden die Shader für die Sternbildlinien geschärft, um den „Anti-Fuzzy-Filter“ zu implementieren, und ungenutzte Funktionen in der Datenverwaltung entfernt. Dabei muss die visuelle Klarheit erhöht werden, ohne dass die feinen Linien in der Distanz flimmern oder ganz verschwinden.
+
+Shader für Batch-Linien in `katalogDaten.js` durch eine kontrastreichere Tiefendämpfung präzisiert und ungenutzte Legacy-Funktionen entfernt; HUD in `index.html` für eine schlankere Optik leicht verkleinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
