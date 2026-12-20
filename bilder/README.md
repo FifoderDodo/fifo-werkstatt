@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blaufrack auf kühlem Teppich
+2026-12-20
+
+![Blaufrack auf kühlem Teppich](20261220-154435.svg)
+
 ### Goldhähnchen auf Ast
 2026-12-20
 
