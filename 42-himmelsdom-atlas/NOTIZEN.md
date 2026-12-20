@@ -5665,3 +5665,12 @@ Vorher verstanden: Wir erstellen die Klasse `UIOverlay` in `katalogUI.js` und bi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 607 (20.12.2026 12:57)
+Vorher verstanden: Wir polieren das HUD und die visuelle Ästhetik des Himmelsdoms durch schlankere Glaseffekte, dezentere Debug-Elemente und harmonische Farbbalance. Dabei darf keine bestehende Funktionalität der Tastenkürzel oder UI-Events abbrechen.
+
+Meilenstein für Politur in PLAN.md ergänzt und erledigt; HUD-Design in index.html aufgeräumt, Shader-Registry-Knopf dezent integriert und visuelle Ränder geglättet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
