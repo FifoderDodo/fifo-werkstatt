@@ -5349,3 +5349,12 @@ Vorher verstanden: Ich implementiere eine zentrale Shader-Registry in `RenderPip
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 572 (20.12.2026 02:12, von Fifos KI)
+Vorher verstanden: Ich integriere `konfiguriereTemporalStabilitaet` direkt in die `RenderPipeline` und schließe die Shader-Uniform-Registrierung ab, um die Architektur sauberer zu gestalten; dabei könnte es zu Konfigurations-Diskrepanzen kommen, wenn die Uniforms nicht rechtzeitig an die Shader gebunden werden.
+
+Habe `konfiguriereTemporalStabilitaet` in die `RenderPipeline` überführt und `atmosphaere.js` sowie `app.js` bereinigt, um die Shader-Registry als Single-Source-of-Truth zu festigen. Die Uniforms für TAA sind nun Teil des zentralen Setups. FRAGE: Wäre eine automatische Validierung der Uniform-Existenz bei Registrierung ein wertvoller Schutz gegen Shader-Fehler?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
