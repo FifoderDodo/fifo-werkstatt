@@ -74,7 +74,7 @@ export const Renderer = {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const dprFaktor = dpr > 1.5 ? 1.25 : 1.1;
     this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.0 : 0.45);
-    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 1.85 : 1.0); // M216: Höhere Präzision im Kontrast-Modus
+    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 2.45 : 1.0); // M216: Drastische Präzisionssteigerung
     konfiguriereBloomUniforms({
       bloomSchwelle: kontrastHoch ? 0.94 : 0.82,
       leuchtStaerke: (kontrastHoch ? 2.8 : 2.0) * dprFaktor
@@ -162,11 +162,16 @@ export const App = {
     const pipe = Renderer.pipeline;
     initialisiereAtmosphaereUniforms(pipe);
 
-    // M216: Der Schwarm (7 Extra-Sterne) als Herzensprojekt-Detail
+    // M216: Der Schwarm (7 Extra-Sterne) nutzt nun ebenfalls den Funkel-Shader
     const swarmGeo = new THREE.BufferGeometry();
     const swarmPos = new Float32Array([0,17,-40, 0.5,16.8,-41, -0.4,17.2,-39, 0.8,16.5,-40.5, -0.6,17.5,-41.2, 0.2,16.2,-39.8, -1.2,17.8,-40.1]);
     swarmGeo.setAttribute('position', new THREE.BufferAttribute(swarmPos, 3));
-    const swarmMesh = new THREE.Points(swarmGeo, new THREE.PointsMaterial({ color: 0x99ccff, size: 0.15, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending }));
+    const swarmCols = new Float32Array(7 * 3).fill(0.7); // Basis-Farbe
+    swarmGeo.setAttribute('color', new THREE.BufferAttribute(swarmCols, 3));
+    const swarmSpektral = new Float32Array(7).fill(1.0); // B-Klasse
+    swarmGeo.setAttribute('aSpektral', new THREE.BufferAttribute(swarmSpektral, 1));
+    const swarmMesh = new THREE.Points(swarmGeo);
+    aktiviereSternFunkeln(swarmMesh);
     this.himmelRotation?.add(swarmMesh);
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
