@@ -99,7 +99,7 @@ export const SHADER_KONSTANTEN = {
 };
 
 // Registry-Integration: Uniforms werden zentral über die Pipeline verwaltet
-const getPipe = () => window.APP_PIPELINE;
+const getPipe = () => (window.APP_PIPELINE ? window.APP_PIPELINE : null);
 
 export const _funkelUniforms = {
   get uZeit() { return getPipe()?.uniformRegistry.get("uZeit") ?? { value: 0 }; },
