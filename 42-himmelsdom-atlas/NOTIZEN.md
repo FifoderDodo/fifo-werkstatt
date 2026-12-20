@@ -5766,3 +5766,12 @@ Shader für Sternenpunkte und Verbindungslinien auf High-Contrast (Anti-Fuzzy) u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 618 (20.12.2026 16:11)
+Vorher verstanden: Dieser Schritt schärft die Darstellung der Sterne und Verbindungslinien durch feinere Shader-Parameter und ein aggressiveres Level-of-Detail (LOD), um die "diffusen Klumpen" im Zentrum aufzulösen. Schiefgehen kann, dass die Sterne bei zu hoher Kontrastschwelle an Tiefe verlieren oder bei minimalen Bewegungen visuell zu stark flimmern.
+
+Ich habe die Bloom-Schwellen und die LOD-Distanzen in `app.js` verschärft und in `atmosphaere.js` die Uniform-Logik für maximale Präzision (Anti-Fuzzy) angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
