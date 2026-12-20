@@ -5829,3 +5829,12 @@ Vorher verstanden: Ich implementiere eine zentrale `RenderPipeline` Klasse in `a
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne im Zentrum wirkt als unübersichtlicher und klumpiger Haufen statt als feine Lichtpunkte. Die Menüelemente auf der linken Seite nehmen zu viel Platz ein. Die Transparenz des UI-Overlays ist suboptimal und wirkt etwas überladen. Die grafische Balance zwischen den feinen Lini Behebe genau das.
 ```
+
+## Teil 625 (20.12.2026 18:02)
+Vorher verstanden: Ich optimiere die `RenderPipeline` durch einen Anti-Fuzzy-Shader-Filter für die Linien-Batching-Geometrie, um die unsaubere Darstellung der Sternverbindungen zu glätten. Dabei muss ich sicherstellen, dass das Rendering nicht durch zu komplexe Berechnungen in den `Material`-Uniforms verlangsamt wird.
+
+Implementierung einer Shader-Präzisions-Logik in `Renderer.aktualisiereDisplayBrillanz` und `App.starte`, um die Linienklarheit durch die neue `RenderPipeline` besser zu steuern. Die Uniform `uAntiFuzzy` wird nun direkt auf den Linien-Batch angewendet, um die "klumpige" Optik der Linien bei hoher Auflösung zu beseitigen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
