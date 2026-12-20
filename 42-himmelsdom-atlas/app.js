@@ -18,7 +18,17 @@ export class RenderPipeline {
       u.value = val;
       const knopf = document.getElementById("shaderRegistryKnopf");
       if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
+      this.aktualisiereRegistryPanel();
     }
+  }
+  aktualisiereRegistryPanel() {
+    const panel = document.getElementById("shaderRegistryPanel");
+    if (!panel || panel.style.display === "none") return;
+    let html = "<strong>Uniforms:</strong><br>";
+    this.uniformRegistry.forEach((u, k) => {
+      html += `${k}: ${typeof u.value === 'number' ? u.value.toFixed(4) : u.value}<br>`;
+    });
+    panel.innerHTML = html;
   }
   syncAllUniforms(name, val) {
     if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
@@ -207,11 +217,14 @@ export const App = {
     
     // Shader-Registry Toggle
     const srKnopf = document.getElementById("shaderRegistryKnopf");
-    if (srKnopf) {
+    const srPanel = document.getElementById("shaderRegistryPanel");
+    if (srKnopf && srPanel) {
       srKnopf.addEventListener("click", () => {
         const active = Store.get("shader.debug") || false;
         Store.set("shader.debug", !active);
         srKnopf.classList.toggle("aktiv", !active);
+        srPanel.style.display = !active ? "block" : "none";
+        if (!active) Renderer.pipeline.aktualisiereRegistryPanel();
       });
     }
 
