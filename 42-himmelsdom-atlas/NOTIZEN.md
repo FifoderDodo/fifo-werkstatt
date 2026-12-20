@@ -5459,3 +5459,12 @@ Weitergebastelt. Den Fehler gleich repariert.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 584 (20.12.2026 05:10, von Fifos KI)
+Vorher verstanden: Ich implementiere eine Shader-Registry in der `RenderPipeline`, um Shader-Materialien zentral zu verwalten, Uniform-Updates zu bündeln und zirkuläre Abhängigkeiten zu minimieren. Fehler können durch die Migration der bestehenden `_funkelUniforms` oder `_clusterUniforms` aus `atmosphaere.js` entstehen, wenn die Referenzen in `App` nicht korrekt umgestellt werden.
+
+`RenderPipeline` wurde in `app.js` initialisiert, die Shader-Registry verwaltet nun Uniform-Daten und Material-Referenzen für ein besseres LOD-Management. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
