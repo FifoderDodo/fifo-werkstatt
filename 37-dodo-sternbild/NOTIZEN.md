@@ -170,3 +170,12 @@ Das Milchstraßenband wurde animiert, um eine dynamische Tiefe zu erzeugen, und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 20 (20.12.2026 14:48)
+Vorher verstanden: Die Schichtung der Hintergrundsterne wird durch eine vierte Ebene und verfeinerte Größenabstufungen optimiert, um beim Bewegen der Kamera eine realistischere Tiefenwahrnehmung (Parallaxe) zu erzeugen. Die Animation wird zudem robuster gegenüber Strukturänderungen gestaltet.
+
+Die Hintergrundsterne wurden in vier differenzierte Schichten unterteilt, um mehr räumliche Tiefe zu erzeugen; das Projekt ist nun fertiggestellt und der Code bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
