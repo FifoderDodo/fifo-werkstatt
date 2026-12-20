@@ -78,10 +78,12 @@ export function erzeugeSterne(anzahl) {
       depthWrite: false,
     });
 
-    return new THREE.Points(geometrie, material);
+    const points = new THREE.Points(geometrie, material);
+    points.frustumCulled = false;
+    return points;
   };
 
-    gruppe.add(erstelleEbene(feineAnzahl, 1.3, 0.55));
+  gruppe.add(erstelleEbene(feineAnzahl, 1.3, 0.55));
   gruppe.add(erstelleEbene(mittelAnzahl, 2.0, 0.65));
   gruppe.add(erstelleEbene(helleAnzahl, 2.8, 0.75));
 
@@ -125,9 +127,16 @@ export function erzeugeSterne(anzahl) {
   gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
     size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
-  gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
+  const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
+    size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  const milch2 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
     size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
-  })));
+  }));
+  milch1.frustumCulled = false;
+  milch2.frustumCulled = false;
+  gruppe.add(milch1);
+  gruppe.add(milch2);
 
   return gruppe;
 }
