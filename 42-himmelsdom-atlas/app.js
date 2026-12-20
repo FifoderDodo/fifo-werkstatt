@@ -14,8 +14,11 @@ export class RenderPipeline {
   registriereUniform(name, uniform) { this.uniformRegistry.set(name, uniform); }
   updateUniform(name, val) {
     const u = this.uniformRegistry.get(name);
-    if (u) u.value = val;
-    document.getElementById("shaderRegistryKnopf").textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
+    if (u) {
+      u.value = val;
+      const knopf = document.getElementById("shaderRegistryKnopf");
+      if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
+    }
   }
   syncAllUniforms(name, val) {
     if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
