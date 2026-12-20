@@ -99,19 +99,18 @@ export const SHADER_KONSTANTEN = {
 };
 
 // Registry-Integration: Uniforms werden zentral über die Pipeline verwaltet
-const getPipe = () => (window.APP_PIPELINE ? window.APP_PIPELINE : null);
-
-const _lokaleUniforms = new Map();
+const getPipe = () => window.APP_PIPELINE || { 
+  holeUniform: () => ({ value: 0 }),
+  updateUniform: () => {},
+  registriereShader: () => {}
+};
 
 export function holeUniform(name, standardWert) {
   const pipe = getPipe();
-  if (pipe?.holeUniform) {
+  if (typeof pipe.holeUniform === 'function') {
     return pipe.holeUniform(name, standardWert);
   }
-  if (!_lokaleUniforms.has(name)) {
-    _lokaleUniforms.set(name, { value: standardWert });
-  }
-  return _lokaleUniforms.get(name);
+  return { value: standardWert };
 }
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
