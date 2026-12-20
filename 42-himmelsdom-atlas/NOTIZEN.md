@@ -5468,3 +5468,12 @@ Vorher verstanden: Ich implementiere eine Shader-Registry in der `RenderPipeline
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 585 (20.12.2026 05:16, von Fifos KI)
+Vorher verstanden: Ich implementiere das Interface der Shader-Registry in der RenderPipeline und verbinde es mit dem UI-Knopf, damit Shader-Einstellungen zentral steuerbar werden. Dabei kann es zu Synchronisationsproblemen kommen, wenn die Uniform-Updates nicht korrekt an die Materialien propagiert werden.
+
+Die `RenderPipeline` wurde um `updateRegistry` erweitert, um Shader-Konfigurationen zentral zu verwalten, und der Knopf im `index.html` wurde mit der Logik in `app.js` verbunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
