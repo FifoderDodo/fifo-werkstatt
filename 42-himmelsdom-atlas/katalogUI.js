@@ -348,6 +348,135 @@ export function erzeugeVektorSternkarteSVG(sternbild, sternPositionen = gibStern
 </svg>`;
 }
 
+export class UIOverlay {
+  constructor(pipeline) {
+    this.pipeline = pipeline;
+    this.hinweisTimer = null;
+    this.hinweisBox = document.getElementById("hinweisBox");
+    this.perfEl = document.getElementById("perfMonitor");
+    this.datumEl = document.getElementById("datumAnzeige");
+    this.srKnopf = document.getElementById("shaderRegistryKnopf");
+    this.srPanel = document.getElementById("shaderRegistryPanel");
+    this.kontrastKnopf = document.getElementById("kontrastKnopf");
+    this.a11yEl = document.getElementById("a11yText");
+    this.katStatus = document.getElementById("katalogStatus");
+    this.initialisiere();
+  }
+
+  hideHinweis() {
+    if (this.hinweisBox) this.hinweisBox.style.opacity = "0";
+  }
+
+  resetHinweis() {
+    if (this.hinweisTimer) clearTimeout(this.hinweisTimer);
+    this.hinweisTimer = setTimeout(() => {
+      if (this.hinweisBox && !Store.get("ruhe.aktiv")) {
+        this.hinweisBox.style.opacity = "0.75";
+      }
+    }, 4000);
+  }
+
+  initialisiere() {
+    if (this.kontrastKnopf) {
+      this.kontrastKnopf.addEventListener("click", () => {
+        const akt = !Store.get("ansicht.kontrastHoch");
+        Store.set("ansicht.kontrastHoch", akt);
+        Store.emit("ansicht:kontrast", { aktiv: akt });
+        this.kontrastKnopf.classList.toggle("aktiv", akt);
+        if (this.a11yEl) this.a11yEl.textContent = akt ? "Hoher Kontrast aktiv" : "ARIA & Screenreader bereit";
+      });
+    }
+
+    if (this.srKnopf && this.srPanel) {
+      this.srKnopf.addEventListener("click", () => {
+        const istSichtbar = this.srPanel.style.display === "block";
+        this.srPanel.style.display = istSichtbar ? "none" : "block";
+        this.srKnopf.classList.toggle("aktiv", !istSichtbar);
+        if (!istSichtbar && this.pipeline) this.pipeline.aktualisiereRegistryPanel();
+      });
+    }
+
+    ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const speeds = [0, 1, 10, 100];
+          Store.set("zeit.speed", speeds[i]);
+          document.querySelectorAll("#zeitSteuerung .hud-knopf").forEach(b => b.classList.remove("aktiv"));
+          btn.classList.add("aktiv");
+        });
+      }
+    });
+
+    Store.subscribe("fokus:wechsel", (p) => {
+      if (p?.sternbild) {
+        const msg = `Sternbild: ${p.sternbild.name}`;
+        if (this.a11yEl) this.a11yEl.textContent = msg;
+        if (this.katStatus) this.katStatus.textContent = msg;
+      }
+    });
+
+    Store.subscribe("ruhe:an", () => {
+      document.querySelectorAll(".hud-glas, #hinweisBox, #katalogContainer").forEach(el => {
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+      });
+    });
+
+    Store.subscribe("ruhe:aus", () => {
+      document.querySelectorAll(".hud-glas, #hinweisBox, #katalogContainer").forEach(el => {
+        el.style.opacity = "1";
+        el.style.pointerEvents = "auto";
+      });
+      this.resetHinweis();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target?.tagName === "INPUT" || e.target?.tagName === "TEXTAREA") return;
+      const k = e.key.toLowerCase();
+      const actions = {
+        "h": () => {
+          const a = !Store.get("ruhe.aktiv");
+          Store.set("ruhe.aktiv", a);
+          Store.emit(a ? "ruhe:an" : "ruhe:aus");
+        },
+        "r": () => Store.emit("kamera:reset"),
+        "0": () => Store.emit("kamera:reset"),
+        "+": () => Store.set("zeit.speed", (Store.get("zeit.speed") ?? 1) * 2),
+        "-": () => Store.set("zeit.speed", Math.max(0, (Store.get("zeit.speed") ?? 1) * 0.5)),
+        "escape": () => {
+          if (Store.get("ruhe.aktiv")) {
+            Store.set("ruhe.aktiv", false);
+            Store.emit("ruhe:aus");
+          }
+        }
+      };
+      if (actions[k]) {
+        actions[k]();
+        this.resetHinweis();
+      }
+    });
+  }
+
+  aktualisierePerf(frameZeitMs, fps, lodFaktor) {
+    if (!this.perfEl) return;
+    const lodProzent = Math.round(lodFaktor * 100);
+    this.perfEl.textContent = `${frameZeitMs.toFixed(1)} ms | ${fps} FPS (${lodProzent}%)`;
+    this.perfEl.style.color = fps < 45 ? "#ffaa88" : fps < 55 ? "#ffd066" : "#7fa8ff";
+  }
+
+  aktualisiereDatum(basisDatum, simulierteSekunden) {
+    if (!this.datumEl) return;
+    const aktZeit = new Date(basisDatum + simulierteSekunden * 1000);
+    const y = aktZeit.getFullYear();
+    const m = String(aktZeit.getMonth() + 1).padStart(2, "0");
+    const d = String(aktZeit.getDate()).padStart(2, "0");
+    const hh = String(aktZeit.getHours()).padStart(2, "0");
+    const mm = String(aktZeit.getMinutes()).padStart(2, "0");
+    this.datumEl.textContent = `${y}-${m}-${d} ${hh}:${mm}`;
+  }
+}
+
 export function initialisiereAtlasExport(sternbilder) {
   const svgKnopf = document.getElementById("atlasSvgKnopf");
   const batchKnopf = document.getElementById("atlasBatchKnopf");
