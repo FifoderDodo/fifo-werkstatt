@@ -149,6 +149,12 @@ export const App = {
     Renderer.szene.add(this.himmelRotation);
     window.APP_PIPELINE = Renderer.pipeline;
 
+    // M216: Shader-Registry für Batch-Linien aktualisieren
+    const linienBatch = Renderer.szene.getObjectByName("SternbildLinienBatch");
+    if (linienBatch && linienBatch.material.type === "ShaderMaterial") {
+      Renderer.pipeline.registriereShader("SternbildBatchShader", linienBatch.material, { typ: "Lines", modul: "katalog" });
+    }
+
     const pipe = Renderer.pipeline;
     initialisiereAtmosphaereUniforms(pipe);
 
