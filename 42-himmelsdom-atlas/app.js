@@ -183,6 +183,7 @@ export const App = {
     const sternbildLinien = erzeugeSternbildLinien(STERNBILDER, sternPositionen, Renderer.szene, linienProSternbild);
     verfeinereClusterLeuchten(sternbildLinien, sternMesh, STERNBILDER, sternPositionen);
     this.himmelRotation.add(sternbildLinien);
+    this.sternbildLinienBatch = sternbildLinien;
 
     initialisiereHimmelsKompass();
     this.himmelRotation.add(erzeugeHimmelsRinge(Renderer.szene));
