@@ -101,33 +101,50 @@ export const SHADER_KONSTANTEN = {
 // Registry-Integration: Uniforms werden zentral über die Pipeline verwaltet
 const getPipe = () => (window.APP_PIPELINE ? window.APP_PIPELINE : null);
 
+const _lokaleUniforms = new Map();
+
+function holeUniform(name, standardWert) {
+  const pipe = getPipe();
+  if (pipe?.uniformRegistry?.has(name)) {
+    return pipe.uniformRegistry.get(name);
+  }
+  if (!_lokaleUniforms.has(name)) {
+    _lokaleUniforms.set(name, { value: standardWert });
+  }
+  const u = _lokaleUniforms.get(name);
+  if (pipe?.uniformRegistry) {
+    pipe.uniformRegistry.set(name, u);
+  }
+  return u;
+}
+
 export const _funkelUniforms = {
-  get uZeit() { return getPipe()?.uniformRegistry.get("uZeit") ?? { value: 0 }; },
-  get uBloomSchwelle() { return getPipe()?.uniformRegistry.get("uBloomSchwelle") ?? { value: 0.72 }; },
-  get uKernExponent() { return { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT }; },
-  get uLodNah() { return getPipe()?.uniformRegistry.get("uNahDistanz") ?? { value: 12.0 }; },
-  get uLodFern() { return getPipe()?.uniformRegistry.get("uFernDistanz") ?? { value: 550.0 }; },
-  get uLodMinOpazitaet() { return { value: 0.92 }; },
-  get uSpektralAktiv() { return { value: 1.0 }; },
-  get uBewegungsFaktor() { return { value: getPipe()?.uniformRegistry.get("uBewegungsFaktor")?.value ?? 0 }; },
-  get uTaaAktiv() { return { value: getPipe()?.uniformRegistry.get("uTaaAktiv")?.value ?? 1.0 }; },
-  get uTaaStaerke() { return { value: getPipe()?.uniformRegistry.get("uTaaStaerke")?.value ?? 0.88 }; },
-  get uExtinktionsKoef() { return { value: getPipe()?.uniformRegistry.get("uExtinktionsKoef")?.value ?? 0.25 }; },
-  get uRayleighBlauVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighBlauVerlust")?.value ?? 0.65 }; },
-  get uRayleighGruenVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighGruenVerlust")?.value ?? 0.35 }; },
-  get uRayleighRotVerlust() { return { value: getPipe()?.uniformRegistry.get("uRayleighRotVerlust")?.value ?? 0.10 }; },
-  get uHorizontHoehe() { return { value: getPipe()?.uniformRegistry.get("uHorizontHoehe")?.value ?? 0 }; },
-  get uMinTransmission() { return { value: getPipe()?.uniformRegistry.get("uMinTransmission")?.value ?? 0.08 }; },
-  get uZenitTransmission() { return { value: getPipe()?.uniformRegistry.get("uZenitTransmission")?.value ?? 0.98 }; },
-  get uAtmosphaereAktiv() { return { value: getPipe()?.uniformRegistry.get("uAtmosphaereAktiv")?.value ?? 1.0 }; }
+  get uZeit() { return holeUniform("uZeit", 0); },
+  get uBloomSchwelle() { return holeUniform("uBloomSchwelle", 0.72); },
+  get uKernExponent() { return holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT); },
+  get uLodNah() { return holeUniform("uNahDistanz", 12.0); },
+  get uLodFern() { return holeUniform("uFernDistanz", 550.0); },
+  get uLodMinOpazitaet() { return holeUniform("uLodMinOpazitaet", 0.92); },
+  get uSpektralAktiv() { return holeUniform("uSpektralAktiv", 1.0); },
+  get uBewegungsFaktor() { return holeUniform("uBewegungsFaktor", 0.0); },
+  get uTaaAktiv() { return holeUniform("uTaaAktiv", 1.0); },
+  get uTaaStaerke() { return holeUniform("uTaaStaerke", 0.88); },
+  get uExtinktionsKoef() { return holeUniform("uExtinktionsKoef", 0.25); },
+  get uRayleighBlauVerlust() { return holeUniform("uRayleighBlauVerlust", 0.65); },
+  get uRayleighGruenVerlust() { return holeUniform("uRayleighGruenVerlust", 0.35); },
+  get uRayleighRotVerlust() { return holeUniform("uRayleighRotVerlust", 0.10); },
+  get uHorizontHoehe() { return holeUniform("uHorizontHoehe", 0); },
+  get uMinTransmission() { return holeUniform("uMinTransmission", 0.08); },
+  get uZenitTransmission() { return holeUniform("uZenitTransmission", 0.98); },
+  get uAtmosphaereAktiv() { return holeUniform("uAtmosphaereAktiv", 1.0); }
 };
 
 let _clusterLeuchten = null;
-const _clusterUniforms = {
-  get uLeuchtStaerke() { return { value: _basisLeuchtStaerke }; },
-  get uHaloWeichheit() { return { value: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT }; },
-  get uKernKontrast() { return { value: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST }; },
-  get uZeit() { return { value: 0 }; }
+export const _clusterUniforms = {
+  get uLeuchtStaerke() { return holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE); },
+  get uHaloWeichheit() { return holeUniform("uHaloWeichheit", SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT); },
+  get uKernKontrast() { return holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST); },
+  get uZeit() { return holeUniform("uZeit", 0); }
 };
 let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
@@ -424,34 +441,34 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 export function konfiguriereBloomUniforms(opt = {}) {
   _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
   _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
-  window.APP_PIPELINE?.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
-  window.APP_PIPELINE?.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
+  getPipe() ? getPipe().updateUniform("uBloomSchwelle", _basisBloomSchwelle) : holeUniform("uBloomSchwelle", 0.72).value = _basisBloomSchwelle;
+  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", _basisLeuchtStaerke) : holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE).value = _basisLeuchtStaerke;
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  window.APP_PIPELINE?.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
-  window.APP_PIPELINE?.updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0);
-  _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet ?? 0.65;
+  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0) : holeUniform("uNahDistanz", 12.0).value = opt.nahDistanz ?? 14.0;
+  getPipe() ? getPipe().updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0) : holeUniform("uFernDistanz", 550.0).value = opt.fernDistanz ?? 250.0;
+  holeUniform("uLodMinOpazitaet", 0.92).value = opt.minOpazitaet ?? 0.65;
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
-  if (_funkelUniforms.uSpektralAktiv) _funkelUniforms.uSpektralAktiv.value = aktiv ? 1.0 : 0.0;
+  const val = aktiv ? 1.0 : 0.0;
+  getPipe() ? getPipe().updateUniform("uSpektralAktiv", val) : holeUniform("uSpektralAktiv", 1.0).value = val;
 }
 
-// M195: Atmosphäre-Parameter zur Laufzeit anpassen
-// konfiguriereAtmosphaere entfernt (ungenutzt)
-
 export function justiereClusterHalo(opt = {}) {
-  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = opt.weichheit ?? SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT;
-  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = opt.kernKontrast ?? SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST;
+  const w = opt.weichheit ?? SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT;
+  const k = opt.kernKontrast ?? SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST;
+  getPipe() ? getPipe().updateUniform("uHaloWeichheit", w) : holeUniform("uHaloWeichheit", w).value = w;
+  getPipe() ? getPipe().updateUniform("uKernKontrast", k) : holeUniform("uKernKontrast", k).value = k;
 }
 
 export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
   const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 0.85 } = opt;
   if (sternbildName !== "Der Himmlische Nusssammler") return;
-  if (_clusterUniforms.uHaloWeichheit) _clusterUniforms.uHaloWeichheit.value = weichheit;
-  if (_clusterUniforms.uKernKontrast) _clusterUniforms.uKernKontrast.value = kernKontrast;
-  if (_clusterUniforms.uLeuchtStaerke) _clusterUniforms.uLeuchtStaerke.value *= bloomFaktor;
+  justiereClusterHalo({ weichheit, kernKontrast });
+  const alt = holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE).value;
+  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", alt * bloomFaktor) : holeUniform("uLeuchtStaerke", alt * bloomFaktor).value = alt * bloomFaktor;
 }
 
 export function konfiguriereTemporalStabilitaet(opt = {}) {
@@ -467,8 +484,7 @@ let _lastPerfLog = 0;
 
 export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   const zeit = performance.now() * 0.001;
-  _funkelUniforms.uZeit.value = zeit;
-  _clusterUniforms.uZeit.value = zeit;
+  getPipe() ? getPipe().updateUniform("uZeit", zeit) : holeUniform("uZeit", 0).value = zeit;
 
   if (kamera?.position && kamera?.quaternion) {
     if (!_vorigeKameraPos) {
@@ -488,7 +504,7 @@ export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   } else {
     _geglaetteteBewegung *= 0.9;
   }
-  _funkelUniforms.uBewegungsFaktor.value = _geglaetteteBewegung;
+  getPipe() ? getPipe().updateUniform("uBewegungsFaktor", _geglaetteteBewegung) : holeUniform("uBewegungsFaktor", 0).value = _geglaetteteBewegung;
 
   // Framezeit-Messung für Performance-Budget (< 16 ms)
   const jetzt = performance.now();
