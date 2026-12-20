@@ -10,10 +10,20 @@ export class RenderPipeline {
     this.renderer = renderer;
     this.drosselFaktor = 1.0;
     this.uniformRegistry = new Map();
+    this.shaderRegistry = new Map();
   }
   registriereUniform(name, uniform) {
     this.uniformRegistry.set(name, uniform);
     return uniform;
+  }
+  registriereShader(id, material, meta = {}) {
+    this.shaderRegistry.set(id, { material, meta });
+    // Automatische Synchronisation bestehender Uniforms
+    this.uniformRegistry.forEach((u, name) => {
+      if (material.uniforms && material.uniforms[name]) {
+        material.uniforms[name].value = u.value;
+      }
+    });
   }
   holeUniform(name, standardWert = 0) {
     if (!this.uniformRegistry.has(name)) {
@@ -22,13 +32,23 @@ export class RenderPipeline {
     return this.uniformRegistry.get(name);
   }
   updateUniform(name, val) {
-    const u = this.uniformRegistry.get(name);
-    if (u) {
-      u.value = val;
-      const knopf = document.getElementById("shaderRegistryKnopf");
-      if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
-      this.aktualisiereRegistryPanel();
+    let u = this.uniformRegistry.get(name);
+    if (!u) {
+      u = { value: val };
+      this.uniformRegistry.set(name, u);
     }
+    u.value = val;
+
+    // Propagiere an alle registrierten Shader
+    this.shaderRegistry.forEach(entry => {
+      if (entry.material.uniforms && entry.material.uniforms[name]) {
+        entry.material.uniforms[name].value = val;
+      }
+    });
+
+    const knopf = document.getElementById("shaderRegistryKnopf");
+    if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
+    this.aktualisiereRegistryPanel();
   }
   aktualisiereRegistryPanel() {
     const panel = document.getElementById("shaderRegistryPanel");
@@ -74,9 +94,9 @@ export const Renderer = {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const dprFaktor = dpr > 1.5 ? 1.25 : 1.1;
     this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.0 : 0.45);
-    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 2.45 : 1.0); // M216: Drastische Präzisionssteigerung
+    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 3.5 : 1.2); // M216: Maximale Präzision
     konfiguriereBloomUniforms({
-      bloomSchwelle: kontrastHoch ? 0.94 : 0.82,
+      bloomSchwelle: kontrastHoch ? 0.96 : 0.85,
       leuchtStaerke: (kontrastHoch ? 2.8 : 2.0) * dprFaktor
     });
     konfiguriereSternLOD({
