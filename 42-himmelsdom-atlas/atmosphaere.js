@@ -419,19 +419,13 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 export function konfiguriereBloomUniforms(opt = {}) {
   _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
   _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
-  const pipe = window.APP_PIPELINE;
-  if (pipe) {
-    pipe.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
-    pipe.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
-  }
+  window.APP_PIPELINE?.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
+  window.APP_PIPELINE?.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  const pipe = window.APP_PIPELINE;
-  if (pipe) {
-    pipe.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
-    pipe.updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0);
-  }
+  window.APP_PIPELINE?.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
+  window.APP_PIPELINE?.updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0);
   _funkelUniforms.uLodMinOpazitaet.value = opt.minOpazitaet ?? 0.65;
 }
 
