@@ -13,8 +13,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
     BASIS_GROESSE: 340.0,
-    MIN_PUNKTGROESSE: 1.8, // M216: Leicht erhöht für 4K-Klarheit
-    MAX_PUNKTGROESSE: 3.8, 
+    MIN_PUNKTGROESSE: 2.2, // M226: Erhöht für bessere Sichtbarkeit
+    MAX_PUNKTGROESSE: 4.5, 
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -56,7 +56,7 @@ export const SHADER_KONSTANTEN = {
     HALO_WEICHHEIT: 0.55,
     KERN_KONTRAST: 1.85,
     BASIS_BLOOM_SCHWELLE: 0.65,
-    BASIS_LEUCHT_STAERKE: 0.72,
+    BASIS_LEUCHT_STAERKE: 0.88,
     ZEIT_FAKTOR: 0.45,
     POS_FAKTOR: 0.12,
     ATEM_FAKTOR: 0.1,
@@ -69,8 +69,8 @@ export const SHADER_KONSTANTEN = {
     DOM_TIEFE_MIN: 0.32,
     PUNKTGROESSE_BASE: 480.0,
     PUNKTGROESSE_MIN_Z: 10.0,
-    PUNKTGROESSE_MIN: 2.0,
-    PUNKTGROESSE_MAX: 12.0,
+    PUNKTGROESSE_MIN: 1.5,
+    PUNKTGROESSE_MAX: 6.5,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
     GAUSS_FAKTOR: 7.2,
     GAUSS_ABFALL: 1.0,
@@ -539,16 +539,16 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.65;
-  _basisLeuchtStaerke = opt.leuchtStaerke ?? 0.85;
-  getPipe() ? getPipe().updateUniform("uBloomSchwelle", _basisBloomSchwelle) : holeUniform("uBloomSchwelle", 0.72).value = _basisBloomSchwelle;
-  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", _basisLeuchtStaerke) : holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE).value = _basisLeuchtStaerke;
+  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.75;
+  _basisLeuchtStaerke = opt.leuchtStaerke ?? 0.75;
+  getPipe() ? getPipe().updateUniform("uBloomSchwelle", _basisBloomSchwelle) : holeUniform("uBloomSchwelle", 0.75).value = _basisBloomSchwelle;
+  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", _basisLeuchtStaerke) : holeUniform("uLeuchtStaerke", 0.75).value = _basisLeuchtStaerke;
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 22.0) : holeUniform("uNahDistanz", 12.0).value = opt.nahDistanz ?? 22.0;
-  getPipe() ? getPipe().updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0) : holeUniform("uFernDistanz", 550.0).value = opt.fernDistanz ?? 250.0;
-  holeUniform("uLodMinOpazitaet", 0.92).value = opt.minOpazitaet ?? 0.65;
+  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0) : holeUniform("uNahDistanz", 14.0).value = opt.nahDistanz ?? 14.0;
+  getPipe() ? getPipe().updateUniform("uFernDistanz", opt.fernDistanz ?? 320.0) : holeUniform("uFernDistanz", 320.0).value = opt.fernDistanz ?? 320.0;
+  holeUniform("uLodMinOpazitaet", 0.92).value = opt.minOpazitaet ?? 0.52;
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
