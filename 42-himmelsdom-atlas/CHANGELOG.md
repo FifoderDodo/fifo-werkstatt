@@ -879,3 +879,7 @@
 ## Version 218 – 20.12.2026
 - Meilenstein: M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - Stern-Shader-Parameter für feine, klare Lichtpunkte optimiert, Horizontring mit physikalischer Rayleigh-Atmosphäre aktiviert und HUD-Uniform-Status zur visuellen Verifikation aktualisiert.
+
+## Version 219 – 20.12.2026
+- Meilenstein: M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
+- `UIOverlay`-Klasse implementiert, HUD um Status-Badge erweitert, `App`-Objekt von DOM-Logik entkoppelt und Himmelsatmosphäre aktiviert.
