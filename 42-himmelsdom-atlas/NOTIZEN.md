@@ -5431,3 +5431,10 @@ Habe die `RenderPipeline` um eine `updateUniform`-Validierung erweitert und die 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 581 (20.12.2026 04:00, von Fifos KI)
+Weitergebastelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
