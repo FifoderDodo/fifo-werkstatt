@@ -5385,3 +5385,13 @@ Vorher verstanden: Dieser Schritt etabliert die Shader-Registry innerhalb der `R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 576 (20.12.2026 03:05, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale `ShaderRegistry` innerhalb der `RenderPipeline`, um die Uniform-Verwaltung von `atmosphaere.js` und `app.js` zu vereinheitlichen. Dabei besteht das Risiko, dass durch die Umstellung der Referenzen Shader-Materialien temporär ihre Uniform-Bindung verlieren und die Szene schwarz bleibt.
+
+`RenderPipeline` wurde um eine `uniformRegistry` erweitert, die nun aktiv Uniforms verwaltet. Die `atmosphaere.js` wurde von direkten `_funkelUniforms`-Objekten befreit und greift nun direkt auf die Pipeline zu, was die zirkuläre Abhängigkeit reduziert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token ':'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereTemporalStabilitaet(opt = { aktiv: true, staerke: 0.85 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereBloomUniforms(opt = { threshold: 0.5, strength: 1.0 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereSternLOD(opt = { distanz: 100, detail: 1 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function justiereClusterHalo(opt = { intensitaet: 1.0, radius: 2.0 }) {'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function justiereSternbildLichtstreuung(sternbildName, opt = { streuung: 0.5, fa').)
+```
