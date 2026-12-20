@@ -871,3 +871,7 @@
 ## Version 216 – 20.12.2026
 - Meilenstein: M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - Habe `RenderPipeline` um eine robustere `aktualisiereRegistryPanel`-Logik erweitert und das Rendering-Loop-Update der Uniforms gestrafft. M212 ist damit als sichtbarer Kern etabliert.
+
+## Version 217 – 20.12.2026
+- Meilenstein: Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
+- Halo-Intensität und Maximalgröße der Sterne im Shader stark reduziert, Linien-Kontrast scharf angehoben und Katalog-HUD visueller gestaltet.
