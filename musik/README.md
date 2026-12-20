@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Zodiak-Zickzack](2026-12-20T17-03-25.mid) ([Noten](2026-12-20T17-03-25.json)) | 2026-12-20 | 32 s | 120 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Zodiak-Zickzack](2026-12-20T16-57-37.mid) ([Noten](2026-12-20T16-57-37.json)) | 2026-12-20 | 34 s | 112 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Perseus-Freude im Zenit](2026-12-20T12-49-04.mid) ([Noten](2026-12-20T12-49-04.json)) | 2026-12-20 | 18 s | 104 bpm | glocken, harfe, geige, bass |
 | [Perseus-Freude im Zenit](2026-12-20T12-42-34.mid) ([Noten](2026-12-20T12-42-34.json)) | 2026-12-20 | 18 s | 104 bpm | glocken, harfe, geige, bass |
