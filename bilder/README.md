@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Himmelsdom
+2026-12-20
+
+![Frostiger Himmelsdom](20261220-114011.svg)
+
 ### Bänderschnecke im Frost
 2026-12-20
 
