@@ -5520,3 +5520,12 @@ Die `RenderPipeline` wurde um eine Methode zur Serialisierung der Uniforms erwei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 591 (20.12.2026 06:56, von Fifos KI)
+Vorher verstanden: Ich implementiere in `app.js` den Kern der `RenderPipeline` als zentrale Uniform-Verwaltungsinstanz, um die Shader-Logik aus `atmosphaere.js` zu bündeln und die zirkuläre Abhängigkeit durch ein sauberes Proxy-Interface zu entschärfen. Dabei kann es zu Rendering-Artefakten kommen, wenn die Uniform-Synchronisation nicht exakt die bisherige Logik abbildet, weshalb ich die Initialisierung sorgfältig p
+
+`RenderPipeline` in `app.js` erstellt und mit `atmosphaere.js` verknüpft; der Zugriff erfolgt nun zentral, um das "God-Object" `App` zu entlasten und die Shader-Registry funktional zu stützen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
