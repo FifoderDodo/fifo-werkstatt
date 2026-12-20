@@ -280,11 +280,11 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-    // M216: Shader-Präzision für Batch-Linien (Präziser Anti-Fuzzy & Kontrast-Filter)
+    // M217: Verschärfte Kontrast-Parameter für die Linien-Batching-Shader
     const batchMat = new THREE.ShaderMaterial({
       uniforms: {
         uZeit: { value: 0 },
-        uOpazitaetGlobal: { value: 0.82 }
+        uOpazitaetGlobal: { value: 0.65 }
       },
       vertexShader: `
         varying vec3 vColor;
