@@ -185,7 +185,7 @@ function verbindeSterne(szene) {
     const mat = new THREE.MeshBasicMaterial({
         color: 0x9dc6ff,
         transparent: true,
-        opacity: 0.35
+        opacity: 0.42
     });
 
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
