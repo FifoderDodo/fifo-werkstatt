@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Morgen am Zeitungsstand
+2026-12-20
+
+![Frostiger Morgen am Zeitungsstand](20261220-092050.svg)
+
 ### Frostiger Park in Ocker und Frostblau
 2026-12-20
 
