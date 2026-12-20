@@ -5802,3 +5802,12 @@ Ich habe die `uAntiFuzzy`-Logik im `FUNKEL_FRAGMENT_SHADER` verschärft, sodass 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 622 (20.12.2026 17:32)
+Vorher verstanden: In diesem Schritt implementieren wir die Shader-Präzision durch eine verbesserte `RenderPipeline`, die den `uAntiFuzzy`-Faktor direkt in die Materialien einspeist, um Sternenpunkte und Linien schärfer zu zeichnen. Dabei kann schiefgehen, dass Materialien ohne dieses Uniform Fehlermeldungen werfen, weshalb wir eine sichere Injektions-Logik benötigen.
+
+Die `RenderPipeline` wurde um eine Shader-Registrierung erweitert, die Uniform-Updates automatisch an alle aktiven Materialien verteilt. Der `uAntiFuzzy`-Filter komprimiert nun die Alpha-Kanten der Sternen-Shader für maximale visuelle Klarheit.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
