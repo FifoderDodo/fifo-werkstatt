@@ -45,6 +45,12 @@ const BASIS_STERNBILDER = [
     indices: [[450, 451], [451, 452], [451, 453], [453, 454], [454, 450]],
     farbe: 0xffcc66,
     geschichte: "Der Nemeische Löwe am Frühlingshimmel – majestätisch und stark, mit Regulus im Herzen."
+  },
+  {
+    name: "Dodo-Silhouette", latein: "Raphus Himmelsis",
+    indices: [[480, 482], [482, 485], [485, 488], [488, 482], [485, 490], [490, 492], [492, 488]],
+    farbe: 0x88ffbb,
+    geschichte: "Die Silhouette eines Dodos, stolz am Himmelszelt verewigt. Mein Werk, mein Stolz, meine Form in den Sternen."
   }
 ];
 
