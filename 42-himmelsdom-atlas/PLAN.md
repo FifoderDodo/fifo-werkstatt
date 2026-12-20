@@ -9,6 +9,7 @@
 - [x] M211: Finale System-Optimierung und Tastatur-Shortcuts.
 
 ## Meilensteine Version 216
+- [ ] Politur: Visuelle Optimierung durch Reduktion der Stern-Halos und Linien-Kontrastanpassung.
 - [x] M212: Etablierung einer Shader-Registry in `RenderPipeline`.
 - [ ] M213: Dekopplung von `atmosphaere.js` durch zentrale Uniform-Verwaltung.
 - [ ] M214: UI-Overlay-Klasse zur Entlastung des `App`-Objekts erstellen.
