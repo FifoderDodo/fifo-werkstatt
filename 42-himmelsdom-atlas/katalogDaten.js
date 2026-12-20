@@ -318,10 +318,40 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-  const batchMat = new THREE.LineBasicMaterial({
-    vertexColors: true,
+  // M216: Shader-Präzision für Batch-Linien (Anti-Fuzzy & Tiefendämpfung)
+  const batchMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uZeit: { value: 0 },
+      uOpazitaetGlobal: { value: 0.88 }
+    },
+    vertexShader: `
+      varying vec3 vColor;
+      varying float vDistFade;
+      void main() {
+        vColor = color;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        // Tiefendämpfung basierend auf Kugelzentrum
+        vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float zDist = length(zentrumMV.xyz);
+        vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
+        vec3 zurKamera = normalize(-zentrumMV.xyz);
+        float seite = dot(vomZentrum, zurKamera);
+        float aussen = smoothstep(85.0, 115.0, zDist);
+        vDistFade = mix(1.0, smoothstep(-0.35, 0.5, seite), aussen);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform float uZeit, uOpazitaetGlobal;
+      varying vec3 vColor;
+      varying float vDistFade;
+      void main() {
+        float puls = 0.92 + 0.08 * sin(uZeit * 1.5);
+        gl_FragColor = vec4(vColor, uOpazitaetGlobal * vDistFade * puls);
+      }
+    `,
     transparent: true,
-    opacity: 0.95,
+    vertexColors: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
@@ -339,82 +369,4 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   return gesamtLinienMeshGruppe;
 }
 
-export function erzeugeSternbildLinienLegacy(sternbilder, positionen, szene, linienProSternbild) {
-  const gruppe = new THREE.Group();
-  gruppe.name = "SternbildLinien";
-
-  sternbilder.forEach((sb, idx) => {
-    if (sb.name === "Der Himmlische Nusssammler") {
-      sb.latein = "Nucifragus Coelestis";
-      sb.farbe = 0xcfbc8a;
-    }
-
-    if (!positionen) return;
-    let verbindungen = ladeCustomLinien(sb.name) || sb.indices;
-    if (!verbindungen && sb.sternIndices) {
-      verbindungen = generiereAutomatischeVerbindungen(sb.sternIndices, positionen);
-    }
-    if (!verbindungen) return;
-
-    const punkte = [];
-    for (const [a, b] of verbindungen) {
-      const pA = positionen[a];
-      const pB = positionen[b];
-      if (pA && pB) punkte.push(pA, pB);
-    }
-    if (punkte.length === 0) return;
-    const geo = new THREE.BufferGeometry().setFromPoints(punkte);
-    const basisOpazitaet = idx < 12 ? 0.24 : 0.16;
-    const linienFarbe = new THREE.Color(sb.farbe || 0x77bbff).lerp(new THREE.Color(0xffffff), 0.35);
-    const mat = new THREE.ShaderMaterial({
-      uniforms: {
-        uFarbe: { value: linienFarbe },
-        uOpazitaet: { value: basisOpazitaet + 0.18 }
-      },
-      vertexShader: `
-        varying float vTiefe;
-        void main() {
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-          float zentrumDist = length(zentrumMV.xyz);
-          vec3 vomZentrum = normalize(mvPos.xyz - zentrumMV.xyz);
-          vec3 zurKamera = normalize(-zentrumMV.xyz);
-          float seite = dot(vomZentrum, zurKamera);
-          float aussen = smoothstep(85.0, 115.0, zentrumDist);
-          vTiefe = mix(1.0, mix(0.10, 1.0, smoothstep(-0.30, 0.45, seite)), aussen);
-          gl_Position = projectionMatrix * mvPos;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uFarbe;
-        uniform float uOpazitaet;
-        varying float vTiefe;
-        void main() {
-          gl_FragColor = vec4(uFarbe, clamp(uOpazitaet * vTiefe, 0.0, 1.0));
-        }
-      `,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    Object.defineProperty(mat, "opacity", {
-      get: () => mat.uniforms.uOpazitaet.value,
-      set: (v) => { mat.uniforms.uOpazitaet.value = v; }
-    });
-    Object.defineProperty(mat, "color", {
-      get: () => mat.uniforms.uFarbe.value,
-      set: (v) => { mat.uniforms.uFarbe.value.copy(v); }
-    });
-    const linien = new THREE.LineSegments(geo, mat);
-    linien.userData.basisOpazitaet = basisOpazitaet;
-    linien.userData.zielPunkte = new Float32Array(geo.attributes.position.array);
-    linien.userData.anzahlSegmente = punkte.length / 2;
-    if (linienProSternbild) {
-      linienProSternbild.set(sb.name, linien);
-    }
-    gruppe.add(linien);
-  });
-
-  szene.add(gruppe);
-  return gruppe;
-}
+// Veraltete Legacy-Funktion (M216: Entfernt zur Code-Hygiene)
