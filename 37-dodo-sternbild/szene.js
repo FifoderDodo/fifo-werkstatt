@@ -1,39 +1,44 @@
 let hintergrundGruppe = null;
 
 function erzeugeSternTextur(mitStrahlen = false) {
-    const groesse = 128;
+    const groesse = mitStrahlen ? 256 : 128;
     const leinwand = document.createElement('canvas');
     leinwand.width = groesse;
     leinwand.height = groesse;
     const ctx = leinwand.getContext('2d');
     const mitte = groesse / 2;
 
-    // Steiler Abfall: kleiner, scharfer Kern und weiche Korona ohne Pixelklumpen
+    // Sanfte gauss-ähnliche Abfallkurve: scharfer Kern, weiche Korona ohne Pixelklumpen
     const verlauf = ctx.createRadialGradient(mitte, mitte, 0, mitte, mitte, mitte);
     verlauf.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
-    verlauf.addColorStop(0.1, 'rgba(255, 250, 235, 0.95)');
-    verlauf.addColorStop(0.25, 'rgba(210, 228, 255, 0.35)');
-    verlauf.addColorStop(0.55, 'rgba(140, 180, 255, 0.06)');
+    verlauf.addColorStop(0.08, 'rgba(255, 252, 240, 0.95)');
+    verlauf.addColorStop(0.2, 'rgba(205, 226, 255, 0.42)');
+    verlauf.addColorStop(0.45, 'rgba(130, 175, 255, 0.08)');
     verlauf.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
 
     ctx.fillStyle = verlauf;
     ctx.fillRect(0, 0, groesse, groesse);
 
     if (mitStrahlen) {
-        ctx.save();
-        ctx.translate(mitte, mitte);
-        for (let i = 0; i < 2; i++) {
-            const strahl = ctx.createLinearGradient(-mitte * 0.85, 0, mitte * 0.85, 0);
-            strahl.addColorStop(0, 'rgba(255, 255, 255, 0)');
-            strahl.addColorStop(0.45, 'rgba(255, 250, 235, 0.25)');
-            strahl.addColorStop(0.5, 'rgba(255, 255, 255, 0.7)');
-            strahl.addColorStop(0.55, 'rgba(255, 250, 235, 0.25)');
-            strahl.addColorStop(1, 'rgba(255, 255, 255, 0)');
-            ctx.fillStyle = strahl;
-            ctx.fillRect(-mitte * 0.85, -1.2, groesse * 0.85, 2.4);
-            ctx.rotate(Math.PI / 2);
-        }
-        ctx.restore();
+        const zeichneKreuz = (laenge, breite, deckkraft, winkel) => {
+            ctx.save();
+            ctx.translate(mitte, mitte);
+            ctx.rotate(winkel);
+            for (let i = 0; i < 2; i++) {
+                const strahl = ctx.createLinearGradient(-laenge, 0, laenge, 0);
+                strahl.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                strahl.addColorStop(0.42, `rgba(220, 236, 255, ${deckkraft * 0.35})`);
+                strahl.addColorStop(0.5, `rgba(255, 255, 255, ${deckkraft})`);
+                strahl.addColorStop(0.58, `rgba(220, 236, 255, ${deckkraft * 0.35})`);
+                strahl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = strahl;
+                ctx.fillRect(-laenge, -breite / 2, laenge * 2, breite);
+                ctx.rotate(Math.PI / 2);
+            }
+            ctx.restore();
+        };
+        zeichneKreuz(mitte * 0.92, 2.2, 0.85, 0);
+        zeichneKreuz(mitte * 0.55, 1.4, 0.45, Math.PI / 4);
     }
 
     return new THREE.CanvasTexture(leinwand);
@@ -111,7 +116,7 @@ function erzeugeHintergrund(szene) {
     // Nähere, etwas hellere Sterne für spürbare Parallax-Tiefe
     hintergrundGruppe.add(erzeugeSternSchicht(420, 18, 70, 0.75, 0.9, punktTextur, false));
     // Zartes Milchstraßenband quer über den Nachthimmel
-    hintergrundGruppe.add(erzeugeSternSchicht(1400, 45, 110, 0.55, 0.38, punktTextur, true));
+    hintergrundGruppe.add(erzeugeSternSchicht(1400, 45, 110, 0.62, 0.52, punktTextur, true));
 
     szene.add(hintergrundGruppe);
 }
@@ -130,7 +135,7 @@ let verbindungsGruppe = null;
 
 function platziereSterne(szene) {
     sterne.length = 0;
-    const kernGeo = new THREE.SphereGeometry(0.028, 12, 12);
+    const kernGeo = new THREE.SphereGeometry(0.022, 12, 12);
     const koronaTextur = erzeugeSternTextur(true);
 
     DODO_PUNKTE.forEach((p, index) => {
@@ -145,34 +150,36 @@ function platziereSterne(szene) {
             map: koronaTextur,
             color: STERN_FARBEN[index],
             transparent: true,
-            opacity: 0.85,
+            opacity: 0.95,
             blending: THREE.AdditiveBlending,
             depthWrite: false
         });
         const schein = new THREE.Sprite(scheinMat);
         schein.position.set(...p);
-        schein.scale.setScalar(0.38 * helligkeit);
+        schein.scale.setScalar(0.58 * helligkeit);
         szene.add(schein);
 
         sterne.push({
             kern,
             schein,
             basisHelligkeit: helligkeit,
-            versatz: index * 0.9
+            versatz: index * 1.15
         });
     });
 }
 
-export function funkleSterne(kamera) {
+export function funkleSterne() {
     const zeit = performance.now() * 0.001;
 
-    sterne.forEach(s => {
-        const welle = Math.sin(zeit * 2.2 + s.versatz);
-        const zielSkala = s.basisHelligkeit * (1.0 + 0.08 * welle);
-        
-        s.kern.scale.setScalar(zielSkala);
-        s.schein.scale.setScalar(0.38 * zielSkala * (1.0 + 0.12 * welle));
-        s.schein.material.opacity = 0.65 + 0.15 * welle;
+    sterne.forEach((s, index) => {
+        const welle = Math.sin(zeit * 2.4 + s.versatz) * 0.6 + Math.sin(zeit * 5.7 + s.versatz * 2.3) * 0.4;
+        const kernSkala = s.basisHelligkeit * (1.0 + 0.12 * welle);
+        const scheinSkala = 0.58 * s.basisHelligkeit * (1.0 + 0.22 * welle);
+
+        s.kern.scale.setScalar(kernSkala);
+        s.schein.scale.setScalar(scheinSkala);
+        s.schein.material.opacity = 0.72 + 0.24 * welle;
+        s.schein.material.rotation = Math.sin(zeit * 0.5 + index) * 0.08;
     });
     if (hintergrundGruppe) {
         hintergrundGruppe.rotation.y = zeit * 0.006;
@@ -183,9 +190,9 @@ function verbindeSterne(szene) {
     if (verbindungsGruppe) szene.remove(verbindungsGruppe);
     verbindungsGruppe = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({
-        color: 0x9dc6ff,
+        color: 0xccebff,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.65
     });
 
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
