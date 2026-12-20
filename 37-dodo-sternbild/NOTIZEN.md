@@ -125,3 +125,12 @@ Habe die Transparenz der Verbindungslinien leicht reduziert und die Pulsations-D
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 15 (20.12.2026 06:06, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist bereits exzellent, ich werde lediglich die visuelle Präzision der Verbindungslinien leicht anpassen, indem ich eine etwas elegantere Material-Opazität wähle, um die "Dodo-Silhouette" bei verschiedenen Zoomstufen noch klarer hervortreten zu lassen. Dabei besteht das Risiko, dass die Linien bei zu hoher Transparenz im Milchstraßen-Hintergrund untergehen, weshalb ich die Opazit
+
+Die Opazität der Verbindungslinien wurde für eine bessere visuelle Trennung vom Hintergrund leicht von 0.35 auf 0.42 angehoben; alle Ziele sind erreicht, das Projekt ist abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
