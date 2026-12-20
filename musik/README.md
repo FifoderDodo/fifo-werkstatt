@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Astral-Piratentanz](2026-12-20T22-41-47.mid) ([Noten](2026-12-20T22-41-47.json)) | 2026-12-20 | 34 s | 112 bpm | klavier, bass, glocken |
 | [Sternenatlas-Wiegenlied](2026-12-20T21-12-20.mid) ([Noten](2026-12-20T21-12-20.json)) | 2026-12-20 | 14 s | 70 bpm | klavier, bass, marimba, trommel, glocken |
 | [Sternenatlas-Wiegenlied](2026-12-20T21-06-49.mid) ([Noten](2026-12-20T21-06-49.json)) | 2026-12-20 | 25 s | 76 bpm | klavier, bass, glocken, trommel |
 | [Sternenatlas-Wiegenlied](2026-12-20T21-01-28.mid) ([Noten](2026-12-20T21-01-28.json)) | 2026-12-20 | 46 s | 84 bpm | klavier, bass, glocken, trommel |
