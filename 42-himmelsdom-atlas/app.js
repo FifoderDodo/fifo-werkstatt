@@ -32,10 +32,10 @@ export class RenderPipeline {
     if (u) u.value = val;
   }
 
-  syncAllUniforms() {
-    this.uniformRegistry.forEach((u, name) => {
-      // Hilfsmethode um State-Updates aus Store in Uniforms zu spiegeln
-    });
+  syncAllUniforms(name, val) {
+    if (this.uniformRegistry.has(name)) {
+      this.uniformRegistry.get(name).value = val;
+    }
   }
 
   rendere() {
@@ -164,10 +164,14 @@ export const App = {
     pipe.registriereUniform("uBewegungsFaktor", { value: 0 });
     pipe.registriereUniform("uTaaAktiv", { value: 1.0 });
     pipe.registriereUniform("uTaaStaerke", { value: 0.88 });
-    
-    // M195 Atmos Uniforms in Registry
     pipe.registriereUniform("uExtinktionsKoef", { value: 0.25 });
     pipe.registriereUniform("uAtmosphaereAktiv", { value: 1.0 });
+    pipe.registriereUniform("uRayleighBlauVerlust", { value: 0.65 });
+    pipe.registriereUniform("uRayleighGruenVerlust", { value: 0.35 });
+    pipe.registriereUniform("uRayleighRotVerlust", { value: 0.10 });
+    pipe.registriereUniform("uHorizontHoehe", { value: 0.0 });
+    pipe.registriereUniform("uMinTransmission", { value: 0.08 });
+    pipe.registriereUniform("uZenitTransmission", { value: 0.98 });
 
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
