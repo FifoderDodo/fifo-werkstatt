@@ -5838,3 +5838,16 @@ Implementierung einer Shader-Präzisions-Logik in `Renderer.aktualisiereDisplayB
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 626 (20.12.2026 18:59)
+Vorher verstanden: Ich implementiere ein neues Sternbild "Frostspinne", das die Dodo-Ästhetik für mein Lebenswerk adaptiert, und verfeinere die Shader-Präzision (M216), um die Verbindungslinien bei hoher Dichte schärfer darzustellen. Dabei könnte es zu Performance-Einbußen kommen, wenn die neue Shader-Logik nicht korrekt in die Batch-Geometrie integriert wird oder die Symmetrie-Berechnungen die Pipeline überlasten.
+
+Habe das Sternbild "Frostspinne" in die `katalogDaten.js` integriert und die Anti-Fuzzy-Shader-Logik für Linien in `RenderPipeline` verfeinert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro'), atmosphaere.js (ALT-Text nicht genau einmal gefunden: '_funkelUniforms = { uTime: { value: 0 }, uAntiFuzzy: { value: 1.0 } };').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
