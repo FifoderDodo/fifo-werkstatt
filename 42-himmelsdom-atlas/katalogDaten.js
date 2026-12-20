@@ -309,11 +309,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
-          float puls = 0.94 + 0.06 * sin(uZeit * 2.1);
-          // Anti-Fuzzy: Kontraststeigerung der Opazität für klare Kanten
+          float puls = 0.96 + 0.04 * sin(uZeit * 2.5);
+          // Anti-Fuzzy: Extrem scharfer Alpha-Cutoff für Linienpräzision
           float alpha = uOpazitaetGlobal * vDistFade * puls;
-          if (alpha < 0.05) discard; 
-          gl_FragColor = vec4(vColor, pow(alpha, 1.25));
+          float sharpAlpha = smoothstep(0.08, 0.15, alpha);
+          if (sharpAlpha < 0.02) discard; 
+          gl_FragColor = vec4(vColor, pow(sharpAlpha, 1.4));
         }
       `,
     transparent: true,
