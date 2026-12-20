@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Goldhähnchen auf Ast
+2026-12-20
+
+![Goldhähnchen auf Ast](20261220-114711.svg)
+
 ### Frostiger Himmelsdom
 2026-12-20
 
