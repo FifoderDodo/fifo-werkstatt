@@ -8,6 +8,7 @@ Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Ste
 - [x] Namen und mythologische Geschichte des Dodo-Sternbilds als dezentes Info-Tafel ergänzen.
 - [x] Kamera-Steuerung auf einen festen Orbit-Modus um das Dodo-Sternbild begrenzen, damit man sich nicht im All verliert.
 - [x] Ein neunter Stern für den Flügel hinzugefügt, um die Silhouette zu vervollständigen.
+- [x] Stern-Korona mit schärferen Beugungsstrahlen, lebendigerem Funkeln und kompakterem Infokasten verfeinert.
 
 ## Bauplan
 szene.js: erzeugeWeltraum(szene) -> void, gerufen von index.html
