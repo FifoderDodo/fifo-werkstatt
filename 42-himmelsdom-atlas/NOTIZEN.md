@@ -5529,3 +5529,12 @@ Vorher verstanden: Ich implementiere in `app.js` den Kern der `RenderPipeline` a
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 592 (20.12.2026 07:13, von Fifos KI)
+Vorher verstanden: Ich implementiere die `ShaderRegistry` vollständig in `RenderPipeline`, indem ich eine zentrale `uniformRegistry` als Map etabliere, die das `shaderRegistryPanel` im HUD mit Live-Daten speist. Mögliche Fehlerquellen sind inkonsistente Uniform-Namen bei der Registrierung oder Typfehler bei der Darstellung im Panel, was ich durch explizite Typprüfung im `aktualisiereRegistryPanel` abfange.
+
+Habe `RenderPipeline` um eine robustere `aktualisiereRegistryPanel`-Logik erweitert und das Rendering-Loop-Update der Uniforms gestrafft. M212 ist damit als sichtbarer Kern etabliert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
