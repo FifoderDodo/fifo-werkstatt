@@ -287,7 +287,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("color", colAttr);
 
     // M217: Verschärfte Kontrast-Parameter für die Linien-Batching-Shader
-    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 } }, vertexShader: `
+    const batchMat = new THREE.ShaderMaterial({ uniforms: { uZeit: { value: 0 }, uOpazitaetGlobal: { value: 0.85 }, uAntiFuzzy: { value: 0.15 } }, vertexShader: `
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
@@ -305,13 +305,13 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         }
       `,
       fragmentShader: `
-        uniform float uZeit, uOpazitaetGlobal;
+        uniform float uZeit, uOpazitaetGlobal, uAntiFuzzy;
         varying vec3 vColor;
         varying float vDistFade;
         void main() {
           float puls = 0.98 + 0.02 * sin(uZeit * 2.0);
           float alpha = uOpazitaetGlobal * vDistFade * puls;
-          float sharpAlpha = smoothstep(0.05, 0.12, alpha);
+          float sharpAlpha = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.07, alpha);
           if (sharpAlpha < 0.01) discard; 
           gl_FragColor = vec4(vColor, pow(sharpAlpha, 1.2));
         }
