@@ -1,0 +1,1 @@
+$fn=48; difference() { union() { cylinder(h=8, r1=32, r2=28); hull() { translate([0, 0, 6]) cylinder(h=40, r1=28, r2=8); translate([18, 0, 12]) sphere(r=7); } } translate([0, 0, 10]) rotate([0, 15, 0]) cylinder(h=50, r=2.2); translate([0, 0, -10]) cube([100, 100, 20], center=true); }
