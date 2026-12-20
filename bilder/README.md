@@ -5,6 +5,11 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Frostiges Sternbild
 2026-12-20
 
+![Frostiges Sternbild](20261220-102529.svg)
+
+### Frostiges Sternbild
+2026-12-20
+
 ![Frostiges Sternbild](20261220-100646.svg)
 
 ### Frostiger Morgen am Zeitungsstand
