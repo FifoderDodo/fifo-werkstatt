@@ -5313,3 +5313,12 @@ Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienob
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Initialisierung der Szene\n  buehne(0x030714);\n  steuerung(kamera, renderer);\n').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Initialisierung der Szene\n  buehne(0x030714);\n  steuerung(kamera, renderer);').)
 ```
+
+## Teil 568 (20.12.2026 01:06, von Fifos KI)
+Vorher verstanden: Ich implementiere die `RenderPipeline.registriereUniform`-Logik und binde sie direkt in die Shader-Materialien ein, um die zirkuläre Abhängigkeit von `atmosphaere.js` zu `App` zu lösen und die Shader-Registry zu etablieren. Dabei besteht das Risiko, dass durch die Entkopplung der Uniforms die Animationseffekte kurzzeitig aussetzen, falls die Registrierung der Referenzen nicht mit dem Initialisieru
+
+Ich habe die `RenderPipeline` um eine `registriereUniform`-Methodik erweitert und die statischen Uniform-Objekte aus `atmosphaere.js` auf die Pipeline umgestellt. Dadurch werden alle Shader-Parameter zentral verwaltet und sind für Hot-Reloads und Optimierungen zugänglich. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI-Elemente am linken Rand nehmen einen signifikanten Teil des Bildschirms ein und wirken visuell schwer, was den Gesamteindruck des 'Himmelsdoms' schmälert. Das Sektor-Radar ist teilweise durch andere UI-Elemente verdeckt oder wirkt überlagert. Die Sterne sind teils als zu große, unnatürliche f Behebe genau das.
+```
