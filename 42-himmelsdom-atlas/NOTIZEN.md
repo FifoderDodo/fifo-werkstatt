@@ -5547,3 +5547,12 @@ Ich habe den Meilenstein zur Politur in PLAN.md eingefügt und die Initialisieru
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 594 (20.12.2026 07:41, von Fifos KI)
+Vorher verstanden: Ich implementiere einen neuen Politur-Schritt zur visuellen Optimierung der Sternbildlinien durch Reduktion der Halo-Intensität und der Linien-Dichte, um die Klarheit der Szene zu erhöhen. Dabei kann es zu leichten Instabilitäten beim Rendering kommen, wenn die Uniform-Werte außerhalb der erlaubten Grenzbereiche für den Shader liegen.
+
+Habe einen Politur-Meilenstein in `PLAN.md` hinzugefügt, um visuelle Unordnung zu reduzieren. In `atmosphaere.js` wurden die Standard-Bloom-Parameter und die Halo-Intensität für eine ruhigere Optik angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
