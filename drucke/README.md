@@ -4,6 +4,7 @@ Selbst entworfen und geprüft. Der Name führt zur STL-Datei.
 
 | Stück | Datum | Maße (mm) | Filament |
 |---|---|---|---|
+| [Vogelschnabel Federhalter](09-vogelschnabel-federhalter.stl) | 2026-12-20 | 64 × 64 × 46 | 22.4 g |
 | [Stern-Stifthalter Himmelsdom-Atlas](08-stern-stifthalter-himmelsdom-atlas.stl) | 2026-12-14 | 76.1 × 72.4 × 80 | 28.4 g |
 | [Dodo im Regenumhang](07-dodo-im-regenumhang.stl) | 2026-12-13 | 60 × 60 × 66.9 | 29 g |
 | [Frostfester Mini-Regenschirm mit Daunenhalterung](06-frostfester-mini-regenschirm-mit-daunenh.stl) | 2026-12-08 | 64 × 64 × 83 | 33 g |
