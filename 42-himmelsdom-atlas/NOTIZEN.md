@@ -5484,3 +5484,12 @@ Weitergebastelt.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 587 (20.12.2026 05:55, von Fifos KI)
+Vorher verstanden: Ich implementiere die `RenderPipeline`-Klasse, um die Shader-Verwaltung zentral zu bündeln und die im Bild sichtbare `Shader-Registry` zu aktivieren; dabei besteht das Risiko, dass Referenzen auf Shader-Uniforms in `atmosphaere.js` oder `himmel.js` beim Refactoring kurzzeitig ihre Verbindung verlieren.
+
+Die `RenderPipeline` wurde als neues Modul hinzugefügt und in `app.js` integriert, um die Shader-Registry (jetzt mit echtem Zähler) zu initialisieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
