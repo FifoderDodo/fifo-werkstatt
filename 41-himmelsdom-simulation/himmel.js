@@ -10,12 +10,13 @@ let letzteZeit = 0;
 export function initHimmel() {
   // Szene mit tiefdunklem Nachthimmel
   szene = new THREE.Scene();
-  szene.background = new THREE.Color(0x020510);
+  szene.background = new THREE.Color(0x000000);
+  szene.add(new THREE.AmbientLight(0x404040, 2));
 
-  // Kamera im Zentrum des Himmelsdoms (Radius 400), leicht nach oben gerichtet für tiefen Horizont
-  kamera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
+  // Kamera im Zentrum des Himmelsdoms (Radius 400), leicht nach oben gerichtet
+  kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
   kamera.position.set(0, 0, 0);
-  kamera.lookAt(0, 0.04, -1);
+  kamera.lookAt(0, 0, -1);
 
   // Renderer füllt ganzes Fenster, wächst mit
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -28,6 +29,7 @@ export function initHimmel() {
 
   // Gruppe für alle Himmelsobjekte (Sterne, Sternbilder, Sternschnuppen)
   himmelGruppe = new THREE.Group();
+  himmelGruppe.frustumCulled = false;
   szene.add(himmelGruppe);
 
   // Sterne erzeugen - 6500 Partikel inkl. Milchstraßen-Band auf Kugeloberfläche
