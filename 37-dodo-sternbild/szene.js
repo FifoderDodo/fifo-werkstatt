@@ -171,8 +171,8 @@ export function funkleSterne(kamera) {
         const zielSkala = s.basisHelligkeit * (1.0 + 0.08 * welle);
         
         s.kern.scale.setScalar(zielSkala);
-        s.schein.scale.setScalar(0.38 * zielSkala * (1.0 + 0.15 * welle));
-        s.schein.material.opacity = 0.72 + 0.18 * welle;
+        s.schein.scale.setScalar(0.38 * zielSkala * (1.0 + 0.12 * welle));
+        s.schein.material.opacity = 0.65 + 0.15 * welle;
     });
     if (hintergrundGruppe) {
         hintergrundGruppe.rotation.y = zeit * 0.006;
@@ -183,9 +183,9 @@ function verbindeSterne(szene) {
     if (verbindungsGruppe) szene.remove(verbindungsGruppe);
     verbindungsGruppe = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({
-        color: 0x84bcff,
+        color: 0x9dc6ff,
         transparent: true,
-        opacity: 0.55
+        opacity: 0.35
     });
 
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
