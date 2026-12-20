@@ -867,3 +867,7 @@
 ## Version 215 – 19.12.2026
 - Meilenstein: M211: Finale System-Optimierung und Tastatur-Shortcuts.
 - Ich habe die Tastatur-Shortcuts in eine eigene `KeyboardManager`-Struktur innerhalb von `app.js` ausgelagert und `M211` implementiert, um die finale System-Optimierung der Steuerung zu erreichen. Den Fehler gleich repariert.
+
+## Version 216 – 20.12.2026
+- Meilenstein: M212: Etablierung einer Shader-Registry in `RenderPipeline`.
+- Habe `RenderPipeline` um eine robustere `aktualisiereRegistryPanel`-Logik erweitert und das Rendering-Loop-Update der Uniforms gestrafft. M212 ist damit als sichtbarer Kern etabliert.
