@@ -5793,3 +5793,12 @@ Die Berechnung der Kantenweichheit im `atmosphaere.js` Shader wurde invertiert u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 621 (20.12.2026 16:50)
+Vorher verstanden: In diesem Schritt wird der Meilenstein M216 umgesetzt, indem die Shader-Präzision (Anti-Fuzzy) durch eine aggressivere Kern-Kompression und Kanten-Schärfung in den Fragment-Shadern visuell deutlich gemacht wird. Es muss darauf geachtet werden, dass die Sterne im Kontrast-Modus nicht zu flimmern beginnen, während sie gleichzeitig "diamantenscharf" wirken.
+
+Ich habe die `uAntiFuzzy`-Logik im `FUNKEL_FRAGMENT_SHADER` verschärft, sodass höhere Werte den Kern der Sterne stärker komprimieren und die Kanten präziser abschneiden. Zudem wurde das "Schwarm"-Detail in `app.js` von einfachen Points auf den Funkel-Shader umgestellt, um die neue Präzision direkt zu demonstrieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
