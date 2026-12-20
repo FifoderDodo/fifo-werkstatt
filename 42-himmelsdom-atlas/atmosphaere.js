@@ -98,16 +98,15 @@ export const SHADER_KONSTANTEN = {
   }
 };
 
-// Registry-Integration: Uniforms werden nun über die Pipeline verwaltet
-// Registry-Integration: Alle Uniforms werden jetzt über die globale Registry in der App referenziert
+// Registry-Integration: Uniforms werden zentral über die Pipeline verwaltet
 const getPipe = () => window.APP_PIPELINE;
 
 export const _funkelUniforms = {
-  get uZeit() { return { value: getPipe()?.uniformRegistry.get("uZeit")?.value ?? 0 }; },
-  get uBloomSchwelle() { return { value: getPipe()?.uniformRegistry.get("uBloomSchwelle")?.value ?? 0.72 }; },
+  get uZeit() { return getPipe()?.uniformRegistry.get("uZeit") ?? { value: 0 }; },
+  get uBloomSchwelle() { return getPipe()?.uniformRegistry.get("uBloomSchwelle") ?? { value: 0.72 }; },
   get uKernExponent() { return { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT }; },
-  get uLodNah() { return { value: getPipe()?.uniformRegistry.get("uNahDistanz")?.value ?? 12.0 }; },
-  get uLodFern() { return { value: getPipe()?.uniformRegistry.get("uFernDistanz")?.value ?? 550.0 }; },
+  get uLodNah() { return getPipe()?.uniformRegistry.get("uNahDistanz") ?? { value: 12.0 }; },
+  get uLodFern() { return getPipe()?.uniformRegistry.get("uFernDistanz") ?? { value: 550.0 }; },
   get uLodMinOpazitaet() { return { value: 0.92 }; },
   get uSpektralAktiv() { return { value: 1.0 }; },
   get uBewegungsFaktor() { return { value: getPipe()?.uniformRegistry.get("uBewegungsFaktor")?.value ?? 0 }; },
