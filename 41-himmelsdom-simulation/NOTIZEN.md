@@ -201,3 +201,12 @@ Die Sterntextur wurde in holeSternTextur() verfeinert, um weichere Übergänge b
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne sind als unnatürlich große, grobe weiße Kreise statt als feine Punkte dargestellt. Die Konstellationslinien wirken sehr simpel und technisch. Der Himmelshintergrund ist ein einfaches dunkles Blau ohne atmosphärische Tiefe. Es gibt keinen Bezugspunkt zum Horizont, und die Komposition wirkt Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,\n'), stern.js (ALT-Text nicht genau einmal gefunden: 'const material = new THREE.LineBasicMaterial({\n    color: 0xffffff,\n    transpar').)
 ```
+
+## Teil 23 (20.12.2026 01:01, von Fifos KI)
+Vorher verstanden: Ich verbessere die atmosphärische Tiefe des Nachthimmels durch eine subtile, weichere Sternen-Opacity und eine stärkere Gradienten-Wirkung am Horizont. Dabei kann es zu leichten Performance-Einbußen durch die zusätzlichen Transparenz-Berechnungen kommen, die ich durch optimiertes Depth-Handling ausgleiche.
+
+Die Opazität der Sternenebenen wurde leicht reduziert, um das Funkeln natürlicher wirken zu lassen, und die Milchstraßen-Darstellung wurde in ihrer Dichte verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
