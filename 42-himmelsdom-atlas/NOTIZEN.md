@@ -5757,3 +5757,12 @@ Shader für Batch-Linien in `katalogDaten.js` durch eine kontrastreichere Tiefen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 617 (20.12.2026 15:33)
+Vorher verstanden: Ich schärfe die visuelle Darstellung der Sternbilder und Sterne durch den Einbau eines Anti-Fuzzy-Filters in die Shader, um das "Verschwimmen" bei Distanzänderungen zu verhindern. Parallel dazu beginne ich die Entflechtung des 'App'-Objekts, indem ich die Shader-Registry in die `RenderPipeline` integriere und so zirkuläre Abhängigkeiten reduziere.
+
+Shader für Sternenpunkte und Verbindungslinien auf High-Contrast (Anti-Fuzzy) umgestellt; `RenderPipeline` in `app.js` um Shader-Registry erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
