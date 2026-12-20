@@ -5611,3 +5611,12 @@ AtmoUniform-Schnittstelle in `atmosphaere.js` implementiert, Shader-Konstanten f
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler 3D-Himmelsdom-Atlas in einer technischen Benutzeroberfläche.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Bildschirm ist fast vollständig leer und schwarz; es sind keine Sterne oder Himmelskörper erkennbar, wodurch der Zweck der Anwendung nicht erfüllt wird. Es wirkt wie ein Fehlerzustand oder ein nicht geladenes Asset. Die Benutzeroberfläche ist zwar funktional und sauber, aber das zentrale Element Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld } from "./sternenfeld.js";\n\nclass RenderPipeline {\n '), app.js (ALT-Text nicht genau einmal gefunden: '// ... (440 Zeilen): class RenderPipeline; Renderer = {…}; resetKameraAufStandar').)
 ```
+
+## Teil 601 (20.12.2026 09:57)
+Vorher verstanden: M213 verlangt die Entkopplung von `atmosphaere.js` über die zentrale Uniform-Verwaltung in `RenderPipeline`. Dazu registrieren wir alle Atmosphären-Uniforms gesammelt in der Pipeline, verwenden direkte Uniform-Referenzen im ShaderMaterial und korrigieren die Extinktions-Formel, damit Sterne nicht versehentlich komplett abgedunkelt werden.
+
+`initialisiereAtmosphaereUniforms` in `atmosphaere.js` implementiert, RenderPipeline um `holeUniform` erweitert, Fragment-Shader Extinktions-Formel geglättet und M213 in PLAN.md als erledigt markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
