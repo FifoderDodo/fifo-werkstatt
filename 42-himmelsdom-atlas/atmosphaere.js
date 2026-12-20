@@ -3,18 +3,18 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 24.0,
+    KERN_EXPONENT: 44.0,
     BLOOM_SCHWELLE: 0.72,
     LOD_NAH: 12.0,
-    LOD_FERN: 280.0,
+    LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.52,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 620.0,
-    MIN_PUNKTGROESSE: 2.2,
-    MAX_PUNKTGROESSE: 6.5,
+    BASIS_GROESSE: 360.0,
+    MIN_PUNKTGROESSE: 1.4,
+    MAX_PUNKTGROESSE: 4.2,
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -32,21 +32,21 @@ export const SHADER_KONSTANTEN = {
     SEITE_GLATT_ENDE: 0.45,
     HEMI_FAKTOR_MIN: 0.38,
     BEWEGUNGS_OPACITY_FAKTOR: 0.90,
-    GROESSE_NAH_FAKTOR: 1.10,
-    GROESSE_INTENSITAET_FAKTOR: 0.25,
+    GROESSE_NAH_FAKTOR: 1.08,
+    GROESSE_INTENSITAET_FAKTOR: 0.20,
     DOM_TIEFE_GROESSE_FAKTOR: 0.8,
-    RAND_WEICH_GLATT_START: 1.0,
-    RAND_WEICH_GLATT_ENDE: 0.12,
+    RAND_WEICH_GLATT_START: 0.90,
+    RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 6.2,
-    HALO_BASE: 0.008,
-    HALO_INTENSITAET_FAKTOR: 0.01,
-    HALO_INTENSITAET_GLATT_START: 0.6,
-    KERN_MULTIPLIKATOR: 3.2,
-    HALO_MULTIPLIKATOR: 0.12,
+    HALO_EXPONENT: 9.0,
+    HALO_BASE: 0.0015,
+    HALO_INTENSITAET_FAKTOR: 0.005,
+    HALO_INTENSITAET_GLATT_START: 0.7,
+    KERN_MULTIPLIKATOR: 2.7,
+    HALO_MULTIPLIKATOR: 0.035,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
-    SPEKTRAL_KERN_FAKTOR: 0.4,
+    SPEKTRAL_KERN_FAKTOR: 0.35,
     // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
     MIKRO_DAempfung: 0.85
   },
@@ -268,7 +268,7 @@ const FUNKEL_VERTEX_SHADER = `
 
     float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + length(mvPosition.xyz) * 0.15);
     float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, 2.2, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
+    gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
 
     // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
@@ -443,6 +443,11 @@ export function aktiviereSternFunkeln(sternMesh) {
   if (typeof getPipe()?.registriereShader === "function") {
     getPipe().registriereShader("SternFunkeln", funkelMaterial, { typ: "Points", modul: "atmosphaere" });
   }
+
+  // Atmosphaeren-Horizontring direkt in die uebergeordnete Szene einbinden
+  if (sternMesh.parent && !_horizontMesh) {
+    erzeugeAtmosphaerenHorizont(sternMesh.parent);
+  }
 }
 
 /**
@@ -575,6 +580,11 @@ let _lastPerfLog = 0;
 export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
   const zeit = performance.now() * 0.001;
   getPipe() ? getPipe().updateUniform("uZeit", zeit) : holeUniform("uZeit", 0).value = zeit;
+
+  // Horizontring nachreichen falls beim Setup noch kein Parent vorhanden war
+  if (!_horizontMesh && kamera?.parent) {
+    erzeugeAtmosphaerenHorizont(kamera.parent);
+  }
 
   if (kamera?.position && kamera?.quaternion) {
     if (!_vorigeKameraPos) {
