@@ -16,5 +16,12 @@
 - [x] Politur: Visuelle Entflechtung des Zentrums durch zartere Ring- und Horizonttransparenzen sowie optimierte Kameraperspektive.
 - [x] M215: Performance-Optimierung der Sternbild-Verbindungslinien (Batch-Geometry).
 
+## Meilensteine Version 226 (Aktuell)
+- [ ] M216: Shader-Präzision für Sternenpunkte und Verbindungslinien (Anti-Fuzzy-Filter).
+- [ ] M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
+- [ ] M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
+- [ ] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
+- [ ] M220: Finales Performance-Profiling der Batch-Geometrien.
+
 ## Nächstes Mal
-Die Zusammenfassung aller Sternbildlinien in ein gebatchtes LineSegments-System hat die Draw-Calls minimiert und die Linienführung gestochen scharf und kristallklar gemacht. Als Nächstes finalisieren wir die Kosmos-Politur und optimieren das UI für mobile Touch-Geräte.
+Die Linien-Batching-Shader wurden für maximale Klarheit optimiert und das HUD entzerrt. Als Nächstes folgt die tiefere Integration der mobilen Steuerung und der Nebel-Effekte.
