@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Perseus im Schlummer](2026-12-20T18-40-48.mid) ([Noten](2026-12-20T18-40-48.json)) | 2026-12-20 | 27 s | 72 bpm | klavier, bass, glocken, cello |
 | [Zodiak-Zickzack](2026-12-20T17-09-27.mid) ([Noten](2026-12-20T17-09-27.json)) | 2026-12-20 | 40 s | 96 bpm | klavier, bass, trommel, glocken, geige |
 | [Zodiak-Zickzack](2026-12-20T17-03-25.mid) ([Noten](2026-12-20T17-03-25.json)) | 2026-12-20 | 32 s | 120 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Zodiak-Zickzack](2026-12-20T16-57-37.mid) ([Noten](2026-12-20T16-57-37.json)) | 2026-12-20 | 34 s | 112 bpm | klavier, bass, trommel, glocken, synth_flaeche |
