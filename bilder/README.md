@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zenit-Atlas im Zickzack
+2026-12-20
+
+![Zenit-Atlas im Zickzack](20261220-172420.svg)
+
 ### Zickzack-Dodo im All
 2026-12-20
 
