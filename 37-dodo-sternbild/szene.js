@@ -50,6 +50,20 @@ export function erzeugeWeltraum(szene) {
     verbindeSterne(szene);
 }
 
+export function erzeugeInfotafel(szene) {
+    const geo = new THREE.PlaneGeometry(4, 2.5);
+    const mat = new THREE.MeshBasicMaterial({ 
+        color: 0x050a1a, 
+        transparent: true, 
+        opacity: 0.15,
+        side: THREE.DoubleSide 
+    });
+    const tafel = new THREE.Mesh(geo, mat);
+    tafel.position.set(-3.5, 0, 0);
+    tafel.rotation.y = Math.PI * 0.2;
+    szene.add(tafel);
+}
+
 function erzeugeSternSchicht(anzahl, minRadius, maxRadius, punktGroesse, deckkraft, textur, milchstrasse = false) {
     const geo = new THREE.BufferGeometry();
     const pos = [];
@@ -111,14 +125,14 @@ function erzeugeHintergrund(szene) {
     hintergrundGruppe = new THREE.Group();
     const punktTextur = erzeugeSternTextur(false);
 
-    // Tausende feine Hintergrundsterne in tiefer Kugelschale
-    hintergrundGruppe.add(erzeugeSternSchicht(2200, 28, 120, 0.42, 0.85, punktTextur, false));
-    // Nähere, etwas hellere Sterne für spürbare Parallax-Tiefe
-    hintergrundGruppe.add(erzeugeSternSchicht(420, 18, 70, 0.75, 0.9, punktTextur, false));
-    // Zartes Milchstraßenband quer über den Nachthimmel
-    hintergrundGruppe.add(erzeugeSternSchicht(1400, 45, 110, 0.62, 0.52, punktTextur, true));
+    hintergrundGruppe.add(erzeugeSternSchicht(3000, 80, 150, 0.4, 0.85, punktTextur, false));
+    hintergrundGruppe.add(erzeugeSternSchicht(800, 35, 80, 0.6, 0.9, punktTextur, false));
+    hintergrundGruppe.add(erzeugeSternSchicht(80, 15, 40, 1.0, 0.95, punktTextur, false));
+    hintergrundGruppe.add(erzeugeSternSchicht(2000, 50, 120, 0.55, 0.6, punktTextur, true));
 
     szene.add(hintergrundGruppe);
+    const ambient = new THREE.AmbientLight(0x404455, 1.5);
+    szene.add(ambient);
 }
 
 // Feste 3D-Koordinaten für die Dodo-Silhouette: Schnabel, Kopf, Hals, Rücken, Schwanz, Bauch, Fuß1, Fuß2, Flügel
@@ -180,11 +194,12 @@ export function funkleSterne() {
         s.schein.scale.setScalar(scheinSkala);
         s.schein.material.opacity = 0.4 + 0.15 * welle;
     });
-    if (hintergrundGruppe) {
+    if (hintergrundGruppe && hintergrundGruppe.children.length > 0) {
         hintergrundGruppe.rotation.y = zeit * 0.002;
         hintergrundGruppe.rotation.z = Math.sin(zeit * 0.05) * 0.01;
-        // Subtiler Puls-Effekt für das Milchstraßenband
-        hintergrundGruppe.children[2].material.opacity = 0.4 + 0.12 * Math.sin(zeit * 0.5);
+        // Subtiler Puls-Effekt für das Milchstraßenband (letztes Element der Gruppe)
+        const milch = hintergrundGruppe.children[hintergrundGruppe.children.length - 1];
+        milch.material.opacity = 0.35 + 0.18 * Math.sin(zeit * 0.4);
     }
 }
 
@@ -192,9 +207,10 @@ function verbindeSterne(szene) {
     if (verbindungsGruppe) szene.remove(verbindungsGruppe);
     verbindungsGruppe = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({
-        color: 0xadcce9,
+        color: 0x88bbff,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending
     });
 
     // Indizes verbinden: Schnabel-Kopf-Hals-Rücken-Schwanz-Bauch-Hals, Bauch-Füße, Rücken-Flügel-Bauch
