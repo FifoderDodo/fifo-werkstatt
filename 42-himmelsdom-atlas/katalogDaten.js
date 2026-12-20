@@ -286,32 +286,31 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-    // M216: Zentrale Anti-Fuzzy-Logik für präzise Linienkanten
+    // M216: Präzise Linienkanten durch geglättete Alpha-Interpolation
     const batchMat = new THREE.ShaderMaterial({ 
       uniforms: { 
-        uZeit: { value: 0 }, 
-        uOpazitaetGlobal: { value: 0.85 }, 
-        uAntiFuzzy: { value: 0.08 } 
+        uOpazitaetGlobal: { value: 0.9 }, 
+        uSchwellenwert: { value: 0.15 } 
       }, 
       vertexShader: `
         varying vec3 vColor;
-        varying float vDistFade;
+        varying float vAlpha;
         void main() {
           vColor = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          float zDist = length(mvPos.xyz);
-          vDistFade = smoothstep(150.0, 20.0, zDist);
+          float d = length(mvPos.xyz);
+          vAlpha = smoothstep(200.0, 50.0, d);
           gl_Position = projectionMatrix * mvPos;
         }
       `,
       fragmentShader: `
-        uniform float uOpazitaetGlobal, uAntiFuzzy;
+        uniform float uOpazitaetGlobal, uSchwellenwert;
         varying vec3 vColor;
-        varying float vDistFade;
+        varying float vAlpha;
         void main() {
-          float alpha = uOpazitaetGlobal * (0.3 + vDistFade * 0.7);
-          float edge = smoothstep(uAntiFuzzy, uAntiFuzzy + 0.02, alpha);
-          gl_FragColor = vec4(vColor, edge * 0.85);
+          float a = vAlpha * uOpazitaetGlobal;
+          if (a < uSchwellenwert) discard;
+          gl_FragColor = vec4(vColor, a);
         }
       `,
     transparent: true,
