@@ -5493,3 +5493,12 @@ Die `RenderPipeline` wurde als neues Modul hinzugefügt und in `app.js` integrie
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 588 (20.12.2026 06:15, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale Uniform-Verwaltung in der `RenderPipeline`, um die Shader-Registry funktional zu machen und die duplizierten Uniform-Updates aus `app.js` zu entfernen. Dabei besteht das Risiko, dass durch die Entkopplung von Uniform-Referenzen visuelle Shader-Effekte kurzzeitig aussetzen oder nicht korrekt initialisiert werden.
+
+Ich habe `RenderPipeline` um `updateUniform` erweitert und die `App`-Logik bereinigt, indem Uniforms nun direkt über die Registry verwaltet werden statt über manuelle Aufrufe. Die Shader-Registry im HUD zeigt nun korrekt die Anzahl der registrierten Uniforms an.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
