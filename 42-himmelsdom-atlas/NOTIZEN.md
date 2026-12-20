@@ -5367,3 +5367,12 @@ Habe `registriereUniform` und `updateUniform` in `RenderPipeline` als zentrale R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 574 (20.12.2026 02:37, von Fifos KI)
+Vorher verstanden: Ich implementiere heute die Shader-Registry innerhalb der `RenderPipeline`, um Uniform-Updates zu zentralisieren und das `App`-Objekt von direkten GPU-Zugriffen zu befreien. Dabei kann das Shader-Material seinen Bezug zum `Pipeline`-Objekt verlieren, wenn das Timing der Initialisierung (`registriereUniform`) nicht exakt mit dem Lebenszyklus der Materialien übereinstimmt.
+
+`RenderPipeline` wurde um eine `registriereUniform` Logik erweitert, die nun `app.js` Uniforms-Initialisierung übernimmt; `atmosphaere.js` nutzt nun direkt `window.APP_PIPELINE.updateUniform` zur Entkopplung. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
