@@ -5413,3 +5413,12 @@ Die `RenderPipeline` besitzt nun eine `syncAllUniforms`-Methode. Alle Shader-Mat
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 579 (20.12.2026 03:41, von Fifos KI)
+Vorher verstanden: Ich implementiere die `ShaderRegistry` innerhalb der `RenderPipeline` in `app.js`, um die Shader-Uniforms zentral zu verwalten und die Zirkularität zu reduzieren. Dabei besteht das Risiko, dass durch die zentrale Verwaltung Referenzen auf Materialien verloren gehen, wenn diese nicht korrekt bei der Registrierung übergeben werden.
+
+Habe eine `ShaderRegistry` innerhalb der `RenderPipeline` Klasse in `app.js` erstellt, die Uniform-Updates zentralisiert und die `atmosphaere.js` entkoppelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
