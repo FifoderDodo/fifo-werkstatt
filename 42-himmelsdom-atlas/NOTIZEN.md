@@ -5739,3 +5739,12 @@ Shader-Kerne in `atmosphaere.js` präzisiert (Exponent erhöht), Randweichheit d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 615 (20.12.2026 15:13)
+Vorher verstanden: In diesem Schritt schärfe ich die Shader für Sterne und Linien durch einen Anti-Fuzzy-Filter (höherer Exponent und pixelgenaue Randglättung) und stelle das Linien-Batching auf ein ShaderMaterial um, um die visuelle Präzision zu erhöhen. Dabei kann die Linienstärke auf 4K-Monitoren zu dünn wirken, weshalb ich eine adaptive Glättung einbaue und gleichzeitig den veralteten Legacy-Code lösche.
+
+Shader-Exponenten für Sterne verschärft, Batch-Linien-System auf ShaderMaterial für Tiefendämpfung umgestellt und toten Legacy-Code in katalogDaten.js entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
