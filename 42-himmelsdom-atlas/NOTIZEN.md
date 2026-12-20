@@ -5322,3 +5322,12 @@ Ich habe die `RenderPipeline` um eine `registriereUniform`-Methodik erweitert un
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI-Elemente am linken Rand nehmen einen signifikanten Teil des Bildschirms ein und wirken visuell schwer, was den Gesamteindruck des 'Himmelsdoms' schmälert. Das Sektor-Radar ist teilweise durch andere UI-Elemente verdeckt oder wirkt überlagert. Die Sterne sind teils als zu große, unnatürliche f Behebe genau das.
 ```
+
+## Teil 569 (20.12.2026 01:25, von Fifos KI)
+Vorher verstanden: Ich führe die `RenderPipeline`-Klasse ein, um Uniform-Updates und Shader-Materialien zentral zu verwalten und die zirkulären Abhängigkeiten zu reduzieren. Dabei kann es schiefgehen, wenn die Referenzen in `atmosphaere.js` nicht korrekt auf die neue zentrale Registry zeigen.
+
+`RenderPipeline` in `app.js` erstellt; `atmosphaere.js` nutzt nun `window.APP_PIPELINE` für Uniform-Updates, um das God-Object `App` zu entlasten. FRAGE: Wäre eine explizite Event-Bus-Architektur für die Registry-Kommunikation sauberer als das globale Window-Objekt? (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'updateUniform')
+```
