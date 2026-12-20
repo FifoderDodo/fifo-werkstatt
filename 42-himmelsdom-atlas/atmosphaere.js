@@ -135,6 +135,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
     uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
     uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
+    uAntiFuzzy: 1.0,
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST
@@ -291,7 +292,7 @@ const FUNKEL_FRAGMENT_SHADER = `
   uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
   // M195: Atmosphäre-Uniforms
   uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
-  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
+  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv, uAntiFuzzy;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
   varying float vAltitude;  // M195: Höhenwinkel in Grad
@@ -336,8 +337,8 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Anti-Fuzzy: Randglättung abhängig von der Punktgröße für konsistente Schärfe
-    float edge = 0.12 / max(1.0, vPointSize); 
+    // Anti-Fuzzy: Dynamische Schärfung durch uAntiFuzzy-Uniform für 4K-Präzision
+    float edge = (0.12 * clamp(uAntiFuzzy, 0.5, 2.0)) / max(0.8, vPointSize); 
     float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
     
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
@@ -537,14 +538,14 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.35;
-  _basisLeuchtStaerke = opt.leuchtStaerke ?? 1.4;
+  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.65;
+  _basisLeuchtStaerke = opt.leuchtStaerke ?? 0.85;
   getPipe() ? getPipe().updateUniform("uBloomSchwelle", _basisBloomSchwelle) : holeUniform("uBloomSchwelle", 0.72).value = _basisBloomSchwelle;
   getPipe() ? getPipe().updateUniform("uLeuchtStaerke", _basisLeuchtStaerke) : holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE).value = _basisLeuchtStaerke;
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0) : holeUniform("uNahDistanz", 12.0).value = opt.nahDistanz ?? 14.0;
+  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 22.0) : holeUniform("uNahDistanz", 12.0).value = opt.nahDistanz ?? 22.0;
   getPipe() ? getPipe().updateUniform("uFernDistanz", opt.fernDistanz ?? 250.0) : holeUniform("uFernDistanz", 550.0).value = opt.fernDistanz ?? 250.0;
   holeUniform("uLodMinOpazitaet", 0.92).value = opt.minOpazitaet ?? 0.65;
 }
