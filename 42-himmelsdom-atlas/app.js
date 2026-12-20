@@ -1,5 +1,5 @@
 // app.js – Haupteinstiegspunkt für die Himmelsdom-Simulation
-import { buehne, steuerung } from "./buehne.js"; import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js"; import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms } from "./atmosphaere.js"; import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js"; import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; import { Store, Events } from "./stateMachine.js";
+import { buehne, steuerung } from "./buehne.js"; import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js"; import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont } from "./atmosphaere.js"; import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus, UIOverlay } from "./katalogUI.js"; import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; import { Store, Events } from "./stateMachine.js";
 
 window.THREE = THREE;
 
@@ -120,7 +120,6 @@ export function waehleSternbildGlobal(sb) {
 
 export const App = {
   himmelRotation: null,
-  hinweisTimer: null,
   galaktischerKern: null,
   resonanzRinge: [],
   kernHalo: null,
@@ -132,18 +131,14 @@ export const App = {
   simulierteSekunden: 0,
   basisDatum: new Date(2026, 4, 12, 22, 0, 0).getTime(),
   _frameZaehler: 0,
+  uiOverlay: null,
 
   hideHinweis() {
-    const hinweisBox = document.getElementById("hinweisBox");
-    if (hinweisBox) hinweisBox.style.opacity = "0";
+    this.uiOverlay?.hideHinweis();
   },
 
   resetHinweis() {
-    const hinweisBox = document.getElementById("hinweisBox");
-    if (this.hinweisTimer) clearTimeout(this.hinweisTimer);
-    this.hinweisTimer = setTimeout(() => {
-      if (hinweisBox && !Store.get("ruhe.aktiv")) hinweisBox.style.opacity = "0.75";
-    }, 4000);
+    this.uiOverlay?.resetHinweis();
   },
 
   starte() {
@@ -157,16 +152,16 @@ export const App = {
     const pipe = Renderer.pipeline;
     initialisiereAtmosphaereUniforms(pipe);
 
-  const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
-  sternMesh.frustumCulled = false;
-  this.himmelRotation.add(sternMesh);
+    const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
+    sternMesh.frustumCulled = false;
+    this.himmelRotation.add(sternMesh);
 
-  erzeugeSternenstaub(this.himmelRotation, 1000);
+    erzeugeSternenstaub(this.himmelRotation, 1000);
     erzeugeDeepSpaceNebel(this.himmelRotation);
-    // Sternschnuppen werden in himmel.js erzeugt und via aktualisiereHimmel gepflegt
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
     erzeugeIAUGrenzen(this.himmelRotation);
     erzeugeKometen(this.himmelRotation);
+    erzeugeAtmosphaerenHorizont(this.himmelRotation);
 
     aktiviereSternFunkeln(sternMesh);
     aktiviereSpektralFarben(true);
@@ -209,33 +204,9 @@ export const App = {
     initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
     initialisiereAtlasExport(STERNBILDER);
 
+    this.uiOverlay = new UIOverlay(Renderer.pipeline);
     this.verbindeEvents();
     Store.hydriere();
-    
-    // Shader-Registry Toggle
-    const srKnopf = document.getElementById("shaderRegistryKnopf");
-    const srPanel = document.getElementById("shaderRegistryPanel");
-    if (srKnopf && srPanel) {
-      srKnopf.addEventListener("click", () => {
-        const istSichtbar = srPanel.style.display === "block";
-        srPanel.style.display = istSichtbar ? "none" : "block";
-        srKnopf.classList.toggle("aktiv", !istSichtbar);
-        if (!istSichtbar) Renderer.pipeline.aktualisiereRegistryPanel();
-      });
-    }
-
-    // Zeit-Knopf Event-Handling
-    ["zeitPause", "zeit1x", "zeit10x", "zeit100x"].forEach((id, i) => {
-      const btn = document.getElementById(id);
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const speeds = [0, 1, 10, 100];
-          Store.set("zeit.speed", speeds[i]);
-          document.querySelectorAll("#zeitSteuerung .hud-knopf").forEach(b => b.classList.remove("aktiv"));
-          btn.classList.add("aktiv");
-        });
-      }
-    });
 
     const me = this;
     let _letzteZeit = performance.now();
@@ -285,57 +256,11 @@ export const App = {
   // erzeugeMeteore() entfernt – Sternschnuppen laufen zentral über himmel.js
 
   verbindeEvents() {
-    const kontrastKnopf = document.getElementById("kontrastKnopf");
-    if (kontrastKnopf) {
-      kontrastKnopf.addEventListener("click", () => {
-        const akt = !Store.get("ansicht.kontrastHoch");
-        Store.set("ansicht.kontrastHoch", akt);
-        Store.emit("ansicht:kontrast", { aktiv: akt });
-        kontrastKnopf.classList.toggle("aktiv", akt);
-        const a11yEl = document.getElementById("a11yText");
-        if (a11yEl) a11yEl.textContent = akt ? "Hoher Kontrast aktiv" : "ARIA & Screenreader bereit";
-      });
-    }
-
-    Store.subscribe("fokus:wechsel", (p) => {
-      if (p?.sternbild) {
-        const a11yEl = document.getElementById("a11yText");
-        const katStatus = document.getElementById("katalogStatus");
-        const msg = `Sternbild: ${p.sternbild.name}`;
-        if (a11yEl) a11yEl.textContent = msg;
-        if (katStatus) katStatus.textContent = msg;
-      }
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (e.target?.tagName === "INPUT" || e.target?.tagName === "TEXTAREA") return;
-      const k = e.key.toLowerCase();
-      const actions = {
-        "h": () => { const a = !Store.get("ruhe.aktiv"); Store.set("ruhe.aktiv", a); Store.emit(a ? "ruhe:an" : "ruhe:aus"); },
-        "r": () => resetKameraAufStandard(),
-        "0": () => resetKameraAufStandard(),
-        "+": () => Store.set("zeit.speed", (Store.get("zeit.speed") ?? 1) * 2),
-        "-": () => Store.set("zeit.speed", Math.max(0, (Store.get("zeit.speed") ?? 1) * 0.5)),
-        "escape": () => { if(Store.get("ruhe.aktiv")) { Store.set("ruhe.aktiv", false); Store.emit("ruhe:aus"); } }
-      };
-      if (actions[k]) {
-        actions[k]();
-        this.resetHinweis();
-      }
-    });
-
+    Store.subscribe("kamera:reset", () => resetKameraAufStandard());
     Renderer.gl.domElement.addEventListener("pointerdown", () => this.hideHinweis());
     Renderer.gl.domElement.addEventListener("pointermove", () => this.hideHinweis());
-
     Store.subscribe(Events.SPEKTRAL_TOGGLE, (p) => aktiviereSpektralFarben(p?.aktiv !== false));
     Store.subscribe("ansicht:kontrast", (p) => Renderer.aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
-    Store.subscribe("ruhe:an", () => {
-      document.querySelectorAll(".hud-glas, #hinweisBox, #katalogContainer").forEach(el => { el.style.opacity = "0"; el.style.pointerEvents = "none"; });
-    });
-    Store.subscribe("ruhe:aus", () => {
-      document.querySelectorAll(".hud-glas, #hinweisBox, #katalogContainer").forEach(el => { el.style.opacity = "1"; el.style.pointerEvents = "auto"; });
-      this.resetHinweis();
-    });
   },
 
   frame(dt) {
@@ -363,12 +288,7 @@ export const App = {
 
     this._frameZaehler++;
     if (this._frameZaehler % 15 === 0) {
-      const perfEl = document.getElementById("perfMonitor");
-      if (perfEl) {
-        const lodProzent = Math.round(this.drosselFaktor * 100);
-        perfEl.textContent = `${this.geglaetteteFrameZeit.toFixed(1)} ms | ${fps} FPS (${lodProzent}%)`;
-        perfEl.style.color = fps < 45 ? "#ffaa88" : fps < 55 ? "#ffd066" : "#7fa8ff";
-      }
+      this.uiOverlay?.aktualisierePerf(this.geglaetteteFrameZeit, fps, this.drosselFaktor);
     }
 
     const jetzt = jetztMs * 0.001;
@@ -388,17 +308,10 @@ export const App = {
     }
 
     if (this._frameZaehler % 10 === 0) {
-      if (document.getElementById("shaderRegistryPanel").style.display === "block") Renderer.pipeline.aktualisiereRegistryPanel();
-      const datumEl = document.getElementById("datumAnzeige");
-      if (datumEl) {
-        const aktZeit = new Date(this.basisDatum + this.simulierteSekunden * 1000);
-        const y = aktZeit.getFullYear();
-        const m = String(aktZeit.getMonth() + 1).padStart(2, "0");
-        const d = String(aktZeit.getDate()).padStart(2, "0");
-        const hh = String(aktZeit.getHours()).padStart(2, "0");
-        const mm = String(aktZeit.getMinutes()).padStart(2, "0");
-        datumEl.textContent = `${y}-${m}-${d} ${hh}:${mm}`;
+      if (document.getElementById("shaderRegistryPanel")?.style.display === "block") {
+        Renderer.pipeline.aktualisiereRegistryPanel();
       }
+      this.uiOverlay?.aktualisiereDatum(this.basisDatum, this.simulierteSekunden);
     }
 
     aktualisiereHimmel(Renderer.kamera, simDt);
