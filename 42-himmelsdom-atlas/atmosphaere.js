@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 72.0, // Schärferer Kern für Anti-Fuzzy Effekt
+    KERN_EXPONENT: 124.0, // M216: Ultra-scharfer Kern für Anti-Fuzzy-Präzision
     BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -13,8 +13,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
     BASIS_GROESSE: 340.0,
-    MIN_PUNKTGROESSE: 1.6, // Minimal vergrößert für bessere Sichtbarkeit bei hoher Res
-    MAX_PUNKTGROESSE: 3.8, // Gedeckelt gegen "klobige" Nahaufnahmen
+    MIN_PUNKTGROESSE: 1.8, // M216: Leicht erhöht für 4K-Klarheit
+    MAX_PUNKTGROESSE: 3.8, 
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -38,8 +38,8 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 9.0,
-    HALO_BASE: 0.0015,
+    HALO_EXPONENT: 14.0, // M216: Engeres Halo für mehr Definition
+    HALO_BASE: 0.0012,
     HALO_INTENSITAET_FAKTOR: 0.005,
     HALO_INTENSITAET_GLATT_START: 0.7,
     KERN_MULTIPLIKATOR: 2.7,
