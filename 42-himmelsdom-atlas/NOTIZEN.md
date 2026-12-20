@@ -5340,3 +5340,12 @@ Vorher verstanden: Ich implementiere das `ShaderRegistry`-Interface in der `Rend
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 571 (20.12.2026 01:57, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale Shader-Registry in `RenderPipeline`, um die Uniform-Verwaltung zu vereinheitlichen und Abhängigkeiten zu entflechten. Dabei kann es zu Problemen bei der Instanziierung kommen, wenn Referenzen auf `APP_PIPELINE` noch nicht global oder zum richtigen Zeitpunkt verfügbar sind.
+
+`app.js` wurde um eine `RenderPipeline`-Klasse erweitert, die als zentrale Registry für Shader-Uniforms fungiert. `atmosphaere.js` nutzt nun diese Pipeline-Instanz, um Shader-Werte konsistent zu aktualisieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
