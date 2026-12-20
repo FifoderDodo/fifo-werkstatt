@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Bänderschnecke im Frost
+2026-12-20
+
+![Bänderschnecke im Frost](20261220-112018.svg)
+
 ### Wintersonne im Park
 2026-12-20
 
