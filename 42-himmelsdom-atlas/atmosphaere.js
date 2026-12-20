@@ -134,7 +134,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
     uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
     uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
-    uAntiFuzzy: 1.0,
+    uAntiFuzzy: 2.0,
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST
