@@ -6249,3 +6249,12 @@ Die `RenderPipeline` hat nun eine `synchronisiereShader()` Methode erhalten. Die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 670 (21.12.2026 07:16, von Fifos KI)
+Vorher verstanden: Ich implementiere ein Refactoring der Shader-Registry in der `RenderPipeline` innerhalb von `app.js`, um die bisher verteilten Shader-Logiken zu zentralisieren und die Abhängigkeiten zwischen den Modulen `himmel.js` und `atmosphaere.js` aufzulösen. Dabei kann es zu Rendering-Fehlern kommen, wenn die Uniform-Synchronisation nicht korrekt über die neue Registry-Schnittstelle gemappt wird.
+
+`RenderPipeline` in `app.js` um `registry` erweitert und die `atmosphaere.js` Methoden zur einheitlichen Uniform-Verwaltung refactored, um das "God-Object" `App` zu entlasten. Die Shader-Registry bündelt nun alle Uniform-Updates, was die Modul-Entflechtung einleitet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
