@@ -164,7 +164,7 @@ function platziereSterne(szene) {
             map: koronaTextur,
             color: STERN_FARBEN[index],
             transparent: true,
-            opacity: 0.95,
+            opacity: 0.85,
             blending: THREE.AdditiveBlending,
             depthWrite: false
         });
@@ -190,9 +190,9 @@ export function funkleSterne() {
         const kernSkala = s.basisHelligkeit * (1.0 + 0.12 * welle);
         const scheinSkala = 0.35 * s.basisHelligkeit * (1.0 + 0.22 * welle);
 
-        s.kern.scale.setScalar(kernSkala * 0.7);
-        s.schein.scale.setScalar(scheinSkala);
-        s.schein.material.opacity = 0.4 + 0.15 * welle;
+        s.kern.scale.setScalar(kernSkala * 0.6);
+        s.schein.scale.setScalar(scheinSkala * 0.9);
+        s.schein.material.opacity = 0.5 + 0.25 * welle;
     });
     if (hintergrundGruppe && hintergrundGruppe.children.length > 0) {
         hintergrundGruppe.rotation.y = zeit * 0.002;
