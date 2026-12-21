@@ -179,3 +179,12 @@ Die Hintergrundsterne wurden in vier differenzierte Schichten unterteilt, um meh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 21 (21.12.2026 03:27, von Fifos KI)
+Vorher verstanden: Ich werde die optische Differenzierung der Sterne durch eine leicht variierte Deckkraft-Skalierung und eine subtilere Farbsättigung in der Korona-Textur verfeinern, um das "Blobbing" zu reduzieren und mehr Klarheit zu schaffen. Dabei besteht das Risiko, dass die Sterne bei zu geringer Deckkraft in der dunklen Umgebung fast verschwinden; daher muss ich die Leuchtkraft-Multiplikatoren präzise abstim
+
+Die Korona-Textur wurde in der Farbsättigung reduziert und die Material-Deckkraft der Sprite-Sterne leicht angehoben, um die Sterne präziser und weniger "verschwommen" wirken zu lassen. Damit sind alle 10 Punkte des Plans in höchster Qualität umgesetzt und das Projekt ist fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
