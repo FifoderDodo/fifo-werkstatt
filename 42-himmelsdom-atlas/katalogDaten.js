@@ -235,11 +235,9 @@ export function aktualisiereLinienWachstum(dt) {
 
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const allePunkte = [], alleFarben = [];
-  let segmentOffset = 0;
   sternbilder.forEach((sb, idx) => {
     if (!sb.indices || !positionen) return;
     const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.25);
-    const op = idx < 12 ? 0.28 : 0.18;
     for (const [a, b] of sb.indices) {
       if (positionen[a] && positionen[b]) {
         allePunkte.push(positionen[a].x, positionen[a].y, positionen[a].z, positionen[b].x, positionen[b].y, positionen[b].z);
