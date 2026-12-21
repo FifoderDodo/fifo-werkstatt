@@ -943,3 +943,7 @@
 ## Version 234 – 22.12.2026
 - Meilenstein: M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
 - In `PLAN.md` wurden die vier neuen Meilensteine M226–M229 für Version 234 eingetragen und M226 umgesetzt: `erzeugeSternenstaub` in `himmel.js` bildet nun ein diagonal über den Himmelsdom laufendes Milchstraßen-Band mit 7 gaußverteilten Sternhaufen-Verdichtungen und sichtbaren Gas-Filamenten, und in `atmosphaere.js` wurde `KERN_EXPONENT` auf `16.0` korrigiert, sodass die Hintergrundsterne als schar
+
+## Version 235 – 22.12.2026
+- Meilenstein: Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
+- Toter Code (`_funkelUniforms`, `_clusterUniforms`, ungenutzte Framezeit-Variablen, unsichere `c.material.opacity`-Schleife) sowie doppelte `aktualisiereKometen`/`aktualisiereDeepSpaceNebel`-Aufrufe wurden entfernt, die Nebel-/Filament-Shader geglättet, fehlende Emoji-Glyphen im Katalog-HUD durch klare Kürzel ersetzt und Katalog-Höhe sowie Sektor-Radar-Textbreite entzerrt (`SELBSTTEST OK`, `BROWSER
