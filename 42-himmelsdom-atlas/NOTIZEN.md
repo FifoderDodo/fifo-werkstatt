@@ -6295,3 +6295,12 @@ Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, indem ich 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 675 (21.12.2026 08:15)
+Vorher verstanden: Ich refactore die Shader-Registry in `app.js` und `atmosphaere.js`, um die Zirkularität zu brechen und eine zentrale Schnittstelle für Uniforms zu schaffen. Dabei kann eine falsche Referenzierung der `window`-Objekte die Shader-Initialisierung unterbrechen, weshalb ich eine explizite `RenderPipeline`-Instanz übergebe.
+
+Ich habe `RenderPipeline` in `app.js` als zentrale Instanz für Shader und Uniforms etabliert, die nun per Dependency Injection an die Module weitergereicht wird, anstatt sich auf globale `window`-Variablen zu verlassen. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: getPipe is not defined
+```
