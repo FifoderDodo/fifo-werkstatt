@@ -911,3 +911,7 @@
 ## Version 226 – 21.12.2026
 - Meilenstein: M220: Finales Performance-Profiling der Batch-Geometrien.
 - Implementierung einer distanzbasierten Sichtbarkeitsprüfung für `sternbildLinienBatch` in `app.js` mittels `lastDist` Hysterese zur Reduktion der Draw-Calls; M220 als abgeschlossen markiert. Den Fehler gleich repariert.
+
+## Version 227 – 21.12.2026
+- Meilenstein: Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
+- Meilenstein M220 in PLAN.md abgehakt und den Abschnitt für das nächste Mal vorbereitet.
