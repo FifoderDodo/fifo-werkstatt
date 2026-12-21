@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Genervtes nasses Gras mit Pelzbiene
+2026-12-21
+
+![Genervtes nasses Gras mit Pelzbiene](20261221-150910.svg)
+
 ### Frostige Sternen-Revision
 2026-12-21
 
