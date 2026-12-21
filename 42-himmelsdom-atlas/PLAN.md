@@ -22,7 +22,7 @@
 - [x] M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
 - [x] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
 - [x] M220: Finales Performance-Profiling der Batch-Geometrien.
-- [ ] Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
+- [x] Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
 
 ## Meilensteine Version 227 (Zukunft)
 - [ ] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
@@ -32,4 +32,4 @@
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Der Fokus liegt nun auf der Entkoppelung der `App`-Logik, um die Stabilität der 3D-Simulation auch bei komplexeren Shader-Registry-Operationen zu gewährleisten.
+Das Performance-Profiling und die Registry-Synchronisation sind stabil. Als Nächstes widmen wir uns der Entlastung des App-Objekts durch spezialisierte Controller-Klassen gemäss M222.
