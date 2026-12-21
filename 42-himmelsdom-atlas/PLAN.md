@@ -25,11 +25,11 @@
 - [x] Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
 
 ## Meilensteine Version 227 (Zukunft)
-- [ ] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
+- [x] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
 - [ ] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
 - [ ] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Das Performance-Profiling und die Registry-Synchronisation sind stabil. Als Nächstes widmen wir uns der Entlastung des App-Objekts durch spezialisierte Controller-Klassen gemäss M222.
+Die RenderPipeline verwaltet nun alle Shader-Instanzen zentral, was die Uniform-Updates vereinheitlicht. Als Nächstes folgt die Abstraktion der App-Logik in Controller-Klassen (M222), um app.js zu entschlacken.
