@@ -107,6 +107,7 @@ export function getPipe() {
 }
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
+  if (pipeline) setPipe(pipeline);
   const pipe = pipeline || getPipe();
   if (!pipe) return;
   
