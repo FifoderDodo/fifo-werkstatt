@@ -256,3 +256,12 @@ Die `sternbild.js` wurde angepasst, um die `LineBasicMaterial`-Eigenschaften fü
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 29 (21.12.2026 06:27, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist sehr gut, aber die Darstellung der Verbindungslinien zwischen den Sternen wirkt durch das statische 'LineBasicMaterial' etwas zu flach. Ich werde die `verbindeSterne`-Funktion so anpassen, dass die Linien einen sanfteren, lichtähnlichen Gradienten erhalten, um die astronomische Ästhetik zu vervollkommnen.
+
+Habe die Linien-Materialien in `sternbild.js` auf `AdditiveBlending` umgestellt und ein `BufferGeometry`-Attribut für Farben hinzugefügt, damit die Linien zu den Sternen hin sanft ausblenden, was einen natürlicheren Glanz erzeugt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
