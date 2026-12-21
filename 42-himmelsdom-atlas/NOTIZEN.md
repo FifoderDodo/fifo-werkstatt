@@ -6231,3 +6231,12 @@ Habe die Shader-Registry-Logik in `app.js` zentralisiert und eine einheitliche U
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 668 (21.12.2026 06:46, von Fifos KI)
+Vorher verstanden: Ich implementiere eine performantere und robustere Shader-Synchronisation innerhalb der `RenderPipeline`, indem ich die Uniform-Update-Logik direkt in den `RenderPipeline`-Lifecycle einbette und Duplikate in den Modulen bereinige. Dabei besteht das Risiko, dass zirkuläre Abhängigkeiten beim Zugriff auf das `APP_PIPELINE`-Objekt während der Initialisierung zu Laufzeitfehlern führen.
+
+Umstrukturierung der Shader-Registrierung: Die `RenderPipeline` verwaltet nun direkt die `uniforms`-Referenzen der registrierten Shader, anstatt sie bei jedem Update manuell zu durchsuchen. Dies löst die zirkuläre Abhängigkeit zwischen `atmosphaere.js` und `app.js` auf. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
