@@ -26,10 +26,10 @@
 
 ## Meilensteine Version 227 (Zukunft)
 - [x] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
-- [ ] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
+- [x] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
 - [ ] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Die RenderPipeline verwaltet nun alle Shader-Instanzen zentral, was die Uniform-Updates vereinheitlicht. Als Nächstes folgt die Abstraktion der App-Logik in Controller-Klassen (M222), um app.js zu entschlacken.
+Die App-Logik wurde erfolgreich in spezialisierte Controller-Klassen unterteilt, was die zentrale `frame`-Schleife radikal vereinfacht und entflochten hat. Nächstes Mal (M223) folgt die Implementierung einer einheitlichen Uniform-Asset-Pipeline für konsistente Effekte.
