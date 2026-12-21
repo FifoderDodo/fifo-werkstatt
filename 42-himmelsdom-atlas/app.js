@@ -18,10 +18,9 @@ export class RenderPipeline {
   }
   registriereShader(id, material, meta = {}) {
     this.shaderRegistry.set(id, { material, meta });
-    // Automatische Synchronisation bestehender Uniforms
     this.uniformRegistry.forEach((u, name) => {
       if (material.uniforms && material.uniforms[name]) {
-        material.uniforms[name].value = u.value;
+        material.uniforms[name] = u;
       }
     });
   }
@@ -36,16 +35,9 @@ export class RenderPipeline {
     if (!u) {
       u = { value: val };
       this.uniformRegistry.set(name, u);
+    } else {
+      u.value = val;
     }
-    u.value = val;
-
-    // Propagiere an alle registrierten Shader
-    this.shaderRegistry.forEach(entry => {
-      if (entry.material.uniforms && entry.material.uniforms[name]) {
-        entry.material.uniforms[name].value = val;
-      }
-    });
-
     const knopf = document.getElementById("shaderRegistryKnopf");
     if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
     this.aktualisiereRegistryPanel();
