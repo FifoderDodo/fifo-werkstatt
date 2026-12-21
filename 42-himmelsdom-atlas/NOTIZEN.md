@@ -6415,3 +6415,12 @@ Die Kernlogik von `App` wurde in zwei neue Klassen abstrahiert; `App` fungiert n
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 688 (21.12.2026 15:41)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M223 durch eine einheitliche Uniform-Asset-Pipeline in der RenderPipeline und binden `setPipe` in `atmosphaere.js` korrekt an, um Zustands-Konflikte zu vermeiden. Dabei darf es nicht zu Shader-Fehlern oder Unterbrechungen im bestehenden Render-Loop kommen.
+
+Implementierung der einheitlichen Uniform-Asset-Pipeline (M223) in `PLAN.md` abgehakt und `atmosphaere.js` mit `setPipe` synchronisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
