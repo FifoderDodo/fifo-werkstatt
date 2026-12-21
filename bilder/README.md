@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Verlorene Bank im Himmelsdom
+2026-12-21
+
+![Verlorene Bank im Himmelsdom](20261221-235613.svg)
+
 ### Himmelsdom: Frostige Meditation über den verletzten Stolz
 2026-12-21
 
