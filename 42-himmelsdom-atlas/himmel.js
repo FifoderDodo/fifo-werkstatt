@@ -91,30 +91,45 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   const pipeline = window.APP_PIPELINE;
   const staubGruppe = new THREE.Group();
   staubGruppe.name = "MilchstrassenStaub";
+  // Diagonale Ausrichtung über den sichtbaren Himmelsdom
+  staubGruppe.rotation.set(0.16, 0.0, 0.34);
 
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
   const groessen = new Float32Array(anzahl);
   const c = new THREE.Color();
-  const neigung = 0.49;
-  const cosN = Math.cos(neigung), sinN = Math.sin(neigung);
+
+  // 7 organische Sternhaufen-Verdichtungen entlang des Milchstraßen-Bandes
+  const haufenZentren = Array.from({ length: 7 }, (_, idx) => ({
+    th: (idx / 7) * Math.PI * 2 + 0.35,
+    band: Math.sin(idx * 1.9) * 0.08,
+    streuung: 0.14 + (idx % 3) * 0.04
+  }));
 
   for (let i = 0; i < anzahl; i++) {
-    const th = Math.random() * Math.PI * 2;
-    const band = (Math.random() + Math.random() + Math.random() - 1.5) * 0.22 + Math.sin(th * 2.0) * 0.035;
-    const r = 93 + Math.random() * 18;
-    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 2.35) * 0.5), 2) * 4.5);
-    const hue = naheBulge > 0.45 ? (0.11 + (Math.random() - 0.5) * 0.04) : (0.58 + (Math.random() - 0.5) * 0.05);
-    c.setHSL(hue, 0.28 + Math.random() * 0.18, 0.58 + Math.random() * 0.24);
-    groessen[i] = 0.95 + Math.pow(Math.random(), 2.6) * 1.45;
+    let th, band;
+    if (i < Math.floor(anzahl * 0.38)) {
+      const h = haufenZentren[i % haufenZentren.length];
+      const u1 = Math.max(0.0001, Math.random()), u2 = Math.random();
+      const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      const gauss2 = Math.sqrt(-2.0 * Math.log(Math.max(0.0001, Math.random()))) * Math.sin(2.0 * Math.PI * u2);
+      th = h.th + gauss * h.streuung;
+      band = h.band + gauss2 * (h.streuung * 0.55);
+    } else {
+      th = Math.random() * Math.PI * 2;
+      band = (Math.random() + Math.random() + Math.random() - 1.5) * 0.20 + Math.sin(th * 2.0) * 0.035;
+    }
 
-    const x = Math.cos(th) * Math.cos(band) * r;
-    const y0 = Math.sin(band) * r;
-    const z0 = Math.sin(th) * Math.cos(band) * r;
-    pos[i * 3] = x;
-    pos[i * 3 + 1] = y0 * cosN - z0 * sinN;
-    pos[i * 3 + 2] = y0 * sinN + z0 * cosN;
+    const r = 92 + Math.random() * 16;
+    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 4.71) * 0.5), 2) * 3.8);
+    const hue = naheBulge > 0.42 ? (0.10 + (Math.random() - 0.5) * 0.04) : (0.58 + (Math.random() - 0.5) * 0.06);
+    c.setHSL(hue, 0.35 + Math.random() * 0.22, 0.65 + Math.random() * 0.25);
+    groessen[i] = 1.1 + Math.pow(Math.random(), 2.2) * 2.1;
+
+    pos[i * 3] = Math.cos(th) * Math.cos(band) * r;
+    pos[i * 3 + 1] = Math.sin(band) * r;
+    pos[i * 3 + 2] = Math.sin(th) * Math.cos(band) * r;
     farben[i * 3] = c.r; farben[i * 3 + 1] = c.g; farben[i * 3 + 2] = c.b;
   }
 
@@ -123,7 +138,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uOpazitaet: { value: 0.34 } },
+    uniforms: { uOpazitaet: { value: 0.78 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -131,7 +146,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (95.0 / max(18.0, -mv.z)), 0.8, 1.75);
+        gl_PointSize = clamp(aGroesse * (135.0 / max(18.0, -mv.z)), 1.0, 3.2);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -141,16 +156,16 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 11.0) * (1.0 - d * 0.4);
-        gl_FragColor = vec4(vFarbe, kern * uOpazitaet);
+        float kern = exp(-d * d * 6.5) * (1.0 - d * 0.25);
+        gl_FragColor = vec4(mix(vFarbe, vec3(1.0), kern * 0.35), kern * uOpazitaet);
       }
     `,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
   staubGruppe.add(new THREE.Points(geo, mat));
 
-  // Zweite Schicht: Ultrazarter galaktischer Schleier entlang des Milchstrassen-Bandes
-  const filAnzahl = 240;
+  // Zweite Schicht: Weiche galaktische Gas-Filamente entlang des Milchstraßen-Bandes
+  const filAnzahl = 280;
   const filGeo = new THREE.BufferGeometry();
   const filPos = new Float32Array(filAnzahl * 3);
   const filCol = new Float32Array(filAnzahl * 3);
@@ -158,20 +173,17 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
 
   for (let i = 0; i < filAnzahl; i++) {
     const th = (i / filAnzahl) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
-    const band = (Math.random() + Math.random() - 1.0) * 0.14 + Math.sin(th * 2.0) * 0.04;
-    const r = 98 + Math.random() * 14;
-    const x = Math.cos(th) * Math.cos(band) * r;
-    const y0 = Math.sin(band) * r;
-    const z0 = Math.sin(th) * Math.cos(band) * r;
-    filPos[i * 3] = x;
-    filPos[i * 3 + 1] = y0 * cosN - z0 * sinN;
-    filPos[i * 3 + 2] = y0 * sinN + z0 * cosN;
+    const band = (Math.random() + Math.random() - 1.0) * 0.13 + Math.sin(th * 2.0) * 0.04;
+    const r = 96 + Math.random() * 14;
+    filPos[i * 3] = Math.cos(th) * Math.cos(band) * r;
+    filPos[i * 3 + 1] = Math.sin(band) * r;
+    filPos[i * 3 + 2] = Math.sin(th) * Math.cos(band) * r;
 
-    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 2.35) * 0.5), 2) * 5.0);
-    const hue = naheBulge > 0.45 ? 0.12 : 0.59;
-    c.setHSL(hue, 0.35, 0.40 + naheBulge * 0.12);
+    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 4.71) * 0.5), 2) * 3.8);
+    const hue = naheBulge > 0.42 ? 0.10 : 0.60;
+    c.setHSL(hue, 0.45, 0.46 + naheBulge * 0.16);
     filCol[i * 3] = c.r; filCol[i * 3 + 1] = c.g; filCol[i * 3 + 2] = c.b;
-    filGroesse[i] = 28.0 + Math.random() * 24.0 + naheBulge * 12.0;
+    filGroesse[i] = 28.0 + Math.random() * 24.0 + naheBulge * 14.0;
   }
 
   filGeo.setAttribute("position", new THREE.BufferAttribute(filPos, 3));
@@ -179,7 +191,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
 
   const filMat = new THREE.ShaderMaterial({
-    uniforms: { uFilamentOpazitaet: { value: 0.018 } },
+    uniforms: { uFilamentOpazitaet: { value: 0.085 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -187,7 +199,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (130.0 / max(18.0, -mv.z)), 18.0, 48.0);
+        gl_PointSize = clamp(aGroesse * (150.0 / max(18.0, -mv.z)), 18.0, 52.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -197,7 +209,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float wolke = exp(-d * d * 2.0) * (1.0 - d);
+        float wolke = exp(-d * d * 2.6) * (1.0 - d * d);
         gl_FragColor = vec4(vFarbe, wolke * uFilamentOpazitaet);
       }
     `,
