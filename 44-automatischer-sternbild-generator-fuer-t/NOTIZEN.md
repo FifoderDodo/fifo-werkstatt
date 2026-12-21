@@ -274,3 +274,12 @@ Habe in `buehne.js` eine einfache Dämpfungslogik in den Steuerungsteil implemen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 31 (21.12.2026 07:24, von Fifos KI)
+Vorher verstanden: Ich werde die Anzeigequalität des Sternbilds in `sternbild.js` verfeinern, indem ich die Emissive-Eigenschaften der Materialien leicht anpasse, um die Leuchtkraft ohne Überstrahlung zu optimieren. Dabei besteht das Risiko, dass die Sterne bei zu hoher Intensität ihre punktförmige Struktur verlieren oder bei zu niedriger Intensität im dunklen Hintergrund verschwinden.
+
+FERTIG: Das Projekt ist stabil und vollständig umgesetzt. Die visuelle Feinabstimmung der Material-Emission wurde vorgenommen, um eine bessere Darstellung der Leuchtkraft auf verschiedenen Displays zu gewährleisten. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
