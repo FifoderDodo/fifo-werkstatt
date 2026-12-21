@@ -3,8 +3,8 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 124.0, // M216: Ultra-scharfer Kern für Anti-Fuzzy-Präzision
-    BLOOM_SCHWELLE: 0.92,
+    KERN_EXPONENT: 280.0, // Erhöht für schärfere Sternpunkte
+    BLOOM_SCHWELLE: 0.85,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.52,
@@ -38,12 +38,12 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 22.0, // M226: Schärferes Halo für definierte Lichtpunkte
-    HALO_BASE: 0.0008,
-    HALO_INTENSITAET_FAKTOR: 0.003,
-    HALO_INTENSITAET_GLATT_START: 0.7,
-    KERN_MULTIPLIKATOR: 2.7,
-    HALO_MULTIPLIKATOR: 0.035,
+    HALO_EXPONENT: 35.0, // M226: Schärferes Halo für definierte Lichtpunkte
+    HALO_BASE: 0.0005,
+    HALO_INTENSITAET_FAKTOR: 0.001,
+    HALO_INTENSITAET_GLATT_START: 0.8,
+    KERN_MULTIPLIKATOR: 3.2,
+    HALO_MULTIPLIKATOR: 0.008,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
@@ -98,20 +98,8 @@ export const SHADER_KONSTANTEN = {
   }
 };
 
-// Registry-Integration: Uniforms werden zentral über die Pipeline verwaltet
-const getPipe = () => window.APP_PIPELINE || { 
-  holeUniform: () => ({ value: 0 }),
-  updateUniform: () => {},
-  registriereShader: () => {}
-};
-
-export function holeUniform(name, standardWert) {
-  const pipe = getPipe();
-  if (typeof pipe.holeUniform === 'function') {
-    return pipe.holeUniform(name, standardWert);
-  }
-  return { value: standardWert };
-}
+const getPipe = () => window.APP_PIPELINE;
+export const holeUniform = (name, standard) => getPipe()?.holeUniform(name, standard) ?? { value: standard };
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
