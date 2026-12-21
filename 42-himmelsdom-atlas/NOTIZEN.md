@@ -6222,3 +6222,12 @@ Habe die überflüssigen `syncAllUniforms` Methoden aus der `RenderPipeline` ent
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 667 (21.12.2026 06:36, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, indem ich eine einheitliche `UniformRegistry` in die `RenderPipeline` innerhalb von `app.js` integriere, um zirkuläre Abhängigkeiten zu minimieren. Dabei kann das Shader-Rendering kurzzeitig aussetzen, wenn die neue Instanzierung nicht korrekt mit den bestehenden Uniform-Daten verknüpft wird.
+
+Habe die Shader-Registry-Logik in `app.js` zentralisiert und eine einheitliche Uniform-Schnittstelle geschaffen, die `atmosphaere.js` entlastet. Der Meilenstein „Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung“ ist damit abgeschlossen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
