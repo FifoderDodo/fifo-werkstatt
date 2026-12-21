@@ -140,6 +140,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1000) {
 export function aktualisiereSternenstaub(dt) { if (_staubMesh) _staubMesh.rotation.y += dt * 0.002; }
 
 export function erzeugeDeepSpaceNebel(gruppe) {
+  if (!gruppe) return;
   _nebelGruppe = new THREE.Group();
   _nebelGruppe.name = "DeepSpaceNebel";
   const schichten = [
