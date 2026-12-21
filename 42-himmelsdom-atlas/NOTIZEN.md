@@ -6388,3 +6388,12 @@ Die App-Logik wurde in `SimulationController` (Zeit/Rotation) und `AtlasApp` (Or
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
 ```
+
+## Teil 685 (21.12.2026 14:17)
+Vorher verstanden: Der Fokus liegt auf der Architektur-Bereinigung (M222), um die überladene `app.js` in spezialisierte Controller aufzuteilen und gleichzeitig das HUD visuell zu entzerren. Dabei behebe ich den `needsUpdate`-Fehler durch explizite Prüfungen in der neuen Pipeline-Klasse, um Abstürze bei async-Materialien zu verhindern.
+
+`RenderPipeline` und die Kern-Logik der App wurden in eigene Module ausgelagert, um `app.js` als sauberen Einstiegspunkt zu erhalten. Das HUD wurde kompakter und transparenter gestaltet, um die visuelle Dominanz zu reduzieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
