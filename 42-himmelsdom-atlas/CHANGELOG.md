@@ -903,3 +903,7 @@
 ## Version 224 – 21.12.2026
 - Meilenstein: M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
 - Implementierung einer präziseren Pointer-Verarbeitung für mobile Endgeräte in `kameraSteuerung.js`, inklusive verbesserter Dämpfung und Touch-Zonen-Logik. M218 als abgeschlossen markiert.
+
+## Version 225 – 21.12.2026
+- Meilenstein: M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
+- Habe in `himmel.js` die Nebel-Shader um eine zeitbasierte `uGasWellenAmplitude` und eine neue `curlNoise`-Funktion erweitert, um organische, wabernde Gaswolken zu simulieren. Die `aktualisiereDeepSpaceNebel`-Logik wurde für flüssigere Übergänge angepasst.
