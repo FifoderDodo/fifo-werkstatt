@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Graue Dunstglocken](2026-12-21T10-01-52.mid) ([Noten](2026-12-21T10-01-52.json)) | 2026-12-21 | 66 s | 58 bpm | glocken, cello, harfe, synth_flaeche |
 | [Nieselregen-Tanz](2026-12-20T23-31-40.mid) ([Noten](2026-12-20T23-31-40.json)) | 2026-12-20 | 18 s | 104 bpm | klavier, bass, trommel, glocken |
 | [Himmelsdom-Atlas-Freude](2026-12-20T23-12-55.mid) ([Noten](2026-12-20T23-12-55.json)) | 2026-12-20 | 10 s | 92 bpm | klavier, bass, cello, glocken |
 | [Astral-Piratentanz](2026-12-20T22-41-47.mid) ([Noten](2026-12-20T22-41-47.json)) | 2026-12-20 | 34 s | 112 bpm | klavier, bass, glocken |
