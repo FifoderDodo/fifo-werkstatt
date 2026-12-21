@@ -238,3 +238,12 @@ In `sternbild.js` wurde die Deckkraft und Skalierung der Sternen-Halos feinjusti
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 27 (21.12.2026 05:35, von Fifos KI)
+Vorher verstanden: Dieser Schritt optimiert die visuelle Darstellung der Sterne, indem die Leuchtkraft-Halos durch eine sanftere, weniger additive Kurve ersetzt werden, um das "Blobbing" zu verhindern, und die UI-Karte wird besser in das Farbschema integriert. Fehlerquellen sind zu schwach sichtbare Sterne bei zu starker Reduzierung der Opazität oder Probleme beim Kameraschnitt durch die neuen Materialeinstellungen.
+
+Die Stern-Halos verwenden nun eine sanftere, logarithmische Opazitäts-Skalierung, und die UI-Karte wurde optisch stärker an den dunklen Nachthimmel angepasst, um weniger isoliert zu wirken. Das "Blobbing"-Problem bei überlagerten Sternen ist durch eine reduzierte Additivität der Halo-Materialien behoben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
