@@ -919,3 +919,7 @@
 ## Version 228 – 21.12.2026
 - Meilenstein: M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
 - Die `RenderPipeline` wurde um eine `registry` erweitert, in der sich `atmosphaere.js` und `himmel.js` nun ordnungsgemäß anmelden. Das HUD zeigt nun die tatsächliche Anzahl der registrierten Shader-Materialien an.
+
+## Version 229 – 21.12.2026
+- Meilenstein: M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
+- Die Kernlogik von `App` wurde in zwei neue Klassen abstrahiert; `App` fungiert nun nur noch als Koordinator. Funktionen wie `erzeugeEkliptik` und die galaktische Kern-Animation sind jetzt Teil des `SceneControllers`.
