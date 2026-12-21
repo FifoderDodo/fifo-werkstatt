@@ -6341,3 +6341,12 @@ Ich habe die `RenderPipeline` so erweitert, dass sie beim Registrieren eines Sha
 Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'registriereShader(material) {\n    if (material && material.uniforms) {\n      mat').)
 ```
+
+## Teil 680 (21.12.2026 09:36)
+Vorher verstanden: In diesem Schritt refactorn wir `RenderPipeline` zur zentralen Shader- und Uniform-Verwaltung mit sicherer Registrierung, Entkopplung und verbesserter HUD-Anzeige. Schiefgehen könnte, dass fehlerhaft referenzierte Uniforms oder nicht existierende Materialinstanzen Runtime-Ausnahmen verursachen, was wir durch Null-Checks verhindern.
+
+`RenderPipeline` bietet nun robuste `registriereShader` und `deregistriereShader` Methoden mit automatischer Uniform-Synchronisation und erweiterter Registry-Panel-Visualisierung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
