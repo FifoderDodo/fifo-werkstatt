@@ -516,15 +516,12 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  _basisBloomSchwelle = opt.bloomSchwelle ?? 0.85;
-  _basisLeuchtStaerke = opt.leuchtStaerke ?? 0.75;
-  const p = getPipe();
-  if (p?.updateUniform) {
-    p.updateUniform("uBloomSchwelle", _basisBloomSchwelle);
-    p.updateUniform("uLeuchtStaerke", _basisLeuchtStaerke);
-  } else {
-    holeUniform("uBloomSchwelle", 0.85).value = _basisBloomSchwelle;
-    holeUniform("uLeuchtStaerke", 0.75).value = _basisLeuchtStaerke;
+  const bloomSchwelle = opt.bloomSchwelle ?? 0.85;
+  const leuchtStaerke = opt.leuchtStaerke ?? 0.75;
+  const pipe = window.APP_PIPELINE;
+  if (pipe?.updateUniform) {
+    pipe.updateUniform("uBloomSchwelle", bloomSchwelle);
+    pipe.updateUniform("uLeuchtStaerke", leuchtStaerke);
   }
 }
 
