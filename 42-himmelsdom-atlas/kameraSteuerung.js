@@ -374,13 +374,13 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
   document.body.appendChild(_reiseBtn);
 
-  // Touch-Events
+  // Touch-Events mit präziserer Event-Abstraktion
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
     holeAudioContext();
     const jetzt = performance.now();
     
-    // Double-Tap Erkennung für Sternbild-Fokus
+    // Double-Tap Erkennung
     if (e.pointerType === "touch" || e.pointerType === "pen") {
       const seitLetzemTap = jetzt - _letzterTapZeit;
       if (seitLetzemTap <= DOPPEL_TAP_MAX_MS) {
@@ -435,11 +435,11 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
         const dy = e.clientY - _letzterZeiger.y;
         
         // Velocity für Inertia berechnen (pixel/ms -> normalisiert)
-        _velocity.x = dx / Math.max(1, dt * 1000) * 0.5;
-        _velocity.y = dy / Math.max(1, dt * 1000) * 0.5;
+        _velocity.x = dx / Math.max(1, dt * 1000) * 0.25;
+        _velocity.y = dy / Math.max(1, dt * 1000) * 0.25;
         
         // Direkte Rotation anwenden
-        const empfindlichkeit = 0.004;
+        const empfindlichkeit = 0.0035;
         _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - dx * empfindlichkeit;
         _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - dy * empfindlichkeit));
         
@@ -473,9 +473,9 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
     if (punkt && _aktivePunkte.size === 1) {
       const jetzt = performance.now();
       const dt = (jetzt - (punkt.zeit || jetzt)) / 1000;
-      if (dt > 0 && dt < 0.1) {
-        _velocity.x = (e.clientX - (_letzterZeiger?.x || 0)) / (dt * 1000) * 0.5;
-        _velocity.y = (e.clientY - (_letzterZeiger?.y || 0)) / (dt * 1000) * 0.5;
+      if (dt > 0 && dt < 0.2) {
+        _velocity.x = (e.clientX - (_letzterZeiger?.x || 0)) / (dt * 1000) * 0.25;
+        _velocity.y = (e.clientY - (_letzterZeiger?.y || 0)) / (dt * 1000) * 0.25;
       }
     }
     _aktivePunkte.delete(e.pointerId);
