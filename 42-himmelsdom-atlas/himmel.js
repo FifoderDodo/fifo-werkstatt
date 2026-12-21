@@ -39,7 +39,7 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
         // Feinere Basis für Sternenfeld-Punktgrößen zur Vermeidung von Klumpenbildung
-    groessen[i] = 0.8 + Math.pow(Math.random(), 3.2) * 3.5;
+    groessen[i] = 1.05 + Math.pow(Math.random(), 2.8) * 3.8;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -515,7 +515,7 @@ export function erzeugeKometen(gruppe) {
         uFarbe: { value: new THREE.Color(cfg.farbe) },
         uZeit: { value: 0 },
         uSchweifLaenge: { value: cfg.schweifLaenge },
-        uOpazitaet: { value: 0.6 }
+        uOpazitaet: { value: 0.40 }
       },
       vertexShader: `
         attribute float aAlter;
@@ -621,9 +621,166 @@ export function aktualisiereKometen(dt) {
     schweifMat.uniforms.uZeit.value += dt;
 
     if (k.bahnLinie.material) {
-      k.bahnLinie.material.opacity = 0.04 + 0.03 * Math.sin(schweifMat.uniforms.uZeit.value * 2.0);
+      k.bahnLinie.material.opacity = 0.015 + 0.01 * Math.sin(schweifMat.uniforms.uZeit.value * 2.0);
     }
 
     letztePos.copy(pos);
   }
+}
+
+// --- Veränderliche Doppelsternsysteme (M225) ---
+let _doppelsternGruppe = null;
+let _doppelsterne = [];
+let _doppelsternHaloMesh = null;
+
+export function erzeugeDoppelsternsysteme(gruppe) {
+  if (!gruppe || _doppelsternGruppe) return _doppelsternGruppe;
+  const pipeline = window.APP_PIPELINE;
+  _doppelsternGruppe = new THREE.Group();
+  _doppelsternGruppe.name = "Doppelsternsysteme";
+  _doppelsterne = [];
+
+  const systeme = [
+    { name: "Albireo-System", pos: [-45, 21, -28], neigung: [0.45, 0.25], radius: 2.8, tempo: 0.95, freq: 2.2, f1: 0xffbb66, f2: 0x66b8ff, m1: 0.36, m2: 0.24 },
+    { name: "Algol-Bedeckung", pos: [44, 20, -28], neigung: [-0.35, 0.55], radius: 2.6, tempo: 1.35, freq: 3.1, f1: 0xdbeeff, f2: 0xffcc88, m1: 0.34, m2: 0.25 },
+    { name: "Sirius-Paar", pos: [46, -16, -26], neigung: [0.62, -0.30], radius: 2.5, tempo: 0.85, freq: 1.8, f1: 0xaee8ff, f2: 0x99aaff, m1: 0.37, m2: 0.21 },
+    { name: "Mira-Veränderlicher", pos: [-45, -15, -26], neigung: [-0.50, -0.40], radius: 2.9, tempo: 0.72, freq: 2.6, f1: 0xff8855, f2: 0x77ccff, m1: 0.38, m2: 0.23 },
+    { name: "Mizar-Alkor", pos: [0, 32, -32], neigung: [0.28, 0.65], radius: 2.7, tempo: 1.10, freq: 2.0, f1: 0xf4f8ff, f2: 0x77e6cc, m1: 0.32, m2: 0.23 }
+  ];
+
+  const kernGeo = new THREE.SphereGeometry(1, 16, 16);
+  const anzahlSterne = systeme.length * 2;
+  const haloPos = new Float32Array(anzahlSterne * 3);
+  const haloFarben = new Float32Array(anzahlSterne * 3);
+  const haloPhasen = new Float32Array(anzahlSterne);
+  const haloFreqs = new Float32Array(anzahlSterne);
+  const haloGroessen = new Float32Array(anzahlSterne);
+
+  systeme.forEach((cfg, idx) => {
+    const sysKnoten = new THREE.Group();
+    sysKnoten.name = cfg.name;
+    sysKnoten.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    sysKnoten.rotation.set(cfg.neigung[0], cfg.neigung[1], 0);
+
+    const mat1 = new THREE.MeshBasicMaterial({ color: cfg.f1, transparent: true, opacity: 0.95 });
+    const mat2 = new THREE.MeshBasicMaterial({ color: cfg.f2, transparent: true, opacity: 0.92 });
+    const stern1 = new THREE.Mesh(kernGeo, mat1);
+    const stern2 = new THREE.Mesh(kernGeo, mat2);
+    stern1.scale.setScalar(cfg.m1);
+    stern2.scale.setScalar(cfg.m2);
+    sysKnoten.add(stern1, stern2);
+    _doppelsternGruppe.add(sysKnoten);
+
+    const c1 = new THREE.Color(cfg.f1);
+    const c2 = new THREE.Color(cfg.f2);
+    const i1 = idx * 2;
+    const i2 = idx * 2 + 1;
+    haloFarben[i1 * 3] = c1.r; haloFarben[i1 * 3 + 1] = c1.g; haloFarben[i1 * 3 + 2] = c1.b;
+    haloFarben[i2 * 3] = c2.r; haloFarben[i2 * 3 + 1] = c2.g; haloFarben[i2 * 3 + 2] = c2.b;
+    haloPhasen[i1] = idx * 1.1;
+    haloPhasen[i2] = idx * 1.1 + 1.5;
+    haloFreqs[i1] = cfg.freq;
+    haloFreqs[i2] = cfg.freq * 1.3;
+    haloGroessen[i1] = 1.35;
+    haloGroessen[i2] = 1.05;
+
+    _doppelsterne.push({
+      cfg, sysKnoten, stern1, stern2, mat1, mat2,
+      winkel: idx * 1.25, idx1: i1, idx2: i2
+    });
+  });
+
+  const haloGeo = new THREE.BufferGeometry();
+  haloGeo.setAttribute("position", new THREE.BufferAttribute(haloPos, 3));
+  haloGeo.setAttribute("color", new THREE.BufferAttribute(haloFarben, 3));
+  haloGeo.setAttribute("aPhase", new THREE.BufferAttribute(haloPhasen, 1));
+  haloGeo.setAttribute("aFreq", new THREE.BufferAttribute(haloFreqs, 1));
+  haloGeo.setAttribute("aGroesse", new THREE.BufferAttribute(haloGroessen, 1));
+
+  const haloMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uZeit: pipeline ? pipeline.holeUniform("uZeit", 0) : { value: 0 },
+      uOpazitaet: { value: 0.88 }
+    },
+    vertexShader: `
+      attribute float aPhase;
+      attribute float aFreq;
+      attribute float aGroesse;
+      uniform float uZeit;
+      varying vec3 vFarbe;
+      varying float vPuls;
+      void main() {
+        vFarbe = color;
+        float welle = 0.5 + 0.5 * sin(uZeit * aFreq + aPhase);
+        vPuls = 0.55 + 0.45 * welle;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(aGroesse * (0.95 + 0.35 * welle) * (500.0 / max(15.0, -mv.z)), 12.0, 34.0);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpazitaet;
+      varying vec3 vFarbe;
+      varying float vPuls;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float kern = exp(-d * d * 5.2);
+        float halo = exp(-d * d * 1.8) * 0.38;
+        gl_FragColor = vec4(vFarbe, (kern + halo) * vPuls * uOpazitaet);
+      }
+    `,
+    transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+
+  if (pipeline && typeof pipeline.registriereShader === "function") {
+    pipeline.registriereShader("Doppelsterne", haloMat, { typ: "Points", modul: "himmel" });
+  }
+
+  _doppelsternHaloMesh = new THREE.Points(haloGeo, haloMat);
+  _doppelsternHaloMesh.name = "DoppelsternHalos";
+  _doppelsternHaloMesh.frustumCulled = false;
+  _doppelsternGruppe.add(_doppelsternHaloMesh);
+
+  gruppe.add(_doppelsternGruppe);
+  aktualisiereDoppelsternsysteme(0, 0);
+  return _doppelsternGruppe;
+}
+
+const _tmpVec1 = new THREE.Vector3();
+const _tmpVec2 = new THREE.Vector3();
+
+export function aktualisiereDoppelsternsysteme(dt, jetzt) {
+  if (!_doppelsternGruppe || _doppelsterne.length === 0) return;
+  const t = typeof jetzt === "number" ? jetzt : performance.now() * 0.001;
+  const posAttr = _doppelsternHaloMesh?.geometry?.attributes?.position;
+
+  for (const ds of _doppelsterne) {
+    ds.winkel += dt * ds.cfg.tempo;
+    const r = ds.cfg.radius;
+    const x = Math.cos(ds.winkel) * r;
+    const z = Math.sin(ds.winkel) * r * 0.78;
+
+    ds.stern1.position.set(x * 0.35, 0, z * 0.35);
+    ds.stern2.position.set(-x * 0.65, 0, -z * 0.65);
+
+    const p1 = 0.7 + 0.3 * Math.sin(t * ds.cfg.freq + ds.idx1);
+    const p2 = 0.65 + 0.35 * Math.sin(t * ds.cfg.freq * 1.3 + ds.idx2);
+    ds.stern1.scale.setScalar(ds.cfg.m1 * (0.9 + 0.25 * p1));
+    ds.stern2.scale.setScalar(ds.cfg.m2 * (0.85 + 0.3 * p2));
+    ds.mat1.opacity = 0.75 + 0.25 * p1;
+    ds.mat2.opacity = 0.7 + 0.3 * p2;
+
+    if (posAttr) {
+      ds.sysKnoten.updateMatrixWorld();
+      _tmpVec1.copy(ds.stern1.position).applyMatrix4(ds.sysKnoten.matrixWorld);
+      _tmpVec2.copy(ds.stern2.position).applyMatrix4(ds.sysKnoten.matrixWorld);
+      // Da _doppelsternHaloMesh Kind von _doppelsternGruppe ist, in lokale Koordinaten umrechnen
+      _doppelsternGruppe.worldToLocal(_tmpVec1);
+      _doppelsternGruppe.worldToLocal(_tmpVec2);
+      posAttr.setXYZ(ds.idx1, _tmpVec1.x, _tmpVec1.y, _tmpVec1.z);
+      posAttr.setXYZ(ds.idx2, _tmpVec2.x, _tmpVec2.y, _tmpVec2.z);
+    }
+  }
+  if (posAttr) posAttr.needsUpdate = true;
 }
