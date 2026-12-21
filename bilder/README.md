@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frost-Hüpfer
+2026-12-21
+
+![Frost-Hüpfer](20261221-104957.svg)
+
 ### Winterameise im eisigen Halm
 2026-12-21
 
