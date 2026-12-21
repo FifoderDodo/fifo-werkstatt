@@ -6044,3 +6044,12 @@ Habe das `katalogContainer`-Layout überarbeitet, den `a11yBadge` und `uiOverlay
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 648 (21.12.2026 01:45, von Fifos KI)
+Vorher verstanden: Ich implementiere M217 durch die Einführung eines flexiblen HUD-Layouts, das die Steuerelemente durch ein CSS-Grid besser ausrichtet und die Abstände für eine klarere Trennung der logischen Gruppen optimiert. Dabei kann es zu Layout-Verschiebungen kommen, falls die CSS-Selektoren die neuen Klassen nicht korrekt greifen oder die Container-Größen nicht mit dem zentrierten 3D-View harmonieren.
+
+Ich habe das Layout im `katalogContainer` in `index.html` durch ein explizites `display: grid`-Layout für die Werkzeugleisten ersetzt und die `hud-knopf`-Stile für bessere Klickbarkeit und Entzerrung angepasst. Damit ist Meilenstein M217 abgeschlossen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
