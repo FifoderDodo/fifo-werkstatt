@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenkarte im Morgenlicht
 2026-12-21
 
-![Sternenkarte im Morgenlicht](20261221-090154.svg)
+![Sternenkarte im Morgenlicht](20261221-091200.svg)
 
 ### Himmelsdom: Pegasus im Zenit
 2026-12-20
