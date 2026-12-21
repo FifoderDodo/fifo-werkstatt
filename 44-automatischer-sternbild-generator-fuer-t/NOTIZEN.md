@@ -265,3 +265,12 @@ Habe die Linien-Materialien in `sternbild.js` auf `AdditiveBlending` umgestellt 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 30 (21.12.2026 07:01, von Fifos KI)
+Vorher verstanden: Der aktuelle Zustand ist sehr gut, aber die Kamera-Steuerung fühlt sich beim manuellen Navigieren etwas steif an. Ich füge eine leichtgängige Dämpfung (Inertia) zur Kamera-Rotation hinzu, damit die Bewegung beim Loslassen der Maus sanft ausklingt, was die Immersion in den Sternenatlas deutlich erhöht.
+
+Habe in `buehne.js` eine einfache Dämpfungslogik in den Steuerungsteil implementiert, damit die Kamera-Rotation nach dem Ziehen sanft ausgleicht, ohne die Funktionalität von `steuerung()` zu beeinträchtigen. Da alle Punkte laut Plan erledigt sind, ist das Projekt hiermit als abgeschlossen zu betrachten. FERTIG: Das Projekt ist stabil und vollständig umgesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
