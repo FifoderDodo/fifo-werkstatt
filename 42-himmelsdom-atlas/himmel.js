@@ -74,8 +74,8 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
         vSpektral = aSpektral;
         vGroesse = aGroesse;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        // Perspektivische Skalierung mit angepassten Limits für feinere Darstellung
-        gl_PointSize = clamp(aGroesse * uGlobalSize * (240.0 / max(12.0, -mv.z)), 1.2, 8.0);
+        // Sanftere Skalierung und Begrenzung der Punktgröße zur Entzerrung der Dichte
+        gl_PointSize = clamp(aGroesse * uGlobalSize * (180.0 / max(15.0, -mv.z)), 0.8, 6.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -85,16 +85,14 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       varying float vSpektral;
       varying float vGroesse;
       void main() {
-        vec2 p = gl_PointCoord - 0.5;
-        float d = length(p) * 2.0;
+        float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        // Kern + subtilerer Halo zur Vermeidung von Überstrahlung
-        float kern = exp(-d * d * 6.0);
-        float halo = exp(-d * d * 1.5) * 0.25;
-        float alpha = (kern + halo) * uOpazitaet;
-        // Spektrale Farbnuance im Halo
-        vec3 farbe = mix(vFarbe, vec3(1.0, 0.95, 0.85), halo * 0.5);
-        gl_FragColor = vec4(farbe, alpha);
+        // Quadratische Abnahme für einen weicheren Übergang und weniger Klumpenbildung
+        float intensity = 1.0 - d * d;
+        float alpha = intensity * intensity * uOpazitaet;
+        // Farbliche Subtilität: Halo ist schwächer und weniger gesättigt
+        vec3 farbe = mix(vFarbe, vec3(0.9, 0.95, 1.0), 0.2);
+        gl_FragColor = vec4(farbe, alpha * 0.85);
       }
     `,
     transparent: true,
