@@ -6379,3 +6379,12 @@ Uncaught ReferenceError: erzeugeGalaktischerKern is not defined
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\nimport { RenderPipeline } fro').)
 ```
+
+## Teil 684 (21.12.2026 14:03)
+Vorher verstanden: In diesem Schritt wird das „God-Object“ `App` in spezialisierte Klassen (`SimulationController`, `AtlasApp`) zerlegt, um die Logik von den Daten zu trennen. Dabei werden die Bau-Funktionen für Ekliptik und Galaktischen Kern nach `himmel.js` ausgelagert, um `app.js` zu entschlacken und Scope-Fehler zu vermeiden.
+
+Die App-Logik wurde in `SimulationController` (Zeit/Rotation) und `AtlasApp` (Orchestrierung) abstrahiert. Die visuellen Hilfskonstruktionen wurden in das `himmel`-Modul verschoben. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
+```
