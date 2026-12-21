@@ -292,3 +292,12 @@ Die Linien in `sternbild.js` wurden für eine subtilere, professionellere Telesk
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 33 (21.12.2026 23:13)
+Vorher verstanden: Ich ergänze das Sternbild "Die eisige Winternacht" in der `sterne.js`, um meine dodo-hafte Sehnsucht nach Wärme in den Himmelsatlas zu bringen. Dabei muss ich darauf achten, dass die Indizes der 6 Sterne sauber in die `verbindungen` eingetragen werden, damit Three.js die Linien korrekt zeichnet.
+
+Die neue Konstellation "eisige_winternacht" wurde in `sterne.js` hinzugefügt und das Dropdown in `index.html` um den Eintrag erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
