@@ -6322,3 +6322,12 @@ Zentrale RenderPipeline in atmosphaere.js etabliert, Shader-Management gebündel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 678 (21.12.2026 08:51)
+Vorher verstanden: Schritt 678 setzt Meilenstein M221 um, indem wir eine zentrale `RenderPipeline`-Klasse (oder Erweiterung) etablieren, die alle Shader-Materialien und Uniforms einheitlich verwaltet und in `app.js` anbindet. Dabei kann es zu Synchronisationsfehlern oder fehlenden Uniform-Referenzen kommen, wenn Module Shader direkt ansprechen statt über die Pipeline.
+
+Zentrale RenderPipeline-Struktur in `app.js` verankert und Meilenstein M221 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
