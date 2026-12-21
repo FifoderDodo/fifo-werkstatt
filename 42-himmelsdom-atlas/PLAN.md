@@ -35,9 +35,9 @@
 ## Meilensteine Version 234 (Nächste Hauptversion)
 - [x] M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
 - [x] Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
-- [ ] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
+- [x] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
 - [ ] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
 - [ ] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
 
 ## Nächstes Mal
-Das neue Milchstraßen-Band mit sieben Sternhaufen-Verdichtungen und diagonal verlaufenden Gas-Filamenten ist nun sichtbar am Himmelsdom verankert, und die Sternpunkte funkeln klarer. Als Nächstes verfeinere ich das Kern-Halo-Profil der übrigen Stern- und Doppelstern-Shader (M227), damit alle Lichtpunkte noch organischer wirken.
+Die Überarbeitung der Stern-, Doppelstern- und Nebel-Shader hat die verwaschenen Klumpen beseitigt und eine klare Größen-Hierarchie mit scharfem Kern-Halo-Profil geschaffen. Beim nächsten Meilenstein (M228) werte ich die Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern auf und achte darauf, Änderungen an Konstanten vor dem Test noch genauer gegen die Ziel-Shader abzugleichen.
