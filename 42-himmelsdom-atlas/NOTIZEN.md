@@ -6258,3 +6258,12 @@ Vorher verstanden: Ich implementiere ein Refactoring der Shader-Registry in der 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 671 (21.12.2026 07:30, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, indem ich die manuelle Material-Iteration in der `RenderPipeline` durch einen delegierten Update-Prozess innerhalb der Registry ersetze, um die Abhängigkeiten zwischen `App` und den Shader-Modulen zu entkoppeln; dabei kann eine fehlerhafte Synchronisation die Shader-Uniforms für einen Frame einfrieren.
+
+Habe `synchronisiereShader` in `RenderPipeline` auf `updateUniform` verlagert, um eine Push- statt Pull-Logik zu etablieren. Die `App`-Klasse entlastet ihre `frame`-Methode, indem sie nun die `RenderPipeline` direkt zur Uniform-Verwaltung nutzt, was die Modul-Entflechtung weiter vorantreibt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
