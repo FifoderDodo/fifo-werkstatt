@@ -133,7 +133,9 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uAntiFuzzy: 3.5,
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
-    uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST
+    uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
+    uNebelNoiseFaktor: 0.5,
+    uNebelTurbulenz: 0.1
   };
 
   Object.entries(uniformDefaults).forEach(([key, val]) => pipe.holeUniform(key, val));
@@ -449,6 +451,11 @@ export function aktiviereSternFunkeln(sternMesh) {
  * Erzeugt sanftes additives Galaxien-Leuchten mit tiefenstaffulierter Himmelskuppel-Ausrichtung.
  */
 export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, sternPositionen) {
+  // Distanzbasierte Dämpfung für das Zentrum zur Reduktion der Unruhe
+  zielGruppe.children.forEach(c => {
+    const dist = c.position.length();
+    c.material.opacity = Math.min(0.6, dist * 0.5);
+  });
   if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
   const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
   const posAttr = sternMesh.geometry.getAttribute("position");
