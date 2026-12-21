@@ -28,9 +28,9 @@
 - [x] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
 - [x] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
 - [x] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
-- [ ] Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
+- [x] Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
 - [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Die einheitliche Uniform-Asset-Pipeline (M223) wurde erfolgreich implementiert, wodurch Shader-Uniforms zentral synchronisiert und `setPipe` fehlerfrei eingebunden ist. Nächstes Mal (M224) widmen wir uns dem visuellen Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
+Die doppelten Shader-Logiken wurden erfolgreich in der zentralen `RenderPipeline` bereinigt und modular gestrafft. Nächstes Mal (M224) widmen wir uns dem visuellen Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
