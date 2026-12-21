@@ -145,6 +145,92 @@ export const Renderer = {
 };
 
 // ==========================================
+// KONTROLLER-KLASSEN: Abstraktion der Logik (M222)
+// ==========================================
+
+class SimulationController {
+  constructor() {
+    this.simulierteSekunden = 0;
+    this.basisDatum = new Date(2026, 4, 12, 22, 0, 0).getTime();
+    this.letzterFrameStempel = performance.now();
+    this.geglaetteteFrameZeit = 16.6;
+    this.drosselFaktor = 1.0;
+  }
+  update(dt) {
+    const jetztMs = performance.now();
+    const frameZeitMs = Math.max(0.1, jetztMs - this.letzterFrameStempel);
+    this.letzterFrameStempel = jetztMs;
+    this.geglaetteteFrameZeit += (frameZeitMs - this.geglaetteteFrameZeit) * 0.1;
+    const fps = Math.round(1000 / Math.max(1, this.geglaetteteFrameZeit));
+    if (this.geglaetteteFrameZeit > 20.0) this.drosselFaktor = Math.max(0.6, this.drosselFaktor - 0.01);
+    else if (this.geglaetteteFrameZeit < 16.0) this.drosselFaktor = Math.min(1.0, this.drosselFaktor + 0.02);
+    const zeitSpeed = Store.get("zeit.speed") ?? 1;
+    this.simulierteSekunden += dt * zeitSpeed * 120.0;
+    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (this.simulierteSekunden * 0.0000727);
+    return { himmelWinkel, fps, frameZeit: this.geglaetteteFrameZeit, drossel: this.drosselFaktor, jetzt: jetztMs * 0.001 };
+  }
+}
+
+class SceneController {
+  constructor(szene, rotationGroup) {
+    this.szene = szene;
+    this.himmelRotation = rotationGroup;
+    this.galaktischerKern = new THREE.Group();
+    this.resonanzRinge = [];
+    this.kernHalo = null;
+    this.kernZeit = 0;
+  }
+  initialisiere() {
+    this.erzeugeEkliptik();
+    this.erzeugeGalaktischerKern();
+  }
+  erzeugeEkliptik() {
+    const grp = new THREE.Group();
+    grp.rotation.z = 23.44 * (Math.PI / 180);
+    const pts = [];
+    for (let i = 0; i <= 128; i++) {
+      const th = (i / 128) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
+    }
+    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.08, depthWrite: false })));
+    this.himmelRotation.add(grp);
+  }
+  erzeugeGalaktischerKern() {
+    this.galaktischerKern.position.set(0, 16, -42);
+    this.galaktischerKern.rotation.x = 0.45;
+    const ringFarben = [0x2a488c, 0x3d3280, 0x1d5d7a];
+    [12, 19, 27].forEach((radius, i) => {
+      const pts = [];
+      for (let s = 0; s <= 64; s++) {
+        const th = (s / 64) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
+      }
+      const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.06 - i * 0.012, blending: THREE.AdditiveBlending, depthWrite: false });
+      const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+      ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
+      this.resonanzRinge.push(ring);
+      this.galaktischerKern.add(ring);
+    });
+    this.kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x22386e, transparent: true, opacity: 0.045, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.galaktischerKern.add(this.kernHalo);
+    this.szene.add(this.galaktischerKern);
+  }
+  update(dt) {
+    this.kernZeit += dt;
+    const resonanz = gibAudioResonanz() ?? (Math.sin(this.kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
+    this.galaktischerKern.scale.setScalar(1.0 + resonanz * 0.05);
+    this.galaktischerKern.rotation.z += dt * 0.015;
+    this.resonanzRinge.forEach((ring, idx) => {
+      ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
+      const puls = Math.sin(this.kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
+      ring.scale.setScalar(1.0 + (puls * 0.02 + resonanz * 0.025) * (1.0 + idx * 0.14));
+      ring.material.opacity = Math.min(0.65, (ring.userData.basisOpazitaet || 0.06) * (0.8 + (resonanz * 0.4 + puls * 0.3) * 0.45));
+    });
+    this.kernHalo.material.opacity = 0.035 + resonanz * 0.02;
+  }
+}
+
+// ==========================================
 // APP-LOGIK: Kosmische Simulation & UI
 // ==========================================
 
@@ -160,16 +246,9 @@ export function waehleSternbildGlobal(sb) {
 export const App = {
   pipeline: null,
   himmelRotation: null,
-  galaktischerKern: null,
-  resonanzRinge: [],
-  kernHalo: null,
-  kernZeit: 0,
+  simulation: null,
+  sceneCtrl: null,
   letzteKameraPos: new THREE.Vector3(),
-  letzterFrameStempel: performance.now(),
-  geglaetteteFrameZeit: 16.6,
-  drosselFaktor: 1.0,
-  simulierteSekunden: 0,
-  basisDatum: new Date(2026, 4, 12, 22, 0, 0).getTime(),
   _frameZaehler: 0,
   uiOverlay: null,
 
@@ -189,6 +268,10 @@ export const App = {
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
+
+    this.simulation = new SimulationController();
+    this.sceneCtrl = new SceneController(Renderer.szene, this.himmelRotation);
+    this.sceneCtrl.initialisiere();
 
     initialisiereAtmosphaereUniforms(Renderer.pipeline);
 
@@ -242,9 +325,6 @@ export const App = {
     initialisiereSektorHighlights(Renderer.szene);
     initialisiereSektorRadar(STERNBILDER, sternPositionen);
 
-    this.erzeugeEkliptik();
-    this.erzeugeGalaktischerKern();
-
     initialisiereKarte();
     const katalogEl = document.getElementById("katalogContainer") || document.body;
     initialisiereKameraSteuerung({
@@ -270,40 +350,6 @@ export const App = {
     });
   },
 
-  erzeugeEkliptik() {
-    const grp = new THREE.Group();
-    grp.rotation.z = 23.44 * (Math.PI / 180);
-    const pts = [];
-    for (let i = 0; i <= 128; i++) {
-      const th = (i / 128) * Math.PI * 2;
-      pts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
-    }
-    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.08, depthWrite: false })));
-    this.himmelRotation.add(grp);
-  },
-
-  erzeugeGalaktischerKern() {
-    this.galaktischerKern = new THREE.Group();
-    this.galaktischerKern.position.set(0, 16, -42);
-    this.galaktischerKern.rotation.x = 0.45;
-    const ringFarben = [0x2a488c, 0x3d3280, 0x1d5d7a];
-    [12, 19, 27].forEach((radius, i) => {
-      const pts = [];
-      for (let s = 0; s <= 64; s++) {
-        const th = (s / 64) * Math.PI * 2;
-        pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius * 0.72, 0));
-      }
-      const mat = new THREE.LineBasicMaterial({ color: ringFarben[i], transparent: true, opacity: 0.06 - i * 0.012, blending: THREE.AdditiveBlending, depthWrite: false });
-      const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
-      ring.userData = { basisOpazitaet: mat.opacity, phase: i * 1.3 };
-      this.resonanzRinge.push(ring);
-      this.galaktischerKern.add(ring);
-    });
-    this.kernHalo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x22386e, transparent: true, opacity: 0.045, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-    this.galaktischerKern.add(this.kernHalo);
-    Renderer.szene.add(this.galaktischerKern);
-  },
-
   verbindeEvents() {
     Store.subscribe("kamera:reset", () => resetKameraAufStandard());
     Renderer.gl.domElement.addEventListener("pointerdown", () => this.hideHinweis());
@@ -313,88 +359,52 @@ export const App = {
   },
 
   frame(dt) {
-    const jetztMs = performance.now();
-    const frameZeitMs = Math.max(0.1, jetztMs - this.letzterFrameStempel);
-    this.letzterFrameStempel = jetztMs;
-
-    this.geglaetteteFrameZeit += (frameZeitMs - this.geglaetteteFrameZeit) * 0.1;
-    const fps = Math.round(1000 / Math.max(1, this.geglaetteteFrameZeit));
-
-    if (this.geglaetteteFrameZeit > 20.0) {
-      this.drosselFaktor = Math.max(0.6, this.drosselFaktor - 0.01);
-    } else if (this.geglaetteteFrameZeit < 16.0) {
-      this.drosselFaktor = Math.min(1.0, this.drosselFaktor + 0.02);
-    }
-    Renderer.drosselFaktor = this.drosselFaktor;
-
-    const kontrastAktiv = Store.get("ansicht.kontrastHoch") || false;
-    Renderer.pipeline.updateUniform("uNahDistanz", kontrastAktiv ? 5.5 : 8.0);
-    Renderer.pipeline.updateUniform("uFernDistanz", 500.0);
-    Renderer.pipeline.updateUniform("uAntiFuzzy", kontrastAktiv ? 3.5 : 1.2);
-
-    this._frameZaehler++;
-    if (this._frameZaehler % 15 === 0) {
-      this.uiOverlay?.aktualisierePerf(this.geglaetteteFrameZeit, fps, this.drosselFaktor);
-    }
-
-    Renderer.pipeline.updateUniform("uZeit", jetztMs * 0.001);
-    const jetzt = jetztMs * 0.001;
+    const s = this.simulation.update(dt);
+    Renderer.drosselFaktor = s.drossel;
+    Renderer.pipeline.updateUniform("uZeit", s.jetzt);
     Renderer.validiereKamera();
 
     const camPos = Renderer.kamera.position;
     Renderer.kamera.userData.geschw = this.letzteKameraPos.distanceTo(camPos) / dt;
     this.letzteKameraPos.copy(camPos);
 
+    const kontrastAktiv = Store.get("ansicht.kontrastHoch") || false;
+    Renderer.pipeline.updateUniform("uNahDistanz", kontrastAktiv ? 5.5 : 8.0);
+    Renderer.pipeline.updateUniform("uAntiFuzzy", kontrastAktiv ? 3.5 : 1.2);
+
+    this._frameZaehler++;
+    if (this._frameZaehler % 15 === 0) {
+      this.uiOverlay?.aktualisierePerf(s.frameZeit, s.fps, s.drossel);
+      this.uiOverlay?.aktualisiereDatum(this.simulation.basisDatum, this.simulation.simulierteSekunden);
+      if (document.getElementById("shaderRegistryPanel")?.style.display === "block") Renderer.pipeline.aktualisiereRegistryPanel();
+    }
+
+    if (this.himmelRotation) this.himmelRotation.rotation.y = s.himmelWinkel;
+
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
     const simDt = dt * zeitSpeed;
-    this.simulierteSekunden += simDt * 120.0; // 1 Sekunde Echtzeit = 2 Minuten Himmelslauf bei 1x
-
-    const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (this.simulierteSekunden * 0.0000727);
-    if (this.himmelRotation) {
-      this.himmelRotation.rotation.y = himmelWinkel;
-    }
-
-    if (this._frameZaehler % 10 === 0) {
-      this.uiOverlay?.aktualisiereDatum(this.basisDatum, this.simulierteSekunden);
-      const panel = document.getElementById("shaderRegistryPanel");
-      if (panel && panel.style.display === "block") Renderer.pipeline.aktualisiereRegistryPanel();
-    }
 
     aktualisiereHimmel(Renderer.kamera, simDt);
     aktualisiereKometen(simDt);
     aktualisiereAtmosphaere(Renderer.kamera, simDt);
-
     aktualisiereDeepSpaceNebel(simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereLinienWachstum(dt);
     
-    // M220: Finales Performance-Profiling - Aggressives LOD-Culling mit Hysterese-Schutz
     if (this.sternbildLinienBatch) {
       const d = camPos.lengthSq();
-      if (Math.abs(d - this.sternbildLinienBatch.userData.lastDist) > 500) {
+      if (Math.abs(d - (this.sternbildLinienBatch.userData.lastDist || 0)) > 500) {
          this.sternbildLinienBatch.visible = d < 45000;
          this.sternbildLinienBatch.userData.lastDist = d;
       }
     }
 
+    this.sceneCtrl.update(dt);
     aktualisiereKameraSteuerung(dt);
     aktualisiereHimmelsKompass(Renderer.kamera);
-    aktualisiereSektorRadar(Renderer.kamera, himmelWinkel);
+    aktualisiereSektorRadar(Renderer.kamera, s.himmelWinkel);
     aktualisiereSternenLabels(Renderer.kamera);
     aktualisiereHimmelHighlight(dt);
-    aktualisierePulsarSignale(dt, jetzt);
-
-    // Kern
-    this.kernZeit += dt;
-    const resonanz = gibAudioResonanz() ?? (Math.sin(this.kernZeit * 1.4) * 0.5 + 0.5) * 0.35;
-    this.galaktischerKern.scale.setScalar(1.0 + resonanz * 0.05);
-    this.galaktischerKern.rotation.z += dt * 0.015;
-    this.resonanzRinge.forEach((ring, idx) => {
-      ring.rotation.z += dt * (idx % 2 === 0 ? 0.015 : -0.012);
-      const puls = Math.sin(this.kernZeit * 1.6 + ring.userData.phase) * 0.5 + 0.5;
-      ring.scale.setScalar(1.0 + (puls * 0.02 + resonanz * 0.025) * (1.0 + idx * 0.14));
-      ring.material.opacity = Math.min(0.65, (ring.userData.basisOpazitaet || 0.06) * (0.8 + (resonanz * 0.4 + puls * 0.3) * 0.45));
-    });
-    this.kernHalo.material.opacity = 0.035 + resonanz * 0.02;
+    aktualisierePulsarSignale(dt, s.jetzt);
   }
 };
 
