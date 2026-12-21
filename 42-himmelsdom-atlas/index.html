@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(14, 28, 56, 0.6); color: #e0eeff; border: 1px solid rgba(135, 195, 255, 0.3); border-radius: 5px; cursor: pointer; padding: 4px 8px; font-size: 0.72rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.85); border-color: rgba(180, 230, 255, 0.6); color: #ffffff; text-shadow: 0 0 8px rgba(160, 215, 255, 0.8); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 205, 0.75), rgba(20, 60, 140, 0.85)); border-color: rgba(180, 225, 255, 0.75); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 8px; left: 8px; width: 130px; max-height: 30vh; z-index: 900; padding: 4px 6px; font-size: 0.56rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.68; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(6, 14, 34, 0.48); border: 1px solid rgba(135, 195, 255, 0.14); border-radius: 7px; backdrop-filter: blur(8px); }
+    #katalogContainer { position: absolute; top: 8px; left: 8px; width: 156px; max-height: 46vh; z-index: 900; padding: 5px 7px; font-size: 0.56rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.72; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(6, 14, 34, 0.52); border: 1px solid rgba(135, 195, 255, 0.16); border-radius: 7px; backdrop-filter: blur(8px); }
     #katalogContainer:hover { opacity: 0.96; background: rgba(8, 18, 42, 0.78); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; color: #fff; padding: 2px 5px; font-size: 0.58rem; }
@@ -65,12 +65,12 @@
       <span id="datumAnzeige" style="font-size: 0.50rem; color: #7799ff; align-self: center; margin-left: 2px;">2026-05-12</span>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(135, 195, 255, 0.1);">
-      <button id="atlasExportKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="Export">📜</button>
-      <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="SVG">📐</button>
-      <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="Batch">📚</button>
-      <button id="atlasTactileToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="Taktil">⠃</button>
-      <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="Braille">⠁</button>
-      <button id="atlasGridToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.62rem;" title="Gitter">⬚</button>
+      <button id="atlasExportKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="Export">EXP</button>
+      <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="SVG">SVG</button>
+      <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="Batch">SET</button>
+      <button id="atlasTactileToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="Taktil">TAK</button>
+      <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="Braille">BRL</button>
+      <button id="atlasGridToggle" class="hud-knopf" style="padding: 2px 4px; font-size: 0.56rem;" title="Gitter">⊞</button>
     </div>
     <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
       <div id="exportAktuell" style="font-size: 0.65rem;">Vorbereitung…</div>
