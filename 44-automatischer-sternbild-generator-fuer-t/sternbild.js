@@ -235,7 +235,7 @@ export function erzeugeSternbild(szene, name = "orion") {
     stern.position.set(s.x, s.y, s.z);
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
-    // Punktförmiger Kern + feiner exponentieller Glanz ohne Scheiben-Wirkung
+    // Punktförmiger Kern + sanfterer Glanz mit reduzierter Additivität gegen Blobbildung
     const haloMat = new THREE.SpriteMaterial({
       map: s.nebel ? glowTex : glanzTex,
       color: s.farbe,
@@ -244,9 +244,9 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.15 : Math.max(0.35, 0.85 - s.mag * 0.12);
+    haloMat.userData.zielOpacity = s.nebel ? 0.12 : Math.max(0.25, 0.65 - s.mag * 0.08);
 
-    const haloWelt = s.nebel ? 2.4 : Math.max(0.55, 1.35 - s.mag * 0.15);
+    const haloWelt = s.nebel ? 2.4 : Math.max(0.6, 1.2 - s.mag * 0.1);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
     stern.add(halo);
@@ -264,7 +264,7 @@ export function erzeugeSternbild(szene, name = "orion") {
 export function zeigeTooltip(stern, position) {
   if (!tooltipEl) {
     tooltipEl = document.createElement("div");
-    tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:8px;background:rgba(10,16,38,0.86);backdrop-filter:blur(6px);border:1px solid rgba(140,175,255,0.4);box-shadow:0 4px 14px rgba(0,0,0,0.45);color:#f0f6ff;font-family:system-ui,sans-serif;font-size:13px;white-space:nowrap;display:none";
+    tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:6px;background:rgba(4,6,20,0.8);backdrop-filter:blur(8px);border:1px solid rgba(100,130,200,0.3);box-shadow:0 4px 12px rgba(0,0,0,0.6);color:#e0edff;font-family:system-ui,sans-serif;font-size:12px;white-space:nowrap;display:none";
     document.body.appendChild(tooltipEl);
   }
 
