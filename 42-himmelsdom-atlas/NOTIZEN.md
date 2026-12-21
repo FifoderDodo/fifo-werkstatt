@@ -6213,3 +6213,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  groesse(); los(jedesBild = (); steuerung(').)
 ```
+
+## Teil 666 (21.12.2026 06:21, von Fifos KI)
+Vorher verstanden: Ich implementiere den neuen Meilenstein „Politur: Shader-Registry & Render-Struktur“ durch Bereinigung toter Methoden in der `RenderPipeline`, um die Modul-Abhängigkeiten im `App`-Objekt sauberer zu trennen. Dabei achte ich besonders darauf, dass die `RenderPipeline` als zentrale Verwaltungsinstanz korrekt instanziiert wird, ohne Zyklen zu erzeugen, was bei Fehlern zu einem Black-Screen führen kan
+
+Habe die überflüssigen `syncAllUniforms` Methoden aus der `RenderPipeline` entfernt, da die `updateUniform` Methode nun bereits die zentrale Synchronisation übernimmt; zudem wurde die `App`-Logik für die Registry-Panel-Aktualisierung gestrafft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
