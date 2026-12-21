@@ -6240,3 +6240,12 @@ Umstrukturierung der Shader-Registrierung: Die `RenderPipeline` verwaltet nun di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 669 (21.12.2026 07:08, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, um die Kopplung zwischen App und Rendering zu lösen, indem ich die Update-Logik in die RenderPipeline-Klasse verlagere. Dabei kann es zu Synchronisationsfehlern kommen, wenn Uniforms während des Render-Loops nicht rechtzeitig aktualisiert werden.
+
+Die `RenderPipeline` hat nun eine `synchronisiereShader()` Methode erhalten. Die `App`-Logik wurde von der manuellen Uniform-Verwaltung entkoppelt und nutzt jetzt das zentrale Pipeline-Interface.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
