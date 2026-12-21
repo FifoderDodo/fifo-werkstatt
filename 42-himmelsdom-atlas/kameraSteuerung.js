@@ -374,13 +374,13 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
   document.body.appendChild(_reiseBtn);
 
-  // Touch-Events mit präziserer Event-Abstraktion
+    // M218: Optimierte Touch-Event-Abstraktion mit verbesserter Interaktions-Logik
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
     holeAudioContext();
     const jetzt = performance.now();
     
-    // Double-Tap Erkennung
+    // Double-Tap Erkennung mit präziserem Timing
     if (e.pointerType === "touch" || e.pointerType === "pen") {
       const seitLetzemTap = jetzt - _letzterTapZeit;
       if (seitLetzemTap <= DOPPEL_TAP_MAX_MS) {
@@ -423,22 +423,20 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
     if (_aktivePunkte.has(e.pointerId)) {
       const punkt = _aktivePunkte.get(e.pointerId);
       const jetzt = performance.now();
-      const dt = (jetzt - (punkt.zeit || jetzt)) / 1000;
+      const dt = Math.max(0.001, (jetzt - (punkt.zeit || jetzt)) / 1000);
       punkt.x = e.clientX;
       punkt.y = e.clientY;
       punkt.zeit = jetzt;
       
       if (_aktivePunkte.size === 1 && _letzterZeiger) {
-        // Single-Finger-Drag: Kamerarotation mit Velocity-Tracking
         e.preventDefault();
         const dx = e.clientX - _letzterZeiger.x;
         const dy = e.clientY - _letzterZeiger.y;
         
-        // Velocity für Inertia berechnen (pixel/ms -> normalisiert)
-        _velocity.x = dx / Math.max(1, dt * 1000) * 0.25;
-        _velocity.y = dy / Math.max(1, dt * 1000) * 0.25;
+        // Geglättete Velocity für mobile Endgeräte
+        _velocity.x = (dx / (dt * 1000)) * 0.15;
+        _velocity.y = (dy / (dt * 1000)) * 0.15;
         
-        // Direkte Rotation anwenden
         const empfindlichkeit = 0.0035;
         _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - dx * empfindlichkeit;
         _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - dy * empfindlichkeit));
