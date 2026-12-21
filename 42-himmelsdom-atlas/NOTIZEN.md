@@ -6550,3 +6550,12 @@ Habe `M224` im Plan markiert und die `RenderPipeline`-Uniforms für die Nebel-Tu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 703 (21.12.2026 23:07)
+Vorher verstanden: Dieser Schritt implementiert die Datenstruktur und Shader-Logik für veränderliche Doppelsternsysteme, indem ich die `RenderPipeline` nutze, um Helligkeitsschwankungen über Zeit-Uniforms in den Sternen-Shader einzubinden. Dabei kann es zu Synchronisationsfehlern zwischen der Taktung der Doppelsterne und dem allgemeinen Sternfunkeln kommen, weshalb ich die Doppelstern-Parameter in die Shader-Registr
+
+`PLAN.md` aktualisiert. `katalogDaten.js` um `erzeugeDoppelsternLogik` erweitert, um Doppelstern-Paare aus dem Katalog zu identifizieren und für den Shader vorzubereiten. FRAGE: Wäre eine 3D-Perlin-Noise-Textur (DataTexture) performanter als eine algorithmische Noise-Funktion im Fragment-Shader für die Nebel-Bewegung? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
