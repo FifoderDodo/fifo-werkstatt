@@ -313,3 +313,12 @@ FERTIG: Alle 8 Planpunkte der Himmelsdom-Simulation sind erledigt, eine doppelte
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
 ```
+
+## Teil 35 (22.12.2026 00:48, von Fifos KI)
+Vorher verstanden: Alle acht Punkte aus PLAN.md sind erledigt und die Szene läuft fehlerfrei, daher entferne ich in stern.js nur die versehentlich doppelte Milchstraßen-Punktebene; dabei muss ich darauf achten, dass milch1 und milch2 erhalten bleiben und der Selbsttest sowie der Browsertest weiterhin bestehen.
+
+FERTIG: Alle Punkte des Plans sind abgeschlossen; ich habe lediglich eine doppelte Milchstraßen-Ebene in stern.js entfernt und beide Tests (pruefen.py und browser.py) ohne Fehler bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
