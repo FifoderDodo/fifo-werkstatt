@@ -939,3 +939,7 @@
 ## Version 233 – 22.12.2026
 - Meilenstein: M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 - In `himmel.js` wurden `erzeugeDoppelsternsysteme` und `aktualisiereDoppelsternsysteme` ergänzt und in `app.js` in Szene, Animationsschleife sowie Shader-Registry (`Doppelsterne`) eingebunden; `PLAN.md` wurde mit `[x]` für M225 und dem Rückblick aktualisiert, und `pruefen.py 3d` sowie `browser.py 3d` liefen ohne Konsolefehler durch. Den Fehler gleich repariert.
+
+## Version 234 – 22.12.2026
+- Meilenstein: M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
+- In `PLAN.md` wurden die vier neuen Meilensteine M226–M229 für Version 234 eingetragen und M226 umgesetzt: `erzeugeSternenstaub` in `himmel.js` bildet nun ein diagonal über den Himmelsdom laufendes Milchstraßen-Band mit 7 gaußverteilten Sternhaufen-Verdichtungen und sichtbaren Gas-Filamenten, und in `atmosphaere.js` wurde `KERN_EXPONENT` auf `16.0` korrigiert, sodass die Hintergrundsterne als schar
