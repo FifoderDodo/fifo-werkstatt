@@ -6313,3 +6313,12 @@ Meilenstein M220 in PLAN.md abgehakt und den Abschnitt für das nächste Mal vor
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 677 (21.12.2026 08:29)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M221 durch Einführung einer zentralen RenderPipeline-Klasse in atmosphaere.js und deren Anbindung in app.js, um Shader-Materialien und Uniform-Updates sauber zu bündeln. Dabei darf es zu keinen Konflikten mit bestehenden Uniform-Referenzen kommen, weshalb alle Shader-Registrierungen in einer gemeinsamen Pipeline synchronisiert werden.
+
+Zentrale RenderPipeline in atmosphaere.js etabliert, Shader-Management gebündelt und Meilenstein M221 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
