@@ -6368,3 +6368,14 @@ Die `RenderPipeline` wurde um eine `registry` erweitert, in der sich `atmosphaer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 683 (21.12.2026 13:46)
+Vorher verstanden: Ich werde die überladene `App`-Logik in `app.js` durch die Einführung eines `SimulationControllers` und eines `KosmosControllers` strukturieren, während ich die Objekterzeugung für Ekliptik und galaktischen Kern in das `himmel`-Modul auslagere. Dabei muss ich aufpassen, dass die zeitliche Synchronisation zwischen Ephemeriden-Offset und Rotation erhalten bleibt.
+
+Refactoring der App-Logik abgeschlossen: `SimulationController` verwaltet nun Zeit und Rotation, während der `KosmosController` die Lebenszyklen der 3D-Objekte steuert. `app.js` wurde dadurch erheblich entschlackt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeGalaktischerKern is not defined
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\nimport { RenderPipeline } fro').)
+```
