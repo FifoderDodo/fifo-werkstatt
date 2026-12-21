@@ -98,15 +98,13 @@ export const SHADER_KONSTANTEN = {
   }
 };
 
-const getPipe = () => window.APP_PIPELINE;
-export const holeUniform = (name, standard) => {
-  const pipe = getPipe();
-  return pipe ? pipe.holeUniform(name, standard) : { value: standard };
-};
+export const getPipe = () => window.APP_PIPELINE;
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
-  const defs = {
+  if (!pipe) return;
+  
+  const uniformDefaults = {
     uZeit: 0,
     uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
     uKernExponent: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT,
@@ -130,13 +128,8 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST
   };
-  for (const [key, val] of Object.entries(defs)) {
-    if (pipe?.holeUniform) {
-      pipe.holeUniform(key, val);
-    } else {
-      holeUniform(key, val);
-    }
-  }
+
+  Object.entries(uniformDefaults).forEach(([key, val]) => pipe.holeUniform(key, val));
 }
 
 export const _funkelUniforms = {
@@ -175,9 +168,9 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   geo.rotateX(-Math.PI / 2);
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: holeUniform("uZeit", 0),
-      uAtmosphaereAktiv: holeUniform("uAtmosphaereAktiv", 1.0),
-      uRayleighBlauVerlust: holeUniform("uRayleighBlauVerlust", 0.65)
+      uZeit: getPipe()?.holeUniform("uZeit", 0),
+      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
+      uRayleighBlauVerlust: getPipe()?.holeUniform("uRayleighBlauVerlust", 0.65)
     },
     vertexShader: `
       varying vec3 vWorldPos;
@@ -407,24 +400,24 @@ export function aktiviereSternFunkeln(sternMesh) {
 
   const funkelMaterial = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: holeUniform("uZeit", 0),
-      uBloomSchwelle: holeUniform("uBloomSchwelle", 0.55),
-      uKernExponent: holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
-      uNahDistanz: holeUniform("uNahDistanz", 12.0),
-      uFernDistanz: holeUniform("uFernDistanz", 550.0),
-      uLodMinOpazitaet: holeUniform("uLodMinOpazitaet", 0.92),
-      uSpektralAktiv: holeUniform("uSpektralAktiv", 1.0),
-      uBewegungsFaktor: holeUniform("uBewegungsFaktor", 0.0),
-      uTaaAktiv: holeUniform("uTaaAktiv", 1.0),
-      uTaaStaerke: holeUniform("uTaaStaerke", 0.88),
-      uExtinktionsKoef: holeUniform("uExtinktionsKoef", 0.25),
-      uRayleighBlauVerlust: holeUniform("uRayleighBlauVerlust", 0.65),
-      uRayleighGruenVerlust: holeUniform("uRayleighGruenVerlust", 0.35),
-      uRayleighRotVerlust: holeUniform("uRayleighRotVerlust", 0.10),
-      uHorizontHoehe: holeUniform("uHorizontHoehe", 0),
-      uMinTransmission: holeUniform("uMinTransmission", 0.08),
-      uZenitTransmission: holeUniform("uZenitTransmission", 0.98),
-      uAtmosphaereAktiv: holeUniform("uAtmosphaereAktiv", 1.0)
+      uZeit: getPipe()?.holeUniform("uZeit", 0),
+      uBloomSchwelle: getPipe()?.holeUniform("uBloomSchwelle", 0.55),
+      uKernExponent: getPipe()?.holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
+      uNahDistanz: getPipe()?.holeUniform("uNahDistanz", 12.0),
+      uFernDistanz: getPipe()?.holeUniform("uFernDistanz", 550.0),
+      uLodMinOpazitaet: getPipe()?.holeUniform("uLodMinOpazitaet", 0.92),
+      uSpektralAktiv: getPipe()?.holeUniform("uSpektralAktiv", 1.0),
+      uBewegungsFaktor: getPipe()?.holeUniform("uBewegungsFaktor", 0.0),
+      uTaaAktiv: getPipe()?.holeUniform("uTaaAktiv", 1.0),
+      uTaaStaerke: getPipe()?.holeUniform("uTaaStaerke", 0.88),
+      uExtinktionsKoef: getPipe()?.holeUniform("uExtinktionsKoef", 0.25),
+      uRayleighBlauVerlust: getPipe()?.holeUniform("uRayleighBlauVerlust", 0.65),
+      uRayleighGruenVerlust: getPipe()?.holeUniform("uRayleighGruenVerlust", 0.35),
+      uRayleighRotVerlust: getPipe()?.holeUniform("uRayleighRotVerlust", 0.10),
+      uHorizontHoehe: getPipe()?.holeUniform("uHorizontHoehe", 0),
+      uMinTransmission: getPipe()?.holeUniform("uMinTransmission", 0.08),
+      uZenitTransmission: getPipe()?.holeUniform("uZenitTransmission", 0.98),
+      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0)
     },
     vertexShader: FUNKEL_VERTEX_SHADER,
     fragmentShader: FUNKEL_FRAGMENT_SHADER,
@@ -492,10 +485,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   geo.setAttribute("aStaerke", new THREE.Float32BufferAttribute(clusterStaerke, 1));
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uLeuchtStaerke: holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE),
-      uHaloWeichheit: holeUniform("uHaloWeichheit", SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT),
-      uKernKontrast: holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST),
-      uZeit: holeUniform("uZeit", 0)
+      uLeuchtStaerke: getPipe()?.holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE),
+      uHaloWeichheit: getPipe()?.holeUniform("uHaloWeichheit", SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT),
+      uKernKontrast: getPipe()?.holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST),
+      uZeit: getPipe()?.holeUniform("uZeit", 0)
     },
     vertexShader: CLUSTER_VERTEX_SHADER,
     fragmentShader: CLUSTER_FRAGMENT_SHADER,
@@ -521,29 +514,28 @@ export function konfiguriereBloomUniforms(opt = {}) {
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  getPipe() ? getPipe().updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0) : holeUniform("uNahDistanz", 14.0).value = opt.nahDistanz ?? 14.0;
-  getPipe() ? getPipe().updateUniform("uFernDistanz", opt.fernDistanz ?? 320.0) : holeUniform("uFernDistanz", 320.0).value = opt.fernDistanz ?? 320.0;
-  holeUniform("uLodMinOpazitaet", 0.92).value = opt.minOpazitaet ?? 0.52;
+  getPipe()?.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
+  getPipe()?.updateUniform("uFernDistanz", opt.fernDistanz ?? 320.0);
+  getPipe()?.updateUniform("uLodMinOpazitaet", opt.minOpazitaet ?? 0.52);
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
-  const val = aktiv ? 1.0 : 0.0;
-  getPipe() ? getPipe().updateUniform("uSpektralAktiv", val) : holeUniform("uSpektralAktiv", 1.0).value = val;
+  getPipe()?.updateUniform("uSpektralAktiv", aktiv ? 1.0 : 0.0);
 }
 
 export function justiereClusterHalo(opt = {}) {
   const w = opt.weichheit ?? 0.85;
   const k = opt.kernKontrast ?? 2.2;
-  getPipe() ? getPipe().updateUniform("uHaloWeichheit", w) : holeUniform("uHaloWeichheit", w).value = w;
-  getPipe() ? getPipe().updateUniform("uKernKontrast", k) : holeUniform("uKernKontrast", k).value = k;
+  getPipe()?.updateUniform("uHaloWeichheit", w);
+  getPipe()?.updateUniform("uKernKontrast", k);
 }
 
 export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
   const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 0.85 } = opt;
   if (sternbildName !== "Der Himmlische Nusssammler") return;
   justiereClusterHalo({ weichheit, kernKontrast });
-  const alt = holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE).value;
-  getPipe() ? getPipe().updateUniform("uLeuchtStaerke", alt * bloomFaktor) : holeUniform("uLeuchtStaerke", alt * bloomFaktor).value = alt * bloomFaktor;
+  const alt = getPipe()?.holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE)?.value || SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE;
+  getPipe()?.updateUniform("uLeuchtStaerke", alt * bloomFaktor);
 }
 
 export function konfiguriereTemporalStabilitaet(opt = {}) {
@@ -559,7 +551,7 @@ let _lastPerfLog = 0;
 
 export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
-  getPipe() ? getPipe().updateUniform("uZeit", zeit) : holeUniform("uZeit", 0).value = zeit;
+  getPipe()?.updateUniform("uZeit", zeit);
 
   // Horizontring nachreichen falls beim Setup noch kein Parent vorhanden war
   if (!_horizontMesh && kamera?.parent) {
@@ -584,7 +576,7 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   } else {
     _geglaetteteBewegung *= 0.9;
   }
-  getPipe() ? getPipe().updateUniform("uBewegungsFaktor", _geglaetteteBewegung) : holeUniform("uBewegungsFaktor", 0).value = _geglaetteteBewegung;
+  getPipe()?.updateUniform("uBewegungsFaktor", _geglaetteteBewegung);
 
   // Framezeit-Messung für Performance-Budget (< 16 ms)
   const jetzt = performance.now();
