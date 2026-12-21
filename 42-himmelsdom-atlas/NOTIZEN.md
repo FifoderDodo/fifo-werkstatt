@@ -6286,3 +6286,12 @@ Habe die Shader-Registry-Synchronisation verfeinert, indem Uniform-Updates nun z
 Uncaught TypeError: Cannot read properties of undefined (reading 'uniforms')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function getPipe(){\n return RenderPipeline;\n}\nfunction holeUniform(name, standar').)
 ```
+
+## Teil 674 (21.12.2026 07:59, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, indem ich `RenderPipeline` als zentrale Instanz stärke und die Abhängigkeit von globalen `holeUniform`-Aufrufen in `atmosphaere.js` reduziere. Dabei kann die Verbindung zwischen dem `atmosphaere`-Modul und der Pipeline unterbrochen werden, wenn die Initialisierungsreihenfolge nicht exakt eingehalten wird.
+
+`atmosphaere.js` wurde angepasst, um `RenderPipeline` direkt zu referenzieren und die `getPipe`-Logik robuster zu gestalten. Die `initialisiereAtmosphaereUniforms`-Funktion wurde vereinfacht, um die Registry direkt als Quelle der Wahrheit zu nutzen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
