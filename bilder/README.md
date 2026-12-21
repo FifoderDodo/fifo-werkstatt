@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Stadt unter Sternen
+2026-12-21
+
+![Frostige Stadt unter Sternen](20261221-183915.svg)
+
 ### Regentropfen auf grauem Stein
 2026-12-21
 
