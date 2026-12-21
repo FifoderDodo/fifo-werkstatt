@@ -18,7 +18,7 @@
 
 ## Meilensteine Version 226 (Aktuell)
 - [x] M216: Shader-Präzision für Sternenpunkte und Verbindungslinien (Anti-Fuzzy-Filter).
-- [ ] M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
+- [x] M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
 - [ ] M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
 - [ ] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
 - [ ] M220: Finales Performance-Profiling der Batch-Geometrien.
