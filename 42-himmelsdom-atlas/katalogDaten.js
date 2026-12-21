@@ -234,100 +234,30 @@ export function aktualisiereLinienWachstum(dt) {
 }
 
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
-  // Batch-Geometrie für alle Sternbildlinien in einem einzigen Draw-Call
-  const allePunkte = [];
-  const alleFarben = [];
-  const alleOpazitaeten = [];
-  const gesamtLinienMeshGruppe = new THREE.Group();
-  gesamtLinienMeshGruppe.name = "SternbildLinienBatchGruppe";
-
+  const allePunkte = [], alleFarben = [];
   let segmentOffset = 0;
-
   sternbilder.forEach((sb, idx) => {
     if (!sb.indices || !positionen) return;
-    const startIndex = segmentOffset;
     const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.25);
-    const basisOpazitaet = idx < 12 ? 0.28 : (idx % 3 === 0 ? 0.22 : 0.18);
-
-    let linienPunkteAnzahl = 0;
+    const op = idx < 12 ? 0.28 : 0.18;
     for (const [a, b] of sb.indices) {
-      const pA = positionen[a];
-      const pB = positionen[b];
-      if (pA && pB) {
-        allePunkte.push(pA.x, pA.y, pA.z);
-        allePunkte.push(pB.x, pB.y, pB.z);
-        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b);
-        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b);
-        alleOpazitaeten.push(basisOpazitaet, basisOpazitaet);
-        linienPunkteAnzahl += 2;
+      if (positionen[a] && positionen[b]) {
+        allePunkte.push(positionen[a].x, positionen[a].y, positionen[a].z, positionen[b].x, positionen[b].y, positionen[b].z);
+        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b, farbeBase.r, farbeBase.g, farbeBase.b);
       }
     }
-
-    if (linienPunkteAnzahl > 0) {
-      const anzahlSegmente = linienPunkteAnzahl;
-      linienProSternbild.set(sb.name, {
-        start: startIndex,
-        count: anzahlSegmente,
-        basisOpazitaet,
-        basisFarbe: farbeBase.clone(),
-        material: {
-          opacity: basisOpazitaet,
-          color: farbeBase.clone()
-        },
-        userData: { sternbild: sb }
-      });
-      segmentOffset += anzahlSegmente;
-    }
   });
-
-  const batchGeo = new THREE.BufferGeometry();
-  const posAttr = new THREE.Float32BufferAttribute(allePunkte, 3);
-  const colAttr = new THREE.Float32BufferAttribute(alleFarben, 3);
-  batchGeo.setAttribute("position", posAttr);
-  batchGeo.setAttribute("color", colAttr);
-
-    // M216/226: Präzise Linienkanten durch reduzierte Opazität und sanftere Kurve
-    const batchMat = new THREE.ShaderMaterial({ 
-      uniforms: { 
-        uOpazitaetGlobal: { value: 0.45 }, 
-        uSchwellenwert: { value: 0.02 } 
-      }, 
-      vertexShader: `
-        varying vec3 vColor;
-        varying float vAlpha;
-        void main() {
-          vColor = color;
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          float d = length(mvPos.xyz);
-          vAlpha = smoothstep(300.0, 50.0, d);
-          gl_Position = projectionMatrix * mvPos;
-        }
-      `,
-      fragmentShader: `
-        uniform float uOpazitaetGlobal, uSchwellenwert;
-        varying vec3 vColor;
-        varying float vAlpha;
-        void main() {
-          float a = vAlpha * uOpazitaetGlobal;
-          if (a < uSchwellenwert) discard;
-          gl_FragColor = vec4(vColor, a * 0.5);
-        }
-      `,
-    transparent: true,
-    vertexColors: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
+  const mat = new THREE.ShaderMaterial({ 
+    uniforms: { uOp: { value: 0.45 } }, 
+    vertexShader: `varying vec3 vC; void main() { vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float uOp; varying vec3 vC; void main() { gl_FragColor = vec4(vC, uOp); }`,
+    transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
-
-  const batchLineMesh = new THREE.LineSegments(batchGeo, batchMat);
-  batchLineMesh.name = "SternbildLinienBatch";
-  batchLineMesh.userData = {
-    linienProSternbild,
-    originalFarben: new Float32Array(alleFarben),
-    originalPositionen: new Float32Array(allePunkte)
-  };
-
-  gesamtLinienMeshGruppe.add(batchLineMesh);
-  gesamtLinienMeshGruppe.userData.batchMesh = batchLineMesh;
-  return gesamtLinienMeshGruppe;
+  const mesh = new THREE.LineSegments(geo, mat);
+  const group = new THREE.Group();
+  group.add(mesh);
+  return group;
 }
