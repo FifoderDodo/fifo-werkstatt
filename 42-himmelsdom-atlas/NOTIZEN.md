@@ -6577,3 +6577,12 @@ In `himmel.js` wurden `erzeugeDoppelsternsysteme` und `aktualisiereDoppelsternsy
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 706 (22.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Ich entferne zuerst den ungenutzten Restcode `aktualisiereSternschnuppen` aus `himmel.js`, trage in `PLAN.md` vier neue, auf dem Foto sichtbare Meilensteine für Version 234 ein und setze M226 (organisches Milchstraßen-Band mit Sternhaufen-Verdichtungen und weichen Gas-Filamenten) um; dabei muss ich darauf achten, `attribute vec3 color` im Shader nicht doppelt zu deklarieren und das Zentrum nicht z
+
+In `himmel.js` wurde `aktualisiereSternschnuppen` (samt `_schnuppen`) entfernt und `erzeugeSternenstaub` zu einem zweischichtigen Milchstraßen-Band mit sieben organischen Sternhaufen-Verdichtungen und weichen, in der Shader-Registry registrierten Gas-Filamenten (`MilchstrassenFilamente`) ausgebaut; in `PLAN.md` wurden vier neue Meilensteine (M226–M229) für Version 234 eingetragen und M226 abgeschl Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
