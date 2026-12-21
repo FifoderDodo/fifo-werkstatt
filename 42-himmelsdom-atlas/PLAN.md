@@ -23,5 +23,12 @@
 - [x] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
 - [x] M220: Finales Performance-Profiling der Batch-Geometrien.
 
+## Meilensteine Version 227 (Zukunft)
+- [ ] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
+- [ ] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
+- [ ] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
+- [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
+- [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
+
 ## Nächstes Mal
-Die Performance für die Batch-Geometrien ist nun durch ein Hysterese-basiertes Culling-System stabilisiert. Als Nächstes steht die tiefe Integration der mobilen Steuerung und der Nebel-Effekte an.
+Der Fokus liegt nun auf der Entkoppelung der `App`-Logik, um die Stabilität der 3D-Simulation auch bei komplexeren Shader-Registry-Operationen zu gewährleisten.
