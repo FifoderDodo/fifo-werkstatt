@@ -226,7 +226,7 @@ export function erzeugeSternbild(szene, name = "orion") {
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
       transparent: true,
-      opacity: 0,
+      opacity: 0
     });
     kernMat.userData.zielOpacity = s.nebel ? 0.65 : 0.95;
 
