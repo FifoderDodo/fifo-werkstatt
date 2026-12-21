@@ -6523,3 +6523,12 @@ Die lokalen Hash-Funktionen in den `DeepSpaceNebel`-Shadern wurden entfernt und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 700 (21.12.2026 21:26)
+Vorher verstanden: Der Nebel-Shader in `himmel.js` wird von einer lokalen Hash-Funktion auf eine Perlin-Noise-basierte Struktur umgestellt, um die optische Dichte und organische Bewegung zu verbessern. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn die `uZeit` Uniform nicht korrekt in die neue Noise-Berechnung einfließt.
+
+Umstellung der `DeepSpaceNebel` Shader-Logik von einfachem Hash auf eine deterministische Perlin-ähnliche Noise-Funktion, um fließendere Übergänge in den Gaswolken zu erzielen. FRAGE: Wäre eine generische `ShaderRegistry.addNoise(name)`-Methode performanter als die lokale Hash-Funktion in jedem Fragment-Shader? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
