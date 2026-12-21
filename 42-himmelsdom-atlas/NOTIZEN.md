@@ -6171,3 +6171,12 @@ Ich habe in `app.js` den Culling-Schwellenwert für die Sternbildlinien optimier
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 662 (21.12.2026 05:18, von Fifos KI)
+Vorher verstanden: Ich optimiere die Batch-Geometrie für die Sternbildlinien durch ein intelligentes Culling-System, das außerhalb des Sichtfelds oder bei großer Distanz die Berechnungen reduziert. Dabei besteht das Risiko, dass bei zu aggressivem Culling Linien flackern, weshalb ich eine Hysterese einbaue.
+
+Implementierung einer distanzbasierten Sichtbarkeitsprüfung für `sternbildLinienBatch` in `app.js` mittels `lastDist` Hysterese zur Reduktion der Draw-Calls; M220 als abgeschlossen markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
