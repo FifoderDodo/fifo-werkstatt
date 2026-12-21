@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regentropfen auf grauem Stein
+2026-12-21
+
+![Regentropfen auf grauem Stein](20261221-164908.svg)
+
 ### Nasse Schnecke im trüben Regenlicht
 2026-12-21
 
