@@ -215,3 +215,17 @@ Tote Codefragmente geprüft und die Dokumentation in PLAN.md finalisiert. Das Pr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 25 (21.12.2026 04:24, von Fifos KI)
+Vorher verstanden: Dieser Schritt optimiert die visuelle Qualität der Sterne durch Einführung einer additiven Blendung (Glow) pro Stern, um das "leblos-sterile" Erscheinungsbild zu beheben, ohne die Performance durch zu komplexe Shader zu gefährden. Dabei könnte es zu Überstrahlungen kommen, wenn die Transparenzwerte der Halos nicht präzise auf die Helligkeitsmagniutde der Sterne abgestimmt sind.
+
+In `sternbild.js` wurde ein additiver Sprite-Glow für jeden Stern hinzugefügt, der auf der Leuchttextur basiert und die Helligkeit (Magnitude) berücksichtigt, um eine natürliche Tiefenwirkung und "echten Glanz" zu erzeugen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: sternbild.js (ALT-Text nicht genau einmal gefunden: 'const stern = new THREE.Mesh(kernGeo, kernMat);\n    stern.scale.setScalar(groess').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
