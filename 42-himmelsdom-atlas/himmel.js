@@ -173,12 +173,13 @@ export function erzeugeDeepSpaceNebel(gruppe) {
       uniforms: {
         uFarbe: { value: new THREE.Color(cfg.farbe) },
         uZeit: { value: 0 },
-        uTurbulenz: { value: 0.1 },
+        uTurbulenz: { value: 0.15 },
         uStroemung: { value: new THREE.Vector3(0.02, 0.01, 0.015) },
         uDichte: { value: cfg.dichte },
         uBenutzerEinfluss: { value: 0.0 },
         uKameraGeschw: { value: 0.0 },
-        uTiefe: { value: cfg.tiefe }
+        uTiefe: { value: cfg.tiefe },
+        uGasWellenAmplitude: { value: 0.2 + cfg.tiefe * 0.1 }
       },
       vertexShader: `
         uniform float uZeit;
@@ -221,8 +222,9 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           p.x += curl.x;
           p.z += curl.y;
           float distXZ = length(p.xz);
+          float gasWell = sin(uZeit * 0.8 + distXZ * 0.05 + aPhase) * uGasWellenAmplitude;
           float userWave = sin(uZeit * 1.5 + distXZ * 0.08) * uBenutzerEinfluss * (1.5 + uTiefe * 1.0) * smoothstep(0.0, 80.0, 100.0 - distXZ);
-          p.y += userWave;
+          p.y += userWave + gasWell;
           float camJitter = hash(aSeed + uZeit * 10.0) * uKameraGeschw * 0.5 * aAmp;
           p.xyz += camJitter;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
