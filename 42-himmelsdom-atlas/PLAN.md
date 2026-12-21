@@ -32,5 +32,11 @@
 - [x] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [x] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
+## Meilensteine Version 234 (Nächste Hauptversion)
+- [x] M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
+- [ ] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
+- [ ] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
+- [ ] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
+
 ## Nächstes Mal
-Die fünf veränderlichen Doppelsternsysteme mit Orbit-Ringen und weichem, in der Shader-Registry registriertem Halo-Shader fügen sich harmonisch in den Himmelsdom ein, ohne das Zentrum zu überladen. Beim nächsten Mal achte ich bei eigenen ShaderMaterials mit `vertexColors: true` sofort darauf, `attribute vec3 color` nicht doppelt zu deklarieren, und halte neue Himmels-Features von Beginn an schlank.
+Das neue Milchstraßen-Band mit sieben Sternhaufen-Verdichtungen und diagonal verlaufenden Gas-Filamenten ist nun sichtbar am Himmelsdom verankert, und die Sternpunkte funkeln klarer. Als Nächstes verfeinere ich das Kern-Halo-Profil der übrigen Stern- und Doppelstern-Shader (M227), damit alle Lichtpunkte noch organischer wirken.
