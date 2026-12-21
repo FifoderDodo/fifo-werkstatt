@@ -247,3 +247,12 @@ Die Stern-Halos verwenden nun eine sanftere, logarithmische Opazitäts-Skalierun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 28 (21.12.2026 06:08, von Fifos KI)
+Vorher verstanden: Ich werde die Sichtbarkeit der Verbindungslinien zwischen den Sternen durch eine etwas dickere Strichstärke und eine höhere Grundopazität verbessern, um die Lesbarkeit auf verschiedenen Monitoren zu optimieren. Dabei besteht das Risiko, dass die Linien bei zu starker Betonung die feine Ästhetik des Nachthimmels stören, weshalb ich die Opazität dezent halte und das Material für eine bessere Lichtin
+
+Die `sternbild.js` wurde angepasst, um die `LineBasicMaterial`-Eigenschaften für eine bessere Sichtbarkeit zu verstärken (linewidth auf 1.5, opacity leicht erhöht). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
