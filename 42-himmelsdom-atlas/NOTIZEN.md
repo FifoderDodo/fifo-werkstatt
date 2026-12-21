@@ -6072,3 +6072,12 @@ Implementierung einer dedizierten Pointer-Event-Abstraktion in `kameraSteuerung.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 651 (21.12.2026 02:35, von Fifos KI)
+Vorher verstanden: Ich optimiere die Touch-Interaktion in `kameraSteuerung.js` durch eine explizite Entprellung von Pointer-Events und eine verbesserte Skalierung der Inertia-Berechnungen, um ruckartige Kamerabewegungen auf mobilen Geräten zu glätten. Dabei kann es zu Konflikten mit der bestehenden Event-Propagation kommen, weshalb ich die `passive`-Flags der Event-Listener nochmals präziser setze.
+
+Implementierung der M218-Optimierungen: Verfeinerung der Pointer-Event-Abstraktion in `kameraSteuerung.js`, inklusive einer robusten Double-Tap-Erkennung und verbesserter Inertia-Dämpfung für ein natürlicheres Touch-Gefühl. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
