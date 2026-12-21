@@ -63,8 +63,6 @@ export class RenderPipeline {
         material.uniforms[name].value = val;
       }
     });
-    this.updateRegistryCountDisplay();
-    this.aktualisiereRegistryPanel();
   }
   aktualisiereRegistryPanel() {
     const panel = document.getElementById("shaderRegistryPanel");
@@ -369,10 +367,6 @@ export const App = {
     Renderer.kamera.userData.geschw = this.letzteKameraPos.distanceTo(camPos) / dt;
     this.letzteKameraPos.copy(camPos);
 
-    const kontrastAktiv = Store.get("ansicht.kontrastHoch") || false;
-    Renderer.pipeline.updateUniform("uNahDistanz", kontrastAktiv ? 5.5 : 8.0);
-    Renderer.pipeline.updateUniform("uAntiFuzzy", kontrastAktiv ? 3.5 : 1.2);
-
     this._frameZaehler++;
     if (this._frameZaehler % 15 === 0) {
       this.uiOverlay?.aktualisierePerf(s.frameZeit, s.fps, s.drossel);
@@ -385,10 +379,8 @@ export const App = {
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
     const simDt = dt * zeitSpeed;
 
-    aktualisiereHimmel(Renderer.kamera, simDt);
-    aktualisiereKometen(simDt);
+    aktualisiereHimmel(Renderer.kamera, simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereAtmosphaere(Renderer.kamera, simDt);
-    aktualisiereDeepSpaceNebel(simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereLinienWachstum(dt);
     
     if (this.sternbildLinienBatch) {
