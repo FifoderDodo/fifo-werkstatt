@@ -261,24 +261,18 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
     const u = c.material.uniforms;
     const cfg = c.userData.config;
     u.uZeit.value += dt * cfg.geschwindigkeit;
-    // Smoothed turbulence with depth-dependent responsiveness - single lerp factor
     const turbLerp = 0.05 + cfg.tiefe * 0.05;
     u.uTurbulenz.value += (turbulenz - u.uTurbulenz.value) * turbLerp;
     u.uKameraGeschw.value += (kameraGeschw - u.uKameraGeschw.value) * 0.08;
-    // Organic user influence: ease-in/out curve for natural swell
     const zielEinfluss = benutzerNahe ? 1.0 : 0.0;
     const diff = zielEinfluss - u.uBenutzerEinfluss.value;
     u.uBenutzerEinfluss.value += diff * (0.03 + Math.abs(diff) * 0.07);
-    // Flow field evolves slowly with time - cache time value
     const t = u.uZeit.value;
     u.uStroemung.value.x += (Math.sin(t * 0.25) * 0.006 - u.uStroemung.value.x) * 0.015;
     u.uStroemung.value.z += (Math.cos(t * 0.18) * 0.006 - u.uStroemung.value.z) * 0.015;
     u.uStroemung.value.y += (Math.sin(t * 0.12) * 0.002 - u.uStroemung.value.y) * 0.01;
   });
 }
-
-// erzeugeSternschnuppen & aktualisiereSternschnuppen bleiben in himmel.js (zentrale Instanz)
-// App.js nutzt die gleichen Funktionen via Import
 
 export function aktualisiereSternschnuppen(dt) {
   for (const s of _schnuppen) {
@@ -307,9 +301,6 @@ export function aktualisiereHimmel(cam, dt, turbulenz = 0, kameraGeschw = 0, ben
   aktualisiereKometen(dt);
   aktualisiereIAUGrenzen(cam);
 }
-
-// erzeugeSternschnuppen & aktualisiereSternschnuppen bleiben in himmel.js (zentrale Instanz)
-// App.js nutzt die gleichen Funktionen via Import
 
 export function initialisiereSektorHighlights(szene) {
   if (!_sektorGruppe) { _sektorGruppe = new THREE.Group(); _sektorGruppe.name = "SektorHighlights"; szene.add(_sektorGruppe); }
