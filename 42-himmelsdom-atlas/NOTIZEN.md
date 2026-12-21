@@ -6559,3 +6559,12 @@ Vorher verstanden: Dieser Schritt implementiert die Datenstruktur und Shader-Log
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 704 (21.12.2026 23:19)
+Vorher verstanden: In diesem Schritt erweitere ich `katalogDaten.js` um eine `erzeugeDoppelsternLogik`, die Sterne in Paare gruppiert und ihre Helligkeit im Shader zeitabhängig animiert, sowie `himmel.js`, um diese Daten prozedural zu visualisieren. Mögliche Fehler sind die Zerstörung der bestehenden Geometrie-Struktur oder Performance-Einbrüche durch zu viele manuelle Uniform-Updates pro Frame.
+
+Implementierung von `erzeugeDoppelsternLogik` in `katalogDaten.js` und Integration in `himmel.js`. Die Doppelsterne werden durch ein Array von Indizes im `userData` des Stern-Meshes markiert und über einen `uTime`-Uniform im Shader moduliert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne werden teilweise als einfache Pixel oder kleine Punkte dargestellt, was bei der Skalierung zu leichten Artefakten führen kann. Die grafische Dichte im Zentrum wirkt leicht überladen, was die Übersichtlichkeit erschwert. Menüelemente sind funktional, aber recht prominent platziert. Es gibt kei Behebe genau das.
+```
