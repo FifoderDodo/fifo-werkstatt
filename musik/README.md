@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenlose Winternacht](2026-12-21T20-22-02.mid) ([Noten](2026-12-21T20-22-02.json)) | 2026-12-21 | 25 s | 76 bpm | klavier, bass, cello, glocken |
 | [Schlaflos in der Wolke](2026-12-21T19-28-28.mid) ([Noten](2026-12-21T19-28-28.json)) | 2026-12-21 | 60 s | 64 bpm | klavier, bass, cello, glocken, floete |
 | [Eiszapfen-Verdruss](2026-12-21T10-32-14.mid) ([Noten](2026-12-21T10-32-14.json)) | 2026-12-21 | 23 s | 82 bpm | glocken, floete, gitarre, cello |
 | [Graue Dunstglocken](2026-12-21T10-01-52.mid) ([Noten](2026-12-21T10-01-52.json)) | 2026-12-21 | 66 s | 58 bpm | glocken, cello, harfe, synth_flaeche |
