@@ -50,27 +50,27 @@ export const SHADER_KONSTANTEN = {
     // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
     MIKRO_DAempfung: 0.85
   },
-  // Cluster-Shader
-    CLUSTER: {
-    LEUCHT_STAERKE: 0.55,
-    HALO_WEICHHEIT: 0.65,
-    KERN_KONTRAST: 1.85,
-    BASIS_BLOOM_SCHWELLE: 0.85,
-    BASIS_LEUCHT_STAERKE: 0.88,
-    ZEIT_FAKTOR: 0.45,
-    POS_FAKTOR: 0.12,
-    ATEM_FAKTOR: 0.1,
-    ATEM_BASE: 0.9,
-    CLUSTER_LOD_FAKTOR: 0.55,
-    CLUSTER_LOD_START: 55.0,
-    CLUSTER_LOD_ENDE: 128.0,
-    DOM_TIEFE_START: -115.0,
-    DOM_TIEFE_ENDE: -45.0,
-    DOM_TIEFE_MIN: 0.32,
-    PUNKTGROESSE_BASE: 480.0,
-    PUNKTGROESSE_MIN_Z: 10.0,
-    PUNKTGROESSE_MIN: 1.5,
-    PUNKTGROESSE_MAX: 6.5,
+  // Cluster-Shader: Reduktion der visuellen Last im Zentrum
+  CLUSTER: {
+    LEUCHT_STAERKE: 0.35,
+    HALO_WEICHHEIT: 0.45,
+    KERN_KONTRAST: 1.25,
+    BASIS_BLOOM_SCHWELLE: 0.95,
+    BASIS_LEUCHT_STAERKE: 0.45,
+    ZEIT_FAKTOR: 0.35,
+    POS_FAKTOR: 0.08,
+    ATEM_FAKTOR: 0.05,
+    ATEM_BASE: 0.7,
+    CLUSTER_LOD_FAKTOR: 0.85,
+    CLUSTER_LOD_START: 80.0,
+    CLUSTER_LOD_ENDE: 200.0,
+    DOM_TIEFE_START: -150.0,
+    DOM_TIEFE_ENDE: -60.0,
+    DOM_TIEFE_MIN: 0.15,
+    PUNKTGROESSE_BASE: 300.0,
+    PUNKTGROESSE_MIN_Z: 20.0,
+    PUNKTGROESSE_MIN: 0.8,
+    PUNKTGROESSE_MAX: 3.5,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
     GAUSS_FAKTOR: 7.2,
     GAUSS_ABFALL: 1.0,
@@ -203,8 +203,8 @@ export function erzeugeAtmosphaerenHorizont(szene) {
         float dist = length(vWorldPos.xz);
         float rand = smoothstep(94.0, 98.0, dist) * (1.0 - smoothstep(98.0, 102.0, dist));
         float puls = 0.85 + 0.15 * sin(uZeit * 0.9 + dist * 0.1);
-        vec3 farbe = mix(vec3(0.25, 0.55, 0.95), vec3(0.95, 0.50, 0.25), uRayleighBlauVerlust * 0.75);
-        gl_FragColor = vec4(farbe, rand * 0.35 * puls);
+        vec3 farbe = mix(vec3(0.15, 0.35, 0.75), vec3(0.75, 0.40, 0.20), uRayleighBlauVerlust * 0.5);
+        gl_FragColor = vec4(farbe, rand * 0.15 * puls);
       }
     `,
     transparent: true,
@@ -468,25 +468,29 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   const clusterPos = [], clusterFarben = [], clusterStaerke = [];
   const galaxieBasis = new THREE.Color(0x3060a0);
   sternbilder.forEach((sb) => {
-    const sektor = typeof sb.sektor === "number" ? sb.sektor : 0;
     const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
-    const magFaktor = Math.max(0.5, Math.min(1.2, 1.2 - (mag - 1.0) * 0.15));
-    const bonus = (sektor >= 4 && sektor <= 7) ? 1.05 : 1.0;
-    const clusterIntensitaet = magFaktor * bonus;
+    const magFaktor = Math.max(0.4, 1.1 - (mag - 1.0) * 0.1);
     const zentrum = new THREE.Vector3();
     const gesehen = new Set();
     if (sb.indices) {
       sb.indices.forEach(([a, b]) => {
-        if (!gesehen.has(a)) { gesehen.add(a); if (sternPositionen[a]) zentrum.add(sternPositionen[a]); if (a < anzahlSterne) sternClusterFaktor[a] = Math.max(sternClusterFaktor[a], clusterIntensitaet); }
-        if (!gesehen.has(b)) { gesehen.add(b); if (sternPositionen[b]) zentrum.add(sternPositionen[b]); if (b < anzahlSterne) sternClusterFaktor[b] = Math.max(sternClusterFaktor[b], clusterIntensitaet); }
+        [a, b].forEach(idx => {
+          if (!gesehen.has(idx)) {
+            gesehen.add(idx);
+            if (sternPositionen[idx]) {
+              zentrum.add(sternPositionen[idx]);
+              if (idx < anzahlSterne) sternClusterFaktor[idx] = Math.min(1.0, magFaktor * 0.8);
+            }
+          }
+        });
       });
     }
     if (gesehen.size > 0) {
       zentrum.divideScalar(gesehen.size);
       clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
-      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.45);
+      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.5);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.085 * clusterIntensitaet);
+      clusterStaerke.push(0.06 * magFaktor * (1.0 / Math.max(1.0, zentrum.length() * 0.05)));
     }
   });
   if (intensitaetAttr) { intensitaetAttr.array.set(sternClusterFaktor); intensitaetAttr.needsUpdate = true; }
