@@ -6568,3 +6568,12 @@ Implementierung von `erzeugeDoppelsternLogik` in `katalogDaten.js` und Integrati
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Sterne werden teilweise als einfache Pixel oder kleine Punkte dargestellt, was bei der Skalierung zu leichten Artefakten führen kann. Die grafische Dichte im Zentrum wirkt leicht überladen, was die Übersichtlichkeit erschwert. Menüelemente sind funktional, aber recht prominent platziert. Es gibt kei Behebe genau das.
 ```
+
+## Teil 705 (22.12.2026 00:02, von Fifos KI)
+Vorher verstanden: Dieser Schritt erweitert den Himmelsdom-Atlas für Meilenstein M225 um fünf veränderliche Doppelsternsysteme mit dezenten Orbit-Ringen, weichen Gauß-Halos über die zentrale Shader-Registry und variabler Helligkeitsmodulation, platziert außerhalb des Zentrums gegen Überladung; schiefgehen kann eine doppelte Shader-Attribut-Deklaration bei `vertexColors: true` oder zu starkes Überstrahlen im Zentrum.
+
+In `himmel.js` wurden `erzeugeDoppelsternsysteme` und `aktualisiereDoppelsternsysteme` ergänzt und in `app.js` in Szene, Animationsschleife sowie Shader-Registry (`Doppelsterne`) eingebunden; `PLAN.md` wurde mit `[x]` für M225 und dem Rückblick aktualisiert, und `pruefen.py 3d` sowie `browser.py 3d` liefen ohne Konsolefehler durch. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
