@@ -228,7 +228,7 @@ export function initialisiereSektorRadar(sternbilder, sternPositionen) {
 
   const status = document.createElement("div");
   status.textContent = "12 Sektoren · Bereit";
-  status.style.cssText = `font-size:0.58rem;color:#cfe4ff;max-width:${_radarGroesse + 10}px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;`;
+  status.style.cssText = `font-size:0.54rem;color:#cfe4ff;max-width:${_radarGroesse + 34}px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;`;
   box.append(titel, canvas, status);
   document.body.appendChild(box);
   _radarCanvas = canvas;
