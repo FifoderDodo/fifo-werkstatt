@@ -274,3 +274,13 @@ In `stern.js` die Punktgröße der Sterne dynamisiert, um ein natürlicheres Fli
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als farbige, teils unscharfe Punkte dargestellt, die eher wie digitale Artefakte statt wie natürliche Lichtpunkte wirken. Die Verbindungslinien der Sternbilder wirken sehr einfach und grafisch überlagert, was die Immersion stört. Der schwarze Balken am unteren Bildrand wirkt wie ei Behebe genau das.
 ```
+
+## Teil 31 (21.12.2026 01:24, von Fifos KI)
+Vorher verstanden: Ich optimiere die Sternen-Darstellung durch eine Reduktion der Punkt-Größen und eine subtilere Transparenz, um das digitale Artefakt-Gefühl zu entfernen, und korrigiere den Horizont-Horizont-Übergang zu einer sanfteren, natürlicheren Silhouette. Dabei kann die visuelle Balance zwischen Helligkeit und Transparenz verloren gehen, wenn die Faktoren nicht fein aufeinander abgestimmt sind.
+
+Die `PointsMaterial`-Einstellungen wurden angepasst, um "Digitale Klumpen" zu vermeiden, und die Transparenzwerte der Ebenen leicht gesenkt für mehr Tiefe. Das Milchstraßen-Blending wurde reduziert, um dezenter im Hintergrund zu wirken. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als unverhältnismäßig große, leuchtende Klumpen und nicht als punktförmige Lichtquellen dargestellt. Die Linien zur Verbindung der Sternbilder wirken grob und technisch statt natürlich. Es gibt keine nennenswerte Tiefe oder atmosphärische Brillanz. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sternMaterial = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: '), stern.js (ALT-Text nicht genau einmal gefunden: 'const linienMaterial = new THREE.LineBasicMaterial({\n      color: 0x5588ff,\n    ').)
+```
