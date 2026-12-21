@@ -374,30 +374,25 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
   document.body.appendChild(_reiseBtn);
 
-    // M218: Optimierte Touch-Event-Abstraktion mit verbesserter Interaktions-Logik
+    // M218: Optimierte Touch-Event-Abstraktion mit präziserer Delta-Berechnung
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
     holeAudioContext();
     const jetzt = performance.now();
     
-    // Double-Tap Erkennung mit präziserem Timing
     if (e.pointerType === "touch" || e.pointerType === "pen") {
-      const seitLetzemTap = jetzt - _letzterTapZeit;
-      if (seitLetzemTap <= DOPPEL_TAP_MAX_MS) {
-        // Double-Tap: Raycast für Sternbild-Fokus
-        _klickMaus.x = (e.clientX / window.innerWidth) * 2 - 1;
-        _klickMaus.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (jetzt - _letzterTapZeit <= DOPPEL_TAP_MAX_MS) {
+        _klickMaus.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
         _raycaster.setFromCamera(_klickMaus, _kamera);
         const treffer = _raycaster.intersectObject(_sternMesh);
-        for (const p of treffer) {
-          const sb = _sternZuSternbild.get(p.index);
+        if (treffer.length > 0) {
+          const sb = _sternZuSternbild.get(treffer[0].index);
           if (sb) {
             if (_tourAktiv) stoppeSternenReise();
             Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
-            break;
           }
         }
-        _letzterTapZeit = 0; // Verhindere Triple-Tap
+        _letzterTapZeit = 0;
       } else {
         _letzterTapZeit = jetzt;
       }
