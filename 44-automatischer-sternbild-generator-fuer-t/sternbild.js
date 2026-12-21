@@ -175,7 +175,6 @@ export function verbindeSterne(group, daten) {
     opacity: 0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    linewidth: 1,
   });
   linienMat.userData.zielOpacity = 0.45;
 
