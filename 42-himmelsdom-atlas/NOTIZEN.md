@@ -6081,3 +6081,12 @@ Implementierung der M218-Optimierungen: Verfeinerung der Pointer-Event-Abstrakti
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 652 (21.12.2026 02:46, von Fifos KI)
+Vorher verstanden: Ich implementiere ein zentrales `RenderPipeline`-Modul, um die Shader-Logik (Sternenfeld, Atmosphäre, Retikel) zu vereinheitlichen und die God-Object-Struktur der `app.js` zu entlasten, während gleichzeitig die Touch-Interaktion in `kameraSteuerung.js` durch eine explizite Distanz-Dämpfung und eine verbesserte `Pointer`-Event-Logik für mobile Endgeräte optimiert wird. Dabei besteht das Risiko, das
+
+Einführung der `RenderPipeline` Klasse zur Konsolidierung der Shader-Uniforms und Performance-Optimierung. Die mobile Touch-Steuerung wurde durch eine stabilere `pointerId`-Verwaltung und Inertia-Dämpfung auf `M218` Standard gebracht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
