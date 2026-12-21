@@ -141,34 +141,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   Object.entries(uniformDefaults).forEach(([key, val]) => pipe.holeUniform(key, val));
 }
 
-export const _funkelUniforms = {
-  get uZeit() { return holeUniform("uZeit", 0); },
-  get uBloomSchwelle() { return holeUniform("uBloomSchwelle", 0.72); },
-  get uKernExponent() { return holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT); },
-  get uLodNah() { return holeUniform("uNahDistanz", 12.0); },
-  get uLodFern() { return holeUniform("uFernDistanz", 550.0); },
-  get uLodMinOpazitaet() { return holeUniform("uLodMinOpazitaet", 0.92); },
-  get uSpektralAktiv() { return holeUniform("uSpektralAktiv", 1.0); },
-  get uBewegungsFaktor() { return holeUniform("uBewegungsFaktor", 0.0); },
-  get uTaaAktiv() { return holeUniform("uTaaAktiv", 1.0); },
-  get uTaaStaerke() { return holeUniform("uTaaStaerke", 0.88); },
-  get uExtinktionsKoef() { return holeUniform("uExtinktionsKoef", 0.25); },
-  get uRayleighBlauVerlust() { return holeUniform("uRayleighBlauVerlust", 0.65); },
-  get uRayleighGruenVerlust() { return holeUniform("uRayleighGruenVerlust", 0.35); },
-  get uRayleighRotVerlust() { return holeUniform("uRayleighRotVerlust", 0.10); },
-  get uHorizontHoehe() { return holeUniform("uHorizontHoehe", 0); },
-  get uMinTransmission() { return holeUniform("uMinTransmission", 0.08); },
-  get uZenitTransmission() { return holeUniform("uZenitTransmission", 0.98); },
-  get uAtmosphaereAktiv() { return holeUniform("uAtmosphaereAktiv", 1.0); }
-};
-
 let _clusterLeuchten = null;
-export const _clusterUniforms = {
-  get uLeuchtStaerke() { return holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE); },
-  get uHaloWeichheit() { return holeUniform("uHaloWeichheit", SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT); },
-  get uKernKontrast() { return holeUniform("uKernKontrast", SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST); },
-  get uZeit() { return holeUniform("uZeit", 0); }
-};
 let _horizontMesh = null;
 
 export function erzeugeAtmosphaerenHorizont(szene) {
@@ -217,8 +190,6 @@ export function erzeugeAtmosphaerenHorizont(szene) {
 let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
 let _geglaetteteBewegung = 0.0;
-let _basisBloomSchwelle = SHADER_KONSTANTEN.CLUSTER.BASIS_BLOOM_SCHWELLE;
-let _basisLeuchtStaerke = SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE;
 
 // Vertex-Shader als Konstante (wiederverwendbar, besser cachebar)
 // M195: vAltitude (Höhenwinkel in Grad) für atmosphärische Extinktion berechnet
@@ -451,11 +422,6 @@ export function aktiviereSternFunkeln(sternMesh) {
  * Erzeugt sanftes additives Galaxien-Leuchten mit tiefenstaffulierter Himmelskuppel-Ausrichtung.
  */
 export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, sternPositionen) {
-  // Distanzbasierte Dämpfung für das Zentrum zur Reduktion der Unruhe
-  zielGruppe.children.forEach(c => {
-    const dist = c.position.length();
-    c.material.opacity = Math.min(0.6, dist * 0.5);
-  });
   if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
   const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
   const posAttr = sternMesh.geometry.getAttribute("position");
@@ -560,10 +526,6 @@ export function konfiguriereTemporalStabilitaet(opt = {}) {
   window.APP_PIPELINE?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
 }
 
-let _frameTimeMs = 0;
-let _frameCount = 0;
-let _lastPerfLog = 0;
-
 export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
   getPipe()?.updateUniform("uZeit", zeit);
@@ -592,14 +554,4 @@ export function aktualisiereAtmosphaere(kamera, dt) {
     _geglaetteteBewegung *= 0.9;
   }
   getPipe()?.updateUniform("uBewegungsFaktor", _geglaetteteBewegung);
-
-  // Framezeit-Messung für Performance-Budget (< 16 ms)
-  const jetzt = performance.now();
-  _frameTimeMs += jetzt - (zeit * 1000);
-  _frameCount++;
-  if (jetzt - _lastPerfLog > 1000) {
-    _frameTimeMs = _frameTimeMs / _frameCount;
-    _frameCount = 0;
-    _lastPerfLog = jetzt;
-  }
 }
