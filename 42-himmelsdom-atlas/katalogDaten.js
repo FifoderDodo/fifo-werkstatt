@@ -286,11 +286,11 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   batchGeo.setAttribute("position", posAttr);
   batchGeo.setAttribute("color", colAttr);
 
-    // M216: Präzise Linienkanten durch schärfere Alpha-Interpolation
+    // M216/226: Präzise Linienkanten durch reduzierte Opazität und sanftere Kurve
     const batchMat = new THREE.ShaderMaterial({ 
       uniforms: { 
-        uOpazitaetGlobal: { value: 0.8 }, 
-        uSchwellenwert: { value: 0.05 } 
+        uOpazitaetGlobal: { value: 0.45 }, 
+        uSchwellenwert: { value: 0.02 } 
       }, 
       vertexShader: `
         varying vec3 vColor;
@@ -299,7 +299,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vColor = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           float d = length(mvPos.xyz);
-          vAlpha = smoothstep(250.0, 100.0, d);
+          vAlpha = smoothstep(300.0, 50.0, d);
           gl_Position = projectionMatrix * mvPos;
         }
       `,
@@ -310,7 +310,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         void main() {
           float a = vAlpha * uOpazitaetGlobal;
           if (a < uSchwellenwert) discard;
-          gl_FragColor = vec4(vColor, a * smoothstep(0.0, 0.1, a));
+          gl_FragColor = vec4(vColor, a * 0.5);
         }
       `,
     transparent: true,
