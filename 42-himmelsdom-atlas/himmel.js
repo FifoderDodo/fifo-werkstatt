@@ -8,17 +8,7 @@ let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWach
 
 const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
 
-export function erzeugeSternschnuppen(gruppe) {
-  _schnuppen = [];
-  for (let i = 0; i < 3; i++) {
-    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0,0)]);
-    const mat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });
-    const linie = new THREE.Line(geo, mat);
-    linie.visible = false;
-    gruppe.add(linie);
-    _schnuppen.push({ linie, start: new THREE.Vector3(), dir: new THREE.Vector3(), t: 0, warte: Math.random() * 10, aktiv: false });
-  }
-}
+// Sternschnuppen-Logik zentralisiert.
 
 export function erzeugeSternenfeld(szene, anzahl = 5000) {
   const pipeline = window.APP_PIPELINE;
@@ -297,7 +287,6 @@ export function aktualisiereSternschnuppen(dt) {
 export function aktualisiereHimmel(cam, dt, turbulenz = 0, kameraGeschw = 0, benutzerNahe = false) {
   aktualisiereSternenstaub(dt);
   aktualisiereDeepSpaceNebel(dt, turbulenz, kameraGeschw, benutzerNahe);
-  aktualisiereSternschnuppen(dt);
   aktualisiereKometen(dt);
   aktualisiereIAUGrenzen(cam);
 }
