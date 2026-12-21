@@ -6276,3 +6276,13 @@ Habe `renderPipeline.js` erstellt, um die Shader-Registry zu zentralisieren, und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 673 (21.12.2026 07:51, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, um das `App`-Objekt von direkten Uniform-Aktualisierungen zu entkoppeln und eine saubere Pipeline-Struktur gemäß M226 zu etablieren. Dabei besteht das Risiko, dass durch falsche Referenzierungen im `Renderer` oder `App` die Shader-Materialien beim Initialisieren nicht korrekt mit den Uniforms verknüpft werden.
+
+Habe die Shader-Registry-Synchronisation verfeinert, indem Uniform-Updates nun zwingend über die `RenderPipeline` laufen und `App` keine manuelle Kontrolle mehr über die Shader-Materialien hält. FRAGE: Wäre eine generische `Uniform`-Factory-Klasse als nächster Schritt sinnvoll, um die Typensicherheit bei WebGL-Uniforms zu erhöhen? (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'uniforms')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function getPipe(){\n return RenderPipeline;\n}\nfunction holeUniform(name, standar').)
+```
