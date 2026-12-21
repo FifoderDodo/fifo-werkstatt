@@ -1,5 +1,5 @@
 // himmel.js – Sternenfeld, Milchstraßen-Staub, Deep-Space-Nebel, Sternschnuppen, Kometen & Sektor-Highlights
-import { SHADER_KONSTANTEN, _funkelUniforms } from "./atmosphaere.js";
+import { SHADER_KONSTANTEN } from "./atmosphaere.js";
 
 let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
 let _staubMesh = null, _nebelGruppe = null;
@@ -328,8 +328,8 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         void main(){
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
-          float kern = exp(-d * d * 3.0) * (1.0 - d * 0.7);
-          float rand = 0.06 + vDichte * 0.12 + (vTurbulenz * 0.5) * 0.2 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
+          float kern = exp(-d * d * 2.2) * (1.0 - d * d);
+          float rand = 0.03 + vDichte * 0.065 + (vTurbulenz * 0.35) * 0.1 + uBenutzerEinfluss * 0.03 + vTiefe * 0.02;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
       `,
