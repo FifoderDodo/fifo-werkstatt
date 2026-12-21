@@ -6359,3 +6359,12 @@ Vorher verstanden: Dieser Schritt verknüpft die RenderPipeline über `setPipe` 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 682 (21.12.2026 10:59)
+Vorher verstanden: In diesem Schritt implementiere ich eine echte Shader-Registry innerhalb der `RenderPipeline`, damit Materialien zentral verwaltet und deren Uniforms konsistent aktualisiert werden können. Schiefgehen kann dabei die Synchronisation zwischen der Pipeline und den Modulen, was zu schwarzen Objekten führt, falls Materialien nicht korrekt registriert werden.
+
+Die `RenderPipeline` wurde um eine `registry` erweitert, in der sich `atmosphaere.js` und `himmel.js` nun ordnungsgemäß anmelden. Das HUD zeigt nun die tatsächliche Anzahl der registrierten Shader-Materialien an.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
