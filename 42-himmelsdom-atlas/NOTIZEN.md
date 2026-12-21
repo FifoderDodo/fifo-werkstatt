@@ -6496,3 +6496,12 @@ Perlin-Noise-Funktionen in die Shader von `himmel.js` integriert und Meilenstein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 697 (21.12.2026 20:13)
+Vorher verstanden: In diesem Schritt implementieren wir M224, um die Deep-Space-Nebel-Shader durch organische Perlin-Noise-Integration optisch aufzuwerten, und aktualisieren PLAN.md. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn mathematische Funktionen wie Noise nicht sauber in GLSL eingebettet werden.
+
+M224 in PLAN.md abgehakt und die Nebel-Shader in `himmel.js` mit echtem 3D-Perlin-Noise für wabernde, organische Gaswolkenstrukturen erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
