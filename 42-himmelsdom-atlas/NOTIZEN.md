@@ -6532,3 +6532,12 @@ Umstellung der `DeepSpaceNebel` Shader-Logik von einfachem Hash auf eine determi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 701 (21.12.2026 21:33)
+Vorher verstanden: Ich integriere Perlin-Noise in den Fragment-Shader der Nebel-Kuppel, um statt einer simplen Hash-Funktion organisch fließende Gaswolken zu erzeugen. Dabei muss ich sicherstellen, dass die `uZeit` Uniform weiterhin sauber inkrementiert wird, sonst frieren die Nebel ein.
+
+In `atmosphaere.js` die `erzeugeNebelschwaden` Funktion mit einer Gradient-Noise-basierten `noise`-Funktion aktualisiert und den Shader auf die modernere, flüssigere Interpolations-Logik umgestellt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das zentrale Sternbild besteht aus übermäßig großen, grob wirkenden orangefarbenen Klumpen statt filigraner Lichtpunkte. Die grafische Überlagerung der UI-Elemente am linken und unteren Rand wirkt unruhig. Die Komposition ist im Zentrum etwas leer, während die UI-Elemente die Sichtachsen der Umlaufb Behebe genau das.
+```
