@@ -6442,3 +6442,12 @@ Meilenstein M224 ergänzt und unnötigen toten Code bereinigt, um die visuelle L
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 691 (21.12.2026 17:27)
+Vorher verstanden: In diesem Schritt ergänzen wir in PLAN.md vor M224 einen Politur-Punkt zur Optimierung der Shader-Struktur und implementieren das visuelle Upgrade der Nebel-Shader in `himmel.js` / `atmosphaere.js` durch prozedurales Perlin-Noise, während potenzielle Shader-Konflikte vermieden werden.
+
+PLAN.md um Politur-Punkt und M224 ergänzt, sowie die Nebel-Shader in himmel.js durch Perlin-Noise-Integration visuell aufgewertet für mehr atmosphärische Tiefe. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeDeepSpaceNebel(gruppe) {\n  if (!gruppe) return;\n  const n').)
+```
