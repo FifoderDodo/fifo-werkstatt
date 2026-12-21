@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Frostige Meditation über den verletzten Stolz
+2026-12-21
+
+![Himmelsdom: Frostige Meditation über den verletzten Stolz](20261221-220644.svg)
+
 ### Serie Himmelsdom: Frostige Meditation über den verpassten Zenit
 2026-12-21
 
