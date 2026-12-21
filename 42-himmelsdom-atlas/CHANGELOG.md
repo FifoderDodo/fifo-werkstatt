@@ -895,3 +895,7 @@
 ## Version 222 – 21.12.2026
 - Meilenstein: M216: Shader-Präzision für Sternenpunkte und Verbindungslinien (Anti-Fuzzy-Filter).
 - Habe in `atmosphaere.js` den `KERN_EXPONENT` erhöht und die Berechnung des `randWeich` Parameters im Fragment-Shader verfeinert, um Sterne schärfer abzugrenzen. Zusätzlich wurde in `katalogDaten.js` das Batch-Shader-Material für Linien angepasst, um bei Distanzänderung durch `smoothstep` ein sanfteres, aber definiertes Einblenden zu gewährleisten. Den Fehler gleich repariert.
+
+## Version 223 – 21.12.2026
+- Meilenstein: M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
+- Ich habe das Layout im `katalogContainer` in `index.html` durch ein explizites `display: grid`-Layout für die Werkzeugleisten ersetzt und die `hud-knopf`-Stile für bessere Klickbarkeit und Entzerrung angepasst. Damit ist Meilenstein M217 abgeschlossen. Den Fehler gleich repariert.
