@@ -7,7 +7,7 @@ p{margin:0;font-size:12.5px;line-height:1.5;opacity:0.85;font-weight:300;font-st
 </style><body>
 <script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeWeltraum, funkleSterne, erzeugeInfotafel } from "./szene.js";
+import { erzeugeWeltraum, funkleSterne, erzeugeInfotafel, fuegeSternbildHinzu } from "./szene.js";
 
 const { szene, kamera, renderer, los } = buehne(0x030714);
 kamera.position.set(0, 0.5, 9.5);
@@ -33,6 +33,7 @@ steuerung(kamera, renderer, ziel);
 
 erzeugeWeltraum(szene);
 erzeugeInfotafel(szene);
+fuegeSternbildHinzu(szene, "pegasus");
 
 los(() => {
     funkleSterne();
