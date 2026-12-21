@@ -480,6 +480,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
     if (_aktivePunkte.size < 2) _startAbstand = 0;
     if (_aktivePunkte.size !== 1) _letzterZeiger = null;
   };
+
   renderer.domElement.addEventListener("pointerup", beendeTouch, { passive: false });
   renderer.domElement.addEventListener("pointercancel", beendeTouch, { passive: false });
 
