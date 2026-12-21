@@ -156,8 +156,10 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 6.5) * (1.0 - d * 0.25);
-        gl_FragColor = vec4(mix(vFarbe, vec3(1.0), kern * 0.35), kern * uOpazitaet);
+        float kern = exp(-d * d * 16.0);
+        float halo = exp(-d * d * 4.2) * (1.0 - d) * 0.25;
+        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.75, 0.0, 0.85));
+        gl_FragColor = vec4(col, clamp((kern * 0.85 + halo) * uOpazitaet, 0.0, 1.0));
       }
     `,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -785,7 +787,7 @@ export function erzeugeDoppelsternsysteme(gruppe) {
         float welle = 0.5 + 0.5 * sin(uZeit * aFreq + aPhase);
         vPuls = 0.55 + 0.45 * welle;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (0.95 + 0.35 * welle) * (500.0 / max(15.0, -mv.z)), 12.0, 34.0);
+        gl_PointSize = clamp(aGroesse * (0.95 + 0.25 * welle) * (240.0 / max(15.0, -mv.z)), 5.0, 14.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -796,9 +798,10 @@ export function erzeugeDoppelsternsysteme(gruppe) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 5.2);
-        float halo = exp(-d * d * 1.8) * 0.38;
-        gl_FragColor = vec4(vFarbe, (kern + halo) * vPuls * uOpazitaet);
+        float kern = exp(-d * d * 24.0);
+        float halo = exp(-d * d * 4.5) * (1.0 - d) * 0.28;
+        vec3 farbe = mix(vFarbe, vec3(1.0), clamp(kern * 0.85, 0.0, 0.92));
+        gl_FragColor = vec4(farbe, clamp((kern + halo) * vPuls * uOpazitaet, 0.0, 1.0));
       }
     `,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
