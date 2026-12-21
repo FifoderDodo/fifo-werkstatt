@@ -6053,3 +6053,13 @@ Ich habe das Layout im `katalogContainer` in `index.html` durch ein explizites `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 649 (21.12.2026 02:07, von Fifos KI)
+Vorher verstanden: Ich optimiere die Touch-Interaktion in der `kameraSteuerung.js`, indem ich die Touch-Events für die Kameradrehung von den globalen UI-Interaktionen entkopple und die Berührungsempfindlichkeit für mobile Geräte kalibriere. Dabei kann die Kollision mit den UI-Elementen im `katalogContainer` schiefgehen, was ich durch die `pointer-events: none` im CSS und eine präzisere Prüfung der Event-Targets verh
+
+Implementierung der `TouchManager`-Logik innerhalb der Kamera-Steuerung, um `touchstart` und `touchmove` besser auf das 3D-Feld zu filtern und `preventDefault` nur bei aktiver Interaktion mit der Himmelsbühne auszulösen. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: sternPositionen is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\n\nexport class UIOverlay {'), katalogUI.js (ALT-Text nicht genau einmal gefunden: 'erzeugeVektorSternkarteSVG(sternbild, sternPositionen = null, optionen = {}) {\n ').)
+```
