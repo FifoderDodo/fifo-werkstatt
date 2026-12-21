@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom-Atlas: Frostige Sternenkarte Korrektur
+2026-12-21
+
+![Himmelsdom-Atlas: Frostige Sternenkarte Korrektur](20261221-141027.svg)
+
 ### Atlas-Käfer im Himmelsdom
 2026-12-21
 
