@@ -179,7 +179,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uBenutzerEinfluss: { value: 0.0 },
         uKameraGeschw: { value: 0.0 },
         uTiefe: { value: cfg.tiefe },
-        uGasWellenAmplitude: { value: 0.2 + cfg.tiefe * 0.1 }
+        uGasWellenAmplitude: { value: 0.45 + cfg.tiefe * 0.25 }
       },
       vertexShader: `
         uniform float uZeit;
@@ -189,6 +189,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         uniform float uBenutzerEinfluss;
         uniform float uKameraGeschw;
         uniform float uTiefe;
+        uniform float uGasWellenAmplitude;
         attribute float aPhase;
         attribute float aAmp;
         attribute vec2 aSeed;
@@ -205,34 +206,22 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           float h2 = hash(p2);
           float h3 = hash(p3);
           float h4 = hash(p - vec2(0.0, eps) + t);
-          return vec2(h2 - h1, h4 - h3) * 0.5;
+          return vec2(h2 - h1, h4 - h3) * 0.6;
         }
         void main(){
           vec3 p = position;
           float t = uZeit * uStroemung.y + aPhase;
-          float t1 = t + p.z * 0.05;
-          float t2 = t * 0.7 + p.x * 0.03;
-          float t3 = t * 1.3 + p.y * 0.04;
-          p.x += sin(t1) * (1.5 + uTurbulenz * 4.0) * aAmp;
-          p.y += cos(t2) * (1.0 + uTurbulenz * 3.0) * aAmp;
-          p.z += sin(t3) * (1.2 + uTurbulenz * 3.5) * aAmp;
-          p += uStroemung * uZeit * 0.5;
-          vec2 flowPos = p.xz * 0.02 + uZeit * 0.03;
-          vec2 curl = curlNoise(flowPos + aSeed, uZeit * 0.1) * (0.8 + uTiefe * 0.4) * aAmp * (1.0 + uTurbulenz * 2.0);
-          p.x += curl.x;
-          p.z += curl.y;
+          p.x += sin(t + p.z * 0.08) * (1.2 + uTurbulenz * 3.0) * aAmp;
+          p.y += cos(t + p.x * 0.06) * (0.8 + uTurbulenz * 2.0) * aAmp;
+          p += uStroemung * uZeit * 0.8;
+          vec2 curl = curlNoise(p.xz * 0.03 + uZeit * 0.05 + aSeed, uZeit * 0.15) * (0.9 + uTiefe * 0.5) * aAmp;
+          p.xz += curl;
           float distXZ = length(p.xz);
-          float gasWell = sin(uZeit * 0.8 + distXZ * 0.05 + aPhase) * uGasWellenAmplitude;
-          float userWave = sin(uZeit * 1.5 + distXZ * 0.08) * uBenutzerEinfluss * (1.5 + uTiefe * 1.0) * smoothstep(0.0, 80.0, 100.0 - distXZ);
-          p.y += userWave + gasWell;
-          float camJitter = hash(aSeed + uZeit * 10.0) * uKameraGeschw * 0.5 * aAmp;
-          p.xyz += camJitter;
+          float gasWell = sin(uZeit * 1.2 + distXZ * 0.06 + aPhase) * uGasWellenAmplitude;
+          p.y += gasWell + sin(uZeit * 0.5 + aPhase) * 2.0 * uBenutzerEinfluss;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          float dist = max(15.0, -mv.z);
-          gl_PointSize = clamp(480.0 / dist * (0.8 + uDichte * 0.4), 2.5, 14.0);
-          vDichte = uDichte;
-          vTurbulenz = uTurbulenz + uKameraGeschw * 0.5;
-          vTiefe = uTiefe;
+          gl_PointSize = clamp(380.0 / max(15.0, -mv.z) * (0.7 + uDichte * 0.5), 3.0, 16.0);
+          vDichte = uDichte; vTurbulenz = uTurbulenz; vTiefe = uTiefe;
           gl_Position = projectionMatrix * mv;
         }
       `,
