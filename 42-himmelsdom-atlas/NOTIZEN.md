@@ -6017,3 +6017,12 @@ Habe in `atmosphaere.js` den `KERN_EXPONENT` erhöht und die Berechnung des `ran
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 645 (21.12.2026 01:03, von Fifos KI)
+Vorher verstanden: Ich implementiere M217 durch Umgestaltung der CSS-Klassen für eine klarere visuelle Hierarchie und ordne die HUD-Container neu, um Überlappungen und Unübersichtlichkeit bei der Steuerung zu eliminieren. Dabei kann es zu leichten Verschiebungen im Layout kommen, falls die Berechnungen der z-Indices oder der absoluten Positionen durch das CSS-Polishing nicht exakt greifen.
+
+Habe die CSS-Struktur für die HUD-Elemente durch eine striktere Kapselung in `index.html` bereinigt, um das Layout zu entzerren und die Lesbarkeit der Steuerelemente zu verbessern. Der `atlasStatus` wurde visuell vom `a11yBadge` separiert, um eine klare Informationshierarchie zu schaffen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
