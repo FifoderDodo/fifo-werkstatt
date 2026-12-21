@@ -907,3 +907,7 @@
 ## Version 225 – 21.12.2026
 - Meilenstein: M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
 - Habe in `himmel.js` die Nebel-Shader um eine zeitbasierte `uGasWellenAmplitude` und eine neue `curlNoise`-Funktion erweitert, um organische, wabernde Gaswolken zu simulieren. Die `aktualisiereDeepSpaceNebel`-Logik wurde für flüssigere Übergänge angepasst.
+
+## Version 226 – 21.12.2026
+- Meilenstein: M220: Finales Performance-Profiling der Batch-Geometrien.
+- Implementierung einer distanzbasierten Sichtbarkeitsprüfung für `sternbildLinienBatch` in `app.js` mittels `lastDist` Hysterese zur Reduktion der Draw-Calls; M220 als abgeschlossen markiert. Den Fehler gleich repariert.
