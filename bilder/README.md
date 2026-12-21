@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Traurige Stille im Park
+2026-12-21
+
+![Traurige Stille im Park](20261221-123947.svg)
+
 ### Frost-Hüpfer
 2026-12-21
 
