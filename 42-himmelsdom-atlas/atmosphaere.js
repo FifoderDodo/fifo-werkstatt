@@ -554,7 +554,7 @@ let _frameTimeMs = 0;
 let _frameCount = 0;
 let _lastPerfLog = 0;
 
-export function aktualisiereAtmosphaere(kamera, dt = 0.016) {
+export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
   getPipe() ? getPipe().updateUniform("uZeit", zeit) : holeUniform("uZeit", 0).value = zeit;
 
