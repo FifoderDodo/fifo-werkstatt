@@ -6304,3 +6304,12 @@ Ich habe `RenderPipeline` in `app.js` als zentrale Instanz für Shader und Unifo
 ```
 Uncaught ReferenceError: getPipe is not defined
 ```
+
+## Teil 676 (21.12.2026 08:23)
+Vorher verstanden: In diesem Schritt schliessen wir den Meilenstein M220 ab, indem wir den Plan in PLAN.md aktualisieren und den Punkt als erledigt markieren. Dabei ist darauf zu achten, dass keine Modulgrenzen verletzt werden und die Simulation stabil bleibt.
+
+Meilenstein M220 in PLAN.md abgehakt und den Abschnitt für das nächste Mal vorbereitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
