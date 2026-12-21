@@ -98,7 +98,13 @@ export const SHADER_KONSTANTEN = {
   }
 };
 
-export const getPipe = () => window.APP_PIPELINE;
+let _renderPipeline = null;
+export function setPipe(pipeline) {
+  _renderPipeline = pipeline;
+}
+export function getPipe() {
+  return _renderPipeline || window.APP_PIPELINE;
+}
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
