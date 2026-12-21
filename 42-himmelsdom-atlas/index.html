@@ -54,6 +54,10 @@
       </div>
     </div>
     <div id="perfMonitor" style="font-size: 0.55rem; color: #60a0e0; margin-top: 4px; font-family: monospace; background: rgba(0,0,0,0.2); padding: 2px; border-radius: 3px;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
+    <div id="pipelineBadge" style="font-size: 0.52rem; color: #a5f3fc; background: rgba(8, 47, 73, 0.55); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 4px; padding: 2px 5px; margin-top: 3px; display: flex; justify-content: space-between; align-items: center;" role="region" aria-label="Shader Pipeline Status">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#38bdf8;box-shadow:0 0 5px #38bdf8;"></span> PIPELINE</span>
+      <span id="pipelineStatusText" style="color: #38bdf8; font-weight: 600;">ZENTRAL</span>
+    </div>
     <div id="zeitSteuerung" style="display: flex; gap: 2px; margin-top: 4px;">
       <button id="zeitPause" class="hud-knopf" style="padding: 1px 3px;">⏸</button>
       <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 3px;">1x</button>
