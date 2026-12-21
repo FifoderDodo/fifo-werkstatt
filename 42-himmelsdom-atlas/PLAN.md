@@ -27,9 +27,9 @@
 ## Meilensteine Version 227 (Zukunft)
 - [x] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
 - [x] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
-- [ ] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
+- [x] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Die App-Logik wurde erfolgreich in spezialisierte Controller-Klassen unterteilt, was die zentrale `frame`-Schleife radikal vereinfacht und entflochten hat. Nächstes Mal (M223) folgt die Implementierung einer einheitlichen Uniform-Asset-Pipeline für konsistente Effekte.
+Die einheitliche Uniform-Asset-Pipeline (M223) wurde erfolgreich implementiert, wodurch Shader-Uniforms zentral synchronisiert und `setPipe` fehlerfrei eingebunden ist. Nächstes Mal (M224) widmen wir uns dem visuellen Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
