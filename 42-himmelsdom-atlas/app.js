@@ -53,8 +53,19 @@ export class RenderPipeline {
     });
     panel.innerHTML = html;
   }
+  synchronisiereShader() {
+    this.shaderRegistry.forEach(({ material }) => {
+      if (!material.uniforms) return;
+      this.uniformRegistry.forEach((u, name) => {
+        if (material.uniforms[name] && material.uniforms[name].value !== u.value) {
+          material.uniforms[name].value = u.value;
+        }
+      });
+    });
+  }
   rendere() {
     if (this.renderer.getContext()?.isContextLost()) return;
+    this.synchronisiereShader();
     this.renderer.setClearColor(0x030714, 1);
     this.renderer.render(this.szene, this.kamera);
   }
@@ -315,6 +326,7 @@ export const App = {
       this.uiOverlay?.aktualisierePerf(this.geglaetteteFrameZeit, fps, this.drosselFaktor);
     }
 
+    Renderer.pipeline.updateUniform("uZeit", jetztMs * 0.001);
     const jetzt = jetztMs * 0.001;
     Renderer.validiereKamera();
 
