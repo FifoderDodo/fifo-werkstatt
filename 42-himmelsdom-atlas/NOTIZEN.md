@@ -6424,3 +6424,12 @@ Implementierung der einheitlichen Uniform-Asset-Pipeline (M223) in `PLAN.md` abg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 689 (21.12.2026 16:03)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M224, indem wir eine Perlin-Noise-Integration in die Nebel-Shader hinzufügen, um organische, wabernde Gaswolken im Weltall zu erzeugen, während die visuelle Stabilität und Performance gewahrt bleiben. Dabei muss darauf geachtet werden, dass die Shader-Uniforms korrekt über die zentrale RenderPipeline synchronisiert werden und keine Syntaxfehler ents
+
+M224 in PLAN.md ergänzt und implementiert; erweiterte Nebel-Shader mit prozeduralem Noise in himmel.js integriert und Uniforms sauber angebunden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
