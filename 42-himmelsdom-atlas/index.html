@@ -45,14 +45,15 @@
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 4px;" title="Kontrast umschalten">👁</button>
     </div>
     <div id="atlasStatus" style="font-size: 0.68rem; color: #7fa8ff; margin: 4px 0; font-weight: 500; border-bottom: 1px solid rgba(135, 195, 255, 0.1);">Bereit</div>
-    <div id="a11yBadge" style="font-size: 0.55rem; color: #70d0ff; background: rgba(0, 100, 200, 0.2); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 4px; padding: 3px 6px; display: flex; align-items: center; gap: 6px;" role="status" aria-live="polite">
-      <span>⚙</span> <span id="a11yText">System bereit</span>
+    <div style="display: flex; gap: 4px; margin-top: 4px;">
+      <div id="a11yBadge" style="flex: 1; font-size: 0.50rem; color: #70d0ff; background: rgba(0, 100, 200, 0.2); border: 1px solid rgba(100, 200, 255, 0.2); border-radius: 4px; padding: 2px 4px;" role="status" aria-live="polite">
+        ⚙ <span id="a11yText">System bereit</span>
+      </div>
+      <div id="uiOverlayBadge" style="flex: 1; font-size: 0.50rem; color: #8ecfff; background: rgba(15, 35, 75, 0.45); border: 1px solid rgba(130, 200, 255, 0.22); border-radius: 4px; padding: 2px 4px;" role="region" aria-label="UI-Overlay Status">
+        UI: <span id="uiModeIndicator" style="color: #6ee7b7;">AKTIV</span>
+      </div>
     </div>
-    <div id="uiOverlayBadge" style="font-size: 0.58rem; color: #8ecfff; background: rgba(15, 35, 75, 0.45); border: 1px solid rgba(130, 200, 255, 0.22); border-radius: 4px; padding: 2px 5px; margin-top: 3px; display: flex; justify-content: space-between; align-items: center;" role="region" aria-label="UI-Overlay Status">
-      <span style="font-weight: 600; letter-spacing: 0.04em;">UI-OVERLAY</span>
-      <span id="uiModeIndicator" style="color: #6ee7b7; font-size: 0.54rem;">AKTIV • DOCK</span>
-    </div>
-    <div id="perfMonitor" style="font-size: 0.64rem; color: #60a0e0; margin-top: 2px; font-family: monospace;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
+    <div id="perfMonitor" style="font-size: 0.55rem; color: #60a0e0; margin-top: 4px; font-family: monospace; background: rgba(0,0,0,0.2); padding: 2px; border-radius: 3px;" title="Frame-Zeit, Bildrate & adaptives LOD">16.0 ms | 60 FPS (100%)</div>
     <div id="zeitSteuerung" style="display: flex; gap: 2px; margin-top: 4px;">
       <button id="zeitPause" class="hud-knopf" style="padding: 1px 3px;">⏸</button>
       <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 3px;">1x</button>
