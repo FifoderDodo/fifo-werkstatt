@@ -6460,3 +6460,12 @@ Habe die PLAN.md um den Politur-Meilenstein ergänzt und in `himmel.js` die redu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 693 (21.12.2026 19:05)
+Vorher verstanden: Ich bereinige die redundante Shader-Logik in `himmel.js`, indem ich die Shader-Material-Definitionen für das Sternenfeld und den Sternenstaub vollständig in die `RenderPipeline` oder zentrale Factory-Funktionen auslagere, um die "God-Object"-Problematik in `App` zu entschärfen. Dabei kann es zu Rendering-Fehlern kommen, falls Uniforms bei der Initialisierung noch nicht korrekt in die Shader-Regist
+
+Umstrukturierung der Material-Initialisierung in `himmel.js`, Entfernung doppelter Shader-Code-Fragmente zugunsten einer einheitlicheren Material-Erzeugung und expliziter Aufruf der `RenderPipeline` zur Registrierung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
