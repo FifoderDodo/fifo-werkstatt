@@ -356,11 +356,13 @@ export const App = {
     aktualisiereDeepSpaceNebel(simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereLinienWachstum(dt);
     
-    // M220: LOD-Culling für Batch-Linien
-    const d = camPos.lengthSq();
-    if (Math.abs(d - this.sternbildLinienBatch.userData.lastDist) > 50) {
-       this.sternbildLinienBatch.visible = d < 40000;
-       this.sternbildLinienBatch.userData.lastDist = d;
+    // M220: Finales Performance-Profiling - Aggressives LOD-Culling
+    if (this.sternbildLinienBatch) {
+      const d = camPos.lengthSq();
+      if (Math.abs(d - this.sternbildLinienBatch.userData.lastDist) > 250) {
+         this.sternbildLinienBatch.visible = d < 32000;
+         this.sternbildLinienBatch.userData.lastDist = d;
+      }
     }
 
     aktualisiereKameraSteuerung(dt);
