@@ -13,8 +13,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
     BASIS_GROESSE: 340.0,
-    MIN_PUNKTGROESSE: 2.2, // M226: Erhöht für bessere Sichtbarkeit
-    MAX_PUNKTGROESSE: 4.5, 
+    MIN_PUNKTGROESSE: 2.2, // M227: Erhöht für bessere Sichtbarkeit auf hochauflösenden Screens
+    MAX_PUNKTGROESSE: 3.0, 
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
