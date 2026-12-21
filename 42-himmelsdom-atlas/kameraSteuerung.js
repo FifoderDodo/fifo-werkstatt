@@ -538,7 +538,7 @@ export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
 }
 
 export function aktualisiereKameraSteuerung(dt = 0.016) {
-  if (!_kamera) return;
+  if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
   const jetzt = performance.now() / 1000;
 
