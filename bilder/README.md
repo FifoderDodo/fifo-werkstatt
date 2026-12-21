@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Atlas-Käfer im Himmelsdom
+2026-12-21
+
+![Atlas-Käfer im Himmelsdom](20261221-135540.svg)
+
 ### Traurige Stille im Park
 2026-12-21
 
