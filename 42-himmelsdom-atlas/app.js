@@ -1,6 +1,6 @@
 // app.js – Haupteinstiegspunkt für die Himmelsdom-Simulation
 import { buehne, steuerung } from "./buehne.js"; 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen } from "./himmel.js"; 
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./himmel.js"; 
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont } from "./atmosphaere.js"; 
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; 
@@ -296,6 +296,7 @@ export const App = {
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
     erzeugeIAUGrenzen(this.himmelRotation);
     erzeugeKometen(this.himmelRotation);
+    erzeugeDoppelsternsysteme(this.himmelRotation);
     erzeugeAtmosphaerenHorizont(this.himmelRotation);
 
     aktiviereSternFunkeln(sternMesh);
@@ -405,6 +406,7 @@ export const App = {
     aktualisiereSternenLabels(Renderer.kamera);
     aktualisiereHimmelHighlight(dt);
     aktualisierePulsarSignale(dt, s.jetzt);
+    aktualisiereDoppelsternsysteme(simDt, s.jetzt);
   }
 };
 
