@@ -194,9 +194,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         varying float vDichte;
         varying float vTurbulenz;
         varying float vTiefe;
-        // Optimized hash: single sin call, cheaper constants
         float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        // Optimized curl noise: 3 hash calls instead of 4 via cross-difference
         vec2 curlNoise(vec2 p, float t) {
           float eps = 0.01;
           vec2 p1 = p + vec2(eps, 0.0) + t;
@@ -211,25 +209,20 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         void main(){
           vec3 p = position;
           float t = uZeit * uStroemung.y + aPhase;
-          // Base flow - combined trig calls where possible
           float t1 = t + p.z * 0.05;
           float t2 = t * 0.7 + p.x * 0.03;
           float t3 = t * 1.3 + p.y * 0.04;
-          float turbAmp = 1.0 + uTurbulenz * 3.5;
           p.x += sin(t1) * (1.5 + uTurbulenz * 4.0) * aAmp;
           p.y += cos(t2) * (1.0 + uTurbulenz * 3.0) * aAmp;
           p.z += sin(t3) * (1.2 + uTurbulenz * 3.5) * aAmp;
           p += uStroemung * uZeit * 0.5;
-          // Curl-noise organic flow (layered by depth)
           vec2 flowPos = p.xz * 0.02 + uZeit * 0.03;
           vec2 curl = curlNoise(flowPos + aSeed, uZeit * 0.1) * (0.8 + uTiefe * 0.4) * aAmp * (1.0 + uTurbulenz * 2.0);
           p.x += curl.x;
           p.z += curl.y;
-          // User presence: radial compression wave
           float distXZ = length(p.xz);
           float userWave = sin(uZeit * 1.5 + distXZ * 0.08) * uBenutzerEinfluss * (1.5 + uTiefe * 1.0) * smoothstep(0.0, 80.0, 100.0 - distXZ);
           p.y += userWave;
-          // Camera turbulence: high-frequency jitter
           float camJitter = hash(aSeed + uZeit * 10.0) * uKameraGeschw * 0.5 * aAmp;
           p.xyz += camJitter;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
@@ -252,7 +245,6 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
           float kern = exp(-d * d * 3.0) * (1.0 - d * 0.7);
-          // Deeper layers more responsive to turbulence - pre-multiplied constants
           float rand = 0.06 + vDichte * 0.12 + vTurbulenz * 0.08 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
