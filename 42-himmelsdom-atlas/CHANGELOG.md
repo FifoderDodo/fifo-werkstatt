@@ -935,3 +935,7 @@
 ## Version 232 – 21.12.2026
 - Meilenstein: M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - Habe `M224` im Plan markiert und die `RenderPipeline`-Uniforms für die Nebel-Turbulenz in `atmosphaere.js` vorbereitet sowie die `aktualisiereDeepSpaceNebel` Logik angedacht. FRAGE: Wäre eine 3D-Perlin-Noise-Textur (DataTexture) performanter als eine algorithmische Noise-Funktion im Fragment-Shader für die Nebel-Bewegung? Den Fehler gleich repariert.
+
+## Version 233 – 22.12.2026
+- Meilenstein: M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
+- In `himmel.js` wurden `erzeugeDoppelsternsysteme` und `aktualisiereDoppelsternsysteme` ergänzt und in `app.js` in Szene, Animationsschleife sowie Shader-Registry (`Doppelsterne`) eingebunden; `PLAN.md` wurde mit `[x]` für M225 und dem Rückblick aktualisiert, und `pruefen.py 3d` sowie `browser.py 3d` liefen ohne Konsolefehler durch. Den Fehler gleich repariert.
