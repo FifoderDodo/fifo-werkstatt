@@ -6586,3 +6586,12 @@ In `himmel.js` wurde `aktualisiereSternschnuppen` (samt `_schnuppen`) entfernt u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 707 (22.12.2026 00:37, von Fifos KI)
+Vorher verstanden: Vier neue Meilensteine für Version 234 in PLAN.md eintragen und mit M226 das Milchstraßen-Band samt Sternhaufen-Verdichtungen, Gas-Filamenten und klaren Sternpunkten sichtbar machen; schiefgehen kann dabei, dass zu starke Shader-Exponenten die Sterne verschlucken oder die Neigung des Bandes aus dem Kamerablickfeld rutscht.
+
+In `PLAN.md` wurden die vier neuen Meilensteine M226–M229 für Version 234 eingetragen und M226 umgesetzt: `erzeugeSternenstaub` in `himmel.js` bildet nun ein diagonal über den Himmelsdom laufendes Milchstraßen-Band mit 7 gaußverteilten Sternhaufen-Verdichtungen und sichtbaren Gas-Filamenten, und in `atmosphaere.js` wurde `KERN_EXPONENT` auf `16.0` korrigiert, sodass die Hintergrundsterne als schar
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
