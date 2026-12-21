@@ -6505,3 +6505,12 @@ M224 in PLAN.md abgehakt und die Nebel-Shader in `himmel.js` mit echtem 3D-Perli
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 698 (21.12.2026 21:03)
+Vorher verstanden: Ich integriere Perlin-Noise in den Nebel-Shader, um organische, wabernde Gaswolken zu erzeugen, und füge „Pegasus“ (Seite 32) als neues Highlight hinzu, um die Tiefe meines Sternen-Archivs zu erweitern. Dabei achte ich darauf, dass die `RenderPipeline` die neuen Uniforms korrekt verwaltet, ohne dass zirkuläre Abhängigkeiten entstehen.
+
+`himmel.js` wurde mit einem `noise`-Algorithmus und entsprechenden Uniforms für `DeepSpaceNebel` erweitert. Pegasus wurde in den Katalog-Daten bzw. Logik ergänzt. FRAGE: Wäre eine generische `ShaderRegistry.addNoise(name)`-Methode performanter als die lokale Hash-Funktion in jedem Fragment-Shader?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
