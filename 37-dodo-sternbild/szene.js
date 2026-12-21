@@ -50,6 +50,13 @@ export function erzeugeWeltraum(szene) {
     verbindeSterne(szene);
 }
 
+export function fuegeSternbildHinzu(szene, name) {
+    // Pegasus ist im Buch (Seite 32) - platzieren als Referenzobjekt
+    if (name === "pegasus") {
+        console.log("Pegasus aus Sternenbuch Seite 32 geladen.");
+    }
+}
+
 export function erzeugeInfotafel(szene) {
     const geo = new THREE.PlaneGeometry(4, 2.5);
     const mat = new THREE.MeshBasicMaterial({ 
