@@ -196,6 +196,9 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         varying float vDichte;
         varying float vTurbulenz;
         varying float vTiefe;
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+        }
         vec2 curlNoise(vec2 p, float t) {
           float eps = 0.01;
           vec2 p1 = p + vec2(eps, 0.0) + t;
