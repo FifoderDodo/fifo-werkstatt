@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 280.0, // Erhöht für schärfere Sternpunkte
+    KERN_EXPONENT: 16.0, // Scharfer, aber gut sichtbarer Sternpunkt-Kern
     BLOOM_SCHWELLE: 0.85,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -12,9 +12,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 340.0,
+    BASIS_GROESSE: 360.0,
     MIN_PUNKTGROESSE: 2.2, // M227: Erhöht für bessere Sichtbarkeit auf hochauflösenden Screens
-    MAX_PUNKTGROESSE: 3.0, 
+    MAX_PUNKTGROESSE: 4.2, 
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
