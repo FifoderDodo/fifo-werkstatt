@@ -6144,3 +6144,12 @@ Habe in `himmel.js` die Nebel-Shader um eine zeitbasierte `uGasWellenAmplitude` 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 659 (21.12.2026 04:40, von Fifos KI)
+Vorher verstanden: Ich optimiere die Performance der Batch-Geometrien in `katalogDaten.js` und `app.js`, um die Sternbild-Linien effizienter zu verarbeiten und die Klumpenbildung der Sterne zu reduzieren. Dabei kann durch falsche Index-Berechnungen die Verbindung der Linien abreißen, weshalb ich die Batch-Struktur auf ein `BufferGeometry`-Format vereinheitliche.
+
+Habe in `katalogDaten.js` das Line-Batching auf eine einheitliche `BufferGeometry` umgestellt und in `app.js` den `RenderPipeline`-Ansatz zur Uniform-Verwaltung für Batch-Geometrien skizziert, um die Rechenlast zu senken. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
