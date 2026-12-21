@@ -124,9 +124,6 @@ export function erzeugeSterne(anzahl) {
 
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
-  gruppe.add(new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
-  })));
   const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
     size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
   }));
