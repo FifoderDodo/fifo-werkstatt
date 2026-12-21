@@ -30,7 +30,7 @@
 - [x] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - [x] Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
 - [x] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
-- [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
+- [x] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Die Perlin-Noise-Uniforms für den Nebel-Shader sind integriert, was die Basis für organische Gaswolken-Bewegungen schafft. Beim nächsten Meilenstein (M225) implementiere ich die Doppelstern-System-Logik unter Nutzung der neuen Shader-Registry-Kapazitäten.
+Die fünf veränderlichen Doppelsternsysteme mit Orbit-Ringen und weichem, in der Shader-Registry registriertem Halo-Shader fügen sich harmonisch in den Himmelsdom ein, ohne das Zentrum zu überladen. Beim nächsten Mal achte ich bei eigenen ShaderMaterials mit `vertexColors: true` sofort darauf, `attribute vec3 color` nicht doppelt zu deklarieren, und halte neue Himmels-Features von Beginn an schlank.
