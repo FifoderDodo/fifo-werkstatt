@@ -6478,3 +6478,12 @@ Die doppelte Shader-Logik wurde bereinigt, die RenderPipeline übernimmt konsist
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 695 (21.12.2026 20:01)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M224, indem wir Perlin-Noise-basierte dynamische Gaswolken in `himmel.js` integrieren, um den Deep-Space-Nebel visuell aufzuwerten. Dabei müssen wir darauf achten, dass die Shader-Uniforms korrekt über die Render-Pipeline synchronisiert werden und keine Performance-Einbrüche oder Syntaxfehler entstehen.
+
+Perlin-Noise-Funktionen für Deep-Space-Nebel in `himmel.js` hinzugefügt und in `PLAN.md` den Meilenstein M224 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
