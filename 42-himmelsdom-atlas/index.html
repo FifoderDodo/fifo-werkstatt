@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(14, 28, 56, 0.6); color: #e0eeff; border: 1px solid rgba(135, 195, 255, 0.3); border-radius: 5px; cursor: pointer; padding: 4px 8px; font-size: 0.72rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.85); border-color: rgba(180, 230, 255, 0.6); color: #ffffff; text-shadow: 0 0 8px rgba(160, 215, 255, 0.8); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 205, 0.75), rgba(20, 60, 140, 0.85)); border-color: rgba(180, 225, 255, 0.75); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.35); }
-    #katalogContainer { position: fixed; top: 8px; left: 8px; width: 110px; max-height: 45vh; z-index: 900; padding: 6px; font-size: 0.5rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.6; transform: scale(0.85); transform-origin: top left; transition: all 0.4s ease; pointer-events: auto; background: rgba(2, 6, 16, 0.4); border: 1px solid rgba(135, 195, 255, 0.08); border-radius: 10px; backdrop-filter: blur(16px); }
-    #katalogContainer:hover { opacity: 0.96; border-color: rgba(145, 210, 255, 0.4); background: rgba(4, 11, 28, 0.85); box-shadow: 0 0 20px rgba(0, 20, 50, 0.5); }
+    #katalogContainer { position: absolute; top: 8px; left: 8px; width: 90px; max-height: 35vh; z-index: 900; padding: 3px; font-size: 0.45rem; display: flex; flex-direction: column; gap: 1px; opacity: 0.35; transform: scale(0.85); transform-origin: top left; transition: opacity 0.3s ease; pointer-events: auto; background: rgba(2, 6, 16, 0.2); border: 1px solid rgba(135, 195, 255, 0.05); border-radius: 4px; backdrop-filter: blur(4px); }
+    #katalogContainer:hover { opacity: 0.9; background: rgba(4, 11, 28, 0.6); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.85); border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; color: #fff; padding: 4px 8px; font-size: 0.65rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -33,7 +33,7 @@
     .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
-    .hinweis-box { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 6px 16px; border-radius: 16px; background: rgba(3, 11, 28, 0.4); border: 1px solid rgba(145, 205, 255, 0.1); color: #aaccff; font-size: 0.7rem; font-weight: 300; pointer-events: none; backdrop-filter: blur(8px); transition: opacity 0.4s ease; }
+    .hinweis-box { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 4px 12px; border-radius: 12px; background: rgba(3, 11, 28, 0.2); border: 1px solid rgba(145, 205, 255, 0.05); color: #88aaff; font-size: 0.6rem; pointer-events: none; backdrop-filter: blur(4px); opacity: 0.6; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 10; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 40, 0.1) 0%, rgba(3, 7, 24, 0.8) 100%); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   </style>
@@ -79,7 +79,7 @@
   <div class="nebel-glow-vignette"></div>
   <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:54px;right:14px;z-index:900;padding:3px 8px;font-size:0.60rem;opacity:0.80;display:flex;align-items:center;gap:5px;border-radius:6px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:8px;right:8px;z-index:900;padding:2px 6px;font-size:0.55rem;opacity:0.70;display:flex;align-items:center;gap:4px;border-radius:6px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
     <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
     <span id="shaderRegistryText">Shader-Registry: 23</span>
   </button>
