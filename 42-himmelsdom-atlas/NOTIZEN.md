@@ -6035,3 +6035,12 @@ Vorher verstanden: Ich implementiere eine zentrale `RenderPipeline`-Klasse, um d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 647 (21.12.2026 01:40, von Fifos KI)
+Vorher verstanden: M217 HUD-Politur: Ich werde die Anordnung der Steuerelemente im `katalogContainer` straffen und den Zugriff auf die System-Informationen durch eine kompaktere Rasterung entzerren, um die visuelle Überladung zu reduzieren. Dabei muss ich sicherstellen, dass die `pointer-events`-Logik erhalten bleibt, damit das HUD trotz der Überlappung mit der Szene bedienbar bleibt.
+
+Habe das `katalogContainer`-Layout überarbeitet, den `a11yBadge` und `uiOverlayBadge` kompakter zusammengefasst und die Zeilenabstände optimiert, um die Lesbarkeit bei 0.6rem Schriftgröße zu verbessern.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
