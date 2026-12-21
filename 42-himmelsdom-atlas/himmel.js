@@ -577,23 +577,18 @@ export function aktualisiereKometen(dt) {
   for (const k of _kometen) {
     const { cfg, u, schweifPos, schweifAlter, schweifGeo, schweifMat, letztePos, initialisiert } = k;
 
-    // Bahn-Parameter aktualisieren
-    const geschwindigkeit = 1.0 / cfg.Periode; // Umläufe pro Sekunde (skaliert)
+    const geschwindigkeit = 1.0 / cfg.Periode;
     k.u = (u + dt * geschwindigkeit) % 1.0;
 
-    // Position auf Bahn berechnen
     const pos = k.bahn.getPointAt(k.u);
     k.knoten.position.copy(pos);
 
-    // Orientierung: Komet schaut in Flugrichtung
     const naechsteU = (k.u + 0.01) % 1.0;
     const naechstePos = k.bahn.getPointAt(naechsteU);
     const richtung = new THREE.Vector3().subVectors(naechstePos, pos).normalize();
     k.kern.lookAt(pos.clone().add(richtung));
 
-    // Schweif-Partikel aktualisieren (Partikel folgen der Bahn mit Verzögerung)
     if (!initialisiert) {
-      // Erstinitialisierung: Partikel entlang der vergangenen Bahn verteilen
       for (let i = 0; i < schweifAlter.length; i++) {
         const t = (k.u - (i / schweifAlter.length) * 0.3) % 1.0;
         const p = k.bahn.getPointAt(t < 0 ? 1 + t : t);
@@ -601,24 +596,20 @@ export function aktualisiereKometen(dt) {
       }
       k.initialisiert = true;
     } else {
-      // Partikel altern und neue Position am Kopf hinzufügen
       for (let i = schweifAlter.length - 1; i >= 0; i--) {
-        schweifAlter[i] += dt * 0.8; // Alterungsgeschwindigkeit
+        schweifAlter[i] += dt * 0.8;
         if (schweifAlter[i] >= 1.0) {
-          // Partikel "stirbt" und wird neu am Kometen-Kopf geboren
           schweifAlter[i] = 0;
           schweifPos[i * 3] = pos.x;
           schweifPos[i * 3 + 1] = pos.y;
           schweifPos[i * 3 + 2] = pos.z;
         } else if (i < schweifAlter.length - 1) {
-          // Partikel folgt dem Vordermann (vereinfacht: Interpolation zur letzten Position)
           const lerp = 0.15 + schweifAlter[i] * 0.1;
           schweifPos[i * 3] += (schweifPos[(i + 1) * 3] - schweifPos[i * 3]) * lerp;
           schweifPos[i * 3 + 1] += (schweifPos[(i + 1) * 3 + 1] - schweifPos[i * 3 + 1]) * lerp;
           schweifPos[i * 3 + 2] += (schweifPos[(i + 1) * 3 + 2] - schweifPos[i * 3 + 2]) * lerp;
         }
       }
-      // Kopf-Partikel (Index 0) immer an aktueller Kometen-Position
       schweifPos[0] = pos.x; schweifPos[1] = pos.y; schweifPos[2] = pos.z;
       schweifAlter[0] = 0;
     }
@@ -627,7 +618,6 @@ export function aktualisiereKometen(dt) {
     schweifGeo.attributes.aAlter.needsUpdate = true;
     schweifMat.uniforms.uZeit.value += dt;
 
-    // Bahn-Linie leicht pulsieren lassen
     if (k.bahnLinie.material) {
       k.bahnLinie.material.opacity = 0.04 + 0.03 * Math.sin(schweifMat.uniforms.uZeit.value * 2.0);
     }
