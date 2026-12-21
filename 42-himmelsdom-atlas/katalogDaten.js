@@ -249,8 +249,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
-    const mat = new THREE.ShaderMaterial({ 
-    uniforms: { uOp: { value: 0.4 } }, 
+  const mat = new THREE.ShaderMaterial({ 
+    uniforms: { uOp: { value: 0.28 } }, 
     vertexShader: `varying vec3 vC; void main() { vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uOp; varying vec3 vC; void main() { gl_FragColor = vec4(vC, uOp * 0.5); }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
