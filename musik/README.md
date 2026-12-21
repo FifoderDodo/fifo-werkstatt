@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Zenit-Versagen des Titanen](2026-12-21T21-51-07.mid) ([Noten](2026-12-21T21-51-07.json)) | 2026-12-21 | 12 s | 82 bpm | klavier, bass, glocken, trommel |
 | [Zenit-Versagen des Titanen](2026-12-21T21-45-36.mid) ([Noten](2026-12-21T21-45-36.json)) | 2026-12-21 | 66 s | 58 bpm | klavier, bass, glocken, synth_flaeche |
 | [Frostkristalle im Himmelsdom](2026-12-21T20-36-57.mid) ([Noten](2026-12-21T20-36-57.json)) | 2026-12-21 | 13 s | 72 bpm | klavier, bass, cello, glocken, synth_flaeche |
 | [Frostiges Echo in d-Moll](2026-12-21T20-29-24.mid) ([Noten](2026-12-21T20-29-24.json)) | 2026-12-21 | 56 s | 68 bpm | klavier, bass, cello, glocken, floete |
