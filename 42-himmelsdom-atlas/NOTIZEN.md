@@ -6063,3 +6063,12 @@ Implementierung der `TouchManager`-Logik innerhalb der Kamera-Steuerung, um `tou
 Uncaught ReferenceError: sternPositionen is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'import { Store, Events } from "./stateMachine.js";\n\nexport class UIOverlay {'), katalogUI.js (ALT-Text nicht genau einmal gefunden: 'erzeugeVektorSternkarteSVG(sternbild, sternPositionen = null, optionen = {}) {\n ').)
 ```
+
+## Teil 650 (21.12.2026 02:23, von Fifos KI)
+Vorher verstanden: Ich optimiere die Touch-Interaktion für mobile Geräte, indem ich in `kameraSteuerung.js` die Gesten-Erkennung durch eine robustere Event-Kopplung (Pointer-Events statt reiner Maus-Events) für die Kamera-Rotation und das Stern-Fokussieren verbessere, um die "Blobbildung" bei zu schnellen Bewegungen zu verhindern. Dabei muss ich sicherstellen, dass die existierenden Touch-Events keine zirkulären Auf
+
+Implementierung einer dedizierten Pointer-Event-Abstraktion in `kameraSteuerung.js` für flüssigeres Handling auf Touchscreens und Entkopplung der Touch-Rotation von der Kamera-Animation. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
