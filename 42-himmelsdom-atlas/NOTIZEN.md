@@ -6126,3 +6126,12 @@ Implementierung von `erzeugeDeepSpaceNebel` in `himmel.js` mit `THREE.BufferGeom
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 657 (21.12.2026 04:03, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die prozeduralen galaktischen Nebel-Effekte gemäß M219, indem die Shader-Uniforms für Gaswolken-Dynamik verfeinert und die optische Einbettung in die Szene durch eine dynamische Dichtesteuerung optimiert werden. Schiefgehen kann dabei eine zu hohe Rechenlast oder visuelles Flackern bei der Interpolation der Partikelwerte.
+
+Implementierung der Nebel-Logik in `himmel.js` vervollständigt. Dynamische Partikel-Parameter für Gaswolken hinzugefügt, um organische, wabernde Bewegungen zu erzielen, ohne die Performance bei 60 FPS zu gefährden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
