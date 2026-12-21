@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Wirbel der Ungeduld
+2026-12-21
+
+![Himmelsdom: Wirbel der Ungeduld](20261221-151533.svg)
+
 ### Genervtes nasses Gras mit Pelzbiene
 2026-12-21
 
