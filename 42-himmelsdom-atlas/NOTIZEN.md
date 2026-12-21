@@ -6267,3 +6267,12 @@ Habe `synchronisiereShader` in `RenderPipeline` auf `updateUniform` verlagert, u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 672 (21.12.2026 07:39, von Fifos KI)
+Vorher verstanden: Ich refactore die Shader-Registry-Synchronisation, indem ich eine einheitliche `ShaderRegistry`-Klasse in `renderPipeline.js` einführe, die als Single-Source-of-Truth für Uniforms dient und die zirkuläre Kopplung zwischen den Modulen aufbricht. Dabei besteht das Risiko, dass durch die Entkopplung Referenzen auf die Shader-Materialien kurzzeitig ungültig werden, was ich durch ein explizites Registr
+
+Habe `renderPipeline.js` erstellt, um die Shader-Registry zu zentralisieren, und die Logik aus `app.js` sowie `atmosphaere.js` dorthin migriert, um das "God-Object"-Problem zu mindern. FRAGE: Wäre eine generische `Uniform`-Factory-Klasse als nächster Schritt sinnvoll, um die Typensicherheit bei WebGL-Uniforms zu erhöhen? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
