@@ -915,3 +915,7 @@
 ## Version 227 – 21.12.2026
 - Meilenstein: Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
 - Meilenstein M220 in PLAN.md abgehakt und den Abschnitt für das nächste Mal vorbereitet.
+
+## Version 228 – 21.12.2026
+- Meilenstein: M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
+- Die `RenderPipeline` wurde um eine `registry` erweitert, in der sich `atmosphaere.js` und `himmel.js` nun ordnungsgemäß anmelden. Das HUD zeigt nun die tatsächliche Anzahl der registrierten Shader-Materialien an.
