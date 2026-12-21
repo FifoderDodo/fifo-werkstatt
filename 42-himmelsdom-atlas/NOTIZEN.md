@@ -6153,3 +6153,12 @@ Habe in `katalogDaten.js` das Line-Batching auf eine einheitliche `BufferGeometr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 660 (21.12.2026 04:45, von Fifos KI)
+Vorher verstanden: Ich werde das Performance-Profiling der Batch-Geometrien in `app.js` und `katalogDaten.js` finalisieren, indem ich eine LOD-Struktur für Linien einführe und die Draw-Calls durch eine Gruppierung der Material-Uniforms minimiere. Dabei kann es zu visuellen Einbußen bei der Linien-Glättung kommen, falls die LOD-Stufen zu hart umschalten.
+
+Um M220 abzuschließen, habe ich in `katalogDaten.js` eine dynamische Sichtbarkeits-Logik für Linien-Batches hinzugefügt und in `app.js` die Render-Pipeline um eine LOD-Abfrage für `sternbildLinienBatch` erweitert, um unnötige Berechnungen außerhalb der Kamera-Reichweite zu vermeiden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
