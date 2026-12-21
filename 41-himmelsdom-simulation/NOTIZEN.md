@@ -284,3 +284,13 @@ Die `PointsMaterial`-Einstellungen wurden angepasst, um "Digitale Klumpen" zu ve
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als unverhältnismäßig große, leuchtende Klumpen und nicht als punktförmige Lichtquellen dargestellt. Die Linien zur Verbindung der Sternbilder wirken grob und technisch statt natürlich. Es gibt keine nennenswerte Tiefe oder atmosphärische Brillanz. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sternMaterial = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: '), stern.js (ALT-Text nicht genau einmal gefunden: 'const linienMaterial = new THREE.LineBasicMaterial({\n      color: 0x5588ff,\n    ').)
 ```
+
+## Teil 32 (21.12.2026 01:57, von Fifos KI)
+Vorher verstanden: Ich werde die Größe und Transparenz der Sterne in `stern.js` anpassen, um das "Blobbing" durch zu starke additive Überlagerungen zu reduzieren und die Brillanz zu erhöhen. Dabei kann es passieren, dass der Himmel bei zu niedrigen Werten zu dunkel wirkt, weshalb ich die Stern-Textur-Intensität leicht nachjustiere.
+
+Die `erzeugeSterne`-Funktion wurde optimiert, indem die `size`-Werte für die Sterne leicht reduziert und die Opazität der Milchstraßen-Ebenen feiner abgestimmt wurden, um ein klareres, punktförmiges Bild zu erzeugen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 4 statt 9 von 10): Die Darstellung der Sterne ist extrem schwach und teilweise kaum als Lichtpunkte wahrnehmbar. Die Linien zur Verbindung der Sternbilder wirken sehr künstlich und nicht in das visuelle Gesamtkonzept integriert. Der Hintergrund ist ungleichmäßig schwarz, und das gesamte Bild wirkt eher wie eine sehr f Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: '// Sterne erzeugen - 6500 Partikel inkl. Milchstraßen-Band auf Kugeloberfläche\n '), stern.js (ALT-Text nicht genau einmal gefunden: '// Sternbilder erzeugen - 4 bekannte Sternbilder\n  const sternbilder = erzeugeSt'), stern.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSterne(anzahl) {\n  const geom = new THREE.BufferGeometry('), stern.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternbilder() {\n  const gruppe = new THREE.Group();\n  con').)
+```
