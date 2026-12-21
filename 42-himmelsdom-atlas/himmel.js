@@ -119,6 +119,7 @@ export function aktualisiereSternenstaub(dt) { if (_staubMesh) _staubMesh.rotati
 
 export function erzeugeDeepSpaceNebel(gruppe) {
   if (!gruppe) return;
+  if (_nebelGruppe) { gruppe.remove(_nebelGruppe); _nebelGruppe = null; }
   _nebelGruppe = new THREE.Group();
   _nebelGruppe.name = "DeepSpaceNebel";
   const schichten = [
