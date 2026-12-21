@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Sternen-Revision
+2026-12-21
+
+![Frostige Sternen-Revision](20261221-143653.svg)
+
 ### Himmelsdom-Atlas: Frostige Sternenkarte Korrektur
 2026-12-21
 
