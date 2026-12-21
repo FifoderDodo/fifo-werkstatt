@@ -6604,3 +6604,12 @@ Toter Code (`_funkelUniforms`, `_clusterUniforms`, ungenutzte Framezeit-Variable
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 709 (22.12.2026 00:52, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt M227 um, indem das Funkel-, Cluster-, Doppelstern- und Nebel-Rendering ein ausgewogenes, gestochen scharfes Kern-Halo-Profil samt Größen-Hierarchie über aGroesse erhält und überstrahlende Punkt-Klumpen im Hintergrund reduziert werden; schiefgehen könnte dabei, dass Sterne ohne aGroesse-Attribut unsichtbar werden oder die Punktgrößen zu stark geclampt bleiben.
+
+Die Stern-, Cluster-, Milchstraßenstaub-, Doppelstern- und Deep-Space-Nebel-Shader wurden auf ein präzises Kern-Halo-Profil mit differenzierten Punktgrößen (1,6–6,8 px) und reduzierter Hintergrund-Verklumpung umgestellt, was im Browser-Foto (Konsole leer, BROWSER OK, SELBSTTEST OK) klar sichtbar ist, sodass M227 in PLAN.md abgehakt wurde.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
