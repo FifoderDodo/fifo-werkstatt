@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Frostige Meditation über den verpassten Zenit
+2026-12-21
+
+![Serie Himmelsdom: Frostige Meditation über den verpassten Zenit](20261221-215629.svg)
+
 ### Sturmgebraue
 2026-12-21
 
