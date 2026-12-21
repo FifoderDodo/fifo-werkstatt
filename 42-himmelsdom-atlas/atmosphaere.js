@@ -99,7 +99,10 @@ export const SHADER_KONSTANTEN = {
 };
 
 const getPipe = () => window.APP_PIPELINE;
-export const holeUniform = (name, standard) => getPipe()?.holeUniform(name, standard) ?? { value: standard };
+export const holeUniform = (name, standard) => {
+  const pipe = getPipe();
+  return pipe ? pipe.holeUniform(name, standard) : { value: standard };
+};
 
 export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
