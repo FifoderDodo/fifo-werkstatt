@@ -25,12 +25,24 @@ export class RenderPipeline {
     return uniform;
   }
   registriereShader(id, material, meta = {}) {
+    if (!material) return;
     this.shaderRegistry.set(id, { material, meta });
     this.uniformRegistry.forEach((u, name) => {
       if (material.uniforms && material.uniforms[name]) {
         material.uniforms[name] = u;
       }
     });
+    this.updateRegistryCountDisplay();
+  }
+  deregistriereShader(id) {
+    this.shaderRegistry.delete(id);
+    this.updateRegistryCountDisplay();
+  }
+  updateRegistryCountDisplay() {
+    const txt = document.getElementById("shaderRegistryText");
+    if (txt) {
+      txt.textContent = `Shader-Registry: ${this.shaderRegistry.size}`;
+    }
   }
   holeUniform(name, standardWert = 0) {
     if (!this.uniformRegistry.has(name)) {
@@ -47,18 +59,21 @@ export class RenderPipeline {
       u.value = val;
     }
     this.shaderRegistry.forEach(({ material }) => {
-      if (material.uniforms && material.uniforms[name]) {
+      if (material && material.uniforms && material.uniforms[name]) {
         material.uniforms[name].value = val;
       }
     });
-    const knopf = document.getElementById("shaderRegistryKnopf");
-    if (knopf) knopf.textContent = `Shader-Registry: ${this.uniformRegistry.size}`;
+    this.updateRegistryCountDisplay();
     this.aktualisiereRegistryPanel();
   }
   aktualisiereRegistryPanel() {
     const panel = document.getElementById("shaderRegistryPanel");
     if (!panel || panel.style.display !== "block") return;
-    let html = "<div style='border-bottom:1px solid #446; margin-bottom:5px; padding-bottom:2px;'><strong>Uniforms:</strong></div>";
+    let html = `<div style='border-bottom:1px solid #446; margin-bottom:5px; padding-bottom:2px;'><strong>Shaders (${this.shaderRegistry.size}):</strong></div>`;
+    this.shaderRegistry.forEach(({ meta }, id) => {
+      html += `<div style='display:flex; justify-content:space-between; color:#aaccff;'><span>${id}</span><span>${meta.typ || 'Material'}</span></div>`;
+    });
+    html += "<div style='border-bottom:1px solid #446; margin:6px 0 4px 0; padding-bottom:2px;'><strong>Uniforms:</strong></div>";
     this.uniformRegistry.forEach((u, k) => {
       const val = u.value;
       const displayVal = typeof val === 'number' ? val.toFixed(4) : String(val);
