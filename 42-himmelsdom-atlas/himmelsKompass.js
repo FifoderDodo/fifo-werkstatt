@@ -182,7 +182,7 @@ export function aktualisiereHimmelsKompass(kamera) {
 // M160-2: Interaktives Himmels-Sektor-Radar
 let _radarCanvas = null, _radarCtx = null, _radarEintraege = [];
 let _radarAktivesBild = null, _radarAktiverSektor = null, _radarHoverBild = null, _radarWinkel = 0;
-const _radarGroesse = 108;
+const _radarGroesse = 82;
 
 function _berechneRadarPunkte(sternbilder, sternPositionen) {
   const ergebnis = [];
@@ -213,11 +213,11 @@ export function initialisiereSektorRadar(sternbilder, sternPositionen) {
 
   const box = document.createElement("div");
   box.id = "sektor-radar-hud"; box.className = "hud-glas";
-  box.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:900;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0.72;pointer-events:auto;user-select:none;";
+  box.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:900;padding:4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.64;pointer-events:auto;user-select:none;";
 
   const titel = document.createElement("div");
   titel.textContent = "SEKTOR-RADAR";
-  titel.style.cssText = "font-size:0.58rem;font-weight:600;letter-spacing:0.1em;color:#9ec8ff;opacity:0.85;";
+  titel.style.cssText = "font-size:0.52rem;font-weight:600;letter-spacing:0.08em;color:#9ec8ff;opacity:0.85;";
 
   const canvas = document.createElement("canvas");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
