@@ -6595,3 +6595,12 @@ In `PLAN.md` wurden die vier neuen Meilensteine M226–M229 für Version 234 ein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 708 (22.12.2026 00:43, von Fifos KI)
+Vorher verstanden: In dieser Politur-Runde vor M227 entferne ich toten und doppelten Code (ungültige Uniform-Proxies in `atmosphaere.js`, doppelte Nebel-/Kometen-Updates und redundante Per-Frame-Uniform-Writes in `app.js`), glätte klumpige Nebel- und Filament-Partikel in `himmel.js` und entzerre das Katalog- und Sektor-Radar-HUD in `index.html` sowie `himmelsKompass.js`. Dabei muss ich darauf achten, keine aktiv gen
+
+Toter Code (`_funkelUniforms`, `_clusterUniforms`, ungenutzte Framezeit-Variablen, unsichere `c.material.opacity`-Schleife) sowie doppelte `aktualisiereKometen`/`aktualisiereDeepSpaceNebel`-Aufrufe wurden entfernt, die Nebel-/Filament-Shader geglättet, fehlende Emoji-Glyphen im Katalog-HUD durch klare Kürzel ersetzt und Katalog-Höhe sowie Sektor-Radar-Textbreite entzerrt (`SELBSTTEST OK`, `BROWSER
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
