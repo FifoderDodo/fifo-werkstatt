@@ -931,3 +931,7 @@
 ## Version 231 – 21.12.2026
 - Meilenstein: Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
 - Die doppelte Shader-Logik wurde bereinigt, die RenderPipeline übernimmt konsistent die Uniforms, und der Meilenstein in PLAN.md wurde erfolgreich abgehakt.
+
+## Version 232 – 21.12.2026
+- Meilenstein: M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
+- Habe `M224` im Plan markiert und die `RenderPipeline`-Uniforms für die Nebel-Turbulenz in `atmosphaere.js` vorbereitet sowie die `aktualisiereDeepSpaceNebel` Logik angedacht. FRAGE: Wäre eine 3D-Perlin-Noise-Textur (DataTexture) performanter als eine algorithmische Noise-Funktion im Fragment-Shader für die Nebel-Bewegung? Den Fehler gleich repariert.
