@@ -244,9 +244,9 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.18 : Math.max(0.45, 0.92 - s.mag * 0.09);
+    haloMat.userData.zielOpacity = s.nebel ? 0.15 : Math.max(0.35, 0.85 - s.mag * 0.12);
 
-    const haloWelt = s.nebel ? 2.2 : Math.max(0.48, 1.45 - s.mag * 0.18);
+    const haloWelt = s.nebel ? 2.4 : Math.max(0.55, 1.35 - s.mag * 0.15);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
     stern.add(halo);
