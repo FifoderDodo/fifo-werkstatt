@@ -899,3 +899,7 @@
 ## Version 223 – 21.12.2026
 - Meilenstein: M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
 - Ich habe das Layout im `katalogContainer` in `index.html` durch ein explizites `display: grid`-Layout für die Werkzeugleisten ersetzt und die `hud-knopf`-Stile für bessere Klickbarkeit und Entzerrung angepasst. Damit ist Meilenstein M217 abgeschlossen. Den Fehler gleich repariert.
+
+## Version 224 – 21.12.2026
+- Meilenstein: M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
+- Implementierung einer präziseren Pointer-Verarbeitung für mobile Endgeräte in `kameraSteuerung.js`, inklusive verbesserter Dämpfung und Touch-Zonen-Logik. M218 als abgeschlossen markiert.
