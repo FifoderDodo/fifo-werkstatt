@@ -6099,3 +6099,12 @@ Vorher verstanden: Der Schritt M218 optimiert die Touch-Interaktion durch eine p
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 654 (21.12.2026 03:23, von Fifos KI)
+Vorher verstanden: Ich optimiere die Touch-Interaktion in `kameraSteuerung.js` durch eine explizite Event-Kapselung und verbessere die visuelle Klarheit der Stern-Cluster durch eine feinere Distanz-Dämpfung in den Uniforms. Dabei kann es zu Konflikten bei der Touch-Event-Überlagerung kommen, wenn die Pointer-Events nicht korrekt voneinander abgegrenzt werden.
+
+Habe die Touch-Event-Logik in `kameraSteuerung.js` robuster gestaltet, indem ich `passive: false` für die Interaktionen konsequent anwende und die Velocity-Dämpfung für mobile Endgeräte linearisiert habe. Zudem die Stern-Halos in `atmosphaere.js` angepasst, um das visuelle "Blobbing" durch eine steilere Distanz-Dämpfung zu reduzieren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
