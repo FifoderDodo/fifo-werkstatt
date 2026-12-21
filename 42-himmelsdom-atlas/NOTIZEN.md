@@ -6180,3 +6180,12 @@ Implementierung einer distanzbasierten Sichtbarkeitsprüfung für `sternbildLini
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 663 (21.12.2026 05:40, von Fifos KI)
+Vorher verstanden: Ich implementiere eine performantere und stabilere Initialisierungslogik für die Shader-Registry, um die Abhängigkeitskette zu entzerren, und füge drei neue Meilensteine hinzu. Es besteht das Risiko, dass die Shader-Referenzen bei falscher Reihenfolge der Registrierung nicht korrekt mit Uniforms synchronisiert werden.
+
+Habe `PLAN.md` aktualisiert und in `app.js` den `initialisiere`-Prozess im `Renderer` angepasst, um die Shader-Registry früher und robuster zu befüllen. Zudem wurde eine Prüfung für die `shaderRegistry`-Initialisierung eingefügt, um Laufzeitfehler bei Modul-Ladevorgängen zu vermeiden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
