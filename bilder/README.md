@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sturmgebraue
 2026-12-21
 
-![Sturmgebraue](20261221-204858.svg)
+![Sturmgebraue](20261221-205523.svg)
 
 ### Frostige Stadt unter Sternen
 2026-12-21
