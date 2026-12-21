@@ -190,11 +190,7 @@ export const App = {
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
 
-    // M216: Anti-Fuzzy-Filter in Registry verankert
-    Renderer.pipeline.registriereUniform("uAntiFuzzy", { value: 2.4 });
-
-    const pipe = Renderer.pipeline;
-    initialisiereAtmosphaereUniforms(pipe);
+    initialisiereAtmosphaereUniforms(Renderer.pipeline);
 
     // M216: Der Schwarm (7 Extra-Sterne) nutzt nun ebenfalls den Funkel-Shader
     const swarmGeo = new THREE.BufferGeometry();
@@ -241,8 +237,6 @@ export const App = {
     this.himmelRotation.add(sternbildLinien);
     this.sternbildLinienBatch = sternbildLinien;
     this.sternbildLinienBatch.userData.lastDist = 0;
-
-    initialisiereHimmelsKompass();
     this.himmelRotation.add(erzeugeHimmelsRinge(Renderer.szene));
     initialisiereSternenLabels(this.himmelRotation);
     initialisiereSektorHighlights(Renderer.szene);
