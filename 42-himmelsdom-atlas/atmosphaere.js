@@ -3,18 +3,18 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 16.0, // Scharfer, aber gut sichtbarer Sternpunkt-Kern
-    BLOOM_SCHWELLE: 0.85,
+    KERN_EXPONENT: 26.0, // M227: Gestochen scharfer, brillanter Sternpunkt-Kern
+    BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.52,
+    LOD_MIN_OPAZITAET: 0.58,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 360.0,
-    MIN_PUNKTGROESSE: 2.2, // M227: Erhöht für bessere Sichtbarkeit auf hochauflösenden Screens
-    MAX_PUNKTGROESSE: 4.2, 
+    BASIS_GROESSE: 42.0,
+    MIN_PUNKTGROESSE: 1.6, // M227: Feine Hintergrundsterne ohne Verklumpung
+    MAX_PUNKTGROESSE: 6.8, // M227: Raum für helle Hauptsterne mit Halo
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -33,17 +33,17 @@ export const SHADER_KONSTANTEN = {
     HEMI_FAKTOR_MIN: 0.38,
     BEWEGUNGS_OPACITY_FAKTOR: 0.90,
     GROESSE_NAH_FAKTOR: 1.08,
-    GROESSE_INTENSITAET_FAKTOR: 0.20,
-    DOM_TIEFE_GROESSE_FAKTOR: 0.8,
+    GROESSE_INTENSITAET_FAKTOR: 0.28,
+    DOM_TIEFE_GROESSE_FAKTOR: 0.78,
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 35.0, // M226: Schärferes Halo für definierte Lichtpunkte
+    HALO_EXPONENT: 5.5, // M227: Enges, weiches spektrales Halo um den Kern
     HALO_BASE: 0.0005,
     HALO_INTENSITAET_FAKTOR: 0.001,
     HALO_INTENSITAET_GLATT_START: 0.8,
-    KERN_MULTIPLIKATOR: 3.2,
-    HALO_MULTIPLIKATOR: 0.008,
+    KERN_MULTIPLIKATOR: 3.1,
+    HALO_MULTIPLIKATOR: 0.36,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
@@ -196,7 +196,7 @@ let _geglaetteteBewegung = 0.0;
 const FUNKEL_VERTEX_SHADER = `
   uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
   uniform float uHorizontHoehe;
-  attribute float aPhase, aTempo, aIntensitaet, aSpektral;
+  attribute float aPhase, aTempo, aIntensitaet, aSpektral, aGroesse;
   attribute vec3 color;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
@@ -230,8 +230,9 @@ const FUNKEL_VERTEX_SHADER = `
     // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
     vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
 
-    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + length(mvPosition.xyz) * 0.15);
-    float sterngroesse = basisGroesse * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(1)}, 1.0, domTiefe);
+    float sternSkala = clamp(max(aGroesse, 1.0) * 0.45, 0.55, 1.95);
+    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + dist * 0.15);
+    float sterngroesse = basisGroesse * sternSkala * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
     gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
 
@@ -300,22 +301,22 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Anti-Fuzzy: Optimierte Schärfung des Kern-Rands (M216)
+    // M227: Gestochen scharfer Kern + enges inneres Leuchten + zartes spektrales Halo
     float praezision = clamp(uAntiFuzzy, 1.0, 2.5);
-    float edge = 0.04 / (praezision * max(1.0, vPointSize)); 
-    float randWeich = 1.0 - smoothstep(1.0 - edge, 1.0, d);
-    
+    float randWeich = 1.0 - smoothstep(0.75, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (praezision * 0.85));
-    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * 0.5;
+
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.78 + praezision * 0.18));
+    float innen = exp(-d * d * 8.5) * 0.45;
+    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (1.0 - d) * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)};
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), smoothstep(0.2, 0.9, kern) * 0.2);
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.92 + innen * 0.25, 0.0, 0.95));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * ${(SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR * 0.9).toFixed(1)} + halo * ${(SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR * 0.5).toFixed(2)}) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(staerke * 0.85, 0.0, 1.0));
+    float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(2)} + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
 
@@ -348,10 +349,10 @@ const CLUSTER_FRAGMENT_SHADER = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
-    float gauss = exp(-dist * dist * (${SHADER_KONSTANTEN.CLUSTER.GAUSS_FAKTOR.toFixed(1)} * uHaloWeichheit)) * 0.8;
-    float kern = pow(1.0 - dist, uKernKontrast + 1.0);
-    vec3 farbe = vFarbe * (gauss * 0.6 + kern * 0.4) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, (gauss * 0.7 + kern * 0.3) * vStaerke);
+    float gauss = exp(-dist * dist * (8.5 * uHaloWeichheit)) * (1.0 - dist) * 0.55;
+    float kern = exp(-dist * dist * (14.0 + uKernKontrast * 4.0));
+    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.5) * (gauss * 0.55 + kern * 0.65) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, clamp((gauss * 0.5 + kern * 0.5) * vStaerke, 0.0, 1.0));
   }
 `;
 
@@ -377,6 +378,10 @@ export function aktiviereSternFunkeln(sternMesh) {
   sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
   sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
   sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
+  if (!sternMesh.geometry.getAttribute("aGroesse")) {
+    const groessen = new Float32Array(anzahl).fill(2.4);
+    sternMesh.geometry.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+  }
 
   const funkelMaterial = new THREE.ShaderMaterial({
     uniforms: {
