@@ -6117,3 +6117,12 @@ Implementierung einer präziseren Pointer-Verarbeitung für mobile Endgeräte in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 656 (21.12.2026 03:47, von Fifos KI)
+Vorher verstanden: Ich implementiere prozedurale galaktische Nebel in `himmel.js`, um den „Klumpen-Effekt“ durch organische, flächige Gaswolken-Strukturen zu ersetzen, die Tiefe erzeugen. Dabei muss ich darauf achten, dass die Performance durch die Shader-Anzahl nicht einbricht und die Nebel-Geometrie korrekt in die `RenderPipeline` integriert wird.
+
+Implementierung von `erzeugeDeepSpaceNebel` in `himmel.js` mit `THREE.BufferGeometry` und einem angepassten Material für organische Wolken-Effekte. Die Nebel werden um den galaktischen Kern gestreut, um visuelle Tiefe zu erzeugen und die Lichtpunkte besser einzubetten. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
