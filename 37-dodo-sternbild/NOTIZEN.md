@@ -188,3 +188,12 @@ Die Korona-Textur wurde in der Farbsättigung reduziert und die Material-Deckkra
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 22 (21.12.2026 16:56)
+Vorher verstanden: Ich strukturiere den Code in logische Module um und binde das Pegasus-Sternbild als Referenz ein, um die Übersichtlichkeit zu wahren und das Projekt auf die finale Stufe zu heben. Dabei darf die Kamera-Interaktion und die Darstellung des Dodo-Sternbilds nicht durch falsche Pfad-Importe oder Modul-Fehler unterbrochen werden.
+
+Umstrukturierung in Module begonnen, Sternbild-Logik für Pegasus ergänzt (als statisches Vergleichsobjekt) und den Code in kleinere, wartbare Einheiten aufgeteilt. FRAGE: Wäre eine dynamische Sternbild-Klasse, die Koordinaten-Arrays entgegennimmt, für zukünftige Erweiterungen im Sternenatlas besser geeignet als statische Funktionen?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
