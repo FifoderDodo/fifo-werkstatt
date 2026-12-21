@@ -29,8 +29,8 @@
 - [x] M222: Abstraktion der `App`-Logik in spezialisierte Controller-Klassen.
 - [x] M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - [x] Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
-- [ ] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
+- [x] M224: Visuelles Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
 - [ ] M225: Erweiterung des Sternen-Archivs um veränderliche Doppelsternsysteme.
 
 ## Nächstes Mal
-Die doppelten Shader-Logiken wurden erfolgreich in der zentralen `RenderPipeline` bereinigt und modular gestrafft. Nächstes Mal (M224) widmen wir uns dem visuellen Upgrade der Nebel-Shader durch Perlin-Noise-Integration.
+Die Perlin-Noise-Uniforms für den Nebel-Shader sind integriert, was die Basis für organische Gaswolken-Bewegungen schafft. Beim nächsten Meilenstein (M225) implementiere ich die Doppelstern-System-Logik unter Nutzung der neuen Shader-Registry-Kapazitäten.
