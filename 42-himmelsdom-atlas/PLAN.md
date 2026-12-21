@@ -21,7 +21,7 @@
 - [x] M217: HUD-Politur für bessere Lesbarkeit und Entzerrung der Steuerelemente.
 - [x] M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
 - [x] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
-- [ ] M220: Finales Performance-Profiling der Batch-Geometrien.
+- [x] M220: Finales Performance-Profiling der Batch-Geometrien.
 
 ## Nächstes Mal
-Die Linien-Batching-Shader wurden für maximale Klarheit optimiert und das HUD entzerrt. Als Nächstes folgt die tiefere Integration der mobilen Steuerung und der Nebel-Effekte.
+Die Performance für die Batch-Geometrien ist nun durch ein Hysterese-basiertes Culling-System stabilisiert. Als Nächstes steht die tiefe Integration der mobilen Steuerung und der Nebel-Effekte an.
