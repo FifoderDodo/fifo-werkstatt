@@ -6451,3 +6451,12 @@ PLAN.md um Politur-Punkt und M224 ergänzt, sowie die Nebel-Shader in himmel.js 
 ```
 Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeDeepSpaceNebel(gruppe) {\n  if (!gruppe) return;\n  const n').)
 ```
+
+## Teil 692 (21.12.2026 18:32)
+Vorher verstanden: Ich füge den Meilenstein zur Politur in PLAN.md ein und räume in `atmosphaere.js` sowie `himmel.js` doppelte Funktionen auf, um die Stabilität der Render-Pipeline zu erhöhen. Dabei kann es zu Modul-Fehlern kommen, wenn die Importe nicht mehr exakt zur Modulstruktur passen.
+
+Habe die PLAN.md um den Politur-Meilenstein ergänzt und in `himmel.js` die redundante, in `app.js` bereits existierende `erzeugeSternschnuppen`-Logik (aus `himmel.js` übernommen, aber in `app.js` definiert) bereinigt sowie die Modulstruktur leicht geglättet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
