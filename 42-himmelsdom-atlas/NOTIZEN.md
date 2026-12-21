@@ -6331,3 +6331,13 @@ Zentrale RenderPipeline-Struktur in `app.js` verankert und Meilenstein M221 in P
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 679 (21.12.2026 09:24)
+Vorher verstanden: Der Fokus liegt auf der Konsolidierung der `RenderPipeline` in `app.js`, um Shader-Materialien und ihre Uniforms zentral zu verwalten und zirkuläre Abhängigkeiten zu verringern. Ein Risiko ist, dass bei der Umstellung bestehende Shader-Referenzen verloren gehen, was zu schwarzen Objekten führen könnte.
+
+Ich habe die `RenderPipeline` so erweitert, dass sie beim Registrieren eines Shaders automatisch alle passenden globalen Uniforms verknüpft. Zudem wurde toter Code bei den Imports bereinigt und die globale Fenster-Variable `APP_PIPELINE` entfernt. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'registriereShader(material) {\n    if (material && material.uniforms) {\n      mat').)
+```
