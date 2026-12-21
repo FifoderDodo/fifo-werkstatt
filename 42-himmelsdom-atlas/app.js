@@ -164,8 +164,6 @@ export const App = {
   starte() {
     Renderer.initialisiere();
     this.pipeline = Renderer.pipeline;
-    // Registry sicherstellen
-    if (!this.pipeline.shaderRegistry) this.pipeline.shaderRegistry = new Map();
     window.APP_PIPELINE = this.pipeline;
 
     this.himmelRotation = new THREE.Group();
