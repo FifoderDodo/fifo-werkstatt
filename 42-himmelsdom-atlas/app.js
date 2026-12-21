@@ -61,9 +61,6 @@ export class RenderPipeline {
     });
     panel.innerHTML = html;
   }
-  syncAllUniforms(name, val) {
-    if (this.uniformRegistry.has(name)) this.uniformRegistry.get(name).value = val;
-  }
   rendere() {
     if (this.renderer.getContext()?.isContextLost()) return;
     this.renderer.setClearColor(0x030714, 1);
@@ -345,10 +342,9 @@ export const App = {
     }
 
     if (this._frameZaehler % 10 === 0) {
-      if (document.getElementById("shaderRegistryPanel")?.style.display === "block") {
-        Renderer.pipeline.aktualisiereRegistryPanel();
-      }
       this.uiOverlay?.aktualisiereDatum(this.basisDatum, this.simulierteSekunden);
+      const panel = document.getElementById("shaderRegistryPanel");
+      if (panel && panel.style.display === "block") Renderer.pipeline.aktualisiereRegistryPanel();
     }
 
     aktualisiereHimmel(Renderer.kamera, simDt);
