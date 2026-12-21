@@ -6090,3 +6090,12 @@ Einführung der `RenderPipeline` Klasse zur Konsolidierung der Shader-Uniforms u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 653 (21.12.2026 03:06, von Fifos KI)
+Vorher verstanden: Der Schritt M218 optimiert die Touch-Interaktion durch eine präzisere Event-Delegierung und Inertia-Dämpfung in der Kamera-Steuerung, um das "Springen" bei mobiler Bedienung zu verhindern. Dabei könnte bei falscher Pointer-ID-Verarbeitung die Eingabe blockieren oder die Kamera-Rotation unnatürlich ruckeln.
+
+`kameraSteuerung.js` wurde um eine explizite `pointerId`-Verfolgung und eine sanftere Inertia-Berechnung in der `beendeTouch`- und Bewegungslogik erweitert, um die mobile Stabilität zu erhöhen. PLAN.md wurde aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
