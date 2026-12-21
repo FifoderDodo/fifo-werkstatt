@@ -2,13 +2,11 @@
 import { SHADER_KONSTANTEN, _funkelUniforms } from "./atmosphaere.js";
 
 let _sternMesh = null, _sternPositionen = [], _spektralDaten = [];
-let _staubMesh = null, _nebelGruppe = null, _schnuppen = [];
+let _staubMesh = null, _nebelGruppe = null;
 let _kometenGruppe = null, _kometen = [];
 let _sektorGruppe = null, _highlightGruppe = null, _highlightZeit = 0, _pfadWachstum = 0;
 
 const SPEKTRAL_FARBEN = [0x9bb8ff, 0xaac6ff, 0xd8e4ff, 0xf8f6ea, 0xfff1c8, 0xffd2a1, 0xffb07a];
-
-// Sternschnuppen-Logik zentralisiert.
 
 export function erzeugeSternenfeld(szene, anzahl = 5000) {
   const pipeline = window.APP_PIPELINE;
@@ -89,47 +87,128 @@ export function setzeSternMeshRef(mesh) { _sternMesh = mesh; }
 export function gibSternPositionen() { return _sternPositionen; }
 export function gibSpektralDaten() { return _spektralDaten; }
 
-export function erzeugeSternenstaub(gruppe, anzahl = 1000) {
+export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
+  const pipeline = window.APP_PIPELINE;
+  const staubGruppe = new THREE.Group();
+  staubGruppe.name = "MilchstrassenStaub";
+
   const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), c = new THREE.Color();
+  const pos = new Float32Array(anzahl * 3);
+  const farben = new Float32Array(anzahl * 3);
+  const groessen = new Float32Array(anzahl);
+  const c = new THREE.Color();
+  const neigung = 0.49;
+  const cosN = Math.cos(neigung), sinN = Math.sin(neigung);
+
   for (let i = 0; i < anzahl; i++) {
-    const th = Math.random() * Math.PI * 2, band = (Math.random() + Math.random() - 1) * 0.28, r = 92 + Math.random() * 18;
-    const x = Math.cos(th) * Math.cos(band) * r, y0 = Math.sin(band) * r, z0 = Math.sin(th) * Math.cos(band) * r;
+    const th = Math.random() * Math.PI * 2;
+    const band = (Math.random() + Math.random() + Math.random() - 1.5) * 0.22 + Math.sin(th * 2.0) * 0.035;
+    const r = 93 + Math.random() * 18;
+    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 2.35) * 0.5), 2) * 4.5);
+    const hue = naheBulge > 0.45 ? (0.11 + (Math.random() - 0.5) * 0.04) : (0.58 + (Math.random() - 0.5) * 0.05);
+    c.setHSL(hue, 0.28 + Math.random() * 0.18, 0.58 + Math.random() * 0.24);
+    groessen[i] = 0.95 + Math.pow(Math.random(), 2.6) * 1.45;
+
+    const x = Math.cos(th) * Math.cos(band) * r;
+    const y0 = Math.sin(band) * r;
+    const z0 = Math.sin(th) * Math.cos(band) * r;
     pos[i * 3] = x;
-    pos[i * 3 + 1] = y0 * Math.cos(0.49) - z0 * Math.sin(0.49);
-    pos[i * 3 + 2] = y0 * Math.sin(0.49) + z0 * Math.cos(0.49);
-    c.setHSL(0.56 + Math.random() * 0.18, 0.58, 0.52 + Math.random() * 0.28);
+    pos[i * 3 + 1] = y0 * cosN - z0 * sinN;
+    pos[i * 3 + 2] = y0 * sinN + z0 * cosN;
     farben[i * 3] = c.r; farben[i * 3 + 1] = c.g; farben[i * 3 + 2] = c.b;
   }
+
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
-    const mat = new THREE.ShaderMaterial({
-      uniforms: { uOpazitaet: { value: 0.25 } },
-      vertexShader: `
-        attribute vec3 color;
-        varying vec3 vFarbe;
-        void main() {
-          vFarbe = color;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp(240.0 / max(12.0, -mv.z), 1.8, 4.4);
-          gl_Position = projectionMatrix * mv;
-        }
-      `,
-      fragmentShader: `
-        uniform float uOpazitaet;
-        varying vec3 vFarbe;
-        void main() {
-          float d = length(gl_PointCoord - 0.5) * 2.0;
-          if (d > 1.0) discard;
-          gl_FragColor = vec4(vFarbe, exp(-d * d * 4.5) * (1.0 - d) * uOpazitaet);
-        }
-      `,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-  _staubMesh = new THREE.Points(geo, mat);
-  _staubMesh.name = "MilchstrassenStaub";
+  geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uOpazitaet: { value: 0.34 } },
+    vertexShader: `
+      attribute vec3 color;
+      attribute float aGroesse;
+      varying vec3 vFarbe;
+      void main() {
+        vFarbe = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(aGroesse * (95.0 / max(18.0, -mv.z)), 0.8, 1.75);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpazitaet;
+      varying vec3 vFarbe;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float kern = exp(-d * d * 11.0) * (1.0 - d * 0.4);
+        gl_FragColor = vec4(vFarbe, kern * uOpazitaet);
+      }
+    `,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  staubGruppe.add(new THREE.Points(geo, mat));
+
+  // Zweite Schicht: Ultrazarter galaktischer Schleier entlang des Milchstrassen-Bandes
+  const filAnzahl = 240;
+  const filGeo = new THREE.BufferGeometry();
+  const filPos = new Float32Array(filAnzahl * 3);
+  const filCol = new Float32Array(filAnzahl * 3);
+  const filGroesse = new Float32Array(filAnzahl);
+
+  for (let i = 0; i < filAnzahl; i++) {
+    const th = (i / filAnzahl) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+    const band = (Math.random() + Math.random() - 1.0) * 0.14 + Math.sin(th * 2.0) * 0.04;
+    const r = 98 + Math.random() * 14;
+    const x = Math.cos(th) * Math.cos(band) * r;
+    const y0 = Math.sin(band) * r;
+    const z0 = Math.sin(th) * Math.cos(band) * r;
+    filPos[i * 3] = x;
+    filPos[i * 3 + 1] = y0 * cosN - z0 * sinN;
+    filPos[i * 3 + 2] = y0 * sinN + z0 * cosN;
+
+    const naheBulge = Math.exp(-Math.pow(Math.sin((th - 2.35) * 0.5), 2) * 5.0);
+    const hue = naheBulge > 0.45 ? 0.12 : 0.59;
+    c.setHSL(hue, 0.35, 0.40 + naheBulge * 0.12);
+    filCol[i * 3] = c.r; filCol[i * 3 + 1] = c.g; filCol[i * 3 + 2] = c.b;
+    filGroesse[i] = 28.0 + Math.random() * 24.0 + naheBulge * 12.0;
+  }
+
+  filGeo.setAttribute("position", new THREE.BufferAttribute(filPos, 3));
+  filGeo.setAttribute("color", new THREE.BufferAttribute(filCol, 3));
+  filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
+
+  const filMat = new THREE.ShaderMaterial({
+    uniforms: { uFilamentOpazitaet: { value: 0.018 } },
+    vertexShader: `
+      attribute vec3 color;
+      attribute float aGroesse;
+      varying vec3 vFarbe;
+      void main() {
+        vFarbe = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(aGroesse * (130.0 / max(18.0, -mv.z)), 18.0, 48.0);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uFilamentOpazitaet;
+      varying vec3 vFarbe;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float wolke = exp(-d * d * 2.0) * (1.0 - d);
+        gl_FragColor = vec4(vFarbe, wolke * uFilamentOpazitaet);
+      }
+    `,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  if (pipeline && typeof pipeline.registriereShader === "function") {
+    pipeline.registriereShader("MilchstrassenFilamente", filMat, { typ: "Points", modul: "himmel" });
+  }
+  staubGruppe.add(new THREE.Points(filGeo, filMat));
+
+  _staubMesh = staubGruppe;
   gruppe.add(_staubMesh);
   return _staubMesh;
 }
@@ -272,26 +351,6 @@ export function aktualisiereDeepSpaceNebel(dt, turbulenz = 0, kameraGeschw = 0, 
     u.uStroemung.value.z += (Math.cos(t * 0.18) * 0.006 - u.uStroemung.value.z) * 0.015;
     u.uStroemung.value.y += (Math.sin(t * 0.12) * 0.002 - u.uStroemung.value.y) * 0.01;
   });
-}
-
-export function aktualisiereSternschnuppen(dt) {
-  for (const s of _schnuppen) {
-    if (!s.aktiv) {
-      if ((s.warte -= dt) <= 0) {
-        s.aktiv = true; s.t = 0;
-        const th = Math.random() * Math.PI * 2;
-        s.start.set(Math.cos(th) * 85, 35 + Math.random() * 35, Math.sin(th) * 85);
-        s.dir.set((Math.random() - 0.5) * 40, -35 - Math.random() * 20, (Math.random() - 0.5) * 40);
-        s.linie.visible = true;
-      }
-      continue;
-    }
-    if ((s.t += dt * 1.4) >= 1) { s.aktiv = false; s.linie.visible = false; s.warte = 5 + Math.random() * 8; continue; }
-    const kopf = s.start.clone().addScaledVector(s.dir, s.t), schwanz = s.start.clone().addScaledVector(s.dir, Math.max(0, s.t - 0.18));
-    const attr = s.linie.geometry.attributes.position;
-    attr.setXYZ(0, kopf.x, kopf.y, kopf.z); attr.setXYZ(1, schwanz.x, schwanz.y, schwanz.z); attr.needsUpdate = true;
-    s.linie.material.opacity = Math.sin(s.t * Math.PI) * 0.75;
-  }
 }
 
 export function aktualisiereHimmel(cam, dt, turbulenz = 0, kameraGeschw = 0, benutzerNahe = false) {
