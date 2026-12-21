@@ -34,6 +34,7 @@
 
 ## Meilensteine Version 234 (Nächste Hauptversion)
 - [x] M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
+- [x] Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
 - [ ] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
 - [ ] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
 - [ ] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
