@@ -22,6 +22,7 @@
 - [x] M218: Optimierung der Touch-Interaktion für mobile Endgeräte.
 - [x] M219: Prozedurale galaktische Nebel und Gaswolken-Effekte.
 - [x] M220: Finales Performance-Profiling der Batch-Geometrien.
+- [ ] Politur: Refactoring der Shader-Registry-Synchronisation und Modul-Entflechtung.
 
 ## Meilensteine Version 227 (Zukunft)
 - [ ] M221: Refactoring der RenderPipeline zur zentralen Shader-Verwaltung.
