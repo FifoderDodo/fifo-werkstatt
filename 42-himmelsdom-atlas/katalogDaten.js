@@ -1,6 +1,7 @@
 // Katalog mit über 50 Sternbildern für den Himmelsdom-Atlas
 
 import { Store, Events } from './stateMachine.js';
+import { getPipe } from './atmosphaere.js';
 
 function erzeugeVerbindungen(startIndex, anzahlSterne, schritt) {
   const paare = [];
@@ -257,5 +258,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   const mesh = new THREE.LineSegments(geo, mat);
   const group = new THREE.Group();
   group.add(mesh);
+  if (typeof getPipe()?.registriereShader === "function") {
+    getPipe().registriereShader("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
+  }
   return group;
 }
