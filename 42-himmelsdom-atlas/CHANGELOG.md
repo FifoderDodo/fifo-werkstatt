@@ -927,3 +927,7 @@
 ## Version 230 – 21.12.2026
 - Meilenstein: M223: Implementierung einer einheitlichen Uniform-Asset-Pipeline.
 - Implementierung der einheitlichen Uniform-Asset-Pipeline (M223) in `PLAN.md` abgehakt und `atmosphaere.js` mit `setPipe` synchronisiert.
+
+## Version 231 – 21.12.2026
+- Meilenstein: Politur: Bereinigung doppelter Shader-Logik und Modul-Struktur.
+- Die doppelte Shader-Logik wurde bereinigt, die RenderPipeline übernimmt konsistent die Uniforms, und der Meilenstein in PLAN.md wurde erfolgreich abgehakt.
