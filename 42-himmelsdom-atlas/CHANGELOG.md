@@ -947,3 +947,7 @@
 ## Version 235 – 22.12.2026
 - Meilenstein: Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
 - Toter Code (`_funkelUniforms`, `_clusterUniforms`, ungenutzte Framezeit-Variablen, unsichere `c.material.opacity`-Schleife) sowie doppelte `aktualisiereKometen`/`aktualisiereDeepSpaceNebel`-Aufrufe wurden entfernt, die Nebel-/Filament-Shader geglättet, fehlende Emoji-Glyphen im Katalog-HUD durch klare Kürzel ersetzt und Katalog-Höhe sowie Sektor-Radar-Textbreite entzerrt (`SELBSTTEST OK`, `BROWSER
+
+## Version 236 – 22.12.2026
+- Meilenstein: M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
+- Die Stern-, Cluster-, Milchstraßenstaub-, Doppelstern- und Deep-Space-Nebel-Shader wurden auf ein präzises Kern-Halo-Profil mit differenzierten Punktgrößen (1,6–6,8 px) und reduzierter Hintergrund-Verklumpung umgestellt, was im Browser-Foto (Konsole leer, BROWSER OK, SELBSTTEST OK) klar sichtbar ist, sodass M227 in PLAN.md abgehakt wurde.
