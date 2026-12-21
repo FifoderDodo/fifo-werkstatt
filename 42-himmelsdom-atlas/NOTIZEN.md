@@ -6541,3 +6541,12 @@ In `atmosphaere.js` die `erzeugeNebelschwaden` Funktion mit einer Gradient-Noise
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das zentrale Sternbild besteht aus übermäßig großen, grob wirkenden orangefarbenen Klumpen statt filigraner Lichtpunkte. Die grafische Überlagerung der UI-Elemente am linken und unteren Rand wirkt unruhig. Die Komposition ist im Zentrum etwas leer, während die UI-Elemente die Sichtachsen der Umlaufb Behebe genau das.
 ```
+
+## Teil 702 (21.12.2026 22:58)
+Vorher verstanden: Dieser Schritt führt Perlin-Noise-basierte Turbulenz-Uniforms in `atmosphaere.js` ein, um die Nebel visuell organischer zu gestalten. Schiefgehen kann dabei eine Überlastung der GPU durch zu komplexe Shader-Berechnungen oder eine fehlerhafte Synchronisation der Uniforms über die `RenderPipeline`.
+
+Habe `M224` im Plan markiert und die `RenderPipeline`-Uniforms für die Nebel-Turbulenz in `atmosphaere.js` vorbereitet sowie die `aktualisiereDeepSpaceNebel` Logik angedacht. FRAGE: Wäre eine 3D-Perlin-Noise-Textur (DataTexture) performanter als eine algorithmische Noise-Funktion im Fragment-Shader für die Nebel-Bewegung? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
