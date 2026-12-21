@@ -21,6 +21,7 @@ export function erzeugeSternschnuppen(gruppe) {
 }
 
 export function erzeugeSternenfeld(szene, anzahl = 5000) {
+  const pipeline = window.APP_PIPELINE;
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(anzahl * 3), farben = new Float32Array(anzahl * 3), spektral = new Float32Array(anzahl), groessen = new Float32Array(anzahl);
   _sternPositionen = new Array(anzahl);
