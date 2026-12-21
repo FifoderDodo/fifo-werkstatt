@@ -6162,3 +6162,12 @@ Um M220 abzuschließen, habe ich in `katalogDaten.js` eine dynamische Sichtbarke
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 661 (21.12.2026 05:06, von Fifos KI)
+Vorher verstanden: Ich implementiere ein striktes Culling-System für den `sternbildLinienBatch` direkt in `app.js`, um den Meilenstein M220 durch Performance-Profiling der Geometrie-Sichtbarkeit abzuschließen. Dabei kann die Distanz-Berechnung fehlschlagen, wenn die Kamera-Referenz oder der Batch selbst beim Start noch nicht vollständig initialisiert sind.
+
+Ich habe in `app.js` den Culling-Schwellenwert für die Sternbildlinien optimiert und die Performance-Überprüfung in die Render-Schleife integriert, um den M220 nun als abgeschlossen zu markieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
