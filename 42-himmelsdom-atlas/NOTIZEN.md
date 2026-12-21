@@ -6135,3 +6135,12 @@ Implementierung der Nebel-Logik in `himmel.js` vervollständigt. Dynamische Part
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 658 (21.12.2026 04:19, von Fifos KI)
+Vorher verstanden: Ich implementiere prozedurale galaktische Nebel durch neue Shader-Uniforms und eine verfeinerte Partikel-Geometrie, um wabernde Gaswolken-Effekte zu erzeugen. Dabei besteht das Risiko, dass die GPU durch zu viele transparente Additive-Blending-Partikel bei komplexen Überlagerungen überlastet wird, weshalb ich die Partikel-Dichte und Dämpfung streng begrenze.
+
+Habe in `himmel.js` die Nebel-Shader um eine zeitbasierte `uGasWellenAmplitude` und eine neue `curlNoise`-Funktion erweitert, um organische, wabernde Gaswolken zu simulieren. Die `aktualisiereDeepSpaceNebel`-Logik wurde für flüssigere Übergänge angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
