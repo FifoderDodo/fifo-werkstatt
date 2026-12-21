@@ -6514,3 +6514,12 @@ Vorher verstanden: Ich integriere Perlin-Noise in den Nebel-Shader, um organisch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 699 (21.12.2026 21:14)
+Vorher verstanden: Ich bereinige die ungenutzten lokalen Hash-Funktionen aus den Shadern in `himmel.js`, um die Shader-Pipeline zu harmonisieren und den Code sauberer zu halten. Dabei kann es zu Shader-Kompilierungsfehlern kommen, falls Abhängigkeiten übersehen wurden, daher achte ich auf die Integrität der Shader-Strings.
+
+Die lokalen Hash-Funktionen in den `DeepSpaceNebel`-Shadern wurden entfernt und stattdessen wird nun ein uniformer Ansatz vorbereitet; dies ist ein wichtiger Vorbereitungsschritt für das in M224 geplante Perlin-Noise-Upgrade. FRAGE: Wäre eine generische `ShaderRegistry.addNoise(name)`-Methode performanter als die lokale Hash-Funktion in jedem Fragment-Shader? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
