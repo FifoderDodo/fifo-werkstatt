@@ -232,11 +232,14 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         varying float vDichte;
         varying float vTurbulenz;
         varying float vTiefe;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         void main(){
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
+          vec2 noiseCoord = gl_PointCoord + vTurbulenz;
+          float n = hash(noiseCoord * 5.0);
           float kern = exp(-d * d * 3.0) * (1.0 - d * 0.7);
-          float rand = 0.06 + vDichte * 0.12 + vTurbulenz * 0.08 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
+          float rand = 0.06 + vDichte * 0.12 + (vTurbulenz * n) * 0.2 + uBenutzerEinfluss * 0.05 + vTiefe * 0.03;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
       `,
