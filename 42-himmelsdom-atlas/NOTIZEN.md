@@ -6406,3 +6406,12 @@ Ich habe die `App`-Logik in `SimulationController` und `SceneController` innerha
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
 ```
+
+## Teil 687 (21.12.2026 14:55)
+Vorher verstanden: Einführung von `SimulationController` und `SceneController` in `app.js`, um die bisherige „God-Object“-Struktur von `App` aufzubrechen. Dies kapselt die Zeit- und Performance-Logik sowie den Aufbau kosmischer Objekte in spezialisierte Einheiten und verbessert die Wartbarkeit.
+
+Die Kernlogik von `App` wurde in zwei neue Klassen abstrahiert; `App` fungiert nun nur noch als Koordinator. Funktionen wie `erzeugeEkliptik` und die galaktische Kern-Animation sind jetzt Teil des `SceneControllers`.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
