@@ -6350,3 +6350,12 @@ Vorher verstanden: In diesem Schritt refactorn wir `RenderPipeline` zur zentrale
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 681 (21.12.2026 09:42)
+Vorher verstanden: Dieser Schritt verknüpft die RenderPipeline über `setPipe` direkt mit `atmosphaere.js` und macht die zentrale Shader-Verwaltung über ein HUD-Badge visuell sichtbar. Dabei könnte ein Verweise-Fehler beim Import oder eine fehlerhafte Einbindung des Status-Elements in die Benutzeroberfläche auftreten.
+
+`setPipe` wird nun beim Initialisieren der `RenderPipeline` aufgerufen und im HUD zeigt ein neues Pipeline-Status-Badge ("PIPELINE: ZENTRAL") die aktive zentralisierte Shader-Verwaltung an.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
