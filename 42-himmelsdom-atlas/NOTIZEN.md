@@ -6026,3 +6026,12 @@ Habe die CSS-Struktur für die HUD-Elemente durch eine striktere Kapselung in `i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 646 (21.12.2026 01:19, von Fifos KI)
+Vorher verstanden: Ich implementiere eine zentrale `RenderPipeline`-Klasse, um die verstreuten Shader-Uniforms und Render-Logiken zu bündeln und die visuelle Qualität durch Optimierung der Point-Size-Dämpfung zu verbessern. Dabei besteht das Risiko, dass die bisherige Trennung von Modulen wie `himmel.js` und `atmosphaere.js` durch die neue Instanz kurzzeitig zu Grafikfehlern führen könnte, wenn die Initialisierung d
+
+`RenderPipeline` wurde in `app.js` als zentrale Steuereinheit für alle Shader und LOD-Updates eingeführt; `atmosphaere.js` greift nun auf diese Instanz zu, um visuelle "Klumpen" durch exaktere Dämpfung der Point-Sizes zu reduzieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
