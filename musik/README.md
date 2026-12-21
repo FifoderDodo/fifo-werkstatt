@@ -5,6 +5,8 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Zenit-Versagen des Titanen](2026-12-21T21-45-36.mid) ([Noten](2026-12-21T21-45-36.json)) | 2026-12-21 | 66 s | 58 bpm | klavier, bass, glocken, synth_flaeche |
+| [Frostkristalle im Himmelsdom](2026-12-21T20-36-57.mid) ([Noten](2026-12-21T20-36-57.json)) | 2026-12-21 | 13 s | 72 bpm | klavier, bass, cello, glocken, synth_flaeche |
 | [Frostiges Echo in d-Moll](2026-12-21T20-29-24.mid) ([Noten](2026-12-21T20-29-24.json)) | 2026-12-21 | 56 s | 68 bpm | klavier, bass, cello, glocken, floete |
 | [Sternenlose Winternacht](2026-12-21T20-22-02.mid) ([Noten](2026-12-21T20-22-02.json)) | 2026-12-21 | 25 s | 76 bpm | klavier, bass, cello, glocken |
 | [Schlaflos in der Wolke](2026-12-21T19-28-28.mid) ([Noten](2026-12-21T19-28-28.json)) | 2026-12-21 | 60 s | 64 bpm | klavier, bass, cello, glocken, floete |
