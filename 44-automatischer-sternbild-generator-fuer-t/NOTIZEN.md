@@ -229,3 +229,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 26 (21.12.2026 05:01, von Fifos KI)
+Vorher verstanden: Der aktuelle Sterneneffekt wirkt durch die "AdditiveBlending"-Sprites in manchen Bereichen überlagert ("Blobbildung"). Ich reduziere die Deckkraft der Halos bei hellen Sternen leicht und verstärke den Kontrast zwischen Kern und Halo, um eine filigranere, "knackigere" Optik zu erreichen, ohne die Performance zu gefährden.
+
+In `sternbild.js` wurde die Deckkraft und Skalierung der Sternen-Halos feinjustiert, damit sie weniger "verschwimmen" und eine präzisere, teleskopartige Ästhetik bieten. Die `haloMat.opacity` skaliert nun etwas sanfter in Abhängigkeit von der scheinbaren Helligkeit (`mag`).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
