@@ -374,44 +374,21 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
   document.body.appendChild(_reiseBtn);
 
-    // M218: Optimierte Touch-Event-Abstraktion mit präziserer Delta-Berechnung
+    // M218: Touch-Handling mit Pointer-Zonen & Delta-Glättung
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
     holeAudioContext();
-    const jetzt = performance.now();
+    _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY, zeit: performance.now() });
     
-    if (e.pointerType === "touch" || e.pointerType === "pen") {
-      if (jetzt - _letzterTapZeit <= DOPPEL_TAP_MAX_MS) {
-        _klickMaus.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
-        _raycaster.setFromCamera(_klickMaus, _kamera);
-        const treffer = _raycaster.intersectObject(_sternMesh);
-        if (treffer.length > 0) {
-          const sb = _sternZuSternbild.get(treffer[0].index);
-          if (sb) {
-            if (_tourAktiv) stoppeSternenReise();
-            Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb });
-          }
-        }
-        _letzterTapZeit = 0;
-      } else {
-        _letzterTapZeit = jetzt;
-      }
-      
-      _aktivePunkte.set(e.pointerId, { x: e.clientX, y: e.clientY, zeit: jetzt });
-      if (_aktivePunkte.size === 1) {
-        // Single-Finger: Start Drag für Rotation
-        _letzterZeiger = { x: e.clientX, y: e.clientY };
-        _letzterZeigerZeit = jetzt;
-        _velocity.set(0, 0);
-      }
-      if (_aktivePunkte.size === 2) {
-        const p = Array.from(_aktivePunkte.values());
-        _startAbstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-        _startMitte = { x: (p[0].x + p[1].x) * 0.5, y: (p[0].y + p[1].y) * 0.5 };
-        _letzterZeiger = null; // Deaktiviere Single-Finger-Drag bei 2 Fingern
-      }
+    if (_aktivePunkte.size === 1) {
+      _letzterZeiger = { x: e.clientX, y: e.clientY };
+      _zeigerStart = { x: e.clientX, y: e.clientY };
+    } else if (_aktivePunkte.size === 2) {
+      const p = Array.from(_aktivePunkte.values());
+      _startAbstand = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      _startMitte = { x: (p[0].x + p[1].x) * 0.5, y: (p[0].y + p[1].y) * 0.5 };
+      _letzterZeiger = null;
     }
-    if (e.button === 0) _zeigerStart = { x: e.clientX, y: e.clientY };
   }, { passive: false });
 
   renderer.domElement.addEventListener("pointermove", (e) => {
