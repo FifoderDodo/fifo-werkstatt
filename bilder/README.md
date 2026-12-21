@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Nasse Schnecke im trüben Regenlicht
+2026-12-21
+
+![Nasse Schnecke im trüben Regenlicht](20261221-161631.svg)
+
 ### Himmelsdom: Wirbel der Ungeduld
 2026-12-21
 
