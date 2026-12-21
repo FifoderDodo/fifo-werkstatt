@@ -6397,3 +6397,12 @@ Vorher verstanden: Der Fokus liegt auf der Architektur-Bereinigung (M222), um di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 686 (21.12.2026 14:23)
+Vorher verstanden: Der Schritt abstrahiert die überladene `App`-Logik in spezialisierte Controller-Klassen (`SimulationController`, `SceneController`), um die Wartbarkeit zu erhöhen und zirkuläre Abhängigkeiten zu mindern; dabei könnten Referenzen zwischen den Modulen kurzzeitig brechen.
+
+Ich habe die `App`-Logik in `SimulationController` und `SceneController` innerhalb von `app.js` aufgeteilt, die Galaktik-Logik nach `himmel.js` verschoben und einen Controller-Status im HUD ergänzt. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'needsUpdate')
+```
