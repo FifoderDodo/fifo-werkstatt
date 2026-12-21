@@ -470,7 +470,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
             gesehen.add(idx);
             if (sternPositionen[idx]) {
               zentrum.add(sternPositionen[idx]);
-              if (idx < anzahlSterne) sternClusterFaktor[idx] = Math.min(1.0, magFaktor * 0.8);
+              if (idx < anzahlSterne) sternClusterFaktor[idx] = Math.min(0.8, magFaktor * 0.6);
             }
           }
         });
@@ -479,9 +479,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
     if (gesehen.size > 0) {
       zentrum.divideScalar(gesehen.size);
       clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
-      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.5);
+      const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.6);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      clusterStaerke.push(0.06 * magFaktor * (1.0 / Math.max(1.0, zentrum.length() * 0.05)));
+      const distFaktor = 1.0 / Math.max(1.0, zentrum.length() * 0.08);
+      clusterStaerke.push(0.04 * magFaktor * distFaktor);
     }
   });
   if (intensitaetAttr) { intensitaetAttr.array.set(sternClusterFaktor); intensitaetAttr.needsUpdate = true; }
@@ -511,9 +512,9 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  const bloomSchwelle = opt.bloomSchwelle ?? 0.85;
-  const leuchtStaerke = opt.leuchtStaerke ?? 0.75;
-  const pipe = window.APP_PIPELINE;
+  const bloomSchwelle = opt.bloomSchwelle ?? 0.92;
+  const leuchtStaerke = opt.leuchtStaerke ?? 0.45;
+  const pipe = getPipe();
   if (pipe?.updateUniform) {
     pipe.updateUniform("uBloomSchwelle", bloomSchwelle);
     pipe.updateUniform("uLeuchtStaerke", leuchtStaerke);
