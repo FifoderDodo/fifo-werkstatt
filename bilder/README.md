@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Himmelsdom
+2026-12-22
+
+![Frostiger Himmelsdom](20261222-000227.svg)
+
 ### Verlorene Bank im Himmelsdom
 2026-12-21
 
