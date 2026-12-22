@@ -6781,3 +6781,12 @@ KERN_EXPONENT von 48→65 für gestochenere Sterne, HALO_MULTIPLIKATOR 0.16→0.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 727 (22.12.2026 08:34)
+Vorher verstanden: Ich schärfe die Sternpunkte im Shader (kleinere Punkte, steilerer Abfall), reduziere die Halo-Ausbreitung im Galaxienzentrum und justiere Bloom-Schwelle/Stärke für mehr Brillanz bei weniger Klumpenbildung – Risiko: zu kleine Punkte werden auf High-DPI unsichtbar oder Bloom überstrahlt.
+
+Sternpunkt-Shader in himmel.js: Punktgröße verkleinert, Exponent für schärferen Kern erhöht, Halo-Falloff gesteilt; Cluster-Halo in atmosphaere.js: Weichheit reduziert, Kernkontrast erhöht, Basis-Leuchtstärke gesenkt; Bloom: Schwelle angehoben, Stärke leicht gedämpft für ruhigeres Zentrum. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
