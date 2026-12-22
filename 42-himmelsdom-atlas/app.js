@@ -5,7 +5,7 @@ import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeStern
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont } from "./atmosphaere.js"; 
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; 
-import { initialisiereKatalog, initialisiereAtlasExport, aktualisiereStatus, UIOverlay } from "./katalogUI.js"; 
+import { initialisiereKatalog, initialisiereAtlasExport, UIOverlay } from "./katalogUI.js"; 
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; 
 
@@ -108,11 +108,11 @@ export const Renderer = {
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const dprFaktor = dpr > 1.5 ? 1.25 : 1.1;
-    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.0 : 0.45);
-    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 3.5 : 1.2); // M216: Maximale Präzision
+    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.0 : 0.55);
+    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 4.5 : 2.8); // Erhöhte Schärfe für kristalline Optik
     konfiguriereBloomUniforms({
-      bloomSchwelle: kontrastHoch ? 0.96 : 0.85,
-      leuchtStaerke: (kontrastHoch ? 2.8 : 2.0) * dprFaktor
+      bloomSchwelle: kontrastHoch ? 0.98 : 0.92,
+      leuchtStaerke: (kontrastHoch ? 2.2 : 1.6) * dprFaktor
     });
     konfiguriereSternLOD({
       nahDistanz: kontrastHoch ? 5.5 : 9.0,
