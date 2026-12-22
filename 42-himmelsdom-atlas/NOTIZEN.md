@@ -6709,3 +6709,12 @@ In `himmelsKompass.js` wurden der Himmelsäquator und die geneigte Ekliptik mit 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 719 (22.12.2026 03:13, von Fifos KI)
+Vorher verstanden: Nach Abschluss aller Meilensteine trage ich vier neue, auf dem Screenshot sichtbare Meilensteine für Version 239 in `PLAN.md` ein und starte direkt mit M230, indem ich das bisherige Platzhalter-Radar durch ein interaktives 360°-Sektor-Radar mit Blickfeld-Kegel oben links sowie das Azimut-Kompass-HUD oben mittig aktiviere; schiefgehen könnten Überlappungen durch globale Canvas-CSS-Regeln oder falsc
+
+In `PLAN.md` wurden vier neue Meilensteine (M230–M233) für Version 239 ergänzt und M230 umgesetzt: `app.js` initialisiert nun das Azimut-Kompass-HUD oben mittig, und `himmelsKompass.js` ersetzt den „RADAR BEREIT“-Platzhalter durch ein interaktives 360°-Sektor-Radar oben links mit projizierten Sternbild-Punkten, Blickfeld-Kegel, Hover-Anzeige und Klick-Fokus.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
