@@ -983,3 +983,7 @@
 ## Version 244 – 22.12.2026
 - Meilenstein: M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - Kamera-Animationen haben nun eine distanzabhängige Dauer und Linien nicht fokussierter Sternbilder verblassen stärker für mehr visuellen Fokus. Der Plan wurde um Meilensteine für Version 243 erweitert.
+
+## Version 245 – 22.12.2026
+- Meilenstein: Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
+- Meilenstein vor M234 in PLAN.md eingefügt und umgesetzt; HUD-Glasoptik geschärft, störende DOM-Container bereinigt und Vignettierung zur Kontraststeigerung verfeinert. Den Fehler gleich repariert.
