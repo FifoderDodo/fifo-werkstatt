@@ -502,6 +502,19 @@ export function konfiguriereBloomUniforms(opt = {}) {
   }
 }
 
+// Gaswolken-spezifische Uniforms für Streuung und Tiefe
+export function konfiguriereGaswolkenUniforms(opt = {}) {
+  const pipe = getPipe();
+  if (!pipe || typeof pipe.updateUniform !== 'function') return;
+  pipe.updateUniform("uGasDichte", opt.dichte ?? 0.35);
+  pipe.updateUniform("uGasStreuung", opt.streuung ?? 0.6);
+  pipe.updateUniform("uGasTiefe", opt.tiefe ?? 1.2);
+  pipe.updateUniform("uGasRayleigh", opt.rayleigh ?? 0.7);
+  pipe.updateUniform("uGasMie", opt.mie ?? 0.15);
+  pipe.updateUniform("uGasAbsorption", opt.absorption ?? 0.12);
+  pipe.updateUniform("uGasAnimSpeed", opt.animSpeed ?? 0.08);
+}
+
 export function konfiguriereSternLOD(opt = {}) {
   getPipe()?.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
   getPipe()?.updateUniform("uFernDistanz", opt.fernDistanz ?? 320.0);
