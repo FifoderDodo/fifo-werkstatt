@@ -6902,3 +6902,12 @@ Die `RenderPipeline` verwaltet nun eine interne Registry aller Shader-Materialie
 ```
 Uncaught TypeError: getPipe(...)?.updateUniform is not a function
 ```
+
+## Teil 740 (22.12.2026 12:27)
+Vorher verstanden: Ich implementiere die `RenderPipeline`-Klasse in einem neuen Modul, um den TypeError durch eine robuste `updateUniform`-Methode zu beheben und gleichzeitig die Sternpunkt-Brillanz zu schärfen. Ein falscher Aufruf oder ein fehlendes Objekt in `getPipe()` führen so nicht mehr zum Absturz der Simulation.
+
+`RenderPipeline.js` erstellt, `atmosphaere.js` auf die neue Logik umgestellt und Stern-Shader-Parameter für präzisere Lichtpunkte (uKernExponent) optimiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
