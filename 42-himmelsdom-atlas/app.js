@@ -261,18 +261,6 @@ export const App = {
 
     initialisiereAtmosphaereUniforms(Renderer.pipeline);
 
-    // M216: Der Schwarm (7 Extra-Sterne) nutzt nun ebenfalls den Funkel-Shader
-    const swarmGeo = new THREE.BufferGeometry();
-    const swarmPos = new Float32Array([0,17,-40, 0.5,16.8,-41, -0.4,17.2,-39, 0.8,16.5,-40.5, -0.6,17.5,-41.2, 0.2,16.2,-39.8, -1.2,17.8,-40.1]);
-    swarmGeo.setAttribute('position', new THREE.BufferAttribute(swarmPos, 3));
-    const swarmCols = new Float32Array(7 * 3).fill(0.7); // Basis-Farbe
-    swarmGeo.setAttribute('color', new THREE.BufferAttribute(swarmCols, 3));
-    const swarmSpektral = new Float32Array(7).fill(1.0); // B-Klasse
-    swarmGeo.setAttribute('aSpektral', new THREE.BufferAttribute(swarmSpektral, 1));
-    const swarmMesh = new THREE.Points(swarmGeo);
-    aktiviereSternFunkeln(swarmMesh);
-    this.himmelRotation?.add(swarmMesh);
-
     const sternMesh = erzeugeSternenfeld(Renderer.szene, 5000);
     sternMesh.frustumCulled = false;
     this.himmelRotation.add(sternMesh);
