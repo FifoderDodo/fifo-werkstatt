@@ -50,6 +50,24 @@ export function getSternbild(name) {
         { name: "Alkaid", x: 3.5, y: 2.5, z: 0.2, mag: 1.9, farbe: 0x88ccff },
       ],
       verbindungen: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]]
+    },
+    eisige_winternacht: {
+      name: "Die eisige Winternacht",
+      sterne: [
+        { name: "Capella", x: -0.2, y: 3.6, z: -0.5, mag: 0.1, farbe: 0xffe8aa },
+        { name: "Aldebaran", x: 2.4, y: 1.8, z: 0.6, mag: 0.9, farbe: 0xff9966 },
+        { name: "Rigel", x: 2.1, y: -2.4, z: -0.4, mag: 0.13, farbe: 0x88c4ff },
+        { name: "Sirius", x: -0.4, y: -3.3, z: 0.8, mag: 0.0, farbe: 0xb8dcff },
+        { name: "Prokyon", x: -2.7, y: -1.0, z: -0.6, mag: 0.4, farbe: 0xfff2dd },
+        { name: "Pollux", x: -2.5, y: 2.1, z: 0.4, mag: 1.1, farbe: 0xffcc88 },
+        { name: "Castor", x: -1.8, y: 2.9, z: 0.2, mag: 1.6, farbe: 0xddeeff },
+        { name: "Beteigeuze", x: 0.5, y: 0.2, z: 0.1, mag: 0.5, farbe: 0xff7744 },
+        { name: "Alhena", x: -1.1, y: 0.5, z: -0.7, mag: 1.9, farbe: 0xcce6ff },
+      ],
+      verbindungen: [
+        [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0],
+        [7, 1], [7, 2], [7, 3], [7, 8], [8, 4], [8, 5], [8, 0]
+      ]
     }
   };
   return daten[name.toLowerCase()] || daten.orion;
