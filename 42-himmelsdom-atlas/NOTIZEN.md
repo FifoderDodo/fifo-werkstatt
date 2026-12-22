@@ -6875,3 +6875,12 @@ Kamera-Animationen haben nun eine distanzabhängige Dauer und Linien nicht fokus
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 737 (22.12.2026 11:27)
+Vorher verstanden: Ich schiebe vor Meilenstein M234 eine Politur-Runde zur Bereinigung verwaister Overlay-Elemente, Verfeinerung des Nachthimmel-Kontrasts und Glättung der HUD-Gläser ein. Bei CSS- und DOM-Anpassungen muss darauf geachtet werden, dass funktionale IDs für Barrierefreiheit und Status-Events erhalten bleiben.
+
+Meilenstein vor M234 in PLAN.md eingefügt und umgesetzt; HUD-Glasoptik geschärft, störende DOM-Container bereinigt und Vignettierung zur Kontraststeigerung verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
