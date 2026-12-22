@@ -9,21 +9,21 @@
     html { background: #030714; height: 100%; width: 100%; overflow: hidden; }
     body { overflow: hidden; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%); height: 100%; width: 100%; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; }
-    .hud-glas { background: rgba(4, 10, 26, 0.24); border: 1px solid rgba(145, 205, 255, 0.11); border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24); color: #cce2ff; transition: all 0.3s ease; }
-    .hud-glas:hover { background: rgba(6, 14, 34, 0.56); border-color: rgba(145, 205, 255, 0.24); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .hud-knopf { background: rgba(10, 20, 42, 0.35); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.12); border-radius: 3px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hud-glas { background: rgba(4, 10, 26, 0.28); border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24); color: #cce2ff; transition: all 0.3s ease; }
+    .hud-glas:hover { background: rgba(6, 14, 34, 0.56); border-color: rgba(145, 205, 255, 0.26); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .hud-knopf { background: rgba(10, 20, 42, 0.35); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 3px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.75); border-color: rgba(180, 230, 255, 0.55); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.7); border-color: rgba(180, 225, 255, 0.6); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.25); }
-    #katalogContainer { position: absolute; bottom: 14px; left: 16px; width: 152px; max-height: 25vh; z-index: 900; padding: 6px 8px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.82; transition: all 0.4s ease; pointer-events: auto; }
+    #katalogContainer { position: absolute; bottom: 14px; left: 16px; width: 216px; max-height: 36vh; overflow: hidden; z-index: 900; padding: 7px 9px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.86; transition: all 0.4s ease; pointer-events: auto; }
     #katalogContainer:hover { opacity: 1.0; transform: translateY(-1px); }
     #katalogContainer * { pointer-events: auto; }
-    .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.9); border: 1px solid rgba(130, 185, 255, 0.3); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
+    .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.78); border: 1px solid rgba(130, 185, 255, 0.24); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.70rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
-    .filter-bar { display: flex; gap: 4px; margin-top: 3px; margin-bottom: 2px; flex-wrap: wrap; }
-    .filter-chip { background: rgba(24, 48, 90, 0.78); border: 1px solid rgba(145, 195, 255, 0.38); color: #cde2ff; border-radius: 4px; padding: 2px 6px; font-size: 0.68rem; cursor: pointer; transition: all 0.15s; font-weight: 500; }
+    .filter-bar { display: flex; gap: 3px; margin-top: 2px; margin-bottom: 1px; flex-wrap: wrap; }
+    .filter-chip { background: rgba(24, 48, 90, 0.52); border: 1px solid rgba(145, 195, 255, 0.26); color: #cde2ff; border-radius: 4px; padding: 2px 5px; font-size: 0.65rem; cursor: pointer; transition: all 0.15s; font-weight: 500; }
     .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
-    .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.7), rgba(50, 105, 200, 0.82)); color: #ffffff; border-color: rgba(190, 235, 255, 0.85); font-weight: 600; box-shadow: 0 0 10px rgba(110, 180, 255, 0.45); }
-    .katalog-liste { flex-grow: 1; min-height: 76px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 3px; border-top: 1px solid rgba(130, 185, 255, 0.2); padding-top: 4px; }
+    .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
+    .katalog-liste { flex: 1 1 auto; min-height: 84px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.18); padding-top: 4px; }
     .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; border-radius: 4px; font-size: 0.74rem; color: #f2f8ff; cursor: pointer; transition: all 0.15s; border-left: 2px solid rgba(100, 160, 255, 0.25); text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
     .katalog-eintrag:hover { background: rgba(60, 110, 200, 0.6); color: #ffffff; border-left-color: #90d0ff; padding-left: 9px; }
     .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
@@ -62,7 +62,7 @@
       <button id="zeitPause" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;">⏸</button>
       <button id="zeit1x" class="hud-knopf aktiv" style="padding: 2px 6px; font-size: 0.68rem;">1x</button>
       <button id="zeit10x" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;">10x</button>
-      <span id="datumAnzeige" style="font-size: 0.66rem; color: #cce2ff; margin-left: auto;">2026-05-12</span>
+      <span id="datumAnzeige" style="font-size: 0.64rem; color: #cce2ff; margin-left: auto; white-space: nowrap;">2026-05-12</span>
     </div>
     <details style="margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(135, 195, 255, 0.18);">
       <summary style="font-size: 0.68rem; color: #ffda88; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
