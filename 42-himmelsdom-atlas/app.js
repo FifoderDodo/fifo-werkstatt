@@ -319,6 +319,7 @@ export const App = {
     this.himmelRotation.add(sternbildLinien);
     this.sternbildLinienBatch = sternbildLinien;
     this.sternbildLinienBatch.userData.lastDist = 0;
+    initialisiereHimmelsKompass();
     this.himmelRotation.add(erzeugeHimmelsRinge(Renderer.szene));
     initialisiereSternenLabels(this.himmelRotation);
     initialisiereSektorHighlights(Renderer.szene);
