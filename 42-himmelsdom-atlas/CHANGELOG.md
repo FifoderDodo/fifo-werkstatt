@@ -951,3 +951,7 @@
 ## Version 236 – 22.12.2026
 - Meilenstein: M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
 - Die Stern-, Cluster-, Milchstraßenstaub-, Doppelstern- und Deep-Space-Nebel-Shader wurden auf ein präzises Kern-Halo-Profil mit differenzierten Punktgrößen (1,6–6,8 px) und reduzierter Hintergrund-Verklumpung umgestellt, was im Browser-Foto (Konsole leer, BROWSER OK, SELBSTTEST OK) klar sichtbar ist, sodass M227 in PLAN.md abgehakt wurde.
+
+## Version 237 – 22.12.2026
+- Meilenstein: M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
+- In `katalogDaten.js` wurde die invertierte `seite`-Dimming-Logik bei `SternbildLinien` und `HauptsternMarker` durch ein weiches Distanz-Tiefen-Fading ersetzt, die Linien-Opazität samt Endpunkt-Verjüngung angehoben und die Hauptstern-Marker auf 13–24 px mit klarem Ring- und 4-Strahl-Fadenkreuz-Shader vergrößert; nach erfolgreicher Browser-Prüfung (Konsole leer, `BROWSER OK`, `SELBSTTEST OK`) wurde 
