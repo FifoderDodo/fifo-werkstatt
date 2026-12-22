@@ -179,19 +179,7 @@ class SceneController {
     this.kernZeit = 0;
   }
   initialisiere() {
-    this.erzeugeEkliptik();
     this.erzeugeGalaktischerKern();
-  }
-  erzeugeEkliptik() {
-    const grp = new THREE.Group();
-    grp.rotation.z = 23.44 * (Math.PI / 180);
-    const pts = [];
-    for (let i = 0; i <= 128; i++) {
-      const th = (i / 128) * Math.PI * 2;
-      pts.push(new THREE.Vector3(Math.cos(th) * 98.5, 0, Math.sin(th) * 98.5));
-    }
-    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.08, depthWrite: false })));
-    this.himmelRotation.add(grp);
   }
   erzeugeGalaktischerKern() {
     this.galaktischerKern.position.set(0, 16, -42);
