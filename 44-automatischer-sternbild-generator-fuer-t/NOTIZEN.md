@@ -310,3 +310,12 @@ Die fehlende Konstellation „eisige_winternacht“ (Wintersechseck mit Capella,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 35 (22.12.2026 02:24, von Fifos KI)
+Vorher verstanden: Die Sterne in sternbild.js sollen durch feinere Kern-Größen und steilere radiale Leuchttexturen wie scharfe Lichtpunkte statt klumpiger Scheiben wirken, und der feste graue Kugelkern des Orionnebels (M42) wird ausgeblendet; dabei muss die Raycaster-Trefferfläche für Tooltips erhalten bleiben.
+
+Sternkerne sowie die radialen Texturen in `sternbild.js` zu feinen Lichtpunkten mit zarten Beugungsspikes geschärft, den sichtbaren Nebelkern bei M42 ausgeblendet und als Punkt 16 in `PLAN.md` ergänzt; Selbsttest (`SELBSTTEST OK`) und Browser-Test (`BROWSER OK`) bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
