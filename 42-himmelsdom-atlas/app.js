@@ -315,6 +315,7 @@ export const App = {
 
     initialisiereKarte();
     const katalogEl = document.getElementById("katalogContainer") || document.body;
+    initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
     initialisiereKameraSteuerung({
       kamera: Renderer.kamera, szene: Renderer.szene, renderer: Renderer.gl,
       steuerZiel: Renderer.steuerZiel, sternPositionen, linienGruppe: sternbildLinien,
