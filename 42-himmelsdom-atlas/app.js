@@ -313,6 +313,7 @@ export const App = {
     initialisiereSektorHighlights(Renderer.szene);
     initialisiereSektorRadar(STERNBILDER, sternPositionen);
 
+    // Initialisierung des Katalog-Moduls
     initialisiereKarte();
     const katalogEl = document.getElementById("katalogContainer") || document.body;
     initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
