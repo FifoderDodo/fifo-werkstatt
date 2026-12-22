@@ -109,7 +109,7 @@ export function getPipe() {
 export function initialisiereAtmosphaereUniforms(pipeline) {
   if (pipeline) setPipe(pipeline);
   const pipe = pipeline || getPipe();
-  if (!pipe) return;
+  if (!pipe || typeof pipe.holeUniform !== 'function') return;
   
   const uniformDefaults = {
     uZeit: 0,
