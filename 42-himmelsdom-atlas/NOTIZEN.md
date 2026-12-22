@@ -6965,3 +6965,12 @@ Ich habe die Sternpunkt-Berechnung auf eine steile Exponentialkurve umgestellt, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 747 (22.12.2026 14:34)
+Vorher verstanden: Dieser Schritt verbessert die visuelle Klarheit durch Schärfung der Sternpunkt-Shader und Reduktion der HUD-Dominanz, um die Bühne für die kommenden Gaswolken zu bereiten. Ein zu steiler Shader-Kern könnte auf niedrigen Auflösungen zu Flimmern führen.
+
+Ich habe die Shader-Parameter für das Sternenfeld angepasst (steilerer Kern, feinere Punkte) und die Glas-Effekte des HUDs subtiler gestaltet. Zudem wurde der Raycaster-Schwellenwert im Tooltip-Modul an die neuen Punktgrößen angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
