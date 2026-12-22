@@ -36,28 +36,29 @@ function holeSternTextur() {
   const ctx = canvas.getContext("2d");
   const m = groesse / 2;
 
-  // Scharfer, punktförmiger Kern mit sehr feinem Glanz-Abfall
-  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.8);
+  // Weicher, leuchtender Kern mit gleichmäßigem Lichtabfall
+  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.92);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.05, "rgba(200, 230, 255, 0.6)");
-  grad.addColorStop(0.2, "rgba(100, 150, 255, 0.1)");
+  grad.addColorStop(0.12, "rgba(235, 245, 255, 0.78)");
+  grad.addColorStop(0.32, "rgba(155, 198, 255, 0.28)");
+  grad.addColorStop(0.65, "rgba(95, 145, 255, 0.06)");
   grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, groesse, groesse);
 
-  // Extrem feine Beugungsspikes
+  // Sanfte, anti-aliased Beugungsspikes
   for (const winkel of [0, Math.PI / 2]) {
     ctx.save();
     ctx.translate(m, m);
     ctx.rotate(winkel);
-    const spike = ctx.createLinearGradient(-m * 0.9, 0, m * 0.9, 0);
+    const spike = ctx.createLinearGradient(-m * 0.85, 0, m * 0.85, 0);
     spike.addColorStop(0.0, "rgba(255,255,255,0)");
-    spike.addColorStop(0.48, "rgba(200,230,255,0.3)");
-    spike.addColorStop(0.5, "rgba(255,255,255,0.8)");
-    spike.addColorStop(0.52, "rgba(200,230,255,0.3)");
+    spike.addColorStop(0.42, "rgba(200,230,255,0.22)");
+    spike.addColorStop(0.5, "rgba(255,255,255,0.65)");
+    spike.addColorStop(0.58, "rgba(200,230,255,0.22)");
     spike.addColorStop(1.0, "rgba(255,255,255,0)");
     ctx.fillStyle = spike;
-    ctx.fillRect(-m * 0.9, -0.3, m * 1.8, 0.6);
+    ctx.fillRect(-m * 0.85, -0.9, m * 1.7, 1.8);
     ctx.restore();
   }
 
@@ -138,13 +139,13 @@ export function erzeugeHintergrundSterne(szene, anzahl = 1600) {
   return gruppe;
 }
 
-// Verbindungslinien zwischen den Hauptsternen mit weichem Verlauf an den Enden
+// Verbindungslinien zwischen den Hauptsternen als weiche 3D-Lichtbögen
 export function verbindeSterne(group, daten) {
   if (!daten.verbindungen || !daten.verbindungen.length) return;
-  const punkte = [];
-  const farben = [];
-  const ende = new THREE.Color(0x000000);
-  const mitte = new THREE.Color(0x639bff);
+  const linienGruppe = new THREE.Group();
+  linienGruppe.name = "sternbild-linien";
+  const hoch = new THREE.Vector3(0, 1, 0);
+  const richtung = new THREE.Vector3();
 
   for (const [a, b] of daten.verbindungen) {
     const sA = daten.sterne[a];
@@ -152,35 +153,42 @@ export function verbindeSterne(group, daten) {
     if (!sA || !sB) continue;
     const pA = new THREE.Vector3(sA.x, sA.y, sA.z);
     const pB = new THREE.Vector3(sB.x, sB.y, sB.z);
-    const p1 = pA.clone().lerp(pB, 0.14);
-    const p2 = pA.clone().lerp(pB, 0.86);
+    const laenge = pA.distanceTo(pB);
+    if (laenge < 0.01) continue;
 
-    // Segment 1: weicher Anstieg vom Stern A weg
-    punkte.push(pA, p1);
-    farben.push(ende.r, ende.g, ende.b, mitte.r, mitte.g, mitte.b);
-    // Segment 2: Hauptlinie
-    punkte.push(p1, p2);
-    farben.push(mitte.r, mitte.g, mitte.b, mitte.r, mitte.g, mitte.b);
-    // Segment 3: weiches Auslaufen zu Stern B
-    punkte.push(p2, pB);
-    farben.push(mitte.r, mitte.g, mitte.b, ende.r, ende.g, ende.b);
+    const mitte = pA.clone().add(pB).multiplyScalar(0.5);
+    richtung.subVectors(pB, pA).normalize();
+
+    const kernGeo = new THREE.CylinderGeometry(0.014, 0.014, laenge, 6, 1, true);
+    const kernMat = new THREE.MeshBasicMaterial({
+      color: 0x7cb2ff,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    kernMat.userData.zielOpacity = 0.44;
+    const kernLinie = new THREE.Mesh(kernGeo, kernMat);
+    kernLinie.position.copy(mitte);
+    kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
+    linienGruppe.add(kernLinie);
+
+    const scheinGeo = new THREE.CylinderGeometry(0.038, 0.038, laenge, 6, 1, true);
+    const scheinMat = new THREE.MeshBasicMaterial({
+      color: 0x4b83e8,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    scheinMat.userData.zielOpacity = 0.14;
+    const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
+    scheinLinie.position.copy(mitte);
+    scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
+    linienGruppe.add(scheinLinie);
   }
-  if (!punkte.length) return;
 
-  const linienGeo = new THREE.BufferGeometry().setFromPoints(punkte);
-  linienGeo.setAttribute("color", new THREE.Float32BufferAttribute(farben, 3));
-  const linienMat = new THREE.LineBasicMaterial({
-    vertexColors: true,
-    transparent: true,
-    opacity: 0,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  linienMat.userData.zielOpacity = 0.35;
-
-  const linien = new THREE.LineSegments(linienGeo, linienMat);
-  linien.name = "sternbild-linien";
-  group.add(linien);
+  group.add(linienGruppe);
 }
 
 // Sanftes Einblenden aller Sterne, Lichthöfe und Linien
@@ -214,41 +222,58 @@ export function erzeugeSternbild(szene, name = "orion") {
   const group = new THREE.Group();
   group.name = "sternbild-" + (daten.name || "unbekannt").toLowerCase();
 
-  const kernGeo = new THREE.SphereGeometry(1, 16, 16);
+  const kernGeo = new THREE.SphereGeometry(1, 20, 20);
   const glowTex = holeLeuchtTextur();
   const glanzTex = holeSternTextur();
 
   daten.sterne.forEach((s) => {
-    const groesse = Math.max(0.04, 0.12 - s.mag * 0.015);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.72);
+    const groesse = Math.max(0.036, 0.105 - s.mag * 0.013);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.65);
 
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
       transparent: true,
       opacity: 0
     });
-    kernMat.userData.zielOpacity = s.nebel ? 0.65 : 0.95;
+    kernMat.userData.zielOpacity = s.nebel ? 0.45 : 0.96;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
-    // Punktförmiger Kern + sanfterer Glanz mit reduzierter Additivität gegen Blobbildung
+    // Weicher, atmosphärischer Spektral-Halo gegen pixelige Kanten
     const haloMat = new THREE.SpriteMaterial({
-      map: s.nebel ? glowTex : glanzTex,
+      map: glowTex,
       color: s.farbe,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.12 : Math.max(0.25, 0.65 - s.mag * 0.08);
+    haloMat.userData.zielOpacity = s.nebel ? 0.30 : Math.max(0.36, 0.80 - s.mag * 0.08);
 
-    const haloWelt = s.nebel ? 2.0 : Math.max(0.4, 0.8 - s.mag * 0.05);
+    const haloWelt = s.nebel ? 2.6 : Math.max(0.70, 1.40 - s.mag * 0.11);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
     stern.add(halo);
+
+    // Zusätzlicher Sternenglanz mit feinen Spikes für helle Hauptsterne
+    if (!s.nebel && s.mag < 2.8) {
+      const glanzMat = new THREE.SpriteMaterial({
+        map: glanzTex,
+        color: kernFarbe,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      glanzMat.userData.zielOpacity = Math.max(0.35, 0.78 - s.mag * 0.12);
+      const glanzWelt = Math.max(0.55, 1.25 - s.mag * 0.16);
+      const glanz = new THREE.Sprite(glanzMat);
+      glanz.scale.setScalar(glanzWelt / groesse);
+      stern.add(glanz);
+    }
 
     group.add(stern);
   });
