@@ -41,6 +41,7 @@
 
 ## Meilensteine Version 239 (Nächste Hauptversion)
 - [x] M230: Interaktives 360°-Sektor-Radar mit Blickfeld-Kegel und Azimut-Kompass-HUD oben links/mittig in `himmelsKompass.js`.
+- [x] Politur: Doppelte Ekliptik in `app.js` entfernen, Stern-/Milchstraßen-Klumpen im Zentrum schärfen sowie HUD-Typografie, Kontrast und Katalog-Höhe lesbarer skalieren.
 - [ ] M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
 - [ ] M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
 - [ ] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
