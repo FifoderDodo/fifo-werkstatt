@@ -1,15 +1,11 @@
 <!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-body{margin:0;overflow:hidden;background:#030714;color:#eef4ff;font-family:system-ui,-apple-system,sans-serif}
-#info{position:fixed;bottom:20px;left:20px;max-width:320px;pointer-events:none;background:rgba(5, 10, 25, 0.4);backdrop-filter:blur(12px);padding:20px;border-radius:16px;border:1px solid rgba(170, 200, 255, 0.15);box-shadow:0 8px 32px rgba(0,0,0,0.6);opacity:0;animation:erscheinen 2s ease-out 1s forwards}
-@keyframes erscheinen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-h1{margin:0 0 6px 0;font-size:18px;letter-spacing:1.2px;color:#7cb4ff;font-weight:400;text-transform:uppercase}
-p{margin:0;font-size:12.5px;line-height:1.5;opacity:0.85;font-weight:300;font-style:italic}
+body{margin:0;overflow:hidden;background:#060d24;color:#eef4ff;font-family:system-ui,-apple-system,sans-serif}
 </style><body>
 <script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeWeltraum, funkleSterne, erzeugeInfotafel, fuegeSternbildHinzu } from "./szene.js";
+import { erzeugeWeltraum, funkleSterne } from "./szene.js";
 
-const { szene, kamera, renderer, los } = buehne(0x030714);
+const { szene, kamera, renderer, los } = buehne(0x060d24);
 kamera.position.set(0, 0.5, 9.5);
 const ziel = new THREE.Vector3(0, 0.5, 0);
 
@@ -32,8 +28,6 @@ renderer.domElement.addEventListener("wheel", (e) => {
 steuerung(kamera, renderer, ziel);
 
 erzeugeWeltraum(szene);
-erzeugeInfotafel(szene);
-fuegeSternbildHinzu(szene, "pegasus");
 
 los(() => {
     funkleSterne();
