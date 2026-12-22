@@ -59,7 +59,7 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * uGlobalSize * (180.0 / max(15.0, -mv.z)), 0.8, 6.0);
+        gl_PointSize = clamp(aGroesse * uGlobalSize * (130.0 / max(15.0, -mv.z)), 0.8, 3.8);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -69,8 +69,8 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float alpha = (1.0 - d * d) * (1.0 - d * d) * uOpazitaet;
-        gl_FragColor = vec4(mix(vFarbe, vec3(0.9, 0.95, 1.0), 0.2), alpha * 0.85);
+        float alpha = exp(-d * d * 18.0) * uOpazitaet;
+        gl_FragColor = vec4(mix(vFarbe, vec3(0.95, 0.98, 1.0), 0.25), alpha * 0.9);
       }
     `,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -138,7 +138,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uOpazitaet: { value: 0.78 } },
+    uniforms: { uOpazitaet: { value: 0.48 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -146,7 +146,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (135.0 / max(18.0, -mv.z)), 1.0, 3.2);
+        gl_PointSize = clamp(aGroesse * (95.0 / max(18.0, -mv.z)), 0.8, 2.1);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -156,8 +156,8 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 16.0);
-        float halo = exp(-d * d * 4.2) * (1.0 - d) * 0.25;
+        float kern = exp(-d * d * 24.0);
+        float halo = exp(-d * d * 7.0) * (1.0 - d) * 0.15;
         vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.75, 0.0, 0.85));
         gl_FragColor = vec4(col, clamp((kern * 0.85 + halo) * uOpazitaet, 0.0, 1.0));
       }
@@ -193,7 +193,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
 
   const filMat = new THREE.ShaderMaterial({
-    uniforms: { uFilamentOpazitaet: { value: 0.085 } },
+    uniforms: { uFilamentOpazitaet: { value: 0.032 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -201,7 +201,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (150.0 / max(18.0, -mv.z)), 18.0, 52.0);
+        gl_PointSize = clamp(aGroesse * (65.0 / max(18.0, -mv.z)), 5.0, 16.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -211,7 +211,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float wolke = exp(-d * d * 2.6) * (1.0 - d * d);
+        float wolke = exp(-d * d * 4.5) * (1.0 - d * d);
         gl_FragColor = vec4(vFarbe, wolke * uFilamentOpazitaet);
       }
     `,
@@ -315,7 +315,7 @@ export function erzeugeDeepSpaceNebel(gruppe) {
           float gasWell = sin(uZeit * 1.2 + distXZ * 0.06 + aPhase) * uGasWellenAmplitude;
           p.y += gasWell + sin(uZeit * 0.5 + aPhase) * 2.0 * uBenutzerEinfluss;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = clamp(380.0 / max(15.0, -mv.z) * (0.7 + uDichte * 0.5), 3.0, 16.0);
+          gl_PointSize = clamp(180.0 / max(15.0, -mv.z) * (0.6 + uDichte * 0.4), 1.5, 5.5);
           vDichte = uDichte; vTurbulenz = uTurbulenz; vTiefe = uTiefe;
           gl_Position = projectionMatrix * mv;
         }
@@ -330,8 +330,8 @@ export function erzeugeDeepSpaceNebel(gruppe) {
         void main(){
           float d = length(gl_PointCoord - 0.5) * 2.0;
           if (d > 1.0) discard;
-          float kern = exp(-d * d * 2.2) * (1.0 - d * d);
-          float rand = 0.03 + vDichte * 0.065 + (vTurbulenz * 0.35) * 0.1 + uBenutzerEinfluss * 0.03 + vTiefe * 0.02;
+          float kern = exp(-d * d * 6.5) * (1.0 - d * d);
+          float rand = 0.018 + vDichte * 0.032 + (vTurbulenz * 0.2) * 0.05 + uBenutzerEinfluss * 0.015 + vTiefe * 0.01;
           gl_FragColor = vec4(uFarbe, kern * rand);
         }
       `,
@@ -787,7 +787,7 @@ export function erzeugeDoppelsternsysteme(gruppe) {
         float welle = 0.5 + 0.5 * sin(uZeit * aFreq + aPhase);
         vPuls = 0.55 + 0.45 * welle;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (0.95 + 0.25 * welle) * (240.0 / max(15.0, -mv.z)), 5.0, 14.0);
+        gl_PointSize = clamp(aGroesse * (0.95 + 0.25 * welle) * (140.0 / max(15.0, -mv.z)), 2.2, 6.2);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -798,8 +798,8 @@ export function erzeugeDoppelsternsysteme(gruppe) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 24.0);
-        float halo = exp(-d * d * 4.5) * (1.0 - d) * 0.28;
+        float kern = exp(-d * d * 32.0);
+        float halo = exp(-d * d * 8.0) * (1.0 - d) * 0.2;
         vec3 farbe = mix(vFarbe, vec3(1.0), clamp(kern * 0.85, 0.0, 0.92));
         gl_FragColor = vec4(farbe, clamp((kern + halo) * vPuls * uOpazitaet, 0.0, 1.0));
       }
