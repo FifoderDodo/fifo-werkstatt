@@ -6663,3 +6663,17 @@ Die Ekliptik in `himmelsKompass.js` nutzt jetzt den registrierten Wellenshader (
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas, der aktuell eine fast vollständig leere, dunkelblaue Leere zeigt, mit einem Menüfenster oben links und einem kleinen Interaktion). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Die 3D-Szene ist inhaltlich leer; es sind keine Sterne oder Himmelskörper erkennbar, wodurch der Zweck der Anwendung nicht erfüllt wird. Das Layout ist zwar sauber und nicht überladen, aber die völlige Abwesenheit von Inhalten lässt die Applikation extrem unfertig wirken. Behebe genau das.
 ```
+
+## Teil 715 (22.12.2026 02:03, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt die Ekliptik und den Himmelsäquator in `himmelsKompass.js` um lebendige Tierkreis-Markierungen (12 Tierkreis-Sprites, pulsierende Oktaeder-Knoten, hervorgehobene Äquinoktien und einen wandernden Ekliptik-Punkt), damit die Orientierung am Nachthimmel sofort erkennbar wird. Dabei darf kein Syntaxfehler oder fehlendes Objekt die Render-Schleife unterbrechen und die HUD- sowie S
+
+Ekliptik und Himmelsäquator in `himmelsKompass.js` mit 12 goldenen Tierkreis-Markierungen, Äquinoktien-Knoten, Teilstrichen und einem animierten Ekliptik-Wanderer sichtbar aufgewertet sowie M229 in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
