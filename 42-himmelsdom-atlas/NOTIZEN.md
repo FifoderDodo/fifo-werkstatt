@@ -6790,3 +6790,12 @@ Sternpunkt-Shader in himmel.js: Punktgröße verkleinert, Exponent für schärfe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 728 (22.12.2026 08:38)
+Vorher verstanden: Ich passe die Shader-Konstanten in atmosphaere.js und himmel.js an, um Sternpunkte schärfer/brillanter zu machen (höhere Kern-Exponenten, straffere Halos, reduzierte Halo-Multiplikatoren) und den Galaxien-Kern ruhiger zu gestalten (geringere Leuchtstärke, höherer Kernkontrast, straffere Gauß-Verteilung), damit der visuelle Unterschied auf Screenshots klar erkennbar ist.
+
+In atmosphaere.js: FUNKEL.KERN_EXPONENT 65→85, HALO_EXPONENT 18→28, HALO_MULTIPLIKATOR 0.08→0.04, MIN/MAX_PUNKTGROESSE 1.0/3.6→0.9/3.2; CLUSTER.HALO_WEICHHEIT 0.45→0.32, KERN_KONTRAST 2.8→3.5, BASIS_LEUCHT_STAERKE/LEUCHT_STAERKE 0.22→0.15, GAUSS_FAKTOR 7.2→10.0. In himmel.js: Sternenfeld-Punktgrößen-Basis verkleinert, Kern-Exponent 18→25, Halo-Falloff gesteilt; Milchstraßenstaub-Punktgrößen reduzi
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
