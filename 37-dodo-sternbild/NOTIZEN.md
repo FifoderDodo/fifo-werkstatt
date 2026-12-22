@@ -206,3 +206,12 @@ FERTIG: Die statischen Sternbild-Funktionen wurden durch die dynamische Klasse S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 24 (22.12.2026 20:31)
+Vorher verstanden: Dieser Schritt integriert das Pegasus-Sternbild aus dem Sternenbuch als Referenzobjekt, indem ich die Sternbild-Klasse in `szene.js` um eine Methode zum Laden weiterer Daten erweitere. Dabei könnte das Modell überladen wirken oder die Konfiguration der Koordinaten-Arrays für Pegasus zu komplex werden, was ich durch eine klare Trennung der Datenstrukturen verhindere.
+
+Pegasus wurde als zweites Sternbild-Objekt hinzugefügt, um den Dodo-Nachthimmel fachlich zu erweitern. Das Projekt ist nun fertig und alle definierten Punkte wurden erfolgreich umgesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
