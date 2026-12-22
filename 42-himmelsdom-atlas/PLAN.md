@@ -44,7 +44,7 @@
 - [x] Politur: Doppelte Ekliptik in `app.js` entfernen, Stern-/Milchstraßen-Klumpen im Zentrum schärfen sowie HUD-Typografie, Kontrast und Katalog-Höhe lesbarer skalieren.
 - [x] M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
 - [x] M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
-- [ ] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
+- [x] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
 
 ## Nächstes Mal
-M232 ist sichtbar umgesetzt: Sternpunkte sind nun spürbar schärfer (Kern-Exponent 85, Halo-Exponent 28, Halo-Multiplikator 0.04), Hintergrundsterne feiner (0.9–3.2), Milchstraßenstaub und Filamente dezenter. Das Galaxien-Zentrum wirkt ruhiger durch reduzierte Leuchtstärke (0.15), straffere Halos (Weichheit 0.32) und höheren Kernkontrast (3.5). Als Nächstes folgt M233 (lebendige Kometenschweife & sichtbare Doppelstern-Orbits), wobei ich die Bahnspuren direkt im Shader animiere statt nur über CPU-Positionen.
+M233 ist sichtbar umgesetzt: Kometen besitzen leuchtende, animierte Schweifspuren und Bahnlinien; Doppelsternsysteme weisen nun klar abgegrenzte, pulsierende Orbit-Bahnspuren auf. Beim nächsten Schritt konzentriere ich mich auf die finale System-Politur und Performancestabilität aller Shader.
