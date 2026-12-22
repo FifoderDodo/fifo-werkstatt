@@ -7157,3 +7157,12 @@ Hintergrundfarbe in app.js und buehne() von 0x030714 auf 0x050f1e aufgehellt; Ga
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne erkennbare Sterne oder 3D-Inhalte, lediglich die Benutzeroberfläche des Atlas-Menüs ist unten links zu sehen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene (die Sterne) ist komplett unsichtbar. Die Darstellung ist dunkel und leer, es finden sich keine Sterne oder Teilchen. Die UI-Elemente sind zwar vorhanden, verdecken aber nichts, da der Rest der Szene nicht gerendert wurde. Aufgrund des völlig fehlenden visuellen Inhalts ist Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n  init() {\n    this.buehne = buehne(0x050f1e);\n    this.szene = this.bue').)
 ```
+
+## Teil 767 (22.12.2026 23:16)
+Vorher verstanden: M237 implementiert prozedurale Gaswolken mit Tiefeneffekt und Streuung – dafür fehlen Shader-Material und Geometrie, die die gesetzten Uniforms (uGasDichte, uGasStreuung, uGasTiefe, uGasRayleigh, uGasMie, uGasAbsorption, uGasAnimSpeed) nutzen. Gleichzeitig müssen die Sterne wieder sichtbar werden (Kamera/Shader-Check).
+
+Gaswolken-Shader (Vertex/Fragment) mit Rayleigh/Mie-Streuung, Noise-Turbulenz und Tiefen-Fading in atmosphaere.js hinzugefügt; erzeugeGaswolken() erstellt großes Kugel-Mesh in himmelRotation; in app.js Aufruf ergänzt und Kamera leicht zurückgezogen für besseren Überblick. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'add')
+```
