@@ -6772,3 +6772,12 @@ Habe in `atmosphaere.js` die `CLUSTER` Shader-Konstanten für `HALO_WEICHHEIT` u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 726 (22.12.2026 08:21)
+Vorher verstanden: Ich feinjustiere die Shader-Parameter in atmosphaere.js für messbar schärfere Sternpunkte (höherer Kern-Exponent, weniger Halo) und ein ruhigeres Galaxie-Zentrum (reduzierte Cluster-Halo-Weichheit, höherer Kern-Kontrast), damit der visuelle Unterschied auf dem Screenshot klar erkennbar ist – Risiko: zu aggressive Werte erzeugen Artefakte oder "Pixelsterne".
+
+KERN_EXPONENT von 48→65 für gestochenere Sterne, HALO_MULTIPLIKATOR 0.16→0.08 und HALO_EXPONENT 12→18 für weniger Halo; Cluster: HALO_WEICHHEIT 0.65→0.45, KERN_KONTRAST 2.10→2.8, BASIS_LEUCHT_STAERKE 0.28→0.22 für ruhigeres Zentrum. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
