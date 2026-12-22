@@ -46,5 +46,12 @@
 - [x] M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
 - [x] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
 
+## Meilensteine Version 243 (Aktuell)
+- [ ] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
+- [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
+- [ ] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
+- [ ] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
+- [ ] Politur: Schärfung der Sternpunkt-Shader zur Vermeidung von "Fuzzy"-Effekten bei Zoom.
+
 ## Nächstes Mal
-M233 ist sichtbar umgesetzt: Kometen besitzen leuchtende, animierte Schweifspuren und Bahnlinien; Doppelsternsysteme weisen nun klar abgegrenzte, pulsierende Orbit-Bahnspuren auf. Beim nächsten Schritt konzentriere ich mich auf die finale System-Politur und Performancestabilität aller Shader.
+Transitions sind verfeinert: Die Dauer der Kamera-Fahrt berechnet sich nun dynamisch aus der Entfernung, und die Linien-Opazitäten blenden weicher über. Als Nächstes beginne ich mit der Zentralisierung der RenderPipeline, um die Shader-Logik zu entwirren.
