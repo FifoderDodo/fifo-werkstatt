@@ -527,6 +527,7 @@ export function aktualisierePulsarSignale(dt, jetzt) {
 
 // --- Kometen-System (M207) ---
 export function erzeugeKometen(gruppe) {
+  if (_kometenGruppe) return _kometenGruppe;
   _kometenGruppe = new THREE.Group();
   _kometenGruppe.name = "Kometen";
   _kometen = [];
