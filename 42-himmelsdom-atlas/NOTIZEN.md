@@ -7069,3 +7069,14 @@ Stub `erzeugeGaswolken(gruppe)` hinzugefügt, der eine leere Group zurückgibt u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 758 (22.12.2026 19:29)
+Vorher verstanden: Implementiere echte prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung in himmel.js, ersetze den Stub durch volumetrische Shader-Wolken und binde sie in den Render-Loop ein.
+
+Ersetze `erzeugeGaswolken` Stub durch echte Implementierung mit mehreren Noise-Layern, Tiefe-basiertem Alpha und Sternenlicht-Streuung; füge `aktualisiereGaswolken` für Animation hinzu und rufe beides aus app.js auf. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeGaswolken is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenfeld(szene, anzahl = 5000) {\n  // ... (Code vorhan').)
+Deine Reparatur ließ sich nicht anwenden.
+```
