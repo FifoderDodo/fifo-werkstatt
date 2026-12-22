@@ -6718,3 +6718,12 @@ In `PLAN.md` wurden vier neue Meilensteine (M230–M233) für Version 239 ergän
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 720 (22.12.2026 03:35, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde entfernt die doppelte Ekliptik in `app.js`, schärft die Stern-, Cluster- und Milchstraßen-Shader in `atmosphaere.js` und `himmel.js` gegen unsaubere Punktwolken im Zentrum und vergrößert Schriftgrößen, Kontrast sowie die Katalog-Listen-Höhe in `index.html` und `himmelsKompass.js`. Dabei muss die Szene weiterhin ohne WebGL- oder Konsolenfehler laufen und alle HUD-Elemente müssen
+
+In `PLAN.md` wurde direkt vor M231 der Politur-Meilenstein eingetragen und umgesetzt: Die doppelte `erzeugeEkliptik()`-Methode in `app.js` wurde entfernt, Stern- und Milchstraßen-Punkte erscheinen ohne klumpige Halos deutlich schärfer, und der ATLAS-Katalog (nun mit sichtbarer Sternbild-Liste), das Kompass-HUD, das Sektor-Radar sowie die Tierkreis-Medaillons sind klar lesbar skaliert (`SELBSTTEST 
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
