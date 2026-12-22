@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: #030714; height: 100%; width: 100%; overflow: hidden; }
+    body { overflow: hidden; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%); height: 100%; width: 100%; user-select: none; }
+    canvas { display: block; position: fixed; inset: 0; }
+    .hud-glas { background: rgba(4, 10, 26, 0.28); border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24); color: #cce2ff; transition: all 0.3s ease; }
+    .hud-glas:hover { background: rgba(6, 14, 34, 0.56); border-color: rgba(145, 205, 255, 0.26); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .hud-knopf { background: rgba(10, 20, 42, 0.35); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 3px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hud-knopf:hover { background: rgba(28, 64, 124, 0.75); border-color: rgba(180, 230, 255, 0.55); color: #ffffff; }
+    .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.7); border-color: rgba(180, 225, 255, 0.6); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.25); }
+    #katalogContainer { position: absolute; bottom: 14px; left: 16px; width: 216px; max-height: 36vh; overflow: hidden; z-index: 900; padding: 7px 9px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.86; transition: all 0.4s ease; pointer-events: auto; }
+    #katalogContainer:hover { opacity: 1.0; transform: translateY(-1px); }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.78); border: 1px solid rgba(130, 185, 255, 0.24); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.70rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
+    .filter-bar { display: flex; gap: 3px; margin-top: 2px; margin-bottom: 1px; flex-wrap: wrap; }
+    .filter-chip { background: rgba(24, 48, 90, 0.52); border: 1px solid rgba(145, 195, 255, 0.26); color: #cde2ff; border-radius: 4px; padding: 2px 5px; font-size: 0.65rem; cursor: pointer; transition: all 0.15s; font-weight: 500; }
+    .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
+    .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
+    .katalog-liste { flex: 1 1 auto; min-height: 84px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.18); padding-top: 4px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; border-radius: 4px; font-size: 0.74rem; color: #f2f8ff; cursor: pointer; transition: all 0.15s; border-left: 2px solid rgba(100, 160, 255, 0.25); text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
+    .katalog-eintrag:hover { background: rgba(60, 110, 200, 0.6); color: #ffffff; border-left-color: #90d0ff; padding-left: 9px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 10px #ffffff, 0 0 20px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.7); }
+      50% { transform: scale(0.94); box-shadow: 0 0 12px 2px rgba(145, 205, 255, 0.4); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
+    .hinweis-box { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 4px 12px; border-radius: 10px; background: rgba(6, 14, 34, 0.72); border: 1px solid rgba(145, 205, 255, 0.24); color: #d2e4ff; font-size: 0.72rem; pointer-events: none; backdrop-filter: blur(8px); opacity: 0.88; }
+    .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 10; background: radial-gradient(circle at 50% 50%, rgba(3, 8, 20, 0) 50%, rgba(1, 4, 12, 0.58) 100%); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-weight: 700; color: #ffda88; font-size: 0.74rem; letter-spacing: 0.12em;" aria-hidden="true">ATLAS</span>
+      <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.70rem;" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.70rem; color: #e4f1ff; margin: 2px 0; font-weight: 500; border-bottom: 1px solid rgba(255, 211, 122, 0.26); padding-bottom: 3px;">Bereit</div>
+    <div class="sr-only">
+      <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
+      <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
+      <div id="perfMonitor">16.0 ms | 60 FPS (100%)</div>
+      <div id="pipelineBadge" role="region" aria-label="Shader Pipeline Status"><span id="pipelineStatusText">ZENTRAL</span></div>
+    </div>
+    <div id="zeitSteuerung" style="display: flex; gap: 4px; margin-top: 2px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv" style="padding: 2px 6px; font-size: 0.68rem;">1x</button>
+      <button id="zeit10x" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.64rem; color: #cce2ff; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <details style="margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(135, 195, 255, 0.18);">
+      <summary style="font-size: 0.68rem; color: #ffda88; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Export">EXP</button>
+        <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="SVG">SVG</button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Batch">SET</button>
+        <button id="atlasTactileToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Taktil">TAK</button>
+        <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Braille">BRL</button>
+        <button id="atlasGridToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Gitter">⊞</button>
+      </div>
+    </details>
+    <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
+      <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
+    </div>
+  </div>
+  <div class="nebel-glow-vignette"></div>
+  <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
+  <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:8px;right:16px;z-index:900;padding:3px 9px;font-size:0.68rem;opacity:0.92;display:flex;align-items:center;gap:6px;border-radius:6px;backdrop-filter:blur(10px);" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+    <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+    <span id="shaderRegistryText">Shader-Registry: 8</span>
+  </button>
+  <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:40px;right:16px;width:240px;max-height:320px;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.64rem;font-family:monospace;line-height:1.4;"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
