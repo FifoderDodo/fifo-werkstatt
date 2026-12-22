@@ -53,7 +53,7 @@
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - [x] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
 - [x] Politur: Schärfung der Sternpunkt-Shader zur Brillanz-Steigerung und HUD-Transparenz-Anpassung.
-- [ ] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
+- [x] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 
 ## Nächstes Mal
-M236 erfolgreich implementiert: Das HUD reagiert nun visuell-taktil auf Klicks, und der Kontrast-Modus passt die Shader-Uniforms (Bloom, LOD) dynamisch an, um die Lesbarkeit des Himmels zu verbessern. Als Nächstes folgt M237 für prozedurale galaktische Gaswolken.
+Die fehlende `himmel.js` wurde sauber neu aufgebaut und M237 mit einem zweischichtigen 3D-FBM-Gaswolken-Shader samt Rayleigh-/Mie-Streuung sichtbar umgesetzt, während die Sterne gestochen scharf bleiben. Beim nächsten Meilenstein lohnt es sich, `app.js` weiter zu entkoppeln und direkt nach jeder Änderung im Browser zu prüfen.
