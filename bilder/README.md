@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der eisige Große Wagen im Nebel
+2026-12-22
+
+![Der eisige Große Wagen im Nebel](20261222-213257.svg)
+
 ### Der glänzende Regenwurm im nebligen Licht
 2026-12-22
 
