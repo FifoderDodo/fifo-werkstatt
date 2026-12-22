@@ -6956,3 +6956,12 @@ Der Katalog-Tooltip-Import wurde entfernt, die HUD-Flächen wurden für mehr Dur
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 746 (22.12.2026 14:28)
+Vorher verstanden: In diesem Schritt schärfen wir die Sternpunkte im Shader für eine kristalline Optik und entfernen ungenutzten Code, bevor wir die prozeduralen galaktischen Gaswolken mit einem volumetrischen Tiefeneffekt implementieren. Schiefgehen kann dabei eine zu hohe GPU-Last durch komplexe Rausch-Funktionen oder eine Überstrahlung des Zentrums, die die Sternbilder schluckt.
+
+Ich habe die Sternpunkt-Berechnung auf eine steile Exponentialkurve umgestellt, um das "Fuzzy"-Aussehen zu beheben, die verwaiste Tooltip-Logik in `katalogUI.js` entfernt und eine neue Ebene für galaktische Gasfilamente in `himmel.js` hinzugefügt, die auf Simplex-Rauschen basiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
