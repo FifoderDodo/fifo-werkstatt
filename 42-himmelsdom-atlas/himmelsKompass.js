@@ -29,28 +29,28 @@ function erzeugeMedaillonTextur(symbol, name, gradText) {
   const ctx = canvas.getContext("2d");
 
   ctx.clearRect(0, 0, 256, 128);
-  ctx.fillStyle = "rgba(10, 22, 52, 0.88)";
-  ctx.strokeStyle = "rgba(255, 206, 105, 0.85)";
-  ctx.lineWidth = 3.0;
+  ctx.fillStyle = "rgba(8, 18, 44, 0.94)";
+  ctx.strokeStyle = "rgba(255, 214, 120, 0.92)";
+  ctx.lineWidth = 3.2;
   ctx.beginPath();
   ctx.roundRect(12, 16, 232, 96, 48);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = "#ffe08a";
-  ctx.font = "bold 42px system-ui, sans-serif";
+  ctx.fillStyle = "#ffe596";
+  ctx.font = "bold 44px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(symbol, 56, 64);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "600 25px system-ui, sans-serif";
+  ctx.font = "700 27px system-ui, sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText(name, 92, 51);
+  ctx.fillText(name, 92, 50);
 
-  ctx.fillStyle = "#9be0ff";
-  ctx.font = "600 19px monospace";
-  ctx.fillText(gradText, 92, 83);
+  ctx.fillStyle = "#b0e8ff";
+  ctx.font = "600 21px monospace";
+  ctx.fillText(gradText, 92, 84);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
@@ -103,7 +103,7 @@ export function initialisiereHimmelsKompass() {
   container.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:950;display:flex;flex-direction:column;align-items:center;gap:0.24rem;pointer-events:none;";
   document.body.appendChild(container);
   _anzeigeEl = document.createElement("div");
-  _anzeigeEl.style.cssText = "background:rgba(8,15,36,0.58);color:#cfe4ff;padding:0.12rem 0.5rem;font-size:0.64rem;border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;";
+  _anzeigeEl.style.cssText = "background:rgba(8,16,38,0.75);border:1px solid rgba(145,205,255,0.28);color:#e2efff;padding:0.22rem 0.72rem;font-size:0.76rem;font-weight:500;border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;box-shadow:0 2px 12px rgba(0,0,0,0.35);";
   container.appendChild(_anzeigeEl);
 }
 
@@ -258,12 +258,12 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
   document.getElementById("sektor-radar-hud")?.remove();
   const box = document.createElement("div");
   box.id = "sektor-radar-hud";
-  box.style.cssText = "position:fixed;top:14px;left:20px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:rgba(4,10,26,0.56);border:1px solid rgba(135,195,255,0.2);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,0.45);pointer-events:auto;user-select:none;";
+  box.style.cssText = "position:fixed;top:14px;left:20px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px;background:rgba(6,14,34,0.72);border:1px solid rgba(145,205,255,0.28);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,0.5);pointer-events:auto;user-select:none;";
   _radarCanvas = document.createElement("canvas");
   _radarCanvas.width = _radarCanvas.height = 110;
   _radarCanvas.style.cssText = "position:static;inset:auto;width:110px;height:110px;cursor:pointer;display:block;";
   _radarInfoEl = document.createElement("div");
-  _radarInfoEl.style.cssText = "font-size:0.56rem;color:#b8d8ff;max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.03em;";
+  _radarInfoEl.style.cssText = "font-size:0.68rem;font-weight:500;color:#d6e9ff;max-width:116px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.02em;";
   _radarInfoEl.textContent = "Sektor-Radar";
   box.append(_radarCanvas, _radarInfoEl);
   document.body.appendChild(box);
