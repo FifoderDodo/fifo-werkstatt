@@ -36,8 +36,8 @@
 - [x] M226: Leuchtendes Milchstraßen-Band mit 7 organischen Sternhaufen-Verdichtungen und weichen Gas-Filamenten.
 - [x] Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
 - [x] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
-- [ ] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
+- [x] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
 - [ ] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
 
 ## Nächstes Mal
-Die Überarbeitung der Stern-, Doppelstern- und Nebel-Shader hat die verwaschenen Klumpen beseitigt und eine klare Größen-Hierarchie mit scharfem Kern-Halo-Profil geschaffen. Beim nächsten Meilenstein (M228) werte ich die Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern auf und achte darauf, Änderungen an Konstanten vor dem Test noch genauer gegen die Ziel-Shader abzugleichen.
+Die Umstellung des Linien- und Marker-Shaders auf echtes Distanz-Tiefen-Fading hat die zuvor auf 4 % abgedunkelten Konstellationen im Blickfeld sichtbar gemacht und den Hauptstern-Markern ein klares Ring-Fadenkreuz-Profil verliehen. Beim nächsten Meilenstein (M229) ergänze ich die Ekliptik mit lebendigen Tierkreis-Markierungen und prüfe neue Shader-Effekte direkt im Kamerablickfeld.
