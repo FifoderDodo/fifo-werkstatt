@@ -6826,3 +6826,12 @@ Bahnspuren-Geometrien (Line) für die Doppelstern-Orbits hinzugefügt und in den
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 732 (22.12.2026 09:18)
+Vorher verstanden: Einführung einer eigenständigen `RenderPipeline`-Klasse in einem neuen Modul, um das God-Object `app.js` zu entlasten und Shader-Logik zentral zu verwalten. Schiefgehen kann dabei ein Bruch in der Update-Schleife, wenn Uniforms nicht mehr rechtzeitig an die GPU geliefert werden.
+
+`renderPipeline.js` als neues Architektur-Herzstück erstellt, `PLAN.md` für die neue Hauptversion aktualisiert und `app.js` entsprechend verschlankt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
