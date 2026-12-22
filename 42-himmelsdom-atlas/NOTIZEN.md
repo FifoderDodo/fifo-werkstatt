@@ -6983,3 +6983,12 @@ Ein neues `gaswolken.js`-Modul berechnet nun prozedurale Nebelstrukturen direkt 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 749 (22.12.2026 14:58)
+Vorher verstanden: In diesem Schritt integriere ich die Plejaden als manuell gesetzten, hellen Sternhaufen im Stier und implementiere das neue Modul `gaswolken.js` für prozedurale galaktische Nebel mit GPU-Noise-Shader (M237). Zudem behebe ich die zirkuläre Schwäche bei der Hover-Tooltip-Initialisierung, indem ich sie direkt in den App-Startfluss einbinde.
+
+`gaswolken.js` hinzugefügt (M237), Plejaden-Cluster in `himmel.js` integriert und Hover-Tooltip-Aktivierung in `app.js` nachgeholt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
