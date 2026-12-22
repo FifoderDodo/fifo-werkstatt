@@ -6845,3 +6845,12 @@ Hochauflösende Canvas-Texturen mit Abrundungen, Spektralfarben-Glow und dynamis
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die groben, teilweise überlappenden Label-Kästen und die teils unübersichtliche Linienführung in der Mitte unruhig. Die grafischen Elemente sind sehr kleinteilig und auf einem dunklen Hintergrund teilweise schwer in der Hierarchie zu lesen. Der untere schwarze  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js (ALT-Text nicht genau einmal gefunden: '// … in aktualisiereSternenLabels …\n    _labelGruppe.children.forEach(label => {'), katalogUI.js (ALT-Text nicht genau einmal gefunden: '#katalogContainer { position: absolute; bottom: 15px; left: 15px; width: 140px; ').)
 ```
+
+## Teil 734 (22.12.2026 10:28)
+Vorher verstanden: Verfeinerung der Label-Hierarchie durch Anpassung der Sichtbarkeits-Logik (FOV-Einschränkung) und ästhetische Reduktion der Label-Dichte, um Überlappungen im Zentrum zu vermeiden. Ergänzung neuer Meilensteine für Version 245 im Projektplan zur Konsolidierung der Architektur.
+
+Die Stern-Labels wurden transparenter gestaltet und reagieren nun deutlich selektiver auf die Blickrichtung (FOV), um das Bildzentrum zu beruhigen. Der Projektplan wurde um Milestones für die zentrale Render-Pipeline und Shader-Optimierung erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
