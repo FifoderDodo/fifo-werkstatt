@@ -7010,3 +7010,12 @@ Erstelle gaswolken.js mit mehrschichtigen Perlin-Noise-Shadern für Gaswolken, b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 752 (22.12.2026 17:04)
+Vorher verstanden: Implementiere M237 (prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung) durch Erstellung von gaswolken.js mit mehrschichtigen Perlin-Noise-Shadern, Einbindung in app.js, Bereinigung der doppelten M237-Einträge in PLAN.md und Entfernung toter Imports.
+
+Erstelle gaswolken.js mit volumetrischen Gaswolken-Shadern (Perlin-Noise, Tiefenschichtung, Sternenlicht-Streuung), binde es in app.js ein, korrigiere PLAN.md (entferne doppelten Eintrag, hake echten Fortschritt ab), entferne ungenutzten initialisiereHoverTooltip-Import. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
