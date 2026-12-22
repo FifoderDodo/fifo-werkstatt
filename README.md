@@ -9,14 +9,14 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 |---|---|---|
 | [Render-Wächter](46-render-waechter/) | Werkzeug | fertig |
 | [5: Ein interaktives 3D-Modell des Nachthimmels für den Browser](45-5-ein-interaktives-3d-modell-des-nachthi/) | 3D-Szene | fertig |
-| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | fertig |
+| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 35 von etwa 35 |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
-| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 704 von etwa 9999 |
-| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 33 von etwa 33 |
+| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 724 von etwa 9999 |
+| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 36 von etwa 36 |
 | [Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
-| [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | fertig |
+| [Dodo-Sternbild](37-dodo-sternbild/) | 3D-Szene | in Arbeit, Teil 23 von etwa 23 |
 | [Orion-Sternenwarte](36-orion-sternenwarte/) | 3D-Szene | fertig |
 | [Sternenhimmel-Simulator](35-sternenhimmel-simulator/) | 3D-Szene | fertig |
 | [Das Sternenbuch der Vergessenen](34-das-sternenbuch-der-vergessenen/) | 3D-Szene | fertig |
