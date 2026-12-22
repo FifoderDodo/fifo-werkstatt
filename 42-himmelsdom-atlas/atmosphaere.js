@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 40.0, // Gestochen scharfer, brillanter Sternpunkt-Kern
+    KERN_EXPONENT: 48.0, // Gestochen scharfer, brillanter Sternpunkt-Kern
     BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -12,9 +12,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 32.0,
-    MIN_PUNKTGROESSE: 1.1, // Feine Hintergrundsterne ohne Verklumpung
-    MAX_PUNKTGROESSE: 4.2, // Klare Hauptsterne als feine Lichtpunkte
+    BASIS_GROESSE: 30.0,
+    MIN_PUNKTGROESSE: 1.0, // Feine Hintergrundsterne ohne Verklumpung
+    MAX_PUNKTGROESSE: 3.6, // Klare Hauptsterne als feine Lichtpunkte
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -38,12 +38,12 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 9.5, // Enges, sauberes spektrales Halo um den Kern
+    HALO_EXPONENT: 12.0, // Enges, sauberes spektrales Halo um den Kern
     HALO_BASE: 0.0003,
     HALO_INTENSITAET_FAKTOR: 0.0006,
     HALO_INTENSITAET_GLATT_START: 0.8,
-    KERN_MULTIPLIKATOR: 3.4,
-    HALO_MULTIPLIKATOR: 0.22,
+    KERN_MULTIPLIKATOR: 3.5,
+    HALO_MULTIPLIKATOR: 0.16,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
@@ -52,11 +52,11 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader: Reduktion der visuellen Last im Zentrum
   CLUSTER: {
-    LEUCHT_STAERKE: 0.35,
-    HALO_WEICHHEIT: 0.45,
-    KERN_KONTRAST: 1.25,
+    LEUCHT_STAERKE: 0.26,
+    HALO_WEICHHEIT: 0.42,
+    KERN_KONTRAST: 1.35,
     BASIS_BLOOM_SCHWELLE: 0.95,
-    BASIS_LEUCHT_STAERKE: 0.45,
+    BASIS_LEUCHT_STAERKE: 0.28,
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -67,10 +67,10 @@ export const SHADER_KONSTANTEN = {
     DOM_TIEFE_START: -150.0,
     DOM_TIEFE_ENDE: -60.0,
     DOM_TIEFE_MIN: 0.15,
-    PUNKTGROESSE_BASE: 300.0,
+    PUNKTGROESSE_BASE: 240.0,
     PUNKTGROESSE_MIN_Z: 20.0,
     PUNKTGROESSE_MIN: 0.8,
-    PUNKTGROESSE_MAX: 3.5,
+    PUNKTGROESSE_MAX: 2.6,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
     GAUSS_FAKTOR: 7.2,
     GAUSS_ABFALL: 1.0,
