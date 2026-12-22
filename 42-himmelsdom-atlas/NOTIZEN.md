@@ -7110,3 +7110,12 @@ Fix: konfiguriereBloomUniforms-Export in atmosphaere.js sichergestellt und in ap
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 762 (22.12.2026 21:22)
+Vorher verstanden: Ich implementiere M237 (prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung) als sichtbaren Kern in himmel.js, erweitere den bestehenden Nebel-Shader um volumetrische Rayleigh/Mie-Streuung und Tiefe, und binde "Der Große Fischzug" als Sternbild ein falls im Katalog vorhanden.
+
+Erweitere erzeugeDeepSpaceNebel in himmel.js um prozedurale 3D-Gaswolken mit Noise-Textur, Tiefen-Schichten und Streuung; füge Gaswolken-Update-Schleife in app.js ein; prüfe Katalog auf "Der Große Fischzug". (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen, kaum lesbaren Atlas-Menü unten links und einem Hinweis-Banner am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild ist fast vollständig schwarz und zeigt keine Inhalte der 3D-Szene. Sterne oder astronomische Objekte sind nicht vorhanden. Die wenigen UI-Elemente sind sehr klein und verlieren sich im schwarzen Hintergrund. Es findet keine visuelle Darstellung des eigentlichen Inhalts statt. Behebe genau das.
+```
