@@ -197,3 +197,12 @@ Umstrukturierung in Module begonnen, Sternbild-Logik für Pegasus ergänzt (als 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 23 (22.12.2026 03:29, von Fifos KI)
+Vorher verstanden: Dieser Schritt ersetzt die statischen Dodo-Funktionen in szene.js durch eine wiederverwendbare Sternbild-Klasse für Koordinaten-Arrays und entfernt toten Platzhalter-Code in szene.js und index.html. Dabei könnten beim Umstellen der Imports oder der Gruppen-Animation Fehler in der Darstellung oder Konsole auftreten, was durch den Selbsttest und den Browsertest geprüft wird.
+
+FERTIG: Die statischen Sternbild-Funktionen wurden durch die dynamische Klasse Sternbild in szene.js ersetzt, und die toten Platzhalter (fuegeSternbildHinzu, erzeugeInfotafel sowie ungenutztes #info-CSS) wurden entfernt; alle Planpunkte sind abgeschlossen und die Szene läuft fehlerfrei. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
