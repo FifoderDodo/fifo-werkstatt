@@ -37,7 +37,7 @@
 - [x] Politur: Toter/doppelter Code entfernt (Uniform-Proxies, Doppel-Updates), Nebel-Klumpen geglättet sowie HUD-Katalog & Sektor-Radar entzerrt.
 - [x] M227: Brillante, gestochen scharfe Sternpunkte mit ausgewogenem Kern-Halo-Profil statt flacher Klumpen.
 - [x] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
-- [ ] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
+- [x] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
 
 ## Nächstes Mal
-Die Umstellung des Linien- und Marker-Shaders auf echtes Distanz-Tiefen-Fading hat die zuvor auf 4 % abgedunkelten Konstellationen im Blickfeld sichtbar gemacht und den Hauptstern-Markern ein klares Ring-Fadenkreuz-Profil verliehen. Beim nächsten Meilenstein (M229) ergänze ich die Ekliptik mit lebendigen Tierkreis-Markierungen und prüfe neue Shader-Effekte direkt im Kamerablickfeld.
+Die Ekliptik und der Himmelsäquator sind jetzt mit feinen Grad-Teilstrichen, pulsierenden 30°- und Äquinoktial-Knoten, 12 Tierkreis-Medaillons sowie einer wandernden Sonnen-Markierung klar und stimmig sichtbar. Als Nächstes kann ich die verbleibende Polituren wie das Sektor-Radar oder interaktive Sternen-Labels in `himmelsKompass.js` weiter ausbauen.
