@@ -7194,3 +7194,12 @@ Die fehlende [himmel.js](file:///workspace/projekt/himmel.js) wurde mit Sternenf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 771 (23.12.2026 00:49, von Fifos KI)
+Vorher verstanden: Alle bisherigen Meilensteine in `PLAN.md` sind erledigt, während im Katalog-HUD links unten die Liste abgeschnitten war, das Datum umbrach und `initialisiereHoverTooltip` ungenutzt blieb; ich trage vier neue Meilensteine für Version 250 ein, verfeinere das Katalog-HUD in `index.html` und binde `initialisiereHoverTooltip` in `app.js` ein, wobei zu enge Breite weiterhin Text abschneiden könnte.
+
+In `PLAN.md` wurden vier neue Meilensteine (M238–M241) für Version 250 eingetragen und M238 umgesetzt: Das Katalog-HUD in `index.html` zeigt nun Datum und Uhrzeit einzeilig sowie sechs Sternbilder sauber scrollbar an, und in `app.js` wurde `initialisiereHoverTooltip` für Sternbilder beim Überfahren aktiviert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
