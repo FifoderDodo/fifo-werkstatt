@@ -6835,3 +6835,13 @@ Vorher verstanden: Einführung einer eigenständigen `RenderPipeline`-Klasse in 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 733 (22.12.2026 10:17)
+Vorher verstanden: In diesem Schritt erstelle ich 4 neue Meilensteine in PLAN.md für Version 243 und setze M234 um, um die 3D-Stern-Labels mit hochauflösendem Glasmorphismus, sanftem Glow und geschmeidigem Tiefen-Fading optisch aufzuwerten. Dabei könnte schiefgehen, dass zu große Texturen den Speicher belasten oder die Sprites im Zentrum bei Nahaufnahmen das Sichtfeld verdecken.
+
+Hochauflösende Canvas-Texturen mit Abrundungen, Spektralfarben-Glow und dynamischer Tiefen-Skalierung für 3D-Stern-Labels in `himmelsKompass.js` integriert sowie `PLAN.md` mit neuen Meilensteinen aktualisiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt durch die groben, teilweise überlappenden Label-Kästen und die teils unübersichtliche Linienführung in der Mitte unruhig. Die grafischen Elemente sind sehr kleinteilig und auf einem dunklen Hintergrund teilweise schwer in der Hierarchie zu lesen. Der untere schwarze  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js (ALT-Text nicht genau einmal gefunden: '// … in aktualisiereSternenLabels …\n    _labelGruppe.children.forEach(label => {'), katalogUI.js (ALT-Text nicht genau einmal gefunden: '#katalogContainer { position: absolute; bottom: 15px; left: 15px; width: 140px; ').)
+```
