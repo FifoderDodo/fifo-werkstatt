@@ -6700,3 +6700,12 @@ Die Ekliptik in himmelsKompass.js trägt jetzt 12 Tierkreis-Medaillons mit Symbo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 718 (22.12.2026 02:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt M229 um, indem `erzeugeHimmelsRinge` und `aktualisiereHimmelsKompass` in `himmelsKompass.js` um einen leuchtenden Himmelsäquator, die um 23,44° geneigte Ekliptik mit Teilstrichen, 12 Tierkreis-Medaillons, pulsierende 30°- und Äquinoktial-Knoten sowie eine wandernde Sonnen-Markierung erweitert werden; schiefgehen könnte dabei, dass Ringe oder Sprites zu blass, zu groß oder auße
+
+In `himmelsKompass.js` wurden der Himmelsäquator und die geneigte Ekliptik mit 5°/15°/30°-Teilstrichen, pulsierenden Äquinoktial- und 30°-Knoten, 12 prozeduralen Tierkreis-Medaillons (Symbol, Name, Gradzahl) sowie einer animierten Sonnen-Markierung aufgebaut und im Browser sichtbar geprüft; anschließend wurde M229 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
