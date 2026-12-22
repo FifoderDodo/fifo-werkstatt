@@ -349,17 +349,38 @@ const HAUPTSTERNE = [
 
 function erzeugeSternLabelTextur(name, kuerzel, farbe) {
   const c = document.createElement("canvas");
-  c.width = 256; c.height = 64;
+  c.width = 320; c.height = 84;
   const ctx = c.getContext("2d");
-  ctx.fillStyle = "rgba(5, 13, 32, 0.72)"; ctx.strokeStyle = farbe; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(6, 8, 244, 48, 24); ctx.fill();
-  ctx.globalAlpha = 0.65; ctx.stroke(); ctx.globalAlpha = 1.0;
-  ctx.fillStyle = farbe; ctx.beginPath(); ctx.arc(30, 32, 5.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(30, 32, 2.3, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#f2f7ff"; ctx.font = "600 22px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  ctx.fillText(name, 46, 28);
-  ctx.fillStyle = farbe; ctx.font = "500 13px monospace"; ctx.fillText(kuerzel, 46, 46);
-  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
+  ctx.fillStyle = "rgba(8, 18, 46, 0.92)";
+  ctx.strokeStyle = farbe;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, 308, 72, 36);
+  ctx.fill();
+  ctx.globalAlpha = 0.92;
+  ctx.stroke();
+  ctx.globalAlpha = 1.0;
+
+  ctx.fillStyle = farbe;
+  ctx.beginPath();
+  ctx.arc(38, 42, 8.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(38, 42, 3.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 29px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(name, 58, 33);
+  ctx.fillStyle = farbe;
+  ctx.font = "600 18px monospace";
+  ctx.fillText(kuerzel, 58, 60);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
   return tex;
 }
 export function initialisiereSternenLabels(szene) {
@@ -372,7 +393,7 @@ export function initialisiereSternenLabels(szene) {
     if (!basisPos) return;
     const mat = new THREE.SpriteMaterial({ map: erzeugeSternLabelTextur(name, kuerzel, farbe), transparent: true, opacity: 0, depthWrite: false, depthTest: false });
     const sprite = new THREE.Sprite(mat);
-    const labelPos = basisPos.clone().add(new THREE.Vector3(0, 2.1, 0));
+    const labelPos = basisPos.clone().add(new THREE.Vector3(0, 2.6, 0));
     sprite.position.copy(labelPos); sprite.renderOrder = 6;
     _labelGruppe.add(sprite);
     _sternLabels.push({ sprite, pos: labelPos, sternbild });
@@ -390,11 +411,12 @@ export function aktualisiereSternenLabels(kamera) {
     _tmpLabelDir.copy(_tmpLabelPos).sub(kamera.position);
     const dist = _tmpLabelDir.length();
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.30, 0.72);
-    const distFaktor = THREE.MathUtils.smoothstep(dist, 6.0, 18.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 110.0, 170.0));
-    const op = Math.min(1.0, blickFaktor * distFaktor * (_radarAktivesSb?.name === item.sternbild ? 1.0 : 0.92));
-    item.sprite.visible = op > 0.02; item.sprite.material.opacity = op;
-    const s = THREE.MathUtils.clamp(dist * 0.125, 3.6, 12.0);
-    item.sprite.scale.set(s, s * 0.25, 1);
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.35, 0.78);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 6.0, 18.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 215.0, 295.0));
+    const op = Math.min(1.0, blickFaktor * distFaktor * (_radarAktivesSb?.name === item.sternbild ? 1.0 : 0.95));
+    item.sprite.visible = op > 0.02;
+    item.sprite.material.opacity = op;
+    const s = THREE.MathUtils.clamp(dist * 0.088, 4.2, 13.2);
+    item.sprite.scale.set(s, s * 0.2625, 1);
   }
 }
