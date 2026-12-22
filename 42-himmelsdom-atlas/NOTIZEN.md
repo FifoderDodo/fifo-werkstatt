@@ -6866,3 +6866,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.j
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'let _kameraAnim = null;\n\nfunction starteKameraAnimation(weltZentrum, kameraEnde,'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereKameraSteuerung(dt = 0.016) {\n  if (_kameraAnim) {\n    cons').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'let _kameraAnim = null;\n\nfunction starteKameraAnimation(weltZentrum, kameraEnde,').)
 ```
+
+## Teil 736 (22.12.2026 10:54)
+Vorher verstanden: Ich verfeinere die Fokus-Übergänge zwischen den Sternbildern durch dynamische Animationsdauern und sanftere Linien-Überblendungen. Dabei achte ich auf eine exakte Patch-Struktur, um Fehler bei der Kamera-Steuerung zu vermeiden.
+
+Kamera-Animationen haben nun eine distanzabhängige Dauer und Linien nicht fokussierter Sternbilder verblassen stärker für mehr visuellen Fokus. Der Plan wurde um Meilensteine für Version 243 erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
