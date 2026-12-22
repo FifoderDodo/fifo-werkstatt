@@ -975,3 +975,7 @@
 ## Version 242 – 22.12.2026
 - Meilenstein: M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
 - In atmosphaere.js: FUNKEL.KERN_EXPONENT 65→85, HALO_EXPONENT 18→28, HALO_MULTIPLIKATOR 0.08→0.04, MIN/MAX_PUNKTGROESSE 1.0/3.6→0.9/3.2; CLUSTER.HALO_WEICHHEIT 0.45→0.32, KERN_KONTRAST 2.8→3.5, BASIS_LEUCHT_STAERKE/LEUCHT_STAERKE 0.22→0.15, GAUSS_FAKTOR 7.2→10.0. In himmel.js: Sternenfeld-Punktgrößen-Basis verkleinert, Kern-Exponent 18→25, Halo-Falloff gesteilt; Milchstraßenstaub-Punktgrößen reduzi
+
+## Version 243 – 22.12.2026
+- Meilenstein: M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
+- Bahnspuren-Geometrien (Line) für die Doppelstern-Orbits hinzugefügt und in den Update-Schleifen dynamisch aufleuchtend animiert sowie Kometen-Schweifpartikel visuell geschärft. Den Fehler gleich repariert.
