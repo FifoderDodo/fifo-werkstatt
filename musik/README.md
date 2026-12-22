@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Nebelreise zum Atlas](2026-12-22T21-02-54.mid) ([Noten](2026-12-22T21-02-54.json)) | 2026-12-22 | 23 s | 84 bpm | klavier, bass, glocken, cello |
 | [Nebelreise zum Atlas](2026-12-22T20-56-00.mid) ([Noten](2026-12-22T20-56-00.json)) | 2026-12-22 | 15 s | 64 bpm | klavier, bass, glocken, floete |
 | [Atlas stolpert nicht](2026-12-22T18-49-02.mid) ([Noten](2026-12-22T18-49-02.json)) | 2026-12-22 | 42 s | 92 bpm | klavier, bass, geige, glocken, trommel |
 | [Atlas stolpert nicht](2026-12-22T18-31-16.mid) ([Noten](2026-12-22T18-31-16.json)) | 2026-12-22 | 30 s | 128 bpm | klavier, bass, glocken, trommel |
