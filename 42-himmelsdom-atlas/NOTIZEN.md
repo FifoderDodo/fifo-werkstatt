@@ -6613,3 +6613,12 @@ Die Stern-, Cluster-, Milchstraßenstaub-, Doppelstern- und Deep-Space-Nebel-Sha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 710 (22.12.2026 00:58, von Fifos KI)
+Vorher verstanden: Für Meilenstein M228 werte ich `erzeugeSternbildLinien` in `katalogDaten.js` so auf, dass die Verbindungslinien über Hemisphären- und Distanz-Fading sowie eine sanfte Endpunkt-Verjüngung räumliche Tiefe erhalten und jedes Sternbild zusätzlich einen Rauten-Ring-Marker am Hauptstern bekommt; schiefgehen könnte dabei, dass zu helle Linien oder Marker den Nachthimmel überladen oder bestehende Referenz
+
+Die Sternbild-Verbindungslinien nutzen jetzt ein weiches Hemisphären- und Distanz-Tiefen-Fading mit Endpunkt-Verjüngung, ergänzt durch ein in der RenderPipeline registriertes `HauptsternMarker`-Points-Mesh mit Rauten-Ring-Shader; nach erfolgreicher Browser-Prüfung (Konsole leer, BROWSER OK, SELBSTTEST OK) wurde M228 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
