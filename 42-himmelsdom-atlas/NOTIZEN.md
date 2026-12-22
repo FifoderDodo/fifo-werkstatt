@@ -6808,3 +6808,12 @@ Erweitere erzeugeKometen() um shader-basierte, dual-layer Schweife (Ionen + Stau
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 730 (22.12.2026 08:58)
+Vorher verstanden: Ich implementiere M233 - lebendige Kometen-Schweife (dual-layer: Ionen + Staub mit Noise-Verzerrung im Shader) und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren (Ring-Geometrien mit Shader-Pulsieren), beide synchronisiert über gemeinsame Uniform-Zeit. Risiko: Shader-Kompilierungsfehler, Performance bei vielen Partikeln, zirkuläre Abhängigkeiten bei Uniform-Registrierung.
+
+Erweitere himmel.js um Shader-basierte Kometenschweife (Ionen/Staub-Layer) und Dopplerstern-Bahnspuren als animierte Ring-Geometrien; füge gemeinsame Zeit-Uniform in RenderPipeline ein für synchrone Animation. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
