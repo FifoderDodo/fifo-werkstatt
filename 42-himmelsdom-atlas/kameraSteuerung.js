@@ -282,19 +282,21 @@ export function waehleSternbild(sternbild, istTour = false) {
     for (const [name, linien] of _linienProSternbild.entries()) {
       const basis = linien.userData.basisOpazitaet || 0.42;
       const istZiel = name === sternbild.name;
-      linien.material.opacity = istZiel ? 0.98 : Math.max(0.12, basis * 0.32);
-      if (istZiel) starteLinienWachstum(linien);
+      const zielOpazitaet = istZiel ? 0.96 : Math.max(0.08, basis * 0.22);
+      linien.material.opacity = zielOpazitaet;
+      if (istZiel) {
+        starteLinienWachstum(linien);
+        justiereSternbildLichtstreuung(name, { weichheit: 0.55, kernKontrast: 1.25, bloomFaktor: 1.1 });
+      }
     }
   }
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
   const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zentrum);
-  starteKameraAnimation(weltZentrum, kameraEnde);
-  zeigeFokusRetikel(sternbild, Math.max(rahmenRadius * 1.15, 4.5));
-
-  if (sternbild.name === "Der Himmlische Nusssammler") {
-    justiereSternbildLichtstreuung(sternbild.name, { weichheit: 0.68, kernKontrast: 1.45, bloomFaktor: 1.15 });
-  }
+  const dist = _kamera ? _kamera.position.distanceTo(kameraEnde) : 50;
+  const dauer = Math.max(1.35, Math.min(2.8, dist / 35.0));
+  starteKameraAnimation(weltZentrum, kameraEnde, dauer);
+  zeigeFokusRetikel(sternbild, Math.max(rahmenRadius * 1.15, 4.2));
   spieleSternbildKlang(sternbild, istTour);
 }
 
@@ -513,13 +515,17 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   pruefeKameraKonsistenz();
   const jetzt = performance.now() / 1000;
 
-  // Kamera-Transition
+  // Kamera-Transition mit Drift-Kompensation
   if (_kameraAnim) {
     const fortschritt = Math.min((jetzt - _kameraAnim.startZeit) / _kameraAnim.dauer, 1);
     const eased = easeInOutCubic(fortschritt);
     _steuerZiel.lerpVectors(_kameraAnim.startZiel, _kameraAnim.endeZiel, eased);
     _kamera.position.lerpVectors(_kameraAnim.startKamera, _kameraAnim.endeKamera, eased);
-    if (fortschritt >= 1) _kameraAnim = null;
+    _kamera.lookAt(_steuerZiel);
+    if (fortschritt >= 1) {
+      _kameraAnim = null;
+      _velocity.set(0, 0); 
+    }
   }
 
   // Inertia: Single-Finger-Drag Nachlauf
