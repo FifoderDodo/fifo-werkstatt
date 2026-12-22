@@ -7119,3 +7119,12 @@ Erweitere erzeugeDeepSpaceNebel in himmel.js um prozedurale 3D-Gaswolken mit Noi
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen, kaum lesbaren Atlas-Menü unten links und einem Hinweis-Banner am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild ist fast vollständig schwarz und zeigt keine Inhalte der 3D-Szene. Sterne oder astronomische Objekte sind nicht vorhanden. Die wenigen UI-Elemente sind sehr klein und verlieren sich im schwarzen Hintergrund. Es findet keine visuelle Darstellung des eigentlichen Inhalts statt. Behebe genau das.
 ```
+
+## Teil 763 (22.12.2026 21:40)
+Vorher verstanden: Erweitere erzeugeDeepSpaceNebel in himmel.js um eine prozedurale 3D-Gaswolken-Schicht mit Volumetric-Shader (Raymarching + 3D-Noise) für echten Tiefeneffekt und Sternenlicht-Streuung, damit die Wolken auf dem Screenshot klar sichtbar sind und den Black-Screen beheben. Risiko: Shader-Kompilierung, Uniform-Namen müssen mit Pipeline matchen, Performance bei 32 Raymarch-Schritten.
+
+Gaswolken-Shader hinzugefügt (uDensity/uScattering/uDepth/uRayleigh/uMie/uAbsorption/uAnimSpeed passend zu konfiguriereGaswolkenUniforms), innenliegende Kugel mit BackSide-Rendering, additive Blending, 3-Lagen für Tiefe. Modul-Variable _gaswolkenGruppe für Updates exportiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'highlightSternbilderIn3D'
+```
