@@ -2,6 +2,7 @@
 
 let sternschnuppen = [];
 let sternTextur = null;
+let leitsternRef = null;
 const STERN_RADIUS = 400;
 
 // Erzeugt eine feine Leucht-Textur mit scharfem Lichtkern und zartem Halo
@@ -208,6 +209,7 @@ export function erzeugeSternbilder() {
   leitstern.add(new THREE.Points(extraGeo, extraMat1));
   leitstern.add(new THREE.Points(extraGeo, extraMat2));
   leitstern.userData.puls = 0;
+  leitsternRef = leitstern;
   gruppe.add(leitstern);
 
   return gruppe;
@@ -281,10 +283,9 @@ export function updateSternschnuppen(delta, gruppe) {
   }
 
   // Pulsierender Leitstern-Effekt
-  const leitstern = gruppe.children.find(c => c.userData && c.userData.puls !== undefined);
-  if (leitstern) {
-    leitstern.userData.puls += delta * 0.002;
-    leitstern.scale.setScalar(1 + Math.sin(leitstern.userData.puls) * 0.05);
+  if (leitsternRef) {
+    leitsternRef.userData.puls += delta * 0.002;
+    leitsternRef.scale.setScalar(1 + Math.sin(leitsternRef.userData.puls) * 0.05);
   }
 
   for (let i = sternschnuppen.length - 1; i >= 0; i--) {
