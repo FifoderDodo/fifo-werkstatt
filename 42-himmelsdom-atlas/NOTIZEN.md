@@ -6920,3 +6920,12 @@ Die `RenderPipeline`-Klasse wurde als Singleton implementiert, um Shader-Materia
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 742 (22.12.2026 12:55)
+Vorher verstanden: Dieser Schritt schließt Meilenstein M234 ab, indem die RenderPipeline als zentrale Anlaufstelle für Shader-Registrierung und Uniform-Verteilung konsolidiert wird und die Sternpunkt-Shader auf messerscharfe Frost-Brillanz ohne diffuse Halos abgestimmt werden. Wenn Uniforms nicht sauber synchronisiert werden, könnten Sterne flackern oder unsichtbar werden.
+
+RenderPipeline-Uniform-Verwaltung in `atmosphaere.js` gestrafft, Funkel-Shader für gestochen scharfe Sternenpunkte (Kern-Exponent 240, reduzierter Halo-Abfall) optimiert und HUD-Layout in `index.html` entzerrt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
