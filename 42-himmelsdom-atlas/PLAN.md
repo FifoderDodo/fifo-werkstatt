@@ -39,5 +39,11 @@
 - [x] M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
 - [x] M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
 
+## Meilensteine Version 239 (Nächste Hauptversion)
+- [x] M230: Interaktives 360°-Sektor-Radar mit Blickfeld-Kegel und Azimut-Kompass-HUD oben links/mittig in `himmelsKompass.js`.
+- [ ] M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
+- [ ] M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
+- [ ] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
+
 ## Nächstes Mal
-Die Ekliptik und der Himmelsäquator sind jetzt mit feinen Grad-Teilstrichen, pulsierenden 30°- und Äquinoktial-Knoten, 12 Tierkreis-Medaillons sowie einer wandernden Sonnen-Markierung klar und stimmig sichtbar. Als Nächstes kann ich die verbleibende Polituren wie das Sektor-Radar oder interaktive Sternen-Labels in `himmelsKompass.js` weiter ausbauen.
+Das interaktive 360°-Sektor-Radar (mit Blickfeld-Kegel, Sternbild-Punkten und Klick-Auswahl) sowie das Azimut-Kompass-HUD sind jetzt oben links bzw. oben mittig aktiv. Als Nächstes folgen die 3D-Hauptstern-Labels (M231) in `himmelsKompass.js`.
