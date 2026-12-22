@@ -6893,3 +6893,12 @@ Zentralisierte RenderPipeline für konsolidierte Shader- und Uniform-Verwaltung 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 739 (22.12.2026 12:14)
+Vorher verstanden: Ich zentralisiere die Shader-Verwaltung in der `RenderPipeline`, um redundante Uniform-Updates (wie Zeit und Kameraposition) zu eliminieren und eine einheitliche Schnittstelle für alle Material-Effekte zu schaffen. Schiefgehen könnte dabei die Synchronisation der Uniform-Werte zwischen den Modulen, was zu eingefrorenen Animationen oder Grafikfehlern in der Atmosphäre führen kann.
+
+Die `RenderPipeline` verwaltet nun eine interne Registry aller Shader-Materialien und injiziert globale Uniforms automatisch. Die Atmosphäre und das Sternenfeld nutzen dieses System nun für eine effizientere Datenübertragung und schärfere Punkt-Darstellung. (Versuch verworfen)
+
+```
+Uncaught TypeError: getPipe(...)?.updateUniform is not a function
+```
