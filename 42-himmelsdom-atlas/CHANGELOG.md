@@ -991,3 +991,7 @@
 ## Version 246 – 22.12.2026
 - Meilenstein: M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
 - RenderPipeline-Uniform-Verwaltung in `atmosphaere.js` gestrafft, Funkel-Shader für gestochen scharfe Sternenpunkte (Kern-Exponent 240, reduzierter Halo-Abfall) optimiert und HUD-Layout in `index.html` entzerrt.
+
+## Version 247 – 22.12.2026
+- Meilenstein: M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
+- CSS-Animationen für Klick-Feedback hinzugefügt, Kontrast-Steuerung in `app.js` mit `atmosphaere.js` verknüpft und Meilenstein M236 im Plan abgehakt.
