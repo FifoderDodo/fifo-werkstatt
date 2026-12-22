@@ -7037,3 +7037,13 @@ Erstelle gaswolken.js mit mehrschichtigen Rausch-Schalen, füge Import und Aufru
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element in der unteren linken Ecke und einem kleinen Indikator oben rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptziel der Szene, den Himmelsdom bzw. die Sterne zu zeigen, ist komplett verfehlt, da kein Inhalt gerendert wird. Der Bildschirm ist fast vollständig leer und schwarz. Da nichts zu sehen ist, kann die Qualität der Sterne nicht beurteilt werden. Das UI ist minimal, aber die Szene ist funktiona Behebe genau das.
 ```
+
+## Teil 755 (22.12.2026 18:59)
+Vorher verstanden: Zuerst die Szene sichtbar machen (Kamera zurück, Sternenfeld initialisieren, Render-Loop prüfen), dann prozedurale Gaswolken als mehrschichtige Rausch-Schalen mit Sternenlicht-Streuung in himmel.js hinzufügen – alles in einem kleinen, testbaren Schritt.
+
+Kamera-Position in app.js auf (0,0,150) gesetzt, Sternenfeld-Erzeugung sichergestellt, Gaswolken-Shader mit 3 Rausch-Oktaven, Tiefen-Fading und additiver Streuung in himmel.js implementiert und in den Render-Loop eingebunden. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: setzeSternMeshRef is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld, gibSternPositionen, gibSpektralDaten, erzeugeSterne').)
+```
