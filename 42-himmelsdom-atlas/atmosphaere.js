@@ -3,18 +3,18 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 145.0, // Frost-Brillanz: Extrem scharfe Kerne für M234
+    KERN_EXPONENT: 240.0, // Scharfe Kristall-Brillanz für M234
     BLOOM_SCHWELLE: 0.96,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.72,
+    LOD_MIN_OPAZITAET: 0.78,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
-    TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 26.0,
-    MIN_PUNKTGROESSE: 0.75, // Kristallisierte Präzision bei Frostwetter
-    MAX_PUNKTGROESSE: 2.8,
+    TAA_STAERKE: 0.88,
+    BASIS_GROESSE: 24.0,
+    MIN_PUNKTGROESSE: 0.85, // Gestochen scharfe Punkte ohne Fuzzy-Abfall
+    MAX_PUNKTGROESSE: 2.6,
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -306,17 +306,16 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(0.80, 1.0, d); // Härtere Kante für definierte Punkte
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.82 + praezision * 0.15));
-    float innen = exp(-d * d * 10.0) * 0.38; // Etwas strafferes inneres Leuchten
-    float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (1.0 - d) * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)};
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.90 + praezision * 0.20));
+    float innen = exp(-d * d * 16.0) * 0.22; // Kompaktes inneres Leuchten
+    float halo = exp(-d * d * 64.0) * (1.0 - d) * 0.005; // Minimaler Halo für klare Konturen
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    // Stärkere Aufhellung im Kern für Brillanz, weniger "Grauschleier"
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.96 + innen * 0.20, 0.0, 0.97));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.98 + innen * 0.15, 0.0, 0.98));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * ${SHADER_KONSTANTEN.FUNKEL.KERN_MULTIPLIKATOR.toFixed(2)} + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 4.5 + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
