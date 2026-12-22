@@ -6974,3 +6974,12 @@ Ich habe die Shader-Parameter für das Sternenfeld angepasst (steilerer Kern, fe
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 748 (22.12.2026 14:43)
+Vorher verstanden: Ich implementiere prozedurale Gaswolken mittels eines Noise-Shaders in einer neuen Datei `gaswolken.js`, um Tiefe und Lichtstreuung am galaktischen Kern zu simulieren, und binde den bisher ungenutzten Hover-Tooltip in `app.js` ein. Dabei achte ich darauf, die Modulgröße überschaubar zu halten und die visuelle Qualität der "Klumpen" durch feine, geschichtete Partikel-Nebel zu ersetzen.
+
+Ein neues `gaswolken.js`-Modul berechnet nun prozedurale Nebelstrukturen direkt auf der GPU; `app.js` aktiviert jetzt den Hover-Tooltip für Sterne. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
