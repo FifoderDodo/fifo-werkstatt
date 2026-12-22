@@ -5,7 +5,7 @@ import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeStern
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereGaswolkenUniforms } from "./atmosphaere.js"; 
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
-import { initialisiereKatalog, initialisiereAtlasExport, UIOverlay } from "./katalogUI.js";
+import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip, UIOverlay } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; 
 
@@ -313,6 +313,13 @@ export const App = {
       linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER
     });
     initialisiereAtlasExport(STERNBILDER);
+    let _mausGedrueckt = false;
+    Renderer.gl.domElement.addEventListener("pointerdown", () => { _mausGedrueckt = true; });
+    window.addEventListener("pointerup", () => { _mausGedrueckt = false; });
+    initialisiereHoverTooltip({
+      renderer: Renderer.gl, kamera: Renderer.kamera,
+      sternMesh, sternZuSternbild, istZiehenAktiv: () => _mausGedrueckt
+    });
 
     this.uiOverlay = new UIOverlay(Renderer.pipeline);
     this.verbindeEvents();
