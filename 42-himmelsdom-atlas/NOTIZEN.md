@@ -6911,3 +6911,12 @@ Vorher verstanden: Ich implementiere die `RenderPipeline`-Klasse in einem neuen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 741 (22.12.2026 12:37)
+Vorher verstanden: Einführung der zentralen RenderPipeline zur Shader-Verwaltung und Uniform-Synchronisation sowie Schärfung der Stern-Shader für kristallklare Frost-Optik. Schiefgehen kann dabei die Performance bei zu vielen Shader-Updates pro Frame oder eine Übersteuerung der Kontraste, die schwache Sterne verschlucken lässt.
+
+Die `RenderPipeline`-Klasse wurde als Singleton implementiert, um Shader-Materialien zu registrieren und globale Uniforms (Zeit, Brillanz, LOD) effizient zu verteilen. Die Stern-Konstanten in `atmosphaere.js` wurden für extreme Schärfe und minimierte Halos („Frost-Brillanz“) optimiert, während das HUD und die Kompass-Ringe visuell zurückgenommen wurden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
