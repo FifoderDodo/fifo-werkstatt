@@ -6799,3 +6799,12 @@ In atmosphaere.js: FUNKEL.KERN_EXPONENT 65→85, HALO_EXPONENT 18→28, HALO_MUL
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 729 (22.12.2026 08:48)
+Vorher verstanden: Ich implementiere M233 (lebendige Kometenschweife & sichtbare Doppelstern-Orbits) indem ich die bestehenden Systeme in himmel.js erweitere – Kometen erhalten shader-animierte, organische Schweife mit Ionen-/Staubtrennung, Doppelsterne bekommen sichtbare elliptische Bahnspuren, die im Shader pulsieren. Risiko: Zu viele Partikel/Geometry-Updates pro Frame kosten Performance.
+
+Erweitere erzeugeKometen() um shader-basierte, dual-layer Schweife (Ionen + Staub) mit Noise-Verzerrung; erweitere erzeugeDoppelsternsysteme() um orbitale Bahnlinien als Ring-Geometrien mit Shader-Pulsieren; beide Systeme nutzen gemeinsame Uniform-Zeit für synchrone Animation. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
