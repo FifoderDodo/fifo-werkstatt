@@ -7185,3 +7185,12 @@ Vorher verstanden: Ich habe die fehlende `himmel.js` wiederhergestellt, um den s
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken durch das Rendering wie ungleichmäßige Klumpen oder verschwommene Punkte, nicht wie präzise Lichtpunkte. Die Benutzeroberfläche am linken Rand ist relativ dezent, verdeckt jedoch Teile des unteren Raums. Es gibt keine direkten Überlappungen, aber die visuelle Hierarchi Behebe genau das.
 ```
+
+## Teil 770 (23.12.2026 00:21, von Fifos KI)
+Vorher verstanden: Zuerst muss die fehlende Datei `himmel.js` wiederhergestellt werden, damit alle Importe aus `app.js`, `himmelsKompass.js`, `infokarte.js`, `kameraSteuerung.js` und `katalogUI.js` wieder funktionieren, und gleichzeitig setzen wir darin M237 mit prozeduralen galaktischen Gaswolken samt Tiefeneffekt und Sternenlicht-Streuung um. Dabei darf der Nebel-Shader die Sterne nicht überstrahlen oder zu klumpi
+
+Die fehlende [himmel.js](file:///workspace/projekt/himmel.js) wurde mit Sternenfeld, Sternenstaub, Pulsaren, Kometen, Doppelsternen sowie M237 (zweischichtiger 3D-FBM-Gaswolken-Shader mit Rayleigh-/Mie-Streuung) neu erstellt und M237 in [PLAN.md](file:///workspace/projekt/PLAN.md) abgehakt; `pruefen.py 3d` (SELBSTTEST OK) und `browser.py 3d` (ohne Konsolenfehler, klare Gaswolken und scharfe Sterne Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
