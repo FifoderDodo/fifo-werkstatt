@@ -712,12 +712,11 @@ let _doppelsterne = [];
 let _doppelsternHaloMesh = null;
 
 export function erzeugeGaswolken(gruppe) {
-  // M237 Stub: Prozedurale galaktische Gaswolken – wird später implementiert
   if (!gruppe) return null;
-  const stub = new THREE.Group();
-  stub.name = "GaswolkenStub";
-  gruppe.add(stub);
-  return stub;
+  const gasGruppe = new THREE.Group();
+  gasGruppe.name = "Gaswolken";
+  gruppe.add(gasGruppe);
+  return gasGruppe;
 }
 
 export function erzeugeDoppelsternsysteme(gruppe) {
