@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Andromeda über dem frostigen Himmelsdom
+2026-12-22
+
+![Andromeda über dem frostigen Himmelsdom](20261222-152855.svg)
+
 ### Gläserner Kern in der Druckecke
 2026-12-22
 
