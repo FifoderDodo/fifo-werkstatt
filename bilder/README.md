@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Vogel im Winterpark
+2026-12-22
+
+![Vogel im Winterpark](20261222-120246.svg)
+
 ### Eichhörnchen im Frostgestirn
 2026-12-22
 
