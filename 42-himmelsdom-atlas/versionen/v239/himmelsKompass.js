@@ -1,0 +1,338 @@
+import { Store, Events } from "./stateMachine.js";
+import { aktiviereSektorHighlight, deaktiviereSektorHighlights } from "./himmel.js";
+
+const RICHTUNGEN = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
+const EKLIPTIK_NEIGUNG = 23.44 * (Math.PI / 180);
+const EKLIPTIK_RADIUS = 98.5;
+const AEQUATOR_RADIUS = 98.8;
+
+const TIERKREIS_DATEN = [
+  { symbol: "♈", name: "Widder", grad: "0°" }, { symbol: "♉", name: "Stier", grad: "30°" },
+  { symbol: "♊", name: "Zwillinge", grad: "60°" }, { symbol: "♋", name: "Krebs", grad: "90°" },
+  { symbol: "♌", name: "Löwe", grad: "120°" }, { symbol: "♍", name: "Jungfrau", grad: "150°" },
+  { symbol: "♎", name: "Waage", grad: "180°" }, { symbol: "♏", name: "Skorpion", grad: "210°" },
+  { symbol: "♐", name: "Schütze", grad: "240°" }, { symbol: "♑", name: "Steinbock", grad: "270°" },
+  { symbol: "♒", name: "Wassermann", grad: "300°" }, { symbol: "♓", name: "Fische", grad: "330°" }
+];
+
+let _anzeigeEl, _ringeGruppe, _meridianGruppe, _lokaleGruppe;
+let _tierkreisKnoten = [], _aequinoktialKnoten = [], _sonnenMarker = null;
+let _sonnenWinkel = THREE.MathUtils.degToRad(258), _letzteAnimZeit = performance.now() * 0.001;
+let _radarCanvas = null, _radarCtx = null, _radarInfoEl = null, _radarPunkte = [];
+let _radarHoverIdx = -1, _radarAktivesSb = null, _radarLetzterWinkel = 0;
+const _blickrichtung = new THREE.Vector3();
+
+function erzeugeMedaillonTextur(symbol, name, gradText) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0, 0, 256, 128);
+  ctx.fillStyle = "rgba(10, 22, 52, 0.88)";
+  ctx.strokeStyle = "rgba(255, 206, 105, 0.85)";
+  ctx.lineWidth = 3.0;
+  ctx.beginPath();
+  ctx.roundRect(12, 16, 232, 96, 48);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffe08a";
+  ctx.font = "bold 42px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(symbol, 56, 64);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "600 25px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(name, 92, 51);
+
+  ctx.fillStyle = "#9be0ff";
+  ctx.font = "600 19px monospace";
+  ctx.fillText(gradText, 92, 83);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function erzeugeSonnenTextur() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  grad.addColorStop(0.0, "rgba(255, 252, 220, 1.0)");
+  grad.addColorStop(0.22, "rgba(255, 210, 105, 0.92)");
+  grad.addColorStop(0.55, "rgba(255, 155, 45, 0.35)");
+  grad.addColorStop(1.0, "rgba(255, 120, 20, 0.0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function erzeugeRingSkala(radius, hauptSchritt, gesamtSchritte, farbe, opazitaet, hoeheKlein, hoeheGross) {
+  const punkte = [];
+  for (let i = 0; i < gesamtSchritte; i++) {
+    const th = (i / gesamtSchritte) * Math.PI * 2;
+    const istHaupt = i % hauptSchritt === 0;
+    const h = istHaupt ? hoeheGross : hoeheKlein;
+    const x = Math.cos(th) * radius;
+    const z = Math.sin(th) * radius;
+    punkte.push(x, -h, z, x, h, z);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(punkte, 3));
+  const mat = new THREE.LineBasicMaterial({
+    color: farbe,
+    transparent: true,
+    opacity: opazitaet,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  return new THREE.LineSegments(geo, mat);
+}
+
+export function initialisiereHimmelsKompass() {
+  if (document.getElementById("himmels-kompass-hud")) return;
+  const container = document.createElement("div");
+  container.id = "himmels-kompass-hud";
+  container.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:950;display:flex;flex-direction:column;align-items:center;gap:0.24rem;pointer-events:none;";
+  document.body.appendChild(container);
+  _anzeigeEl = document.createElement("div");
+  _anzeigeEl.style.cssText = "background:rgba(8,15,36,0.58);color:#cfe4ff;padding:0.12rem 0.5rem;font-size:0.64rem;border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;";
+  container.appendChild(_anzeigeEl);
+}
+
+export function erzeugeHimmelsRinge(szene) {
+  _ringeGruppe = new THREE.Group();
+  _ringeGruppe.name = "HimmelsRingeGruppe";
+  _meridianGruppe = new THREE.Group();
+  _lokaleGruppe = new THREE.Group();
+  _tierkreisKnoten = [];
+  _aequinoktialKnoten = [];
+
+  // 1. Himmelsäquator (kühles Cyan, y = 0)
+  const aequatorGeo = new THREE.TorusGeometry(AEQUATOR_RADIUS, 0.12, 8, 180);
+  const aequatorMat = new THREE.MeshBasicMaterial({ color: 0x5cc4ff, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false });
+  const aequatorRing = new THREE.Mesh(aequatorGeo, aequatorMat);
+  aequatorRing.rotation.x = Math.PI / 2;
+  _ringeGruppe.add(aequatorRing, erzeugeRingSkala(AEQUATOR_RADIUS, 3, 72, 0x7fd4ff, 0.38, 0.65, 1.45));
+
+  // Äquinoktial-Knoten (Schnittpunkte von Ekliptik und Himmelsäquator bei 0° und 180°)
+  const aeqRingGeo = new THREE.RingGeometry(0.85, 1.3, 24);
+  const aeqKernGeo = new THREE.SphereGeometry(0.38, 12, 12);
+  [0, Math.PI].forEach((winkel, idx) => {
+    const knoten = new THREE.Group();
+    knoten.position.set(Math.cos(winkel) * AEQUATOR_RADIUS, 0, Math.sin(winkel) * AEQUATOR_RADIUS);
+    knoten.lookAt(0, 0, 0);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x8be2ff, transparent: true, opacity: 0.72, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+    const kernMat = new THREE.MeshBasicMaterial({ color: 0xfff0c2, transparent: true, opacity: 0.9 });
+    knoten.add(new THREE.Mesh(aeqRingGeo, ringMat), new THREE.Mesh(aeqKernGeo, kernMat));
+    knoten.userData = { ringMat, phase: idx * Math.PI };
+    _aequinoktialKnoten.push(knoten);
+    _ringeGruppe.add(knoten);
+  });
+
+  // 2. Lebendige Ekliptik (23.44° geneigt, warmes Gold-Bernstein)
+  const ekliptikGruppe = new THREE.Group();
+  ekliptikGruppe.rotation.z = EKLIPTIK_NEIGUNG;
+
+  const eklKernRing = new THREE.Mesh(new THREE.TorusGeometry(EKLIPTIK_RADIUS, 0.16, 8, 180),
+    new THREE.MeshBasicMaterial({ color: 0xffc055, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false }));
+  eklKernRing.rotation.x = Math.PI / 2;
+  const eklAuraRing = new THREE.Mesh(new THREE.TorusGeometry(EKLIPTIK_RADIUS, 0.48, 8, 180),
+    new THREE.MeshBasicMaterial({ color: 0xff9b38, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  eklAuraRing.rotation.x = Math.PI / 2;
+  ekliptikGruppe.add(eklKernRing, eklAuraRing, erzeugeRingSkala(EKLIPTIK_RADIUS, 6, 72, 0xffcc70, 0.42, 0.75, 1.85));
+
+  // 3. 12 Tierkreis-Knoten (alle 30°) & Medaillons (jeweils im 30°-Sektor)
+  const knotenRingGeo = new THREE.RingGeometry(0.65, 1.0, 24);
+  const knotenPunktGeo = new THREE.SphereGeometry(0.32, 12, 12);
+
+  TIERKREIS_DATEN.forEach((zodiak, i) => {
+    const knotenWinkel = THREE.MathUtils.degToRad(i * 30);
+    const knoten = new THREE.Group();
+    knoten.position.set(Math.cos(knotenWinkel) * EKLIPTIK_RADIUS, 0, Math.sin(knotenWinkel) * EKLIPTIK_RADIUS);
+    knoten.lookAt(0, 0, 0);
+
+    const kRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffcf70,
+      transparent: true,
+      opacity: 0.68,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const kPunktMat = new THREE.MeshBasicMaterial({ color: 0xfff2cc, transparent: true, opacity: 0.88 });
+    knoten.add(new THREE.Mesh(knotenRingGeo, kRingMat), new THREE.Mesh(knotenPunktGeo, kPunktMat));
+    knoten.userData = { mat: kRingMat, phase: i * 0.52 };
+    _tierkreisKnoten.push(knoten);
+    ekliptikGruppe.add(knoten);
+
+    // Tierkreis-Medaillon mit Symbol, Namen und Gradzahl
+    const medWinkel = THREE.MathUtils.degToRad(i * 30 + 15);
+    const tex = erzeugeMedaillonTextur(zodiak.symbol, zodiak.name, zodiak.grad);
+    const spriteMat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    });
+    const sprite = new THREE.Sprite(spriteMat);
+    sprite.position.set(Math.cos(medWinkel) * (EKLIPTIK_RADIUS - 0.8), 2.5, Math.sin(medWinkel) * (EKLIPTIK_RADIUS - 0.8));
+    sprite.scale.set(7.8, 3.9, 1);
+    ekliptikGruppe.add(sprite);
+  });
+
+  // 4. Wandernde Sonnen-Markierung auf der Ekliptik
+  _sonnenMarker = new THREE.Group();
+  const sonnenSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: erzeugeSonnenTextur(),
+    transparent: true,
+    opacity: 0.92,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  sonnenSprite.scale.set(5.4, 5.4, 1);
+  const sonnenKern = new THREE.Mesh(
+    new THREE.SphereGeometry(0.36, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xfff7d6 })
+  );
+  _sonnenMarker.add(sonnenSprite, sonnenKern);
+  _sonnenMarker.position.set(Math.cos(_sonnenWinkel) * EKLIPTIK_RADIUS, 0, Math.sin(_sonnenWinkel) * EKLIPTIK_RADIUS);
+  ekliptikGruppe.add(_sonnenMarker);
+
+  _ringeGruppe.add(ekliptikGruppe);
+  szene.add(_ringeGruppe, _meridianGruppe, _lokaleGruppe);
+  return _ringeGruppe;
+}
+
+export function aktualisiereHimmelsKompass(kamera) {
+  const jetzt = performance.now() * 0.001;
+  const dt = Math.min(0.1, Math.max(0.001, jetzt - _letzteAnimZeit));
+  _letzteAnimZeit = jetzt;
+
+  for (let i = 0; i < _tierkreisKnoten.length; i++) {
+    const k = _tierkreisKnoten[i];
+    const puls = 0.5 + 0.5 * Math.sin(jetzt * 2.1 + k.userData.phase);
+    k.scale.setScalar(0.92 + puls * 0.24);
+    k.userData.mat.opacity = 0.45 + puls * 0.4;
+  }
+
+  for (let i = 0; i < _aequinoktialKnoten.length; i++) {
+    const ak = _aequinoktialKnoten[i];
+    const puls = 0.5 + 0.5 * Math.sin(jetzt * 1.6 + ak.userData.phase);
+    ak.scale.setScalar(0.95 + puls * 0.2);
+    ak.userData.ringMat.opacity = 0.55 + puls * 0.35;
+  }
+
+  if (_sonnenMarker) {
+    const zeitSpeed = Store.get("zeit.speed") ?? 1;
+    _sonnenWinkel = (_sonnenWinkel + dt * 0.018 * Math.max(0.2, zeitSpeed)) % (Math.PI * 2);
+    _sonnenMarker.position.set(Math.cos(_sonnenWinkel) * EKLIPTIK_RADIUS, 0, Math.sin(_sonnenWinkel) * EKLIPTIK_RADIUS);
+    const sPuls = 1.0 + 0.1 * Math.sin(jetzt * 3.0);
+    _sonnenMarker.scale.setScalar(sPuls);
+  }
+
+  if (!kamera || !_anzeigeEl) return;
+  kamera.getWorldDirection(_blickrichtung);
+  const grad = THREE.MathUtils.radToDeg(Math.atan2(_blickrichtung.x, -_blickrichtung.z));
+  const azimut = ((grad % 360) + 360) % 360;
+  const hoehe = Math.round(THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(_blickrichtung.y, -1, 1))));
+  _anzeigeEl.textContent = `${RICHTUNGEN[Math.round(azimut / 45) % 8]} · ${Math.round(azimut)}° (${hoehe >= 0 ? "+" : ""}${hoehe}°)`;
+}
+
+function _projiziereRadarPunkt(x, y, z, w, rMax) {
+  const cosW = Math.cos(w), sinW = Math.sin(w);
+  const rx = x * cosW + z * sinW, rz = -x * sinW + z * cosW;
+  const r = (Math.acos(THREE.MathUtils.clamp(y, -1, 1)) / Math.PI) * rMax;
+  const a = Math.atan2(rz, rx);
+  return { px: 55 + Math.cos(a) * r, py: 55 + Math.sin(a) * r };
+}
+
+export function initialisiereSektorRadar(sternbilder = [], sternPositionen = []) {
+  document.getElementById("sektor-radar-hud")?.remove();
+  const box = document.createElement("div");
+  box.id = "sektor-radar-hud";
+  box.style.cssText = "position:fixed;top:14px;left:20px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:rgba(4,10,26,0.56);border:1px solid rgba(135,195,255,0.2);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,0.45);pointer-events:auto;user-select:none;";
+  _radarCanvas = document.createElement("canvas");
+  _radarCanvas.width = _radarCanvas.height = 110;
+  _radarCanvas.style.cssText = "position:static;inset:auto;width:110px;height:110px;cursor:pointer;display:block;";
+  _radarInfoEl = document.createElement("div");
+  _radarInfoEl.style.cssText = "font-size:0.56rem;color:#b8d8ff;max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.03em;";
+  _radarInfoEl.textContent = "Sektor-Radar";
+  box.append(_radarCanvas, _radarInfoEl);
+  document.body.appendChild(box);
+  _radarCtx = _radarCanvas.getContext("2d");
+
+  _radarPunkte = sternbilder.map(sb => {
+    const dir = new THREE.Vector3();
+    let cnt = 0;
+    (sb.indices || []).forEach(([a, b]) => {
+      if (sternPositionen[a]) { dir.add(sternPositionen[a]); cnt++; }
+      if (sternPositionen[b]) { dir.add(sternPositionen[b]); cnt++; }
+    });
+    if (!cnt) return null;
+    dir.normalize();
+    return { sb, dir, farbe: "#" + new THREE.Color(sb.farbe || 0x88ccff).getHexString() };
+  }).filter(Boolean);
+
+  Store.subscribe("fokus:wechsel", p => { _radarAktivesSb = p?.sternbild || null; });
+  const findePunkt = (ev) => {
+    const rect = _radarCanvas.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    let best = -1, bestD = 121;
+    _radarPunkte.forEach((p, i) => {
+      const { px, py } = _projiziereRadarPunkt(p.dir.x, p.dir.y, p.dir.z, _radarLetzterWinkel, 47);
+      const d = (px - mx) ** 2 + (py - my) ** 2;
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  };
+  _radarCanvas.addEventListener("mousemove", ev => {
+    _radarHoverIdx = findePunkt(ev);
+    const p = _radarPunkte[_radarHoverIdx];
+    _radarInfoEl.textContent = p ? `${p.sb.name} (${p.sb.sektorName || "All"})` : (_radarAktivesSb?.name || "Sektor-Radar");
+  });
+  _radarCanvas.addEventListener("mouseleave", () => { _radarHoverIdx = -1; _radarInfoEl.textContent = _radarAktivesSb?.name || "Sektor-Radar"; });
+  _radarCanvas.addEventListener("click", ev => {
+    const idx = findePunkt(ev);
+    if (idx >= 0) { const sb = _radarPunkte[idx].sb; Store.emit("fokus:wechsel", { sternbild: sb }); if (sb.sektorName) aktiviereSektorHighlight(sb.sektorName); }
+    else deaktiviereSektorHighlights();
+  });
+}
+
+export function aktualisiereSektorRadar(kamera, w = 0) {
+  if (!_radarCtx) return;
+  _radarLetzterWinkel = w;
+  const ctx = _radarCtx, cx = 55, cy = 55, rMax = 47;
+  ctx.clearRect(0, 0, 110, 110);
+  ctx.fillStyle = "rgba(5, 12, 30, 0.78)";
+  ctx.beginPath(); ctx.arc(cx, cy, rMax + 2, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(130, 190, 255, 0.22)"; ctx.lineWidth = 1;
+  [1, 0.5].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, rMax * f, 0, Math.PI * 2); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(cx - rMax, cy); ctx.lineTo(cx + rMax, cy); ctx.moveTo(cx, cy - rMax); ctx.lineTo(cx, cy + rMax); ctx.stroke();
+  ctx.fillStyle = "rgba(180, 215, 255, 0.65)"; ctx.font = "600 8px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  [["N", cx, 5], ["S", cx, 105], ["O", 105, cy], ["W", 5, cy]].forEach(([t, x, y]) => ctx.fillText(t, x, y));
+
+  if (kamera) {
+    kamera.getWorldDirection(_blickrichtung);
+    const camAz = Math.atan2(_blickrichtung.z, _blickrichtung.x);
+    ctx.fillStyle = "rgba(110, 200, 255, 0.16)";
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rMax, camAz - 0.36, camAz + 0.36); ctx.closePath(); ctx.fill();
+    const cp = _projiziereRadarPunkt(_blickrichtung.x, _blickrichtung.y, _blickrichtung.z, 0, rMax);
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cp.px, cp.py, 2.3, 0, Math.PI * 2); ctx.fill();
+  }
+  _radarPunkte.forEach((p, i) => {
+    const { px, py } = _projiziereRadarPunkt(p.dir.x, p.dir.y, p.dir.z, w, rMax);
+    const aktiv = _radarAktivesSb === p.sb || _radarHoverIdx === i;
+    ctx.fillStyle = aktiv ? "#fff5b8" : p.farbe;
+    ctx.beginPath(); ctx.arc(px, py, aktiv ? 3.0 : 1.7, 0, Math.PI * 2); ctx.fill();
+  });
+}
+export function initialisiereSternenLabels(p) {}
+export function aktualisiereSternenLabels(k) {}
