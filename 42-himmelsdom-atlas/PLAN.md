@@ -48,6 +48,7 @@
 
 ## Meilensteine Version 243 (Aktuell)
 - [x] Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
+- [x] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 - [x] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - [x] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
