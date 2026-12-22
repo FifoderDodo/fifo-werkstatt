@@ -6884,3 +6884,12 @@ Meilenstein vor M234 in PLAN.md eingefügt und umgesetzt; HUD-Glasoptik geschär
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 738 (22.12.2026 11:46)
+Vorher verstanden: In diesem Schritt setze ich Meilenstein M234 um, indem die RenderPipeline als zentraler Shader- und Uniform-Manager konsolidiert wird, globale Shader-Uniforms für Zeit und Auflösung gebündelt aktualisiert werden und im HUD ein klares, aufgeräumtes Shader- & Pipeline-Overlay zur Laufzeitüberwachung sichtbar integriert wird. Dabei muss geachtet werden, dass bestehende ShaderMaterialien in himmel.js 
+
+Zentralisierte RenderPipeline für konsolidierte Shader- und Uniform-Verwaltung ausgebaut, HUD-Overlay mit Live-Status und Uniform-Inspektor geschärft und in PLAN.md Meilenstein M234 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
