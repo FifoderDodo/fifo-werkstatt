@@ -7060,3 +7060,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenstaub(gruppe, anzahl = 1800) {\n  const pipeline = ').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenstaub(gruppe, anzahl = 1800) {\n  const pipeline = ').)
 ```
+
+## Teil 757 (22.12.2026 19:22)
+Vorher verstanden: Die Funktion `erzeugeGaswolken` wird irgendwo aufgerufen (wahrscheinlich in einem künftigen Schritt für M237), ist aber noch nicht definiert – ich lege einen harmlosen Stub in `himmel.js` an, damit die App nicht crasht.
+
+Stub `erzeugeGaswolken(gruppe)` hinzugefügt, der eine leere Group zurückgibt und nichts rendert; Parameter-Signatur orientiert sich an `erzeugeDeepSpaceNebel`.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
