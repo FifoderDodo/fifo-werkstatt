@@ -16,8 +16,9 @@
 - [x] Touch- & Pointer-Interaktion für Mobilgeräte präzisieren (Tippen zeigt Tooltip mit Trefferradius, Ziehen blendet ihn sauber aus)
 - [x] Sternen-Darstellung mit feinerem Kern, zarten Beugungsspikes und dezentem UI-Header für authentische Teleskop-Ästhetik veredeln
 - [x] Sterne zu feinen, punktförmigen Lichtern mit exponentiellem Glanz verfeinern und Dropdown sowie Info-Karte besser lesbar skalieren
+- [x] Fehlende Konstellation „Die eisige Winternacht“ in sterne.js ergänzen und Sternen-Leuchten mit Spektral-Halo feiner ausarbeiten
 
-**Status: Fertig!** Alle 14 Schritte umgesetzt, Szene läuft flüssig.
+**Status: Fertig!** Alle 15 Schritte umgesetzt, Szene läuft flüssig.
 
 ## Quick Start
 ```html
