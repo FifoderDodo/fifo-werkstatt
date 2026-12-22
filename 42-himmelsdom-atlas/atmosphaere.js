@@ -52,9 +52,9 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader: Reduktion der visuellen Last im Zentrum
   CLUSTER: {
-    LEUCHT_STAERKE: 0.26,
-    HALO_WEICHHEIT: 0.42,
-    KERN_KONTRAST: 1.35,
+    LEUCHT_STAERKE: 0.22,
+    HALO_WEICHHEIT: 0.65,
+    KERN_KONTRAST: 2.10,
     BASIS_BLOOM_SCHWELLE: 0.95,
     BASIS_LEUCHT_STAERKE: 0.28,
     ZEIT_FAKTOR: 0.35,
@@ -349,10 +349,10 @@ const CLUSTER_FRAGMENT_SHADER = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
-    float gauss = exp(-dist * dist * (8.5 * uHaloWeichheit)) * (1.0 - dist) * 0.55;
-    float kern = exp(-dist * dist * (14.0 + uKernKontrast * 4.0));
-    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.5) * (gauss * 0.55 + kern * 0.65) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, clamp((gauss * 0.5 + kern * 0.5) * vStaerke, 0.0, 1.0));
+    float gauss = exp(-dist * dist * (12.0 * uHaloWeichheit)) * (1.0 - dist) * 0.45;
+    float kern = exp(-dist * dist * (18.0 + uKernKontrast * 2.5));
+    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.6) * (gauss * 0.4 + kern * 0.8) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, clamp((gauss * 0.35 + kern * 0.65) * vStaerke, 0.0, 1.0));
   }
 `;
 
