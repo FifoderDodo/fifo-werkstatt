@@ -6817,3 +6817,12 @@ Erweitere himmel.js um Shader-basierte Kometenschweife (Ionen/Staub-Layer) und D
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 731 (22.12.2026 09:08)
+Vorher verstanden: In diesem Schritt werden lebendige Kometenschweife mit schimmernden Partikelspuren sowie sichtbare, animierte Orbit-Bahnspuren für veränderliche Doppelsternsysteme in himmel.js integriert. Dabei kann es zu Transparenzüberlagerungen kommen, weshalb die Shader-Blending-Attribute sorgfältig abgestimmt werden müssen.
+
+Bahnspuren-Geometrien (Line) für die Doppelstern-Orbits hinzugefügt und in den Update-Schleifen dynamisch aufleuchtend animiert sowie Kometen-Schweifpartikel visuell geschärft. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
