@@ -6631,3 +6631,17 @@ In `katalogDaten.js` wurde die invertierte `seite`-Dimming-Logik bei `SternbildL
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 712 (22.12.2026 01:14, von Fifos KI)
+Vorher verstanden: Ich werte die Ekliptik und den Himmelsäquator in `himmelsKompass.js` für Meilenstein M229 mit einer animierten Shader-Linie, einem zarten goldenen Leuchtband, 12 pulsierenden Tierkreis-Knoten sowie distanzabhängig gefadeten Tierkreis-Labels (♈ Widder bis ♓ Fische) auf; dabei kann schiefgehen, dass die Markierungen zu schwach wirken oder den Überblick überladen.
+
+In `himmelsKompass.js` wurden der Himmelsäquator (`HimmelsaequatorLinie`) und die um 23,44° geneigte Ekliptik (`EkliptikLinie`) mit distanzabhängigem Tiefen-Fading und sanfter Lichtwelle über `RenderPipeline` animiert sowie 12 Tierkreis-Knoten (`TierkreisMarker`) und lesbare Tierkreis-Labels mit Distanz-Fading ergänzt; `PLAN.md` wurde entsprechend abgehakt. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js.)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js (ALT-Text nicht genau einmal gefunden: 'export function initialisiereSektorRadar(sternbilder, sternPositionen) {\n  if (d').)
+Deine Reparatur ließ sich nicht anwenden.
+```
