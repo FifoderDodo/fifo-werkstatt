@@ -4,8 +4,8 @@ import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereDeepSpaceNebel, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./himmel.js";
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, konfiguriereBloomUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, aktiviereSpektralFarben, justiereClusterHalo, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont } from "./atmosphaere.js"; 
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
-import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js"; 
-import { initialisiereKatalog, initialisiereAtlasExport, UIOverlay } from "./katalogUI.js"; 
+import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
+import { initialisiereKatalog, initialisiereAtlasExport, UIOverlay } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; 
 
@@ -322,7 +322,6 @@ export const App = {
       steuerZiel: Renderer.steuerZiel, sternPositionen, linienGruppe: sternbildLinien,
       linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER
     });
-    initialisiereKatalog(STERNBILDER, katalogEl, waehleSternbildGlobal);
     initialisiereAtlasExport(STERNBILDER);
 
     this.uiOverlay = new UIOverlay(Renderer.pipeline);
