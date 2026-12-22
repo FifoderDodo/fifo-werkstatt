@@ -121,6 +121,9 @@ const DYNAMISCHE_STERNBILDER = WEITERE_STERNBILDER.map(([name, latein, geschicht
 
 export const STERNBILDER = [...BASIS_STERNBILDER, ...DYNAMISCHE_STERNBILDER];
 
+/** 
+ * Hilfsfunktion für weiche Animationen 
+ */
 export function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
 export function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
