@@ -1003,3 +1003,7 @@
 ## Version 249 – 23.12.2026
 - Meilenstein: M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 - Die fehlende [himmel.js](file:///workspace/projekt/himmel.js) wurde mit Sternenfeld, Sternenstaub, Pulsaren, Kometen, Doppelsternen sowie M237 (zweischichtiger 3D-FBM-Gaswolken-Shader mit Rayleigh-/Mie-Streuung) neu erstellt und M237 in [PLAN.md](file:///workspace/projekt/PLAN.md) abgehakt; `pruefen.py 3d` (SELBSTTEST OK) und `browser.py 3d` (ohne Konsolenfehler, klare Gaswolken und scharfe Sterne Den Fehler gleich repariert.
+
+## Version 250 – 23.12.2026
+- Meilenstein: M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
+- In `PLAN.md` wurden vier neue Meilensteine (M238–M241) für Version 250 eingetragen und M238 umgesetzt: Das Katalog-HUD in `index.html` zeigt nun Datum und Uhrzeit einzeilig sowie sechs Sternbilder sauber scrollbar an, und in `app.js` wurde `initialisiereHoverTooltip` für Sternbilder beim Überfahren aktiviert.
