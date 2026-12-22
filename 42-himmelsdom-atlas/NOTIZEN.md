@@ -6691,3 +6691,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 717 (22.12.2026 02:34, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M229 um, indem die Ekliptik und der Himmelsäquator in himmelsKompass.js mit 12 lebendigen Tierkreis-Medaillons, pulsierenden 30°-Knotenpunkten, Äquinoktial-Markern und einer wandernden Sonnen-Markierung ergänzt werden. Dabei kann schiefgehen, dass die neuen Sprites aus der Standard-Kameraentfernung zu klein, zu grell oder an den Rändern abgeschnitten sind oder das 
+
+Die Ekliptik in himmelsKompass.js trägt jetzt 12 Tierkreis-Medaillons mit Symbol, Namen und Gradzahl, pulsierende 30°-Knoten, eine wandernde Sonnen-Markierung sowie klarere Teilstriche und Äquinoktial-Knoten am Himmelsäquator; M229 wurde nach Browser-Prüfung in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
