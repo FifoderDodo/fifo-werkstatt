@@ -556,10 +556,10 @@ export function erzeugeKometen(gruppe) {
     const bahn = new THREE.CatmullRomCurve3(punkte);
     bahn.closed = true;
 
-    // Bahn-Visualisierung (dezent)
+    // Bahn-Visualisierung (sichtbare leuchtende Kometenspur)
     const bahnGeo = new THREE.BufferGeometry().setFromPoints(bahn.getPoints(128));
     const bahnMat = new THREE.LineBasicMaterial({
-      color: cfg.farbe, transparent: true, opacity: 0.06, depthWrite: false
+      color: cfg.farbe, transparent: true, opacity: 0.22, depthWrite: false
     });
     const bahnLinie = new THREE.Line(bahnGeo, bahnMat);
     _kometenGruppe.add(bahnLinie);
@@ -698,7 +698,7 @@ export function aktualisiereKometen(dt) {
     schweifMat.uniforms.uZeit.value += dt;
 
     if (k.bahnLinie.material) {
-      k.bahnLinie.material.opacity = 0.015 + 0.01 * Math.sin(schweifMat.uniforms.uZeit.value * 2.0);
+      k.bahnLinie.material.opacity = 0.18 + 0.08 * Math.sin(schweifMat.uniforms.uZeit.value * 2.5 + k.u * 6.28);
     }
 
     letztePos.copy(pos);
@@ -745,6 +745,20 @@ export function erzeugeDoppelsternsysteme(gruppe) {
     const stern2 = new THREE.Mesh(kernGeo, mat2);
     stern1.scale.setScalar(cfg.m1);
     stern2.scale.setScalar(cfg.m2);
+
+    // Visible Orbit-Bahnspur (M233)
+    const orbitPts = [];
+    const orbitSteps = 64;
+    for (let s = 0; s <= orbitSteps; s++) {
+      const th = (s / orbitSteps) * Math.PI * 2;
+      orbitPts.push(new THREE.Vector3(Math.cos(th) * cfg.radius, 0, Math.sin(th) * cfg.radius * 0.78));
+    }
+    const orbitGeo = new THREE.BufferGeometry().setFromPoints(orbitPts);
+    const orbitMat = new THREE.LineBasicMaterial({ color: cfg.f2, transparent: true, opacity: 0.28, depthWrite: false });
+    const orbitSpur = new THREE.Line(orbitGeo, orbitMat);
+    orbitSpur.name = "OrbitSpur";
+    sysKnoten.add(orbitSpur);
+
     sysKnoten.add(stern1, stern2);
     _doppelsternGruppe.add(sysKnoten);
 
@@ -762,7 +776,7 @@ export function erzeugeDoppelsternsysteme(gruppe) {
     haloGroessen[i2] = 1.05;
 
     _doppelsterne.push({
-      cfg, sysKnoten, stern1, stern2, mat1, mat2,
+      cfg, sysKnoten, stern1, stern2, mat1, mat2, orbitSpur, orbitMat,
       winkel: idx * 1.25, idx1: i1, idx2: i2
     });
   });
@@ -848,6 +862,9 @@ export function aktualisiereDoppelsternsysteme(dt, jetzt) {
     ds.stern2.scale.setScalar(ds.cfg.m2 * (0.85 + 0.3 * p2));
     ds.mat1.opacity = 0.75 + 0.25 * p1;
     ds.mat2.opacity = 0.7 + 0.3 * p2;
+    if (ds.orbitMat) {
+      ds.orbitMat.opacity = 0.22 + 0.12 * Math.sin(t * 1.8 + ds.winkel);
+    }
 
     if (posAttr) {
       ds.sysKnoten.updateMatrixWorld();
