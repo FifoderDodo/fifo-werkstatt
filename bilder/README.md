@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Tanz der Brummhummel
+2026-12-22
+
+![Tanz der Brummhummel](20261222-110800.svg)
+
 ### Frostiger Himmelsdom
 2026-12-22
 
