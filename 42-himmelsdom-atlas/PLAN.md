@@ -55,5 +55,11 @@
 - [x] Politur: Schärfung der Sternpunkt-Shader zur Brillanz-Steigerung und HUD-Transparenz-Anpassung.
 - [x] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 
+## Meilensteine Version 250 (Nächste Hauptversion)
+- [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
+- [ ] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
+- [ ] M240: Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) für klarere Schnittstellen.
+- [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
+
 ## Nächstes Mal
-Die fehlende `himmel.js` wurde sauber neu aufgebaut und M237 mit einem zweischichtigen 3D-FBM-Gaswolken-Shader samt Rayleigh-/Mie-Streuung sichtbar umgesetzt, während die Sterne gestochen scharf bleiben. Beim nächsten Meilenstein lohnt es sich, `app.js` weiter zu entkoppeln und direkt nach jeder Änderung im Browser zu prüfen.
+M238 hat das Katalog-HUD links unten entzerrt (Datum ohne Umbruch, mehr Platz für die Sternbild-Liste) und den Sternbild-Hover-Tooltip aktiviert. Als Nächstes folgen mit M239 sichtbare 3D-Deep-Sky-Objekte am Nachthimmel.
