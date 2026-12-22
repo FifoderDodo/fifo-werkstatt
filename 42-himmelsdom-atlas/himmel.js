@@ -59,7 +59,7 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * uGlobalSize * (130.0 / max(15.0, -mv.z)), 0.8, 3.8);
+        gl_PointSize = clamp(aGroesse * uGlobalSize * (165.0 / max(12.0, -mv.z)), 0.7, 2.8);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -69,10 +69,10 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 25.0);
-        float halo = exp(-d * d * 10.0) * (1.0 - d) * 0.06;
-        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.85, 0.0, 0.92));
-        float alpha = (kern * 0.9 + halo) * uOpazitaet;
+        float kern = exp(-d * d * 52.0);
+        float halo = exp(-d * d * 12.0) * (1.0 - d) * 0.045;
+        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.82, 0.0, 0.94));
+        float alpha = (kern * 0.92 + halo) * uOpazitaet;
         gl_FragColor = vec4(col, alpha * 0.88);
       }
     `,
@@ -196,7 +196,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
 
     const filMat = new THREE.ShaderMaterial({
-      uniforms: { uFilamentOpazitaet: { value: 0.012 } },
+      uniforms: { uFilamentOpazitaet: { value: 0.009 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
