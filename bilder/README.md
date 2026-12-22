@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Gläserner Kern in der Druckecke
+2026-12-22
+
+![Gläserner Kern in der Druckecke](20261222-151905.svg)
+
 ### Frostiges Sternbild über der Stadt
 2026-12-22
 
