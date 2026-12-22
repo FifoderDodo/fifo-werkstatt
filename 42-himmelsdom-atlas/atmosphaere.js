@@ -301,14 +301,15 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // M232: Noch schärferer Kern (höherer Exponent), reduziertes Halo, sauberere Kanten
-    float praezision = clamp(uAntiFuzzy, 1.0, 2.5);
-    float randWeich = 1.0 - smoothstep(0.80, 1.0, d); // Härtere Kante für definierte Punkte
+    // M232 Politur: "Anti-Fuzzy" durch linearen Exponenten (Cusp) statt Gauss, sorgt für nadelscharfe Spitzen
+    float praezision = clamp(uAntiFuzzy, 1.0, 4.0);
+    float randWeich = 1.0 - smoothstep(0.92, 1.0, d); 
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.90 + praezision * 0.20));
-    float innen = exp(-d * d * 16.0) * 0.22; // Kompaktes inneres Leuchten
-    float halo = exp(-d * d * 64.0) * (1.0 - d) * 0.005; // Minimaler Halo für klare Konturen
+    // Schärferer Kern-Gradient
+    float kern = exp(-d * uKernExponent * 0.08 * praezision * taaDaempfung);
+    float innen = exp(-d * 22.0) * 0.18;
+    float halo = exp(-d * 48.0) * (1.0 - d) * 0.002; 
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.98 + innen * 0.15, 0.0, 0.98));
