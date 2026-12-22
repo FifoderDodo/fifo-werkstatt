@@ -7147,3 +7147,13 @@ Gaswolken-Shader (Vertex/Fragment) mit Rayleigh/Mie-Streuung und Tiefen-Fading i
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Benutzeroberfläche einer 3D-Anwendung ('Atlas') in der unteren linken Ecke zeigt, aber den eigentlichen Inhal). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene ist nicht sichtbar, da der Bildschirm nahezu komplett schwarz ist. Es gibt keine Sterne, Teilchen oder astronomische Objekte zu beurteilen. Die Szene wirkt funktionslos und bietet keinen visuellen Mehrwert. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  const szene = new THREE.Scene();\n  const ').)
 ```
+
+## Teil 766 (22.12.2026 23:08)
+Vorher verstanden: Die Szene ist fast schwarz (Note 2/10) – Hintergrund zu dunkel (0x030714), Sterne/Gaswolken nicht sichtbar. Erst Sichtbarkeit reparieren (Hintergrund aufhellen, Stern-Helligkeit prüfen), dann M237 (prozedurale Gaswolken mit Tiefeneffekt/Streuung) als sichtbaren Kern hinzufügen.
+
+Hintergrundfarbe in app.js und buehne() von 0x030714 auf 0x050f1e aufgehellt; Gaswolken-Shader (Raymarching mit 3D-Noise, Mie/Rayleigh-Streuung) in atmosphaere.js ergänzt und in app.js als sphärische Hull um Sternfeld instanziiert; Uniforms für Dichte, Streuung, Tiefe, Animation verdrahtet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne erkennbare Sterne oder 3D-Inhalte, lediglich die Benutzeroberfläche des Atlas-Menüs ist unten links zu sehen.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene (die Sterne) ist komplett unsichtbar. Die Darstellung ist dunkel und leer, es finden sich keine Sterne oder Teilchen. Die UI-Elemente sind zwar vorhanden, verdecken aber nichts, da der Rest der Szene nicht gerendert wurde. Aufgrund des völlig fehlenden visuellen Inhalts ist Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n  init() {\n    this.buehne = buehne(0x050f1e);\n    this.szene = this.bue').)
+```
