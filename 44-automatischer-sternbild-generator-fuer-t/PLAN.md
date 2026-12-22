@@ -17,8 +17,9 @@
 - [x] Sternen-Darstellung mit feinerem Kern, zarten Beugungsspikes und dezentem UI-Header für authentische Teleskop-Ästhetik veredeln
 - [x] Sterne zu feinen, punktförmigen Lichtern mit exponentiellem Glanz verfeinern und Dropdown sowie Info-Karte besser lesbar skalieren
 - [x] Fehlende Konstellation „Die eisige Winternacht“ in sterne.js ergänzen und Sternen-Leuchten mit Spektral-Halo feiner ausarbeiten
+- [x] Sternkerne und radiale Leuchttexturen zu feinen Lichtpunkten ohne klumpige Scheiben schärfen sowie M42-Nebelkern ausblenden
 
-**Status: Fertig!** Alle 15 Schritte umgesetzt, Szene läuft flüssig.
+**Status: Fertig!** Alle 16 Schritte umgesetzt, Szene läuft flüssig.
 
 ## Quick Start
 ```html
