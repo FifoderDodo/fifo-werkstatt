@@ -6992,3 +6992,12 @@ Vorher verstanden: In diesem Schritt integriere ich die Plejaden als manuell ges
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 750 (22.12.2026 15:38)
+Vorher verstanden: Ich erstelle gaswolken.js für prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung (M237), füge das Sternbild Andromeda (5 Sterne, 4 Linien) in den Katalog ein, und repariere den nicht aufgerufenen initialisiereHoverTooltip in app.js.
+
+gaswolken.js neu erstellt mit mehrschichtigen Gaswolken-Shadern (Perlin-Noise, Tiefen-Fading, Lichtstreuung), Andromeda als neues Sternbild in katalogDaten.js hinzugefügt (Indizes 12-16 der deterministischen Fibonacci-Sphäre), initialisiereHoverTooltip in app.js eingebunden, PLAN.md um Rückblick erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
