@@ -42,9 +42,9 @@
 ## Meilensteine Version 239 (Nächste Hauptversion)
 - [x] M230: Interaktives 360°-Sektor-Radar mit Blickfeld-Kegel und Azimut-Kompass-HUD oben links/mittig in `himmelsKompass.js`.
 - [x] Politur: Doppelte Ekliptik in `app.js` entfernen, Stern-/Milchstraßen-Klumpen im Zentrum schärfen sowie HUD-Typografie, Kontrast und Katalog-Höhe lesbarer skalieren.
-- [ ] M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
+- [x] M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
 - [ ] M232: Feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns (weniger klumpige Halos, ausgewogener Kontrast).
 - [ ] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
 
 ## Nächstes Mal
-Das interaktive 360°-Sektor-Radar (mit Blickfeld-Kegel, Sternbild-Punkten und Klick-Auswahl) sowie das Azimut-Kompass-HUD sind jetzt oben links bzw. oben mittig aktiv. Als Nächstes folgen die 3D-Hauptstern-Labels (M231) in `himmelsKompass.js`.
+Die 3D-Hauptstern-Labels (Polaris, Sirius, Beteigeuze, Wega, Aldebaran u. a.) sind jetzt mit passender Distanz- und Blickfeld-Kurve sowie klarem Kontrast gut sichtbar; wichtig war, das Fern-Fading an die tatsächliche Kameradistanz (200) anzupassen. Als Nächstes folgt M232 (feinere Sternpunkt-Brillanz & ruhigeres Zentrum des Galaxie-Kerns), wobei ich direkt nach der Änderung im Browser-Foto die reale Helligkeit und Punktgröße prüfe.
