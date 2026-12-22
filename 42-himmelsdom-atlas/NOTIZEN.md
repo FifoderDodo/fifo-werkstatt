@@ -7028,3 +7028,12 @@ Neue Datei gaswolken.js mit Shell-basiertem Volumetric-Shader erstellt, in App.i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 754 (22.12.2026 18:21)
+Vorher verstanden: Ich implementiere M237 (prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung) als neue Datei gaswolken.js mit Shell-basiertem Volumetric-Shader, binde sie in app.js ein, bereinige PLAN.md (Doppelteintrag entfernen) und reduziere visuelle Überfrachtung (Linien, Labels, UI).
+
+Erstelle gaswolken.js mit mehrschichtigen Rausch-Schalen, füge Import und Aufruf in App.initialisiere() ein, entferne doppelten M237-Eintrag in PLAN.md, straffe Sternbild-Linien und Label-Darstellung. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element in der unteren linken Ecke und einem kleinen Indikator oben rechts.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptziel der Szene, den Himmelsdom bzw. die Sterne zu zeigen, ist komplett verfehlt, da kein Inhalt gerendert wird. Der Bildschirm ist fast vollständig leer und schwarz. Da nichts zu sehen ist, kann die Qualität der Sterne nicht beurteilt werden. Das UI ist minimal, aber die Szene ist funktiona Behebe genau das.
+```
