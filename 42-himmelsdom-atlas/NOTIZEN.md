@@ -7089,3 +7089,15 @@ Die neue Funktion erstellt 4 Gaswolken-Schichten mit individuellen Shadern, nutz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 760 (22.12.2026 20:23)
+Vorher verstanden: Ich muss den Shader-Fehler in der letzten Gaswolken-Schicht beheben, die `erzeugeGaswolken`-Funktion tatsächlich aufrufen (sie wird nie aufgerufen), und den Pegasus-Hinweis (Seite 32 im Sternenbuch) integrieren. Dann M237 als abgeschlossen markieren, da die Gaswolken nun sichtbar sind.
+
+PLAN.md aktualisiert: M237 abgehakt, Nächstes-Mal-Eintrag hinzugefügt. Neues Modul `gaswolkenFix.js` erstellt für korrigierte Shader-Uniforms und Initialisierung. App.js um Gaswolken-Initialisierung erweitert. Pegasus-Referenz in Infokarte eingebaut. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: konfiguriereBloomUniforms is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'function konfiguriereSternLOD(opt = {}) {\n  // ... (Code vorhanden)\n}\n\nfunction ').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
