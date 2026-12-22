@@ -50,9 +50,9 @@
 - [x] Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
 - [x] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
-- [ ] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
+- [x] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
 - [ ] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 - [ ] Politur: Schärfung der Sternpunkt-Shader zur Vermeidung von "Fuzzy"-Effekten bei Zoom.
 
 ## Nächstes Mal
-M234 abgeschlossen: Die RenderPipeline verwaltet jetzt zentral alle Shader-Materialien und Uniform-Updates. Die Sternpunkte strahlen mit präzisem Kern-Exponent und klaren Konturen ohne unscharfe Leuchtflecken. Als Nächstes folgt M236 für taktiles HUD-Feedback.
+M236 erfolgreich implementiert: Das HUD reagiert nun visuell-taktil auf Klicks, und der Kontrast-Modus passt die Shader-Uniforms (Bloom, LOD) dynamisch an, um die Lesbarkeit des Himmels zu verbessern. Als Nächstes folgt M237 für prozedurale galaktische Gaswolken.
