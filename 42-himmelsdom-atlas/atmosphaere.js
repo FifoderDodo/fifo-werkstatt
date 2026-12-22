@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 48.0, // Gestochen scharfer, brillanter Sternpunkt-Kern
+    KERN_EXPONENT: 65.0, // Noch gestochenere, brillantere Sternpunkt-Kerne
     BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -38,25 +38,25 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 12.0, // Enges, sauberes spektrales Halo um den Kern
+    HALO_EXPONENT: 18.0, // Deutlich engeres, saubereres Halo
     HALO_BASE: 0.0003,
     HALO_INTENSITAET_FAKTOR: 0.0006,
     HALO_INTENSITAET_GLATT_START: 0.8,
     KERN_MULTIPLIKATOR: 3.5,
-    HALO_MULTIPLIKATOR: 0.16,
+    HALO_MULTIPLIKATOR: 0.08, // Halo-Stärke halbiert für weniger "Verwaschenheit"
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
     // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
     MIKRO_DAempfung: 0.85
   },
-  // Cluster-Shader: Reduktion der visuellen Last im Zentrum
+  // Cluster-Shader: Ruhigeres Galaxie-Zentrum, weniger Klumpen
   CLUSTER: {
     LEUCHT_STAERKE: 0.22,
-    HALO_WEICHHEIT: 0.65,
-    KERN_KONTRAST: 2.10,
+    HALO_WEICHHEIT: 0.45, // Strafferes Halo, weniger "Watte"
+    KERN_KONTRAST: 2.80, // Höherer Kontrast für definiertere Struktur
     BASIS_BLOOM_SCHWELLE: 0.95,
-    BASIS_LEUCHT_STAERKE: 0.28,
+    BASIS_LEUCHT_STAERKE: 0.22, // Etwas gedämpft für ruhigeres Zentrum
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -250,7 +250,7 @@ const FUNKEL_VERTEX_SHADER = `
   }
 `;
 
-  // Fragment-Shader optimiert: weniger Branching, vorgebackene Spektral-Farben als Array, toter uSpektralModulation entfernt
+  // Fragment-Shader: Schärfere Kerne, reduzierte Halos, sauberere Additiv-Mischung
 // M195: Atmosphärische Extinktion (Dimmen) & Rayleigh-Streuung (rötliche Färbung am Horizont)
 const FUNKEL_FRAGMENT_SHADER = `
   uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
@@ -301,17 +301,18 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // M227: Gestochen scharfer Kern + enges inneres Leuchten + zartes spektrales Halo
+    // M232: Noch schärferer Kern (höherer Exponent), reduziertes Halo, sauberere Kanten
     float praezision = clamp(uAntiFuzzy, 1.0, 2.5);
-    float randWeich = 1.0 - smoothstep(0.75, 1.0, d);
+    float randWeich = 1.0 - smoothstep(0.80, 1.0, d); // Härtere Kante für definierte Punkte
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.78 + praezision * 0.18));
-    float innen = exp(-d * d * 8.5) * 0.45;
+    float kern = exp(-d * d * uKernExponent * taaDaempfung * (0.82 + praezision * 0.15));
+    float innen = exp(-d * d * 10.0) * 0.38; // Etwas strafferes inneres Leuchten
     float halo = exp(-d * d * ${SHADER_KONSTANTEN.FUNKEL.HALO_EXPONENT.toFixed(1)}) * (1.0 - d) * ${SHADER_KONSTANTEN.FUNKEL.HALO_MULTIPLIKATOR.toFixed(2)};
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.92 + innen * 0.25, 0.0, 0.95));
+    // Stärkere Aufhellung im Kern für Brillanz, weniger "Grauschleier"
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.96 + innen * 0.20, 0.0, 0.97));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
@@ -349,10 +350,12 @@ const CLUSTER_FRAGMENT_SHADER = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
-    float gauss = exp(-dist * dist * (12.0 * uHaloWeichheit)) * (1.0 - dist) * 0.45;
-    float kern = exp(-dist * dist * (18.0 + uKernKontrast * 2.5));
-    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.6) * (gauss * 0.4 + kern * 0.8) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, clamp((gauss * 0.35 + kern * 0.65) * vStaerke, 0.0, 1.0));
+    // M232: Strafferes Gauß-Halo (höherer Basis-Faktor), stärkerer Kern-Kontrast
+    float gauss = exp(-dist * dist * (16.0 * uHaloWeichheit)) * (1.0 - dist) * 0.38;
+    float kern = exp(-dist * dist * (22.0 + uKernKontrast * 3.0));
+    // Mehr Kern-Gewichtung, weniger Halo-Beimischung für ruhigeres Zentrum
+    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.72) * (gauss * 0.3 + kern * 0.88) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, clamp((gauss * 0.28 + kern * 0.72) * vStaerke, 0.0, 1.0));
   }
 `;
 
