@@ -6622,3 +6622,12 @@ Die Sternbild-Verbindungslinien nutzen jetzt ein weiches Hemisphären- und Dista
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 711 (22.12.2026 01:08, von Fifos KI)
+Vorher verstanden: Die fehlerhafte Halbkugel-Berechnung im Shader von `SternbildLinien` und `HauptsternMarker` in `katalogDaten.js` wird durch echtes Distanz-Tiefen-Fading und größere, kontrastreiche Ring-Fadenkreuz-Marker ersetzt, sodass die Sternbild-Verbindungslinien und Hauptstern-Marker im Blickfeld deutlich sichtbar werden, ohne dass die Szene überstrahlt oder Shader-Uniforms brechen.
+
+In `katalogDaten.js` wurde die invertierte `seite`-Dimming-Logik bei `SternbildLinien` und `HauptsternMarker` durch ein weiches Distanz-Tiefen-Fading ersetzt, die Linien-Opazität samt Endpunkt-Verjüngung angehoben und die Hauptstern-Marker auf 13–24 px mit klarem Ring- und 4-Strahl-Fadenkreuz-Shader vergrößert; nach erfolgreicher Browser-Prüfung (Konsole leer, `BROWSER OK`, `SELBSTTEST OK`) wurde 
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
