@@ -6763,3 +6763,12 @@ In `atmosphaere.js` wurde die Funktion `justiereClusterHalo` angepasst, um die H
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 725 (22.12.2026 08:15)
+Vorher verstanden: M232 zielt auf eine optische Beruhigung des Galaxie-Zentrums ab, indem ich das Halo-Profil der Cluster-Punkte in `atmosphaere.js` durch eine präzisere, weniger "klumpige" Exponential-Funktion mit sanfterem Helligkeitsabfall ersetze. Ein mögliches Risiko ist ein zu starker Helligkeitsverlust, den ich durch eine angepasste Kontrast-Skalierung im Fragment-Shader abfange.
+
+Habe in `atmosphaere.js` die `CLUSTER` Shader-Konstanten für `HALO_WEICHHEIT` und `KERN_KONTRAST` feiner abgestimmt sowie den `CLUSTER_FRAGMENT_SHADER` von einem groben Gauß-Ansatz auf ein gestufteres, brillanteres Profil umgestellt. FRAGE: Wäre eine zusätzliche Uniform für den Distanz-Fading-Faktor der Halos hilfreich, um das "Klumpen" bei Zoom-Bewegungen noch stärker physikalisch zu unterdrücken
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
