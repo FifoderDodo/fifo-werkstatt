@@ -987,3 +987,7 @@
 ## Version 245 – 22.12.2026
 - Meilenstein: Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
 - Meilenstein vor M234 in PLAN.md eingefügt und umgesetzt; HUD-Glasoptik geschärft, störende DOM-Container bereinigt und Vignettierung zur Kontraststeigerung verfeinert. Den Fehler gleich repariert.
+
+## Version 246 – 22.12.2026
+- Meilenstein: M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
+- RenderPipeline-Uniform-Verwaltung in `atmosphaere.js` gestrafft, Funkel-Shader für gestochen scharfe Sternenpunkte (Kern-Exponent 240, reduzierter Halo-Abfall) optimiert und HUD-Layout in `index.html` entzerrt.
