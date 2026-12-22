@@ -963,3 +963,7 @@
 ## Version 239 – 22.12.2026
 - Meilenstein: M230: Interaktives 360°-Sektor-Radar mit Blickfeld-Kegel und Azimut-Kompass-HUD oben links/mittig in `himmelsKompass.js`.
 - In `PLAN.md` wurden vier neue Meilensteine (M230–M233) für Version 239 ergänzt und M230 umgesetzt: `app.js` initialisiert nun das Azimut-Kompass-HUD oben mittig, und `himmelsKompass.js` ersetzt den „RADAR BEREIT“-Platzhalter durch ein interaktives 360°-Sektor-Radar oben links mit projizierten Sternbild-Punkten, Blickfeld-Kegel, Hover-Anzeige und Klick-Fokus.
+
+## Version 240 – 22.12.2026
+- Meilenstein: Politur: Doppelte Ekliptik in `app.js` entfernen, Stern-/Milchstraßen-Klumpen im Zentrum schärfen sowie HUD-Typografie, Kontrast und Katalog-Höhe lesbarer skalieren.
+- In `PLAN.md` wurde direkt vor M231 der Politur-Meilenstein eingetragen und umgesetzt: Die doppelte `erzeugeEkliptik()`-Methode in `app.js` wurde entfernt, Stern- und Milchstraßen-Punkte erscheinen ohne klumpige Halos deutlich schärfer, und der ATLAS-Katalog (nun mit sichtbarer Sternbild-Liste), das Kompass-HUD, das Sektor-Radar sowie die Tierkreis-Medaillons sind klar lesbar skaliert (`SELBSTTEST 
