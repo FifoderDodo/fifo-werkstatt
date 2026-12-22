@@ -47,6 +47,7 @@
 - [x] M233: Lebendige Kometen-Schweife und veränderliche Doppelstern-Orbits mit sichtbaren Bahnspuren am Nachthimmel.
 
 ## Meilensteine Version 243 (Aktuell)
+- [x] Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
 - [ ] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - [ ] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
@@ -54,4 +55,4 @@
 - [ ] Politur: Schärfung der Sternpunkt-Shader zur Vermeidung von "Fuzzy"-Effekten bei Zoom.
 
 ## Nächstes Mal
-Transitions sind verfeinert: Die Dauer der Kamera-Fahrt berechnet sich nun dynamisch aus der Entfernung, und die Linien-Opazitäten blenden weicher über. Als Nächstes beginne ich mit der Zentralisierung der RenderPipeline, um die Shader-Logik zu entwirren.
+Politur abgeschlossen: Die HUD-Panels sind kompakter und transparenter, der Nachthimmel-Kontrast ist samtiger und verdeckte DOM-Elemente wurden semantisch sauber als sr-only geordnet. Als Nächstes folgt M234 zur Zentralisierung der RenderPipeline.
