@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub unter dem Schnabel](2026-12-22T22-49-38.mid) ([Noten](2026-12-22T22-49-38.json)) | 2026-12-22 | 27 s | 76 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub unter dem Schnabel](2026-12-22T22-41-59.mid) ([Noten](2026-12-22T22-41-59.json)) | 2026-12-22 | 18 s | 105 bpm | klavier, bass, glocken, synth_flaeche |
 | [Nebelreise zum Atlas](2026-12-22T21-02-54.mid) ([Noten](2026-12-22T21-02-54.json)) | 2026-12-22 | 23 s | 84 bpm | klavier, bass, glocken, cello |
 | [Nebelreise zum Atlas](2026-12-22T20-56-00.mid) ([Noten](2026-12-22T20-56-00.json)) | 2026-12-22 | 15 s | 64 bpm | klavier, bass, glocken, floete |
