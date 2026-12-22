@@ -6854,3 +6854,15 @@ Die Stern-Labels wurden transparenter gestaltet und reagieren nun deutlich selek
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 735 (22.12.2026 10:47)
+Vorher verstanden: In diesem Schritt implementiere ich eine weichere Kamera-Rotation bei Fokus-Übergängen mittels Quaternion-Slerp in `kameraSteuerung.js`, um ruckartige Drehungen zu vermeiden. Parallel dazu erweitere ich den Projektplan um die Meilensteine für Version 243, wobei ich die Architektur-Entflechtung und Label-Hierarchien priorisiere.
+
+Kamera-Animationen nutzen nun Quaternion-Interpolation für organischere Drehungen; der Projektplan wurde für die neue Hauptversion 243 aktualisiert. (Versuch verworfen)
+
+```
+ starteKameraAnimation(weltZentrum, kameraEnde,'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereKameraSteuerung(dt = 0.016) {\n  if (_kameraAnim) {\n    cons').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'let _kameraAnim = null;\n\nfunction starteKameraAnimation(weltZentrum, kameraEnde,'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereKameraSteuerung(dt = 0.016) {\n  if (_kameraAnim) {\n    cons').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'let _kameraAnim = null;\n\nfunction starteKameraAnimation(weltZentrum, kameraEnde,'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'function aktualisiereKameraSteuerung(dt = 0.016) {\n  if (_kameraAnim) {\n    cons').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'let _kameraAnim = null;\n\nfunction starteKameraAnimation(weltZentrum, kameraEnde,').)
+```
