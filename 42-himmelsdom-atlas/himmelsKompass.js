@@ -371,13 +371,13 @@ function erzeugeSternLabelTextur(name, kuerzel, farbe) {
   ctx.fill();
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 29px system-ui, sans-serif";
+  ctx.font = "700 34px system-ui, sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(name, 58, 33);
+  ctx.fillText(name, 62, 33);
   ctx.fillStyle = farbe;
-  ctx.font = "600 18px monospace";
-  ctx.fillText(kuerzel, 58, 60);
+  ctx.font = "600 22px monospace";
+  ctx.fillText(kuerzel, 62, 64);
 
   const tex = new THREE.CanvasTexture(c);
   tex.needsUpdate = true;
@@ -394,7 +394,7 @@ export function initialisiereSternenLabels(szene) {
     const mat = new THREE.SpriteMaterial({ map: erzeugeSternLabelTextur(name, kuerzel, farbe), transparent: true, opacity: 0, depthWrite: false, depthTest: false });
     const sprite = new THREE.Sprite(mat);
     const labelPos = basisPos.clone().add(new THREE.Vector3(0, 2.6, 0));
-    sprite.position.copy(labelPos); sprite.renderOrder = 6;
+    sprite.position.copy(labelPos); sprite.renderOrder = 999;
     _labelGruppe.add(sprite);
     _sternLabels.push({ sprite, pos: labelPos, sternbild });
   });
