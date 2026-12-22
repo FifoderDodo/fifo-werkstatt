@@ -48,11 +48,11 @@
 
 ## Meilensteine Version 243 (Aktuell)
 - [x] Politur: Visuelle Schärfung des Nachthimmels und Sternpunkt-Kontraste, Straffung der HUD-Glasflächen und Bereinigung verdeckter DOM-Elemente.
-- [ ] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
+- [x] M234: Zentralisierte RenderPipeline zur Shader-Konsolidierung und Uniform-Optimierung.
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - [ ] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
 - [ ] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 - [ ] Politur: Schärfung der Sternpunkt-Shader zur Vermeidung von "Fuzzy"-Effekten bei Zoom.
 
 ## Nächstes Mal
-Politur abgeschlossen: Die HUD-Panels sind kompakter und transparenter, der Nachthimmel-Kontrast ist samtiger und verdeckte DOM-Elemente wurden semantisch sauber als sr-only geordnet. Als Nächstes folgt M234 zur Zentralisierung der RenderPipeline.
+M234 abgeschlossen: Die RenderPipeline verwaltet jetzt zentral alle Shader-Materialien und Uniform-Updates. Die Sternpunkte strahlen mit präzisem Kern-Exponent und klaren Konturen ohne unscharfe Leuchtflecken. Als Nächstes folgt M236 für taktiles HUD-Feedback.
