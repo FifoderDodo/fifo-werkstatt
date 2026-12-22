@@ -3,8 +3,8 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 240.0, // Scharfe Kristall-Brillanz für M234
-    BLOOM_SCHWELLE: 0.96,
+    KERN_EXPONENT: 380.0, // Erhöht für nadelscharfe Sternkerne
+    BLOOM_SCHWELLE: 0.98,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.78,
@@ -301,14 +301,14 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // M232 Politur: "Anti-Fuzzy" durch linearen Exponenten (Cusp) statt Gauss, sorgt für nadelscharfe Spitzen
-    float praezision = clamp(uAntiFuzzy, 1.0, 4.0);
-    float randWeich = 1.0 - smoothstep(0.92, 1.0, d); 
+    // Politur: Steilere Kurve für "Anti-Fuzzy" Kern
+    float praezision = clamp(uAntiFuzzy, 1.0, 6.0);
+    float randWeich = 1.0 - smoothstep(0.95, 1.0, d); 
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    // Schärferer Kern-Gradient
-    float kern = exp(-d * uKernExponent * 0.08 * praezision * taaDaempfung);
-    float innen = exp(-d * 22.0) * 0.18;
+    // Kristalliner Kern-Gradient: exp(-d^2) kombiniert mit linearem Abfall für Spitze
+    float kern = exp(-d * uKernExponent * 0.05 * praezision * taaDaempfung) * (1.0 - d);
+    float innen = exp(-d * 32.0) * 0.25;
     float halo = exp(-d * 48.0) * (1.0 - d) * 0.002; 
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
