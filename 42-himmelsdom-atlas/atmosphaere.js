@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 65.0, // Noch gestochenere, brillantere Sternpunkt-Kerne
+    KERN_EXPONENT: 85.0, // Deutlich schärfere, brillantere Sternpunkt-Kerne für M232
     BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -13,8 +13,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
     BASIS_GROESSE: 30.0,
-    MIN_PUNKTGROESSE: 1.0, // Feine Hintergrundsterne ohne Verklumpung
-    MAX_PUNKTGROESSE: 3.6, // Klare Hauptsterne als feine Lichtpunkte
+    MIN_PUNKTGROESSE: 0.9, // Noch feinere Hintergrundsterne, vermeidet Klumpen
+    MAX_PUNKTGROESSE: 3.2, // Hauptsterne als präzise Lichtpunkte
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -38,12 +38,12 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 18.0, // Deutlich engeres, saubereres Halo
-    HALO_BASE: 0.0003,
-    HALO_INTENSITAET_FAKTOR: 0.0006,
-    HALO_INTENSITAET_GLATT_START: 0.8,
-    KERN_MULTIPLIKATOR: 3.5,
-    HALO_MULTIPLIKATOR: 0.08, // Halo-Stärke halbiert für weniger "Verwaschenheit"
+    HALO_EXPONENT: 28.0, // Deutlich strafferes, saubereres Halo
+    HALO_BASE: 0.0002,
+    HALO_INTENSITAET_FAKTOR: 0.0004,
+    HALO_INTENSITAET_GLATT_START: 0.85,
+    KERN_MULTIPLIKATOR: 3.8,
+    HALO_MULTIPLIKATOR: 0.04, // Halo-Stärke weiter halbiert für klare Punkte
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
@@ -52,11 +52,11 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader: Ruhigeres Galaxie-Zentrum, weniger Klumpen
   CLUSTER: {
-    LEUCHT_STAERKE: 0.22,
-    HALO_WEICHHEIT: 0.45, // Strafferes Halo, weniger "Watte"
-    KERN_KONTRAST: 2.80, // Höherer Kontrast für definiertere Struktur
-    BASIS_BLOOM_SCHWELLE: 0.95,
-    BASIS_LEUCHT_STAERKE: 0.22, // Etwas gedämpft für ruhigeres Zentrum
+    LEUCHT_STAERKE: 0.15,
+    HALO_WEICHHEIT: 0.32, // Noch strafferes Halo, keine "Watte"
+    KERN_KONTRAST: 3.50, // Erhöhter Kontrast für definiertere Struktur
+    BASIS_BLOOM_SCHWELLE: 0.96,
+    BASIS_LEUCHT_STAERKE: 0.15, // Deutlich gedämpft für ruhigeres Zentrum
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -67,16 +67,16 @@ export const SHADER_KONSTANTEN = {
     DOM_TIEFE_START: -150.0,
     DOM_TIEFE_ENDE: -60.0,
     DOM_TIEFE_MIN: 0.15,
-    PUNKTGROESSE_BASE: 240.0,
+    PUNKTGROESSE_BASE: 220.0,
     PUNKTGROESSE_MIN_Z: 20.0,
-    PUNKTGROESSE_MIN: 0.8,
-    PUNKTGROESSE_MAX: 2.6,
+    PUNKTGROESSE_MIN: 0.7,
+    PUNKTGROESSE_MAX: 2.3,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
-    GAUSS_FAKTOR: 7.2,
+    GAUSS_FAKTOR: 10.0, // Straffere Gauß-Verteilung für weniger Verwaschenheit
     GAUSS_ABFALL: 1.0,
     KERN_POTENZ_BASE: 1.0,
-    KERN_FAKTOR: 0.18,
-    ALPHA_KERN_FAKTOR: 0.12
+    KERN_FAKTOR: 0.22,
+    ALPHA_KERN_FAKTOR: 0.15
   },
   // M195: Atmosphärische Extinktion & Rayleigh-Streuung
   ATMOSPHAERE: {
