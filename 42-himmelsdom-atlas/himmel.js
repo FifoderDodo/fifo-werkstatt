@@ -36,8 +36,8 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     spektral[i] = spIdx;
     farbe.setHex(SPEKTRAL_FARBEN[spIdx]);
     farben[i * 3] = farbe.r; farben[i * 3 + 1] = farbe.g; farben[i * 3 + 2] = farbe.b;
-        // Feinere Basis für Sternenfeld-Punktgrößen zur Vermeidung von Klumpenbildung
-    groessen[i] = 1.05 + Math.pow(Math.random(), 2.8) * 3.8;
+        // Feinere Basis für Sternenfeld-Punktgrößen zur Vermeidung von Klumpenbildung (M232)
+    groessen[i] = 0.95 + Math.pow(Math.random(), 3.0) * 3.4;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -69,8 +69,11 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float alpha = exp(-d * d * 18.0) * uOpazitaet;
-        gl_FragColor = vec4(mix(vFarbe, vec3(0.95, 0.98, 1.0), 0.25), alpha * 0.9);
+        float kern = exp(-d * d * 25.0);
+        float halo = exp(-d * d * 10.0) * (1.0 - d) * 0.06;
+        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.85, 0.0, 0.92));
+        float alpha = (kern * 0.9 + halo) * uOpazitaet;
+        gl_FragColor = vec4(col, alpha * 0.88);
       }
     `,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -125,7 +128,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
     const naheBulge = Math.exp(-Math.pow(Math.sin((th - 4.71) * 0.5), 2) * 3.8);
     const hue = naheBulge > 0.42 ? (0.10 + (Math.random() - 0.5) * 0.04) : (0.58 + (Math.random() - 0.5) * 0.06);
     c.setHSL(hue, 0.35 + Math.random() * 0.22, 0.65 + Math.random() * 0.25);
-    groessen[i] = 1.1 + Math.pow(Math.random(), 2.2) * 2.1;
+    groessen[i] = 1.0 + Math.pow(Math.random(), 2.4) * 1.8;
 
     pos[i * 3] = Math.cos(th) * Math.cos(band) * r;
     pos[i * 3 + 1] = Math.sin(band) * r;
@@ -150,18 +153,18 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
         gl_Position = projectionMatrix * mv;
       }
     `,
-    fragmentShader: `
-      uniform float uOpazitaet;
-      varying vec3 vFarbe;
-      void main() {
-        float d = length(gl_PointCoord - 0.5) * 2.0;
-        if (d > 1.0) discard;
-        float kern = exp(-d * d * 30.0);
-        float halo = exp(-d * d * 9.0) * (1.0 - d) * 0.10;
-        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.78, 0.0, 0.88));
-        gl_FragColor = vec4(col, clamp((kern * 0.88 + halo) * uOpazitaet, 0.0, 1.0));
-      }
-    `,
+      fragmentShader: `
+        uniform float uOpazitaet;
+        varying vec3 vFarbe;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float kern = exp(-d * d * 38.0);
+          float halo = exp(-d * d * 11.0) * (1.0 - d) * 0.05;
+          vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.82, 0.0, 0.9));
+          gl_FragColor = vec4(col, clamp((kern * 0.92 + halo) * uOpazitaet, 0.0, 1.0));
+        }
+      `,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
   staubGruppe.add(new THREE.Points(geo, mat));
@@ -192,8 +195,8 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   filGeo.setAttribute("color", new THREE.BufferAttribute(filCol, 3));
   filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
 
-  const filMat = new THREE.ShaderMaterial({
-    uniforms: { uFilamentOpazitaet: { value: 0.018 } },
+    const filMat = new THREE.ShaderMaterial({
+      uniforms: { uFilamentOpazitaet: { value: 0.012 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
