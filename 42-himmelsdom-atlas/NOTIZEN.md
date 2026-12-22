@@ -6745,3 +6745,12 @@ In `himmelsKompass.js` wurden `initialisiereSternenLabels` und `aktualisiereSter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 723 (22.12.2026 04:23, von Fifos KI)
+Vorher verstanden: Ich mache die 3D-Hauptstern-Labels (Polaris, Sirius, Beteigeuze, Wega, Aldebaran u. a.) in `himmelsKompass.js` durch höheren Textur-Kontrast und eine an die Standard-Kameradistanz (200) angepasste Distanz-Ausblendung sofort sichtbar und hake danach M231 in `PLAN.md` ab. Dabei muss ich aufpassen, dass die Labels auf der entfernten Himmelskugel-Hälfte trotzdem sanft ausblenden und sich nahe Nachbars
+
+In `himmelsKompass.js` wurden `erzeugeSternLabelTextur` und `aktualisiereSternenLabels` überarbeitet (höherer Kontrast, größere Schrift, Fern-Fading ab Distanz 215–295 passend zur Kameradistanz 200 und kompaktere Skalierung); im Browser-Test sind Polaris, Sirius, Aldebaran, Wega, Antares, Arktur u. a. klar sichtbar, daher ist M231 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
