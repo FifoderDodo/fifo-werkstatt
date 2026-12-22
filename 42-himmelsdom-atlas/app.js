@@ -377,7 +377,7 @@ export const App = {
     aktualisiereHimmelHighlight(dt);
     aktualisierePulsarSignale(dt, s.jetzt);
     aktualisiereDoppelsternsysteme(simDt, s.jetzt);
-  }
+    }
 };
 
 App.starte();
