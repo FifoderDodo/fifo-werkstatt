@@ -967,3 +967,7 @@
 ## Version 240 – 22.12.2026
 - Meilenstein: Politur: Doppelte Ekliptik in `app.js` entfernen, Stern-/Milchstraßen-Klumpen im Zentrum schärfen sowie HUD-Typografie, Kontrast und Katalog-Höhe lesbarer skalieren.
 - In `PLAN.md` wurde direkt vor M231 der Politur-Meilenstein eingetragen und umgesetzt: Die doppelte `erzeugeEkliptik()`-Methode in `app.js` wurde entfernt, Stern- und Milchstraßen-Punkte erscheinen ohne klumpige Halos deutlich schärfer, und der ATLAS-Katalog (nun mit sichtbarer Sternbild-Liste), das Kompass-HUD, das Sektor-Radar sowie die Tierkreis-Medaillons sind klar lesbar skaliert (`SELBSTTEST 
+
+## Version 241 – 22.12.2026
+- Meilenstein: M231: 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) mit sanfter Distanz- und Blickfeld-Sichtbarkeit.
+- In `himmelsKompass.js` wurden `erzeugeSternLabelTextur` und `aktualisiereSternenLabels` überarbeitet (höherer Kontrast, größere Schrift, Fern-Fading ab Distanz 215–295 passend zur Kameradistanz 200 und kompaktere Skalierung); im Browser-Test sind Polaris, Sirius, Aldebaran, Wega, Antares, Arktur u. a. klar sichtbar, daher ist M231 in `PLAN.md` abgehakt.
