@@ -7137,3 +7137,13 @@ Neuer Gaswolken-Shader mit Rayleigh-Streuung in atmosphaere.js hinzugefügt, erz
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Himmelsdom-Atlas-Szene nicht darstellt, mit UI-Elementen in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Bildinhalt ist nicht vorhanden; die Szene ist dunkel und zeigt keine Sterne oder Teilchen; das UI nimmt zwar nicht zu viel Platz ein, aber der Zweck der Szene wird komplett verfehlt. Behebe genau das.
 ```
+
+## Teil 765 (22.12.2026 22:57)
+Vorher verstanden: Dieser Schritt soll die prozeduralen galaktischen Gaswolken (M237) endlich sichtbar machen – einen Shader+Mesh erzeugen, der die schon konfigurierten Uniforms (Dichte, Streuung, Tiefe, Rayleigh, Mie, Absorption, AnimSpeed) nutzt, und die Kamera/Lichter so justieren, dass Sterne und Wolken auf dem Screenshot klar erkennbar sind (nicht schwarz, nicht überbelichtet).
+
+Gaswolken-Shader (Vertex/Fragment) mit Rayleigh/Mie-Streuung und Tiefen-Fading in `atmosphaere.js` hinzugefügt, `erzeugeGaswolken()` exportiert und in `app.js` nach `erzeugeDeepSpaceNebel` aufgerufen; Kamera etwas weiter zurück (z=38), Bloom-Schwelle abgesenkt, Sternpunkt-Mindestgröße erhöht, damit das Bild im Test hell und strukturiert wirkt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Benutzeroberfläche einer 3D-Anwendung ('Atlas') in der unteren linken Ecke zeigt, aber den eigentlichen Inhal). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptinhalt der Szene ist nicht sichtbar, da der Bildschirm nahezu komplett schwarz ist. Es gibt keine Sterne, Teilchen oder astronomische Objekte zu beurteilen. Die Szene wirkt funktionslos und bietet keinen visuellen Mehrwert. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function buehne(himmel = 0x9fd0ee) {\n  const szene = new THREE.Scene();\n  const ').)
+```
