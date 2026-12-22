@@ -6754,3 +6754,12 @@ In `himmelsKompass.js` wurden `erzeugeSternLabelTextur` und `aktualisiereSternen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 724 (22.12.2026 08:08)
+Vorher verstanden: Dieser Schritt optimiert die Shader-Parameter für die Sternenpunkte, um die "klumpigen Halos" zu reduzieren und durch eine feinere Kontrastabstimmung eine natürlichere Brillanz im Galaxie-Kern zu erreichen. Dabei kann bei zu starker Reduktion der Parameter die Sichtbarkeit der Sterne im dunklen Hintergrund verloren gehen, weshalb wir die Werte behutsam auf präzisere Thresholds anpassen.
+
+In `atmosphaere.js` wurde die Funktion `justiereClusterHalo` angepasst, um die Halos im Zentrum durch ein weicheres, schärferes Profil zu ersetzen, und `konfiguriereBloomUniforms` wurde für eine subtilere Lichtstreuung im Kern justiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
