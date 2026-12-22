@@ -235,31 +235,101 @@ export function aktualisiereLinienWachstum(dt) {
 }
 
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
-  const allePunkte = [], alleFarben = [];
-  sternbilder.forEach((sb, idx) => {
+  const allePunkte = [], alleFarben = [], alleEnden = [];
+  const markerPos = [], markerFarben = [];
+  sternbilder.forEach((sb) => {
     if (!sb.indices || !positionen) return;
-    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.25);
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.28);
+    const grad = new Map();
     for (const [a, b] of sb.indices) {
       if (positionen[a] && positionen[b]) {
         allePunkte.push(positionen[a].x, positionen[a].y, positionen[a].z, positionen[b].x, positionen[b].y, positionen[b].z);
         alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b, farbeBase.r, farbeBase.g, farbeBase.b);
+        alleEnden.push(-1.0, 1.0);
+        grad.set(a, (grad.get(a) || 0) + 1);
+        grad.set(b, (grad.get(b) || 0) + 1);
       }
+    }
+    let hauptIdx = sb.indices[0]?.[0], maxGrad = -1;
+    grad.forEach((g, idx) => { if (g > maxGrad) { maxGrad = g; hauptIdx = idx; } });
+    if (hauptIdx !== undefined && positionen[hauptIdx]) {
+      const p = positionen[hauptIdx];
+      markerPos.push(p.x, p.y, p.z);
+      markerFarben.push(farbeBase.r, farbeBase.g, farbeBase.b);
     }
   });
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
-  const mat = new THREE.ShaderMaterial({ 
-    uniforms: { uOp: { value: 0.28 } }, 
-    vertexShader: `varying vec3 vC; void main() { vC = color; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform float uOp; varying vec3 vC; void main() { gl_FragColor = vec4(vC, uOp * 0.5); }`,
+  geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uOp: { value: 0.56 } },
+    vertexShader: `
+      attribute float aEnde;
+      varying vec3 vC;
+      varying float vTiefe, vEnde;
+      void main() {
+        vC = color;
+        vEnde = aEnde;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float seite = dot(normalize(mvPos.xyz - zentrumMV.xyz), normalize(-zentrumMV.xyz));
+        float distFade = 1.0 - smoothstep(40.0, 125.0, length(mvPos.xyz));
+        vTiefe = mix(0.14, 1.0, smoothstep(-0.35, 0.55, seite)) * mix(0.32, 1.0, distFade);
+        gl_Position = projectionMatrix * mvPos;
+      }`,
+    fragmentShader: `
+      uniform float uOp;
+      varying vec3 vC;
+      varying float vTiefe, vEnde;
+      void main() {
+        float verjuengung = mix(0.45, 1.0, 1.0 - vEnde * vEnde);
+        gl_FragColor = vec4(vC, uOp * vTiefe * verjuengung);
+      }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
-  const mesh = new THREE.LineSegments(geo, mat);
   const group = new THREE.Group();
-  group.add(mesh);
-  if (typeof getPipe()?.registriereShader === "function") {
-    getPipe().registriereShader("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
+  group.add(new THREE.LineSegments(geo, mat));
+  const pipe = getPipe();
+  pipe?.registriereShader?.("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
+
+  if (markerPos.length > 0) {
+    const mGeo = new THREE.BufferGeometry();
+    mGeo.setAttribute("position", new THREE.Float32BufferAttribute(markerPos, 3));
+    mGeo.setAttribute("color", new THREE.Float32BufferAttribute(markerFarben, 3));
+    const mMat = new THREE.ShaderMaterial({
+      uniforms: { uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 } },
+      vertexShader: `
+        varying vec3 vC;
+        varying float vTiefe;
+        void main() {
+          vC = color;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          float seite = dot(normalize(mvPos.xyz - zentrumMV.xyz), normalize(-zentrumMV.xyz));
+          vTiefe = mix(0.12, 1.0, smoothstep(-0.3, 0.55, seite));
+          gl_PointSize = clamp(420.0 / max(15.0, length(mvPos.xyz)), 7.0, 16.0);
+          gl_Position = projectionMatrix * mvPos;
+        }`,
+      fragmentShader: `
+        uniform float uZeit;
+        varying vec3 vC;
+        varying float vTiefe;
+        void main() {
+          vec2 uv = (gl_PointCoord - 0.5) * 2.0;
+          float r = length(uv);
+          float raute = abs(uv.x) + abs(uv.y);
+          float ring = smoothstep(0.11, 0.03, abs(r - 0.72));
+          float kreuz = smoothstep(0.10, 0.02, abs(raute - 0.88)) * 0.55;
+          float puls = 0.85 + 0.15 * sin(uZeit * 1.8);
+          float alpha = clamp((ring + kreuz) * vTiefe * 0.85 * puls, 0.0, 1.0);
+          if (alpha < 0.02) discard;
+          gl_FragColor = vec4(mix(vC, vec3(1.0), 0.35), alpha);
+        }`,
+      transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
+    });
+    group.add(new THREE.Points(mGeo, mMat));
+    pipe?.registriereShader?.("HauptsternMarker", mMat, { typ: "Points", modul: "katalogDaten" });
   }
   return group;
 }
