@@ -47,6 +47,14 @@ function erzeugeSternTextur(mitStrahlen = false) {
 export function erzeugeWeltraum(szene) {
     erzeugeHintergrund(szene);
     dodoSternbild = new Sternbild(szene, DODO_DATEN);
+    // Pegasus ist im Sternenbuch (Seite 32) - als Referenz platziert
+    const PEGASUS_DATEN = {
+        punkte: [[3.5, 2.5, 0], [4.5, 3.5, -1], [5.5, 2.5, -0.5], [4, 1.5, -0.8]],
+        helligkeiten: [1, 1, 1, 1],
+        farben: [0xffffff, 0xffffff, 0xffffff, 0xffffff],
+        verbindungen: [0, 1, 1, 2, 2, 3, 3, 0]
+    };
+    new Sternbild(szene, PEGASUS_DATEN);
 }
 
 function erzeugeSternSchicht(anzahl, minRadius, maxRadius, punktGroesse, deckkraft, textur, milchstrasse = false) {
