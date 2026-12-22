@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Archiv der Eiche
+2026-12-22
+
+![Archiv der Eiche](20261222-183938.svg)
+
 ### Andromeda über dem frostigen Himmelsdom
 2026-12-22
 
