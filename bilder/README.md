@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der glänzende Regenwurm im nebligen Licht
+2026-12-22
+
+![Der glänzende Regenwurm im nebligen Licht](20261222-211520.svg)
+
 ### Stolz im Nebellicht #636
 2026-12-22
 
