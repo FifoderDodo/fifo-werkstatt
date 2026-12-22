@@ -6645,3 +6645,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmelsKompass.js (ALT-Text nicht genau einmal gefunden: 'export function initialisiereSektorRadar(sternbilder, sternPositionen) {\n  if (d').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 713 (22.12.2026 01:30, von Fifos KI)
+Vorher verstanden: Ich erweitere die Ekliptik und den Himmelsäquator in `himmelsKompass.js` um einen animierten goldenen Ekliptik-Shader, vier pulsierende Kardinal-Knoten (Äquinoktien und Solstitien) sowie zwölf lesbare Tierkreis-Markierungen, damit die Orientierung am Nachthimmel sofort sichtbar wird; dabei muss ich darauf achten, dass die Markierungen im Kamerablickfeld gut lesbar sind und die Datei- sowie Shader-
+
+Die Ekliptik in `himmelsKompass.js` nutzt jetzt einen in `RenderPipeline` registrierten Wellenshader mit vier pulsierenden Kardinal-Knoten und zwölf Tierkreis-Markierungen, während der Himmelsäquator durch stärkere Linien und Teilstriche klar dagegen abgegrenzt ist; Meilenstein M229 wurde in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
