@@ -3,19 +3,19 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 26.0, // M227: Gestochen scharfer, brillanter Sternpunkt-Kern
+    KERN_EXPONENT: 40.0, // Gestochen scharfer, brillanter Sternpunkt-Kern
     BLOOM_SCHWELLE: 0.92,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.58,
+    LOD_MIN_OPAZITAET: 0.72,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.85,
-    BASIS_GROESSE: 42.0,
-    MIN_PUNKTGROESSE: 1.6, // M227: Feine Hintergrundsterne ohne Verklumpung
-    MAX_PUNKTGROESSE: 6.8, // M227: Raum für helle Hauptsterne mit Halo
-    INTENSITAET_BASE: 0.85,
+    BASIS_GROESSE: 32.0,
+    MIN_PUNKTGROESSE: 1.1, // Feine Hintergrundsterne ohne Verklumpung
+    MAX_PUNKTGROESSE: 4.2, // Klare Hauptsterne als feine Lichtpunkte
+    INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
@@ -30,7 +30,7 @@ export const SHADER_KONSTANTEN = {
     ZENTRUM_DIST_AUSSEN_ENDE: 115.0,
     SEITE_GLATT_START: -0.30,
     SEITE_GLATT_ENDE: 0.45,
-    HEMI_FAKTOR_MIN: 0.38,
+    HEMI_FAKTOR_MIN: 0.45,
     BEWEGUNGS_OPACITY_FAKTOR: 0.90,
     GROESSE_NAH_FAKTOR: 1.08,
     GROESSE_INTENSITAET_FAKTOR: 0.28,
@@ -38,12 +38,12 @@ export const SHADER_KONSTANTEN = {
     RAND_WEICH_GLATT_START: 0.90,
     RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 5.5, // M227: Enges, weiches spektrales Halo um den Kern
-    HALO_BASE: 0.0005,
-    HALO_INTENSITAET_FAKTOR: 0.001,
+    HALO_EXPONENT: 9.5, // Enges, sauberes spektrales Halo um den Kern
+    HALO_BASE: 0.0003,
+    HALO_INTENSITAET_FAKTOR: 0.0006,
     HALO_INTENSITAET_GLATT_START: 0.8,
-    KERN_MULTIPLIKATOR: 3.1,
-    HALO_MULTIPLIKATOR: 0.36,
+    KERN_MULTIPLIKATOR: 3.4,
+    HALO_MULTIPLIKATOR: 0.22,
     SPEKTRAL_KERN_GLATT_START: 0.0,
     SPEKTRAL_KERN_GLATT_ENDE: 0.8,
     SPEKTRAL_KERN_FAKTOR: 0.35,
