@@ -7128,3 +7128,12 @@ Gaswolken-Shader hinzugefügt (uDensity/uScattering/uDepth/uRayleigh/uMie/uAbsor
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'highlightSternbilderIn3D'
 ```
+
+## Teil 764 (22.12.2026 22:33)
+Vorher verstanden: Ich füge prozedurale galaktische Gaswolken mit Rayleigh-Streuung und Tiefeneffekt in atmosphaere.js ein und binde sie in die RenderPipeline ein, damit sie im Szene-Hintergrund sichtbar werden.
+
+Neuer Gaswolken-Shader mit Rayleigh-Streuung in atmosphaere.js hinzugefügt, erzeugeGaswolkenMesh() erstellt die Wolken-Geometrie, und konfiguriereGaswolkenUniforms() wird um Tiefen- und Streuungsparameter erweitert. In app.js wird das Mesh zur Szene hinzugefügt und im Render-Loop aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der die Himmelsdom-Atlas-Szene nicht darstellt, mit UI-Elementen in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Der Bildinhalt ist nicht vorhanden; die Szene ist dunkel und zeigt keine Sterne oder Teilchen; das UI nimmt zwar nicht zu viel Platz ein, aber der Zweck der Szene wird komplett verfehlt. Behebe genau das.
+```
