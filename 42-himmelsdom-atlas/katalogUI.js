@@ -170,11 +170,11 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
   const tip = document.createElement("div");
   tip.id = "sternTooltip";
   tip.className = "hud-glas";
-  tip.style.cssText = "position:fixed;pointer-events:none;z-index:950;padding:5px 10px;font-size:0.72rem;display:none;white-space:nowrap;";
+  tip.style.cssText = "position:fixed;pointer-events:none;z-index:950;padding:4px 9px;font-size:0.70rem;display:none;white-space:nowrap;border-radius:6px;box-shadow:0 0 15px rgba(0,0,0,0.5);";
   document.body.appendChild(tip);
 
   const ray = new THREE.Raycaster();
-  ray.params.Points.threshold = 2.6;
+  ray.params.Points.threshold = 2.15;
   const maus = new THREE.Vector2();
 
   renderer.domElement.addEventListener("pointermove", (e) => {
