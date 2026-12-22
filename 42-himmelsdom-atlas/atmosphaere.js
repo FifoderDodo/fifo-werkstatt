@@ -12,9 +12,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 24.0,
-    MIN_PUNKTGROESSE: 0.85, // Gestochen scharfe Punkte ohne Fuzzy-Abfall
-    MAX_PUNKTGROESSE: 2.6,
+    BASIS_GROESSE: 19.0,
+    MIN_PUNKTGROESSE: 0.75, // Gestochen scharfe Punkte ohne Fuzzy-Abfall
+    MAX_PUNKTGROESSE: 1.95,
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -52,11 +52,11 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader: Ruhigeres Galaxie-Zentrum, weniger Klumpen
   CLUSTER: {
-    LEUCHT_STAERKE: 0.15,
+    LEUCHT_STAERKE: 0.10,
     HALO_WEICHHEIT: 0.32, // Noch strafferes Halo, keine "Watte"
-    KERN_KONTRAST: 3.50, // Erhöhter Kontrast für definiertere Struktur
+    KERN_KONTRAST: 3.80, // Erhöhter Kontrast für definiertere Struktur
     BASIS_BLOOM_SCHWELLE: 0.96,
-    BASIS_LEUCHT_STAERKE: 0.15, // Deutlich gedämpft für ruhigeres Zentrum
+    BASIS_LEUCHT_STAERKE: 0.10, // Deutlich gedämpft für ruhigeres Zentrum
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -67,10 +67,10 @@ export const SHADER_KONSTANTEN = {
     DOM_TIEFE_START: -150.0,
     DOM_TIEFE_ENDE: -60.0,
     DOM_TIEFE_MIN: 0.15,
-    PUNKTGROESSE_BASE: 220.0,
+    PUNKTGROESSE_BASE: 160.0,
     PUNKTGROESSE_MIN_Z: 20.0,
-    PUNKTGROESSE_MIN: 0.7,
-    PUNKTGROESSE_MAX: 2.3,
+    PUNKTGROESSE_MIN: 0.65,
+    PUNKTGROESSE_MAX: 1.6,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75,
     GAUSS_FAKTOR: 10.0, // Straffere Gauß-Verteilung für weniger Verwaschenheit
     GAUSS_ABFALL: 1.0,
@@ -303,20 +303,20 @@ const FUNKEL_FRAGMENT_SHADER = `
 
     // Politur: Steilere Kurve für "Anti-Fuzzy" Kern
     float praezision = clamp(uAntiFuzzy, 1.0, 6.0);
-    float randWeich = 1.0 - smoothstep(0.95, 1.0, d); 
+    float randWeich = 1.0 - smoothstep(0.75, 1.0, d); 
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    // Kristalliner Kern-Gradient: exp(-d^2) kombiniert mit linearem Abfall für Spitze
-    float kern = exp(-d * uKernExponent * 0.05 * praezision * taaDaempfung) * (1.0 - d);
-    float innen = exp(-d * 32.0) * 0.25;
-    float halo = exp(-d * 48.0) * (1.0 - d) * 0.002; 
+    // Kristalliner Kern-Gradient: steiles d^2-Profil für feine Lichtpunkte ohne Klumpen
+    float kern = exp(-d * d * uKernExponent * 0.08 * praezision * taaDaempfung) * (1.0 - d);
+    float innen = exp(-d * d * 42.0) * 0.14;
+    float halo = exp(-d * d * 18.0) * (1.0 - d) * 0.001;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.98 + innen * 0.15, 0.0, 0.98));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.92 + innen * 0.12, 0.0, 0.95));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 4.5 + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 2.4 + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
