@@ -322,3 +322,12 @@ FERTIG: Alle Punkte des Plans sind abgeschlossen; ich habe lediglich eine doppel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 36 (22.12.2026 01:02, von Fifos KI)
+Vorher verstanden: Alle 8 Punkte des Plans sind erledigt und die Szene läuft sauber, allerdings sucht `updateSternschnuppen` den pulsierenden Leitstern bisher erfolglos direkt in `himmelGruppe.children` statt über eine direkte Referenz. Ich speichere beim Erzeugen des Leitsterns eine Modulreferenz, damit das sanfte Pulsieren tatsächlich greift, ohne die bestehende Struktur zu stören.
+
+FERTIG: Alle Punkte des Plans sind abgeschlossen; ich habe die fehlerhafte Kindersuche für den pulsierenden Leitstern in `stern.js` durch eine direkte Referenz ersetzt und sowohl `pruefen.py` als auch `browser.py` ohne Fehler bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
