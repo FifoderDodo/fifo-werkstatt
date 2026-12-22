@@ -7047,3 +7047,16 @@ Kamera-Position in app.js auf (0,0,150) gesetzt, Sternenfeld-Erzeugung sicherges
 Uncaught ReferenceError: setzeSternMeshRef is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld, gibSternPositionen, gibSpektralDaten, erzeugeSterne').)
 ```
+
+## Teil 756 (22.12.2026 19:13)
+Vorher verstanden: Ich muss zuerst den ReferenceError für `setzeSternMeshRef` beheben (obwohl der Import im aktuellen Code korrekt aussieht, gibt es laut Fehler einen Laufzeitfehler) und ungenutzte Imports entfernen, dann M237 implementieren: prozedurale Gaswolken mit mehreren Perlin-Noise-Schichten im Shader für Tiefeneffekt und Sternenlicht-Streuung.
+
+Entferne ungenutzten Import `konfiguriereTemporalStabilitaet` aus app.js, füge in himmel.js echte Perlin-Noise-Gaswolken mit fBm und Sternenlicht-Streuung hinzu, registriere sie in der Pipeline. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeGaswolken is not defined
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternenstaub(gruppe, anzahl = 1800);\n  erzeugeGaswolken();\n  aktualisiere').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenstaub(gruppe, anzahl = 1800) {\n  const pipeline = ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenstaub(gruppe, anzahl = 1800) {\n  const pipeline = ').)
+```
