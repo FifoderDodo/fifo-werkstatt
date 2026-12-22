@@ -233,6 +233,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
 export function aktualisiereSternenstaub(dt) { if (_staubMesh) _staubMesh.rotation.y += dt * 0.002; }
 
 export function erzeugeDeepSpaceNebel(gruppe) {
+  // M219: Prozedurale Nebel mit Tiefeneffekt und dynamischer Strömung
   if (!gruppe) return;
   if (_nebelGruppe) { gruppe.remove(_nebelGruppe); _nebelGruppe = null; }
   _nebelGruppe = new THREE.Group();
