@@ -995,3 +995,7 @@
 ## Version 247 – 22.12.2026
 - Meilenstein: M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
 - CSS-Animationen für Klick-Feedback hinzugefügt, Kontrast-Steuerung in `app.js` mit `atmosphaere.js` verknüpft und Meilenstein M236 im Plan abgehakt.
+
+## Version 248 – 22.12.2026
+- Meilenstein: Politur: Schärfung der Sternpunkt-Shader zur Brillanz-Steigerung und HUD-Transparenz-Anpassung.
+- Ich habe die Shader-Parameter für das Sternenfeld angepasst (steilerer Kern, feinere Punkte) und die Glas-Effekte des HUDs subtiler gestaltet. Zudem wurde der Raycaster-Schwellenwert im Tooltip-Modul an die neuen Punktgrößen angepasst.
