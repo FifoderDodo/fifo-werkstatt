@@ -138,7 +138,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uOpazitaet: { value: 0.48 } },
+    uniforms: { uOpazitaet: { value: 0.52 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -146,7 +146,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (95.0 / max(18.0, -mv.z)), 0.8, 2.1);
+        gl_PointSize = clamp(aGroesse * (85.0 / max(18.0, -mv.z)), 0.7, 1.75);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -156,10 +156,10 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float kern = exp(-d * d * 24.0);
-        float halo = exp(-d * d * 7.0) * (1.0 - d) * 0.15;
-        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.75, 0.0, 0.85));
-        gl_FragColor = vec4(col, clamp((kern * 0.85 + halo) * uOpazitaet, 0.0, 1.0));
+        float kern = exp(-d * d * 30.0);
+        float halo = exp(-d * d * 9.0) * (1.0 - d) * 0.10;
+        vec3 col = mix(vFarbe, vec3(1.0), clamp(kern * 0.78, 0.0, 0.88));
+        gl_FragColor = vec4(col, clamp((kern * 0.88 + halo) * uOpazitaet, 0.0, 1.0));
       }
     `,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -193,7 +193,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
   filGeo.setAttribute("aGroesse", new THREE.BufferAttribute(filGroesse, 1));
 
   const filMat = new THREE.ShaderMaterial({
-    uniforms: { uFilamentOpazitaet: { value: 0.032 } },
+    uniforms: { uFilamentOpazitaet: { value: 0.018 } },
     vertexShader: `
       attribute vec3 color;
       attribute float aGroesse;
@@ -201,7 +201,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         vFarbe = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (65.0 / max(18.0, -mv.z)), 5.0, 16.0);
+        gl_PointSize = clamp(aGroesse * (48.0 / max(18.0, -mv.z)), 3.0, 9.5);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -211,7 +211,7 @@ export function erzeugeSternenstaub(gruppe, anzahl = 1800) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float wolke = exp(-d * d * 4.5) * (1.0 - d * d);
+        float wolke = exp(-d * d * 6.5) * (1.0 - d * d);
         gl_FragColor = vec4(vFarbe, wolke * uFilamentOpazitaet);
       }
     `,
