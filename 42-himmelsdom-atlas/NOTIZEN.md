@@ -7019,3 +7019,12 @@ Erstelle gaswolken.js mit volumetrischen Gaswolken-Shadern (Perlin-Noise, Tiefen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 753 (22.12.2026 17:42)
+Vorher verstanden: Ich erstelle gaswolken.js mit einem volumetrischen Gaswolken-Shader (Perlin-Noise, Ray-Marching für Tiefenschichtung, Sternenlicht-Streuung), binde es in app.js über die RenderPipeline ein, korrigiere den doppelten M237-Eintrag in PLAN.md und entferne den ungenutzten Import.
+
+Neue Datei gaswolken.js mit Shell-basiertem Volumetric-Shader erstellt, in App.initialisiere() integriert (nach DeepSpaceNebel, vor AtmosphaerenHorizont), PLAN.md bereinigt (nur ein M237-Eintrag, als [x] markiert), initialisiereHoverTooltip-Import aus app.js entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
