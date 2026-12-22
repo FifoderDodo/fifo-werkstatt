@@ -301,3 +301,12 @@ Die neue Konstellation "eisige_winternacht" wurde in `sterne.js` hinzugefügt un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 34 (22.12.2026 01:57, von Fifos KI)
+Vorher verstanden: Die im Dropdown bereits auswählbare Konstellation „Die eisige Winternacht“ fehlt in sterne.js und fällt dadurch stumm auf Orion zurück, und die Sternkerne wirken noch etwas zu groß und flach. Ich ergänze die fehlende Konstellation in sterne.js und verfeinere Kerngröße sowie Spektral-Halo in sternbild.js, wobei ich darauf achte, dass alle Sterne gut im Kamerarahmen liegen und per Raycaster treffbar
+
+Die fehlende Konstellation „eisige_winternacht“ (Wintersechseck mit Capella, Aldebaran, Rigel, Sirius, Prokyon, Pollux, Castor, Beteigeuze und Alhena) wurde in sterne.js ergänzt und als Punkt 15 in PLAN.md nachgetragen; außerdem wurden die Sternkerne in sternbild.js feiner skaliert und mit kräftigerem Spektral-Halo versehen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
