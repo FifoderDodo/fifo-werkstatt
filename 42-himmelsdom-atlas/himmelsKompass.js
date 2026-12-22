@@ -334,5 +334,13 @@ export function aktualisiereSektorRadar(kamera, w = 0) {
     ctx.beginPath(); ctx.arc(px, py, aktiv ? 3.0 : 1.7, 0, Math.PI * 2); ctx.fill();
   });
 }
-export function initialisiereSternenLabels(p) {}
-export function aktualisiereSternenLabels(k) {}
+const _labelGruppe = new THREE.Group();
+
+export function initialisiereSternenLabels(szene) {
+  _labelGruppe.clear();
+  szene.add(_labelGruppe);
+}
+
+export function aktualisiereSternenLabels(kamera) {
+  _labelGruppe.visible = true;
+}
