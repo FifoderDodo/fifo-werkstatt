@@ -1,5 +1,6 @@
 import { Store, Events } from "./stateMachine.js";
-import { aktiviereSektorHighlight, deaktiviereSektorHighlights } from "./himmel.js";
+import { aktiviereSektorHighlight, deaktiviereSektorHighlights, gibSternPositionen } from "./himmel.js";
+import { STERNBILDER } from "./katalogDaten.js";
 
 const RICHTUNGEN = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
 const EKLIPTIK_NEIGUNG = 23.44 * (Math.PI / 180);
@@ -334,13 +335,66 @@ export function aktualisiereSektorRadar(kamera, w = 0) {
     ctx.beginPath(); ctx.arc(px, py, aktiv ? 3.0 : 1.7, 0, Math.PI * 2); ctx.fill();
   });
 }
-const _labelGruppe = new THREE.Group();
+const _labelGruppe = new THREE.Group(), _tmpLabelPos = new THREE.Vector3(), _tmpLabelDir = new THREE.Vector3();
+let _sternLabels = [];
+const HAUPTSTERNE = [
+  ["Polaris", "α UMi", "Kleiner Bär", 0, "#fff2c6"], ["Sirius", "α CMa", "Großer Hund", 0, "#bde2ff"],
+  ["Beteigeuze", "α Ori", "Orion", 0, "#ff9e70"], ["Rigel", "β Ori", "Orion", 3, "#a8d2ff"],
+  ["Wega", "α Lyr", "Leier", 0, "#d6ecff"], ["Aldebaran", "α Tau", "Stier", 0, "#ffb875"],
+  ["Arktur", "α Boo", "Bärenhüter", 0, "#ffc880"], ["Antares", "α Sco", "Skorpion", 0, "#ff8668"],
+  ["Spica", "α Vir", "Jungfrau", 0, "#b0d4ff"], ["Atair", "α Aql", "Adler", 0, "#e8f3ff"],
+  ["Kapella", "α Aur", "Fuhrmann", 0, "#ffeba8"], ["Prokyon", "α CMi", "Kleiner Hund", 0, "#fff6dc"],
+  ["Regulus", "α Leo", "Löwe", 0, "#bddaff"], ["Deneb", "α Cyg", "Schwan", 0, "#dceeff"]
+];
 
+function erzeugeSternLabelTextur(name, kuerzel, farbe) {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 64;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "rgba(5, 13, 32, 0.72)"; ctx.strokeStyle = farbe; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(6, 8, 244, 48, 24); ctx.fill();
+  ctx.globalAlpha = 0.65; ctx.stroke(); ctx.globalAlpha = 1.0;
+  ctx.fillStyle = farbe; ctx.beginPath(); ctx.arc(30, 32, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(30, 32, 2.3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#f2f7ff"; ctx.font = "600 22px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(name, 46, 28);
+  ctx.fillStyle = farbe; ctx.font = "500 13px monospace"; ctx.fillText(kuerzel, 46, 46);
+  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
+  return tex;
+}
 export function initialisiereSternenLabels(szene) {
-  _labelGruppe.clear();
+  _labelGruppe.clear(); _labelGruppe.name = "HauptsternLabels"; _sternLabels = [];
+  const sternPos = gibSternPositionen();
+  HAUPTSTERNE.forEach(([name, kuerzel, sternbild, idxPos, farbe]) => {
+    const sb = STERNBILDER.find(s => s.name === sternbild);
+    const paar = sb?.indices?.[Math.min(idxPos, (sb?.indices?.length || 1) - 1)];
+    const basisPos = sternPos?.[paar?.[0]];
+    if (!basisPos) return;
+    const mat = new THREE.SpriteMaterial({ map: erzeugeSternLabelTextur(name, kuerzel, farbe), transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    const sprite = new THREE.Sprite(mat);
+    const labelPos = basisPos.clone().add(new THREE.Vector3(0, 2.1, 0));
+    sprite.position.copy(labelPos); sprite.renderOrder = 6;
+    _labelGruppe.add(sprite);
+    _sternLabels.push({ sprite, pos: labelPos, sternbild });
+  });
   szene.add(_labelGruppe);
 }
-
 export function aktualisiereSternenLabels(kamera) {
   _labelGruppe.visible = true;
+  if (!kamera || _sternLabels.length === 0) return;
+  kamera.getWorldDirection(_blickrichtung);
+  _labelGruppe.updateMatrixWorld();
+  for (let i = 0; i < _sternLabels.length; i++) {
+    const item = _sternLabels[i];
+    _tmpLabelPos.copy(item.pos).applyMatrix4(_labelGruppe.matrixWorld);
+    _tmpLabelDir.copy(_tmpLabelPos).sub(kamera.position);
+    const dist = _tmpLabelDir.length();
+    _tmpLabelDir.divideScalar(Math.max(0.001, dist));
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.30, 0.72);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 6.0, 18.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 110.0, 170.0));
+    const op = Math.min(1.0, blickFaktor * distFaktor * (_radarAktivesSb?.name === item.sternbild ? 1.0 : 0.92));
+    item.sprite.visible = op > 0.02; item.sprite.material.opacity = op;
+    const s = THREE.MathUtils.clamp(dist * 0.125, 3.6, 12.0);
+    item.sprite.scale.set(s, s * 0.25, 1);
+  }
 }
