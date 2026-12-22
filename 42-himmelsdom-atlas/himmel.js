@@ -45,12 +45,12 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
 
-  const mat = new THREE.ShaderMaterial({
-    uniforms: {
-      uGlobalSize: pipeline.holeUniform("uGlobalSize", 1.0),
-      uOpazitaet: pipeline.holeUniform("uOpazitaet", 0.92)
-    },
-    vertexShader: `
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uGlobalSize: pipeline.holeUniform("uGlobalSize", 1.0),
+        uOpazitaet: pipeline.holeUniform("uOpazitaet", 0.92)
+      },
+      vertexShader: `
       attribute vec3 color;
       attribute float aSpektral;
       attribute float aGroesse;
