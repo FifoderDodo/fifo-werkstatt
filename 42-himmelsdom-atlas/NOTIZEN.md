@@ -7080,3 +7080,12 @@ Uncaught ReferenceError: erzeugeGaswolken is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternenfeld(szene, anzahl = 5000) {\n  // ... (Code vorhan').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 759 (22.12.2026 20:10)
+Vorher verstanden: Ich ersetze den Stub `erzeugeGaswolken` in `himmel.js` durch eine echte Implementierung prozeduraler galaktischer Gaswolken mit mehreren Schichten, Tiefeneffekt (Parallaxe/Entfernungsskalierung) und Sternenlicht-Streuung, registriert in der zentralen RenderPipeline.
+
+Die neue Funktion erstellt 4 Gaswolken-Schichten mit individuellen Shadern, nutzt Curl-Noise für organische Bewegung, tiefeabhängige Opazität und Sternenlicht-Streuung über eine globale Zeit-Uniform. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
