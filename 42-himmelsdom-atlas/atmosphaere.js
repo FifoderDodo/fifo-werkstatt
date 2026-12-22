@@ -490,10 +490,10 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  const bloomSchwelle = opt.bloomSchwelle ?? 0.92;
-  const leuchtStaerke = opt.leuchtStaerke ?? 0.45;
+  const bloomSchwelle = opt.bloomSchwelle !== undefined ? opt.bloomSchwelle : 0.92;
+  const leuchtStaerke = opt.leuchtStaerke !== undefined ? opt.leuchtStaerke : 0.45;
   const pipe = getPipe();
-  if (pipe?.updateUniform) {
+  if (pipe && typeof pipe.updateUniform === 'function') {
     pipe.updateUniform("uBloomSchwelle", bloomSchwelle);
     pipe.updateUniform("uLeuchtStaerke", leuchtStaerke);
   }
