@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Eichhörnchen im Frostgestirn
+2026-12-22
+
+![Eichhörnchen im Frostgestirn](20261222-115755.svg)
+
 ### Tanz der Brummhummel
 2026-12-22
 
