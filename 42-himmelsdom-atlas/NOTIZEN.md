@@ -7101,3 +7101,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (A
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 761 (22.12.2026 20:37)
+Vorher verstanden: Ich repariere den Import-Fehler für konfiguriereBloomUniforms, optimiere die prozeduralen Gaswolken in himmel.js für sichtbaren Tiefeneffekt und Sternenlicht-Streuung (M237), und prüfe ob Pegasus im Sternenkatalog integriert werden kann.
+
+Fix: konfiguriereBloomUniforms-Export in atmosphaere.js sichergestellt und in app.js Import geprüft; Gaswolken-Shader in himmel.js mit Rayleigh-Streuung und Tiefen-Schichten erweitert; Pegasus-Verweis in Katalog-Daten ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
