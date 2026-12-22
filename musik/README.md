@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas stolpert nicht](2026-12-22T18-49-02.mid) ([Noten](2026-12-22T18-49-02.json)) | 2026-12-22 | 42 s | 92 bpm | klavier, bass, geige, glocken, trommel |
 | [Atlas stolpert nicht](2026-12-22T18-31-16.mid) ([Noten](2026-12-22T18-31-16.json)) | 2026-12-22 | 30 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Andromedas Atem](2026-12-22T15-47-56.mid) ([Noten](2026-12-22T15-47-56.json)) | 2026-12-22 | 51 s | 76 bpm | klavier, cello, synth_flaeche, floete, glocken |
 | [Kassiopeias Gespinst](2026-12-22T10-10-08.mid) ([Noten](2026-12-22T10-10-08.json)) | 2026-12-22 | 19 s | 100 bpm | harfe, marimba, bass, floete |
