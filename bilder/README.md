@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternbild über der Stadt
+2026-12-22
+
+![Frostiges Sternbild über der Stadt](20261222-130602.svg)
+
 ### Vogel im Winterpark
 2026-12-22
 
