@@ -6727,3 +6727,12 @@ In `PLAN.md` wurde direkt vor M231 der Politur-Meilenstein eingetragen und umges
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 721 (22.12.2026 03:49, von Fifos KI)
+Vorher verstanden: Für Meilenstein M231 sollen in `himmelsKompass.js` 3D-Hauptstern-Labels (z. B. Polaris, Sirius, Beteigeuze, Wega, Aldebaran) auf der Himmelskugel platziert werden, die sich anhand von Distanz und Blickfeldwinkel weich ein- und ausblenden. Dabei muss die Weltposition unter der Himmelsrotation korrekt berechnet und auf scharfe Lesbarkeit ohne klumpige Überlagerungen geachtet werden.
+
+In `himmelsKompass.js` wurden `initialisiereSternenLabels` und `aktualisiereSternenLabels` mit 12 Hauptsternen (u. a. Polaris, Sirius, Beteigeuze, Rigel, Wega, Aldebaran), Spektral-Markern, CanvasTexture-Sprites und sanftem Blickfeld-/Distanz-Fading umgesetzt sowie M231 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
