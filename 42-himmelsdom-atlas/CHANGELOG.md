@@ -955,3 +955,11 @@
 ## Version 237 – 22.12.2026
 - Meilenstein: M228: Visuelle Aufwertung der Sternbild-Verbindungslinien mit sanftem Tiefen-Fading und Hauptstern-Markern.
 - In `katalogDaten.js` wurde die invertierte `seite`-Dimming-Logik bei `SternbildLinien` und `HauptsternMarker` durch ein weiches Distanz-Tiefen-Fading ersetzt, die Linien-Opazität samt Endpunkt-Verjüngung angehoben und die Hauptstern-Marker auf 13–24 px mit klarem Ring- und 4-Strahl-Fadenkreuz-Shader vergrößert; nach erfolgreicher Browser-Prüfung (Konsole leer, `BROWSER OK`, `SELBSTTEST OK`) wurde 
+
+## Version 238 – 22.12.2026
+- Meilenstein: M229: Lebendige Ekliptik- und Tierkreis-Markierungen am Himmelsäquator für bessere Orientierung.
+- In `himmelsKompass.js` wurden der Himmelsäquator und die geneigte Ekliptik mit 5°/15°/30°-Teilstrichen, pulsierenden Äquinoktial- und 30°-Knoten, 12 prozeduralen Tierkreis-Medaillons (Symbol, Name, Gradzahl) sowie einer animierten Sonnen-Markierung aufgebaut und im Browser sichtbar geprüft; anschließend wurde M229 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 239 – 22.12.2026
+- Meilenstein: M230: Interaktives 360°-Sektor-Radar mit Blickfeld-Kegel und Azimut-Kompass-HUD oben links/mittig in `himmelsKompass.js`.
+- In `PLAN.md` wurden vier neue Meilensteine (M230–M233) für Version 239 ergänzt und M230 umgesetzt: `app.js` initialisiert nun das Azimut-Kompass-HUD oben mittig, und `himmelsKompass.js` ersetzt den „RADAR BEREIT“-Platzhalter durch ein interaktives 360°-Sektor-Radar oben links mit projizierten Sternbild-Punkten, Blickfeld-Kegel, Hover-Anzeige und Klick-Fokus.
