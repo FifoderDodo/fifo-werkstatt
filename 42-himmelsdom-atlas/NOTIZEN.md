@@ -7166,3 +7166,13 @@ Gaswolken-Shader (Vertex/Fragment) mit Rayleigh/Mie-Streuung, Noise-Turbulenz un
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'add')
 ```
+
+## Teil 768 (22.12.2026 23:48)
+Vorher verstanden: Ich erstelle den sichtbaren Kern der prozeduralen Gaswolken (M237) indem ich in atmosphaere.js einen Gaswolken-Shader mit 3D-Noise, Tiefeneffekt und Streuung implementiere und in app.js die Erzeugungsfunktion aufrufe und das Mesh der himmelRotation hinzufüge – der letzte Fehler war ein undefined-Parent beim .add().
+
+Gaswolken-Shader (Vertex/Fragment) mit 3D-Simplex-Noise, Raymarching-Tiefe und Mie/Rayleigh-Streuung in atmosphaere.js hinzugefügt; erzeugeGaswolken()-Funktion erstellt Mesh und registriert es in der Pipeline; in app.js Aufruf ergänzt und an himmelRotation angehängt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element 'ATLAS' in der linken unteren Ecke und dem Hinweis 'Ziehen: Drehen • Stern wählen'.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer und schwarz; es sind keinerlei Sterne, Himmelskörper oder 3D-Objekte zu sehen; die Szene ist nicht geladen oder gerendert; das UI wirkt verloren auf dem dunklen Hintergrund. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {…}').)
+```
