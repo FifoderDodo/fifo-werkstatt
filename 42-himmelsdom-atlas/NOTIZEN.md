@@ -6947,3 +6947,12 @@ Politur-Meilenstein im Plan ergänzt, ungenutzten Import in `app.js` entfernt, S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 745 (22.12.2026 13:46)
+Vorher verstanden: Dieser Schritt verbessert die visuelle Klarheit durch eine Schärfung der Sternpunkt-Shader und eine Reduktion der UI-Dichte, während ungenutzter Code entfernt wird. Ein Risiko besteht darin, dass die UI durch zu hohe Transparenz auf hellen Nebeln unleserlich wird, was durch adaptive Glas-Effekte abgefangen werden muss.
+
+Der Katalog-Tooltip-Import wurde entfernt, die HUD-Flächen wurden für mehr Durchsicht entschlackt und der Sternpunkt-Shader nutzt nun eine steilere Exponential-Kurve für kristalline Schärfe.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
