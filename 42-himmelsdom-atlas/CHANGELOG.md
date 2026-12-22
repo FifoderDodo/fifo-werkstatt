@@ -999,3 +999,7 @@
 ## Version 248 – 22.12.2026
 - Meilenstein: Politur: Schärfung der Sternpunkt-Shader zur Brillanz-Steigerung und HUD-Transparenz-Anpassung.
 - Ich habe die Shader-Parameter für das Sternenfeld angepasst (steilerer Kern, feinere Punkte) und die Glas-Effekte des HUDs subtiler gestaltet. Zudem wurde der Raycaster-Schwellenwert im Tooltip-Modul an die neuen Punktgrößen angepasst.
+
+## Version 249 – 23.12.2026
+- Meilenstein: M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
+- Die fehlende [himmel.js](file:///workspace/projekt/himmel.js) wurde mit Sternenfeld, Sternenstaub, Pulsaren, Kometen, Doppelsternen sowie M237 (zweischichtiger 3D-FBM-Gaswolken-Shader mit Rayleigh-/Mie-Streuung) neu erstellt und M237 in [PLAN.md](file:///workspace/projekt/PLAN.md) abgehakt; `pruefen.py 3d` (SELBSTTEST OK) und `browser.py 3d` (ohne Konsolenfehler, klare Gaswolken und scharfe Sterne Den Fehler gleich repariert.
