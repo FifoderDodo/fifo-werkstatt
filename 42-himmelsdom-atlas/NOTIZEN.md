@@ -6736,3 +6736,12 @@ In `himmelsKompass.js` wurden `initialisiereSternenLabels` und `aktualisiereSter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 722 (22.12.2026 04:06, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die 3D-Hauptstern-Labels (M231) in `himmelsKompass.js`, indem 14 Hauptsterne über ihre Sternbilder aus `STERNBILDER` und `gibSternPositionen()` mit Spektral-Markern und `CanvasTexture`-Sprites verknüpft sowie sanft über Blickfeld und Distanz ein- und ausgeblendet werden. Dabei könnte die Weltmatrix von `_labelGruppe` unter der rotierenden Himmelskugel veraltet sein ode
+
+In `himmelsKompass.js` wurden `initialisiereSternenLabels` und `aktualisiereSternenLabels` für 14 Hauptsterne (u. a. Polaris, Sirius, Beteigeuze, Wega, Aldebaran, Arktur, Kapella) mit Spektral-Symbolen sowie sanftem Blickfeld- und Distanz-Fading umgesetzt und M231 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
