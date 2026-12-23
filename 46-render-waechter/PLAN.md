@@ -10,4 +10,3 @@ werkzeug.py: pruefe_timeout(jetzt, letzter, schwelle) -> bool, gerufen von fehls
 werkzeug.py: fehlschlag(daten) -> dict, Haupteinstiegspunkt
 werkzeug.py: ki_lesen(rat, erlaubte) -> list, Hilfsfunktion für KI-Antworten
 werkzeug.py: handle_restart(instanz_id) -> str, gerufen von fehlschlag
-werkzeug.py: generiere_status_bericht(instanz_id, letzter_herzschlag, jetzt, fehler_liste) -> str, Status-Report
