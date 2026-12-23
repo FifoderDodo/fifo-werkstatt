@@ -331,3 +331,12 @@ FERTIG: Alle Punkte des Plans sind abgeschlossen; ich habe die fehlerhafte Kinde
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 37 (24.12.2026 00:40, von Fifos KI)
+Vorher verstanden: Dieser Schritt hebt das Sternbild Orion mit seinen charakteristischen Sternfarben (warmes Orange für Beteigeuze, Eisblau für Rigel) stärker hervor und ergänzt den offenen Sternhaufen der Plejaden oberhalb von Orion. Dabei muss darauf geachtet werden, dass sich die Plejaden nicht mit bestehenden Sternbildern überschneiden und die zarte, realistische Lichtpunkt-Ästhetik erhalten bleibt.
+
+FERTIG: Orion leuchtet nun mit realistischen Sternfarben prominenter am Himmel, der Sternhaufen der Plejaden wurde oberhalb von Orion ergänzt, und der neue Punkt ist in `PLAN.md` abgehakt; `pruefen.py` und `browser.py` liefen ohne Fehler durch.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
