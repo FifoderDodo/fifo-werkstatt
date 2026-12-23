@@ -5,7 +5,7 @@ import { Store, Events } from "./app.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 320.0, // Nadelscharfe Sternkerne mit sauberem Antialiasing
+    KERN_EXPONENT: 68.0, // Ausgewogener, strahlender Sternkern
     BLOOM_SCHWELLE: 0.98,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -14,9 +14,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 21.0,
-    MIN_PUNKTGROESSE: 1.2, // Vermeidet 1px-Aliasing-Flackern
-    MAX_PUNKTGROESSE: 3.4,
+    BASIS_GROESSE: 46.0,
+    MIN_PUNKTGROESSE: 1.6, // Feine Hintergrundsterne sichtbar halten
+    MAX_PUNKTGROESSE: 7.5, // Helle Hauptsterne mit spuerbarer Groessenabstufung
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -244,8 +244,8 @@ const FUNKEL_VERTEX_SHADER = `
     // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
     vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
 
-    float sternSkala = clamp(max(aGroesse, 1.0) * 0.45, 0.55, 1.95);
-    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + dist * 0.15);
+    float sternSkala = clamp(aGroesse * 0.72, 0.45, 2.2);
+    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + dist * 0.038);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
     gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
     vPointSize = gl_PointSize;
@@ -315,22 +315,22 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Politur: Steilere Kurve für "Anti-Fuzzy" Kern
-    float praezision = clamp(uAntiFuzzy, 1.0, 6.0);
-    float randWeich = 1.0 - smoothstep(0.75, 1.0, d); 
+    // Kristalliner Kern + zartes Halo + dezente Beugungs-Spikes fuer helle Sterne
+    float praezision = clamp(uAntiFuzzy * 0.35, 0.8, 2.2);
+    float randWeich = 1.0 - smoothstep(0.72, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    // Kristalliner Kern-Gradient: steiles d^2-Profil für feine Lichtpunkte ohne Klumpen
-    float kern = exp(-d * d * uKernExponent * 0.08 * praezision * taaDaempfung) * (1.0 - d);
-    float innen = exp(-d * d * 42.0) * 0.14;
-    float halo = exp(-d * d * 18.0) * (1.0 - d) * 0.001;
+    float kern = exp(-d * d * 14.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 4.2) * 0.36 * (1.0 - d);
+    float spike = (exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 5.5) + exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 5.5))
+      * smoothstep(3.8, 6.2, vPointSize) * 0.65;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.92 + innen * 0.12, 0.0, 0.95));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.85 + spike * 0.5, 0.0, 0.95));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 2.4 + innen + halo) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 1.45 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
