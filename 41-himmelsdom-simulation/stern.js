@@ -154,8 +154,10 @@ export function erzeugeSternbilder() {
     {
       name: "Orion",
       punkte: [[-0.45, -0.05, -0.85], [-0.22, -0.02, -0.90], [-0.36, -0.18, -0.88], [-0.32, -0.20, -0.89], [-0.28, -0.22, -0.89], [-0.44, -0.40, -0.80], [-0.20, -0.38, -0.82]],
+      punktFarben: [0xff9a62, 0xb8ddff, 0xeef6ff, 0xffffff, 0xeef6ff, 0xaaccff, 0x99ccff],
       linien: [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [0, 1], [5, 6]],
       farbe: 0x88ccff,
+      prominent: true,
     },
     {
       name: "Kassiopeia",
@@ -177,15 +179,33 @@ export function erzeugeSternbilder() {
       new THREE.Vector3(...p).normalize().multiplyScalar(STERN_RADIUS * 0.96)
     );
 
-    // Leuchtende Hauptsterne des Sternbilds
+    // Leuchtende Hauptsterne des Sternbilds (optional mit individuellen Sternfarben)
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
+    const haloMat = new THREE.PointsMaterial({
+      color: sb.punktFarben ? 0xffffff : sb.farbe,
+      size: sb.prominent ? 14.5 : 12.0,
+      map: textur,
+      vertexColors: Boolean(sb.punktFarben),
+      transparent: true,
+      opacity: sb.prominent ? 0.34 : 0.2,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    if (sb.punktFarben) {
+      const farben = new Float32Array(sb.punktFarben.length * 3);
+      sb.punktFarben.forEach((hex, idx) => {
+        const c = new THREE.Color(hex);
+        farben[idx * 3] = c.r;
+        farben[idx * 3 + 1] = c.g;
+        farben[idx * 3 + 2] = c.b;
+      });
+      geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+    }
+
+    sbgruppe.add(new THREE.Points(geo, haloMat));
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: sb.farbe, size: 12.0, map: textur,
-      transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false,
-    })));
-    sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xffffff, size: 3.5, map: textur,
-      transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: 0xffffff, size: sb.prominent ? 4.2 : 3.5, map: textur,
+      transparent: true, opacity: sb.prominent ? 0.85 : 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
 
     // Hauchzarte, poetische Verbindungslinien
@@ -193,12 +213,30 @@ export function erzeugeSternbilder() {
     sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: sb.farbe, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, transparent: true, opacity: sb.prominent ? 0.16 : 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
     gruppe.add(sbgruppe);
   });
+
+  // Offener Sternhaufen der Plejaden (Siebengestirn) oberhalb von Orion
+  const plejadenOffsets = [
+    [0.0, 0.0], [0.016, 0.011], [0.029, 0.004], [0.012, -0.014],
+    [-0.016, 0.009], [-0.024, -0.006], [0.004, 0.022],
+  ];
+  const plejadenCoords = plejadenOffsets.map(([dx, dy]) =>
+    new THREE.Vector3(-0.08 + dx, 0.05 + dy, -0.96).normalize().multiplyScalar(STERN_RADIUS * 0.96)
+  );
+  const plejadenGeo = new THREE.BufferGeometry().setFromPoints(plejadenCoords);
+  const plejadenGruppe = new THREE.Group();
+  plejadenGruppe.add(new THREE.Points(plejadenGeo, new THREE.PointsMaterial({
+    color: 0x7ab8ff, size: 16.0, map: textur, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false,
+  })));
+  plejadenGruppe.add(new THREE.Points(plejadenGeo, new THREE.PointsMaterial({
+    color: 0xdaf0ff, size: 4.0, map: textur, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
+  })));
+  gruppe.add(plejadenGruppe);
 
   // Besonderer Extra-Stern (Leitstern) zwischen Großem Wagen und Kassiopeia
   const extraPos = [new THREE.Vector3(0.02, 0.34, -0.96).normalize().multiplyScalar(STERN_RADIUS * 0.98)];
