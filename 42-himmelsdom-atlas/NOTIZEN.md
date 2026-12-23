@@ -7257,3 +7257,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M240; doppeltes M237 entfernt, ung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 778 (23.12.2026 08:38)
+Vorher verstanden: Dieser Schritt verfeinert die Gaswolken-Shader-Parameter für organischere Nebel, bereinigt das doppelte M237 im Plan und entfernt ungenutzte Imports sowie redundante Uniform-Defaults. Dabei muss darauf geachtet werden, dass die visuellen Änderungen subtil und organisch wirken, ohne die Performance zu beeinträchtigen.
+
+Doppeltes M237 in PLAN.md entfernt (nur in Version 243 behalten), Politur-Meilenstein abgehakt, ungenutzter Import `aktualisiereDeepSpaceNebel` aus app.js gestrichen, Gaswolken-Parameter in app.js für lebendigere Animation angepasst, redundante Uniform-Defaults in atmosphaere.js durch Verweis auf SHADER_KONSTANTEN ersetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
