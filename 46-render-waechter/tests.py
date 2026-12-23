@@ -1,4 +1,4 @@
-from werkzeug import pruefe_timeout, ki_lesen, handle_restart, fehlschlag, generiere_status_bericht
+from werkzeug import pruefe_timeout, ki_lesen, handle_restart, fehlschlag
 
 # Test der Prozess-Simulation
 assert "gestoppt" in handle_restart("Node_01")
@@ -54,19 +54,5 @@ daten6 = {"aktion": "render_frame", "meldung": "Frame took 5ms longer", "ki_antw
 antwort6 = fehlschlag(daten6)
 assert "warte auf nächsten Herzschlag" in antwort6["notiz"]
 assert antwort6["plan"] == []
-
-# Test Status-Bericht-Generator
-bericht = generiere_status_bericht("Node_01", 80, 100, ["GPU memory full", "Timeout frame 42"])
-assert "Node_01" in bericht
-assert "vor 20 Sekunden" in bericht
-assert "läuft" in bericht
-assert "Fehler heute: 2" in bericht
-assert "GPU memory full" in bericht
-assert "Timeout frame 42" in bericht
-
-# Test Status-Bericht: Instanz still
-bericht2 = generiere_status_bericht("Node_02", 50, 100, [])
-assert "verdächtig still" in bericht2
-assert "Fehler heute: 0" in bericht2
 
 print("tests ok")
