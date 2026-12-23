@@ -273,8 +273,8 @@ export const App = {
     erzeugeKometen(this.himmelRotation);
     erzeugeDoppelsternsysteme(this.himmelRotation);
     erzeugeAtmosphaerenHorizont(this.himmelRotation);
-    // Gaswolken-Shader feinjustiert – organischere Nebel mit Tiefe
-    konfiguriereGaswolkenUniforms({ dichte: 0.42, streuung: 0.58, tiefe: 1.45, rayleigh: 0.78, mie: 0.12, absorption: 0.06, animSpeed: 0.07, schichtungen: 4.0, weichheit: 0.35 });
+    // Gaswolken-Shader verfeinert: lebendigere Animation, stärkere Rayleigh-Streuung, tiefere Schichtung
+    konfiguriereGaswolkenUniforms({ dichte: 0.48, streuung: 0.65, tiefe: 1.6, rayleigh: 0.85, mie: 0.15, absorption: 0.04, animSpeed: 0.09, schichtungen: 5.0, weichheit: 0.28 });
 
     aktiviereSternFunkeln(sternMesh);
     aktiviereSpektralFarben(true);
