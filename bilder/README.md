@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Sternenkarte
+2026-12-23
+
+![Frostige Sternenkarte](20261223-101849.svg)
+
 ### Sternenatlas der Frostnacht
 2026-12-23
 
