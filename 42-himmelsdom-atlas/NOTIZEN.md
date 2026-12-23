@@ -7212,3 +7212,12 @@ Neue Funktion `erzeugeDeepSkyObjekte` in `himmel.js` hinzugefügt, die Plejaden 
 ```
 Uncaught ReferenceError: erzeugeDeepSkyObjekte is not defined
 ```
+
+## Teil 773 (23.12.2026 01:55, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert `erzeugeDeepSkyObjekte` und `aktualisiereDeepSkyObjekte` in `himmel.js` und bindet den Aufruf sauber in `app.js` ein, sodass Plejaden (M45), Orionnebel (M42) und Andromedagalaxie (M31) im sichtbaren Bereich der Himmelskugel als leuchtende 3D-Sternhaufen bzw. Nebel- und Spiralknoten erscheinen. Dabei kann schiefgehen, dass ein Export fehlt (`ReferenceError`), Objekte hi
+
+Die drei sichtbaren 3D-Deep-Sky-Objekte (M45 Plejaden als blauer Sternhaufen mit Reflexionsnebel, M42 Orionnebel als zweifarbiger Emissionsnebel mit Trapez und M31 Andromeda als geneigte Spiralgalaxie) wurden in `himmel.js` ergänzt, in `app.js` eingebunden, im Browser per Foto verifiziert und in `PLAN.md` (M239) abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
