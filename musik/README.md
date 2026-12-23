@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion-Splitter](2026-12-23T19-17-42.mid) ([Noten](2026-12-23T19-17-42.json)) | 2026-12-23 | 21 s | 92 bpm | klavier, bass, trommel, glocken |
 | [Schneckenspur im Nebel](2026-12-23T16-44-01.mid) ([Noten](2026-12-23T16-44-01.json)) | 2026-12-23 | 66 s | 58 bpm | klavier, bass, glocken, floete |
 | [Sternenstaub unter dem Schnabel](2026-12-22T22-49-38.mid) ([Noten](2026-12-22T22-49-38.json)) | 2026-12-22 | 27 s | 76 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub unter dem Schnabel](2026-12-22T22-41-59.mid) ([Noten](2026-12-22T22-41-59.json)) | 2026-12-22 | 18 s | 105 bpm | klavier, bass, glocken, synth_flaeche |
