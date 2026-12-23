@@ -56,11 +56,11 @@ export const Renderer = {
     }
   },
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
-    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.15 : 0.65);
-    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 5.8 : 3.4);
-    konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.98 : 0.92, leuchtStaerke: kontrastHoch ? 2.4 : 1.8 });
+    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.25 : 0.85);
+    this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 5.8 : 4.4);
+    konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.98 : 0.94, leuchtStaerke: kontrastHoch ? 0.36 : 0.20 });
     konfiguriereSternLOD({ nahDistanz: 6.0, fernDistanz: 500.0, minOpazitaet: 0.9 });
-    justiereClusterHalo({ weichheit: 0.38, kernKontrast: 2.7 });
+    justiereClusterHalo({ weichheit: 0.26, kernKontrast: 4.0 });
   },
   resetKamera() {
     this.kamera.position.set(0, 5.5, 34.0);
