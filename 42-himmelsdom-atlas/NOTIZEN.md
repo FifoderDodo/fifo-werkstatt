@@ -7335,3 +7335,13 @@ app.js radikal entkernt; RenderPipeline und SimulationController nach RenderLoop
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der lediglich eine kleine Kontrollbox für den ATLAS-Modus und einen Text 'Ziehen: Drehen • Stern wählen' unten in der). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist bis auf UI-Elemente komplett leer; es sind keine Sterne, Galaxien oder 3D-Objekte sichtbar, was das Hauptziel der Anwendung verfehlt. Die Szene ist dunkel und zeigt keine inhaltlichen Details. Da die zentrale Funktion der 3D-Visualisierung nicht gegeben ist, ist das Bild als fehle Behebe genau das.
 ```
+
+## Teil 786 (23.12.2026 11:51)
+Vorher verstanden: Ich entkoppele `app.js` in die spezialisierten Module `SceneBootstrap.js` (Bühnen-, Kamera-, Szene- und Pipeline-Setup) und `RenderLoop.js` (Simulations-Timing und Frame-Loop). Dabei behebe ich die falsche Initialisierungsreihenfolge der Uniforms, die zuvor bei der Brillanzanpassung zu einem Absturz und damit zu einem schwarzen Bildschirm führte, und halte das 12-Dateien-Limit ein.
+
+`app.js` schlank als Orchestrierungs-Modul aufgebaut, `SceneBootstrap.js` und `RenderLoop.js` neu angelegt, Hilfsfunktionen aus `buehne.js` und `katalogDaten.js` konsolidiert und `PLAN.md` aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leerer, dunkelblauer Bildschirm ohne jegliche sichtbare Sterne, Himmelsobjekte oder 3D-Elemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist vollständig leer. Es sind keine Sterne, Teilchen oder 3D-Inhalte erkennbar. Die Szene ist nicht geladen oder nicht sichtbar. Das GUI-Element unten links ist vorhanden, aber die eigentliche inhaltliche Darstellung des Himmelsdoms fehlt komplett. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; waehleSternbildGlobal(sb); App = {…}').)
+```
