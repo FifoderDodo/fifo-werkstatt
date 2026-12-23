@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelsdom: Funkelnde Plejaden
 2026-12-23
 
-![Serie Himmelsdom: Funkelnde Plejaden](20261223-155543.svg)
+![Serie Himmelsdom: Funkelnde Plejaden](20261223-160429.svg)
 
 ### Orions Frostwacht: Geometrisches Echo
 2026-12-23
