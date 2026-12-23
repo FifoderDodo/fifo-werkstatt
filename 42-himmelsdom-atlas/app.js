@@ -18,7 +18,15 @@ export const Store = {
   emit(e, p) { (this._subs.get(e) || []).forEach(cb => cb(p)); },
   hydriere() { Object.keys(this._state).forEach(k => this.emit(k, this._state[k])); }
 };
-export const Events = { SPEKTRAL_TOGGLE: "ui:spektral" };
+export const Events = {
+  SPEKTRAL_TOGGLE: "ui:spektral",
+  FOKUS_WECHSEL: "fokus:wechsel",
+  BESUCHT_AENDERUNG: "besucht:aenderung",
+  NOTIZ_AENDERUNG: "notiz:aenderung",
+  TOUR_START: "tour:start",
+  TOUR_STOPP: "tour:stopp",
+  LESEZEICHEN_AENDERUNG: "lesezeichen:aenderung"
+};
 window.THREE = THREE;
 
 export function resetKameraAufStandard() { Renderer.resetKamera(); }
@@ -42,15 +50,11 @@ export const App = {
   },
 
   starte() {
-    const { szene, kamera, renderer } = buehne(0x030714);
-    this.szene = szene;
-    this.kamera = kamera;
-    this.renderer = renderer;
-    
-    steuerung(this.kamera, this.renderer);
-
-    this.kamera.position.set(0, 20, 50);
-    this.kamera.lookAt(0, 0, 0);
+    Renderer.initialisiere();
+    initialisiereAtmosphaereUniforms(Renderer.pipeline);
+    this.szene = Renderer.szene;
+    this.kamera = Renderer.kamera;
+    this.renderer = Renderer.gl;
 
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
@@ -129,7 +133,7 @@ export const App = {
 
     const me = this;
     let _letzteZeit = performance.now();
-    los(() => {
+    Renderer.los(() => {
       const time = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (time - _letzteZeit) * 0.001));
       _letzteZeit = time;
