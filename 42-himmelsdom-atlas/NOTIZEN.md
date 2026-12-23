@@ -7308,3 +7308,12 @@ Vorher verstanden: Entkopplung der Architektur durch Auslagern der System-Klasse
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem funktionalen UI-Kasten in der unteren linken Ecke und einem Anweisungstext in der unteren Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bereich, der die 3D-Szene (den Himmelsdom) darstellen sollte, ist komplett leer und schwarz. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Die Szene ist faktisch nicht vorhanden oder nicht geladen. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (Bootstrap Logik)\nApp.init = async () => {\n  const { szene, kamera, rende').)
 ```
+
+## Teil 783 (23.12.2026 11:05)
+Vorher verstanden: In diesem Schritt entkoppeln wir `app.js`, indem wir RenderPipeline, SimulationController, SceneController sowie den zentralen State-Store in das neue Modul `RenderLoop.js` auslagern und `stateMachine.js` verschmelzen, um die 12-Dateien-Grenze einzuhalten. Risiken sind fehlerhafte Modul-Re-Exporte oder unterbrochene Initialisierungsabläufe der WebGL-Render-Schleife, was zu einem schwarzen Bildschi
+
+`RenderLoop.js` erstellt und als Subsystem-Modul eingebunden; `app.js` gestrafft und State-Machine dort integriert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem UI-Element in der Ecke links unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist völlig leer, es sind weder Sterne noch astronomische Objekte sichtbar. Der Inhalt ist für einen Atlas als nicht existent zu bewerten. Behebe genau das.
+```
