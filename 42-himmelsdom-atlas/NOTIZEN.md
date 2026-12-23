@@ -7403,3 +7403,12 @@ Alle `./stateMachine.js`-Importe auf `./app.js` umgestellt, `Events` vervollstä
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 793 (24.12.2026 00:11, von Fifos KI)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M241 um, indem das Fokus-Retikel in `kameraSteuerung.js` um eine pulsierende radiale Fokus-Aura, gegenläufige Orbital-Bögen und 3D-Tiefen-Markierungen (Vorder-/Rückebene und Tiefen-Strahlen) erweitert wird und `highlightSternbilderIn3D` in `himmel.js` die einzelnen Sterne des ausgewählten Sternbildes mit pulsierenden Aura-Markern hervorhebt; dabei könnten fehlende 
+
+Animierte Fokus-Aura (weiche Radial-Aura, gegenläufige Orbital-Bögen), 3D-Tiefen-Markierungen und Stern-Fokus-Marker beim Auswählen eines Sternbildes implementiert, im Browser per Klick auf „Altar“ geprüft und M241 in `PLAN.md` samt Rückblick abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
