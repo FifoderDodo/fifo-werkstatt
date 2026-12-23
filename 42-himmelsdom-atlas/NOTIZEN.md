@@ -7421,3 +7421,12 @@ In `app.js` wird nun beim Start automatisch Orion fokussiert, sodass die animier
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 795 (24.12.2026 00:33, von Fifos KI)
+Vorher verstanden: Dieser Schritt trägt 4 neue sichtbare Meilensteine für die nächste Hauptversion in PLAN.md ein und setzt M242 um, indem die Sternen-Punktgrößen, der Funkel-Fragment-Shader und die Sternbild-Linien in atmosphaere.js, himmel.js und katalogDaten.js überarbeitet werden; schiefgehen kann dabei ein Überstrahlen oder Auslöschen der Sterne durch zu starke Exponential-Dämpfung (uAntiFuzzy * uKernExponent).
+
+In `PLAN.md` wurden vier neue Meilensteine (M242–M245) für Version 260 eingetragen und M242 umgesetzt sowie nach Browser-Prüfung abgehakt: Die Sterne zeigen nun klare Magnituden-Abstufungen mit zarten Beugungs-Spikes bei hellen Hauptsternen, und die Sternbild-Linien sind deutlich kontrastreicher sichtbar.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
