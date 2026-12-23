@@ -7221,3 +7221,12 @@ Die drei sichtbaren 3D-Deep-Sky-Objekte (M45 Plejaden als blauer Sternhaufen mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 774 (23.12.2026 02:15, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde behebt die sichtbare HUD-Überlappung oben rechts zwischen `Shader-Registry: 6` und `Sternen-Reise starten`, verknüpft das fehlende `uAntiFuzzy`-Uniform im Sternfunkel-Shader für saubereres Antialiasing, schärft die 3D-Sternlabels und entfernt doppelte bzw. tote Einträge (`aktualisiereDeepSpaceNebel`, doppelter M237-Eintrag in `PLAN.md`). Dabei kann ein falscher Abstand oben rec
+
+Politur-Meilenstein vor M240 ergänzt und umgesetzt: `Sternen-Reise starten` und `#shaderRegistryPanel` in `kameraSteuerung.js` bzw. `index.html` sauber unterhalb von `Shader-Registry` positioniert, `uAntiFuzzy` sowie `MIN_PUNKTGROESSE`/`MAX_PUNKTGROESSE` in `atmosphaere.js` und `LinearFilter` für Sternlabels in `himmelsKompass.js` verfeinert sowie ungenutztes `aktualisiereDeepSpaceNebel` und den d
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
