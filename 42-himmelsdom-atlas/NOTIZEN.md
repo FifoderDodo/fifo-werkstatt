@@ -7381,3 +7381,16 @@ Vorher verstanden: Dieser Schritt entkoppelt die verbleibende Initialisierungslo
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem UI-Element in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist völlig leer, keine Sterne oder Teilchen sind sichtbar. Das Interface ist minimal, aber der Hauptinhalt der Szene fehlt komplett. Es ist eine Fehlfunktion oder ein Darstellungsfehler. Behebe genau das.
 ```
+
+## Teil 791 (23.12.2026 23:39)
+Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungslogik und die Render-Schleife aus `app.js` in die neuen Module `RenderLoop.js` und zentralisiert das Scene-Setup, um das "God Object" zu eliminieren und die Sichtbarkeit durch eine stabilere Kamerapositionierung zu gewährleisten. Dabei kann die Referenzierung der globalen Szene-Objekte bei Fehlern im Modul-Graph die Darstellung unterbrechen.
+
+`app.js` wurde auf ein Minimum reduziert; die Render-Schleife liegt nun in `RenderLoop.js`, die initiale Setup-Logik wandert in `SceneBootstrap.js`. Die Kamera wurde auf eine stabilere Distanz gesetzt, um das "schwarze Bildschirm"-Problem zu lösen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'export const App = {\n  pipeline: null,\n  himmelRotation: null,\n  simulation: nul').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
