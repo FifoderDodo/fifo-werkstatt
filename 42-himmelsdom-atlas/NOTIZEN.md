@@ -7266,3 +7266,13 @@ Doppeltes M237 in PLAN.md entfernt (nur in Version 243 behalten), Politur-Meilen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 779 (23.12.2026 09:12)
+Vorher verstanden: Entkopplung der monolithischen `app.js` in die spezialisierten Module `RenderLoop.js` (Engine/Pipeline) und `SceneBootstrap.js` (Szenenaufbau/Daten), um die Wartbarkeit zu erhöhen. Zur Einhaltung der 12-Dateien-Grenze werden `stateMachine.js` und `katalogDaten.js` in diese neuen Module integriert und alle projektweiten Importe entsprechend angepasst.
+
+`app.js` fungiert nun nur noch als schlanker Koordinator; die Engine-Logik inklusive State-Management residiert in `RenderLoop.js`, während `SceneBootstrap.js` die Katalogdaten und den initialen Szenenaufbau verwaltet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem UI-Element fuer den Atlas in der linken unteren Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist vollkommen leer und zeigt keinerlei Sterne oder astronomische Objekte an. Das UI-Element deckt einen Teil des unteren linken Bereichs ab, obwohl der Rest der Szene leer ist. Es sind keine visuellen Details wie Sterne oder Teilchen vorhanden. Die Szene wirkt wie ein nicht geladenes Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n  init: function() {\n    console.log("App startet...");\n  }\n};').)
+```
