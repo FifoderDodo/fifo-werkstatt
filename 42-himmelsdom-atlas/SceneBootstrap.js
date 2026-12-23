@@ -40,7 +40,7 @@ export class RenderPipeline {
 }
 
 export const Renderer = {
-  szene: null, kamera: null, gl: null, pipeline: null,
+  szene: null, kamera: null, gl: null, pipeline: null, drosselFaktor: 1.0,
   initialisiere() {
     const setup = buehne(0x030714);
     this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer;
@@ -48,6 +48,12 @@ export const Renderer = {
     this.resetKamera();
     this.steuerZiel = steuerung(this.kamera, this.gl);
     this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
+  },
+  validiereKamera() {
+    if (!this.kamera) return;
+    if (isNaN(this.kamera.position.x) || Math.abs(this.kamera.position.x) > 10000) {
+      this.resetKamera();
+    }
   },
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
     this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.15 : 0.65);
