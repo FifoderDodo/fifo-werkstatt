@@ -3,7 +3,7 @@
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 380.0, // Erhöht für nadelscharfe Sternkerne
+    KERN_EXPONENT: 320.0, // Nadelscharfe Sternkerne mit sauberem Antialiasing
     BLOOM_SCHWELLE: 0.98,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
@@ -12,9 +12,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 19.0,
-    MIN_PUNKTGROESSE: 0.75, // Gestochen scharfe Punkte ohne Fuzzy-Abfall
-    MAX_PUNKTGROESSE: 1.95,
+    BASIS_GROESSE: 21.0,
+    MIN_PUNKTGROESSE: 1.2, // Vermeidet 1px-Aliasing-Flackern
+    MAX_PUNKTGROESSE: 3.4,
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.25,
     TEMPO_BASE: 1.1,
@@ -405,7 +405,8 @@ export function aktiviereSternFunkeln(sternMesh) {
       uHorizontHoehe: getPipe()?.holeUniform("uHorizontHoehe", 0),
       uMinTransmission: getPipe()?.holeUniform("uMinTransmission", 0.08),
       uZenitTransmission: getPipe()?.holeUniform("uZenitTransmission", 0.98),
-      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0)
+      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
+      uAntiFuzzy: getPipe()?.holeUniform("uAntiFuzzy", 2.8)
     },
     vertexShader: FUNKEL_VERTEX_SHADER,
     fragmentShader: FUNKEL_FRAGMENT_SHADER,
