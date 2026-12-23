@@ -7394,3 +7394,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 792 (24.12.2026 00:02, von Fifos KI)
+Vorher verstanden: Die sieben fehlenden Importe von `./stateMachine.js`, unvollständige `Events`-Konstanten sowie die unverbundene Initialisierung zwischen `app.js` und `SceneBootstrap.js` reparieren, damit der Himmelsdom-Atlas wieder fehlerfrei lädt und rendert; außerdem M240 aus `PLAN.md` streichen, da reine Modul-Entkopplung bei 12 Dateien auf dem Foto nicht sichtbar ist. Dabei könnten fehlende Rückgabewerte im S
+
+Alle `./stateMachine.js`-Importe auf `./app.js` umgestellt, `Events` vervollständigt, `Renderer.initialisiere()` sowie `Renderer.los` und `initialisiereAtmosphaereUniforms()` in `app.js` eingebunden und `SimulationController.update()` um `frameZeit` und `drossel` ergänzt; M240 in `PLAN.md` gestrichen und Rückblick unter „Nächstes Mal“ aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
