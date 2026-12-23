@@ -57,9 +57,9 @@
 
 ## Meilensteine Version 250 (Nächste Hauptversion)
 - [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
-- [ ] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
+- [x] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
 - [ ] M240: Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) für klarere Schnittstellen.
 - [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
 ## Nächstes Mal
-M238 hat das Katalog-HUD links unten entzerrt (Datum ohne Umbruch, mehr Platz für die Sternbild-Liste) und den Sternbild-Hover-Tooltip aktiviert. Als Nächstes folgen mit M239 sichtbare 3D-Deep-Sky-Objekte am Nachthimmel.
+Die drei Deep-Sky-Objekte (M45 Plejaden, M42 Orionnebel, M31 Andromeda) heben sich mit prozeduralen Radial-Glows und scharfen Labels klar vom Nachthimmel ab. Beim nächsten Meilenstein M240 wird `app.js` gezielt in `RenderLoop.js` und `SceneBootstrap.js` entkoppelt, wobei auf die 12-Dateien-Grenze zu achten ist.
