@@ -7276,3 +7276,12 @@ Vorher verstanden: Entkopplung der monolithischen `app.js` in die spezialisierte
 Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem UI-Element fuer den Atlas in der linken unteren Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist vollkommen leer und zeigt keinerlei Sterne oder astronomische Objekte an. Das UI-Element deckt einen Teil des unteren linken Bereichs ab, obwohl der Rest der Szene leer ist. Es sind keine visuellen Details wie Sterne oder Teilchen vorhanden. Die Szene wirkt wie ein nicht geladenes Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n  init: function() {\n    console.log("App startet...");\n  }\n};').)
 ```
+
+## Teil 780 (23.12.2026 09:27)
+Vorher verstanden: Entkoppelung der monolithischen `app.js` in spezialisierte Module (`RenderLoop.js`, `SceneBootstrap.js`) zur Verbesserung der Wartbarkeit und Behebung des Render-Fehlers durch eine optimierte, distanziertere Kameraperspektive. Dabei muss die strikte 12-Dateien-Grenze durch Zusammenführung von Daten- und UI-Modulen sowie der State-Logik eingehalten werden.
+
+`app.js` wurde entkernt und dient nun als Koordinator; die System-Initialisierung wanderte nach `SceneBootstrap.js` und die Animationslogik nach `RenderLoop.js`. Zur Wahrung des Dateilimits wurden `katalogDaten.js` und `stateMachine.js` in bestehende Module integriert; die Kamera wurde für eine bessere Übersicht auf (0, 45, 120) zurückgesetzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, auf dem lediglich UI-Elemente wie der 'Atlas'-Kasten und ein Hinweis zum Drehen sichtbar sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist absolut kein Inhalt, kein Sternenhimmel und keine 3D-Szene zu sehen. Der Bildschirm ist bis auf die Benutzeroberfläche leer und dunkel. Da die beabsichtigte Darstellung (Himmelsdom-Atlas) fehlt, ist das Bild als 3D-Szene komplett funktionslos. Behebe genau das.
+```
