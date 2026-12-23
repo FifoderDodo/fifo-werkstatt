@@ -47,14 +47,14 @@ function erzeugeSternTextur(mitStrahlen = false) {
 export function erzeugeWeltraum(szene) {
     erzeugeHintergrund(szene);
     dodoSternbild = new Sternbild(szene, DODO_DATEN);
-    // Pegasus ist im Sternenbuch (Seite 32) - als Referenz platziert
-    const PEGASUS_DATEN = {
-        punkte: [[3.5, 2.5, 0], [4.5, 3.5, -1], [5.5, 2.5, -0.5], [4, 1.5, -0.8]],
-        helligkeiten: [1, 1, 1, 1],
-        farben: [0xffffff, 0xffffff, 0xffffff, 0xffffff],
+    // Orion ist im Sternenbuch (Seite 4) - als Referenz platziert
+    const ORION_DATEN = {
+        punkte: [[3.5, 1.5, 0], [4.5, 2.5, -0.5], [5.5, 1.5, 0], [4, 0.5, -0.2]],
+        helligkeiten: [0.9, 1.0, 0.9, 0.8],
+        farben: [0xaaccff, 0xffffff, 0xaaccff, 0xffffff],
         verbindungen: [0, 1, 1, 2, 2, 3, 3, 0]
     };
-    new Sternbild(szene, PEGASUS_DATEN);
+    new Sternbild(szene, ORION_DATEN);
 }
 
 function erzeugeSternSchicht(anzahl, minRadius, maxRadius, punktGroesse, deckkraft, textur, milchstrasse = false) {
@@ -175,7 +175,7 @@ export class Sternbild {
             });
             const schein = new THREE.Sprite(scheinMat);
             schein.position.set(...p);
-            schein.scale.setScalar(0.35 * helligkeit);
+            schein.scale.setScalar(0.25 * helligkeit);
             this.gruppe.add(schein);
 
             this.sterne.push({
@@ -217,9 +217,9 @@ export class Sternbild {
             const kernSkala = s.basisHelligkeit * (1.0 + 0.12 * welle);
             const scheinSkala = 0.35 * s.basisHelligkeit * (1.0 + 0.22 * welle);
 
-            s.kern.scale.setScalar(kernSkala * 0.7);
-            s.schein.scale.setScalar(scheinSkala * 1.15);
-            s.schein.material.opacity = 0.65 + 0.25 * welle;
+            s.kern.scale.setScalar(kernSkala * 0.6);
+            s.schein.scale.setScalar(scheinSkala * 0.9);
+            s.schein.material.opacity = 0.45 + 0.2 * welle;
         });
 
         if (this.linienMaterial) {
