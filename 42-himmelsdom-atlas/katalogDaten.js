@@ -313,7 +313,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           float dist = length(mvPos.xyz);
           float distFade = 1.0 - smoothstep(32.0, 102.0, dist);
           vTiefe = mix(0.45, 1.0, distFade);
-          gl_PointSize = clamp(1050.0 / max(22.0, dist), 13.0, 24.0);
+          gl_PointSize = clamp(760.0 / max(22.0, dist), 8.0, 15.0);
           gl_Position = projectionMatrix * mvPos;
         }`,
       fragmentShader: `
@@ -323,11 +323,11 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float ring = smoothstep(0.11, 0.025, abs(r - 0.68));
-          float achsen = max(smoothstep(0.08, 0.015, abs(uv.x)), smoothstep(0.08, 0.015, abs(uv.y)));
+          float ring = smoothstep(0.08, 0.02, abs(r - 0.68));
+          float achsen = max(smoothstep(0.06, 0.012, abs(uv.x)), smoothstep(0.06, 0.012, abs(uv.y)));
           float kreuz = achsen * smoothstep(0.32, 0.48, r) * smoothstep(0.98, 0.78, r);
           float puls = 0.88 + 0.12 * sin(uZeit * 2.0);
-          float alpha = clamp((ring + kreuz * 0.85) * vTiefe * 0.95 * puls, 0.0, 1.0);
+          float alpha = clamp((ring + kreuz * 0.85) * vTiefe * 0.90 * puls, 0.0, 1.0);
           if (alpha < 0.02) discard;
           gl_FragColor = vec4(mix(vC, vec3(1.0, 0.96, 0.85), 0.55), alpha);
         }`,
