@@ -1,6 +1,6 @@
 // Katalog mit über 50 Sternbildern für den Himmelsdom-Atlas
 
-import { Store, Events } from './stateMachine.js';
+import { Store, Events } from './app.js';
 import { getPipe } from './atmosphaere.js';
 
 function erzeugeVerbindungen(startIndex, anzahlSterne, schritt) {
