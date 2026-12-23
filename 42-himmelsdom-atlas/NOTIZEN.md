@@ -7354,3 +7354,12 @@ Vorher verstanden: Ich entkopple die Infrastruktur-Klassen (RenderPipeline, Rend
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 788 (23.12.2026 12:28)
+Vorher verstanden: Entkopplung von `app.js` durch Auslagerung des Render-Loops in `RenderLoop.js` und Integration des State-Handlings sowie der Infrastruktur in `SceneBootstrap.js`, um eine klare Modulhierarchie zu schaffen; dabei wird die 12-Dateien-Grenze durch Absorption von `buehne.js` gewahrt. Risiken: Verlust von Referenzen beim Modulumzug oder Timing-Probleme im Loop-Start.
+
+`app.js` radikal entschlackt (jetzt ca. 30 Zeilen), `RenderLoop.js` neu erstellt für die Frame-Logik, `buehne.js` in `SceneBootstrap.js` integriert und `Store`/`Events` dorthin verschoben. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Kasten unten links und einem Text in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist vollständig leer und dunkel; es sind weder Sterne noch astronomische Objekte zu sehen. Das Bild ist nichtssagend und bietet keinen visuellen Inhalt, obwohl die UI geladen ist. Behebe genau das.
+```
