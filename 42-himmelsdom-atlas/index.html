@@ -9,12 +9,12 @@
     html { background: #030714; height: 100%; width: 100%; overflow: hidden; }
     body { overflow: hidden; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at 50% 48%, #040d21 0%, #030714 92%); height: 100%; width: 100%; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; }
-    .hud-glas { background: rgba(4, 10, 26, 0.28); border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24); color: #cce2ff; transition: all 0.3s ease; }
-    .hud-glas:hover { background: rgba(6, 14, 34, 0.56); border-color: rgba(145, 205, 255, 0.26); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .hud-glas { background: rgba(4, 10, 26, 0.42); border: 1px solid rgba(145, 205, 255, 0.22); border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28); color: #cce2ff; transition: all 0.3s ease; }
+    .hud-glas:hover { background: rgba(6, 14, 34, 0.62); border-color: rgba(145, 205, 255, 0.34); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .hud-knopf { background: rgba(10, 20, 42, 0.35); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.14); border-radius: 3px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.75); border-color: rgba(180, 230, 255, 0.55); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.7); border-color: rgba(180, 225, 255, 0.6); color: #ffffff; box-shadow: 0 0 10px rgba(90, 165, 255, 0.25); }
-    #katalogContainer { position: absolute; bottom: 14px; left: 16px; width: 216px; max-height: 36vh; overflow: hidden; z-index: 900; padding: 7px 9px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.86; transition: all 0.4s ease; pointer-events: auto; }
+    #katalogContainer { position: absolute; bottom: 14px; left: 16px; width: 216px; max-height: min(50vh, calc(100vh - 185px)); overflow: hidden; z-index: 900; padding: 8px 10px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.94; transition: all 0.4s ease; pointer-events: auto; }
     #katalogContainer:hover { opacity: 1.0; transform: translateY(-1px); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 10, 24, 0.78); border: 1px solid rgba(130, 185, 255, 0.24); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.70rem; }
