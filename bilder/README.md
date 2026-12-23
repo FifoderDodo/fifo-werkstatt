@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Himmelsdom-Glanz
 2026-12-23
 
-![Himmelsdom-Glanz](20261223-114157.svg)
+![Himmelsdom-Glanz](20261223-115935.svg)
 
 ### Frostige Sternenkarte
 2026-12-23
