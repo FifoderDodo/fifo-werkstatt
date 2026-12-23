@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenatlas der Frostnacht
+2026-12-23
+
+![Sternenatlas der Frostnacht](20261223-101406.svg)
+
 ### Himmelsdom in Mitternachtsblau
 2026-12-23
 
