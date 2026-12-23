@@ -7285,3 +7285,16 @@ Vorher verstanden: Entkoppelung der monolithischen `app.js` in spezialisierte Mo
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, auf dem lediglich UI-Elemente wie der 'Atlas'-Kasten und ein Hinweis zum Drehen sichtbar sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Es ist absolut kein Inhalt, kein Sternenhimmel und keine 3D-Szene zu sehen. Der Bildschirm ist bis auf die Benutzeroberfläche leer und dunkel. Da die beabsichtigte Darstellung (Himmelsdom-Atlas) fehlt, ist das Bild als 3D-Szene komplett funktionslos. Behebe genau das.
 ```
+
+## Teil 781 (23.12.2026 09:35)
+Vorher verstanden: Ich spalte die überladene `app.js` in `SceneBootstrap.js` (Struktur) und `RenderLoop.js` (Animation) auf, um die 300-Zeilen-Regel einzuhalten und die Wartbarkeit zu erhöhen. Gleichzeitig behebe ich die Sichtbarkeitsprobleme durch eine Neukalibrierung der Kamera und der Render-Pipeline, während ich die `stateMachine.js` in die `app.js` integriere, um das 12-Dateien-Limit zu wahren.
+
+`app.js` wurde entkernt und dient nun als zentraler Einstiegspunkt inklusive State-Management; die Rendering-Logik zog in spezialisierte Module um. Die Sichtbarkeit wurde durch Anpassung der Kamera-Startwerte und Shader-Uniforms für bessere Brillanz optimiert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
+```
