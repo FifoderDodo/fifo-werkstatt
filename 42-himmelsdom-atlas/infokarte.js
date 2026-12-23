@@ -1,4 +1,4 @@
-import { Store, Events } from "./stateMachine.js";
+import { Store, Events } from "./app.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
 import { gibSpektralDaten } from "./himmel.js";
 
