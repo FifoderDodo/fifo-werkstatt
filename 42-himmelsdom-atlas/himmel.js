@@ -201,8 +201,6 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   return _nebelMesh;
 }
 
-export function aktualisiereDeepSpaceNebel() {}
-
 export function erzeugePulsarLeuchtfeuer(zielGruppe) {
   if (!zielGruppe) return;
   const orte = [[-42, 26, -55], [48, -18, -46], [-18, -38, 52]];
