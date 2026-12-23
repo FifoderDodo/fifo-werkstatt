@@ -8,6 +8,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Sterne als weiche, runde Lichtpunkte darstellen, Kamera im Himmelsdom zentrieren und Sternschnuppen tangential ziehen lassen
 - [x] Tiefen Horizont als ruhige Silhouette mit zartem Nachtleuchten am unteren Bildrand ergänzen
 - [x] Sternschnuppen-Schwarm (5 Stück gleichzeitig sichtbar) mit weichem Schweif und einen hellen Extra-Stern ergänzen
+- [x] Orion mit charakteristischen Sternfarben (Beteigeuze, Rigel) und den Sternhaufen der Plejaden prominent sichtbar ergänzen
 
 ## Bauplan
 index.html: main() -> startet App, lädt Module, ruft initHimmel(), ruft animate()
