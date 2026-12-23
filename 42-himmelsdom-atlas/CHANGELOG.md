@@ -1011,3 +1011,7 @@
 ## Version 251 – 23.12.2026
 - Meilenstein: M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
 - Die drei sichtbaren 3D-Deep-Sky-Objekte (M45 Plejaden als blauer Sternhaufen mit Reflexionsnebel, M42 Orionnebel als zweifarbiger Emissionsnebel mit Trapez und M31 Andromeda als geneigte Spiralgalaxie) wurden in `himmel.js` ergänzt, in `app.js` eingebunden, im Browser per Foto verifiziert und in `PLAN.md` (M239) abgehakt. Den Fehler gleich repariert.
+
+## Version 252 – 23.12.2026
+- Meilenstein: Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
+- Doppeltes M237 in PLAN.md entfernt (nur in Version 243 behalten), Politur-Meilenstein abgehakt, ungenutzter Import `aktualisiereDeepSpaceNebel` aus app.js gestrichen, Gaswolken-Parameter in app.js für lebendigere Animation angepasst, redundante Uniform-Defaults in atmosphaere.js durch Verweis auf SHADER_KONSTANTEN ersetzt.
