@@ -7345,3 +7345,12 @@ Vorher verstanden: Ich entkoppele `app.js` in die spezialisierten Module `SceneB
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett leerer, dunkelblauer Bildschirm ohne jegliche sichtbare Sterne, Himmelsobjekte oder 3D-Elemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist vollständig leer. Es sind keine Sterne, Teilchen oder 3D-Inhalte erkennbar. Die Szene ist nicht geladen oder nicht sichtbar. Das GUI-Element unten links ist vorhanden, aber die eigentliche inhaltliche Darstellung des Himmelsdoms fehlt komplett. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; waehleSternbildGlobal(sb); App = {…}').)
 ```
+
+## Teil 787 (23.12.2026 12:12)
+Vorher verstanden: Ich entkopple die Infrastruktur-Klassen (RenderPipeline, Renderer, Controller) aus `app.js` in das neue Modul `SceneBootstrap.js`, um die 300-Zeilen-Grenze zu wahren und die Code-Struktur zu klären. Um das 12-Dateien-Limit einzuhalten, integriere ich die kleine `stateMachine.js` direkt in `app.js` und lösche die alte Datei. Dabei erhöhe ich die visuelle Brillanz der Sterne und setze die Kamera für
+
+`app.js` radikal entschlackt, System-Klassen nach `SceneBootstrap.js` ausgelagert. Visuelle Schärfe (`uAntiFuzzy`) und Kamera-Distanz optimiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
