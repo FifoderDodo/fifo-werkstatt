@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Vollmond-Vorschau
+2026-12-23
+
+![Vollmond-Vorschau](20261223-184708.svg)
+
 ### Modularer Erfolg
 2026-12-23
 
