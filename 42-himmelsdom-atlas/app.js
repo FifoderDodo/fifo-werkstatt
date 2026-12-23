@@ -147,7 +147,7 @@ export const App = {
 
   frame(dt) {
     const s = this.simulation.update(dt);
-    Renderer.drosselFaktor = s.drossel;
+    Renderer.drosselFaktor = s.drossel || 1.0;
     Renderer.pipeline.updateUniform("uZeit", s.jetzt);
     Renderer.validiereKamera();
 
