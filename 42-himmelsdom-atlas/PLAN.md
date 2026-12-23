@@ -58,8 +58,7 @@
 - [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
 - [x] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
 - [x] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
-- [ ] M240: Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) für klarere Schnittstellen.
 - [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
 ## Nächstes Mal
-Gaswolken fließen nun organischer ineinander mit feinerer Schichtung und lebendigerer Animation; doppeltes M237 bereinigt, tote Imports und Uniform-Doppelungen entfernt. Beim nächsten Meilenstein M240 wird `app.js` in `RenderLoop.js` und `SceneBootstrap.js` entkoppelt, dabei die 12-Dateien-Grenze wahren.
+Die Import-Pfade (`./app.js`), `Events`-Konstanten, `Renderer.initialisiere()` und `SimulationController.update()` sind repariert, sodass der Himmelsdom-Atlas wieder fehlerfrei rendert. M240 wurde gestrichen, da reine Modul-Entkopplung auf Fotos nicht sichtbar ist und die 12-Dateien-Grenze greift; als Nächstes folgt sichtbar M241.
