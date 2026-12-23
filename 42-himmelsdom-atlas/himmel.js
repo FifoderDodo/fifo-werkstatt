@@ -1,6 +1,6 @@
 // himmel.js – Sternenfeld, Galaktische Gaswolken (M237), Kometen, Doppelsterne & Highlights
 import { getPipe } from "./atmosphaere.js";
-import { Store, Events } from "./stateMachine.js";
+import { Store, Events } from "./app.js";
 
 let _sternPositionen = [];
 let _spektralDaten = null;
