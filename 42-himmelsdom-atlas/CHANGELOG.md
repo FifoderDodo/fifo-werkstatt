@@ -1007,3 +1007,7 @@
 ## Version 250 – 23.12.2026
 - Meilenstein: M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
 - In `PLAN.md` wurden vier neue Meilensteine (M238–M241) für Version 250 eingetragen und M238 umgesetzt: Das Katalog-HUD in `index.html` zeigt nun Datum und Uhrzeit einzeilig sowie sechs Sternbilder sauber scrollbar an, und in `app.js` wurde `initialisiereHoverTooltip` für Sternbilder beim Überfahren aktiviert.
+
+## Version 251 – 23.12.2026
+- Meilenstein: M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
+- Die drei sichtbaren 3D-Deep-Sky-Objekte (M45 Plejaden als blauer Sternhaufen mit Reflexionsnebel, M42 Orionnebel als zweifarbiger Emissionsnebel mit Trapez und M31 Andromeda als geneigte Spiralgalaxie) wurden in `himmel.js` ergänzt, in `app.js` eingebunden, im Browser per Foto verifiziert und in `PLAN.md` (M239) abgehakt. Den Fehler gleich repariert.
