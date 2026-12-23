@@ -1,4 +1,4 @@
-import { Store, Events } from "./stateMachine.js";
+import { Store, Events } from "./app.js";
 import { aktiviereSektorHighlight, deaktiviereSektorHighlights, gibSternPositionen } from "./himmel.js";
 import { STERNBILDER } from "./katalogDaten.js";
 
