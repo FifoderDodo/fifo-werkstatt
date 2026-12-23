@@ -160,33 +160,19 @@ export function verbindeSterne(group, daten) {
     const mitte = pA.clone().add(pB).multiplyScalar(0.5);
     richtung.subVectors(pB, pA).normalize();
 
-    const kernGeo = new THREE.CylinderGeometry(0.014, 0.014, laenge, 6, 1, true);
+    const kernGeo = new THREE.CylinderGeometry(0.006, 0.006, laenge, 4, 1, false);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x7cb2ff,
+      color: 0x6080b0,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    kernMat.userData.zielOpacity = 0.44;
+    kernMat.userData.zielOpacity = 0.25;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
     linienGruppe.add(kernLinie);
-
-    const scheinGeo = new THREE.CylinderGeometry(0.038, 0.038, laenge, 6, 1, true);
-    const scheinMat = new THREE.MeshBasicMaterial({
-      color: 0x4b83e8,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    scheinMat.userData.zielOpacity = 0.14;
-    const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
-    scheinLinie.position.copy(mitte);
-    scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
-    linienGruppe.add(scheinLinie);
   }
 
   group.add(linienGruppe);
