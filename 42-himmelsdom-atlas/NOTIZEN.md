@@ -7248,3 +7248,12 @@ Politur-Meilenstein in PLAN.md eingefügt vor M240; Gaswolken-Shader in atmospha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 777 (23.12.2026 08:24)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M240 in PLAN.md ein, der Gaswolken-Shader-Parameter verfeinert für organischere Nebel, toten Code bereinigt (doppeltes M237, ungenutzte Imports) und Uniform-Redundanzen strafft; dann setze ich dies um, wobei ich die Gaswolken-Parameter in app.js anpasse und die redundanten Defaults in atmosphaere.js aufräume – das fehlende Gaswolken-Shader-Implementation in h
+
+Politur-Meilenstein in PLAN.md eingefügt vor M240; doppeltes M237 entfernt, ungenutzter Import `aktualisiereDeepSpaceNebel` in app.js gestrichen, Gaswolken-Parameter in app.js für lebendigere Animation und stärkere Streuung angepasst, redundante Uniform-Defaults in atmosphaere.js bereinigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
