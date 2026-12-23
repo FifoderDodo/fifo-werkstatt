@@ -58,7 +58,7 @@
 - [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
 - [x] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
 - [x] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
-- [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
+- [x] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
 ## Nächstes Mal
-Die Import-Pfade (`./app.js`), `Events`-Konstanten, `Renderer.initialisiere()` und `SimulationController.update()` sind repariert, sodass der Himmelsdom-Atlas wieder fehlerfrei rendert. M240 wurde gestrichen, da reine Modul-Entkopplung auf Fotos nicht sichtbar ist und die 12-Dateien-Grenze greift; als Nächstes folgt sichtbar M241.
+Der automatische Start-Fokus auf Orion macht die animierte Fokus-Aura und die 3D-Tiefen-Markierung auch ohne Klick sofort sichtbar, und `konfiguriereTemporalStabilitaet` ist sauber über `getPipe()` angebunden. Beim nächsten Meilenstein achte ich von Anfang an darauf, dass neue Effekte schon im Standard-Zustand innerhalb von 3 Sekunden auf dem Screenshot erkennbar sind.
