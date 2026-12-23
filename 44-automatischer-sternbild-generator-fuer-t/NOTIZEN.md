@@ -341,3 +341,12 @@ Vorher verstanden: Ich prüfe die Konsistenz der Datenstruktur in `sterne.js`, u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 38 (23.12.2026 23:59)
+Vorher verstanden: Dieser letzte Schritt dient der Bereinigung des Codes, insbesondere der Entfernung nicht mehr benötigter Funktionen in sternbild.js, um das Projekt sauber abzuschließen. Dabei kann beim Löschen von Helper-Funktionen, die noch intern aufgerufen werden, die Funktionalität unterbrochen werden.
+
+Habe `holeLeuchtTextur` und `holeSternTextur` entfernt, da diese Textur-Lade-Funktionen durch die neuen, performanteren Mesh-Lichtpunkte (Geometrie-basiert) nicht mehr benötigt werden. Projekt ist nun vollständig und sauber. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
