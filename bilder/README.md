@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orions Frostwacht: Geometrisches Echo
+2026-12-23
+
+![Orions Frostwacht: Geometrisches Echo](20261223-131934.svg)
+
 ### Himmelsdom: Orions Frostwacht
 2026-12-23
 
