@@ -5,7 +5,7 @@ export const _aktuellePanOffset = { x: 0, y: 0 };
 import { easeInOutCubic, starteLinienWachstum } from "./katalogDaten.js";
 import { highlightSternbilderIn3D } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
-import { Store, Events } from "./stateMachine.js";
+import { Store, Events } from "./app.js";
 
 export const fernDistanz = 200.0;
 let _kamera = null;
