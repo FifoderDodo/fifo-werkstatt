@@ -62,7 +62,7 @@ export function getSternbild(name) {
         { name: "Pollux", x: -2.5, y: 2.1, z: 0.4, mag: 1.1, farbe: 0xffcc88 },
         { name: "Castor", x: -1.8, y: 2.9, z: 0.2, mag: 1.6, farbe: 0xddeeff },
         { name: "Beteigeuze", x: 0.5, y: 0.2, z: 0.1, mag: 0.5, farbe: 0xff7744 },
-        { name: "Alhena", x: -1.1, y: 0.5, z: -0.7, mag: 1.9, farbe: 0xcce6ff },
+        { name: "Alhena", x: -1.1, y: 0.5, z: -0.7, mag: 1.9, farbe: 0xcce6ff }
       ],
       verbindungen: [
         [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0],
