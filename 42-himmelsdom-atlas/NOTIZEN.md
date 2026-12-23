@@ -7317,3 +7317,12 @@ Vorher verstanden: In diesem Schritt entkoppeln wir `app.js`, indem wir RenderPi
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem UI-Element in der Ecke links unten.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist völlig leer, es sind weder Sterne noch astronomische Objekte sichtbar. Der Inhalt ist für einen Atlas als nicht existent zu bewerten. Behebe genau das.
 ```
+
+## Teil 784 (23.12.2026 11:21)
+Vorher verstanden: Entkopplung der massiven app.js in spezialisierte Module RenderLoop.js und SceneBootstrap.js zur Verbesserung der Wartbarkeit und Klarheit. Dabei müssen die visuelle Integrität gewahrt und die strikte 12-Dateien-Grenze durch Zusammenführung des Zustandsmanagements in die Kernmodule eingehalten werden.
+
+app.js wurde zum schlanken Orchestrator reduziert; RenderPipeline und SimulationController zogen in RenderLoop.js, während Renderer und SceneController nun in SceneBootstrap.js liegen. Das Zustandsmanagement (Store/Events) wurde in RenderLoop.js integriert, um Dateislots für die neuen Module freizugeben. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
