@@ -1,6 +1,8 @@
 // Modul für visuelle Politur: Funkel-Shader für Sterne und sphärische Himmelsdom-Projektion
 // M195: Atmosphärische Extinktion & Rayleigh-Streuung für physikalisch korrekte Horizont-Dimmung
 
+import { Store, Events } from "./stateMachine.js";
+
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
     KERN_EXPONENT: 320.0, // Nadelscharfe Sternkerne mit sauberem Antialiasing
