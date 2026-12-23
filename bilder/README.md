@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Frostiger Nebel im Morgenlicht
+2026-12-23
+
+![Serie Himmelsdom: Frostiger Nebel im Morgenlicht](20261223-083153.svg)
+
 ### Der eisige Große Wagen im Nebel
 2026-12-22
 
