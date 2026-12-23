@@ -7412,3 +7412,12 @@ Animierte Fokus-Aura (weiche Radial-Aura, gegenläufige Orbital-Bögen), 3D-Tief
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 794 (24.12.2026 00:23, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll die animierte Fokus-Aura und verfeinerte 3D-Tiefen-Markierung aus M241 auch im Standard-Ruhezustand ohne vorherigen Klick sichtbar machen, die bisher ungenutzte Funktion `konfiguriereTemporalStabilitaet` sauber einbinden und M241 nach visueller Prüfung im Browser in `PLAN.md` abhaken; schiefgehen könnten dabei eine blockierte Kamera-Animation beim Start oder fehlende Pipeline-R
+
+In `app.js` wird nun beim Start automatisch Orion fokussiert, sodass die animierte Fokus-Aura samt 3D-Tiefen-Markierung innerhalb von 3 Sekunden ohne Klick sichtbar ist, und `konfiguriereTemporalStabilitaet` ist über `getPipe()` in `atmosphaere.js` repariert und beim Start aktiviert; M241 wurde nach erfolgreicher Browser-Prüfung in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
