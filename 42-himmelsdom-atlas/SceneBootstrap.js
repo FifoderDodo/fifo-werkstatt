@@ -40,10 +40,10 @@ export class RenderPipeline {
 }
 
 export const Renderer = {
-  szene: null, kamera: null, gl: null, pipeline: null, drosselFaktor: 1.0,
+  szene: null, kamera: null, gl: null, los: null, pipeline: null, drosselFaktor: 1.0,
   initialisiere() {
     const setup = buehne(0x030714);
-    this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer;
+    this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer; this.los = setup.los;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
     this.resetKamera();
     this.steuerZiel = steuerung(this.kamera, this.gl);
@@ -77,11 +77,12 @@ export class SimulationController {
   }
   update(dt) {
     const jetzt = performance.now();
-    const fps = Math.round(1000 / Math.max(1, jetzt - this.letzterFrame));
+    const frameZeit = Math.max(1, jetzt - this.letzterFrame);
+    const fps = Math.round(1000 / frameZeit);
     this.letzterFrame = jetzt;
     this.simulierteSekunden += dt * (Store.get("zeit.speed") || 1) * 120.0;
     const himmelWinkel = (Store.get("zeit.ephemeridenOffset") || 0) + (this.simulierteSekunden * 0.0000727);
-    return { himmelWinkel, fps, jetzt: jetzt * 0.001 };
+    return { himmelWinkel, fps, frameZeit, drossel: 1.0, jetzt: jetzt * 0.001 };
   }
 }
 
