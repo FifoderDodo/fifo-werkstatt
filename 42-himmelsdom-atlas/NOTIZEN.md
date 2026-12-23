@@ -7372,3 +7372,12 @@ Vorher verstanden: M240 setzt die Entkopplung von `app.js` in schlanke Module (`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 790 (23.12.2026 15:00)
+Vorher verstanden: Dieser Schritt entkoppelt die verbleibende Initialisierungslogik aus `app.js` in `SceneBootstrap.js`, um `app.js` als reine Kompositions-Schnittstelle zu etablieren. Dabei besteht das Risiko, dass die Initialisierungsreihenfolge (Dependencies) durch die Verschiebung unterbrochen wird.
+
+`App.starte` wurde umstrukturiert, um `SceneBootstrap` für den Szenenaufbau zu nutzen, `app.js` dient nun nur noch der Ereignis-Koordination und dem Start-Signal; importierte Module wurden aufgeräumt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem UI-Element in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist völlig leer, keine Sterne oder Teilchen sind sichtbar. Das Interface ist minimal, aber der Hauptinhalt der Szene fehlt komplett. Es ist eine Fehlfunktion oder ein Darstellungsfehler. Behebe genau das.
+```
