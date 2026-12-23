@@ -560,8 +560,8 @@ export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
 export function konfiguriereTemporalStabilitaet(opt = {}) {
   const aktiv = opt.aktiv !== undefined ? opt.aktiv : true;
   const staerke = opt.staerke !== undefined ? opt.staerke : 0.85;
-  window.APP_PIPELINE?.updateUniform("uTaaAktiv", aktiv ? 1.0 : 0.0);
-  window.APP_PIPELINE?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
+  getPipe()?.updateUniform("uTaaAktiv", aktiv ? 1.0 : 0.0);
+  getPipe()?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
 }
 
 export function aktualisiereAtmosphaere(kamera, dt) {
