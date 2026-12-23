@@ -7203,3 +7203,12 @@ In `PLAN.md` wurden vier neue Meilensteine (M238–M241) für Version 250 einget
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 772 (23.12.2026 01:10, von Fifos KI)
+Vorher verstanden: Ich implementiere M239 - drei sichtbare 3D-Deep-Sky-Objekte (Plejaden, Orionnebel, Andromedagalaxie) als leuchtende Sternhaufen/Nebelknoten am Himmelsdom. Dazu erweitere ich `himmel.js` um eine Erzeuger-Funktion mit korrekten Himmelskoordinaten und binde sie in `app.js` in die Szene ein.
+
+Neue Funktion `erzeugeDeepSkyObjekte` in `himmel.js` hinzugefügt, die Plejaden (Sternhaufen), Orionnebel (Gaswolke) und Andromedagalaxie (Spiralnebel) als 3D-Objekte mit Shadern erstellt. In `app.js` werden diese initialisiert und zur Himmel-Rotationsgruppe hinzugefügt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeDeepSkyObjekte is not defined
+```
