@@ -7430,3 +7430,12 @@ In `PLAN.md` wurden vier neue Meilensteine (M242–M245) für Version 260 einget
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 796 (24.12.2026 00:50, von Fifos KI)
+Vorher verstanden: In `PLAN.md` werden vier neue, visuell erkennbare Meilensteine (M242–M245) für Version 260 eingetragen und M242 in `kameraSteuerung.js` umgesetzt, sodass alle Sterne des fokussierten Sternbilds (standardmäßig Orion) leuchtende Hauptstern-Koronas mit 4-fach Beugungs-Spikes in ihrer jeweiligen Spektralfarbe erhalten. Dabei muss die Korona-Gruppe am rotierenden Linien-Container hängen und beim Sternb
+
+Vier neue Meilensteine (M242–M245) für Version 260 in `PLAN.md` ergänzt und M242 in `kameraSteuerung.js` mit spektralen 4-fach Beugungs-Spikes (`erzeugeSpikesTextur`, `erzeugeFokusKoronas`) umgesetzt; beim Start auf Orion sowie beim Wechsel auf Chamäleon im Browser deutlich sichtbar und fehlerfrei geprüft. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
