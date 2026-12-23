@@ -215,3 +215,12 @@ Pegasus wurde als zweites Sternbild-Objekt hinzugefügt, um den Dodo-Nachthimmel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 25 (23.12.2026 01:29, von Fifos KI)
+Vorher verstanden: Das Projekt ist laut Plan und Test fertig (9/10). Der Kritiker bemängelt aber, dass die Dodo-Sterne sich nicht genug vom dichten Sternenhintergrund abheben – die visuelle Hierarchie muss gestärkt werden, damit die Dodo-Form klarer erkennbar ist.
+
+Dodo-Sternbild-Sterne erhalten etwas größere Korona-Sprites und höhere Basis-Opazität, damit sie visuell dominanter über dem Hintergrundsternfeld stehen; Verbindungslinien leicht aufgehellt. Kein neuer Plan-Punkt nötig, nur Feinschliff. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden durch sehr starke und unnatürliche Lens-Flare-Effekte dargestellt, die wie große, leuchtende Klumpen wirken statt wie feine Lichtpunkte. Die Linien zur Verbindung der Sterne wirken grafisch zu simpel und flach im Vergleich zu den überstrahlten Sternen. Das Bild wirkt eher wie eine  Behebe genau das.
+```
