@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Orions Frostwacht
+2026-12-23
+
+![Himmelsdom: Orions Frostwacht](20261223-124910.svg)
+
 ### Himmelsdom-Glanz
 2026-12-23
 
