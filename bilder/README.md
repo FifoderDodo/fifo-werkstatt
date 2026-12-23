@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Orion-Gürtel
+2026-12-23
+
+![Himmelsdom: Orion-Gürtel](20261223-203517.svg)
+
 ### Vollmond-Vorschau
 2026-12-23
 
