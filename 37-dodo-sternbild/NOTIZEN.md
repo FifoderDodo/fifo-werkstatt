@@ -224,3 +224,12 @@ Dodo-Sternbild-Sterne erhalten etwas größere Korona-Sprites und höhere Basis-
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden durch sehr starke und unnatürliche Lens-Flare-Effekte dargestellt, die wie große, leuchtende Klumpen wirken statt wie feine Lichtpunkte. Die Linien zur Verbindung der Sterne wirken grafisch zu simpel und flach im Vergleich zu den überstrahlten Sternen. Das Bild wirkt eher wie eine  Behebe genau das.
 ```
+
+## Teil 26 (23.12.2026 15:16)
+Vorher verstanden: Ich verfeinere die Korona-Sprites, indem ich die Opazität und Skalierung der Sternscheine subtiler anpasse, um die "Klumpenbildung" zu verhindern, und integriere den Orion als Vergleichsobjekt aus dem Sternenbuch. Dabei kann die Lichtintensität wieder zu stark werden, wenn ich die additive Blending-Stärke nicht präzise drossele.
+
+Die Korona-Sprites wurden durch sanftere Skalierungswerte und reduzierte Opazität in der `Sternbild`-Klasse ästhetisch optimiert; Orion wurde als Referenz-Sternbild hinzugefügt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
