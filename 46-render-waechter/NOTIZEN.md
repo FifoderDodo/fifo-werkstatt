@@ -60,3 +60,15 @@ Test mit 2 Beispielen:
 2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
 tests.py: alle asserts bestanden.
 ```
+
+## Teil 6 (24.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Alle fünf Punkte im Plan sind erledigt, daher prüfe ich das Werkzeug auf toten Code und kleine Risiken, entferne die nie von `fehlschlag` aufgerufene Funktion `generiere_status_bericht` samt zugehöriger Tests und stelle sicher, dass `notiz` auf 200 Zeichen begrenzt bleibt. Dabei könnte schiefgehen, dass durch das Entfernen der Funktion noch ein Import oder Test fehlschlägt oder das Rückgabeformat 
+
+FERTIG: Ungenutzten Code (`generiere_status_bericht`) aus `werkzeug.py`, `tests.py` und dem Bauplan in `PLAN.md` entfernt sowie die Notizlänge in `fehlschlag` auf maximal 200 Zeichen begrenzt; alle Tests und der Selbsttest laufen sauber durch.
+
+```
+Test mit 2 Beispielen:
+1. {"aktion": "schrott_suchen", "meldung": "Du stöberst eine Weile herum, (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+2. {"aktion": "malen", "meldung": "(misslungen) Laterne"} (fragte die KI) -> {"notiz": "Entscheidung: Warten oder kein klarer Rat der KI.", "plan": []}
+tests.py: alle asserts bestanden.
+```
