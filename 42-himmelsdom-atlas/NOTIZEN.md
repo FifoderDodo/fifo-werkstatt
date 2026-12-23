@@ -7298,3 +7298,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 250 (nächste Hauptversion)\n- [x] M238: Katalog-HUD & UI-').)
 ```
+
+## Teil 782 (23.12.2026 09:53)
+Vorher verstanden: Entkopplung der Architektur durch Auslagern der System-Klassen (RenderPipeline, Renderer, Controller) und der State-Logik aus `app.js` in das neue Modul `RenderLoop.js`. Dies reduziert die Komplexität von `app.js`, behebt die God-Object-Struktur und wahrt die 12-Dateien-Grenze durch Konsolidierung von `stateMachine.js`.
+
+`stateMachine.js` gelöscht und in `RenderLoop.js` integriert; Kern-Systeme aus `app.js` dorthin verschoben; `app.js` dient nun als fokussierter Orchestrator und Einstiegspunkt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem funktionalen UI-Kasten in der unteren linken Ecke und einem Anweisungstext in der unteren Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bereich, der die 3D-Szene (den Himmelsdom) darstellen sollte, ist komplett leer und schwarz. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Die Szene ist faktisch nicht vorhanden oder nicht geladen. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (Bootstrap Logik)\nApp.init = async () => {\n  const { szene, kamera, rende').)
+```
