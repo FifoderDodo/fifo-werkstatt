@@ -49,7 +49,7 @@ export function erzeugeSternenfeld(szene, anzahl = 5000) {
     spek[i] = sKlasse;
     const c = spektralFarben[Math.min(6, sKlasse)];
     col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
-    groesse[i] = i < 500 ? (1.2 + Math.random() * 0.9) : (0.65 + Math.random() * 0.95);
+    groesse[i] = i < 450 ? (1.6 + Math.random() * 1.4) : (0.55 + Math.random() * 0.95);
   }
 
   const geo = new THREE.BufferGeometry();
