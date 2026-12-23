@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Plejaden-Raster
+2026-12-23
+
+![Himmelsdom: Plejaden-Raster](20261223-162430.svg)
+
 ### Serie Himmelsdom: Funkelnde Plejaden
 2026-12-23
 
