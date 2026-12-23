@@ -7326,3 +7326,12 @@ app.js wurde zum schlanken Orchestrator reduziert; RenderPipeline und Simulation
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 785 (23.12.2026 11:31)
+Vorher verstanden: Der massive app.js-Block wird in spezialisierte Module für den Render-Zyklus (RenderLoop.js) und den Szenenaufbau (SceneBootstrap.js) aufgeteilt. Dabei werden buehne.js und stateMachine.js integriert, um die Modulanzahl unter 12 zu halten und die Schnittstellen zu schärfen.
+
+app.js radikal entkernt; RenderPipeline und SimulationController nach RenderLoop.js verschoben, Renderer und SceneController inklusive buehne.js-Logik nach SceneBootstrap.js. Stern-Brillanz durch uAntiFuzzy-Anpassung erhöht. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, der lediglich eine kleine Kontrollbox für den ATLAS-Modus und einen Text 'Ziehen: Drehen • Stern wählen' unten in der). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist bis auf UI-Elemente komplett leer; es sind keine Sterne, Galaxien oder 3D-Objekte sichtbar, was das Hauptziel der Anwendung verfehlt. Die Szene ist dunkel und zeigt keine inhaltlichen Details. Da die zentrale Funktion der 3D-Visualisierung nicht gegeben ist, ist das Bild als fehle Behebe genau das.
+```
