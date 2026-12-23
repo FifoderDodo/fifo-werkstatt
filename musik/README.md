@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kälte am Himmelsrand](2026-12-23T23-13-15.mid) ([Noten](2026-12-23T23-13-15.json)) | 2026-12-23 | 74 s | 52 bpm | klavier, bass, glocken, synth_flaeche |
 | [Stiersplitter-Himmelsdom](2026-12-23T19-50-28.mid) ([Noten](2026-12-23T19-50-28.json)) | 2026-12-23 | 23 s | 84 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Stiersplitter-Himmelsdom](2026-12-23T19-41-01.mid) ([Noten](2026-12-23T19-41-01.json)) | 2026-12-23 | 29 s | 66 bpm | klavier, cello, glocken, synth_flaeche |
 | [Orion-Splitter](2026-12-23T19-17-42.mid) ([Noten](2026-12-23T19-17-42.json)) | 2026-12-23 | 21 s | 92 bpm | klavier, bass, trommel, glocken |
