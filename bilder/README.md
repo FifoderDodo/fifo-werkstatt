@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom in Mitternachtsblau
+2026-12-23
+
+![Himmelsdom in Mitternachtsblau](20261223-094232.svg)
+
 ### Himmelsdom: Frostiger Nebel
 2026-12-23
 
