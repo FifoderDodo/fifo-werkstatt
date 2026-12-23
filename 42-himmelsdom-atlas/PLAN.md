@@ -57,9 +57,9 @@
 ## Meilensteine Version 250 (Nächste Hauptversion)
 - [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
 - [x] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
-- [ ] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
+- [x] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
 - [ ] M240: Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) für klarere Schnittstellen.
 - [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
 ## Nächstes Mal
-Die drei Deep-Sky-Objekte (M45 Plejaden, M42 Orionnebel, M31 Andromeda) heben sich mit prozeduralen Radial-Glows und scharfen Labels klar vom Nachthimmel ab. Beim nächsten Meilenstein M240 wird `app.js` gezielt in `RenderLoop.js` und `SceneBootstrap.js` entkoppelt, wobei auf die 12-Dateien-Grenze zu achten ist.
+Gaswolken fließen nun organischer ineinander mit feinerer Schichtung und lebendigerer Animation; doppeltes M237 bereinigt, tote Imports und Uniform-Doppelungen entfernt. Beim nächsten Meilenstein M240 wird `app.js` in `RenderLoop.js` und `SceneBootstrap.js` entkoppelt, dabei die 12-Dateien-Grenze wahren.
