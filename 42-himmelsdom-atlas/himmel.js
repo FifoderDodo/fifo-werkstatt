@@ -8,6 +8,7 @@ let _nebelMesh = null;
 let _kometen = [];
 let _doppelsterne = [];
 let _pulsare = [];
+let _deepSkyObjekte = [];
 let _highlightGruppe = null;
 let _highlightZeit = 0;
 
@@ -351,6 +352,86 @@ export function aktualisiereHimmelHighlight(dt) {
   }
 }
 
+function _glowTex(innen, mittel, k = 0.16) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const ctx = c.getContext("2d"), g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, innen); g.addColorStop(k, mittel);
+  g.addColorStop(0.55, mittel.replace(/[\d.]+\)$/, "0.18)")); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  return t;
+}
+
+function _dsLabel(text, farbe) {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 48;
+  const ctx = c.getContext("2d");
+  ctx.font = "600 22px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(4,10,24,0.58)"; ctx.beginPath(); ctx.roundRect(16, 6, 224, 36, 18); ctx.fill();
+  ctx.strokeStyle = farbe; ctx.globalAlpha = 0.55; ctx.lineWidth = 2; ctx.stroke();
+  ctx.globalAlpha = 0.92; ctx.fillStyle = farbe; ctx.fillText(text, 128, 25);
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: 0.88, depthWrite: false }));
+  sp.scale.set(9.0, 1.7, 1);
+  return sp;
+}
+
+function _dsSprite(tex, sx, sy, op, col = 0xffffff) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sp.scale.set(sx, sy, 1);
+  return sp;
+}
+
+export function erzeugeDeepSkyObjekte(zielGruppe) {
+  if (!zielGruppe || _deepSkyObjekte.length > 0) return _deepSkyObjekte;
+
+  // 1. Plejaden (M45)
+  const plej = new THREE.Group(); plej.name = "DeepSky_Plejaden"; plej.position.set(-24, 15, -48); plej.lookAt(0, 0, 0);
+  const pTex = _glowTex("rgba(255,255,255,1)", "rgba(110,185,255,0.85)");
+  [[-0.9, 0.5, 1.3], [-0.4, 0.75, 1.05], [0.15, 0.45, 1.2], [0.55, 0.1, 1.25], [0.95, -0.25, 1.1], [0.35, -0.55, 0.95], [-0.2, -0.35, 1.0]].forEach(([x, y, s]) => {
+    const sp = _dsSprite(pTex, s * 1.85, s * 1.85, 0.96, 0xd6eeff); sp.position.set(x * 1.8, y * 1.8, 0); plej.add(sp);
+  });
+  plej.add(_dsSprite(_glowTex("rgba(130,195,255,0.65)", "rgba(60,130,245,0.45)", 0.25), 7.4, 5.4, 0.42));
+  const pPts = []; for (let i = 0; i < 24; i++) pPts.push((Math.random() - 0.5) * 4.4, (Math.random() - 0.5) * 3.4, (Math.random() - 0.5) * 0.6);
+  plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0xaad6ff, size: 0.28, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const pLbl = _dsLabel("M45 Plejaden", "#9cd4ff"); pLbl.position.set(0, -3.4, 0); plej.add(pLbl);
+  zielGruppe.add(plej); _deepSkyObjekte.push(plej);
+
+  // 2. Orionnebel (M42)
+  const orion = new THREE.Group(); orion.name = "DeepSky_Orionnebel"; orion.position.set(3, -10, -54); orion.lookAt(0, 0, 0);
+  const oAussen = _dsSprite(_glowTex("rgba(255,140,200,0.8)", "rgba(220,75,155,0.52)", 0.22), 10.5, 7.6, 0.54);
+  const oKern = _dsSprite(_glowTex("rgba(220,255,255,0.98)", "rgba(95,215,255,0.75)", 0.18), 5.8, 4.6, 0.72);
+  const tPts = [-0.18, 0.14, 0, 0.2, 0.1, 0, -0.08, -0.18, 0, 0.16, -0.16, 0];
+  for (let i = 0; i < 18; i++) tPts.push((Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 3.0, (Math.random() - 0.5) * 0.5);
+  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xe6f8ff, size: 0.3, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -4.0, 0); orion.add(oLbl);
+  orion.userData = { typ: "nebel", kern: oKern }; zielGruppe.add(orion); _deepSkyObjekte.push(orion);
+
+  // 3. Andromedagalaxie (M31)
+  const andro = new THREE.Group(); andro.name = "DeepSky_Andromeda"; andro.position.set(23, 24, -46); andro.lookAt(0, 0, 0);
+  const disk = new THREE.Group(); disk.rotation.set(0.95, 0.25, -0.45);
+  andro.add(_dsSprite(_glowTex("rgba(155,185,255,0.42)", "rgba(95,135,235,0.28)", 0.28), 11.5, 4.8, 0.34));
+  andro.add(_dsSprite(_glowTex("rgba(255,248,225,1)", "rgba(255,195,115,0.8)", 0.16), 4.8, 3.0, 0.9));
+  const gPos = [], gCol = [];
+  for (let i = 0; i < 240; i++) {
+    const t = Math.pow(Math.random(), 0.75), r = 0.45 + t * 4.8, w = (i % 2) * Math.PI + t * 3.4 + (Math.random() - 0.5) * (0.45 + t * 0.4), m = Math.min(1, t * 1.15);
+    gPos.push(Math.cos(w) * r, (Math.random() - 0.5) * 0.24 * (1 - t * 0.5), Math.sin(w) * r);
+    gCol.push(1 - m * 0.42, 0.94 - m * 0.18, 0.76 + m * 0.24);
+  }
+  const gGeo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(gPos, 3)).setAttribute("color", new THREE.Float32BufferAttribute(gCol, 3));
+  disk.add(new THREE.Points(gGeo, new THREE.PointsMaterial({ size: 0.26, vertexColors: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const aLbl = _dsLabel("M31 Andromeda", "#ffe0a8"); aLbl.position.set(0, -3.6, 0);
+  andro.add(disk, aLbl); andro.userData = { typ: "galaxie", disk }; zielGruppe.add(andro); _deepSkyObjekte.push(andro);
+  return _deepSkyObjekte;
+}
+
+export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
+  _deepSkyObjekte.forEach((o) => {
+    if (o.userData?.typ === "galaxie") o.userData.disk.rotation.y += dt * 0.05;
+    else if (o.userData?.typ === "nebel") o.userData.kern.material.opacity = 0.56 + 0.08 * Math.sin(zeit * 1.4);
+  });
+}
+
 export function aktualisiereHimmel(kamera, dt) {
   aktualisiereKometen(dt);
+  aktualisiereDeepSkyObjekte(dt, _highlightZeit);
 }
