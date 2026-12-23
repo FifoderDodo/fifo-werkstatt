@@ -1,5 +1,5 @@
 // katalogUI.js – Katalog-UI, Filter, Tooltip, SVG-Export, Atlas-Export, Notizen
-import { Store, Events } from "./stateMachine.js";
+import { Store, Events } from "./app.js";
 import { exportiereAtlasSerie } from "./kameraSteuerung.js";
 import { gibSternPositionen } from "./himmel.js";
 
