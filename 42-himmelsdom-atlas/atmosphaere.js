@@ -134,8 +134,13 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
-    uNebelNoiseFaktor: 0.5,
-    uNebelTurbulenz: 0.1
+    uGasDichte: 0.35,
+    uGasStreuung: 0.6,
+    uGasTiefe: 1.2,
+    uGasRayleigh: 0.7,
+    uGasMie: 0.15,
+    uGasAbsorption: 0.12,
+    uGasAnimSpeed: 0.08
   };
 
   Object.entries(uniformDefaults).forEach(([key, val]) => pipe.holeUniform(key, val));
@@ -514,6 +519,8 @@ export function konfiguriereGaswolkenUniforms(opt = {}) {
   pipe.updateUniform("uGasMie", opt.mie ?? 0.15);
   pipe.updateUniform("uGasAbsorption", opt.absorption ?? 0.12);
   pipe.updateUniform("uGasAnimSpeed", opt.animSpeed ?? 0.08);
+  pipe.updateUniform("uGasSchichtungen", opt.schichtungen ?? 4.0);
+  pipe.updateUniform("uGasWeichheit", opt.weichheit ?? 0.35);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
