@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Himmelsdom: Frostiger Nebel
 2026-12-23
 
-![Himmelsdom: Frostiger Nebel](20261223-084815.svg)
+![Himmelsdom: Frostiger Nebel](20261223-085355.svg)
 
 ### Serie Himmelsdom: Frostiger Nebel im Morgenlicht
 2026-12-23
