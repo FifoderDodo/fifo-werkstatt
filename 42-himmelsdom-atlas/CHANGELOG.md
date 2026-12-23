@@ -1015,3 +1015,7 @@
 ## Version 252 – 23.12.2026
 - Meilenstein: Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
 - Doppeltes M237 in PLAN.md entfernt (nur in Version 243 behalten), Politur-Meilenstein abgehakt, ungenutzter Import `aktualisiereDeepSpaceNebel` aus app.js gestrichen, Gaswolken-Parameter in app.js für lebendigere Animation angepasst, redundante Uniform-Defaults in atmosphaere.js durch Verweis auf SHADER_KONSTANTEN ersetzt.
+
+## Version 253 – 24.12.2026
+- Meilenstein: M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
+- In `app.js` wird nun beim Start automatisch Orion fokussiert, sodass die animierte Fokus-Aura samt 3D-Tiefen-Markierung innerhalb von 3 Sekunden ohne Klick sichtbar ist, und `konfiguriereTemporalStabilitaet` ist über `getPipe()` in `atmosphaere.js` repariert und beim Start aktiviert; M241 wurde nach erfolgreicher Browser-Prüfung in `PLAN.md` abgehakt.
