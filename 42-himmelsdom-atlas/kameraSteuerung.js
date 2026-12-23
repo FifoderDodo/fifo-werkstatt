@@ -24,6 +24,8 @@ let _retikelSternbild = null;
 let _retikelWinkel = 0;
 let _retikelEinblendStart = 0;
 const RETIKEL_EINBLEND_DAUER = 0.55;
+let _fokusKoronaGruppe = null;
+let _spikesTextur = null;
 
 // Gesten-State
 const _aktivePunkte = new Map();
@@ -143,6 +145,47 @@ function erzeugeAuraTextur() {
   const tex = new THREE.CanvasTexture(c);
   tex.minFilter = THREE.LinearFilter;
   tex.generateMipmaps = false;
+  return tex;
+}
+
+function erzeugeSpikesTextur() {
+  if (_spikesTextur) return _spikesTextur;
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext("2d");
+  const m = 64;
+
+  const g = ctx.createRadialGradient(m, m, 0, m, m, m);
+  g.addColorStop(0.0, "rgba(255, 255, 255, 0.96)");
+  g.addColorStop(0.035, "rgba(255, 255, 255, 0.52)");
+  g.addColorStop(0.11, "rgba(215, 238, 255, 0.10)");
+  g.addColorStop(0.26, "rgba(0, 0, 0, 0.0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const zeichneStrahl = (winkel, laenge, breite, alpha) => {
+    ctx.save();
+    ctx.translate(m, m);
+    ctx.rotate(winkel);
+    const lg = ctx.createLinearGradient(-laenge, 0, laenge, 0);
+    lg.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
+    lg.addColorStop(0.36, `rgba(235, 246, 255, ${alpha * 0.35})`);
+    lg.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
+    lg.addColorStop(0.64, `rgba(235, 246, 255, ${alpha * 0.35})`);
+    lg.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
+    ctx.fillStyle = lg;
+    ctx.fillRect(-laenge, -breite * 0.5, laenge * 2, breite);
+    ctx.restore();
+  };
+
+  zeichneStrahl(0, 56, 1.05, 0.85);
+  zeichneStrahl(Math.PI * 0.5, 56, 1.05, 0.85);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  _spikesTextur = tex;
   return tex;
 }
 
@@ -277,10 +320,53 @@ function erzeugeRetikelMesh(radius, farbe) {
   return gruppe;
 }
 
+function erzeugeFokusKoronas(sternbild) {
+  if (!sternbild?.indices || !_sternPositionen) return null;
+  const gruppe = new THREE.Group();
+  const tex = erzeugeSpikesTextur();
+  const colAttr = _sternMesh?.geometry?.attributes?.color;
+  const groesseAttr = _sternMesh?.geometry?.attributes?.aGroesse;
+  const gesehene = new Set();
+
+  for (const [a, b] of sternbild.indices) {
+    for (const idx of [a, b]) {
+      if (gesehene.has(idx)) continue;
+      gesehene.add(idx);
+      const pos = _sternPositionen[idx];
+      if (!pos) continue;
+
+      const farbe = colAttr
+        ? new THREE.Color(colAttr.getX(idx), colAttr.getY(idx), colAttr.getZ(idx)).lerp(new THREE.Color(1, 1, 1), 0.22)
+        : new THREE.Color(sternbild.farbe || 0xcce8ff);
+      const gWert = groesseAttr ? groesseAttr.getX(idx) : 1.6;
+      const basisSkala = 1.25 + Math.min(2.6, Math.max(0.5, gWert)) * 0.62;
+
+      const mat = new THREE.SpriteMaterial({
+        map: tex,
+        color: farbe,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const sp = new THREE.Sprite(mat);
+      sp.position.copy(pos);
+      sp.scale.set(basisSkala, basisSkala, 1);
+      sp.userData = { basisOpacity: 0.78, basisSkala, phase: idx * 0.73 };
+      gruppe.add(sp);
+    }
+  }
+
+  const ziel = _linienGruppe || _szene;
+  if (ziel) ziel.add(gruppe);
+  return gruppe;
+}
+
 export function zeigeFokusRetikel(sternbild, radius) {
   entferneFokusRetikel(false);
   const farbe = sternbild.farbe || (sternbild.name === "Der Himmlische Nusssammler" ? 0xffdf88 : 0x88ccff);
   _fokusRetikel = erzeugeRetikelMesh(radius, farbe);
+  _fokusKoronaGruppe = erzeugeFokusKoronas(sternbild);
   const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
   const zentrumWelt = berechneSternbildZentrum(sternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
   _fokusRetikel.position.copy(zentrumWelt);
@@ -292,6 +378,12 @@ export function zeigeFokusRetikel(sternbild, radius) {
 }
 
 export function entferneFokusRetikel(animiert = true) {
+  if (_fokusKoronaGruppe) {
+    const koronaAlt = _fokusKoronaGruppe;
+    _fokusKoronaGruppe = null;
+    koronaAlt.parent?.remove(koronaAlt);
+    koronaAlt.children.forEach(c => c.material?.dispose());
+  }
   if (!_fokusRetikel) return;
   const alt = _fokusRetikel;
   _fokusRetikel = null;
@@ -725,6 +817,18 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     if (ud.tiefenGruppe) {
       ud.tiefenGruppe.rotation.z = _retikelWinkel * 0.25;
       ud.tiefenGruppe.scale.z = 1 + Math.sin(jetzt * 1.6) * 0.12;
+    }
+    if (_fokusKoronaGruppe) {
+      const einblend = _retikelEinblendStart > 0
+        ? easeInOutCubic(Math.min(1, (jetzt - _retikelEinblendStart) / RETIKEL_EINBLEND_DAUER))
+        : 1;
+      _fokusKoronaGruppe.children.forEach(sp => {
+        const { basisOpacity, basisSkala, phase } = sp.userData;
+        const funkeln = 0.88 + 0.12 * Math.sin(jetzt * 2.1 + phase);
+        const s = basisSkala * (0.95 + 0.06 * Math.sin(jetzt * 1.7 + phase));
+        sp.scale.set(s, s, 1);
+        sp.material.opacity = einblend * basisOpacity * funkeln;
+      });
     }
   }
 }
