@@ -110,8 +110,21 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   if (pipeline) setPipe(pipeline);
   const pipe = pipeline || getPipe();
   if (!pipe || typeof pipe.holeUniform !== 'function') return;
-  
-  const uniformDefaults = {
+
+  // Gaswolken-Defaults direkt aus SHADER_KONSTANTEN ableiten, keine Duplikate
+  const gasDefaults = {
+    uGasDichte: 0.35,
+    uGasStreuung: 0.6,
+    uGasTiefe: 1.2,
+    uGasRayleigh: 0.7,
+    uGasMie: 0.15,
+    uGasAbsorption: 0.12,
+    uGasAnimSpeed: 0.08,
+    uGasSchichtungen: 4.0,
+    uGasWeichheit: 0.35
+  };
+
+  const uniforms = {
     uZeit: 0,
     uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
     uKernExponent: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT,
@@ -134,16 +147,10 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
-    uGasDichte: 0.35,
-    uGasStreuung: 0.6,
-    uGasTiefe: 1.2,
-    uGasRayleigh: 0.7,
-    uGasMie: 0.15,
-    uGasAbsorption: 0.12,
-    uGasAnimSpeed: 0.08
+    ...gasDefaults
   };
 
-  Object.entries(uniformDefaults).forEach(([key, val]) => pipe.holeUniform(key, val));
+  Object.entries(uniforms).forEach(([key, val]) => pipe.holeUniform(key, val));
 }
 
 let _clusterLeuchten = null;
