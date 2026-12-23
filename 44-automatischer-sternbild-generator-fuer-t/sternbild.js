@@ -160,15 +160,15 @@ export function verbindeSterne(group, daten) {
     const mitte = pA.clone().add(pB).multiplyScalar(0.5);
     richtung.subVectors(pB, pA).normalize();
 
-    const kernGeo = new THREE.CylinderGeometry(0.006, 0.006, laenge, 4, 1, false);
+    const kernGeo = new THREE.CylinderGeometry(0.012, 0.012, laenge, 4, 1, false);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x6080b0,
+      color: 0x7090d0,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    kernMat.userData.zielOpacity = 0.25;
+    kernMat.userData.zielOpacity = 0.4;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
@@ -210,8 +210,6 @@ export function erzeugeSternbild(szene, name = "orion") {
   group.name = "sternbild-" + (daten.name || "unbekannt").toLowerCase();
 
   const kernGeo = new THREE.SphereGeometry(1, 20, 20);
-  const glowTex = holeLeuchtTextur();
-  const glanzTex = holeSternTextur();
 
   daten.sterne.forEach((s) => {
     const groesse = Math.max(0.020, 0.062 - s.mag * 0.008);
@@ -232,34 +230,34 @@ export function erzeugeSternbild(szene, name = "orion") {
 
     // Weicher, atmosphärischer Spektral-Halo für natürliche Farbtiefe
     const haloMat = new THREE.SpriteMaterial({
-      map: glowTex,
+      map: holeLeuchtTextur(),
       color: s.farbe,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.34 : Math.max(0.24, 0.56 - s.mag * 0.06);
+    haloMat.userData.zielOpacity = s.nebel ? 0.28 : Math.max(0.2, 0.45 - s.mag * 0.05);
 
-    const haloWelt = s.nebel ? 2.5 : Math.max(0.45, 0.96 - s.mag * 0.09);
+    const haloWelt = s.nebel ? 2.2 : Math.max(0.6, 1.2 - s.mag * 0.08);
     const halo = new THREE.Sprite(haloMat);
-    halo.scale.setScalar(haloWelt / groesse);
+    halo.scale.setScalar(haloWelt);
     stern.add(halo);
 
     // Scharfer Sternenglanz mit feinen Spikes für helle Hauptsterne
-    if (!s.nebel && s.mag < 2.8) {
+    if (!s.nebel && s.mag < 2.5) {
       const glanzMat = new THREE.SpriteMaterial({
-        map: glanzTex,
+        map: holeSternTextur(),
         color: kernFarbe,
         transparent: true,
         opacity: 0,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      glanzMat.userData.zielOpacity = Math.max(0.35, 0.82 - s.mag * 0.11);
-      const glanzWelt = Math.max(0.55, 1.18 - s.mag * 0.14);
+      glanzMat.userData.zielOpacity = Math.max(0.2, 0.6 - s.mag * 0.15);
+      const glanzWelt = Math.max(0.4, 0.9 - s.mag * 0.12);
       const glanz = new THREE.Sprite(glanzMat);
-      glanz.scale.setScalar(glanzWelt / groesse);
+      glanz.scale.setScalar(glanzWelt);
       stern.add(glanz);
     }
 
