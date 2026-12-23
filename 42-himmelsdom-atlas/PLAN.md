@@ -53,11 +53,11 @@
 - [x] M235: Organische Überblend-Effekte und sanfte Fokus-Transitions zwischen Sternbildern.
 - [x] M236: Taktiles HUD-Feedback und dynamische Kontrastanpassung für UI-Elemente.
 - [x] Politur: Schärfung der Sternpunkt-Shader zur Brillanz-Steigerung und HUD-Transparenz-Anpassung.
-- [x] M237: Prozedurale galaktische Gaswolken mit Tiefeneffekt und Sternenlicht-Streuung.
 
 ## Meilensteine Version 250 (Nächste Hauptversion)
 - [x] M238: Katalog-HUD & UI-Hierarchie-Verfeinerung (einzeiliges Datum, sauber scrollbare Katalog-Liste, aktiver Hover-Tooltip).
 - [x] M239: Sichtbare 3D-Deep-Sky-Objekte am Himmel (Plejaden, Orionnebel und Andromedagalaxie als leuchtende Sternhaufen/Nebelknoten).
+- [ ] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
 - [ ] M240: Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) für klarere Schnittstellen.
 - [ ] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
