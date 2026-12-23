@@ -7363,3 +7363,12 @@ Vorher verstanden: Entkopplung von `app.js` durch Auslagerung des Render-Loops i
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Kasten unten links und einem Text in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm ist vollständig leer und dunkel; es sind weder Sterne noch astronomische Objekte zu sehen. Das Bild ist nichtssagend und bietet keinen visuellen Inhalt, obwohl die UI geladen ist. Behebe genau das.
 ```
+
+## Teil 789 (23.12.2026 13:00)
+Vorher verstanden: M240 setzt die Entkopplung von `app.js` in schlanke Module (`RenderLoop.js`, `SceneBootstrap.js`) konsequent um, ohne visuelle Regression oder Darstellungsfehler. Dabei kann es durch fehlerhafte Modul-Importe zu leeren Bildschirmen kommen, weshalb die Initialisierungsreihenfolge und das Rendering exakt beibehalten werden.
+
+`app.js` entkoppelt, Logik in `RenderLoop.js` und `SceneBootstrap.js` sauber aufgeteilt und den Meilenstein M240 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
