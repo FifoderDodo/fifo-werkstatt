@@ -14,9 +14,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 36.0,
-    MIN_PUNKTGROESSE: 1.4, // Feine Hintergrundsterne sichtbar halten
-    MAX_PUNKTGROESSE: 5.8, // Helle Hauptsterne klar abgestuft ohne Ueberblendung
+    BASIS_GROESSE: 32.0,
+    MIN_PUNKTGROESSE: 1.2, // Feine Hintergrundsterne sichtbar halten
+    MAX_PUNKTGROESSE: 5.2, // Helle Hauptsterne klar abgestuft ohne Ueberblendung
     INTENSITAET_BASE: 0.84,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -141,8 +141,8 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uZeit: 0,
     uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
     uKernExponent: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT,
-    uNahDistanz: SHADER_KONSTANTEN.FUNKEL.LOD_NAH,
-    uFernDistanz: SHADER_KONSTANTEN.FUNKEL.LOD_FERN,
+    uLodNah: SHADER_KONSTANTEN.FUNKEL.LOD_NAH,
+    uLodFern: SHADER_KONSTANTEN.FUNKEL.LOD_FERN,
     uLodMinOpazitaet: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET,
     uSpektralAktiv: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV,
     uBewegungsFaktor: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR,
@@ -331,17 +331,17 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(0.72, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 14.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 4.2) * 0.36 * (1.0 - d);
-    float spike = (exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 5.5) + exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 5.5))
-      * smoothstep(3.8, 6.2, vPointSize) * 0.65;
+    float kern = exp(-d * d * 16.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 4.8) * 0.28 * (1.0 - d);
+    float spike = (exp(-abs(uv.x) * 34.0) * exp(-abs(uv.y) * 5.8) + exp(-abs(uv.y) * 34.0) * exp(-abs(uv.x) * 5.8))
+      * smoothstep(3.4, 5.4, vPointSize) * 0.58;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.85 + spike * 0.5, 0.0, 0.95));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.58 + spike * 0.35, 0.0, 0.82));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 1.45 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 1.15 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
@@ -416,8 +416,8 @@ export function aktiviereSternFunkeln(sternMesh) {
       uZeit: getPipe()?.holeUniform("uZeit", 0),
       uBloomSchwelle: getPipe()?.holeUniform("uBloomSchwelle", 0.55),
       uKernExponent: getPipe()?.holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
-      uNahDistanz: getPipe()?.holeUniform("uNahDistanz", 12.0),
-      uFernDistanz: getPipe()?.holeUniform("uFernDistanz", 550.0),
+      uLodNah: getPipe()?.holeUniform("uLodNah", SHADER_KONSTANTEN.FUNKEL.LOD_NAH),
+      uLodFern: getPipe()?.holeUniform("uLodFern", SHADER_KONSTANTEN.FUNKEL.LOD_FERN),
       uLodMinOpazitaet: getPipe()?.holeUniform("uLodMinOpazitaet", 0.92),
       uSpektralAktiv: getPipe()?.holeUniform("uSpektralAktiv", 1.0),
       uBewegungsFaktor: getPipe()?.holeUniform("uBewegungsFaktor", 0.0),
@@ -544,8 +544,8 @@ export function konfiguriereGaswolkenUniforms(opt = {}) {
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  getPipe()?.updateUniform("uNahDistanz", opt.nahDistanz ?? 14.0);
-  getPipe()?.updateUniform("uFernDistanz", opt.fernDistanz ?? 320.0);
+  getPipe()?.updateUniform("uLodNah", opt.nahDistanz ?? 14.0);
+  getPipe()?.updateUniform("uLodFern", opt.fernDistanz ?? 320.0);
   getPipe()?.updateUniform("uLodMinOpazitaet", opt.minOpazitaet ?? 0.52);
 }
 
