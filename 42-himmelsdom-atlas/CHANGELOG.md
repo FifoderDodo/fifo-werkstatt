@@ -1035,3 +1035,8 @@
 ## Version 257 – 24.12.2026
 - Meilenstein: M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
 - `zeigeMythologieKontur` in `katalogDaten.js` wurde mit detaillierten Vektor-Segmenten (u. a. für Orion, Großer Wagen, Kassiopeia, Löwe, Dodo-Silhouette und prozedurale Emblem-Strukturen) sowie einem pulsierenden Additiv-Shader auf einer leicht nach hinten versetzten Ebene aufgewertet.
+
+## Version 258 – 25.12.2026
+- Meilenstein: ~~M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.~~ (gestrichen: internes Refactoring ohne Foto-Wirkung)
+- Meilenstein: M246: Klarere Sternbild-Verbindungslinien und besser lesbare Katalog-/HUD-Typografie für mehr Brillanz am Nachthimmel.
+- M245 wurde in `PLAN.md` gestrichen und stattdessen M246 umgesetzt: Die Sternbild-Verbindungslinien in `katalogDaten.js` haben mehr Tiefen- und Endpunkt-Kontrast, und das Katalog-HUD in `index.html` nutzt größere, besser lesbare Schriften bei sauber eingepassten Filter-Chips. Den Fehler gleich repariert.
