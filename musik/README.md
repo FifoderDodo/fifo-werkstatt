@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Zenit der Himmelskuppel-Splitter](2026-12-24T21-03-41.mid) ([Noten](2026-12-24T21-03-41.json)) | 2026-12-24 | 28 s | 68 bpm | klavier, bass, glocken, synth_flaeche |
 | [Atlas-Himmelsdom-Wiege](2026-12-24T20-32-02.mid) ([Noten](2026-12-24T20-32-02.json)) | 2026-12-24 | 25 s | 76 bpm | klavier, bass, glocken, cello |
 | [Frostiger Orion](2026-12-24T19-52-04.mid) ([Noten](2026-12-24T19-52-04.json)) | 2026-12-24 | 15 s | 62 bpm | klavier, bass, glocken, cello |
 | [Frostiger Orion](2026-12-24T19-46-43.mid) ([Noten](2026-12-24T19-46-43.json)) | 2026-12-24 | 71 s | 54 bpm | klavier, bass, glocken, cello |
