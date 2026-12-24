@@ -171,6 +171,13 @@ export function erzeugeSternbilder() {
       linien: [[0, 1], [1, 2], [3, 1], [1, 4]],
       farbe: 0xaaffee,
     },
+    {
+      name: "Fuhrmann",
+      punkte: [[0.0, 0.54, -0.84], [0.11, 0.52, -0.85], [0.14, 0.41, -0.9], [0.06, 0.33, -0.94], [-0.03, 0.42, -0.91]],
+      punktFarben: [0xffe49e, 0xd8ecff, 0xe4f0ff, 0xcce6ff, 0xffb878],
+      linien: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+      farbe: 0xffe29a,
+    },
   ];
 
   sternbilder.forEach((sb) => {
