@@ -240,32 +240,32 @@ export function initialisiereKarte() {
 
   const stil = document.createElement("style");
   stil.textContent = `
-    #info-karte { position:fixed; top:4.1rem; right:12px; width:min(212px, calc(100vw - 2rem)); max-height:calc(100vh - 9.2rem); overflow-y:auto; background:rgba(5,11,28,0.20); border:1px solid rgba(140,185,255,0.12); border-radius:10px; padding:0.48rem 0.62rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:none; backdrop-filter:blur(5px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease, background 0.3s ease, border-color 0.3s ease; z-index:920; }
+    #info-karte { position:fixed; top:3.9rem; right:12px; width:min(194px, calc(100vw - 2rem)); max-height:calc(100vh - 9.2rem); overflow-y:auto; background:rgba(5,11,28,0.16); border:1px solid rgba(140,185,255,0.10); border-radius:9px; padding:0.38rem 0.52rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:none; backdrop-filter:blur(5px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease, background 0.3s ease, border-color 0.3s ease; z-index:920; }
     #info-karte.sichtbar { opacity:1; transform:translateY(0); pointer-events:auto; }
-    #info-karte:hover { background:rgba(6,14,34,0.42); border-color:rgba(140,185,255,0.24); }
-    #info-karte-kopf { display:flex; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.2rem; }
-    #info-karte-titel-wrap { display:flex; align-items:center; gap:0.4rem; min-width:0; }
-    #info-karte-akzent { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
-    #info-karte-titel { margin:0; font-size:0.86rem; letter-spacing:0.02em; }
-    #info-karte-aktionen { display:flex; align-items:center; gap:0.25rem; flex-shrink:0; }
-    .info-kopf-btn { background:transparent; border:1px solid rgba(255,255,255,0.14); color:#cfd9ee; border-radius:5px; width:20px; height:20px; cursor:pointer; font:0.72rem/1 system-ui, sans-serif; display:inline-flex; align-items:center; justify-content:center; }
+    #info-karte:hover { background:rgba(6,14,34,0.40); border-color:rgba(140,185,255,0.22); }
+    #info-karte-kopf { display:flex; align-items:center; justify-content:space-between; gap:0.3rem; margin-bottom:0.15rem; }
+    #info-karte-titel-wrap { display:flex; align-items:center; gap:0.35rem; min-width:0; }
+    #info-karte-akzent { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+    #info-karte-titel { margin:0; font-size:0.82rem; letter-spacing:0.02em; }
+    #info-karte-aktionen { display:flex; align-items:center; gap:0.2rem; flex-shrink:0; }
+    .info-kopf-btn { background:transparent; border:1px solid rgba(255,255,255,0.12); color:#cfd9ee; border-radius:4px; width:19px; height:19px; cursor:pointer; font:0.70rem/1 system-ui, sans-serif; display:inline-flex; align-items:center; justify-content:center; }
     .info-kopf-btn:hover, .info-kopf-btn.aktiv { background:rgba(140,185,255,0.18); border-color:rgba(140,185,255,0.45); color:#fff; }
-    #info-karte-untertitel { font:0.60rem monospace; color:#9fb3d9; margin-bottom:0.28rem; }
-    #info-karte-tabs { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.2rem; margin-bottom:0.28rem; }
-    .info-tab { background:rgba(255,255,255,0.025); border:1px solid rgba(170,200,255,0.12); color:#9fb3d9; border-radius:5px; padding:0.18rem 0.12rem; font:0.60rem system-ui, sans-serif; cursor:pointer; transition:all 0.18s ease; text-align:center; }
+    #info-karte-untertitel { font:0.58rem monospace; color:#9fb3d9; margin-bottom:0.22rem; }
+    #info-karte-tabs { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.18rem; margin-bottom:0.22rem; }
+    .info-tab { background:rgba(255,255,255,0.02); border:1px solid rgba(170,200,255,0.10); color:#9fb3d9; border-radius:4px; padding:0.15rem 0.1rem; font:0.58rem system-ui, sans-serif; cursor:pointer; transition:all 0.18s ease; text-align:center; }
     .info-tab:hover { background:rgba(140,185,255,0.12); color:#eef3ff; }
-    .info-tab.aktiv { background:rgba(140,185,255,0.20); border-color:rgba(140,185,255,0.48); color:#fff; font-weight:600; }
+    .info-tab.aktiv { background:rgba(140,185,255,0.18); border-color:rgba(140,185,255,0.45); color:#fff; font-weight:600; }
     .info-tab.gelesen::after { content:" •"; color:#88d988; }
-    #info-karte-fortschritt-wrap { margin-bottom:0.3rem; }
-    #info-karte-fortschritt-text { font:0.58rem monospace; color:#8ea6cf; margin-bottom:0.14rem; }
+    #info-karte-fortschritt-wrap { margin-bottom:0.24rem; }
+    #info-karte-fortschritt-text { font:0.56rem monospace; color:#8ea6cf; margin-bottom:0.12rem; }
     #info-karte-fortschritt-spur { height:2px; background:rgba(255,255,255,0.08); border-radius:99px; overflow:hidden; }
     #info-karte-fortschritt-fill { height:100%; width:33%; background:linear-gradient(90deg, #66aaff, #88d988); transition:width 0.25s ease; }
-    #info-karte-text { margin:0; font-size:0.72rem; line-height:1.35; color:#d7e1f5; min-height:2.4em; }
-    #info-karte-notiz { margin-top:0.34rem; padding-top:0.3rem; border-top:1px solid rgba(170,200,255,0.10); }
-    #info-karte-notiz-label { display:block; font:0.58rem monospace; color:#9fb3d9; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.18rem; }
-    #info-karte-notiz-eingabe { width:100%; min-height:26px; max-height:62px; background:rgba(255,255,255,0.02); border:1px solid rgba(170,200,255,0.10); border-radius:5px; padding:0.24rem 0.38rem; color:#eef3ff; font:0.68rem Georgia, serif; line-height:1.32; resize:vertical; outline:none; box-sizing:border-box; }
+    #info-karte-text { margin:0; font-size:0.69rem; line-height:1.32; color:#d7e1f5; min-height:2.2em; }
+    #info-karte-notiz { margin-top:0.28rem; padding-top:0.24rem; border-top:1px solid rgba(170,200,255,0.08); }
+    #info-karte-notiz-label { display:block; font:0.55rem monospace; color:#9fb3d9; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.14rem; }
+    #info-karte-notiz-eingabe { width:100%; min-height:24px; max-height:54px; background:rgba(255,255,255,0.02); border:1px solid rgba(170,200,255,0.09); border-radius:4px; padding:0.20rem 0.34rem; color:#eef3ff; font:0.65rem Georgia, serif; line-height:1.28; resize:vertical; outline:none; box-sizing:border-box; }
     #info-karte-notiz-eingabe:focus { border-color:#88aaff; box-shadow:0 0 0 2px rgba(136,170,255,0.22); }
-    #info-karte-notiz-hinweis { display:block; font:0.54rem monospace; color:#6a7fa0; margin-top:0.14rem; opacity:0.72; }
+    #info-karte-notiz-hinweis { display:none; }
   `;
   document.head.appendChild(stil);
 
