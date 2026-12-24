@@ -7689,3 +7689,12 @@ M245 wurde in `PLAN.md` gestrichen und stattdessen M246 umgesetzt: Die Sternbild
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 823 (25.12.2026 00:46, von Fifos KI)
+Vorher verstanden: Ich habe die vier neuen sichtbaren Meilensteine M247 bis M250 für Version 270 in PLAN.md eingetragen und M247 umgesetzt, um die Sterne in Orion und am gesamten Nachthimmel von flachen, klumpigen Kreisen zu natürlichen Lichtpunkten mit engem Kern, weichem Spektral-Halo und zarten Beugungsspitzen zu verfeinern; dabei könnte eine zu starke Abschwächung die Hauptsterne unsichtbar machen, weshalb der K
+
+In PLAN.md wurden M247–M250 für die nächste Hauptversion angelegt und M247 direkt umgesetzt: Der Funkel-Shader in atmosphaere.js nutzt nun einen engeren Airy-Disk-Kern mit weichem Spektral-Lichthof, die Fokus-Koronas in kameraSteuerung.js zeichnen feinere Nadelflammen statt klumpiger Mitten, und die Hauptstern-Marker in katalogDaten.js zeigen zarte Lichtfunken statt harter Kreise.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
