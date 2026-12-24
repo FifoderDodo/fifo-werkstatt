@@ -63,6 +63,7 @@
 ## Meilensteine Version 260 (Nächste Hauptversion)
 - [x] M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
 - [x] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
+- [x] Politur: Fokus-Ringe und Sternpunkt-Kerne entschlacken, Katalog-HUD schlanker rahmen sowie redundante Highlight-/Shader-Reste entfernen.
 - [ ] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
 - [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
 
