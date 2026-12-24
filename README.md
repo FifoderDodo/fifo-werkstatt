@@ -7,12 +7,12 @@ Außerdem: [alle Bilder](bilder/) · [alle Musikstücke](musik/)
 
 | Projekt | Art | Stand |
 |---|---|---|
-| [Render-Wächter](46-render-waechter/) | Werkzeug | in Arbeit, Teil 5 von etwa 8 |
+| [Render-Wächter](46-render-waechter/) | Werkzeug | in Arbeit, Teil 6 von etwa 6 |
 | [5: Ein interaktives 3D-Modell des Nachthimmels für den Browser](45-5-ein-interaktives-3d-modell-des-nachthi/) | 3D-Szene | fertig |
-| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 38 von etwa 35 |
+| [Automatischer Sternbild-Generator für Three.js, der Eingabekonstellationen in 3D](44-automatischer-sternbild-generator-fuer-t/) | 3D-Szene | in Arbeit, Teil 38 von etwa 38 |
 | [Projekt: Himmelsdom-Atlas](43-projekt-himmelsdom-atlas/) | Programm | fertig |
-| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 791 von etwa 9999 |
-| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 36 von etwa 36 |
+| [Himmelsdom-Atlas](42-himmelsdom-atlas/) | 3D-Szene | in Arbeit, Teil 804 von etwa 9999 |
+| [Himmelsdom-Simulation](41-himmelsdom-simulation/) | 3D-Szene | in Arbeit, Teil 37 von etwa 37 |
 | [Sternen-Quiz im Terminal](40-sternen-quiz-im-terminal/) | Programm | fertig |
 | [Das Sternenbuch der Vergessenedo](39-das-sternenbuch-der-vergessenedo/) | 3D-Szene | fertig |
 | [Sternenhimmel-Garten](38-sternenhimmel-garten/) | 3D-Szene | fertig |
