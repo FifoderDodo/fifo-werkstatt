@@ -157,10 +157,10 @@ function erzeugeSpikesTextur() {
   const m = 128;
 
   // Kompakter, brillanter Kern ohne breiten Klumpen-Halo
-  const g = ctx.createRadialGradient(m, m, 0, m, m, 34);
-  g.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  g.addColorStop(0.18, "rgba(255, 255, 255, 0.72)");
-  g.addColorStop(0.45, "rgba(215, 238, 255, 0.22)");
+  const g = ctx.createRadialGradient(m, m, 0, m, m, 24);
+  g.addColorStop(0.0, "rgba(255, 255, 255, 0.96)");
+  g.addColorStop(0.18, "rgba(255, 255, 255, 0.52)");
+  g.addColorStop(0.45, "rgba(215, 238, 255, 0.14)");
   g.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
@@ -171,11 +171,11 @@ function erzeugeSpikesTextur() {
     ctx.rotate(winkel);
     const lg = ctx.createLinearGradient(-laenge, 0, laenge, 0);
     lg.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
-    lg.addColorStop(0.22, `rgba(220, 240, 255, ${alpha * 0.28})`);
-    lg.addColorStop(0.42, `rgba(245, 250, 255, ${alpha * 0.85})`);
+    lg.addColorStop(0.22, `rgba(220, 240, 255, ${alpha * 0.22})`);
+    lg.addColorStop(0.42, `rgba(245, 250, 255, ${alpha * 0.78})`);
     lg.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
-    lg.addColorStop(0.58, `rgba(245, 250, 255, ${alpha * 0.85})`);
-    lg.addColorStop(0.78, `rgba(220, 240, 255, ${alpha * 0.28})`);
+    lg.addColorStop(0.58, `rgba(245, 250, 255, ${alpha * 0.78})`);
+    lg.addColorStop(0.78, `rgba(220, 240, 255, ${alpha * 0.22})`);
     lg.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
     ctx.fillStyle = lg;
     ctx.beginPath();
@@ -189,8 +189,8 @@ function erzeugeSpikesTextur() {
   };
 
   // Klare, nadelscharfe 4-fach Beugungs-Spikes
-  zeichneNadelStrahl(0, 118, 6.2, 0.96);
-  zeichneNadelStrahl(Math.PI * 0.5, 118, 6.2, 0.96);
+  zeichneNadelStrahl(0, 106, 3.8, 0.88);
+  zeichneNadelStrahl(Math.PI * 0.5, 106, 3.8, 0.88);
 
   const tex = new THREE.CanvasTexture(c);
   tex.minFilter = THREE.LinearFilter;
@@ -224,7 +224,7 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.85);
+  }), 0.58);
 
   // Weiche, pulsierende Fokus-Aura hinter dem Retikel
   const auraMat = regMat(new THREE.SpriteMaterial({
@@ -234,9 +234,9 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.78);
+  }), 0.40);
   const auraSprite = new THREE.Sprite(auraMat);
-  auraSprite.scale.set(radius * 2.9, radius * 2.9, 1);
+  auraSprite.scale.set(radius * 2.6, radius * 2.6, 1);
   auraSprite.position.z = -radius * 0.08;
   gruppe.add(auraSprite);
 
@@ -249,17 +249,17 @@ function erzeugeRetikelMesh(radius, farbe) {
     innen.push(new THREE.Vector3(Math.cos(w) * radius * 0.72, Math.sin(w) * radius * 0.72, 0));
   }
   const aussenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(aussen), mat);
-  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innen), regMat(mat.clone(), 0.75));
+  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innen), regMat(mat.clone(), 0.48));
   gruppe.add(aussenRing, innenRing);
 
   // Animierte Orbital-Bögen (Astrolabium-Aura)
   const auraBoegen = new THREE.Group();
   const bogenMatAussen = regMat(new THREE.LineBasicMaterial({
     color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.62);
+  }), 0.44);
   const bogenMatInnen = regMat(new THREE.LineBasicMaterial({
     color: 0xdaf0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.45);
+  }), 0.30);
   for (let i = 0; i < 3; i++) {
     const w0 = (i / 3) * Math.PI * 2;
     auraBoegen.add(erzeugeBogenLinie(radius * 1.16, w0, w0 + Math.PI * 0.36, radius * 0.06, bogenMatAussen));
@@ -282,10 +282,10 @@ function erzeugeRetikelMesh(radius, farbe) {
   }
   const vorMat = regMat(new THREE.LineBasicMaterial({
     color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.42);
+  }), 0.26);
   const rueckMat = regMat(new THREE.LineBasicMaterial({
     color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.28);
+  }), 0.18);
   const tiefenVorRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(vorRingPts), vorMat);
   const tiefenRueckRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rueckRingPts), rueckMat);
   tiefenGruppe.add(tiefenVorRing, tiefenRueckRing);
