@@ -307,7 +307,7 @@ function erzeugeFokusKoronas(sternbild) {
       farbe.setHSL(hsl.h, Math.min(1.0, hsl.s * 1.55 + 0.32), Math.max(0.58, Math.min(0.76, hsl.l)));
 
       const gWert = groesseAttr ? groesseAttr.getX(idx) : 1.6;
-      const basisSkala = 2.9 + Math.min(2.4, Math.max(0.6, gWert)) * 0.92;
+      const basisSkala = 1.9 + Math.min(2.0, Math.max(0.6, gWert)) * 0.55;
 
       const mat = new THREE.SpriteMaterial({
         map: tex,
