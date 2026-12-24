@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion im Frost
 2026-12-24
 
-![Orion im Frost](20261224-181134.svg)
+![Orion im Frost](20261224-181703.svg)
 
 ### Sternenwacht im Park
 2026-12-24
