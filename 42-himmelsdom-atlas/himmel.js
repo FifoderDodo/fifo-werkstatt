@@ -328,22 +328,8 @@ export function deaktiviereSektorHighlights() {
 export function highlightSternbilderIn3D(sternbilder = []) {
   if (!_highlightGruppe) return;
   _highlightGruppe.clear();
-  sternbilder.forEach((sb) => {
-    if (!sb?.indices || !sb.indices.length) return;
-    const z = new THREE.Vector3();
-    let n = 0;
-    sb.indices.forEach(([a]) => { if (_sternPositionen[a]) { z.add(_sternPositionen[a]); n++; } });
-    if (n > 0) {
-      z.divideScalar(n);
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(2.2, 2.5, 32),
-        new THREE.MeshBasicMaterial({ color: sb.farbe || 0x88ccff, side: THREE.DoubleSide, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
-      );
-      ring.position.copy(z);
-      ring.lookAt(0, 0, 0);
-      _highlightGruppe.add(ring);
-    }
-  });
+  // Fokus-Rahmen wird zentral über das schlanke Astrolabium-Retikel in kameraSteuerung.js dargestellt.
+  return sternbilder.length;
 }
 
 export function aktualisiereHimmelHighlight(dt) {
