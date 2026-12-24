@@ -15,8 +15,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 28.0,
-    MIN_PUNKTGROESSE: 1.0, // Feine Hintergrundsterne als klare Lichtpunkte
-    MAX_PUNKTGROESSE: 3.8, // Helle Hauptsterne klar abgestuft ohne Scheiben-Effekt
+    MIN_PUNKTGROESSE: 0.9, // Feine Hintergrundsterne als zarte Lichtpunkte
+    MAX_PUNKTGROESSE: 4.4, // Helle Hauptsterne mit feinem Lichtabfall statt flacher Scheiben
     INTENSITAET_BASE: 0.84,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -322,22 +322,22 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Kristalliner Kern + zartes Halo + dezente Beugungs-Spikes fuer helle Sterne
+    // Natürlicher Lichtpunkt: enger, strahlender Kern + weicher spektraler Lichthof + feine Beugungsspitzen
     float praezision = clamp(uAntiFuzzy * 0.35, 0.8, 2.2);
-    float randWeich = 1.0 - smoothstep(0.72, 1.0, d);
+    float randWeich = 1.0 - smoothstep(0.75, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 28.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 18.0) * 0.08 * (1.0 - d);
-    float spike = (exp(-abs(uv.x) * 38.0) * exp(-abs(uv.y) * 6.5) + exp(-abs(uv.y) * 38.0) * exp(-abs(uv.x) * 6.5))
-      * smoothstep(2.8, 3.8, vPointSize) * 0.45;
+    float kern = exp(-d * d * 42.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 8.0) * 0.24 * (1.0 - d * d);
+    float spike = (exp(-abs(uv.x) * 44.0) * exp(-abs(uv.y) * 8.0) + exp(-abs(uv.y) * 44.0) * exp(-abs(uv.x) * 8.0))
+      * smoothstep(2.9, 4.3, vPointSize) * 0.36;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.68 + spike * 0.35, 0.0, 0.88));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.82 + spike * 0.32, 0.0, 0.94));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 1.25 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 1.15 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
