@@ -7554,3 +7554,12 @@ MythologieKontur-Logik in `katalogDaten.js` mit prozeduralen und sternbildspezif
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 809 (24.12.2026 09:35)
+Vorher verstanden: In diesem Schritt werden zarte, leuchtende Vektor-Mythologie-Silhouetten hinter dem jeweils fokussierten Sternbild im 3D-Raum platziert und feinfühlig an- und überblendet. Schiefgehen könnte eine zu geringe Opazität oder ein falscher Offset hinter den Sternen, wodurch die Silhouetten verdeckt oder unsichtbar blieben.
+
+`zeigeMythologieKontur` in `katalogDaten.js` wurde mit detaillierten Vektor-Segmenten (u. a. für Orion, Großer Wagen, Kassiopeia, Löwe, Dodo-Silhouette und prozedurale Emblem-Strukturen) sowie einem pulsierenden Additiv-Shader auf einer leicht nach hinten versetzten Ebene aufgewertet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
