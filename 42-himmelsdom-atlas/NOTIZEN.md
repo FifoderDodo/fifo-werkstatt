@@ -7680,3 +7680,12 @@ Vorher verstanden: Ich werde die `app.js` von ihrer monolithischen Last befreien
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 822 (25.12.2026 00:30, von Fifos KI)
+Vorher verstanden: M245 (reine interne Entkopplung ohne sichtbare Wirkung im Foto) wird nach 12 Schritten gestrichen und durch den sichtbaren Meilenstein M246 ersetzt, der die zu dünnen Sternbild-Linien in `katalogDaten.js` sowie die kleinen Katalog-Schriftgrößen in `index.html` verbessert; dabei darf das verbreiterte Katalog-HUD keine Filter-Chips abschneiden.
+
+M245 wurde in `PLAN.md` gestrichen und stattdessen M246 umgesetzt: Die Sternbild-Verbindungslinien in `katalogDaten.js` haben mehr Tiefen- und Endpunkt-Kontrast, und das Katalog-HUD in `index.html` nutzt größere, besser lesbare Schriften bei sauber eingepassten Filter-Chips. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
