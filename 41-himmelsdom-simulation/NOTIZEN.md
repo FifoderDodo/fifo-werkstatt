@@ -340,3 +340,12 @@ FERTIG: Orion leuchtet nun mit realistischen Sternfarben prominenter am Himmel, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 38 (25.12.2026 00:24, von Fifos KI)
+Vorher verstanden: Dieser Schritt ergänzt das Sternbild Fuhrmann (Auriga) mit dem goldenen Hauptstern Capella hoch am Zenit zwischen Großem Wagen und Kassiopeia, passend zum mitteleuropäischen Winterhimmel an Heiligabend neben Orion und den Plejaden; schiefgehen könnte dabei eine Überlappung mit den Nachbarsternbildern oder eine fehlerhafte Linienverbindung im Fünfeck.
+
+FERTIG: Das Sternbild Fuhrmann mit Capella wurde oben nahe dem Zenit in `stern.js` ergänzt und als neuer Punkt in `PLAN.md` abgehakt; `pruefen.py` („SELBSTTEST OK“) und `browser.py` („BROWSER OK“ ohne Konsolenfehler) zeigen das stimmige Fünfeck sauber zwischen Großem Wagen und Kassiopeia.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
