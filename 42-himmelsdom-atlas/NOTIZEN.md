@@ -7545,3 +7545,12 @@ Implementierung der `MythologieKontur`-Logik in `katalogDaten.js` via `erzeugeMy
 ```
 Uncaught ReferenceError: erzeugeMythologieKontur is not defined
 ```
+
+## Teil 808 (24.12.2026 09:28)
+Vorher verstanden: Wir implementieren in `katalogDaten.js` und `app.js` zarte, leuchtende Vektor-Silhouetten für fokussierte Sternbilder, um Mythologie-Konturen sanft hinter den Sternen darzustellen. Dabei muss auf korrekte Modul-Exporte und fehlerfreie Zuordnung aller Sternpositionen geachtet werden, um ReferenceErrors zu vermeiden.
+
+MythologieKontur-Logik in `katalogDaten.js` mit prozeduralen und sternbildspezifischen Vektor-Silhouetten ergänzt und in `app.js` bei Fokus-Wechseln eingebunden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
