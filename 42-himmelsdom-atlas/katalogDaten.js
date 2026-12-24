@@ -237,6 +237,143 @@ export function aktualisiereLinienWachstum(dt) {
   if (_linienWachstum.fortschritt >= 1) _linienWachstum = null;
 }
 
+let _aktiveKonturGroup = null;
+
+export function zeigeMythologieKontur(sb, positionen, szene) {
+  entferneMythologieKontur(szene);
+  if (!sb || !sb.indices || !positionen || !szene) return;
+
+  const sterne = [];
+  for (const [a, b] of sb.indices) {
+    if (positionen[a]) sterne.push(positionen[a]);
+    if (positionen[b]) sterne.push(positionen[b]);
+  }
+  if (sterne.length === 0) return;
+
+  const zentrum = new THREE.Vector3();
+  sterne.forEach(p => zentrum.add(p));
+  zentrum.divideScalar(sterne.length);
+
+  const normal = zentrum.clone().normalize();
+  const ref = Math.abs(normal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+  const tangent = new THREE.Vector3().crossVectors(normal, ref).normalize();
+  const bitangent = new THREE.Vector3().crossVectors(normal, tangent).normalize();
+
+  let maxRadius = 0;
+  sterne.forEach(p => {
+    const r = p.distanceTo(zentrum);
+    if (r > maxRadius) maxRadius = r;
+  });
+  const R = Math.max(3.8, maxRadius * 1.32);
+
+  let vPunkte = [];
+  if (sb.name === "Orion") {
+    vPunkte = [
+      [-0.2, 1.1], [0.2, 1.1], [0.4, 0.7], [0.9, 0.4], [0.6, 0.2],
+      [0.4, 0.1], [0.5, -0.6], [0.7, -1.0], [0.2, -1.1], [0.0, -0.5],
+      [-0.2, -1.1], [-0.7, -1.0], [-0.5, -0.6], [-0.4, 0.1], [-0.6, 0.2],
+      [-0.9, 0.4], [-0.4, 0.7], [-0.2, 1.1]
+    ];
+  } else if (sb.name === "Großer Wagen" || sb.name === "Kleiner Bär") {
+    vPunkte = [
+      [-0.9, 0.2], [-0.6, 0.6], [-0.2, 0.8], [0.3, 0.7], [0.7, 0.4],
+      [1.0, 0.0], [0.8, -0.5], [0.5, -0.9], [0.2, -0.5], [-0.2, -0.5],
+      [-0.5, -0.9], [-0.8, -0.4], [-0.9, 0.2]
+    ];
+  } else if (sb.name === "Kassiopeia") {
+    vPunkte = [
+      [-1.0, 0.4], [-0.6, -0.6], [0.0, 0.3], [0.6, -0.6], [1.0, 0.4],
+      [0.7, 0.8], [0.0, 0.5], [-0.7, 0.8], [-1.0, 0.4]
+    ];
+  } else if (sb.name === "Löwe") {
+    vPunkte = [
+      [-0.9, -0.4], [-0.8, 0.2], [-0.5, 0.7], [-0.1, 0.9], [0.3, 0.6],
+      [0.8, 0.3], [1.0, -0.2], [0.6, -0.7], [0.1, -0.6], [-0.4, -0.6], [-0.9, -0.4]
+    ];
+  } else if (sb.name === "Dodo-Silhouette") {
+    vPunkte = [
+      [-0.5, 0.9], [0.1, 0.8], [0.6, 0.4], [0.8, -0.1], [0.4, -0.8],
+      [-0.2, -0.9], [-0.7, -0.4], [-0.8, 0.2], [-0.5, 0.9]
+    ];
+  } else {
+    const N = 14;
+    for (let k = 0; k <= N; k++) {
+      const w = (k / N) * Math.PI * 2;
+      const mod = 1.0 + 0.16 * Math.sin(w * 3) + 0.10 * Math.cos(w * 2);
+      vPunkte.push([Math.cos(w) * mod, Math.sin(w) * mod]);
+    }
+  }
+
+  const points3D = [];
+  for (let i = 0; i < vPunkte.length; i++) {
+    const [u, v] = vPunkte[i];
+    const p = zentrum.clone()
+      .addScaledVector(tangent, u * R)
+      .addScaledVector(bitangent, v * R);
+    points3D.push(p);
+  }
+
+  const lineGeo = new THREE.BufferGeometry().setFromPoints(points3D);
+  const farbeBase = new THREE.Color(sb.farbe || 0x66aaff);
+  const lineMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uFarbe: { value: farbeBase },
+      uOpazitaet: { value: 0.0 }
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      void main() {
+        vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uFarbe;
+      uniform float uOpazitaet;
+      varying vec3 vWorldPos;
+      void main() {
+        gl_FragColor = vec4(uFarbe * 1.25, uOpazitaet * 0.35);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const lineMesh = new THREE.LineLoop(lineGeo, lineMat);
+  lineMesh.renderOrder = 4;
+
+  _aktiveKonturGroup = new THREE.Group();
+  _aktiveKonturGroup.name = "MythologieKonturGroup";
+  _aktiveKonturGroup.add(lineMesh);
+  _aktiveKonturGroup.userData = { mat: lineMat, targetOp: 0.85, currentOp: 0.0 };
+
+  szene.add(_aktiveKonturGroup);
+}
+
+export const erzeugeMythologieKontur = zeigeMythologieKontur;
+
+export function entferneMythologieKontur(szene) {
+  if (_aktiveKonturGroup) {
+    if (szene) szene.remove(_aktiveKonturGroup);
+    _aktiveKonturGroup.traverse(c => {
+      if (c.geometry) c.geometry.dispose();
+      if (c.material) c.material.dispose();
+    });
+    _aktiveKonturGroup = null;
+  }
+}
+
+export function aktualisiereMythologieKontur(dt = 0.016) {
+  if (!_aktiveKonturGroup) return;
+  const ud = _aktiveKonturGroup.userData;
+  if (ud.mat) {
+    ud.currentOp += (ud.targetOp - ud.currentOp) * Math.min(1.0, dt * 4.0);
+    ud.mat.uniforms.uOpazitaet.value = ud.currentOp;
+  }
+}
+
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const allePunkte = [], alleFarben = [], alleEnden = [];
   const markerPos = [], markerFarben = [];
