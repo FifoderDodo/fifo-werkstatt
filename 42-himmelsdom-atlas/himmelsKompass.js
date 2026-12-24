@@ -352,32 +352,32 @@ function erzeugeSternLabelTextur(name, kuerzel, farbe) {
   const c = document.createElement("canvas");
   c.width = 320; c.height = 84;
   const ctx = c.getContext("2d");
-  ctx.fillStyle = "rgba(4, 10, 24, 0.72)"; // Transparenter und dunkler
+  ctx.fillStyle = "rgba(4, 10, 24, 0.46)";
   ctx.strokeStyle = farbe;
-  ctx.lineWidth = 2.8;
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.roundRect(6, 6, 308, 72, 36);
   ctx.fill();
-  ctx.globalAlpha = 0.65; // Subtilere Ränder
+  ctx.globalAlpha = 0.42;
   ctx.stroke();
   ctx.globalAlpha = 1.0;
 
   ctx.fillStyle = farbe;
   ctx.beginPath();
-  ctx.arc(38, 42, 8.5, 0, Math.PI * 2);
+  ctx.arc(38, 42, 7.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
-  ctx.arc(38, 42, 3.8, 0, Math.PI * 2);
+  ctx.arc(38, 42, 3.2, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "700 34px system-ui, sans-serif";
+  ctx.font = "700 32px system-ui, sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText(name, 62, 33);
   ctx.fillStyle = farbe;
-  ctx.font = "600 22px monospace";
+  ctx.font = "600 21px monospace";
   ctx.fillText(kuerzel, 62, 64);
 
   const tex = new THREE.CanvasTexture(c);
@@ -413,14 +413,14 @@ export function aktualisiereSternenLabels(kamera) {
     const dist = _tmpLabelDir.length();
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
     // Engerer Fokus-Kegel verhindert Überladung im Augenwinkel
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.65, 0.94);
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.70, 0.95);
     // Sanftes Einblenden ab gewisser Distanz zur Kamera
     const distFaktor = THREE.MathUtils.smoothstep(dist, 10.0, 28.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 220.0, 285.0));
     const istFokus = _radarAktivesSb?.name === item.sternbild;
-    const op = Math.min(1.0, (blickFaktor * distFaktor * 0.88) + (istFokus ? 0.25 : 0));
+    const op = Math.min(0.92, (blickFaktor * distFaktor * 0.78) + (istFokus ? 0.22 : 0));
     item.sprite.visible = op > 0.015;
     item.sprite.material.opacity = op;
-    const s = THREE.MathUtils.clamp(dist * 0.082, 3.8, 12.5); // Etwas kleinere Labels
+    const s = THREE.MathUtils.clamp(dist * 0.068, 3.2, 10.2);
     item.sprite.scale.set(s, s * 0.2625, 1);
   }
 }
