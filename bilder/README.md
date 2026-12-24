@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenwacht im Park
+2026-12-24
+
+![Sternenwacht im Park](20261224-165934.svg)
+
 ### Frostiges Sternenlicht im Geäst
 2026-12-24
 
