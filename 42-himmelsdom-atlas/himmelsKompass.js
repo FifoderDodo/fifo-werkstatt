@@ -104,7 +104,7 @@ export function initialisiereHimmelsKompass() {
   container.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:950;display:flex;flex-direction:column;align-items:center;gap:0.24rem;pointer-events:none;";
   document.body.appendChild(container);
   _anzeigeEl = document.createElement("div");
-  _anzeigeEl.style.cssText = "background:rgba(8,16,38,0.75);border:1px solid rgba(145,205,255,0.28);color:#e2efff;padding:0.22rem 0.72rem;font-size:0.76rem;font-weight:500;border-radius:999px;backdrop-filter:blur(10px);pointer-events:auto;box-shadow:0 2px 12px rgba(0,0,0,0.35);";
+  _anzeigeEl.style.cssText = "background:rgba(8,16,38,0.34);border:1px solid rgba(145,205,255,0.18);color:#e2efff;padding:0.18rem 0.62rem;font-size:0.70rem;font-weight:500;border-radius:999px;backdrop-filter:blur(6px);pointer-events:auto;box-shadow:none;";
   container.appendChild(_anzeigeEl);
 }
 
@@ -252,7 +252,7 @@ function _projiziereRadarPunkt(x, y, z, w, rMax) {
   const rx = x * cosW + z * sinW, rz = -x * sinW + z * cosW;
   const r = (Math.acos(THREE.MathUtils.clamp(y, -1, 1)) / Math.PI) * rMax;
   const a = Math.atan2(rz, rx);
-  return { px: 55 + Math.cos(a) * r, py: 55 + Math.sin(a) * r };
+  return { px: 44 + Math.cos(a) * r, py: 44 + Math.sin(a) * r };
 }
 
 export function initialisiereSektorRadar(sternbilder = [], sternPositionen = []) {
@@ -260,12 +260,12 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
   const box = document.createElement("div");
   box.id = "sektor-radar-hud";
   box.className = "hud-glas";
-  box.style.cssText = "position:fixed;top:12px;left:12px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 5px;background:rgba(4,10,26,0.18);border:1px solid rgba(145,205,255,0.12);border-radius:10px;backdrop-filter:blur(4px);box-shadow:none;pointer-events:auto;user-select:none;";
+  box.style.cssText = "position:fixed;top:12px;left:12px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;background:rgba(4,10,26,0.12);border:1px solid rgba(145,205,255,0.10);border-radius:10px;backdrop-filter:blur(4px);box-shadow:none;pointer-events:auto;user-select:none;";
   _radarCanvas = document.createElement("canvas");
-  _radarCanvas.width = _radarCanvas.height = 110;
-  _radarCanvas.style.cssText = "position:static;inset:auto;width:110px;height:110px;cursor:pointer;display:block;";
+  _radarCanvas.width = _radarCanvas.height = 88;
+  _radarCanvas.style.cssText = "position:static;inset:auto;width:88px;height:88px;cursor:pointer;display:block;";
   _radarInfoEl = document.createElement("div");
-  _radarInfoEl.style.cssText = "font-size:0.68rem;font-weight:500;color:#d6e9ff;max-width:116px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.02em;";
+  _radarInfoEl.style.cssText = "font-size:0.62rem;font-weight:500;color:#d6e9ff;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.02em;opacity:0.88;";
   _radarInfoEl.textContent = "Sektor-Radar";
   box.append(_radarCanvas, _radarInfoEl);
   document.body.appendChild(box);
@@ -287,9 +287,9 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
   const findePunkt = (ev) => {
     const rect = _radarCanvas.getBoundingClientRect();
     const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-    let best = -1, bestD = 121;
+    let best = -1, bestD = 100;
     _radarPunkte.forEach((p, i) => {
-      const { px, py } = _projiziereRadarPunkt(p.dir.x, p.dir.y, p.dir.z, _radarLetzterWinkel, 47);
+      const { px, py } = _projiziereRadarPunkt(p.dir.x, p.dir.y, p.dir.z, _radarLetzterWinkel, 37);
       const d = (px - mx) ** 2 + (py - my) ** 2;
       if (d < bestD) { bestD = d; best = i; }
     });
@@ -311,29 +311,29 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
 export function aktualisiereSektorRadar(kamera, w = 0) {
   if (!_radarCtx) return;
   _radarLetzterWinkel = w;
-  const ctx = _radarCtx, cx = 55, cy = 55, rMax = 47;
-  ctx.clearRect(0, 0, 110, 110);
-  ctx.fillStyle = "rgba(5, 12, 30, 0.78)";
+  const ctx = _radarCtx, cx = 44, cy = 44, rMax = 37;
+  ctx.clearRect(0, 0, 88, 88);
+  ctx.fillStyle = "rgba(5, 12, 30, 0.36)";
   ctx.beginPath(); ctx.arc(cx, cy, rMax + 2, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "rgba(130, 190, 255, 0.22)"; ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(130, 190, 255, 0.16)"; ctx.lineWidth = 1;
   [1, 0.5].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, rMax * f, 0, Math.PI * 2); ctx.stroke(); });
   ctx.beginPath(); ctx.moveTo(cx - rMax, cy); ctx.lineTo(cx + rMax, cy); ctx.moveTo(cx, cy - rMax); ctx.lineTo(cx, cy + rMax); ctx.stroke();
-  ctx.fillStyle = "rgba(180, 215, 255, 0.65)"; ctx.font = "600 8px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  [["N", cx, 5], ["S", cx, 105], ["O", 105, cy], ["W", 5, cy]].forEach(([t, x, y]) => ctx.fillText(t, x, y));
+  ctx.fillStyle = "rgba(180, 215, 255, 0.62)"; ctx.font = "600 7px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  [["N", cx, 4], ["S", cx, 84], ["O", 84, cy], ["W", 4, cy]].forEach(([t, x, y]) => ctx.fillText(t, x, y));
 
   if (kamera) {
     kamera.getWorldDirection(_blickrichtung);
     const camAz = Math.atan2(_blickrichtung.z, _blickrichtung.x);
-    ctx.fillStyle = "rgba(110, 200, 255, 0.16)";
+    ctx.fillStyle = "rgba(110, 200, 255, 0.15)";
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rMax, camAz - 0.36, camAz + 0.36); ctx.closePath(); ctx.fill();
     const cp = _projiziereRadarPunkt(_blickrichtung.x, _blickrichtung.y, _blickrichtung.z, 0, rMax);
-    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cp.px, cp.py, 2.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cp.px, cp.py, 2.0, 0, Math.PI * 2); ctx.fill();
   }
   _radarPunkte.forEach((p, i) => {
     const { px, py } = _projiziereRadarPunkt(p.dir.x, p.dir.y, p.dir.z, w, rMax);
     const aktiv = _radarAktivesSb === p.sb || _radarHoverIdx === i;
     ctx.fillStyle = aktiv ? "#fff5b8" : p.farbe;
-    ctx.beginPath(); ctx.arc(px, py, aktiv ? 3.0 : 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, aktiv ? 2.6 : 1.5, 0, Math.PI * 2); ctx.fill();
   });
 }
 const _labelGruppe = new THREE.Group(), _tmpLabelPos = new THREE.Vector3(), _tmpLabelDir = new THREE.Vector3();
