@@ -7527,3 +7527,12 @@ Refactoring der `app.js` auf eine schlanke Kompositions-Schicht, um die Render-P
 Uncaught SyntaxError: Unexpected token 'export'
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; Renderer = {…}; class SimulationController; class SceneCon').)
 ```
+
+## Teil 806 (24.12.2026 08:21)
+Vorher verstanden: Ich implementiere M244 durch Hinzufügen einer Vektor-Kontur-Schicht, die beim Fokusieren eines Sternbildes organische Mythologie-Silhouetten hinter den Sternen zeichnet. Dabei besteht das Risiko, dass die zusätzlichen Linien die 3D-Tiefe überlagern, weshalb ich sie mit geringer Opazität und einer eigenen Render-Priorität versehe.
+
+Implementierung der `MythologieKontur`-Komponente in `katalogDaten.js` und Integration der zarten Vektor-Linien in die `katalogUI.js`-Logik, um sie bei `fokus:wechsel` sanft einzublenden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
