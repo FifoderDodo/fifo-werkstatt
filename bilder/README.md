@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Sternenkarte
+2026-12-24
+
+![Frostige Sternenkarte](20261224-152558.svg)
+
 ### Frostiger Brunnen im Sternenlicht
 2026-12-24
 
@@ -71,11 +76,6 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 2026-12-23
 
 ![Himmelsdom-Glanz](20261223-115935.svg)
-
-### Frostige Sternenkarte
-2026-12-23
-
-![Frostige Sternenkarte](20261223-101849.svg)
 
 ### Sternenatlas der Frostnacht
 2026-12-23
