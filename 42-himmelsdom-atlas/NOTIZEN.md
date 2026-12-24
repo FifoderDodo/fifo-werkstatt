@@ -7475,3 +7475,12 @@ In [atmosphaere.js](file:///workspace/projekt/atmosphaere.js), [kameraSteuerung.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 801 (24.12.2026 01:34, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde entzerrt das HUD (Shader-Registry in das Werkzeuge-Menü, mehr Platz für die Katalog-Liste ohne angeschnittene Einträge), entschlackt das Fokus-Retikel im Zentrum, gleicht die Stern-LOD-Uniforms (`uLodNah`/`uLodFern`) samt Spektral-Brillanz in `atmosphaere.js` ab und bindet `konfiguriereTemporalStabilitaet` aktiv in `app.js` ein; schiefgehen könnten abgeschnittene Panels oder fe
+
+In [index.html](file:///workspace/projekt/index.html), [infokarte.js](file:///workspace/projekt/infokarte.js), [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js), [atmosphaere.js](file:///workspace/projekt/atmosphaere.js), [app.js](file:///workspace/projekt/app.js) und [PLAN.md](file:///workspace/projekt/PLAN.md) wurden das HUD entzerrt, das Fokus-Retikel verschlankt, die Stern-LOD
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
