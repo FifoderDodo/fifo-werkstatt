@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Trauer 1: Ameise im Frost
+2026-12-24
+
+![Trauer 1: Ameise im Frost](20261224-090625.svg)
+
 ### Himmelsdom: Orion-Gürtel
 2026-12-23
 
