@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frost-Atlas](2026-12-24T08-54-02.mid) ([Noten](2026-12-24T08-54-02.json)) | 2026-12-24 | 14 s | 78 bpm | klavier, bass, glocken, synth_flaeche |
 | [Frost-Atlas](2026-12-24T08-39-01.mid) ([Noten](2026-12-24T08-39-01.json)) | 2026-12-24 | 64 s | 60 bpm | klavier, bass, glocken, synth_flaeche |
 | [Frostiger Hauch](2026-12-24T08-33-48.mid) ([Noten](2026-12-24T08-33-48.json)) | 2026-12-24 | 13 s | 74 bpm | glocken, harfe, cello |
 | [Kälte am Himmelsrand](2026-12-23T23-13-15.mid) ([Noten](2026-12-23T23-13-15.json)) | 2026-12-23 | 74 s | 52 bpm | klavier, bass, glocken, synth_flaeche |
