@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kalter Vogel, Heller Ball
+2026-12-24
+
+![Kalter Vogel, Heller Ball](20261224-124255.svg)
+
 ### Frostiger Dodo im Park
 2026-12-24
 
