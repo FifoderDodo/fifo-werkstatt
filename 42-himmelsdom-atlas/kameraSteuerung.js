@@ -224,9 +224,9 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.44);
+  }), 0.28);
 
-  // Weiche, pulsierende Fokus-Aura hinter dem Retikel
+  // Dezente Fokus-Aura hinter dem Sternbild
   const auraMat = regMat(new THREE.SpriteMaterial({
     map: erzeugeAuraTextur(),
     color: farbe,
@@ -234,79 +234,51 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.28);
+  }), 0.14);
   const auraSprite = new THREE.Sprite(auraMat);
-  auraSprite.scale.set(radius * 2.5, radius * 2.5, 1);
+  auraSprite.scale.set(radius * 2.2, radius * 2.2, 1);
   auraSprite.position.z = -radius * 0.08;
   gruppe.add(auraSprite);
 
   const segmente = 64;
   const aussen = [];
-  const innen = [];
   for (let i = 0; i <= segmente; i++) {
     const w = (i / segmente) * Math.PI * 2;
     aussen.push(new THREE.Vector3(Math.cos(w) * radius, Math.sin(w) * radius, 0));
-    innen.push(new THREE.Vector3(Math.cos(w) * radius * 0.80, Math.sin(w) * radius * 0.80, 0));
   }
   const aussenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(aussen), mat);
-  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innen), regMat(mat.clone(), 0.22));
-  gruppe.add(aussenRing, innenRing);
+  gruppe.add(aussenRing);
 
-  // Animierte Orbital-Bögen (Astrolabium-Aura)
+  // Zwei zarte äußere Orbital-Bögen
   const auraBoegen = new THREE.Group();
   const bogenMatAussen = regMat(new THREE.LineBasicMaterial({
     color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.34);
-  const bogenMatInnen = regMat(new THREE.LineBasicMaterial({
-    color: 0xdaf0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
   }), 0.22);
-  for (let i = 0; i < 3; i++) {
-    const w0 = (i / 3) * Math.PI * 2;
-    auraBoegen.add(erzeugeBogenLinie(radius * 1.14, w0, w0 + Math.PI * 0.34, radius * 0.05, bogenMatAussen));
-  }
-  const innenBoegen = new THREE.Group();
   for (let i = 0; i < 2; i++) {
-    const w0 = i * Math.PI + 0.35;
-    innenBoegen.add(erzeugeBogenLinie(radius * 0.90, w0, w0 + Math.PI * 0.45, -radius * 0.05, bogenMatInnen));
+    const w0 = i * Math.PI + 0.3;
+    auraBoegen.add(erzeugeBogenLinie(radius * 1.09, w0, w0 + Math.PI * 0.38, radius * 0.04, bogenMatAussen));
   }
-  gruppe.add(auraBoegen, innenBoegen);
+  gruppe.add(auraBoegen);
 
-  // Zarte äußere Astrolabium-Striche ohne Überladung des Sternbild-Zentrums
-  const tiefenGruppe = new THREE.Group();
-  const strahlMat = regMat(new THREE.LineBasicMaterial({
-    color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.32);
-  for (let t = 0; t < 8; t++) {
-    const w = (t / 8) * Math.PI * 2;
-    const c = Math.cos(w), s = Math.sin(w);
-    const tickPts = [
-      new THREE.Vector3(c * radius * 1.02, s * radius * 1.02, 0),
-      new THREE.Vector3(c * radius * 1.12, s * radius * 1.12, -radius * 0.08)
-    ];
-    tiefenGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tickPts), strahlMat));
-  }
-  gruppe.add(tiefenGruppe);
-
-  const markMat = regMat(mat.clone(), 0.85);
+  const markMat = regMat(mat.clone(), 0.56);
   const marken = new THREE.Group();
   for (let m = 0; m < 4; m++) {
     const w = (m / 4) * Math.PI * 2;
-    const r = radius * 1.06;
+    const r = radius * 1.04;
     const dx = Math.cos(w), dy = Math.sin(w);
-    const px = -dy * radius * 0.08, py = dx * radius * 0.08;
+    const px = -dy * radius * 0.036, py = dx * radius * 0.036;
     const punkte = [
-      new THREE.Vector3(dx * r * 0.88, dy * r * 0.88, 0),
-      new THREE.Vector3(dx * r * 1.05 + px, dy * r * 1.05 + py, 0),
-      new THREE.Vector3(dx * r * 1.22, dy * r * 1.22, 0),
-      new THREE.Vector3(dx * r * 1.05 - px, dy * r * 1.05 - py, 0),
-      new THREE.Vector3(dx * r * 0.88, dy * r * 0.88, 0)
+      new THREE.Vector3(dx * r * 0.94, dy * r * 0.94, 0),
+      new THREE.Vector3(dx * r * 1.02 + px, dy * r * 1.02 + py, 0),
+      new THREE.Vector3(dx * r * 1.10, dy * r * 1.10, 0),
+      new THREE.Vector3(dx * r * 1.02 - px, dy * r * 1.02 - py, 0),
+      new THREE.Vector3(dx * r * 0.94, dy * r * 0.94, 0)
     ];
-    marken.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(punkte), regMat(markMat.clone(), 0.85)));
+    marken.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(punkte), regMat(markMat.clone(), 0.56)));
   }
   gruppe.add(marken);
   gruppe.userData = {
-    aussenRing, innenRing, marken,
-    auraSprite, auraBoegen, innenBoegen, tiefenGruppe,
+    aussenRing, marken, auraSprite, auraBoegen,
     basisRadius: radius, alleMaterialien
   };
   return gruppe;
@@ -335,7 +307,7 @@ function erzeugeFokusKoronas(sternbild) {
       farbe.setHSL(hsl.h, Math.min(1.0, hsl.s * 1.55 + 0.32), Math.max(0.58, Math.min(0.76, hsl.l)));
 
       const gWert = groesseAttr ? groesseAttr.getX(idx) : 1.6;
-      const basisSkala = 3.6 + Math.min(2.6, Math.max(0.6, gWert)) * 1.15;
+      const basisSkala = 2.9 + Math.min(2.4, Math.max(0.6, gWert)) * 0.92;
 
       const mat = new THREE.SpriteMaterial({
         map: tex,
@@ -349,7 +321,7 @@ function erzeugeFokusKoronas(sternbild) {
       sp.position.copy(pos);
       sp.scale.set(basisSkala, basisSkala, 1);
       sp.renderOrder = 6;
-      sp.userData = { basisOpacity: 0.86, basisSkala, phase: idx * 0.73 };
+      sp.userData = { basisOpacity: 0.78, basisSkala, phase: idx * 0.73 };
       gruppe.add(sp);
     }
   }
@@ -775,7 +747,7 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     if (_retikelEinblendStart > 0) {
       const f = Math.min(1, (jetzt - _retikelEinblendStart) / RETIKEL_EINBLEND_DAUER);
       const eased = easeInOutCubic(f);
-      const mats = ud.alleMaterialien || [ud.aussenRing.material, ud.innenRing.material, ...ud.marken.children.map(m => m.material)];
+      const mats = ud.alleMaterialien || [ud.aussenRing.material, ...ud.marken.children.map(m => m.material)];
       mats.forEach(m => {
         const basis = m.userData?.basisOpacity ?? 0.85;
         m.opacity = eased * basis;
@@ -789,31 +761,22 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     }
     _fokusRetikel.quaternion.copy(_kamera.quaternion);
     ud.aussenRing.rotation.z = _retikelWinkel * 0.45;
-    ud.innenRing.rotation.z = -_retikelWinkel * 0.6;
     ud.marken.rotation.z = _retikelWinkel * 0.45;
-    const puls = 1 + Math.sin(jetzt * 2.2) * 0.04;
+    const puls = 1 + Math.sin(jetzt * 2.2) * 0.03;
     ud.aussenRing.scale.setScalar(puls);
-    ud.innenRing.scale.setScalar(puls * 0.95);
-    ud.marken.scale.setScalar(puls * 1.02);
+    ud.marken.scale.setScalar(puls * 1.01);
 
     if (ud.auraSprite) {
-      const auraPuls = 1 + Math.sin(jetzt * 1.8) * 0.07;
-      const rBasis = (ud.basisRadius || 5) * 2.9 * auraPuls;
+      const auraPuls = 1 + Math.sin(jetzt * 1.8) * 0.06;
+      const rBasis = (ud.basisRadius || 5) * 2.4 * auraPuls;
       ud.auraSprite.scale.set(rBasis, rBasis, 1);
       if (_retikelEinblendStart === 0) {
-        ud.auraSprite.material.opacity = (ud.auraSprite.material.userData?.basisOpacity ?? 0.78) * (0.86 + 0.14 * Math.sin(jetzt * 2.1));
+        ud.auraSprite.material.opacity = (ud.auraSprite.material.userData?.basisOpacity ?? 0.14) * (0.86 + 0.14 * Math.sin(jetzt * 2.1));
       }
     }
     if (ud.auraBoegen) {
-      ud.auraBoegen.rotation.z = _retikelWinkel * 0.85;
-      ud.auraBoegen.scale.setScalar(1 + Math.sin(jetzt * 2.6) * 0.03);
-    }
-    if (ud.innenBoegen) {
-      ud.innenBoegen.rotation.z = -_retikelWinkel * 1.05;
-    }
-    if (ud.tiefenGruppe) {
-      ud.tiefenGruppe.rotation.z = _retikelWinkel * 0.25;
-      ud.tiefenGruppe.scale.z = 1 + Math.sin(jetzt * 1.6) * 0.12;
+      ud.auraBoegen.rotation.z = _retikelWinkel * 0.75;
+      ud.auraBoegen.scale.setScalar(1 + Math.sin(jetzt * 2.4) * 0.025);
     }
     if (_fokusKoronaGruppe) {
       const einblend = _retikelEinblendStart > 0
