@@ -7604,3 +7604,16 @@ Vorher verstanden: Ich lagere Store, StateSync und den RenderLoop sauber aus app
 ```
 Uncaught SyntaxError: The requested module './app.js' does not provide an export named 'Events'
 ```
+
+## Teil 814 (24.12.2026 15:35)
+Vorher verstanden: Entkopplung der monolithischen `app.js` in spezialisierte Module (`StateSync.js` für den Store und `RenderLoop.js` für die Frame-Logik), um die Architektur zu bereinigen und das "God Object" aufzulösen. Gleichzeitig wird die visuelle Präzision erhöht, um die "Klumpen-Optik" der Sterne durch feinere Bloom-Schwellenwerte und schärfere Shader-Parameter zu beheben.
+
+Ich habe `StateSync.js` und `RenderLoop.js` erstellt, die `app.js` auf eine schlanke Composition-Schicht reduziert und den `Renderer` in `SceneBootstrap.js` für ein brillanteres, weniger "matschiges" Sternenbild nachjustiert. Die Katalog-Daten wurden zur besseren Strukturierung in `himmel.js` integriert, um Platz für die neuen System-Module zu schaffen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
+```
