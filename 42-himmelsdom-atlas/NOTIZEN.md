@@ -7457,3 +7457,12 @@ Vier neue Meilensteine (M242–M245) für Version 260 in [PLAN.md](file:///works
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 799 (24.12.2026 01:19, von Fifos KI)
+Vorher verstanden: Für Meilenstein M243 werden Sektor-Radar, Atlas-Leiste, Infokarte und die oberen HUD-Knöpfe schlanker, kompakter und transparenter gestaltet, damit mehr vom Nachthimmel frei bleibt; dabei dürfen keine Bedienelemente abgeschnitten oder unleserlich werden.
+
+In [index.html](file:///workspace/projekt/index.html), [himmelsKompass.js](file:///workspace/projekt/himmelsKompass.js), [infokarte.js](file:///workspace/projekt/infokarte.js) und [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) das HUD auf kompaktere Abmessungen, einzeilige Filter-Chips, ein 88×88-px-Sektor-Radar und transparentere Glasflächen umgestellt, M243 in [PLAN.md](file:
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
