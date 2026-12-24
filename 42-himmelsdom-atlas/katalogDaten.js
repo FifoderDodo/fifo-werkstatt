@@ -444,7 +444,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPos.xyz);
         float distFade = 1.0 - smoothstep(32.0, 108.0, dist);
-        vTiefe = mix(0.54, 1.0, distFade);
+        vTiefe = mix(0.68, 1.0, distFade);
         gl_Position = projectionMatrix * mvPos;
       }`,
     fragmentShader: `
@@ -454,8 +454,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       void main() {
         float endeDist = abs(vEnde);
         float luecke = smoothstep(1.0, 0.86, endeDist);
-        float verjuengung = mix(0.76, 1.0, 1.0 - endeDist * endeDist) * mix(0.55, 1.0, luecke);
-        vec3 farbe = mix(vC, vec3(0.94, 0.98, 1.0), 0.34 * vTiefe);
+        float verjuengung = mix(0.84, 1.0, 1.0 - endeDist * endeDist) * mix(0.68, 1.0, luecke);
+        vec3 farbe = mix(vC, vec3(0.95, 0.99, 1.0), 0.42 * vTiefe);
         gl_FragColor = vec4(farbe, uOp * vTiefe * verjuengung);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
