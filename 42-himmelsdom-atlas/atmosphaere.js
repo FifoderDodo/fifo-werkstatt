@@ -14,9 +14,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 32.0,
-    MIN_PUNKTGROESSE: 1.2, // Feine Hintergrundsterne sichtbar halten
-    MAX_PUNKTGROESSE: 5.2, // Helle Hauptsterne klar abgestuft ohne Ueberblendung
+    BASIS_GROESSE: 28.0,
+    MIN_PUNKTGROESSE: 1.0, // Feine Hintergrundsterne als klare Lichtpunkte
+    MAX_PUNKTGROESSE: 4.3, // Helle Hauptsterne klar abgestuft ohne Scheiben-Effekt
     INTENSITAET_BASE: 0.84,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -125,18 +125,6 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   if (!pipe || typeof pipe.holeUniform !== 'function') return;
 
   const gw = SHADER_KONSTANTEN.GASWOLKEN;
-  const gasDefaults = {
-    uGasDichte: gw.DICHTE,
-    uGasStreuung: gw.STREUUNG,
-    uGasTiefe: gw.TIEFE,
-    uGasRayleigh: gw.RAYLEIGH,
-    uGasMie: gw.MIE,
-    uGasAbsorption: gw.ABSORPTION,
-    uGasAnimSpeed: gw.ANIM_SPEED,
-    uGasSchichtungen: gw.SCHICHTUNGEN,
-    uGasWeichheit: gw.WEICHHEIT
-  };
-
   const uniforms = {
     uZeit: 0,
     uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
@@ -160,7 +148,15 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
-    ...gasDefaults
+    uGasDichte: gw.DICHTE,
+    uGasStreuung: gw.STREUUNG,
+    uGasTiefe: gw.TIEFE,
+    uGasRayleigh: gw.RAYLEIGH,
+    uGasMie: gw.MIE,
+    uGasAbsorption: gw.ABSORPTION,
+    uGasAnimSpeed: gw.ANIM_SPEED,
+    uGasSchichtungen: gw.SCHICHTUNGEN,
+    uGasWeichheit: gw.WEICHHEIT
   };
 
   Object.entries(uniforms).forEach(([key, val]) => pipe.holeUniform(key, val));
@@ -331,17 +327,17 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(0.72, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 16.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 4.8) * 0.28 * (1.0 - d);
-    float spike = (exp(-abs(uv.x) * 34.0) * exp(-abs(uv.y) * 5.8) + exp(-abs(uv.y) * 34.0) * exp(-abs(uv.x) * 5.8))
-      * smoothstep(3.4, 5.4, vPointSize) * 0.58;
+    float kern = exp(-d * d * 28.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 9.5) * 0.16 * (1.0 - d);
+    float spike = (exp(-abs(uv.x) * 38.0) * exp(-abs(uv.y) * 6.5) + exp(-abs(uv.y) * 38.0) * exp(-abs(uv.x) * 6.5))
+      * smoothstep(3.0, 4.3, vPointSize) * 0.52;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.58 + spike * 0.35, 0.0, 0.82));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.68 + spike * 0.35, 0.0, 0.88));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 1.15 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 1.25 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
@@ -561,11 +557,10 @@ export function justiereClusterHalo(opt = {}) {
 }
 
 export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
-  const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 0.85 } = opt;
-  if (sternbildName !== "Der Himmlische Nusssammler") return;
+  if (!sternbildName) return;
+  const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 1.0 } = opt;
   justiereClusterHalo({ weichheit, kernKontrast });
-  const alt = getPipe()?.holeUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE)?.value || SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE;
-  getPipe()?.updateUniform("uLeuchtStaerke", alt * bloomFaktor);
+  getPipe()?.updateUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * bloomFaktor);
 }
 
 export function konfiguriereTemporalStabilitaet(opt = {}) {
