@@ -7573,3 +7573,12 @@ Vorher verstanden: M245 entkoppelt die bisher monolithische `app.js` in eine sch
 Uncaught SyntaxError: Missing initializer in const declaration
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'const\n    this.updateHimmelLoop = () => {').)
 ```
+
+## Teil 811 (24.12.2026 09:52)
+Vorher verstanden: In diesem Schritt wird die RenderLoop-Schleife und die Zustandssynchronisation (`Store`/`Events`) aus `app.js` entkoppelt und in eine saubere Infrastruktur-Schicht in `SceneBootstrap.js` ausgelagert. Dabei muss darauf geachtet werden, dass die Schnittstellen zwischen der App-Composition und den Subsystemen vollständig erhalten bleiben, ohne dass zirkuläre Abhängigkeiten oder Syntaxfehler bei Callb
+
+RenderLoop und StateSync wurden aus `app.js` in `SceneBootstrap.js` abstrahiert, wodurch `app.js` als schlanke Composition-Schicht agiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen, funktionslosen UI-Element in der unteren linken Ecke und einem Hinweis-Text am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Bildschirm ist bis auf das UI komplett schwarz; es sind keine Sterne, Galaxien oder Himmelskörper erkennbar, was das Kernziel der Szene verfehlt. Der Inhalt ist faktisch nicht existent bzw. leer. Behebe genau das.
+```
