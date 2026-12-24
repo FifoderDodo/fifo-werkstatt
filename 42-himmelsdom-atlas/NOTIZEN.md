@@ -7439,3 +7439,12 @@ Vier neue Meilensteine (M242–M245) für Version 260 in `PLAN.md` ergänzt und 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 797 (24.12.2026 01:00, von Fifos KI)
+Vorher verstanden: Für Version 260 werden vier neue, visuell sichtbare Meilensteine (M242–M245) in PLAN.md eingetragen und als erster Schritt M242 in kameraSteuerung.js so verfeinert, dass die spektralen 4-fach Beugungs-Spikes um fokussierte Sterne (beim Start auf Orion) im Browser klar sichtbar werden; schiefgehen kann, dass zu dünne Canvas-Strahlen durch Skalierung unsichtbar bleiben oder Farben verblassen.
+
+Vier neue Meilensteine (M242–M245) für Version 260 in PLAN.md ergänzt und M242 in kameraSteuerung.js umgesetzt, indem `erzeugeSpikesTextur` (256×256 mit Halo- und Kern-Strahlen) sowie `erzeugeFokusKoronas` (kräftigere Spektral-Sättigung und größere Sprite-Skala) geschärft wurden; im Browser auf Orion und Andromeda ohne Konsolenfehler geprüft. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
