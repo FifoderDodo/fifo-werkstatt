@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Freude im Himmelsdom
+2026-12-24
+
+![Frostige Freude im Himmelsdom](20261224-185459.svg)
+
 ### Orion im Frost
 2026-12-24
 
