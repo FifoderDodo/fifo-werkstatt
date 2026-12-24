@@ -240,7 +240,7 @@ export function initialisiereKarte() {
 
   const stil = document.createElement("style");
   stil.textContent = `
-    #info-karte { position:fixed; top:3.9rem; right:12px; width:min(194px, calc(100vw - 2rem)); max-height:calc(100vh - 9.2rem); overflow-y:auto; background:rgba(5,11,28,0.16); border:1px solid rgba(140,185,255,0.10); border-radius:9px; padding:0.38rem 0.52rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:none; backdrop-filter:blur(5px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease, background 0.3s ease, border-color 0.3s ease; z-index:920; }
+    #info-karte { position:fixed; top:2.75rem; right:12px; width:min(194px, calc(100vw - 2rem)); max-height:calc(100vh - 8.2rem); overflow-y:auto; background:rgba(5,11,28,0.16); border:1px solid rgba(140,185,255,0.10); border-radius:9px; padding:0.38rem 0.52rem; color:#eef3ff; font-family:Georgia, serif; box-shadow:none; backdrop-filter:blur(5px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity 0.35s ease, transform 0.35s ease, background 0.3s ease, border-color 0.3s ease; z-index:920; }
     #info-karte.sichtbar { opacity:1; transform:translateY(0); pointer-events:auto; }
     #info-karte:hover { background:rgba(6,14,34,0.40); border-color:rgba(140,185,255,0.22); }
     #info-karte-kopf { display:flex; align-items:center; justify-content:space-between; gap:0.3rem; margin-bottom:0.15rem; }
