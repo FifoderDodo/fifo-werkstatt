@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion im Frost
 2026-12-24
 
-![Orion im Frost](20261224-232757.svg)
+![Orion im Frost](20261224-233318.svg)
 
 ### Sternenstaub-Variation im Atlas
 2026-12-24
