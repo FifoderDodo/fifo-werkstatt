@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Mondschein-Domglanz](2026-12-24T19-04-58.mid) ([Noten](2026-12-24T19-04-58.json)) | 2026-12-24 | 29 s | 72 bpm | klavier, bass, geige, glocken |
 | [Sternenwiege](2026-12-24T17-54-17.mid) ([Noten](2026-12-24T17-54-17.json)) | 2026-12-24 | 66 s | 58 bpm | klavier, bass, glocken |
 | [Sternenstaub-Walzer](2026-12-24T17-26-27.mid) ([Noten](2026-12-24T17-26-27.json)) | 2026-12-24 | 22 s | 88 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub-Walzer](2026-12-24T17-17-56.mid) ([Noten](2026-12-24T17-17-56.json)) | 2026-12-24 | 25 s | 76 bpm | klavier, bass, glocken, cello |
