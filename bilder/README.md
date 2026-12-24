@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Dodo im Park
+2026-12-24
+
+![Frostiger Dodo im Park](20261224-122332.svg)
+
 ### Serie Regenwurm, Bild 2: Laub-Erkundung
 2026-12-24
 
