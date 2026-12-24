@@ -65,7 +65,8 @@
 - [x] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
 - [x] Politur: Fokus-Ringe und Sternpunkt-Kerne entschlacken, Katalog-HUD schlanker rahmen sowie redundante Highlight-/Shader-Reste entfernen.
 - [x] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
-- [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
+- [x] ~~M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.~~ (gestrichen: internes Refactoring ohne Foto-Wirkung)
+- [x] M246: Klarere Sternbild-Verbindungslinien und besser lesbare Katalog-/HUD-Typografie für mehr Brillanz am Nachthimmel.
 
 ## Nächstes Mal
-Die zarten Mythologie-Silhouetten hinter fokussierten Sternbildern wie Orion strahlen jetzt als elegante, leuchtende Vektor-Konturen auf einer hinteren Schicht. Als Nächstes folgt M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht.
+Die Sternbild-Linien und Katalog-Schriften wirken jetzt spürbar klarer und besser lesbar, ohne den Nachthimmel zuzudecken. Beim nächsten Meilenstein plane ich von Anfang an nur sichtbar prüfbare Ziele ein, statt reine Umbauten als Meilenstein mitzuschleppen.
