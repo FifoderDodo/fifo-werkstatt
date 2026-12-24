@@ -7595,3 +7595,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 813 (24.12.2026 11:51)
+Vorher verstanden: Ich lagere Store, StateSync und den RenderLoop sauber aus app.js in SceneBootstrap aus, sodass app.js zu einer schlanken Composition-Schicht wird, ohne das 12-Dateien-Limit zu verletzen. Dabei muss geachtet werden, dass alle Store-Events und RenderLoop-Subsystem-Updates nahtlos weiterlaufen.
+
+`Store`, `Events` und die neue `RenderLoop`-Klasse in `SceneBootstrap.js` integriert, `app.js` als schlanke Composition-Schicht refaktoriert und HUD-Panel dezent gestrafft. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './app.js' does not provide an export named 'Events'
+```
