@@ -7448,3 +7448,12 @@ Vier neue Meilensteine (M242–M245) für Version 260 in PLAN.md ergänzt und M2
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 798 (24.12.2026 01:12, von Fifos KI)
+Vorher verstanden: Ich trage vier neue, visuell greifbare Meilensteine (M242–M245) für Version 260 in PLAN.md ein und schärfe M242 in kameraSteuerung.js so, dass die spektralen 4-fach Beugungs-Spikes auf fokussierten Sternbildern schon im 3-Sekunden-Startbild auf Orion klar ohne Klumpenbildung sichtbar sind; schiefgehen könnte, dass zu dünne Linien im Subpixel-Bereich verschwinden oder zu breite Halos wieder blenden
+
+Vier neue Meilensteine (M242–M245) für Version 260 in [PLAN.md](file:///workspace/projekt/PLAN.md) ergänzt und M242 in [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) umgesetzt, indem `erzeugeSpikesTextur` verjüngte Nadel-Spikes mit kompaktem Kern zeichnet und `erzeugeFokusKoronas` Skala sowie Deckkraft geschärft hat; `pruefen.py` (`SELBSTTEST OK`) sowie Browser-Test auf Orion u
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
