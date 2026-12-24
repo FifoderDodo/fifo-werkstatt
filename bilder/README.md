@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fuhrmanns Freude
+2026-12-24
+
+![Fuhrmanns Freude](20261224-201328.svg)
+
 ### Blauer Himmelsdom-Weihnachtsstern
 2026-12-24
 
