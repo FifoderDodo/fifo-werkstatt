@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stille im Himmelsdom
+2026-12-24
+
+![Stille im Himmelsdom](20261224-131631.svg)
+
 ### Kalter Vogel, Heller Ball
 2026-12-24
 
