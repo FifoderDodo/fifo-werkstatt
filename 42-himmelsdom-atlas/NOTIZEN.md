@@ -7671,3 +7671,12 @@ Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungslogik aus `app.
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'add')
 ```
+
+## Teil 821 (25.12.2026 00:02, von Fifos KI)
+Vorher verstanden: Ich werde die `app.js` von ihrer monolithischen Last befreien, indem ich einen dedizierten `RenderLoop`-Controller einführe, der die Update-Logik entkoppelt. Dabei muss ich darauf achten, dass die Referenzen auf `Renderer`, `Simulation` und die verschiedenen `update`-Funktionen korrekt in den neuen Loop übergeben werden, ohne den bestehenden Ablauf zu unterbrechen.
+
+`M245` eingeleitet durch die Auslagerung des `RenderLoop` in einen Controller; `app.js` ist nun deutlich schlanker und fungiert primär als Orchestrator.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
