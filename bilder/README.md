@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Regenwurm, Bild 2: Laub-Erkundung
+2026-12-24
+
+![Serie Regenwurm, Bild 2: Laub-Erkundung](20261224-105420.svg)
+
 ### Trauer 1: Ameise im Frost
 2026-12-24
 
