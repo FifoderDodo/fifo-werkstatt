@@ -1031,3 +1031,7 @@
 ## Version 256 – 24.12.2026
 - Meilenstein: Politur: Fokus-Ringe und Sternpunkt-Kerne entschlacken, Katalog-HUD schlanker rahmen sowie redundante Highlight-/Shader-Reste entfernen.
 - In [PLAN.md](file:///workspace/projekt/PLAN.md), [himmel.js](file:///workspace/projekt/himmel.js), [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js), [atmosphaere.js](file:///workspace/projekt/atmosphaere.js) und [index.html](file:///workspace/projekt/index.html) wurden der doppelte Zentrumsring entfernt, das Fokus-Retikel auf einen klaren Astrolabium-Ring mit zwei zarten Bögen ve
+
+## Version 257 – 24.12.2026
+- Meilenstein: M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
+- `zeigeMythologieKontur` in `katalogDaten.js` wurde mit detaillierten Vektor-Segmenten (u. a. für Orion, Großer Wagen, Kassiopeia, Löwe, Dodo-Silhouette und prozedurale Emblem-Strukturen) sowie einem pulsierenden Additiv-Shader auf einer leicht nach hinten versetzten Ebene aufgewertet.
