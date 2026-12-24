@@ -7582,3 +7582,16 @@ RenderLoop und StateSync wurden aus `app.js` in `SceneBootstrap.js` abstrahiert,
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen, funktionslosen UI-Element in der unteren linken Ecke und einem Hinweis-Text am unteren Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Bildschirm ist bis auf das UI komplett schwarz; es sind keine Sterne, Galaxien oder Himmelskörper erkennbar, was das Kernziel der Szene verfehlt. Der Inhalt ist faktisch nicht existent bzw. leer. Behebe genau das.
 ```
+
+## Teil 812 (24.12.2026 11:39)
+Vorher verstanden: Entkopplung der monolithischen `app.js` in spezialisierte Module für Zustandsverwaltung (`StateSync.js`) und die Frame-Schleife (`RenderLoop.js`), um eine saubere Composition-Architektur zu schaffen. Dabei muss die Sichtbarkeit der Szene durch optimierte Kamera- und Lichtwerte sichergestellt werden, um einen erneuten „Black Screen“-Fehler zu vermeiden.
+
+`Store` und `Events` nach `StateSync.js` ausgelagert; Frame-Orchestrierung in neue `RenderLoop`-Klasse überführt; `app.js` auf Kern-Initialisierung reduziert; visuelle Brillanz in `Renderer` nachjustiert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// STATE MACHINE (M209/M240 Integriert)\nexport const Store = {\n  _state: { "ansi').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
