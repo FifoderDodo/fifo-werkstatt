@@ -585,7 +585,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _reiseBtn = document.createElement("button");
   _reiseBtn.id = "sternen-reise-ui";
   _reiseBtn.className = "hud-glas hud-knopf";
-  _reiseBtn.style.cssText = "position:fixed;top:40px;right:16px;z-index:900;padding:5px 12px;font-size:0.70rem;";
+  _reiseBtn.style.cssText = "position:fixed;top:34px;right:12px;z-index:900;padding:3px 9px;font-size:0.65rem;";
   _reiseBtn.textContent = "✦ Sternen-Reise starten";
   _reiseBtn.addEventListener("click", () => {
     holeAudioContext();
