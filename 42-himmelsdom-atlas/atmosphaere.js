@@ -16,7 +16,7 @@ export const SHADER_KONSTANTEN = {
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 28.0,
     MIN_PUNKTGROESSE: 1.0, // Feine Hintergrundsterne als klare Lichtpunkte
-    MAX_PUNKTGROESSE: 4.3, // Helle Hauptsterne klar abgestuft ohne Scheiben-Effekt
+    MAX_PUNKTGROESSE: 3.8, // Helle Hauptsterne klar abgestuft ohne Scheiben-Effekt
     INTENSITAET_BASE: 0.84,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -328,9 +328,9 @@ const FUNKEL_FRAGMENT_SHADER = `
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
     float kern = exp(-d * d * 28.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 9.5) * 0.16 * (1.0 - d);
+    float halo = exp(-d * d * 18.0) * 0.08 * (1.0 - d);
     float spike = (exp(-abs(uv.x) * 38.0) * exp(-abs(uv.y) * 6.5) + exp(-abs(uv.y) * 38.0) * exp(-abs(uv.x) * 6.5))
-      * smoothstep(3.0, 4.3, vPointSize) * 0.52;
+      * smoothstep(2.8, 3.8, vPointSize) * 0.45;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.68 + spike * 0.35, 0.0, 0.88));
@@ -372,11 +372,11 @@ const CLUSTER_FRAGMENT_SHADER = `
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
     // M232: Strafferes Gauß-Halo (höherer Basis-Faktor), stärkerer Kern-Kontrast
-    float gauss = exp(-dist * dist * (16.0 * uHaloWeichheit)) * (1.0 - dist) * 0.38;
-    float kern = exp(-dist * dist * (22.0 + uKernKontrast * 3.0));
+    float gauss = exp(-dist * dist * (36.0 * uHaloWeichheit)) * (1.0 - dist) * 0.22;
+    float kern = exp(-dist * dist * (26.0 + uKernKontrast * 3.0));
     // Mehr Kern-Gewichtung, weniger Halo-Beimischung für ruhigeres Zentrum
-    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.72) * (gauss * 0.3 + kern * 0.88) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, clamp((gauss * 0.28 + kern * 0.72) * vStaerke, 0.0, 1.0));
+    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.72) * (gauss * 0.22 + kern * 0.88) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, clamp((gauss * 0.20 + kern * 0.76) * vStaerke, 0.0, 1.0));
   }
 `;
 
