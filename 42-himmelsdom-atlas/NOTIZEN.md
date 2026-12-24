@@ -7662,3 +7662,12 @@ Vorher verstanden: Dieser Schritt entkoppelt die `app.js` weiter, indem die Init
 ```
 Uncaught ReferenceError: los is not defined
 ```
+
+## Teil 820 (24.12.2026 23:02)
+Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungslogik aus `app.js` in einen dedizierten `SceneBootstrap.js`-Controller, um die Komposition der Anwendung in `app.js` auf die reine Instanziierung und Event-Registrierung zu reduzieren. Dabei kann es zu Instanz-Konflikten kommen, wenn Referenzen auf die Szene oder den Renderer zwischen den alten Modulen und dem neuen Bootstrap-Controller nicht korrekt s
+
+`app.js` wurde bereinigt: Die Szene-Initialisierung und der RenderLoop-Start wurden vollständig in `SceneBootstrap.js` verlagert, wobei die `App`-Klasse nun als schlanke Composition-Schicht fungiert. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'add')
+```
