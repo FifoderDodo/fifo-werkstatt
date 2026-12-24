@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenstaub-Variation im Atlas
+2026-12-24
+
+![Sternenstaub-Variation im Atlas](20261224-204451.svg)
+
 ### Der Atlas des Himmelsdoms
 2026-12-24
 
