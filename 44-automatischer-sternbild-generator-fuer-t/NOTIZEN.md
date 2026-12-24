@@ -350,3 +350,12 @@ Habe `holeLeuchtTextur` und `holeSternTextur` entfernt, da diese Textur-Lade-Fun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 39 (24.12.2026 10:43)
+Vorher verstanden: In diesem finalen Schritt passen wir die CSS-Hintergrundfarbe in `index.html` exakt an die Nachthimmelsfarbe des Renderers an, um etwaige Nahtstellen an den Bildschirmrädern nahtlos zu schließen. Damit ist die 3D-Visualisierung des Sternen-Atlas perfekt abgerundet und vollständig abgeschlossen.
+
+Die Hintergrundfarbe im CSS wurde exakt mit dem 3D-Himmel synchronisiert, um jegliche Randartefakte zu beseitigen. Das Projekt ist vollständig abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
