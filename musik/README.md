@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdoms Atlasfreude](2026-12-24T16-39-58.mid) ([Noten](2026-12-24T16-39-58.json)) | 2026-12-24 | 30 s | 64 bpm | klavier, bass, harfe, geige, glocken |
 | [Goldies Wolkenmarsch](2026-12-24T15-00-18.mid) ([Noten](2026-12-24T15-00-18.json)) | 2026-12-24 | 42 s | 92 bpm | klavier, trompete, bass, glocken, trommel |
 | [Glasur des Teiches](2026-12-24T14-46-37.mid) ([Noten](2026-12-24T14-46-37.json)) | 2026-12-24 | 53 s | 72 bpm | klavier, bass, glocken, cello, geige |
 | [Glasur des Teiches](2026-12-24T14-32-06.mid) ([Noten](2026-12-24T14-32-06.json)) | 2026-12-24 | 46 s | 84 bpm | klavier, bass, glocken, cello, floete |
