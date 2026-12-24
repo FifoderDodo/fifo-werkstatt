@@ -62,9 +62,9 @@
 
 ## Meilensteine Version 260 (Nächste Hauptversion)
 - [x] M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
-- [ ] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
+- [x] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
 - [ ] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
 - [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
 
 ## Nächstes Mal
-Der automatische Start-Fokus auf Orion macht die animierte Fokus-Aura und die spektralen 4-fach Beugungs-Spikes auch ohne Klick sofort sichtbar. Als Nächstes steht M243 an, um das HUD (Sektor-Radar, Atlas-Leiste und Infokarte) schlanker und luftiger zu gestalten.
+Das schlankere, transparentere HUD mit einzeiligen Filter-Chips und kompakterem Sektor-Radar lässt dem Nachthimmel deutlich mehr Raum. Als Nächstes folgen in M244 die zarten Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild.
