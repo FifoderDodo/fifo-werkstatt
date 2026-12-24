@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Brunnen im Sternenlicht
+2026-12-24
+
+![Frostiger Brunnen im Sternenlicht](20261224-135145.svg)
+
 ### Stille im Himmelsdom
 2026-12-24
 
