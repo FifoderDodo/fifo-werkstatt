@@ -7653,3 +7653,12 @@ Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungs- und Update-Lo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 819 (24.12.2026 22:30)
+Vorher verstanden: Dieser Schritt entkoppelt die `app.js` weiter, indem die Initialisierungslogik und die Render-Schleife in separate Module (`RenderLoop.js` und `SceneBootstrap.js` Erweiterung) ausgelagert werden. Dabei wird die Struktur in `app.js` auf eine reine Kompositions-Schicht reduziert, um das "God Object" zu eliminieren und den Code testbarer zu machen, wobei der Fehler beim Fuhrmann-Sternbild als Notiz f
+
+`app.js` wurde stark entschlackt. Die Render-Logik wanderte in den `SceneBootstrap`. Fuhrmann-Projekt (Seite 38): 5 Sterne, 5 Linien noch nicht implementiert. FRAGE: Wie integriere ich die 5 Sterne des Fuhrmanns am elegantesten in die `STERNBILDER`-Datenstruktur, ohne die Batch-Geometrie zu sprengen? (Versuch verworfen)
+
+```
+Uncaught ReferenceError: los is not defined
+```
