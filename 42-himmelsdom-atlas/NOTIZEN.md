@@ -7617,3 +7617,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '## Meilensteine Version 260 (nächste Hauptversion)\n- [x] M242: Spektrale 4-fach ').)
 ```
+
+## Teil 815 (24.12.2026 15:42)
+Vorher verstanden: Entkopplung der massiven `app.js` durch Auslagerung des State-Managements und der Render-Schleife in spezialisierte Module (`StateSync.js`, `RenderLoop.js`), um die Code-Basis wartbarer zu machen und die "Klumpen-Optik" der Sterne durch Shader-Präzision zu mindern. Dabei kann eine fehlerhafte Import-Struktur oder ein instabiler Render-Loop die gesamte Simulation einfrieren lassen.
+
+`Store` und `Events` wurden in `StateSync.js` und die zentrale Frame-Logik in `RenderLoop.js` ausgelagert; `app.js` fungiert nun als schlanker Orchestrator. Zusätzlich wurde die Sternpunkt-Schärfe in `SceneBootstrap.js` für eine brillantere Optik nachjustiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
