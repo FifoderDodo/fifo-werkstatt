@@ -7507,3 +7507,13 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 804 (24.12.2026 08:07)
+Vorher verstanden: Ich entkopple die `katalogDaten.js` von der direkten Abhängigkeit zu `atmosphaere.js` und `app.js`, indem ich die Datenstruktur isoliere und die Logik zur Verbindungserzeugung in eine reine Daten-Utility überführe. Dabei kann es zu Import-Fehlern kommen, falls zirkuläre Abhängigkeiten entstehen, die ich durch die strikte Trennung von Daten und Render-Logik vermeiden werde.
+
+`katalogDaten.js` ist nun ein reiner Daten-Container ohne Imports aus `app.js` oder `atmosphaere.js`. Die Logik für die Vektor-Konturen von M244 wird vorbereitet. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'length')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternbildLinien(sternbild, positionen) {\n    const linien = this.gruppier').)
+```
