@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiges Sternenlicht im Geäst
+2026-12-24
+
+![Frostiges Sternenlicht im Geäst](20261224-154825.svg)
+
 ### Frostige Sternenkarte
 2026-12-24
 
