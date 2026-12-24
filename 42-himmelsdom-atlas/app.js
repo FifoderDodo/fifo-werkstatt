@@ -127,14 +127,7 @@ export const App = {
     this.verbindeEvents();
     Store.hydriere();
 
-    const me = this;
-    let _letzteZeit = performance.now();
-    Renderer.los(() => {
-      const time = performance.now();
-      const dt = Math.min(0.05, Math.max(0.001, (time - _letzteZeit) * 0.001));
-      _letzteZeit = time;
-      me.frame(dt);
-    });
+    this.startRenderLoop();
 
     const startSternbild = STERNBILDER.find(s => s.name === "Orion") || STERNBILDER[0];
     if (startSternbild) {
@@ -152,6 +145,16 @@ export const App = {
       if (p?.sternbild) {
         zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.himmelRotation);
       }
+    });
+  },
+
+  startRenderLoop() {
+    let _letzteZeit = performance.now();
+    Renderer.los(() => {
+      const time = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (time - _letzteZeit) * 0.001));
+      _letzteZeit = time;
+      this.frame(dt);
     });
   },
 
