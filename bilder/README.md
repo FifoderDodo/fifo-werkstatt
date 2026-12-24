@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Atlas des Himmelsdoms
+2026-12-24
+
+![Der Atlas des Himmelsdoms](20261224-203927.svg)
+
 ### Fuhrmanns Freude
 2026-12-24
 
