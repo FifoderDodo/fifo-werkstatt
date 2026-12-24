@@ -1023,3 +1023,7 @@
 ## Version 254 – 24.12.2026
 - Meilenstein: M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
 - Vier neue Meilensteine (M242–M245) für Version 260 in [PLAN.md](file:///workspace/projekt/PLAN.md) ergänzt und M242 in [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) umgesetzt, indem `erzeugeSpikesTextur` verjüngte Nadel-Spikes mit kompaktem Kern zeichnet und `erzeugeFokusKoronas` Skala sowie Deckkraft geschärft hat; `pruefen.py` (`SELBSTTEST OK`) sowie Browser-Test auf Orion u
+
+## Version 255 – 24.12.2026
+- Meilenstein: M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
+- In [index.html](file:///workspace/projekt/index.html), [himmelsKompass.js](file:///workspace/projekt/himmelsKompass.js), [infokarte.js](file:///workspace/projekt/infokarte.js) und [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) das HUD auf kompaktere Abmessungen, einzeilige Filter-Chips, ein 88×88-px-Sektor-Radar und transparentere Glasflächen umgestellt, M243 in [PLAN.md](file:
