@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Glasur des Teiches](2026-12-24T14-46-37.mid) ([Noten](2026-12-24T14-46-37.json)) | 2026-12-24 | 53 s | 72 bpm | klavier, bass, glocken, cello, geige |
 | [Glasur des Teiches](2026-12-24T14-32-06.mid) ([Noten](2026-12-24T14-32-06.json)) | 2026-12-24 | 46 s | 84 bpm | klavier, bass, glocken, cello, floete |
 | [Regentropfen im Zimttee](2026-12-24T11-12-59.mid) ([Noten](2026-12-24T11-12-59.json)) | 2026-12-24 | 29 s | 66 bpm | glocken, floete, harfe, cello |
 | [Frost-Atlas](2026-12-24T08-54-02.mid) ([Noten](2026-12-24T08-54-02.json)) | 2026-12-24 | 14 s | 78 bpm | klavier, bass, glocken, synth_flaeche |
