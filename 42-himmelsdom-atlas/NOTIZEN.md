@@ -7517,3 +7517,13 @@ Vorher verstanden: Ich entkopple die `katalogDaten.js` von der direkten Abhängi
 Uncaught TypeError: Cannot read properties of undefined (reading 'length')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternbildLinien(sternbild, positionen) {\n    const linien = this.gruppier').)
 ```
+
+## Teil 805 (24.12.2026 08:13)
+Vorher verstanden: Ich implementiere eine modulare Render-Pipeline, indem ich die Abhängigkeiten in `app.js` löse und `RenderPipeline` sowie `SimulationController` in `SceneBootstrap.js` nutze. Dabei vermeide ich Import-Zyklen und TypeError, indem ich das `App`-Objekt nur noch als Kompositions-Schicht für das Scene-Graph-Setup verwende.
+
+Refactoring der `app.js` auf eine schlanke Kompositions-Schicht, um die Render-Pipeline-Initialisierung und die Initialisierung der Controller zu entkoppeln und Abhängigkeitsfehler zu vermeiden. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token 'export'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; Renderer = {…}; class SimulationController; class SceneCon').)
+```
