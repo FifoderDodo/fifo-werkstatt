@@ -14,7 +14,7 @@
     .hud-knopf { background: rgba(10, 20, 42, 0.22); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.12); border-radius: 3px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.68); border-color: rgba(180, 230, 255, 0.45); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.58); border-color: rgba(180, 225, 255, 0.5); color: #ffffff; box-shadow: 0 0 8px rgba(90, 165, 255, 0.2); }
-    #katalogContainer { position: absolute; bottom: 12px; left: 12px; width: 176px; max-height: min(24vh, calc(100vh - 300px)); overflow: hidden; z-index: 900; padding: 4px 6px; font-size: 0.56rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.72; transition: all 0.4s ease; pointer-events: auto; }
+    #katalogContainer { position: absolute; bottom: 12px; left: 12px; width: 176px; max-height: min(29vh, calc(100vh - 250px)); overflow: hidden; z-index: 900; padding: 5px 7px; font-size: 0.56rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.76; transition: all 0.4s ease; pointer-events: auto; }
     #katalogContainer:hover { opacity: 0.98; transform: translateY(-1px); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.36); border: 1px solid rgba(130, 185, 255, 0.18); border-radius: 5px; color: #fff; padding: 3px 6px; font-size: 0.66rem; }
@@ -73,6 +73,10 @@
         <button id="atlasTactileToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Taktil">TAK</button>
         <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Braille">BRL</button>
         <button id="atlasGridToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Gitter">⊞</button>
+        <button id="shaderRegistryKnopf" class="hud-knopf" style="grid-column:span 3;padding:3px 6px;font-size:0.60rem;display:flex;align-items:center;justify-content:center;gap:5px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+          <span id="shaderRegistryText">Shader-Registry: 8</span>
+        </button>
       </div>
     </details>
     <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
@@ -82,11 +86,7 @@
   <div class="nebel-glow-vignette"></div>
   <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-  <button id="shaderRegistryKnopf" class="hud-glas hud-knopf" style="position:fixed;top:8px;right:12px;z-index:900;padding:2px 8px;font-size:0.64rem;opacity:0.84;display:flex;align-items:center;gap:5px;border-radius:6px;backdrop-filter:blur(6px);" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
-    <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
-    <span id="shaderRegistryText">Shader-Registry: 8</span>
-  </button>
-  <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:74px;right:16px;width:240px;max-height:320px;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.64rem;font-family:monospace;line-height:1.4;"></div>
+  <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;bottom:12px;left:196px;width:240px;max-height:320px;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.64rem;font-family:monospace;line-height:1.4;"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
