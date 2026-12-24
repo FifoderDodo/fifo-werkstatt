@@ -5,7 +5,7 @@ import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKo
 import { initialisiereKarte } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip, UIOverlay } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum } from "./katalogDaten.js"; 
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, zeigeMythologieKontur, aktualisiereMythologieKontur } from "./katalogDaten.js"; 
 import { Renderer, SimulationController, SceneController } from "./SceneBootstrap.js";
 
 // STATE MACHINE (M209/M240 Integriert)
@@ -148,6 +148,11 @@ export const App = {
     Renderer.gl.domElement.addEventListener("pointermove", () => this.hideHinweis());
     Store.subscribe(Events.SPEKTRAL_TOGGLE, (p) => aktiviereSpektralFarben(p?.aktiv !== false));
     Store.subscribe("ansicht:kontrast", (p) => Renderer.aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
+    Store.subscribe(Events.FOKUS_WECHSEL, (p) => {
+      if (p?.sternbild) {
+        zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.himmelRotation);
+      }
+    });
   },
 
   frame(dt) {
@@ -175,6 +180,7 @@ export const App = {
     aktualisiereHimmel(Renderer.kamera, simDt, 0.1, Renderer.kamera.userData?.geschw || 0, camPos.length() < 30);
     aktualisiereAtmosphaere(Renderer.kamera, simDt);
     aktualisiereLinienWachstum(dt);
+    aktualisiereMythologieKontur(dt);
     
     if (this.sternbildLinienBatch) {
       const d = camPos.lengthSq();
