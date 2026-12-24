@@ -64,8 +64,8 @@
 - [x] M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
 - [x] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
 - [x] Politur: Fokus-Ringe und Sternpunkt-Kerne entschlacken, Katalog-HUD schlanker rahmen sowie redundante Highlight-/Shader-Reste entfernen.
-- [ ] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
+- [x] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
 - [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
 
 ## Nächstes Mal
-Das schlankere, transparentere HUD mit einzeiligen Filter-Chips und kompakterem Sektor-Radar lässt dem Nachthimmel deutlich mehr Raum. Als Nächstes folgen in M244 die zarten Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild.
+Die zarten Mythologie-Silhouetten hinter fokussierten Sternbildern wie Orion strahlen jetzt als elegante, leuchtende Vektor-Konturen auf einer hinteren Schicht. Als Nächstes folgt M245: Entkopplung von app.js in eine schlanke Composition-Schicht.
