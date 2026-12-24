@@ -408,7 +408,7 @@ export class UIOverlay {
       }
     });
 
-    Store.subscribe("fokus:wechsel", (p) => {
+    Store.subscribe(Events.FOKUS_WECHSEL, (p) => {
       if (p?.sternbild) {
         const msg = `Sternbild: ${p.sternbild.name}`;
         if (this.a11yEl) this.a11yEl.textContent = msg;
