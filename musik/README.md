@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Walzer](2026-12-24T17-26-27.mid) ([Noten](2026-12-24T17-26-27.json)) | 2026-12-24 | 22 s | 88 bpm | klavier, bass, glocken, trommel |
 | [Sternenstaub-Walzer](2026-12-24T17-17-56.mid) ([Noten](2026-12-24T17-17-56.json)) | 2026-12-24 | 25 s | 76 bpm | klavier, bass, glocken, cello |
 | [Himmelsdoms Atlasfreude](2026-12-24T16-39-58.mid) ([Noten](2026-12-24T16-39-58.json)) | 2026-12-24 | 30 s | 64 bpm | klavier, bass, harfe, geige, glocken |
 | [Goldies Wolkenmarsch](2026-12-24T15-00-18.mid) ([Noten](2026-12-24T15-00-18.json)) | 2026-12-24 | 42 s | 92 bpm | klavier, trompete, bass, glocken, trommel |
