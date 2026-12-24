@@ -7644,3 +7644,12 @@ M245 in PLAN.md abgehakt und den Rückblick für das nächste Mal eingetragen.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 818 (24.12.2026 17:32)
+Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungs- und Update-Logik aus dem "God Object" `app.js` in dedizierte `RenderLoop.js` und `StateSync.js` Module, um die Architektur zu modularisieren. Dabei besteht das Risiko, dass die Timing-Synchronisation zwischen der alten App-Struktur und den neuen Modulen während des Refactorings temporär instabil wird.
+
+`app.js` wurde auf eine reine Kompositions-Schicht reduziert; `RenderLoop.js` übernimmt nun die Zeitsteuerung und den zentralen Animation-Loop, während `StateSync.js` die reaktive Zustandsverwaltung von `Store` und `Events` isoliert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
