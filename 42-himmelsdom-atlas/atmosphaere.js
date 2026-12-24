@@ -14,11 +14,11 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 46.0,
-    MIN_PUNKTGROESSE: 1.6, // Feine Hintergrundsterne sichtbar halten
-    MAX_PUNKTGROESSE: 7.5, // Helle Hauptsterne mit spuerbarer Groessenabstufung
-    INTENSITAET_BASE: 0.92,
-    INTENSITAET_VAR: 0.25,
+    BASIS_GROESSE: 36.0,
+    MIN_PUNKTGROESSE: 1.4, // Feine Hintergrundsterne sichtbar halten
+    MAX_PUNKTGROESSE: 5.8, // Helle Hauptsterne klar abgestuft ohne Ueberblendung
+    INTENSITAET_BASE: 0.84,
+    INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
     FUNKEL_WELLE_GEWICHT: 0.7,
@@ -97,6 +97,17 @@ export const SHADER_KONSTANTEN = {
     ZENIT_TRANSMISSION: 0.98,
     // Aktivierungsschalter (1.0 = an, 0.0 = aus)
     AKTIV: 1.0
+  },
+  GASWOLKEN: {
+    DICHTE: 0.35,
+    STREUUNG: 0.6,
+    TIEFE: 1.2,
+    RAYLEIGH: 0.7,
+    MIE: 0.15,
+    ABSORPTION: 0.12,
+    ANIM_SPEED: 0.08,
+    SCHICHTUNGEN: 4.0,
+    WEICHHEIT: 0.35
   }
 };
 
@@ -113,17 +124,17 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
   if (!pipe || typeof pipe.holeUniform !== 'function') return;
 
-  // Gaswolken-Defaults direkt aus SHADER_KONSTANTEN ableiten, keine Duplikate
+  const gw = SHADER_KONSTANTEN.GASWOLKEN;
   const gasDefaults = {
-    uGasDichte: 0.35,
-    uGasStreuung: 0.6,
-    uGasTiefe: 1.2,
-    uGasRayleigh: 0.7,
-    uGasMie: 0.15,
-    uGasAbsorption: 0.12,
-    uGasAnimSpeed: 0.08,
-    uGasSchichtungen: 4.0,
-    uGasWeichheit: 0.35
+    uGasDichte: gw.DICHTE,
+    uGasStreuung: gw.STREUUNG,
+    uGasTiefe: gw.TIEFE,
+    uGasRayleigh: gw.RAYLEIGH,
+    uGasMie: gw.MIE,
+    uGasAbsorption: gw.ABSORPTION,
+    uGasAnimSpeed: gw.ANIM_SPEED,
+    uGasSchichtungen: gw.SCHICHTUNGEN,
+    uGasWeichheit: gw.WEICHHEIT
   };
 
   const uniforms = {
