@@ -7536,3 +7536,12 @@ Implementierung der `MythologieKontur`-Komponente in `katalogDaten.js` und Integ
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 807 (24.12.2026 08:46)
+Vorher verstanden: Dieser Schritt implementiert die `MythologieKontur`-Komponente, die als leuchtende Vektor-Silhouetten hinter fokussierten Sternbildern erscheint, um die 3D-Tiefe und erzählerische Ebene zu stärken. Es besteht das Risiko, dass die Konturen bei zu hoher Komplexität den Sternenhimmel überlagern oder die Performance durch zu viele draw-calls in die Knie zwingen, daher nutze ich einfache, vorab berechn
+
+Implementierung der `MythologieKontur`-Logik in `katalogDaten.js` via `erzeugeMythologieKontur` und Integration in `app.js` bei Fokus-Events. Die Silhouetten werden als `LineLoop` mit additivem, zartem Material in den Szenengraph eingefügt. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: erzeugeMythologieKontur is not defined
+```
