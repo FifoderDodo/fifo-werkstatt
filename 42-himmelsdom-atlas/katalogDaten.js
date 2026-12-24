@@ -264,61 +264,81 @@ export function zeigeMythologieKontur(sb, positionen, szene) {
     const r = p.distanceTo(zentrum);
     if (r > maxRadius) maxRadius = r;
   });
-  const R = Math.max(3.8, maxRadius * 1.32);
+  const R = Math.max(4.2, maxRadius * 1.38);
 
-  let vPunkte = [];
+  // Zart nach hinten versetzter Mittelpunkt für die Hintergrund-Silhouette
+  const zentrumHintergrund = zentrum.clone().addScaledVector(normal, -1.6);
+
+  const segmente = [];
   if (sb.name === "Orion") {
-    vPunkte = [
-      [-0.2, 1.1], [0.2, 1.1], [0.4, 0.7], [0.9, 0.4], [0.6, 0.2],
-      [0.4, 0.1], [0.5, -0.6], [0.7, -1.0], [0.2, -1.1], [0.0, -0.5],
-      [-0.2, -1.1], [-0.7, -1.0], [-0.5, -0.6], [-0.4, 0.1], [-0.6, 0.2],
-      [-0.9, 0.4], [-0.4, 0.7], [-0.2, 1.1]
-    ];
+    // Kopf & Krone
+    segmente.push([[0.0, 1.18], [0.14, 1.05]], [[0.14, 1.05], [0.0, 0.94]], [[0.0, 0.94], [-0.14, 1.05]], [[-0.14, 1.05], [0.0, 1.18]]);
+    // Schultern & Hals
+    segmente.push([[0.0, 0.94], [0.0, 0.74]], [[-0.55, 0.74], [0.55, 0.74]]);
+    // Oberkörper & Gürtel
+    segmente.push([[-0.55, 0.74], [-0.22, 0.12]], [[0.55, 0.74], [0.22, 0.12]], [[-0.22, 0.12], [0.22, 0.12]]);
+    // Dreigestirn-Gürtel
+    segmente.push([[-0.14, 0.12], [0.0, 0.10]], [[0.0, 0.10], [0.14, 0.08]]);
+    // Schwert
+    segmente.push([[0.0, 0.10], [-0.06, -0.32]]);
+    // Beine & Füße
+    segmente.push([[-0.22, 0.12], [-0.48, -0.85]], [[0.22, 0.12], [0.48, -0.85]]);
+    segmente.push([[-0.48, -0.85], [-0.65, -0.96]], [[0.48, -0.85], [0.65, -0.96]]);
+    // Schildbogen & Arm
+    segmente.push([[-0.55, 0.74], [-0.92, 0.35]], [[-0.85, 0.92], [-0.98, 0.55]], [[-0.98, 0.55], [-0.98, 0.10]], [[-0.98, 0.10], [-0.85, -0.28]]);
+    // Keule / Erhobener Arm
+    segmente.push([[0.55, 0.74], [0.78, 1.02]], [[0.78, 1.02], [0.85, 1.25]], [[0.85, 1.25], [0.70, 1.15]]);
   } else if (sb.name === "Großer Wagen" || sb.name === "Kleiner Bär") {
-    vPunkte = [
-      [-0.9, 0.2], [-0.6, 0.6], [-0.2, 0.8], [0.3, 0.7], [0.7, 0.4],
-      [1.0, 0.0], [0.8, -0.5], [0.5, -0.9], [0.2, -0.5], [-0.2, -0.5],
-      [-0.5, -0.9], [-0.8, -0.4], [-0.9, 0.2]
-    ];
+    segmente.push([[-0.9, 0.1], [-0.5, 0.55]], [[-0.5, 0.55], [0.2, 0.55]], [[0.2, 0.55], [0.7, 0.2]], [[0.7, 0.2], [1.15, 0.38]]);
+    segmente.push([[0.7, 0.2], [0.55, -0.4]], [[0.55, -0.4], [-0.25, -0.4]], [[-0.25, -0.4], [-0.6, -0.8]], [[-0.25, -0.4], [-0.9, 0.1]]);
+    segmente.push([[-0.5, 0.55], [-0.85, 0.75]], [[-0.85, 0.75], [-1.0, 0.4]]);
   } else if (sb.name === "Kassiopeia") {
-    vPunkte = [
-      [-1.0, 0.4], [-0.6, -0.6], [0.0, 0.3], [0.6, -0.6], [1.0, 0.4],
-      [0.7, 0.8], [0.0, 0.5], [-0.7, 0.8], [-1.0, 0.4]
-    ];
+    segmente.push([[-1.0, 0.45], [-0.6, -0.5]], [[-0.6, -0.5], [0.0, 0.35]], [[0.0, 0.35], [0.6, -0.5]], [[0.6, -0.5], [1.0, 0.45]]);
+    segmente.push([[-0.6, -0.5], [0.6, -0.5]], [[-1.0, 0.45], [1.0, 0.45]], [[0.0, 0.35], [0.0, 0.82]], [[-0.4, 0.82], [0.4, 0.82]]);
   } else if (sb.name === "Löwe") {
-    vPunkte = [
-      [-0.9, -0.4], [-0.8, 0.2], [-0.5, 0.7], [-0.1, 0.9], [0.3, 0.6],
-      [0.8, 0.3], [1.0, -0.2], [0.6, -0.7], [0.1, -0.6], [-0.4, -0.6], [-0.9, -0.4]
-    ];
+    segmente.push([[-0.95, -0.35], [-0.8, 0.25]], [[-0.8, 0.25], [-0.45, 0.75]], [[-0.45, 0.75], [0.0, 0.88]], [[0.0, 0.88], [0.4, 0.55]]);
+    segmente.push([[0.4, 0.55], [0.85, 0.25]], [[0.85, 0.25], [1.1, -0.2]], [[1.1, -0.2], [0.75, -0.65]], [[0.75, -0.65], [0.1, -0.55]], [[0.1, -0.55], [-0.95, -0.35]]);
+    segmente.push([[-0.45, 0.75], [-0.1, 0.25]], [[-0.1, 0.25], [0.4, 0.55]]);
   } else if (sb.name === "Dodo-Silhouette") {
-    vPunkte = [
-      [-0.5, 0.9], [0.1, 0.8], [0.6, 0.4], [0.8, -0.1], [0.4, -0.8],
-      [-0.2, -0.9], [-0.7, -0.4], [-0.8, 0.2], [-0.5, 0.9]
-    ];
+    segmente.push([[-0.55, 0.9], [0.15, 0.82]], [[0.15, 0.82], [0.7, 0.38]], [[0.7, 0.38], [0.85, -0.15]], [[0.85, -0.15], [0.42, -0.82]]);
+    segmente.push([[0.42, -0.82], [-0.25, -0.92]], [[-0.25, -0.92], [-0.78, -0.42]], [[-0.78, -0.42], [-0.85, 0.22]], [[-0.85, 0.22], [-0.55, 0.9]]);
+    segmente.push([[-0.55, 0.9], [-0.95, 0.75]], [[-0.95, 0.75], [-0.75, 0.45]]);
   } else {
-    const N = 14;
-    for (let k = 0; k <= N; k++) {
-      const w = (k / N) * Math.PI * 2;
-      const mod = 1.0 + 0.16 * Math.sin(w * 3) + 0.10 * Math.cos(w * 2);
-      vPunkte.push([Math.cos(w) * mod, Math.sin(w) * mod]);
+    const N = 16;
+    for (let k = 0; k < N; k++) {
+      const w1 = (k / N) * Math.PI * 2;
+      const w2 = ((k + 1) / N) * Math.PI * 2;
+      const r1 = 1.0 + 0.16 * Math.sin(w1 * 3);
+      const r2 = 1.0 + 0.16 * Math.sin(w2 * 3);
+      segmente.push([[Math.cos(w1) * r1, Math.sin(w1) * r1], [Math.cos(w2) * r2, Math.sin(w2) * r2]]);
+    }
+    for (let k = 0; k < 8; k++) {
+      const w = (k / 8) * Math.PI * 2;
+      segmente.push([[0, 0], [Math.cos(w) * 0.7, Math.sin(w) * 0.7]]);
+      segmente.push([[Math.cos(w) * 0.7, Math.sin(w) * 0.7], [Math.cos(w + Math.PI / 8) * 0.4, Math.sin(w + Math.PI / 8) * 0.4]]);
     }
   }
 
-  const points3D = [];
-  for (let i = 0; i < vPunkte.length; i++) {
-    const [u, v] = vPunkte[i];
-    const p = zentrum.clone()
-      .addScaledVector(tangent, u * R)
-      .addScaledVector(bitangent, v * R);
-    points3D.push(p);
+  const punkte3D = [];
+  for (const [p1, p2] of segmente) {
+    const pt1 = zentrumHintergrund.clone()
+      .addScaledVector(tangent, p1[0] * R)
+      .addScaledVector(bitangent, p1[1] * R);
+    const pt2 = zentrumHintergrund.clone()
+      .addScaledVector(tangent, p2[0] * R)
+      .addScaledVector(bitangent, p2[1] * R);
+    punkte3D.push(pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z);
   }
 
-  const lineGeo = new THREE.BufferGeometry().setFromPoints(points3D);
-  const farbeBase = new THREE.Color(sb.farbe || 0x66aaff);
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(punkte3D, 3));
+
+  const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0x88e5ff), 0.38);
   const lineMat = new THREE.ShaderMaterial({
     uniforms: {
       uFarbe: { value: farbeBase },
-      uOpazitaet: { value: 0.0 }
+      uOpazitaet: { value: 0.0 },
+      uZeit: { value: 0.0 }
     },
     vertexShader: `
       varying vec3 vWorldPos;
@@ -331,23 +351,30 @@ export function zeigeMythologieKontur(sb, positionen, szene) {
     fragmentShader: `
       uniform vec3 uFarbe;
       uniform float uOpazitaet;
+      uniform float uZeit;
       varying vec3 vWorldPos;
       void main() {
-        gl_FragColor = vec4(uFarbe * 1.25, uOpazitaet * 0.35);
+        float puls = 0.82 + 0.18 * sin(uZeit * 2.4);
+        vec3 leuchtFarbe = mix(uFarbe, vec3(0.92, 0.97, 1.0), 0.42);
+        gl_FragColor = vec4(leuchtFarbe, uOpazitaet * 0.82 * puls);
       }
     `,
     transparent: true,
     depthWrite: false,
+    depthTest: true,
     blending: THREE.AdditiveBlending
   });
 
-  const lineMesh = new THREE.LineLoop(lineGeo, lineMat);
-  lineMesh.renderOrder = 4;
+  const lineMesh = new THREE.LineSegments(lineGeo, lineMat);
+  lineMesh.renderOrder = 3;
 
   _aktiveKonturGroup = new THREE.Group();
   _aktiveKonturGroup.name = "MythologieKonturGroup";
   _aktiveKonturGroup.add(lineMesh);
-  _aktiveKonturGroup.userData = { mat: lineMat, targetOp: 0.85, currentOp: 0.0 };
+  _aktiveKonturGroup.userData = { mat: lineMat, targetOp: 0.9, currentOp: 0.0 };
+
+  const pipe = getPipe();
+  pipe?.registriereShader?.("MythologieKontur", lineMat, { typ: "LineSegments", modul: "katalogDaten" });
 
   szene.add(_aktiveKonturGroup);
 }
@@ -371,6 +398,9 @@ export function aktualisiereMythologieKontur(dt = 0.016) {
   if (ud.mat) {
     ud.currentOp += (ud.targetOp - ud.currentOp) * Math.min(1.0, dt * 4.0);
     ud.mat.uniforms.uOpazitaet.value = ud.currentOp;
+    if (ud.mat.uniforms.uZeit) {
+      ud.mat.uniforms.uZeit.value += dt;
+    }
   }
 }
 
