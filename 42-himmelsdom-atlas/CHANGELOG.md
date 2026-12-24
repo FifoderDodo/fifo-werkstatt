@@ -1019,3 +1019,7 @@
 ## Version 253 – 24.12.2026
 - Meilenstein: M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 - In `app.js` wird nun beim Start automatisch Orion fokussiert, sodass die animierte Fokus-Aura samt 3D-Tiefen-Markierung innerhalb von 3 Sekunden ohne Klick sichtbar ist, und `konfiguriereTemporalStabilitaet` ist über `getPipe()` in `atmosphaere.js` repariert und beim Start aktiviert; M241 wurde nach erfolgreicher Browser-Prüfung in `PLAN.md` abgehakt.
+
+## Version 254 – 24.12.2026
+- Meilenstein: M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
+- Vier neue Meilensteine (M242–M245) für Version 260 in [PLAN.md](file:///workspace/projekt/PLAN.md) ergänzt und M242 in [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) umgesetzt, indem `erzeugeSpikesTextur` verjüngte Nadel-Spikes mit kompaktem Kern zeichnet und `erzeugeFokusKoronas` Skala sowie Deckkraft geschärft hat; `pruefen.py` (`SELBSTTEST OK`) sowie Browser-Test auf Orion u
