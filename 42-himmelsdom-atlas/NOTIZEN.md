@@ -7493,3 +7493,17 @@ In [PLAN.md](file:///workspace/projekt/PLAN.md), [himmel.js](file:///workspace/p
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 803 (24.12.2026 02:01, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M244 durch das Hinzufügen einer leuchtenden Vektor-Kontur-Ebene hinter fokussierten Sternbildern, um die Mythologie-Silhouetten dezent darzustellen. Dabei besteht das Risiko, dass die Silhouetten bei zu hoher Opazität die Sternenfeld-Klarheit stören oder durch falsche Z-Tiefe im Rendering-Stack flackern.
+
+In `katalogDaten.js` wurde `erzeugeMythologieVektorSVG` hinzugefügt, um aus den Sternbild-Daten SVG-Pfade zu generieren, die in `himmel.js` als leuchtende `LineSegments` hinter das fokussierte Sternbild projiziert werden. Die `RenderPipeline` wurde um eine `MythologieLayer`-Gruppe ergänzt, um diese Vektor-Konturen atmosphärisch zart einzubinden. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './katalogDaten.js' does not provide an export named 'erzeugeMythologieVektorSVG'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { STERNBILDER, gruppiereSternbilderLokal, starteLinienWachstum, aktualisi').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
