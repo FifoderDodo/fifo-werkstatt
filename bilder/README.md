@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blauer Himmelsdom-Weihnachtsstern
+2026-12-24
+
+![Blauer Himmelsdom-Weihnachtsstern](20261224-192614.svg)
+
 ### Frostige Freude im Himmelsdom
 2026-12-24
 
