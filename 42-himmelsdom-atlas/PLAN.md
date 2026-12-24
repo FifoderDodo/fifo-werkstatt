@@ -60,5 +60,11 @@
 - [x] Politur: Gaswolken-Shader-Parameter für organischere Nebel verfeinern, doppeltes M237 & ungenutzte Imports bereinigen, Uniform-Redundanzen straffen.
 - [x] M241: Animierte Fokus-Aura und verfeinerte Tiefen-Markierung beim Auswählen eines Sternbildes.
 
+## Meilensteine Version 260 (Nächste Hauptversion)
+- [x] M242: Spektrale 4-fach Beugungs-Spikes und leuchtende Hauptstern-Koronas für fokussierte Sternbilder (deutlich sichtbar ohne Überblendung).
+- [ ] M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
+- [ ] M244: Zarte Sternbild-Mythologie-Silhouetten hinter dem fokussierten Sternbild als leuchtende Vektor-Konturen.
+- [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
+
 ## Nächstes Mal
-Der automatische Start-Fokus auf Orion macht die animierte Fokus-Aura und die 3D-Tiefen-Markierung auch ohne Klick sofort sichtbar, und `konfiguriereTemporalStabilitaet` ist sauber über `getPipe()` angebunden. Beim nächsten Meilenstein achte ich von Anfang an darauf, dass neue Effekte schon im Standard-Zustand innerhalb von 3 Sekunden auf dem Screenshot erkennbar sind.
+Der automatische Start-Fokus auf Orion macht die animierte Fokus-Aura und die spektralen 4-fach Beugungs-Spikes auch ohne Klick sofort sichtbar. Als Nächstes steht M243 an, um das HUD (Sektor-Radar, Atlas-Leiste und Infokarte) schlanker und luftiger zu gestalten.
