@@ -1027,3 +1027,7 @@
 ## Version 255 – 24.12.2026
 - Meilenstein: M243: Kompakteres, luftigeres HUD-Design (Sektor-Radar, Atlas-Leiste und Infokarte schlanker & transparenter für mehr freien Nachthimmel).
 - In [index.html](file:///workspace/projekt/index.html), [himmelsKompass.js](file:///workspace/projekt/himmelsKompass.js), [infokarte.js](file:///workspace/projekt/infokarte.js) und [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js) das HUD auf kompaktere Abmessungen, einzeilige Filter-Chips, ein 88×88-px-Sektor-Radar und transparentere Glasflächen umgestellt, M243 in [PLAN.md](file:
+
+## Version 256 – 24.12.2026
+- Meilenstein: Politur: Fokus-Ringe und Sternpunkt-Kerne entschlacken, Katalog-HUD schlanker rahmen sowie redundante Highlight-/Shader-Reste entfernen.
+- In [PLAN.md](file:///workspace/projekt/PLAN.md), [himmel.js](file:///workspace/projekt/himmel.js), [kameraSteuerung.js](file:///workspace/projekt/kameraSteuerung.js), [atmosphaere.js](file:///workspace/projekt/atmosphaere.js) und [index.html](file:///workspace/projekt/index.html) wurden der doppelte Zentrumsring entfernt, das Fokus-Retikel auf einen klaren Astrolabium-Ring mit zwei zarten Bögen ve
