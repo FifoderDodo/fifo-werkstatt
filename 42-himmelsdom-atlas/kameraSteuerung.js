@@ -224,7 +224,7 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.58);
+  }), 0.44);
 
   // Weiche, pulsierende Fokus-Aura hinter dem Retikel
   const auraMat = regMat(new THREE.SpriteMaterial({
@@ -234,9 +234,9 @@ function erzeugeRetikelMesh(radius, farbe) {
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending
-  }), 0.40);
+  }), 0.28);
   const auraSprite = new THREE.Sprite(auraMat);
-  auraSprite.scale.set(radius * 2.6, radius * 2.6, 1);
+  auraSprite.scale.set(radius * 2.5, radius * 2.5, 1);
   auraSprite.position.z = -radius * 0.08;
   gruppe.add(auraSprite);
 
@@ -246,60 +246,42 @@ function erzeugeRetikelMesh(radius, farbe) {
   for (let i = 0; i <= segmente; i++) {
     const w = (i / segmente) * Math.PI * 2;
     aussen.push(new THREE.Vector3(Math.cos(w) * radius, Math.sin(w) * radius, 0));
-    innen.push(new THREE.Vector3(Math.cos(w) * radius * 0.72, Math.sin(w) * radius * 0.72, 0));
+    innen.push(new THREE.Vector3(Math.cos(w) * radius * 0.80, Math.sin(w) * radius * 0.80, 0));
   }
   const aussenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(aussen), mat);
-  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innen), regMat(mat.clone(), 0.48));
+  const innenRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innen), regMat(mat.clone(), 0.22));
   gruppe.add(aussenRing, innenRing);
 
   // Animierte Orbital-Bögen (Astrolabium-Aura)
   const auraBoegen = new THREE.Group();
   const bogenMatAussen = regMat(new THREE.LineBasicMaterial({
     color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.44);
+  }), 0.34);
   const bogenMatInnen = regMat(new THREE.LineBasicMaterial({
     color: 0xdaf0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.30);
+  }), 0.22);
   for (let i = 0; i < 3; i++) {
     const w0 = (i / 3) * Math.PI * 2;
-    auraBoegen.add(erzeugeBogenLinie(radius * 1.16, w0, w0 + Math.PI * 0.36, radius * 0.06, bogenMatAussen));
+    auraBoegen.add(erzeugeBogenLinie(radius * 1.14, w0, w0 + Math.PI * 0.34, radius * 0.05, bogenMatAussen));
   }
   const innenBoegen = new THREE.Group();
   for (let i = 0; i < 2; i++) {
     const w0 = i * Math.PI + 0.35;
-    innenBoegen.add(erzeugeBogenLinie(radius * 0.86, w0, w0 + Math.PI * 0.55, -radius * 0.06, bogenMatInnen));
+    innenBoegen.add(erzeugeBogenLinie(radius * 0.90, w0, w0 + Math.PI * 0.45, -radius * 0.05, bogenMatInnen));
   }
   gruppe.add(auraBoegen, innenBoegen);
 
-  // Verfeinerte 3D-Tiefen-Markierung (Vorder- & Rückebene + Tiefen-Strahlen)
+  // Zarte äußere Astrolabium-Striche ohne Überladung des Sternbild-Zentrums
   const tiefenGruppe = new THREE.Group();
-  const vorRingPts = [];
-  const rueckRingPts = [];
-  for (let i = 0; i <= 48; i++) {
-    const w = (i / 48) * Math.PI * 2;
-    vorRingPts.push(new THREE.Vector3(Math.cos(w) * radius * 0.52, Math.sin(w) * radius * 0.52, radius * 0.24));
-    rueckRingPts.push(new THREE.Vector3(Math.cos(w) * radius * 1.28, Math.sin(w) * radius * 1.28, -radius * 0.30));
-  }
-  const vorMat = regMat(new THREE.LineBasicMaterial({
-    color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.26);
-  const rueckMat = regMat(new THREE.LineBasicMaterial({
-    color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.18);
-  const tiefenVorRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(vorRingPts), vorMat);
-  const tiefenRueckRing = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rueckRingPts), rueckMat);
-  tiefenGruppe.add(tiefenVorRing, tiefenRueckRing);
-
   const strahlMat = regMat(new THREE.LineBasicMaterial({
     color: farbe, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
-  }), 0.48);
+  }), 0.32);
   for (let t = 0; t < 8; t++) {
     const w = (t / 8) * Math.PI * 2;
     const c = Math.cos(w), s = Math.sin(w);
     const tickPts = [
-      new THREE.Vector3(c * radius * 0.56, s * radius * 0.56, radius * 0.20),
-      new THREE.Vector3(c * radius * 0.72, s * radius * 0.72, 0),
-      new THREE.Vector3(c * radius * 1.24, s * radius * 1.24, -radius * 0.24)
+      new THREE.Vector3(c * radius * 1.02, s * radius * 1.02, 0),
+      new THREE.Vector3(c * radius * 1.12, s * radius * 1.12, -radius * 0.08)
     ];
     tiefenGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tickPts), strahlMat));
   }
@@ -585,7 +567,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _reiseBtn = document.createElement("button");
   _reiseBtn.id = "sternen-reise-ui";
   _reiseBtn.className = "hud-glas hud-knopf";
-  _reiseBtn.style.cssText = "position:fixed;top:34px;right:12px;z-index:900;padding:3px 9px;font-size:0.65rem;";
+  _reiseBtn.style.cssText = "position:fixed;top:12px;right:12px;z-index:900;padding:3px 9px;font-size:0.65rem;";
   _reiseBtn.textContent = "✦ Sternen-Reise starten";
   _reiseBtn.addEventListener("click", () => {
     holeAudioContext();
