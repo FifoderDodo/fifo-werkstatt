@@ -68,4 +68,4 @@
 - [ ] M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.
 
 ## Nächstes Mal
-Die zarten Mythologie-Silhouetten hinter fokussierten Sternbildern wie Orion strahlen jetzt als elegante, leuchtende Vektor-Konturen auf einer hinteren Schicht. Als Nächstes folgt M245: Entkopplung von app.js in eine schlanke Composition-Schicht.
+Die zarten Mythologie-Silhouetten hinter fokussierten Sternbildern wie Orion strahlen jetzt als elegante, leuchtende Vektor-Konturen auf einer hinteren Schicht. Als Nächstes folgt M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht.
