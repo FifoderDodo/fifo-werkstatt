@@ -1,6 +1,6 @@
 // app.js – Haupteinstiegspunkt für den Himmelsdom-Atlas
 import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, erzeugeDeepSkyObjekte, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./himmel.js";
-import { aktiviereSternFunkeln, verfeinereClusterLeuchten, aktiviereSpektralFarben, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereGaswolkenUniforms } from "./atmosphaere.js"; 
+import { aktiviereSternFunkeln, verfeinereClusterLeuchten, aktiviereSpektralFarben, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereGaswolkenUniforms, konfiguriereTemporalStabilitaet } from "./atmosphaere.js"; 
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
 import { initialisiereKarte } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip, UIOverlay } from "./katalogUI.js";
@@ -77,6 +77,7 @@ export const App = {
     konfiguriereGaswolkenUniforms({ dichte: 0.42, streuung: 0.68, tiefe: 1.8, rayleigh: 0.88, mie: 0.12, absorption: 0.03, animSpeed: 0.085, schichtungen: 6.0, weichheit: 0.25 });
 
     aktiviereSternFunkeln(sternMesh);
+    konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
     aktiviereSpektralFarben(true);
 
     const sternPositionen = gibSternPositionen();
