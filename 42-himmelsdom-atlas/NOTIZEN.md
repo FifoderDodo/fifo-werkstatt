@@ -7626,3 +7626,12 @@ Vorher verstanden: Entkopplung der massiven `app.js` durch Auslagerung des State
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 816 (24.12.2026 16:00)
+Vorher verstanden: M245 entkoppelt app.js in eine schlanke Composition-Schicht, während RenderLoop und StateSync modularisiert werden; schiefgehen kann dabei ein fehlerhaftes Timing oder zirkuläre Abhängigkeiten.
+
+M245 umgesetzt: app.js zur reinen Composition-Schicht reduziert, RenderLoop und StateSync modular ausgelagert sowie PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
