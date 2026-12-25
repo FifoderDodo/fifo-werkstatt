@@ -7933,3 +7933,12 @@ Vorher verstanden: M253 fügt dem Nachthimmel fein strukturierte, rauschbasierte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 850 (25.12.2026 15:40)
+Vorher verstanden: Implementierung von M253 zur Steigerung der kosmischen Immersion durch zwei neue visuelle Ebenen: ein linsenförmiges Zodiakallicht entlang der Ekliptik und feine, fädige Staubfilamente (Galactic Cirrus). Dabei müssen die Shader so abgestimmt sein, dass sie sich organisch in den bestehenden Himmelsdom einfügen, ohne die Sternbilder zu überlagern.
+
+`himmel.js` um die Funktionen `erzeugeZodiakalLicht` und `erzeugeStaubFilamente` erweitert, die nun in `erzeugeDeepSpaceNebel` integriert sind. Neue Shader-Logik für organische Staubstrukturen und die linsenförmige Ekliptik-Dämmerung implementiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
