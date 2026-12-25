@@ -7915,3 +7915,12 @@ Hinweisbox auf der unteren Achse zentriert und entkoppelt, Atlas-Container auf 1
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 848 (25.12.2026 15:00)
+Vorher verstanden: Meilenstein M252 umsetzen: Dynamische Stern-Szintillation integrieren, die je nach Spektralklasse (Farbe) in Frequenz und Intensität variiert, um die Brillanz des Nachthimmels zu steigern. Schiefgehen kann dabei eine zu unruhige Bewegung oder Aliasing bei feinen Sternpunkten.
+
+Shader-Patch via onBeforeCompile für das Sternenfeld implementiert, um zeitabhängige Helligkeitsschwankungen basierend auf der Spektralfarbe zu erzeugen. HUD-Status auf "Szintillation aktiv" gesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
