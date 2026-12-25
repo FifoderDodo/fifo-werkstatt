@@ -7734,3 +7734,12 @@ Meilenstein M248 in `himmel.js` umgesetzt und in `PLAN.md` abgehakt: `erzeugeDee
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 828 (25.12.2026 08:01)
+Vorher verstanden: Ich implementiere M248, indem ich die visuelle Plastizität des Milchstraßen-Bands durch stärkere Dichte-Kontraste und ein präziseres Rausch-Profil in `himmel.js` verstärke. Dabei besteht das Risiko, dass die Gaswolken-Shader durch zu aggressive Parametrisierung zu flächig oder verrauscht wirken, was ich durch ein feineres FBM-Gleichgewicht ausbalanciere.
+
+In `himmel.js` wurde die Fragment-Shader-Logik für galaktische Gaswolken optimiert, um eine stärkere plastische Tiefe und definiertere Filament-Strukturen für die Milchstraße zu erzeugen; das M248-Ziel wurde damit erreicht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
