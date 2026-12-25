@@ -149,14 +149,14 @@ const GASWOLKEN_FRAGMENT = `
     float bandMaske = exp(-bandKoord * bandKoord * 7.5);
     float t = uZeit * uGasAnimSpeed;
 
-    // Zwei Tiefenschichten für Parallax-Tiefeneffekt
-    float schichtNah = fbm(d * 3.4 + vec3(t * 0.12, 0.0, -t * 0.08));
-    float schichtFern = fbm(d * 6.8 * uGasTiefe + vec3(-t * 0.05, t * 0.07, 0.0));
-    float filament = smoothstep(0.32, 0.82, schichtNah * 0.62 + schichtFern * 0.38);
+    // Zwei Tiefenschichten für Parallax-Tiefeneffekt mit erhöhter Frequenz-Varianz
+    float schichtNah = fbm(d * 4.2 + vec3(t * 0.08, 0.0, -t * 0.05));
+    float schichtFern = fbm(d * 8.5 * uGasTiefe + vec3(-t * 0.03, t * 0.04, 0.0));
+    float filament = smoothstep(0.28, 0.88, schichtNah * 0.55 + schichtFern * 0.45);
 
-    // Dunkle Staub-Absorption in der Bandmitte
-    float staub = smoothstep(0.42, 0.76, fbm(d * 5.1 + vec3(2.4))) * exp(-bandKoord * bandKoord * 16.0);
-    float dichte = max(0.0, filament * bandMaske * uGasDichte * 1.45 - staub * uGasAbsorption * 0.55);
+    // Deutlichere Staub-Absorption & filamentäre Strukturen in der Ebene
+    float staub = smoothstep(0.38, 0.82, fbm(d * 7.2 + vec3(1.2))) * exp(-bandKoord * bandKoord * 22.0);
+    float dichte = max(0.0, filament * bandMaske * uGasDichte * 1.85 - staub * uGasAbsorption * 0.85);
 
     // Rayleigh- (kühles Blau/Violett) & Mie-Vorwärtsstreuung (warmes Sternenlicht-Gold/Türkis)
     float lichtKern = pow(max(0.0, dot(d, normalize(vec3(0.25, 0.2, -0.92)))), 2.5);
