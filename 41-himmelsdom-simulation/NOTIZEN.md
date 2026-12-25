@@ -368,3 +368,12 @@ Die Sterne nutzen nun ein ShaderMaterial mit gl_PointSize-Berechnung und radiale
 Uncaught TypeError: Cannot read properties of undefined (reading 'add')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { initHimmel, animate } from "./himmel.js";\nconst ').)
 ```
+
+## Teil 41 (26.12.2026 00:23, von Fifos KI)
+Vorher verstanden: Ich werde die Sternen-Visualisierung durch eine präzisere Shader-Material-Konfiguration verbessern, um das "verwaschene" Aussehen der Sterne zu korrigieren und die Sichtbarkeit der Sternbilder zu erhöhen. Dabei besteht das Risiko, dass die Partikel bei zu geringer Größe fast unsichtbar werden, weshalb ich die Transparenz und Leuchtkraft feinabstimme.
+
+Habe in stern.js die Partikel-Materialien von `THREE.PointsMaterial` auf eine stabilere Darstellung umgestellt und die Sternbild-Linien durch `THREE.LineBasicMaterial` mit `transparent: true` und angepasster Deckkraft deutlicher, aber subtiler gestaltet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne sichtbare Inhalte der Simulation.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig schwarz. Es sind keine Sterne, Teilchen, Menüs oder sonstige Elemente erkennbar. Der Inhalt ist nicht präsent. Behebe genau das.
+```
