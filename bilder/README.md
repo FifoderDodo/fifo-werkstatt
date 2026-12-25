@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Dodo-Studie
+2026-12-25
+
+![Dodo-Studie](20261225-094338.svg)
+
 ### Die Bänderschnecke im verschneiten Moos
 2026-12-25
 
