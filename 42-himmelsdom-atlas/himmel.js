@@ -12,6 +12,16 @@ let _pulsare = [];
 let _deepSkyObjekte = [];
 let _highlightGruppe = null;
 let _highlightZeit = 0;
+let _himmelUniformsGroup = null;
+
+function _sicherHimmelUniforms() {
+  if (!_himmelUniformsGroup) {
+    _himmelUniformsGroup = new THREE.UniformsGroup();
+    _himmelUniformsGroup.setName('HimmelUniforms');
+    _himmelUniformsGroup.add(new THREE.Uniform(0)); // uZeit an Index 0
+  }
+  return _himmelUniformsGroup;
+}
 
 export function setzeSternMeshRef(mesh) { _sternMeshRef = mesh; }
 export function gibSternPositionen() { return _sternPositionen; }
@@ -105,7 +115,8 @@ const GASWOLKEN_VERTEX = `
 `;
 
 const GASWOLKEN_FRAGMENT = `
-  uniform float uZeit, uGasDichte, uGasStreuung, uGasTiefe;
+  layout (std140) uniform HimmelUniforms { float uZeit; };
+  uniform float uGasDichte, uGasStreuung, uGasTiefe;
   uniform float uGasRayleigh, uGasMie, uGasAbsorption, uGasAnimSpeed;
   varying vec3 vDir;
 
@@ -184,10 +195,10 @@ const GASWOLKEN_FRAGMENT = `
 export function erzeugeDeepSpaceNebel(zielGruppe) {
   if (!zielGruppe || _nebelMesh) return _nebelMesh;
   const pipe = getPipe();
-  const geo = new THREE.SphereGeometry(98, 48, 32);
+  const group = _sicherHimmelUniforms();
+  const geo = new THREE.SphereGeometry(105, 48, 32);
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 },
       uGasDichte: pipe?.holeUniform("uGasDichte", 0.38) || { value: 0.38 },
       uGasStreuung: pipe?.holeUniform("uGasStreuung", 0.65) || { value: 0.65 },
       uGasTiefe: pipe?.holeUniform("uGasTiefe", 1.3) || { value: 1.3 },
@@ -196,6 +207,8 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
       uGasAbsorption: pipe?.holeUniform("uGasAbsorption", 0.1) || { value: 0.1 },
       uGasAnimSpeed: pipe?.holeUniform("uGasAnimSpeed", 0.09) || { value: 0.09 }
     },
+    uniformsGroups: [group],
+    glslVersion: THREE.GLSL3,
     vertexShader: GASWOLKEN_VERTEX,
     fragmentShader: GASWOLKEN_FRAGMENT,
     side: THREE.BackSide,
@@ -444,29 +457,26 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
 
 // M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik)
 const ZODIAKAL_FRAGMENT = `
-  uniform float uZeit;
+  layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
   void main() {
     vec3 d = normalize(vDir);
-    // Ekliptik-Ebene (leicht geneigt gegen Äquator)
     float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float maske = exp(-ekliptik * ekliptik * 45.0);
-    // Horizont-Dämpfung
-    float horiz = smoothstep(-0.15, 0.35, d.y + 0.12);
-    // Zentrum-Glow (Sonnen-Nähe simuliert, im Westen/Osten konzentriert)
-    float zentrum = exp(-length(d - normalize(vec3(0.0, -0.1, -1.0))) * 1.5);
-    vec3 farbe = vec3(1.0, 0.92, 0.75) * (maske * 0.45 + zentrum * 0.6) * horiz;
-    float alpha = (maske * 0.22 + zentrum * 0.12) * horiz;
-    if (alpha < 0.01) discard;
+    float maske = exp(-ekliptik * ekliptik * 40.0);
+    float horiz = smoothstep(-0.25, 0.35, d.y + 0.15);
+    float zentrum = exp(-length(d - normalize(vec3(0.12, -0.05, -0.96))) * 1.6);
+    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.75 + zentrum * 0.95) * horiz;
+    float alpha = (maske * 0.48 + zentrum * 0.22) * horiz;
+    if (alpha < 0.005) discard;
     gl_FragColor = vec4(farbe, alpha);
   }
 `;
 
 // M253: Shader-Logik für interstellare Staubfilamente (faserig, Ridge-Noise)
 const STAUB_FILAMENT_FRAGMENT = `
-  uniform float uZeit;
+  layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
-  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.98, 78.23, 45.12))) * 43758.54); }
+  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 45.1642))) * 43758.5453); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
     return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
@@ -474,27 +484,25 @@ const STAUB_FILAMENT_FRAGMENT = `
   }
   void main() {
     vec3 d = normalize(vDir);
-    float t = uZeit * 0.03;
-    // Mehrschichtige faserige Strukturen
-    float f1 = 1.0 - abs(noise(d * 24.0 + t) - 0.5) * 2.0;
-    float f2 = 1.0 - abs(noise(d * 48.0 - t * 0.6) - 0.5) * 2.0;
-    float filament = smoothstep(0.38, 0.94, f1 * 0.6 + f2 * 0.4);
-    
-    // Räumliche Eingrenzung auf galaktische Regionen für mehr Realismus
-    float galRegion = exp(-d.y * d.y * 4.0);
-    float alpha = filament * 0.22 * galRegion;
-    
-    vec3 col = mix(vec3(0.08, 0.05, 0.03), vec3(0.45, 0.55, 0.75), noise(d * 12.0) * 0.5);
-    if (alpha < 0.01) discard;
+    float t = uZeit * 0.035;
+    float f1 = 1.0 - abs(noise(d * 18.0 + vec3(t, t*0.25, -t*0.5)) - 0.5) * 2.0;
+    float f2 = 1.0 - abs(noise(d * 36.0 - vec3(0.0, t*0.45, t*0.8)) - 0.5) * 2.0;
+    float filament = smoothstep(0.35, 0.92, f1 * 0.52 + f2 * 0.48);
+    float galRegion = exp(-d.y * d.y * 3.2);
+    float alpha = filament * 0.38 * galRegion;
+    vec3 col = mix(vec3(0.02, 0.015, 0.01), vec3(0.40, 0.50, 0.70), noise(d * 12.0) * 0.6);
+    if (alpha < 0.005) discard;
     gl_FragColor = vec4(col, alpha);
   }
 `;
 
 export function erzeugeZodiakalLicht(zielGruppe) {
   if (!zielGruppe) return;
-  const geo = new THREE.SphereGeometry(97, 32, 24);
+  const group = _sicherHimmelUniforms();
+  const geo = new THREE.SphereGeometry(100, 32, 24);
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uZeit: getPipe()?.holeUniform("uZeit", 0) || { value: 0 } },
+    uniformsGroups: [group],
+    glslVersion: THREE.GLSL3,
     vertexShader: GASWOLKEN_VERTEX, fragmentShader: ZODIAKAL_FRAGMENT,
     side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
@@ -505,9 +513,11 @@ export function erzeugeZodiakalLicht(zielGruppe) {
 
 export function erzeugeStaubFilamente(zielGruppe) {
   if (!zielGruppe) return;
-  const geo = new THREE.SphereGeometry(96.5, 48, 32);
+  const group = _sicherHimmelUniforms();
+  const geo = new THREE.SphereGeometry(98, 48, 32);
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uZeit: getPipe()?.holeUniform("uZeit", 0) || { value: 0 } },
+    uniformsGroups: [group],
+    glslVersion: THREE.GLSL3,
     vertexShader: GASWOLKEN_VERTEX, fragmentShader: STAUB_FILAMENT_FRAGMENT,
     side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.NormalBlending
   });
@@ -517,6 +527,10 @@ export function erzeugeStaubFilamente(zielGruppe) {
 }
 
 export function aktualisiereHimmel(kamera, dt) {
+  _highlightZeit += dt;
+  if (_himmelUniformsGroup) {
+    _himmelUniformsGroup.uniforms[0].value = _highlightZeit;
+  }
   aktualisiereKometen(dt);
   aktualisiereDeepSkyObjekte(dt, _highlightZeit);
 }
