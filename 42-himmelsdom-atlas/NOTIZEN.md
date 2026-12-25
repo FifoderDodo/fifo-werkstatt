@@ -8127,3 +8127,12 @@ Implementierung der Staubfilament- und Zodiakallicht-Shader in `himmel.js` abges
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 871 (25.12.2026 23:42)
+Vorher verstanden: M253 implementiert visuell greifbare Staubfilamente und Zodiakallicht-Tiefenebenen durch spezialisierte Shader in den Hintergrund-Kuppeln, um die galaktische Tiefe zu erhöhen. Schiefgehen kann dabei ein Z-Fighting der Ebenen oder eine zu starke visuelle Überlagerung, falls die Alpha-Werte nicht perfekt mit der restlichen Himmels-Pipeline harmonieren.
+
+Staubfilamente und Zodiakallicht wurden in `atmosphaere.js` durch `M253_STAUB_FRAGMENT` und `M253_ZODIAKAL_FRAGMENT` in einer eigenen Gruppe `_zodiakalStaubGruppe` hinzugefügt und der Rendering-Pipeline registriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
