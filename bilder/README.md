@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stolzer Winter-Dodo
+2026-12-25
+
+![Stolzer Winter-Dodo](20261225-105459.svg)
+
 ### Wespe am kahlen Ast
 2026-12-25
 
