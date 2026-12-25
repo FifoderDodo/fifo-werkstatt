@@ -212,13 +212,13 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   _horizontMesh = new THREE.Mesh(geo, mat);
   szene.add(_horizontMesh);
 
-  // M253: Zodiakallicht und Staubfilamente hinzufügen
+    // M253: Zodiakallicht und Staubfilamente sicher integrieren
   _zodiakalStaubGruppe = new THREE.Group();
   const kuppelGeo = new THREE.SphereGeometry(105, 32, 24);
   const staubMat = new THREE.ShaderMaterial({
     uniforms: { 
-      uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.38), 
-      uZeit: getPipe()?.holeUniform("uZeit", 0) 
+      uStaubDichte: { value: 0.38 }, 
+      uZeit: { value: 0 } 
     },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_STAUB_FRAGMENT,
@@ -226,8 +226,8 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   });
   const zodMat = new THREE.ShaderMaterial({
     uniforms: { 
-      uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.55), 
-      uZeit: getPipe()?.holeUniform("uZeit", 0) 
+      uZodiakalStaerke: { value: 0.55 }, 
+      uZeit: { value: 0 } 
     },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_ZODIAKAL_FRAGMENT,
