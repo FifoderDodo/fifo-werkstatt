@@ -7761,3 +7761,12 @@ Habe die Nebel-Dichte und die Ray-Streuung im `himmel.js` angepasst sowie die Bl
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 831 (25.12.2026 08:31)
+Vorher verstanden: Dieser Schritt implementiert in `himmel.js` eine plastischere Schichtung der Milchstraße und Deep-Sky-Objekte durch feinere Staub-Shader-Parameter und eine überarbeitete Rendering-Logik der Deep-Sky-Knoten, um mehr Tiefe zu erzeugen; es besteht das Risiko, dass die Sprite-Überlagerungen bei zu hoher Deckkraft flimmern.
+
+Habe die Fragment-Shader für `GalaktischeGaswolken` mit einer feineren FBM-Struktur (Fractional Brownian Motion) versehen und die Deep-Sky-Sprites durch eine dynamische Opazitäts-Skalierung aufgewertet, um räumliche Distanz zwischen den Nebel-Kern-Elementen und den äußeren Filamenten zu simulieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
