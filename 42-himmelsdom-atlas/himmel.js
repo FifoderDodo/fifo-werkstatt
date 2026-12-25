@@ -222,10 +222,12 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   zielGruppe.add(_nebelMesh);
   
     // M253: Finale Integration der Staubfilamente und Zodiakallicht-Ebenen
-  erzeugeZodiakalLicht(zielGruppe);
-  erzeugeStaubFilamente(zielGruppe);
+  const zodiak = erzeugeZodiakalLicht(zielGruppe);
+  const staub = erzeugeStaubFilamente(zielGruppe);
 
   if (pipe && typeof pipe.registriereShader === "function") {
+    pipe.registriereShader("Zodiakallicht", zodiak.material, { typ: "Mesh", modul: "himmel" });
+    pipe.registriereShader("Staubfilamente", staub.material, { typ: "Mesh", modul: "himmel" });
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
   }
   return _nebelMesh;
@@ -502,7 +504,7 @@ const STAUB_FILAMENT_FRAGMENT = `
 `;
 
 export function erzeugeZodiakalLicht(zielGruppe) {
-  if (!zielGruppe) return;
+  if (!zielGruppe) return null;
   const group = _sicherHimmelUniforms();
   const geo = new THREE.SphereGeometry(100, 32, 24);
   const mat = new THREE.ShaderMaterial({
@@ -514,10 +516,11 @@ export function erzeugeZodiakalLicht(zielGruppe) {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "Zodiakallicht";
   zielGruppe.add(mesh);
+  return mesh;
 }
 
 export function erzeugeStaubFilamente(zielGruppe) {
-  if (!zielGruppe) return;
+  if (!zielGruppe) return null;
   const group = _sicherHimmelUniforms();
   const geo = new THREE.SphereGeometry(98, 48, 32);
   const mat = new THREE.ShaderMaterial({
@@ -530,6 +533,7 @@ export function erzeugeStaubFilamente(zielGruppe) {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "Staubfilamente";
   zielGruppe.add(mesh);
+  return mesh;
 }
 
 export function aktualisiereHimmel(kamera, dt) {
