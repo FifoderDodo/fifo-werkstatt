@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Die Bänderschnecke im verschneiten Moos
 2026-12-25
 
-![Die Bänderschnecke im verschneiten Moos](20261225-091415.svg)
+![Die Bänderschnecke im verschneiten Moos](20261225-092131.svg)
 
 ### Orion im Frost
 2026-12-24
