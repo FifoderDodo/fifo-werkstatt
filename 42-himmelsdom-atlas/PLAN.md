@@ -78,9 +78,9 @@
 ## Meilensteine Version 275 (Nächste Hauptversion)
 - [x] M251: Zarte, mehrschichtige Partikel-Glimmer-Ebenen und filigrane Fokus-Rahmung statt massiver geometrischer Rauten.
 - [x] Politur: Entflechtung des unteren HUDs (Hinweisbox kollisionsfrei zentriert, Atlas-Container auf 155px entzerrt) und kosmische Tiefen-Vignette für mehr Raumtiefe.
-- [ ] M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
+- [x] M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
 - [ ] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
 - [ ] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 
 ## Nächstes Mal
-M251 erfolgreich umgesetzt: Sternknoten und Fokus-Rahmen wirken nun filigran und edel, ergänzt durch eine sanft schwebende Partikel-Glimmer-Ebene.
+M252 erfolgreich umgesetzt: Sterne funkeln nun dynamisch, wobei ihre Spektralfarbe die Frequenz beeinflusst – blaue Riesen wirken energetischer und flirrender als ruhig leuchtende rote Überriesen.
