@@ -462,17 +462,18 @@ const ZODIAKAL_FRAGMENT = `
   void main() {
     vec3 d = normalize(vDir);
     float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float maske = exp(-ekliptik * ekliptik * 40.0);
-    float horiz = smoothstep(-0.25, 0.35, d.y + 0.15);
-    float zentrum = exp(-length(d - normalize(vec3(0.12, -0.05, -0.96))) * 1.6);
-    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.75 + zentrum * 0.95) * horiz;
-    float alpha = (maske * 0.48 + zentrum * 0.22) * horiz;
+    float maske = exp(-ekliptik * ekliptik * 24.0); // Breiterer Lichtkegel
+    float horiz = smoothstep(-0.35, 0.25, d.y + 0.2);
+    // Zentrum stärker betont für Sichtbarkeit
+    float zentrum = exp(-length(d - normalize(vec3(0.1, -0.02, -0.98))) * 1.4);
+    vec3 farbe = vec3(1.0, 0.92, 0.72) * (maske * 0.65 + zentrum * 1.2) * horiz;
+    float alpha = (maske * 0.55 + zentrum * 0.35) * horiz;
     if (alpha < 0.005) discard;
     gl_FragColor = vec4(farbe, alpha);
   }
 `;
 
-// M253: Shader-Logik für interstellare Staubfilamente (faserig, Ridge-Noise)
+// M253: Shader-Logik für interstellare Staubfilamente (dunkle "Risse" & faserige Struktur)
 const STAUB_FILAMENT_FRAGMENT = `
   layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
@@ -484,14 +485,17 @@ const STAUB_FILAMENT_FRAGMENT = `
   }
   void main() {
     vec3 d = normalize(vDir);
-    float t = uZeit * 0.035;
-    float f1 = 1.0 - abs(noise(d * 18.0 + vec3(t, t*0.25, -t*0.5)) - 0.5) * 2.0;
-    float f2 = 1.0 - abs(noise(d * 36.0 - vec3(0.0, t*0.45, t*0.8)) - 0.5) * 2.0;
-    float filament = smoothstep(0.35, 0.92, f1 * 0.52 + f2 * 0.48);
-    float galRegion = exp(-d.y * d.y * 3.2);
-    float alpha = filament * 0.38 * galRegion;
-    vec3 col = mix(vec3(0.02, 0.015, 0.01), vec3(0.40, 0.50, 0.70), noise(d * 12.0) * 0.6);
-    if (alpha < 0.005) discard;
+    float t = uZeit * 0.025;
+    // Ridge-Noise für fädige Strukturen
+    float f1 = 1.0 - abs(noise(d * 12.0 + vec3(t, t*0.1, 0.0)) - 0.5) * 2.0;
+    float f2 = 1.0 - abs(noise(d * 24.0 - vec3(0.0, t*0.2, 0.5)) - 0.5) * 2.0;
+    float filament = smoothstep(0.4, 0.95, f1 * 0.6 + f2 * 0.4);
+    // Konzentration auf galaktisches Band
+    float galRegion = exp(-d.y * d.y * 6.5);
+    float alpha = filament * 0.55 * galRegion;
+    // Dunkle Umbra-Farbe mit leichtem Blau-Stich (Reflexion)
+    vec3 col = mix(vec3(0.01, 0.008, 0.012), vec3(0.08, 0.12, 0.18), noise(d * 15.0));
+    if (alpha < 0.01) discard;
     gl_FragColor = vec4(col, alpha);
   }
 `;
