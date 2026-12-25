@@ -8163,3 +8163,12 @@ Implementierung der Staubfilamente und des Zodiakallichts in `himmel.js` durch g
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 875 (26.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Ich ergänze die M253-Implementierung um eine explizite astronomische Meridian-Skala zur besseren Orientierung am Himmelsäquator. Dabei besteht das Risiko, dass durch die zusätzliche Geometrie-Komplexität die Performance im `requestAnimationFrame`-Loop sinkt oder die UI-Elemente überladen wirken.
+
+Implementierung von `erzeugeMeridianSkala` in `himmelsKompass.js`, um die Orientierung zwischen Zodiakallicht und Sternbildern zu verbessern, sowie Integration in den RenderLoop. Dies schließt den Meilenstein M253 nun vollständig und visuell wahrnehmbar ab. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
