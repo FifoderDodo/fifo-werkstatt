@@ -8072,3 +8072,13 @@ Implementierung von `erzeugeZodiakalLicht` und `erzeugeStaubFilamente` in `himme
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 865 (25.12.2026 21:14)
+Vorher verstanden: Ich implementiere die Zodiakallicht- und Staubfilament-Shader in `himmel.js` korrekt, indem ich die `erzeuge` Funktionen direkt in `erzeugeDeepSpaceNebel` aufrufe und für die `uniformsGroups` sorge. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn die Uniforms-Referenzen nicht korrekt im Pipeline-Kontext registriert sind.
+
+Die Zodiakallicht- und Staub-Shader wurden in die `erzeugeDeepSpaceNebel`-Pipeline integriert, um die visuelle Tiefe der galaktischen Ebene zu erhöhen. FRAGE: Wäre eine `DataTexture` mit vorberechnetem Perlin-Noise für die Staubfilamente effizienter, um GPU-Zyklen der `fbm`-Schleife zu sparen? (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer, leerer Bildschirm, der eine 3D-Szene für einen Himmelsdom simulieren soll. Es sind keine Sterne, Teilchen oder astronomische Obje). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Das Hauptproblem ist die völlige Abwesenheit des Inhalts (Sterne/Staub). Der gesamte Darstellungsbereich ist leer. Die Benutzeroberfläche links oben ist zwar funktional, wirkt aber verloren auf der riesigen schwarzen Fläche. Es ist kein astronomisches 3D-Modell ersichtlich, was die Kernfunktion der  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'erzeugeSternenfeld(szene, anzahl = 5000);'), app.js (ALT-Text nicht genau einmal gefunden: 'resetKameraAufStandard(); waehleSternbildGlobal(sb); App = {…}').)
+```
