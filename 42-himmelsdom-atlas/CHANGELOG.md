@@ -1068,3 +1068,7 @@
 ## Version 265 – 25.12.2026
 - Meilenstein: Politur: Entflechtung des unteren HUDs (Hinweisbox kollisionsfrei zentriert, Atlas-Container auf 155px entzerrt) und kosmische Tiefen-Vignette für mehr Raumtiefe.
 - Hinweisbox auf der unteren Achse zentriert und entkoppelt, Atlas-Container auf 155px erweitert um Kantenkollisionen zu lösen, und kosmische Hintergrund-Vignette für mehr Bildtiefe verfeinert. Den Fehler gleich repariert.
+
+## Version 266 – 25.12.2026
+- Meilenstein: M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
+- Shader-Patch via onBeforeCompile für das Sternenfeld implementiert, um zeitabhängige Helligkeitsschwankungen basierend auf der Spektralfarbe zu erzeugen. HUD-Status auf "Szintillation aktiv" gesetzt. Den Fehler gleich repariert.
