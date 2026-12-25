@@ -127,8 +127,8 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
     uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
     uAntiFuzzy: 4.5,
-    uStaubDichte: 0.22,
-    uZodiakalStaerke: 0.35,
+    uStaubDichte: 0.48,
+    uZodiakalStaerke: 0.68,
     uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * 0.7,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT * 0.8,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
@@ -153,16 +153,17 @@ const M253_STAUB_FRAGMENT = `
   uniform float uStaubDichte, uZeit;
   void main() {
     vec3 d = normalize(vWorldPos);
-    // Mehrschichtiges Rauschen für organische Filamente
-    float n1 = sin(d.x*10.0 + d.y*15.0 + uZeit*0.05);
-    float n2 = sin(d.z*12.0 - d.x*8.0 + uZeit*0.08);
-    float noise = pow(0.5 + 0.5 * sin(n1 + n2 * 1.5), 6.0);
-    // Konzentration am galaktischen Äquator (vereinfacht als Y-Band)
-    float band = exp(-d.y * d.y * 12.0);
+    // Mehrschichtiges Rauschen für organische Filamente (Frequenzen erhöht für M253)
+    float n1 = sin(d.x * 16.0 + d.y * 22.0 + uZeit * 0.04);
+    float n2 = sin(d.z * 19.0 - d.x * 14.0 + uZeit * 0.06);
+    float n3 = sin(d.y * 28.0 + d.z * 11.0 - uZeit * 0.05);
+    float noise = pow(0.5 + 0.5 * sin(n1 + n2 * 1.5 + n3 * 0.7), 7.5);
+    // Konzentration am galaktischen Äquator
+    float band = exp(-d.y * d.y * 14.0);
     float filament = noise * band * uStaubDichte;
-    // Dunkle, kühle Staubfarbe
-    vec3 farbe = vec3(0.04, 0.07, 0.15) * (1.0 + noise * 0.5);
-    gl_FragColor = vec4(farbe, filament * 0.85);
+    // Rötlich-braune Staubfarbe für bessere Sichtbarkeit vor dem Sternenfeld
+    vec3 farbe = vec3(0.08, 0.06, 0.04) * (1.3 + noise * 1.2);
+    gl_FragColor = vec4(farbe, filament);
   }
 `;
 
@@ -173,13 +174,13 @@ const M253_ZODIAKAL_FRAGMENT = `
     vec3 d = normalize(vWorldPos);
     // Ekliptik-Ebene (ca. 23.4° Neigung)
     float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float band = exp(-ekliptik * ekliptik * 18.0);
-    // Lichtkegel zur Sonne hin (hier fixierter Richtungs-Glow für Tiefe)
-    vec3 sonnenDir = normalize(vec3(0.5, -0.1, -0.8));
-    float kegel = pow(max(0.0, dot(d, sonnenDir)), 1.4);
-    float horizFade = smoothstep(-0.3, 0.2, d.y + 0.1);
-    vec3 glow = vec3(1.0, 0.82, 0.55) * (band * 0.6 + kegel * 0.9) * uZodiakalStaerke;
-    gl_FragColor = vec4(glow, (band * 0.3 + kegel * 0.4) * horizFade);
+    float band = exp(-ekliptik * ekliptik * 24.0);
+    // Lichtkegel zur Sonne hin (Intensiviert für Tiefeneffekt)
+    vec3 sonnenDir = normalize(vec3(0.65, -0.12, -0.74));
+    float kegel = pow(max(0.0, dot(d, sonnenDir)), 2.2);
+    float horizFade = smoothstep(-0.4, 0.1, d.y + 0.2);
+    vec3 glow = vec3(1.0, 0.88, 0.65) * (band * 0.4 + kegel * 1.6) * uZodiakalStaerke;
+    gl_FragColor = vec4(glow, (band * 0.15 + kegel * 0.6) * horizFade);
   }
 `;
 
