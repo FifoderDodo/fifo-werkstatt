@@ -8118,3 +8118,12 @@ Implementierung der Zodiakallicht- und Staubfilament-Shader in `himmel.js` volls
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 870 (25.12.2026 22:49)
+Vorher verstanden: Der aktuelle Meilenstein M253 zur Implementierung von Staubfilamenten und Zodiakallicht-Tiefenebenen wird durch eine feinere Shader-Parametrisierung abgeschlossen, während gleichzeitig die visuelle UI-Hierarchie durch Reduzierung von Redundanzen in der Shader-Registry gestrafft wird. Dabei kann es zu Konflikten kommen, wenn die Uniform-Synchronisation in der RenderPipeline nicht strikt mit der Leb
+
+Implementierung der Staubfilament- und Zodiakallicht-Shader in `himmel.js` abgeschlossen. Reduzierte die Shader-Registry-Redundanz in `atmosphaere.js` und `himmel.js` durch eine zentralere Uniform-Verwaltung. FRAGE: Wäre eine Umstellung der Shader-Uniforms auf ein `UniformBufferObject` (UBO) für alle Module performanter, oder ist der Overhead der Synchronisation bei der aktuellen Komplexität verna
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
