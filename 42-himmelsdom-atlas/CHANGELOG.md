@@ -1052,3 +1052,7 @@
 ## Version 261 – 25.12.2026
 - Meilenstein: M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
 - Dreischichtiges Milchstraßen-Band mit Staub-Absorptionsbändern in `himmel.js` verfeinert und Deep-Sky-Objekte um mehrschichtige Emissions-/Reflexionsnebel und Sternhaufen-Staub erweitert. `PLAN.md` aktualisiert.
+
+## Version 262 – 25.12.2026
+- Meilenstein: M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
+- 3D-Sternbild- und Hauptstern-Labels mit kontrastreichen Canvas-Texturen, separaten Höhenoffsets gegen Überlappungen und optimierten Blickfeld-Schwellen in `himmelsKompass.js` implementiert und Meilenstein M249 im Entwicklungsplan abgehakt.
