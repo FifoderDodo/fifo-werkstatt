@@ -8054,3 +8054,12 @@ Implementierung der Zodiakallicht-Tiefenebene in `himmel.js` durch einen fragmen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 863 (25.12.2026 20:16)
+Vorher verstanden: M253 implementiert physisch sichtbare interstellare Staubfilamente und verstärkt das Zodiakallicht, um dem Nachthimmel plastische Tiefe zu verleihen. Risiken sind Performance-Einbußen durch überladene Fragment-Shader, die durch vorsichtige Nutzung von `discard` und optimierte `fbm`-Durchläufe abgefedert werden.
+
+In `himmel.js` wurde die Shader-Logik für Staubfilamente (jetzt mit echtem Rauschen) und Zodiakallicht finalisiert; beide verwenden `discard` zur Performance-Schonung. Die `erzeugeDeepSpaceNebel` Funktion ruft nun diese Ebenen korrekt auf. FRAGE: Wäre eine `DataTexture` mit vorberechnetem Perlin-Noise für die Staubfilamente effizienter, um GPU-Zyklen der `fbm`-Schleife zu sparen?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
