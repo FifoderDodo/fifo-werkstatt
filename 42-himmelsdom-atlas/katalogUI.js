@@ -517,8 +517,9 @@ export function initialisiereAtlasExport(sternbilder) {
           onProgress: (nr, gesamt) => {
             const pct = Math.round((nr / gesamt) * 100);
             const b = document.getElementById("exportBalken");
+            const p = document.getElementById("exportProzent");
             document.getElementById("exportAktuell").textContent = `${nr} / ${gesamt}`;
-            document.getElementById("exportProzent").textContent = `${pct}%`;
+            if (p) p.textContent = `${pct}%`;
             if (b) b.style.width = `${pct}%`;
           }
         });
