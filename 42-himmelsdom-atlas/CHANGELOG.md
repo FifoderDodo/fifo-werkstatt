@@ -1056,3 +1056,7 @@
 ## Version 262 – 25.12.2026
 - Meilenstein: M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
 - 3D-Sternbild- und Hauptstern-Labels mit kontrastreichen Canvas-Texturen, separaten Höhenoffsets gegen Überlappungen und optimierten Blickfeld-Schwellen in `himmelsKompass.js` implementiert und Meilenstein M249 im Entwicklungsplan abgehakt.
+
+## Version 263 – 25.12.2026
+- Meilenstein: M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
+- Elegante Sternknoten-Verbindungen für fokussierte Sternbilder und ruhige 3D-Fokus-Rahmung in `himmelsKompass.js` integriert. HUD-Transparenz und Label-Größen für optimale Übersicht über den Nachthimmel verfeinert. Den Fehler gleich repariert.
