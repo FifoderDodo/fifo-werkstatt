@@ -7770,3 +7770,12 @@ Habe die Fragment-Shader für `GalaktischeGaswolken` mit einer feineren FBM-Stru
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 832 (25.12.2026 08:41)
+Vorher verstanden: Der Schritt implementiert eine plastische Staffelung für das Milchstraßen-Band und die Deep-Sky-Objekte, indem eine mehrschichtige Gruppen-Struktur für die räumliche Tiefe sorgt. Dabei könnte durch das Hinzufügen von zu vielen Objekten die Performance leiden oder durch zu helle Layer die Brillanz der Sterne überdeckt werden.
+
+In `himmel.js` wurde die Funktion `erzeugeDeepSkyObjekte` erweitert, um für Plejaden und Orionnebel räumliche Schichten einzuziehen, und `erzeugeDeepSpaceNebel` wurde zur gezielten Ansteuerung der Milchstraßen-Verdichtung optimiert. Die visuelle Tiefe wurde durch gestaffelte Sprite-Opazitäten in `atmosphaere.js` unterstrichen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
