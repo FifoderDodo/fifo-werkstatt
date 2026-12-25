@@ -7978,3 +7978,16 @@ Die Shader für Staubfilamente und Zodiakallicht wurden geschärft und die UI-Ty
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 855 (25.12.2026 17:13)
+Vorher verstanden: Ich implementiere feine Staubfilamente und das Zodiakallicht als mehrschichtige Shader-Ebenen im Himmelsdom, um die atmosphärische Tiefe und den interstellaren Raum greifbarer zu machen. Dabei achte ich auf eine organische Strukturierung durch Noise-Funktionen und eine korrekte Ausrichtung entlang der Ekliptik.
+
+Staubfilamente und Zodiakallicht-Shader implementiert und in die Himmels-Initialisierung integriert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'ZODIAKAL_FRAGMENT' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'const ZODIAKAL_FRAGMENT = `...`; // (Angenommener Inhalt)\nconst ZODIAKAL_FRAGMEN').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: Atmosphärische Extinktion & Rayleigh-Streuung\nconst ZODIAKAL_FRAGMENT =').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: Atmosphärische Extinktion & Rayleigh-Streuung\nconst ZODIAKAL_FRAGMENT =').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: Atmosphärische Extinktion & Rayleigh-Streuung\nconst ZODIAKAL_FRAGMENT =').)
+```
