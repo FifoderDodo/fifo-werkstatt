@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion schweigt](2026-12-25T21-49-11.mid) ([Noten](2026-12-25T21-49-11.json)) | 2026-12-25 | 4 s | 118 bpm | klavier, bass, cello, glocken |
 | [Orion schweigt](2026-12-25T21-43-44.mid) ([Noten](2026-12-25T21-43-44.json)) | 2026-12-25 | 9 s | 102 bpm | klavier, bass, marimba, glocken |
 | [Dodos Sternennacht](2026-12-25T20-43-12.mid) ([Noten](2026-12-25T20-43-12.json)) | 2026-12-25 | 11 s | 88 bpm | klavier, bass, glocken, cello |
 | [Dodos Sternennacht](2026-12-25T20-37-41.mid) ([Noten](2026-12-25T20-37-41.json)) | 2026-12-25 | 27 s | 72 bpm | klavier, bass, glocken, synth_flaeche, cello |
