@@ -5,8 +5,8 @@ import { Store, Events } from "./app.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 68.0, // Ausgewogener, strahlender Sternkern
-    BLOOM_SCHWELLE: 0.98,
+    KERN_EXPONENT: 85.0, // Höherer Kern-Kontrast für Schärfe
+    BLOOM_SCHWELLE: 0.99, // Weniger Überstrahlung
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.78,
@@ -16,8 +16,8 @@ export const SHADER_KONSTANTEN = {
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 24.0,
     MIN_PUNKTGROESSE: 0.6, // Feine Hintergrundsterne als zarte Lichtpunkte
-    MAX_PUNKTGROESSE: 3.8, // Strahlende Sterne mit harmonischem Kern-Halo-Verhältnis ohne grobe Klumpen
-    INTENSITAET_BASE: 0.75,
+    MAX_PUNKTGROESSE: 2.2, // Reduziert für schärfere, punktförmige Brillanz
+    INTENSITAET_BASE: 0.65,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
