@@ -7743,3 +7743,12 @@ In `himmel.js` wurde die Fragment-Shader-Logik für galaktische Gaswolken optimi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 829 (25.12.2026 08:11)
+Vorher verstanden: Dieser Schritt optimiert die visuelle Tiefe der Deep-Sky-Objekte (Orionnebel, Plejaden) durch eine gezielte Reduktion ihrer Halo-Ausdehnung und die Einführung einer differenzierten Opazitäts-Steuerung, um die "Klumpenbildung" zu beheben. Dabei besteht die Gefahr, dass die Objekte bei zu starker Reduktion ihre Präsenz verlieren oder die Beleuchtungs-Konsistenz mit dem Milchstraßen-Band gestört wird
+
+Die `erzeugeDeepSkyObjekte`-Logik in `himmel.js` wurde angepasst, um durch kleinere Sprite-Skalierungen und präzisere Halo-Gradienten die Brillanz der Sternhaufen zu erhöhen, ohne sie durch Überlagerung verwaschen wirken zu lassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
