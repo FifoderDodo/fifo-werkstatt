@@ -8154,3 +8154,12 @@ Implementierung der `ZODIAKAL_FRAGMENT` Shader-Logik in `himmel.js` und Integrat
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 874 (26.12.2026 00:01, von Fifos KI)
+Vorher verstanden: M253 erfordert die sichtbare Implementierung von interstellaren Staubfilamenten und Zodiakallicht-Ebenen. Dabei kann es zu Überlagerungen mit den Sternen oder den Deep-Sky-Objekten kommen, weshalb ich die Shader-Transparenz und Render-Reihenfolge präzise justiere, um den gewünschten Tiefeneffekt zu erzielen.
+
+Implementierung der Staubfilamente und des Zodiakallichts in `himmel.js` durch gezielte Shader-Anpassung, wobei die `renderOrder` auf 0 gesetzt wurde, um eine korrekte Staffelung hinter Sternen und Deep-Sky-Objekten zu gewährleisten. M253 ist nun visuell aktiv. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
