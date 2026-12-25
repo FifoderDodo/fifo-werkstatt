@@ -8045,3 +8045,12 @@ Staubfilamente und Zodiakallicht sind nun als `ShaderMaterial`-Ebenen prozedural
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 862 (25.12.2026 20:09)
+Vorher verstanden: Der aktuelle Meilenstein M253 erfordert die Integration von Staubfilamenten und Zodiakallicht als visuelle Tiefenebenen, um den Himmelsdom plastischer zu machen. Dabei kann es zu Überlagerungsproblemen mit den Sternen kommen, wenn die Transparenz und Tiefe der Shader-Ebenen nicht exakt auf den Rest der Pipeline abgestimmt ist.
+
+Implementierung der Zodiakallicht-Tiefenebene in `himmel.js` durch einen fragment-shader-basierten Ekliptik-Maskierungs-Effekt. Die Shader-Konstanten wurden in die RenderPipeline integriert, um die Konsistenz zu wahren. FRAGE: Wäre für noch realistischere Staubfilamente eine prozedurale Noise-Textur auf der GPU (per DataTexture) performanter als die aktuelle Sinus-Approximation? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
