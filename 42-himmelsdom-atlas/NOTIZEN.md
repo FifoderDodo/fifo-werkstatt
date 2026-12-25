@@ -7924,3 +7924,12 @@ Shader-Patch via onBeforeCompile für das Sternenfeld implementiert, um zeitabh�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 849 (25.12.2026 15:29)
+Vorher verstanden: M253 fügt dem Nachthimmel fein strukturierte, rauschbasierte Staubfilamente und das linsenförmige Zodiakallicht hinzu, um die plastische Tiefe und astronomische Realität zu steigern. Risiko ist eine visuelle Überladung oder Performance-Einbußen durch die hohe Partikelanzahl der Filamente.
+
+`himmel.js` um `erzeugeZodiakalLicht` (linsenförmiger Glow an der Ekliptik) und `erzeugeStaubFilamente` (dynamische, faserige Partikelstränge) erweitert; `atmosphaere.js` liefert die passenden Shader-Fragmente für die organische Strukturierung. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
