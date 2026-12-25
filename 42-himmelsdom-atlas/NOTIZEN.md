@@ -8018,3 +8018,12 @@ Shader für Staubfilamente und Zodiakallicht in `atmosphaere.js` durch höhere E
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 859 (25.12.2026 18:23)
+Vorher verstanden: Dieser Schritt implementiert feinstrukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen im Shader, um den Weltraum visuell plastischer zu gestalten. Es besteht das Risiko, dass die Shader-Berechnungen durch zu viele mathematische Operationen (Sinus/Exp) die Performance beeinträchtigen oder durch additive Überlagerung das Bild "milchig" trüben.
+
+Implementierung der M253-Shader-Fragmente in `atmosphaere.js` unter Nutzung der zentralen Shader-Registry; Anpassung der `erzeugeAtmosphaerenHorizont`-Funktion zur Einbindung der neuen `_zodiakalStaubGruppe`. FRAGE: Wie lässt sich die Performance des fragment-intensiven Staub-Rauschens in `atmosphaere.js` ohne Textur-Lookups weiter optimieren? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
