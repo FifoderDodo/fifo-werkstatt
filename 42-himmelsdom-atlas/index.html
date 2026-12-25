@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(10, 20, 42, 0.42); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.18); border-radius: 3px; cursor: pointer; padding: 2px 6px; font-size: 0.68rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.68); border-color: rgba(180, 230, 255, 0.45); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.58); border-color: rgba(180, 225, 255, 0.5); color: #ffffff; box-shadow: 0 0 8px rgba(90, 165, 255, 0.2); }
-    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 280px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.15) transparent; z-index: 900; padding: 6px; font-size: 0.6rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.85; transition: opacity 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.6); backdrop-filter: blur(8px); border-radius: 6px; border: 1px solid rgba(160, 215, 255, 0.2); }
-    #katalogContainer:hover { opacity: 0.98; }
+    #katalogContainer { position: absolute; top: 10px; left: 10px; width: 135px; max-height: 180px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.1) transparent; z-index: 900; padding: 4px; font-size: 0.56rem; display: flex; flex-direction: column; gap: 1px; opacity: 0.65; transition: all 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.35); backdrop-filter: blur(6px); border-radius: 5px; border: 1px solid rgba(160, 215, 255, 0.08); }
+    #katalogContainer:hover { opacity: 0.92; background: rgba(3, 9, 24, 0.6); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.36); border: 1px solid rgba(130, 185, 255, 0.18); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -23,7 +23,7 @@
     .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
     .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
     .katalog-liste { flex: 1 1 auto; min-height: 60px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.14); padding-top: 3px; }
-    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px; border: none; border-radius: 3px; background: transparent; font-size: 0.74rem; color: #f2f8ff; cursor: pointer; transition: all 0.2s ease-out; border-left: 2px solid rgba(100, 160, 255, 0.22); text-shadow: 0 1px 3px rgba(0,0,0,0.65); position: relative; overflow: hidden; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; border: none; border-radius: 2px; background: transparent; font-size: 0.70rem; color: #e8f0ff; cursor: pointer; transition: all 0.2s ease-out; border-left: 2px solid rgba(100, 160, 255, 0.15); text-shadow: 0 1px 2px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
     .katalog-eintrag:hover { background: linear-gradient(90deg, rgba(60, 110, 200, 0.45), transparent); color: #ffffff; border-left-color: #90d0ff; padding-left: 10px; }
     .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
     .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
@@ -102,13 +102,13 @@
               `#include <begin_vertex>\n
                float f = color.b > color.r ? 1.6 : 0.8;
                float p = dot(position.xyz, vec3(12.98, 78.23, 37.71));
-               vSzin = 0.9 + 0.1 * sin(uZeit * 3.5 * f + p);
-               gl_PointSize *= (0.8 + 0.2 * vSzin);`
+               vSzin = 0.95 + 0.05 * sin(uZeit * 2.5 * f + p);
+               gl_PointSize *= (0.9 + 0.1 * vSzin);`
             );
             shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
             shader.fragmentShader = shader.fragmentShader.replace(
               `gl_FragColor =`,
-              `gl_FragColor.rgb *= vSzin; gl_FragColor =`
+              `gl_FragColor.rgb *= (0.7 + 0.3 * vSzin); gl_FragColor.a *= 0.8; gl_FragColor =`
             );
             o.userData.shaderRef = shader;
           };
