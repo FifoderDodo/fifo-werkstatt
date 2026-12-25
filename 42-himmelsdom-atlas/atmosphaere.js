@@ -15,8 +15,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 24.0,
-    MIN_PUNKTGROESSE: 0.5, // Feine Hintergrundsterne als zarte Lichtpunkte
-    MAX_PUNKTGROESSE: 5.5, // Helle Hauptsterne mit sichtbarer Airy-Disk und Beugungsspitzen
+    MIN_PUNKTGROESSE: 0.6, // Feine Hintergrundsterne als zarte Lichtpunkte
+    MAX_PUNKTGROESSE: 3.8, // Strahlende Sterne mit harmonischem Kern-Halo-Verhältnis ohne grobe Klumpen
     INTENSITAET_BASE: 0.75,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -307,10 +307,10 @@ const FUNKEL_FRAGMENT_SHADER = `
     float randWeich = 1.0 - smoothstep(0.78, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 20.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 5.2) * 0.28 * (1.0 - d * d);
-    float spike = (exp(-abs(uv.x) * 26.0) * exp(-abs(uv.y) * 5.5) + exp(-abs(uv.y) * 26.0) * exp(-abs(uv.x) * 5.5))
-      * smoothstep(4.0, 10.5, vPointSize) * 0.72;
+    float kern = exp(-d * d * 32.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 14.0) * 0.12 * (1.0 - d * d);
+    float spike = (exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 6.0) + exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 6.0))
+      * smoothstep(3.0, 4.0, vPointSize) * 0.40;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
     vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.85 + spike * 0.45, 0.0, 0.96));
