@@ -7852,3 +7852,12 @@ Vorher verstanden: In diesem Schritt werden 3D-Beschriftungen für Sternbilder u
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 841 (25.12.2026 12:10)
+Vorher verstanden: M250 erzeugt leuchtende Sternknoten an allen Sternpunkten des aktiven Sternbildes, stärkt dessen Verbindungslinien mit zweischichtigen additiven Glanzpfaden und rahmt es mit einer ruhigen Astrolabium-Fokusring-Komposition. Schiefgehen könnte, dass ohne gesetzten Anfangsfokus kein Sternknoten erscheint oder Geometrien bei Sternbildwechseln nicht sauber aus der Szene aufgeräumt werden.
+
+M250 umgesetzt: Dynamische Sternknoten mit pulsierenden Leuchtkränzen, kräftige zweischichtige Verbindungs-Auralinien und harmonische Fokus-Rahmung in `himmelsKompass.js` integriert; Orion als Initialfokus gebunden und im Entwicklungsplan abgehakt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als flache, teilweise etwas grobe geometrische Lichtpunkte dargestellt. Das Interface überlagert signifikante Bereiche des Bildschirms, insbesondere die Sektor-Radar-Karte und die Infobox oben rechts. Es gibt eine leichte visuelle Unruhe durch die Vielzahl an schwebenden Textboxen, Behebe genau das.
+```
