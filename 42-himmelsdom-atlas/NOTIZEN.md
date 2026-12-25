@@ -7843,3 +7843,12 @@ Vorher verstanden: In diesem Schritt werden die 3D-Beschriftungen von Hauptstern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 840 (25.12.2026 11:33)
+Vorher verstanden: In diesem Schritt werden 3D-Beschriftungen für Sternbilder und Hauptsterne am Nachthimmel mit hochauflösenden, kontrastreichen Badges (dunkles Glas, leuchtende Ränder, deutliche Typografie) sowie sanfter Entzerrung ohne Überlappung implementiert und ab Start gut sichtbar geschaltet. Dabei könnte schiefgehen, dass zu strenge Blickfeld-Filter die Labels bei Standard-Kamerawinkeln ausblenden oder Nac
+
+3D-Sternbild- und Hauptstern-Labels mit kontrastreichen Canvas-Texturen, separaten Höhenoffsets gegen Überlappungen und optimierten Blickfeld-Schwellen in `himmelsKompass.js` implementiert und Meilenstein M249 im Entwicklungsplan abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
