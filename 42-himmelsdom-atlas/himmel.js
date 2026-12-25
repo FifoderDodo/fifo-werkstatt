@@ -512,6 +512,7 @@ export function erzeugeZodiakalLicht(zielGruppe) {
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "Zodiakallicht";
+  mesh.renderOrder = 1;
   zielGruppe.add(mesh);
   if (getPipe()) getPipe().registriereShader("Zodiakallicht", mat, { modul: "himmel" });
   return mesh;
@@ -529,6 +530,7 @@ export function erzeugeStaubFilamente(zielGruppe) {
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "Staubfilamente";
+  mesh.renderOrder = 0;
   zielGruppe.add(mesh);
   if (getPipe()) getPipe().registriereShader("Staubfilamente", mat, { modul: "himmel" });
   return mesh;
