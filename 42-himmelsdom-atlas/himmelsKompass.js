@@ -354,9 +354,9 @@ function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
   const ctx = c.getContext("2d");
   
   // Kontrastreicher, gläserner 3D-Hintergrund-Badge mit scharfem Glow-Rand
-  ctx.fillStyle = "rgba(3, 8, 24, 0.88)";
+  ctx.fillStyle = "rgba(4, 12, 32, 0.92)";
   ctx.strokeStyle = farbe;
-  ctx.lineWidth = 3.5;
+  ctx.lineWidth = 3.8;
   ctx.beginPath();
   if (ctx.roundRect) {
     ctx.roundRect(8, 8, 496, 112, 24);
@@ -365,7 +365,7 @@ function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
   }
   ctx.fill();
   ctx.shadowColor = farbe;
-  ctx.shadowBlur = 12;
+  ctx.shadowBlur = 14;
   ctx.stroke();
   ctx.shadowBlur = 0;
 
@@ -381,15 +381,60 @@ function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
 
   // Hauptstern Name & Sternbild-Herkunft (groß, kontrastreich & perfekt lesbar)
   ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 32px 'Inter', system-ui, sans-serif";
-  ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
-  ctx.shadowBlur = 6;
+  ctx.font = "bold 34px 'Inter', system-ui, sans-serif";
+  ctx.shadowColor = "rgba(0, 0, 0, 0.95)";
+  ctx.shadowBlur = 8;
   ctx.fillText(name, 96, 56);
 
-  ctx.fillStyle = "#a8d4ff";
-  ctx.font = "500 20px 'Inter', system-ui, sans-serif";
+  ctx.fillStyle = "#b0dcff";
+  ctx.font = "600 21px 'Inter', system-ui, sans-serif";
   ctx.shadowBlur = 0;
   ctx.fillText((kuerzel ? kuerzel + " • " : "") + sternbild, 98, 90);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function erzeugeSternbildBadgeTextur(name, kuerzel, farbeHex) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 128;
+  const ctx = c.getContext("2d");
+
+  // Edle Sternbild-Badge (Gold/Smaragd Glow mit dunklem Glas)
+  ctx.fillStyle = "rgba(6, 16, 42, 0.95)";
+  ctx.strokeStyle = farbeHex;
+  ctx.lineWidth = 4.2;
+  ctx.beginPath();
+  if (ctx.roundRect) {
+    ctx.roundRect(10, 10, 492, 108, 28);
+  } else {
+    ctx.rect(10, 10, 492, 108);
+  }
+  ctx.fill();
+  ctx.shadowColor = farbeHex;
+  ctx.shadowBlur = 16;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Sternbild-Raute / Symbol
+  ctx.fillStyle = farbeHex;
+  ctx.beginPath();
+  ctx.moveTo(54, 38); ctx.lineTo(72, 64); ctx.lineTo(54, 90); ctx.lineTo(36, 64);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 36px 'Inter', system-ui, sans-serif";
+  ctx.shadowColor = "rgba(0, 0, 0, 0.98)";
+  ctx.shadowBlur = 8;
+  ctx.fillText(name.toUpperCase(), 92, 58);
+
+  ctx.fillStyle = "#ffd885";
+  ctx.font = "700 20px 'Inter', system-ui, sans-serif";
+  ctx.shadowBlur = 0;
+  ctx.fillText(kuerzel ? `STERNBILD • ${kuerzel}` : "STERNBILD", 94, 92);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -400,22 +445,45 @@ function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
 export function initialisiereSternenLabels(szene) {
   _labelGruppe.clear(); _labelGruppe.name = "HauptsternLabels"; _sternLabels = [];
   const sternPos = gibSternPositionen();
+  
+  // 1. 3D Hauptstern-Labels
   HAUPTSTERNE.forEach(([name, kuerzel, sternbild, idxPos, farbe], i) => {
     const sb = STERNBILDER.find(s => s.name === sternbild);
     const paar = sb?.indices?.[Math.min(idxPos, (sb?.indices?.length || 1) - 1)];
     const basisPos = sternPos?.[paar?.[0]];
     if (!basisPos) return;
-    const mat = new THREE.SpriteMaterial({ map: erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe), transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    const mat = new THREE.SpriteMaterial({ map: erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe), transparent: true, opacity: 0.85, depthWrite: false, depthTest: false });
     const sprite = new THREE.Sprite(mat);
-    // Höhenversatz zur Entzerrung benachbarter Labels (z.B. Beteigeuze / Rigel)
-    const yOffset = 3.2 + (i % 2 === 0 ? 0.8 : -0.8);
+    const yOffset = 3.2 + (i % 2 === 0 ? 1.0 : -1.0);
     const labelPos = basisPos.clone().add(new THREE.Vector3(0, yOffset, 0));
     sprite.position.copy(labelPos); sprite.renderOrder = 999;
     _labelGruppe.add(sprite);
-    _sternLabels.push({ sprite, pos: labelPos, sternbild });
+    _sternLabels.push({ sprite, pos: labelPos, sternbild, typ: "stern" });
   });
+
+  // 2. 3D Sternbild-Labels (über dem Zentrum jedes Sternbildes platziert)
+  STERNBILDER.forEach((sb, idx) => {
+    if (!sb.indices || sb.indices.length === 0) return;
+    const zentrum = new THREE.Vector3();
+    let anzahl = 0;
+    sb.indices.forEach(([a, b]) => {
+      if (sternPos[a]) { zentrum.add(sternPos[a]); anzahl++; }
+      if (sternPos[b]) { zentrum.add(sternPos[b]); anzahl++; }
+    });
+    if (!anzahl) return;
+    zentrum.divideScalar(anzahl);
+    const farbeHex = "#" + new THREE.Color(sb.farbe || 0xffd875).getHexString();
+    const mat = new THREE.SpriteMaterial({ map: erzeugeSternbildBadgeTextur(sb.name, sb.sektorName, farbeHex), transparent: true, opacity: 0.9, depthWrite: false, depthTest: false });
+    const sprite = new THREE.Sprite(mat);
+    const labelPos = zentrum.clone().add(new THREE.Vector3(0, 5.2 + (idx % 2 === 0 ? 0.8 : -0.8), 0));
+    sprite.position.copy(labelPos); sprite.renderOrder = 998;
+    _labelGruppe.add(sprite);
+    _sternLabels.push({ sprite, pos: labelPos, sternbild: sb.name, typ: "sternbild" });
+  });
+
   szene.add(_labelGruppe);
 }
+
 export function aktualisiereSternenLabels(kamera) {
   _labelGruppe.visible = true;
   if (!kamera || _sternLabels.length === 0) return;
@@ -427,14 +495,18 @@ export function aktualisiereSternenLabels(kamera) {
     _tmpLabelDir.copy(_tmpLabelPos).sub(kamera.position);
     const dist = _tmpLabelDir.length();
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
-    // Blickfeld-Kegel für angenehme Lesbarkeit
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.62, 0.92);
-    const distFaktor = THREE.MathUtils.smoothstep(dist, 10.0, 30.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 180.0, 240.0));
+    
+    // Weichere Blickfeld-Kegel-Schwelle für direkte 3D-Lesbarkeit beim Umschauen
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.15, 0.82);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 5.0, 30.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 210.0, 280.0));
     const istFokus = _radarAktivesSb?.name === item.sternbild;
-    const op = Math.min(0.92, (blickFaktor * distFaktor * 0.95) + (istFokus ? 0.35 : 0));
-    item.sprite.visible = op > 0.1;
+    
+    const basisOp = item.typ === "sternbild" ? 0.88 : 0.82;
+    const op = Math.min(0.96, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.35 : 0.15));
+    item.sprite.visible = op > 0.08;
     item.sprite.material.opacity = op;
-    const s = THREE.MathUtils.clamp(dist * 0.045, 2.5, 6.0);
-    item.sprite.scale.set(s, s * 0.266, 1);
+    const skaBase = item.typ === "sternbild" ? 0.055 : 0.044;
+    const s = THREE.MathUtils.clamp(dist * skaBase, 2.8, 7.5);
+    item.sprite.scale.set(s, s * 0.25, 1);
   }
 }
