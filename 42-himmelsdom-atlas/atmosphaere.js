@@ -146,6 +146,32 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
 
 let _clusterLeuchten = null;
 let _horizontMesh = null;
+let _zodiakalStaubGruppe = null;
+
+const M253_STAUB_FRAGMENT = `
+  varying vec3 vWorldPos;
+  uniform float uStaubDichte, uZeit;
+  void main() {
+    vec3 dir = normalize(vWorldPos);
+    float noise = sin(dir.x * 8.0 + sin(dir.y * 12.0 + uZeit * 0.1)) * 0.5 + 0.5;
+    float filament = pow(noise, 4.0) * smoothstep(0.0, 0.2, abs(dir.y));
+    gl_FragColor = vec4(vec3(0.02, 0.04, 0.08), filament * uStaubDichte * 0.4);
+  }
+`;
+
+const M253_ZODIAKAL_FRAGMENT = `
+  varying vec3 vWorldPos;
+  uniform float uZodiakalStaerke, uZeit;
+  void main() {
+    vec3 dir = normalize(vWorldPos);
+    // Ekliptik-Ebene Maske (ca. 23.4 Grad Neigung)
+    float ekliptik = dot(dir, vec3(0.0, 0.917, -0.398));
+    float maske = exp(-ekliptik * ekliptik * 22.0);
+    float fade = smoothstep(-0.2, 0.3, dir.y + 0.1);
+    vec3 glow = vec3(1.0, 0.85, 0.6) * maske * fade * uZodiakalStaerke;
+    gl_FragColor = vec4(glow, maske * fade * 0.25);
+  }
+`;
 
 export function erzeugeAtmosphaerenHorizont(szene) {
   if (!szene || _horizontMesh) return _horizontMesh;
@@ -157,13 +183,7 @@ export function erzeugeAtmosphaerenHorizont(szene) {
       uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
       uRayleighBlauVerlust: getPipe()?.holeUniform("uRayleighBlauVerlust", 0.65)
     },
-    vertexShader: `
-      varying vec3 vWorldPos;
-      void main() {
-        vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
+    vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `
       uniform float uZeit, uAtmosphaereAktiv, uRayleighBlauVerlust;
       varying vec3 vWorldPos;
@@ -176,16 +196,32 @@ export function erzeugeAtmosphaerenHorizont(szene) {
         gl_FragColor = vec4(farbe, rand * 0.15 * puls);
       }
     `,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
   });
   _horizontMesh = new THREE.Mesh(geo, mat);
-  _horizontMesh.position.y = 0;
   szene.add(_horizontMesh);
+
+  // M253: Zodiakallicht und Staubfilamente hinzufügen
+  _zodiakalStaubGruppe = new THREE.Group();
+  const kuppelGeo = new THREE.SphereGeometry(105, 32, 24);
+  const staubMat = new THREE.ShaderMaterial({
+    uniforms: { uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.22), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: M253_STAUB_FRAGMENT,
+    transparent: true, depthWrite: false, side: THREE.BackSide
+  });
+  const zodMat = new THREE.ShaderMaterial({
+    uniforms: { uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.35), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: M253_ZODIAKAL_FRAGMENT,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide
+  });
+  _zodiakalStaubGruppe.add(new THREE.Mesh(kuppelGeo, staubMat), new THREE.Mesh(kuppelGeo, zodMat));
+  szene.add(_zodiakalStaubGruppe);
+
   if (typeof getPipe()?.registriereShader === "function") {
     getPipe().registriereShader("AtmosphaerenHorizont", mat, { typ: "Mesh", modul: "atmosphaere" });
+    getPipe().registriereShader("StaubFilamente", staubMat, { typ: "Mesh", modul: "atmosphaere" });
   }
   return _horizontMesh;
 }
