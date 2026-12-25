@@ -221,7 +221,7 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
   
-  // M253: Ergänzung der Staubfilamente und des Zodiakallichts
+  // M253: Finale Integration der Staubfilamente und Zodiakallicht-Ebenen
   erzeugeZodiakalLicht(zielGruppe);
   erzeugeStaubFilamente(zielGruppe);
 
@@ -523,8 +523,8 @@ export function erzeugeStaubFilamente(zielGruppe) {
   const mat = new THREE.ShaderMaterial({
     uniformsGroups: [group],
     glslVersion: THREE.GLSL3,
-    vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `varying vec3 vDir; uniform float uZeit; void main() { vec3 d = normalize(vDir); float n = sin(d.x*10.0 + uZeit*0.1) * cos(d.z*10.0); gl_FragColor = vec4(0.1, 0.12, 0.15, 0.05 + 0.03 * n); }`,
+    vertexShader: GASWOLKEN_VERTEX,
+    fragmentShader: STAUB_FILAMENT_FRAGMENT,
     side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
   const mesh = new THREE.Mesh(geo, mat);
