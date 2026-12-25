@@ -1,8 +1,10 @@
-<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#040614}canvas{display:block;width:100%;height:100%}</style><body><script type="module">
+<!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#040614}canvas{position:fixed;top:0;left:0;width:100%;height:100%;display:block}</style><body><script type="module">
 import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
+renderer.setClearColor(0x040614, 1);
+renderer.setSize(window.innerWidth, window.innerHeight);
 kamera.position.set(0.3, 1.6, 15.8);
 steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0));
 
