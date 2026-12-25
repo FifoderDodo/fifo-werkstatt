@@ -54,6 +54,7 @@ export const App = {
     this.himmelRotation = new THREE.Group();
     this.himmelRotation.name = "HimmelRotation";
     Renderer.szene.add(this.himmelRotation);
+    Renderer.kamera.position.set(0, 0, 150);
 
     this.simulation = new SimulationController();
     this.sceneCtrl = new SceneController(this.szene, this.himmelRotation);
