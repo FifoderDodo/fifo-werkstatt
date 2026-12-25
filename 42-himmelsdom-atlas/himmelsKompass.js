@@ -300,8 +300,9 @@ export function aktualisiereHimmelsKompass(kamera) {
   for (let i = 0; i < _tierkreisKnoten.length; i++) {
     const k = _tierkreisKnoten[i];
     const puls = 0.5 + 0.5 * Math.sin(jetzt * 2.1 + k.userData.phase);
-    k.scale.setScalar(0.92 + puls * 0.24);
-    k.userData.mat.opacity = 0.45 + puls * 0.4;
+    const distFading = kamera ? THREE.MathUtils.smoothstep(k.position.distanceTo(kamera.position), 15.0, 220.0) : 1.0;
+    k.scale.setScalar((0.92 + puls * 0.24) * (0.75 + distFading * 0.25));
+    k.userData.mat.opacity = (0.45 + puls * 0.4) * distFading;
   }
 
   for (let i = 0; i < _aequinoktialKnoten.length; i++) {
@@ -593,17 +594,17 @@ export function aktualisiereSternenLabels(kamera) {
     const dist = _tmpLabelDir.length();
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
     
-    // Weichere Blickfeld-Kegel-Schwelle für direkte 3D-Lesbarkeit beim Umschauen
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.15, 0.82);
-    const distFaktor = THREE.MathUtils.smoothstep(dist, 5.0, 30.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 210.0, 280.0));
+    // Weichere Blickfeld-Kegel-Schwelle und stufenloses Tiefen-Fading für verstärkte Räumlichkeit
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.10, 0.85);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 4.0, 35.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 190.0, 290.0));
     const istFokus = _radarAktivesSb?.name === item.sternbild;
     
-    const basisOp = item.typ === "sternbild" ? 0.88 : 0.82;
-    const op = Math.min(0.96, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.35 : 0.15));
-    item.sprite.visible = op > 0.08;
+    const basisOp = item.typ === "sternbild" ? 0.90 : 0.84;
+    const op = Math.min(0.98, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.38 : 0.12));
+    item.sprite.visible = op > 0.06;
     item.sprite.material.opacity = op;
-    const skaBase = item.typ === "sternbild" ? 0.055 : 0.044;
-    const s = THREE.MathUtils.clamp(dist * skaBase, 2.8, 7.5);
+    const skaBase = item.typ === "sternbild" ? 0.052 : 0.042;
+    const s = THREE.MathUtils.clamp(dist * skaBase, 2.6, 7.2);
     item.sprite.scale.set(s, s * 0.25, 1);
   }
 }
