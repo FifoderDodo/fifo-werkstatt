@@ -74,7 +74,7 @@ export const App = {
     erzeugeDoppelsternsysteme(this.himmelRotation);
     erzeugeAtmosphaerenHorizont(this.himmelRotation);
     // Gaswolken-Shader verfeinert: organischere Schichtung, feinere Rayleigh-Streuung, lebendigere Animation
-    konfiguriereGaswolkenUniforms({ dichte: 0.42, streuung: 0.68, tiefe: 1.8, rayleigh: 0.88, mie: 0.12, absorption: 0.03, animSpeed: 0.085, schichtungen: 6.0, weichheit: 0.25 });
+    konfiguriereGaswolkenUniforms({ dichte: 0.42, streuung: 0.68, tiefe: 1.8, rayleigh: 0.88, mie: 0.12, absorption: 0.03, animSpeed: 0.085 });
 
     aktiviereSternFunkeln(sternMesh);
     konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
