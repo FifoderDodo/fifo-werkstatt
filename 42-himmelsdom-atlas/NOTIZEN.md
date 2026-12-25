@@ -7879,3 +7879,12 @@ Neues Meilenstein-Set für Version 270 in PLAN.md eingetragen und M251 (Visuelle
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 844 (25.12.2026 12:57)
+Vorher verstanden: In diesem Schritt integrieren wir mehrschichtige 3D-Partikel-Ebenen für plastischen Sternenstaub und tragen vier neue Meilensteine für Version 275 in PLAN.md ein. Schiefgehen kann dabei eine Leistungsminderung durch zu viele Partikel oder eine verwaschene Optik bei zu hoher Opazität.
+
+Feinere Partikel-Ebenen für visuelle Tiefe im Atlas hinzugefügt und Animationen in himmelsKompass.js optimiert. Neue Meilensteine für Version 275 in PLAN.md eingetragen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die grafische Darstellung der Sterne als simple, unnatürliche Quadrate statt Punkten wirkt technisch und klobig. Die UI-Elemente wie das Radar und das Infofenster nehmen einen signifikanten Teil des Sichtfeldes ein, was die Immersion stört. Die Linienverbindungen der Sternbilder wirken sehr grob. De Behebe genau das.
+```
