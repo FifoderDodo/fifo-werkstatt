@@ -450,17 +450,19 @@ const ZODIAKAL_FRAGMENT = `
     vec3 d = normalize(vDir);
     // Ekliptik-Ebene (leicht geneigt gegen Äquator)
     float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float maske = exp(-ekliptik * ekliptik * 75.0);
+    float maske = exp(-ekliptik * ekliptik * 45.0);
     // Horizont-Dämpfung
-    float horiz = smoothstep(-0.1, 0.4, d.y + 0.15);
-    // Zentrum-Glow (Sonnen-Nähe simuliert)
-    float zentrum = exp(-length(d - vec3(0.0, 0.0, -1.0)) * 1.8);
-    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.35 + zentrum * 0.4) * horiz;
-    gl_FragColor = vec4(farbe, maske * 0.18 * horiz);
+    float horiz = smoothstep(-0.15, 0.35, d.y + 0.12);
+    // Zentrum-Glow (Sonnen-Nähe simuliert, im Westen/Osten konzentriert)
+    float zentrum = exp(-length(d - normalize(vec3(0.0, -0.1, -1.0))) * 1.5);
+    vec3 farbe = vec3(1.0, 0.92, 0.75) * (maske * 0.45 + zentrum * 0.6) * horiz;
+    float alpha = (maske * 0.22 + zentrum * 0.12) * horiz;
+    if (alpha < 0.01) discard;
+    gl_FragColor = vec4(farbe, alpha);
   }
 `;
 
-// M253: Shader-Logik für interstellare Staubfilamente (faserig, Perlin-basiert)
+// M253: Shader-Logik für interstellare Staubfilamente (faserig, Ridge-Noise)
 const STAUB_FILAMENT_FRAGMENT = `
   uniform float uZeit;
   varying vec3 vDir;
@@ -472,12 +474,17 @@ const STAUB_FILAMENT_FRAGMENT = `
   }
   void main() {
     vec3 d = normalize(vDir);
-    float t = uZeit * 0.04;
-    // Faserige Strukturen durch Ridge-Noise
-    float f = 1.0 - abs(noise(d * 18.0 + t) - 0.5) * 2.0;
-    f *= 1.0 - abs(noise(d * 32.0 - t) - 0.5) * 2.0;
-    float alpha = smoothstep(0.45, 0.85, f) * 0.12;
-    vec3 col = mix(vec3(0.1, 0.08, 0.05), vec3(0.4, 0.5, 0.7), noise(d * 10.0) * 0.5);
+    float t = uZeit * 0.03;
+    // Mehrschichtige faserige Strukturen
+    float f1 = 1.0 - abs(noise(d * 24.0 + t) - 0.5) * 2.0;
+    float f2 = 1.0 - abs(noise(d * 48.0 - t * 0.6) - 0.5) * 2.0;
+    float filament = smoothstep(0.38, 0.94, f1 * 0.6 + f2 * 0.4);
+    
+    // Räumliche Eingrenzung auf galaktische Regionen für mehr Realismus
+    float galRegion = exp(-d.y * d.y * 4.0);
+    float alpha = filament * 0.22 * galRegion;
+    
+    vec3 col = mix(vec3(0.08, 0.05, 0.03), vec3(0.45, 0.55, 0.75), noise(d * 12.0) * 0.5);
     if (alpha < 0.01) discard;
     gl_FragColor = vec4(col, alpha);
   }
