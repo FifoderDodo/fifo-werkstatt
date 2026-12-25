@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Wespe am kahlen Ast
 2026-12-25
 
-![Wespe am kahlen Ast](20261225-102811.svg)
+![Wespe am kahlen Ast](20261225-103450.svg)
 
 ### Dodo-Studie
 2026-12-25
