@@ -151,30 +151,31 @@ const GASWOLKEN_FRAGMENT = `
     float t = uZeit * uGasAnimSpeed;
 
     // Dreischichtige Parallaxe für plastische Tiefenstaffelung
-    float schichtNah = fbm(d * 7.5 + vec3(t * 0.14, 0.0, -t * 0.08));
-    float schichtMittel = fbm(d * 14.0 * uGasTiefe + vec3(-t * 0.07, t * 0.10, t * 0.05));
-    float schichtFern = fbm(d * 26.0 * uGasTiefe + vec3(t * 0.03, -t * 0.05, 1.4));
-    float filament = smoothstep(0.15, 0.92, schichtNah * 0.45 + schichtMittel * 0.38 + schichtFern * 0.17);
+    float schichtNah = fbm(d * 8.2 + vec3(t * 0.12, 0.0, -t * 0.07));
+    float schichtMittel = fbm(d * 16.0 * uGasTiefe + vec3(-t * 0.06, t * 0.09, t * 0.04));
+    float schichtFern = fbm(d * 30.0 * uGasTiefe + vec3(t * 0.03, -t * 0.04, 1.8));
+    float filament = smoothstep(0.12, 0.88, schichtNah * 0.48 + schichtMittel * 0.36 + schichtFern * 0.16);
 
     // Galaktische Sternhaufen-Verdichtungen (Sagittarius, Schwan, Cassiopeia, Orion-Arm)
-    float knotenSagittarius = exp(-length(d - normalize(vec3(0.22, 0.12, -0.96))) * 5.2);
-    float knotenSchwan = exp(-length(d - normalize(vec3(-0.55, 0.45, -0.68))) * 6.5);
-    float knotenOrion = exp(-length(d - normalize(vec3(0.10, -0.25, -0.95))) * 7.0);
-    float clusterVerdichtung = (knotenSagittarius * 1.4 + knotenSchwan * 0.9 + knotenOrion * 0.7) * bandMaske;
+    float knotenSagittarius = exp(-length(d - normalize(vec3(0.22, 0.12, -0.96))) * 4.8);
+    float knotenSchwan = exp(-length(d - normalize(vec3(-0.55, 0.45, -0.68))) * 5.8);
+    float knotenOrion = exp(-length(d - normalize(vec3(0.10, -0.25, -0.95))) * 6.2);
+    float knotenCassiopeia = exp(-length(d - normalize(vec3(0.68, 0.52, 0.48))) * 5.5);
+    float clusterVerdichtung = (knotenSagittarius * 1.5 + knotenSchwan * 1.0 + knotenOrion * 0.85 + knotenCassiopeia * 0.75) * bandMaske;
 
-    // Staub-Absorptionsbänder in der galaktischen Ebene
-    float staub = smoothstep(0.32, 0.90, fbm(d * 11.5 + vec3(3.2))) * exp(-bandKoord * bandKoord * 32.0);
-    float dichte = max(0.0, (filament * bandMaske + clusterVerdichtung * 0.85) * uGasDichte * 2.3 - staub * uGasAbsorption * 1.35);
+    // Staub-Absorptionsbänder in der galaktischen Ebene (Dunkelnebel-Silhouetten)
+    float staubAder = smoothstep(0.26, 0.84, fbm(d * 13.5 + vec3(4.1, 1.2, -2.4))) * exp(-bandKoord * bandKoord * 36.0);
+    float dichte = max(0.0, (filament * bandMaske * 1.4 + clusterVerdichtung * 0.95) * uGasDichte * 2.8 - staubAder * uGasAbsorption * 1.8);
 
     // Farbdifferenzierung: Warmes galaktisches Zentrum, H-II Emissions-Magenta & Saphirblau-Streuung
-    vec3 kerngold = vec3(1.0, 0.78, 0.52) * (kernGlow * 0.65 + knotenSagittarius * 0.9);
-    vec3 emissionPink = vec3(0.92, 0.35, 0.68) * (knotenOrion * 0.8 + schichtNah * 0.35);
-    vec3 rayleighFarbe = vec3(0.16, 0.42, 0.92) * uGasRayleigh;
-    vec3 mieFarbe = vec3(0.78, 0.60, 0.95) * (uGasMie * 1.2 + filament * uGasStreuung * 0.65);
+    vec3 kerngold = vec3(1.0, 0.76, 0.48) * (kernGlow * 0.75 + knotenSagittarius * 1.1);
+    vec3 emissionPink = vec3(0.95, 0.30, 0.65) * (knotenOrion * 1.1 + knotenSchwan * 0.6 + schichtNah * 0.4);
+    vec3 rayleighFarbe = vec3(0.18, 0.45, 0.98) * uGasRayleigh;
+    vec3 mieFarbe = vec3(0.72, 0.55, 0.98) * (uGasMie * 1.3 + filament * uGasStreuung * 0.7);
 
-    vec3 nebelFarbe = mix(rayleighFarbe * schichtNah + mieFarbe * schichtMittel, kerngold + emissionPink, clamp(bandMaske * 0.65 + clusterVerdichtung * 0.8, 0.0, 1.0)) * (0.80 + 0.60 * uGasStreuung);
+    vec3 nebelFarbe = mix(rayleighFarbe * schichtNah + mieFarbe * schichtMittel, kerngold + emissionPink, clamp(bandMaske * 0.70 + clusterVerdichtung * 0.85, 0.0, 1.0)) * (0.85 + 0.65 * uGasStreuung);
 
-    float alpha = clamp(dichte * 0.88, 0.0, 0.52);
+    float alpha = clamp(dichte * 0.92, 0.0, 0.64);
     if (alpha < 0.005) discard;
     gl_FragColor = vec4(nebelFarbe, alpha);
   }
