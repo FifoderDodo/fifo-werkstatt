@@ -73,7 +73,7 @@
 - [x] Politur: Tote Shader-Konstanten & ungenutzte Uniforms (`uScharfstellung`, `uGasSchichtungen`, `uGasWeichheit`) entfernen, Katalog-HUD-Höhe & Listen-Kontrast verbessern sowie Batch-Export-Guard ergänzen.
 - [x] M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
 - [x] M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
-- [ ] M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
+- [x] M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
 
 ## Nächstes Mal
-M250 umsetzen: Elegante Sternbild-Verbindungen mit leuchtenden Sternknoten und fokussierter Rahmung am Nachthimmel inszenieren.
+M250 erfolgreich umgesetzt: Sternbild-Verbindungen leuchten nun mit edlen Sternknoten an den Eckpunkten und einer ruhigen 3D-Fokus-Rahmung am Nachthimmel.
