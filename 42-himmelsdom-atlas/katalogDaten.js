@@ -478,9 +478,9 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vC = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           float dist = length(mvPos.xyz);
-          float distFade = 1.0 - smoothstep(32.0, 102.0, dist);
-          vTiefe = mix(0.45, 1.0, distFade);
-          gl_PointSize = clamp(560.0 / max(22.0, dist), 5.5, 10.5);
+          float distFade = 1.0 - smoothstep(32.0, 108.0, dist);
+          vTiefe = mix(0.55, 1.0, distFade);
+          gl_PointSize = clamp(880.0 / max(20.0, dist), 9.0, 20.0);
           gl_Position = projectionMatrix * mvPos;
         }`,
       fragmentShader: `
@@ -490,14 +490,14 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 18.0);
-          float ring = smoothstep(0.06, 0.015, abs(r - 0.65)) * 0.22;
-          float achsen = max(smoothstep(0.055, 0.01, abs(uv.x)), smoothstep(0.055, 0.01, abs(uv.y)));
-          float kreuz = achsen * exp(-r * 2.8) * smoothstep(0.95, 0.55, r);
+          float kern = exp(-r * r * 14.0);
+          float ring = smoothstep(0.08, 0.018, abs(r - 0.58)) * 0.24;
+          float achsen = max(smoothstep(0.09, 0.012, abs(uv.x)), smoothstep(0.09, 0.012, abs(uv.y)));
+          float kreuz = achsen * exp(-r * 2.3) * smoothstep(0.98, 0.48, r);
           float puls = 0.88 + 0.12 * sin(uZeit * 2.0);
-          float alpha = clamp((kern * 0.72 + ring + kreuz * 0.65) * vTiefe * 0.68 * puls, 0.0, 1.0);
+          float alpha = clamp((kern * 0.92 + ring + kreuz * 0.85) * vTiefe * 0.88 * puls, 0.0, 1.0);
           if (alpha < 0.02) discard;
-          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.97, 0.88), clamp(kern * 0.75 + 0.35, 0.0, 1.0)), alpha);
+          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.98, 0.92), clamp(kern * 0.85 + 0.35, 0.0, 1.0)), alpha);
         }`,
       transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
     });
