@@ -7806,3 +7806,13 @@ Dreischichtiges Milchstraßen-Band mit Staub-Absorptionsbändern in `himmel.js` 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 836 (25.12.2026 10:04)
+Vorher verstanden: In diesem Schritt werden 3D-Sternbild- und Hauptstern-Beschriftungen mit hochauflösenden 512x128 Canvas-Texturen, kontraststarker dunkler Pille und Schlagschatten scharf gezeichnet. Dabei könnte schiefgehen, dass sich Sprites im 3D-Raum überlagern oder bei steilen Blickwinkeln verzerrt wirken.
+
+3D-Beschriftungen für Hauptsterne und Sternbilder in `himmelsKompass.js` mit scharfer Typografie, Kontrast-Glashintergrund und Schlagschatten versehen sowie M249 in `PLAN.md` als abgeschlossen markiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden teilweise als unnatürlich große, unscharfe Lichtflecken dargestellt, was den optischen Gesamteindruck stört. Die UI-Elemente wie das Sektor-Radar links oben und das Orion-Infofenster rechts oben nehmen signifikanten Raum ein, wirken jedoch in die Szene integriert. Die visuelle Dars Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'aktiviereSternFunkeln(sternMesh);\n  verfeinereClusterLeuchten(zielGruppe, sternM').)
+```
