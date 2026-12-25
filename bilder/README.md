@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wintersonne bei der Eiche
+2026-12-25
+
+![Wintersonne bei der Eiche](20261225-160906.svg)
+
 ### Weihnachtsstern über dem Park
 2026-12-25
 
