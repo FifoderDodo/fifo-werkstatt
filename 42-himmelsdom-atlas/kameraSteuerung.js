@@ -156,12 +156,12 @@ function erzeugeSpikesTextur() {
   const ctx = c.getContext("2d");
   const m = 128;
 
-  // Kompakter, brillanter Kern ohne breiten Klumpen-Halo
-  const g = ctx.createRadialGradient(m, m, 0, m, m, 22);
-  g.addColorStop(0.0, "rgba(255, 255, 255, 0.98)");
-  g.addColorStop(0.08, "rgba(255, 255, 255, 0.56)");
-  g.addColorStop(0.22, "rgba(220, 240, 255, 0.14)");
-  g.addColorStop(0.55, "rgba(190, 225, 255, 0.03)");
+  // Kompakter, brillanter Airy-Disk-Kern ohne breiten Klumpen-Halo
+  const g = ctx.createRadialGradient(m, m, 0, m, m, 34);
+  g.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
+  g.addColorStop(0.14, "rgba(255, 255, 255, 0.85)");
+  g.addColorStop(0.32, "rgba(210, 238, 255, 0.34)");
+  g.addColorStop(0.65, "rgba(160, 215, 255, 0.08)");
   g.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
@@ -172,11 +172,11 @@ function erzeugeSpikesTextur() {
     ctx.rotate(winkel);
     const lg = ctx.createLinearGradient(-laenge, 0, laenge, 0);
     lg.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
-    lg.addColorStop(0.25, `rgba(220, 240, 255, ${alpha * 0.16})`);
-    lg.addColorStop(0.44, `rgba(245, 250, 255, ${alpha * 0.65})`);
+    lg.addColorStop(0.22, `rgba(210, 238, 255, ${alpha * 0.28})`);
+    lg.addColorStop(0.42, `rgba(245, 252, 255, ${alpha * 0.82})`);
     lg.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
-    lg.addColorStop(0.56, `rgba(245, 250, 255, ${alpha * 0.65})`);
-    lg.addColorStop(0.75, `rgba(220, 240, 255, ${alpha * 0.16})`);
+    lg.addColorStop(0.58, `rgba(245, 252, 255, ${alpha * 0.82})`);
+    lg.addColorStop(0.78, `rgba(210, 238, 255, ${alpha * 0.28})`);
     lg.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
     ctx.fillStyle = lg;
     ctx.beginPath();
@@ -189,9 +189,9 @@ function erzeugeSpikesTextur() {
     ctx.restore();
   };
 
-  // Zarte, nadelscharfe 4-fach Beugungs-Spikes ohne klumpige Mitte
-  zeichneNadelStrahl(0, 110, 2.2, 0.76);
-  zeichneNadelStrahl(Math.PI * 0.5, 110, 2.2, 0.76);
+  // Klare, nadelscharfe 4-fach Beugungs-Spikes
+  zeichneNadelStrahl(0, 122, 5.2, 0.94);
+  zeichneNadelStrahl(Math.PI * 0.5, 122, 5.2, 0.94);
 
   const tex = new THREE.CanvasTexture(c);
   tex.minFilter = THREE.LinearFilter;
@@ -308,7 +308,7 @@ function erzeugeFokusKoronas(sternbild) {
       farbe.setHSL(hsl.h, Math.min(1.0, hsl.s * 1.55 + 0.32), Math.max(0.58, Math.min(0.76, hsl.l)));
 
       const gWert = groesseAttr ? groesseAttr.getX(idx) : 1.6;
-      const basisSkala = 1.45 + Math.min(2.0, Math.max(0.6, gWert)) * 0.42;
+      const basisSkala = 2.6 + Math.min(2.2, Math.max(0.7, gWert)) * 0.72;
 
       const mat = new THREE.SpriteMaterial({
         map: tex,
@@ -322,7 +322,7 @@ function erzeugeFokusKoronas(sternbild) {
       sp.position.copy(pos);
       sp.scale.set(basisSkala, basisSkala, 1);
       sp.renderOrder = 6;
-      sp.userData = { basisOpacity: 0.68, basisSkala, phase: idx * 0.73 };
+      sp.userData = { basisOpacity: 0.92, basisSkala, phase: idx * 0.73 };
       gruppe.add(sp);
     }
   }
