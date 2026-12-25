@@ -7870,3 +7870,12 @@ Elegante Sternknoten-Verbindungen für fokussierte Sternbilder und ruhige 3D-Fok
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 843 (25.12.2026 12:49)
+Vorher verstanden: Dieser Schritt verfeinert die visuelle Tiefe und die Partikel-Ebenen des Himmelsdoms durch stufenloses Distanz-Fading und geglättete Tiefenskalierung der 3D-Knoten und Beschriftungen. Dabei könnte bei falschen Transparenz- oder Distanzschwellen eine Überlagerung im Vordergrund entstehen, weshalb die Smoothstep-Faktoren exakt kalibriert werden.
+
+Neues Meilenstein-Set für Version 270 in PLAN.md eingetragen und M251 (Visuelle Tiefe & Partikel-Ebenen) umgesetzt sowie die Tiefenskalierung und Distanz-Transparenz in `himmelsKompass.js` perfektioniert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
