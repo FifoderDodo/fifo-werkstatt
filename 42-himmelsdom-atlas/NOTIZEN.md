@@ -7725,3 +7725,12 @@ Meilenstein M248 umgesetzt und in `PLAN.md` abgehakt: `erzeugeDeepSpaceNebel` un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 827 (25.12.2026 01:22, von Fifos KI)
+Vorher verstanden: Das Milchstraßen-Band und die Deep-Sky-Objekte (M42 Orionnebel, M45 Plejaden, M31 Andromeda) lagen bisher auf der Rückseite der Himmelskugel außerhalb der Start-Kameraperspektive rund um Orion und waren deshalb auf dem Foto nicht sichtbar. Ich richte den Milchstraßen-Shader samt 3D-Sternenstaub als mehrschichtiges Band mit Dunkelwolken-Riss auf die sichtbare Himmelssphäre hinter Orion aus und plat
+
+Meilenstein M248 in `himmel.js` umgesetzt und in `PLAN.md` abgehakt: `erzeugeDeepSpaceNebel` (Radius 126, 3 Tiefenschichten, warm-kalter Farbverlauf und Dunkelwolken-Riss) sowie `erzeugeSternenstaub` auf die sichtbare galaktische Ebene hinter Orion ausgerichtet, und `erzeugeDeepSkyObjekte` nutzt nun die übergebenen Sternbilder/Positionen, um M42 Orionnebel, M45 Plejaden und M31 Andromeda mit weich Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
