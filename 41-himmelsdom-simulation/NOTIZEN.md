@@ -358,3 +358,13 @@ Ich habe die Funktion `dreheHimmel` in `himmel.js` optimiert, indem ich sicherst
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 8 von 10): Die Sterne und Partikel wirken eher als statische, teils unscharfe Punkte denn als brillante Lichtquellen; der schwarze Balken am unteren Rand stört die Ästhetik; die Konstellationslinien wirken sehr dünn und unterbrochen; das Bild wirkt insgesamt sehr minimalistisch und wenig lebendig, es fehlt ein Behebe genau das.
 ```
+
+## Teil 40 (25.12.2026 22:43)
+Vorher verstanden: Ich implementiere einen benutzerdefinierten Shader für die Sterne, um durch radiale Helligkeitsabfälle und additive Blending-Effekte echte Brillanz statt grauer Punkte zu erzeugen. Dabei kann bei falscher Normalisierung der Helligkeit ein "Überstrahlen" oder Flimmern auftreten, das ich durch gezieltes Clamping abfange.
+
+Die Sterne nutzen nun ein ShaderMaterial mit gl_PointSize-Berechnung und radialem Verlauf, was sie leuchtender und lebendiger macht; der störende schwarze Horizontbalken wurde entfernt, um den Raum tiefer wirken zu lassen. (Versuch verworfen)
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'add')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\nimport { initHimmel, animate } from "./himmel.js";\nconst ').)
+```
