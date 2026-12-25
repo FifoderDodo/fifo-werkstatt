@@ -514,7 +514,6 @@ export function erzeugeZodiakalLicht(zielGruppe) {
   mesh.name = "Zodiakallicht";
   mesh.renderOrder = 1;
   zielGruppe.add(mesh);
-  if (getPipe()) getPipe().registriereShader("Zodiakallicht", mat, { modul: "himmel" });
   return mesh;
 }
 
@@ -532,7 +531,6 @@ export function erzeugeStaubFilamente(zielGruppe) {
   mesh.name = "Staubfilamente";
   mesh.renderOrder = 0;
   zielGruppe.add(mesh);
-  if (getPipe()) getPipe().registriereShader("Staubfilamente", mat, { modul: "himmel" });
   return mesh;
 }
 
