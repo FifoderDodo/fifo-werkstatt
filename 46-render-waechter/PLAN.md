@@ -5,6 +5,8 @@ Am Ende kann man damit eine Render-Instanz überwachen und bei Inaktivität eine
 - [x] Status-Bericht-Generator für die Render-Pipeline erstellt.
 - [x] Tests für Shader-Registry-Fehler und Stabilität ausgeführt.
 
+Projekt-Status: Vollständig abgeschlossen und einsatzbereit.
+
 ## Bauplan
 werkzeug.py: pruefe_timeout(jetzt, letzter, schwelle) -> bool, gerufen von fehlschlag
 werkzeug.py: fehlschlag(daten) -> dict, Haupteinstiegspunkt
