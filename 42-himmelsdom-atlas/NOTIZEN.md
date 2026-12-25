@@ -8000,3 +8000,12 @@ M253-Shader für Staubfilamente und Zodiakallicht in `atmosphaere.js` integriert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 857 (25.12.2026 18:00)
+Vorher verstanden: Staubfilamente und Zodiakallicht durch kontraststärkere Shader-Parameter und neue Rausch-Ebenen visuell hervorheben; dabei darf die Performance durch die sphärischen Himmels-Meshes nicht einbrechen.
+
+Staub- und Zodiakal-Shader in `atmosphaere.js` intensiviert (höhere Deckkraft, definiertere Strukturen) und HUD-CSS in `index.html` zur Entlastung des Sichtfelds weiter geschrumpft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
