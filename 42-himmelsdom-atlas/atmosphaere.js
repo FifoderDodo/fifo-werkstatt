@@ -152,10 +152,17 @@ const M253_STAUB_FRAGMENT = `
   varying vec3 vWorldPos;
   uniform float uStaubDichte, uZeit;
   void main() {
-    vec3 dir = normalize(vWorldPos);
-    float noise = sin(dir.x * 8.0 + sin(dir.y * 12.0 + uZeit * 0.1)) * 0.5 + 0.5;
-    float filament = pow(noise, 4.0) * smoothstep(0.0, 0.2, abs(dir.y));
-    gl_FragColor = vec4(vec3(0.02, 0.04, 0.08), filament * uStaubDichte * 0.4);
+    vec3 d = normalize(vWorldPos);
+    // Mehrschichtiges Rauschen für organische Filamente
+    float n1 = sin(d.x*10.0 + d.y*15.0 + uZeit*0.05);
+    float n2 = sin(d.z*12.0 - d.x*8.0 + uZeit*0.08);
+    float noise = pow(0.5 + 0.5 * sin(n1 + n2 * 1.5), 6.0);
+    // Konzentration am galaktischen Äquator (vereinfacht als Y-Band)
+    float band = exp(-d.y * d.y * 12.0);
+    float filament = noise * band * uStaubDichte;
+    // Dunkle, kühle Staubfarbe
+    vec3 farbe = vec3(0.04, 0.07, 0.15) * (1.0 + noise * 0.5);
+    gl_FragColor = vec4(farbe, filament * 0.85);
   }
 `;
 
@@ -163,13 +170,16 @@ const M253_ZODIAKAL_FRAGMENT = `
   varying vec3 vWorldPos;
   uniform float uZodiakalStaerke, uZeit;
   void main() {
-    vec3 dir = normalize(vWorldPos);
-    // Ekliptik-Ebene Maske (ca. 23.4 Grad Neigung)
-    float ekliptik = dot(dir, vec3(0.0, 0.917, -0.398));
-    float maske = exp(-ekliptik * ekliptik * 22.0);
-    float fade = smoothstep(-0.2, 0.3, dir.y + 0.1);
-    vec3 glow = vec3(1.0, 0.85, 0.6) * maske * fade * uZodiakalStaerke;
-    gl_FragColor = vec4(glow, maske * fade * 0.25);
+    vec3 d = normalize(vWorldPos);
+    // Ekliptik-Ebene (ca. 23.4° Neigung)
+    float ekliptik = d.y * 0.917 - d.z * 0.398;
+    float band = exp(-ekliptik * ekliptik * 18.0);
+    // Lichtkegel zur Sonne hin (hier fixierter Richtungs-Glow für Tiefe)
+    vec3 sonnenDir = normalize(vec3(0.5, -0.1, -0.8));
+    float kegel = pow(max(0.0, dot(d, sonnenDir)), 1.4);
+    float horizFade = smoothstep(-0.3, 0.2, d.y + 0.1);
+    vec3 glow = vec3(1.0, 0.82, 0.55) * (band * 0.6 + kegel * 0.9) * uZodiakalStaerke;
+    gl_FragColor = vec4(glow, (band * 0.3 + kegel * 0.4) * horizFade);
   }
 `;
 
@@ -205,13 +215,13 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   _zodiakalStaubGruppe = new THREE.Group();
   const kuppelGeo = new THREE.SphereGeometry(105, 32, 24);
   const staubMat = new THREE.ShaderMaterial({
-    uniforms: { uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.22), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    uniforms: { uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.38), uZeit: getPipe()?.holeUniform("uZeit", 0) },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_STAUB_FRAGMENT,
     transparent: true, depthWrite: false, side: THREE.BackSide
   });
   const zodMat = new THREE.ShaderMaterial({
-    uniforms: { uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.35), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    uniforms: { uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.55), uZeit: getPipe()?.holeUniform("uZeit", 0) },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_ZODIAKAL_FRAGMENT,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide
@@ -557,7 +567,7 @@ export function konfiguriereGaswolkenUniforms(opt = {}) {
 export function konfiguriereSternLOD(opt = {}) {
   getPipe()?.updateUniform("uLodNah", opt.nahDistanz ?? 14.0);
   getPipe()?.updateUniform("uLodFern", opt.fernDistanz ?? 320.0);
-  getPipe()?.updateUniform("uLodMinOpazitaet", opt.minOpazitaet ?? 0.52);
+  getPipe()?.updateUniform("uLodMinOpazitaet", opt.minOpazitaet ?? 0.72);
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
