@@ -221,7 +221,7 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
   
-  // M253: Finale Integration der Staubfilamente und Zodiakallicht-Ebenen
+    // M253: Finale Integration der Staubfilamente und Zodiakallicht-Ebenen
   erzeugeZodiakalLicht(zielGruppe);
   erzeugeStaubFilamente(zielGruppe);
 
@@ -455,7 +455,7 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
   });
 }
 
-// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik) - Visuell verstärkt
+// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik)
 const ZODIAKAL_FRAGMENT = `
   layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
@@ -467,12 +467,12 @@ const ZODIAKAL_FRAGMENT = `
     float kegel = exp(-length(d - normalize(vec3(0.12, -0.05, -0.95))) * 1.1);
     vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.75 + kegel * 1.5) * horiz;
     float alpha = clamp((maske * 0.45 + kegel * 0.8) * horiz, 0.0, 0.8);
-    if (alpha < 0.01) discard;
+    if (alpha < 0.005) discard;
     gl_FragColor = vec4(farbe, alpha);
   }
 `;
 
-// M253: Shader-Logik für interstellare Staubfilamente - Feinere, sichtbarere Struktur
+// M253: Shader-Logik für interstellare Staubfilamente
 const STAUB_FILAMENT_FRAGMENT = `
   layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
@@ -494,9 +494,9 @@ const STAUB_FILAMENT_FRAGMENT = `
     float f2 = 1.0 - abs(fbm(d * 42.0 - vec3(t*0.2, t, 0.0)) - 0.5) * 2.0;
     float filament = smoothstep(0.45, 0.85, f1 * 0.55 + f2 * 0.45);
     float galRegion = exp(-d.y * d.y * 12.0);
-    float alpha = filament * 0.75 * galRegion;
-    vec3 col = mix(vec3(0.005, 0.004, 0.008), vec3(0.04, 0.06, 0.12), noise(d * 22.0));
-    if (alpha < 0.02) discard;
+    float alpha = filament * 0.65 * galRegion;
+    vec3 col = mix(vec3(0.005, 0.004, 0.008), vec3(0.03, 0.05, 0.10), noise(d * 18.0));
+    if (alpha < 0.01) discard;
     gl_FragColor = vec4(col, alpha);
   }
 `;
