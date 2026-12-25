@@ -8145,3 +8145,12 @@ Bereinigung der `SHADER_KONSTANTEN` von redundanten Einträgen und Korrektur der
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 873 (25.12.2026 23:55)
+Vorher verstanden: Der aktuelle Meilenstein M253 implementiert eine linsenförmige Zodiakallicht-Tiefenebene entlang der Ekliptik mittels Shader-Maskierung. Dabei muss darauf geachtet werden, dass die Lichtintensität subtil bleibt und nicht die Sternenbrillanz überlagert, was bei falscher Normalen-Ausrichtung oder Additive-Blending-Intensität zu einem flachen "Auswaschen" des Hintergrunds führen könnte.
+
+Implementierung der `ZODIAKAL_FRAGMENT` Shader-Logik in `himmel.js` und Integration in `erzeugeZodiakalLicht`. Das Zodiakallicht folgt nun mathematisch der Ekliptik, mit einer sanften Lichtstreuung, die Tiefe suggeriert ohne die Sterne zu verdecken. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
