@@ -8181,3 +8181,12 @@ Implementierung der Staubfilament-Geometrie und Zodiakallicht-Farbverläufe in `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 877 (26.12.2026 00:45, von Fifos KI)
+Vorher verstanden: Ich ersetze die hart begrenzte Zodiakallicht-Rechteckebene und die gleichförmigen Staubpunkte in `himmel.js` durch zwei weich auslaufende GLSL3-Zodiakallicht-Tiefenebenen sowie fein geschwungene interstellare Staubfilamente und behebe dabei den GLSL3-`gl_FragColor`-Fehler im Gaswolken-Shader; schiefgehen kann dabei eine fehlerhafte Shader-Kompilierung oder eine zu helle Überblendung des Nachthimme
+
+In `himmel.js` wurden fein strukturierte interstellare Staubfilamente (10 geschwungene Filament-Stränge mit weichen Glow-Partikeln) und zwei geneigte GLSL3-Zodiakallicht-Tiefenebenen ohne harte Kanten umgesetzt sowie `gl_FragColor` auf `out vec4 fragColor` korrigiert; `PLAN.md` wurde um den abgehakten M253 und den Rückblick unter „Nächstes Mal“ ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
