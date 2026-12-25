@@ -7698,3 +7698,12 @@ In PLAN.md wurden M247–M250 für die nächste Hauptversion angelegt und M247 d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 824 (25.12.2026 00:56, von Fifos KI)
+Vorher verstanden: Ich trage in PLAN.md vier neue, auf dem Foto direkt prüfbare Meilensteine (M247–M250) für die nächste Hauptversion ein und setze M247 direkt um, indem ich die Stern-Größenhierarchie, den Airy-Disk-Kern und die 4-fach Beugungs-Spikes in atmosphaere.js, kameraSteuerung.js und katalogDaten.js sichtbar schärfe. Schiefgehen könnte, dass zu breite Halos oder überstrahlende Sprites wieder verwaschene Klu
+
+In PLAN.md wurden die Meilensteine M247–M250 für Version 268 angelegt und M247 direkt umgesetzt: Helle Hauptsterne und fokussierte Sternbild-Sterne zeigen nun eine klare Größenhierarchie mit strahlendem Airy-Disk-Kern und nadelscharfen 4-fach Beugungs-Spikes ohne klumpige Halos.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
