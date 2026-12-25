@@ -8100,3 +8100,12 @@ Habe die Shader-Logik für Zodiakallicht und Staubfilamente in `himmel.js` final
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 868 (25.12.2026 21:33)
+Vorher verstanden: Dieser Schritt implementiert die prozedurale Geometrie für interstellare Staubfilamente und Zodiakallicht-Tiefenebenen mittels dedizierter Shader, um die plastische Tiefe des Galaxie-Hintergrunds zu erhöhen. Dabei besteht das Risiko von Performance-Einbußen durch zu komplexe FBM-Berechnungen (Fractional Brownian Motion), weshalb die Fragment-Shader-Logik für die Staub-Iterationen effizient gehalte
+
+M253 abgeschlossen: Staubfilamente und Zodiakallicht wurden in `himmel.js` implementiert und an die Shader-Registry angebunden; die Visuals sind nun aktiv. FRAGE: Wäre eine Performance-Untersuchung (DrawCall-Profiling) für die neuen Shader-Layer sinnvoll, um die FPS auf mobilen Geräten stabil bei 60 zu halten?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
