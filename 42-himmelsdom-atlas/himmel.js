@@ -373,26 +373,25 @@ function _dsSprite(tex, sx, sy, op, col = 0xffffff) {
 export function erzeugeDeepSkyObjekte(zielGruppe) {
   if (!zielGruppe || _deepSkyObjekte.length > 0) return _deepSkyObjekte;
 
-  // 1. Plejaden (M45)
+  // 1. Plejaden (M45) - Gesteigerte räumliche Staffelung durch Sprite-Cluster
   const plej = new THREE.Group(); plej.name = "DeepSky_Plejaden"; plej.position.set(-24, 15, -48); plej.lookAt(0, 0, 0);
-  const pTex = _glowTex("rgba(255,255,255,1)", "rgba(110,185,255,0.75)", 0.12);
-  [[-0.9, 0.5, 1.3], [-0.4, 0.75, 1.05], [0.15, 0.45, 1.2], [0.55, 0.1, 1.25], [0.95, -0.25, 1.1], [0.35, -0.55, 0.95], [-0.2, -0.35, 1.0]].forEach(([x, y, s]) => {
-    const sp = _dsSprite(pTex, s * 0.65, s * 0.65, 0.85, 0xd6eeff); sp.position.set(x * 1.5, y * 1.5, 0); plej.add(sp);
+  const pTex = _glowTex("rgba(255,255,255,1)", "rgba(100,160,255,0.65)", 0.08);
+  [[-0.9, 0.5, 1.2], [-0.4, 0.7, 1.0], [0.15, 0.4, 1.1], [0.55, 0.0, 1.15], [0.95, -0.3, 1.0], [0.35, -0.6, 0.9], [-0.2, -0.4, 0.95]].forEach(([x, y, s]) => {
+    const sp = _dsSprite(pTex, s * 0.75, s * 0.75, 0.75, 0xccddee); sp.position.set(x * 1.8, y * 1.8, 0.2); plej.add(sp);
   });
-  plej.add(_dsSprite(_glowTex("rgba(130,195,255,0.38)", "rgba(60,130,245,0.22)", 0.24), 4.2, 3.2, 0.22));
-  const pPts = []; for (let i = 0; i < 24; i++) pPts.push((Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 2.4, (Math.random() - 0.5) * 0.4);
-  plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0xaad6ff, size: 0.18, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false })));
-  const pLbl = _dsLabel("M45 Plejaden", "#9cd4ff"); pLbl.position.set(0, -3.4, 0); plej.add(pLbl);
+  plej.add(_dsSprite(_glowTex("rgba(100,150,255,0.25)", "rgba(40,80,200,0.12)", 0.3), 5.5, 4.2, 0.18));
+  const pPts = []; for (let i = 0; i < 32; i++) pPts.push((Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 0.8);
+  plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0x99ccee, size: 0.12, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const pLbl = _dsLabel("M45 Plejaden", "#9cd4ff"); pLbl.position.set(0, -4.5, 0); plej.add(pLbl);
   zielGruppe.add(plej); _deepSkyObjekte.push(plej);
 
-  // 2. Orionnebel (M42)
+  // 2. Orionnebel (M42) - Gesteigerte Gaskern-Plastizität
   const orion = new THREE.Group(); orion.name = "DeepSky_Orionnebel"; orion.position.set(3, -10, -54); orion.lookAt(0, 0, 0);
-  const oAussen = _dsSprite(_glowTex("rgba(255,140,200,0.52)", "rgba(220,75,155,0.32)", 0.28), 5.8, 4.2, 0.28);
-  const oKern = _dsSprite(_glowTex("rgba(220,255,255,0.88)", "rgba(95,215,255,0.55)", 0.22), 2.8, 2.2, 0.42);
-  const tPts = [-0.18, 0.14, 0, 0.2, 0.1, 0, -0.08, -0.18, 0, 0.16, -0.16, 0];
-  for (let i = 0; i < 18; i++) tPts.push((Math.random() - 0.5) * 3.0, (Math.random() - 0.5) * 2.0, (Math.random() - 0.5) * 0.3);
-  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xe6f8ff, size: 0.16, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false })));
-  const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -4.0, 0); orion.add(oLbl);
+  const oAussen = _dsSprite(_glowTex("rgba(255,120,180,0.42)", "rgba(200,50,130,0.22)", 0.35), 7.2, 5.2, 0.22);
+  const oKern = _dsSprite(_glowTex("rgba(200,240,255,0.95)", "rgba(80,200,245,0.65)", 0.18), 3.2, 2.6, 0.55);
+  const tPts = []; for (let i = 0; i < 24; i++) tPts.push((Math.random() - 0.5) * 3.8, (Math.random() - 0.5) * 2.8, (Math.random() - 0.5) * 0.5);
+  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xddeeff, size: 0.14, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -5.0, 0); orion.add(oLbl);
   orion.userData = { typ: "nebel", kern: oKern }; zielGruppe.add(orion); _deepSkyObjekte.push(orion);
 
   // 3. Andromedagalaxie (M31)
