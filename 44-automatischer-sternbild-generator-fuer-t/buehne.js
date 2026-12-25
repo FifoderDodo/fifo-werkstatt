@@ -93,3 +93,18 @@ export function boden(szene, groesse = 10, farbe = 0x6fae4f) {
   szene.add(b);
   return b;
 }
+
+
+// baum: Ein Low-Poly-Baum als Gruppe aus Zylinder und Kegel. (aus „Die 3D-Werkstatt“)
+// Ein Baum aus zwei einfachen Formen in einer Gruppe: verschiebst du die Gruppe, wandert alles mit
+export function baum(x = 0, z = 0, hoehe = 1) {
+  const g = new THREE.Group();
+  const stamm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 0.6, 8), new THREE.MeshStandardMaterial({ color: 0x7a5230 }));
+  stamm.position.y = 0.3;
+  const krone = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0x3f8f4a, flatShading: true }));
+  krone.position.y = 1.1;
+  g.add(stamm, krone);
+  g.position.set(x, 0, z);
+  g.scale.setScalar(hoehe);
+  return g;   // dann: szene.add(baum(2, -1, 1.3))
+}
