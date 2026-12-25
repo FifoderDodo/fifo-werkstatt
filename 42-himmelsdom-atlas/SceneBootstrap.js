@@ -56,7 +56,6 @@ export const Renderer = {
     }
   },
   aktualisiereDisplayBrillanz(kontrastHoch = false) {
-    this.pipeline.updateUniform("uScharfstellung", kontrastHoch ? 1.25 : 0.85);
     this.pipeline.updateUniform("uAntiFuzzy", kontrastHoch ? 5.8 : 4.4);
     konfiguriereBloomUniforms({ bloomSchwelle: kontrastHoch ? 0.98 : 0.94, leuchtStaerke: kontrastHoch ? 0.36 : 0.20 });
     konfiguriereSternLOD({ nahDistanz: 6.0, fernDistanz: 500.0, minOpazitaet: 0.9 });
