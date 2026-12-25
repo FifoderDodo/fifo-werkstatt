@@ -7834,3 +7834,12 @@ Vorher verstanden: Hauptstern- und Sternbild-3D-Labels waren zu klein und unsche
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne sind zum Teil als unnatürliche, ungleichmäßige Klumpen statt als feine Lichtpunkte dargestellt. Das Interface ist sehr überladen: Das große Info-Fenster oben rechts und die Menüs am linken Rand nehmen viel Platz ein und erzeugen eine visuelle Unruhe. Die Beschriftungen und Verbindungslini Behebe genau das.
 ```
+
+## Teil 839 (25.12.2026 11:25)
+Vorher verstanden: In diesem Schritt werden die 3D-Beschriftungen von Hauptsternen und Sternbildern am Nachthimmel vergrößert, kontrastreicher gestaltet und dynamisch skaliert, um hohe Lesbarkeit ohne gegenseitiges Überlappen zu sichern. Schiefgehen kann, dass zu große Badges das Blickfeld überladen oder Kanten unscharf werden, was durch 512x128-Auflösung, scharfen Textschatten und distanzabhängige Transparenz vermi
+
+3D-Labels in `himmelsKompass.js` auf hochauflösende Canvas-Badges mit klarem Kontrast-Rahmen und dynamic sizing in `aktualisiereSternenLabels` aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
