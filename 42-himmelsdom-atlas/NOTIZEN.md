@@ -7825,3 +7825,12 @@ Vorher verstanden: Wir gestalten die 3D-Beschriftungen für Hauptsterne und Ster
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 838 (25.12.2026 11:03)
+Vorher verstanden: Hauptstern- und Sternbild-3D-Labels waren zu klein und unscheinbar, und echte Sternbild-3D-Namen am Himmel fehlten völlig; wir rüsten nun große, kontraststarke Sternbild-Kalligraphien und deutlich vergrößerte, scharfe Hauptstern-Badges mit kollisionsfreier Höhenstaffelung nach.
+
+3D-Sternbild- und Hauptstern-Labels mit vergrößerten hochauflösenden Canvas-Texturen, leuchtender Typografie und dynamischem Distanz-LOD ohne Überlappung implementiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne sind zum Teil als unnatürliche, ungleichmäßige Klumpen statt als feine Lichtpunkte dargestellt. Das Interface ist sehr überladen: Das große Info-Fenster oben rechts und die Menüs am linken Rand nehmen viel Platz ein und erzeugen eine visuelle Unruhe. Die Beschriftungen und Verbindungslini Behebe genau das.
+```
