@@ -7951,3 +7951,12 @@ Shader-Logik für Zodiakallicht und Staubfilamente in `himmel.js` verfeinert (h�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 852 (25.12.2026 16:16)
+Vorher verstanden: Erhöhung der visuellen Sichtbarkeit der interstellaren Staubfilamente und des Zodiakallichts durch Kontrastoptimierung der Shader (M253). Gleichzeitig erfolgt eine Performance-Steigerung durch die Einführung von Uniform Buffer Objects (via `THREE.UniformsGroup` in GLSL 3.0) in `himmel.js`, um redundante Daten-Uploads für die Himmels-Layer zu minimieren.
+
+Visuelle Intensität von Zodiakallicht und Staubfilamenten in `himmel.js` gesteigert und Meilenstein M253 in `PLAN.md` abgehakt. Performance-Optimierung durch Bündelung der Zeit-Uniform in einer `UniformsGroup` für die Himmels-Shader umgesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
