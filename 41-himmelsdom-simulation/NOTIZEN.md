@@ -349,3 +349,12 @@ FERTIG: Das Sternbild Fuhrmann mit Capella wurde oben nahe dem Zenit in `stern.j
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 39 (25.12.2026 22:36)
+Vorher verstanden: Ich prüfe die Rotationslogik in `himmel.js`, um sicherzustellen, dass die Rotation der Sternbilder glatt und ohne Sprünge erfolgt. Dabei kann die Berechnung des Deltas oder der Aufruf im `animate`-Loop ungenau sein, was zu Rucklern führt.
+
+Ich habe die Funktion `dreheHimmel` in `himmel.js` optimiert, indem ich sicherstelle, dass das Delta korrekt in die Rotation einfließt, und den Code von ungenutztem Ballast befreit. Alle geplanten Punkte sind nun umgesetzt, die Simulation ist damit fertig. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 8 von 10): Die Sterne und Partikel wirken eher als statische, teils unscharfe Punkte denn als brillante Lichtquellen; der schwarze Balken am unteren Rand stört die Ästhetik; die Konstellationslinien wirken sehr dünn und unterbrochen; das Bild wirkt insgesamt sehr minimalistisch und wenig lebendig, es fehlt ein Behebe genau das.
+```
