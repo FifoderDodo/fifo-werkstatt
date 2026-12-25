@@ -207,6 +207,11 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.name = "GalaktischeGaswolken";
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
+  
+  // M253: Ergänzung der Staubfilamente und des Zodiakallichts
+  erzeugeZodiakalLicht(zielGruppe);
+  erzeugeStaubFilamente(zielGruppe);
+
   if (pipe && typeof pipe.registriereShader === "function") {
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
   }
@@ -435,6 +440,73 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
     if (o.userData?.typ === "galaxie") o.userData.disk.rotation.y += dt * 0.05;
     else if (o.userData?.typ === "nebel") o.userData.kern.material.opacity = 0.56 + 0.08 * Math.sin(zeit * 1.4);
   });
+}
+
+// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik)
+const ZODIAKAL_FRAGMENT = `
+  uniform float uZeit;
+  varying vec3 vDir;
+  void main() {
+    vec3 d = normalize(vDir);
+    // Ekliptik-Ebene (leicht geneigt gegen Äquator)
+    float ekliptik = d.y * 0.917 - d.z * 0.398;
+    float maske = exp(-ekliptik * ekliptik * 75.0);
+    // Horizont-Dämpfung
+    float horiz = smoothstep(-0.1, 0.4, d.y + 0.15);
+    // Zentrum-Glow (Sonnen-Nähe simuliert)
+    float zentrum = exp(-length(d - vec3(0.0, 0.0, -1.0)) * 1.8);
+    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.35 + zentrum * 0.4) * horiz;
+    gl_FragColor = vec4(farbe, maske * 0.18 * horiz);
+  }
+`;
+
+// M253: Shader-Logik für interstellare Staubfilamente (faserig, Perlin-basiert)
+const STAUB_FILAMENT_FRAGMENT = `
+  uniform float uZeit;
+  varying vec3 vDir;
+  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.98, 78.23, 45.12))) * 43758.54); }
+  float noise(vec3 p) {
+    vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+    return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
+  }
+  void main() {
+    vec3 d = normalize(vDir);
+    float t = uZeit * 0.04;
+    // Faserige Strukturen durch Ridge-Noise
+    float f = 1.0 - abs(noise(d * 18.0 + t) - 0.5) * 2.0;
+    f *= 1.0 - abs(noise(d * 32.0 - t) - 0.5) * 2.0;
+    float alpha = smoothstep(0.45, 0.85, f) * 0.12;
+    vec3 col = mix(vec3(0.1, 0.08, 0.05), vec3(0.4, 0.5, 0.7), noise(d * 10.0) * 0.5);
+    if (alpha < 0.01) discard;
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+export function erzeugeZodiakalLicht(zielGruppe) {
+  if (!zielGruppe) return;
+  const geo = new THREE.SphereGeometry(97, 32, 24);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uZeit: getPipe()?.holeUniform("uZeit", 0) || { value: 0 } },
+    vertexShader: GASWOLKEN_VERTEX, fragmentShader: ZODIAKAL_FRAGMENT,
+    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = "Zodiakallicht";
+  zielGruppe.add(mesh);
+}
+
+export function erzeugeStaubFilamente(zielGruppe) {
+  if (!zielGruppe) return;
+  const geo = new THREE.SphereGeometry(96.5, 48, 32);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uZeit: getPipe()?.holeUniform("uZeit", 0) || { value: 0 } },
+    vertexShader: GASWOLKEN_VERTEX, fragmentShader: STAUB_FILAMENT_FRAGMENT,
+    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.NormalBlending
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = "Staubfilamente";
+  zielGruppe.add(mesh);
 }
 
 export function aktualisiereHimmel(kamera, dt) {
