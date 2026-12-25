@@ -150,13 +150,13 @@ const GASWOLKEN_FRAGMENT = `
     float t = uZeit * uGasAnimSpeed;
 
     // Zwei Tiefenschichten für Parallax-Tiefeneffekt mit erhöhter Frequenz-Varianz
-    float schichtNah = fbm(d * 4.2 + vec3(t * 0.08, 0.0, -t * 0.05));
-    float schichtFern = fbm(d * 8.5 * uGasTiefe + vec3(-t * 0.03, t * 0.04, 0.0));
-    float filament = smoothstep(0.28, 0.88, schichtNah * 0.55 + schichtFern * 0.45);
+    float schichtNah = fbm(d * 6.8 + vec3(t * 0.12, 0.0, -t * 0.08));
+    float schichtFern = fbm(d * 12.5 * uGasTiefe + vec3(-t * 0.05, t * 0.06, 0.0));
+    float filament = smoothstep(0.22, 0.92, schichtNah * 0.48 + schichtFern * 0.52);
 
     // Deutlichere Staub-Absorption & filamentäre Strukturen in der Ebene
-    float staub = smoothstep(0.38, 0.82, fbm(d * 7.2 + vec3(1.2))) * exp(-bandKoord * bandKoord * 22.0);
-    float dichte = max(0.0, filament * bandMaske * uGasDichte * 1.85 - staub * uGasAbsorption * 0.85);
+    float staub = smoothstep(0.42, 0.88, fbm(d * 9.5 + vec3(1.5))) * exp(-bandKoord * bandKoord * 28.0);
+    float dichte = max(0.0, filament * bandMaske * uGasDichte * 2.1 - staub * uGasAbsorption * 1.2);
 
     // Rayleigh- (kühles Blau/Violett) & Mie-Vorwärtsstreuung (warmes Sternenlicht-Gold/Türkis)
     float lichtKern = pow(max(0.0, dot(d, normalize(vec3(0.25, 0.2, -0.92)))), 2.5);
@@ -387,10 +387,10 @@ export function erzeugeDeepSkyObjekte(zielGruppe) {
 
   // 2. Orionnebel (M42) - Gesteigerte Gaskern-Plastizität
   const orion = new THREE.Group(); orion.name = "DeepSky_Orionnebel"; orion.position.set(3, -10, -54); orion.lookAt(0, 0, 0);
-  const oAussen = _dsSprite(_glowTex("rgba(255,120,180,0.42)", "rgba(200,50,130,0.22)", 0.35), 7.2, 5.2, 0.22);
-  const oKern = _dsSprite(_glowTex("rgba(200,240,255,0.95)", "rgba(80,200,245,0.65)", 0.18), 3.2, 2.6, 0.55);
-  const tPts = []; for (let i = 0; i < 24; i++) tPts.push((Math.random() - 0.5) * 3.8, (Math.random() - 0.5) * 2.8, (Math.random() - 0.5) * 0.5);
-  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xddeeff, size: 0.14, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const oAussen = _dsSprite(_glowTex("rgba(255,140,190,0.38)", "rgba(180,40,120,0.18)", 0.45), 9.5, 6.8, 0.28);
+  const oKern = _dsSprite(_glowTex("rgba(220,250,255,0.85)", "rgba(100,220,255,0.45)", 0.22), 4.2, 3.4, 0.65);
+  const tPts = []; for (let i = 0; i < 48; i++) tPts.push((Math.random() - 0.5) * 4.5, (Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 0.8);
+  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })));
   const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -5.0, 0); orion.add(oLbl);
   orion.userData = { typ: "nebel", kern: oKern }; zielGruppe.add(orion); _deepSkyObjekte.push(orion);
 
