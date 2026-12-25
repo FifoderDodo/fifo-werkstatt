@@ -15,9 +15,9 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 24.0,
-    MIN_PUNKTGROESSE: 0.8, // Feine Hintergrundsterne als zarte Lichtpunkte
-    MAX_PUNKTGROESSE: 8.0, // Helle Hauptsterne mit sichtbarer Airy-Disk und Beugungsspitzen
-    INTENSITAET_BASE: 0.84,
+    MIN_PUNKTGROESSE: 0.5, // Feine Hintergrundsterne als zarte Lichtpunkte
+    MAX_PUNKTGROESSE: 5.5, // Helle Hauptsterne mit sichtbarer Airy-Disk und Beugungsspitzen
+    INTENSITAET_BASE: 0.75,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
@@ -126,9 +126,9 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
     uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
     uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
-    uAntiFuzzy: 3.5,
-    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE,
-    uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT,
+    uAntiFuzzy: 4.5,
+    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * 0.7,
+    uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT * 0.8,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
     uGasDichte: gw.DICHTE,
     uGasStreuung: gw.STREUUNG,
