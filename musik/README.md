@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiger Hauch](2026-12-25T23-28-23.mid) ([Noten](2026-12-25T23-28-23.json)) | 2026-12-25 | 26 s | 112 bpm | klavier, bass, glocken, cello |
 | [Frostiger Hauch](2026-12-25T23-22-39.mid) ([Noten](2026-12-25T23-22-39.json)) | 2026-12-25 | 40 s | 96 bpm | klavier, bass, glocken |
 | [Frostiger Hauch](2026-12-25T23-17-07.mid) ([Noten](2026-12-25T23-17-07.json)) | 2026-12-25 | 12 s | 82 bpm | klavier, bass, glocken, cello |
 | [Kosmischer Staub](2026-12-25T21-54-35.mid) ([Noten](2026-12-25T21-54-35.json)) | 2026-12-25 | 41 s | 94 bpm | klavier, bass, glocken |
