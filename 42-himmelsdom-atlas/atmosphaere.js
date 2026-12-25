@@ -216,13 +216,19 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   _zodiakalStaubGruppe = new THREE.Group();
   const kuppelGeo = new THREE.SphereGeometry(105, 32, 24);
   const staubMat = new THREE.ShaderMaterial({
-    uniforms: { uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.38), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    uniforms: { 
+      uStaubDichte: getPipe()?.holeUniform("uStaubDichte", 0.38), 
+      uZeit: getPipe()?.holeUniform("uZeit", 0) 
+    },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_STAUB_FRAGMENT,
-    transparent: true, depthWrite: false, side: THREE.BackSide
+    transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending
   });
   const zodMat = new THREE.ShaderMaterial({
-    uniforms: { uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.55), uZeit: getPipe()?.holeUniform("uZeit", 0) },
+    uniforms: { 
+      uZodiakalStaerke: getPipe()?.holeUniform("uZodiakalStaerke", 0.55), 
+      uZeit: getPipe()?.holeUniform("uZeit", 0) 
+    },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_ZODIAKAL_FRAGMENT,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide
