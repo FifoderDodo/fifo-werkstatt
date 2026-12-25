@@ -7816,3 +7816,12 @@ Vorher verstanden: In diesem Schritt werden 3D-Sternbild- und Hauptstern-Beschri
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden teilweise als unnatürlich große, unscharfe Lichtflecken dargestellt, was den optischen Gesamteindruck stört. Die UI-Elemente wie das Sektor-Radar links oben und das Orion-Infofenster rechts oben nehmen signifikanten Raum ein, wirken jedoch in die Szene integriert. Die visuelle Dars Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'aktiviereSternFunkeln(sternMesh);\n  verfeinereClusterLeuchten(zielGruppe, sternM').)
 ```
+
+## Teil 837 (25.12.2026 10:42)
+Vorher verstanden: Wir gestalten die 3D-Beschriftungen für Hauptsterne und Sternbilder in himmelsKompass.js größer, kontrastreicher und mit dunklem, gläsernen Hintergrund-Badge um. Bei falscher Skalierung oder fehlendem Y-Offset könnten sich benachbarte Labels überdecken oder unleserlich werden.
+
+3D-Labels in himmelsKompass.js durch knackigere Canvas-Texturen, leuchtende Marker, Höhenversatz zur Entzerrung und bessere Blickfeld-Skalierung optimiert. Meilenstein M249 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
