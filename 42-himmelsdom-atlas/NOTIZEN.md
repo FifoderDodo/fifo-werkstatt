@@ -7906,3 +7906,12 @@ Meilenstein in PLAN.md eingefügt und das CSS der index.html für einen edleren 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 847 (25.12.2026 14:26)
+Vorher verstanden: Der untere HUD-Bereich hat eine störende Überlagerung der Hinweisbox mit dem Atlas-Katalogcontainer, und das Atlas-Panel schneidet Werkzeuge bei 110px ab; zudem fehlt eine sichtbare Hintergrund-Zwischendominante für plastische Raumtiefe. Durch Entflechtung und Zentrierung der Hinweisbox, Anhebung der Containerhöhe und eine stimmige Tiefen-Vignette wird der Nachthimmel sofort sichtbarer, klarer und
+
+Hinweisbox auf der unteren Achse zentriert und entkoppelt, Atlas-Container auf 155px erweitert um Kantenkollisionen zu lösen, und kosmische Hintergrund-Vignette für mehr Bildtiefe verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
