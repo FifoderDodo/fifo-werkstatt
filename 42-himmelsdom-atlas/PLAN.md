@@ -71,9 +71,9 @@
 ## Meilensteine Version 268 (Nächste Hauptversion)
 - [x] M247: Brillante Sternpunkte & sichtbare 4-fach Beugungs-Spikes (klare Größen-Hierarchie von feinen Hintergrundsternen bis zu strahlenden Hauptsternen mit Airy-Disk und Spikes).
 - [x] Politur: Tote Shader-Konstanten & ungenutzte Uniforms (`uScharfstellung`, `uGasSchichtungen`, `uGasWeichheit`) entfernen, Katalog-HUD-Höhe & Listen-Kontrast verbessern sowie Batch-Export-Guard ergänzen.
-- [ ] M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
+- [x] M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
 - [ ] M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
 - [ ] M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
 
 ## Nächstes Mal
-M248 umsetzen: Das Milchstraßen-Band und Deep-Sky-Objekte (Orionnebel, Plejaden, Andromeda) plastischer und räumlich tiefer am Nachthimmel herausarbeiten.
+M249 umsetzen: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen mit gut lesbaren Texten und transparenter Hintergrund-Rahmung am Nachthimmel schärfen.
