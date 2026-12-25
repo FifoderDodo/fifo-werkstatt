@@ -7960,3 +7960,12 @@ Visuelle Intensität von Zodiakallicht und Staubfilamenten in `himmel.js` gestei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 853 (25.12.2026 16:42)
+Vorher verstanden: In diesem Schritt werden das Zodiakallicht und die interstellaren Staubfilamente visuell so verstärkt, dass sie als eigenständige Tiefenebenen im Shader deutlich erkennbar sind. Dabei kann eine zu hohe Opazität die Sterne verdecken, weshalb die Maskierung durch die galaktische Ebene und den Horizont präzise justiert wird.
+
+Die Shader-Parameter für das Zodiakallicht und die Staubfilamente in `himmel.js` wurden für höhere Sichtbarkeit optimiert und die UI-Breite in `index.html` leicht reduziert, um dem Sternenhimmel mehr Raum zu geben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
