@@ -7779,3 +7779,12 @@ In `himmel.js` wurde die Funktion `erzeugeDeepSkyObjekte` erweitert, um für Ple
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 833 (25.12.2026 08:51)
+Vorher verstanden: Dieser Schritt setzt M248 um, indem er die Milchstraße durch eine feiner abgestimmte Shader-Logik (höhere Frequenz-Varianz in der Fragment-Maske) plastischer gestaltet und die Deep-Sky-Objekte (M42, M45, M31) durch eine räumlichere, additive Staffelung der Sprites in der Tiefe glättet. Risiken sind Überblendungen der Lichtflächen zu Klumpen, was durch striktere Alpha-Clamping-Werte in den Fragment
+
+In `himmel.js` wurden die Fragment-Shader für `DeepSkyObjekte` und die `GalaktischenGaswolken` verfeinert, um eine bessere räumliche Parallaxe und schärfere filamentäre Strukturen zu erreichen. Zudem wurden die Shader-Uniform-Defaults in `atmosphaere.js` angepasst, um die Cluster-Leuchtkraft für mehr Plastizität zu straffen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
