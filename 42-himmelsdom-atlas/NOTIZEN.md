@@ -8027,3 +8027,12 @@ Implementierung der M253-Shader-Fragmente in `atmosphaere.js` unter Nutzung der 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 860 (25.12.2026 18:33)
+Vorher verstanden: Dieser Schritt implementiert M253, indem er die Shader-Logik für interstellare Staubfilamente und Zodiakallicht-Tiefenebenen durch die zentrale `RenderPipeline` optimiert und in `atmosphaere.js` korrekt einbettet. Dabei wird das Rauschen durch eine leistungseffiziente Sinus-Interpolation ersetzt, um Texture-Lookups zu vermeiden und die Performance zu sichern.
+
+Die Staub- und Zodiakallicht-Fragmente wurden in die zentrale `atmosphaere.js` integriert und die RenderPipeline-Initialisierung erweitert; redundante Shader-Definitionen wurden bereinigt. FRAGE: Wäre für noch realistischere Staubfilamente eine prozedurale Noise-Textur auf der GPU (per `DataTexture`) performanter als die aktuelle Sinus-Approximation? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
