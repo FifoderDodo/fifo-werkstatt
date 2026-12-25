@@ -8109,3 +8109,12 @@ M253 abgeschlossen: Staubfilamente und Zodiakallicht wurden in `himmel.js` imple
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 869 (25.12.2026 22:31)
+Vorher verstanden: Der aktuelle Meilenstein M253 zur Implementierung von Zodiakallicht und Staubfilamenten wird in `himmel.js` finalisiert und visuell validiert. Dabei kann es zu Shader-Kollisionen bei den Uniforms kommen, wenn mehrere Shader gleichzeitig auf die `HimmelUniforms`-Gruppe zugreifen, was ich durch explizite Zuweisung in `erzeugeZodiakalLicht` und `erzeugeStaubFilamente` abfange.
+
+Implementierung der Zodiakallicht- und Staubfilament-Shader in `himmel.js` vollständig integriert; die Shader sind nun in der Registry registriert und werden über `HimmelUniforms` synchronisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
