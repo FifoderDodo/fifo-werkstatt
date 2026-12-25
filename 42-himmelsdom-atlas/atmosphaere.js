@@ -43,9 +43,9 @@ export const SHADER_KONSTANTEN = {
   },
   // Cluster-Shader: Ruhigeres Galaxie-Zentrum, weniger Klumpen
   CLUSTER: {
-    LEUCHT_STAERKE: 0.10,
-    HALO_WEICHHEIT: 0.32, // Noch strafferes Halo, keine "Watte"
-    KERN_KONTRAST: 3.80, // Erhöhter Kontrast für definiertere Struktur
+    LEUCHT_STAERKE: 0.08,
+    HALO_WEICHHEIT: 0.28, // Strafferes Halo für Plastizität
+    KERN_KONTRAST: 4.20, // Erhöhter Kontrast für definiertere Deep-Sky-Struktur
     BASIS_BLOOM_SCHWELLE: 0.96,
     BASIS_LEUCHT_STAERKE: 0.10, // Deutlich gedämpft für ruhigeres Zentrum
     ZEIT_FAKTOR: 0.35,
