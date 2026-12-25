@@ -7888,3 +7888,12 @@ Feinere Partikel-Ebenen für visuelle Tiefe im Atlas hinzugefügt und Animatione
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die grafische Darstellung der Sterne als simple, unnatürliche Quadrate statt Punkten wirkt technisch und klobig. Die UI-Elemente wie das Radar und das Infofenster nehmen einen signifikanten Teil des Sichtfeldes ein, was die Immersion stört. Die Linienverbindungen der Sternbilder wirken sehr grob. De Behebe genau das.
 ```
+
+## Teil 845 (25.12.2026 13:44)
+Vorher verstanden: Massive weiße Fokus-Rauten und grobe Sternknoten stören die Immersion am Nachthimmel; ich verkleinere die Knoten, ersetze die massiven Rauten durch filigrane Quadranten-Marker und ergänze eine zarte Partikel-Ebene entlang des Fokus-Rings.
+
+Fokus-Rahmung mit feiner Partikelebene und schlanken Quadranten-Markern veredelt, Sternknoten zarter skaliert und Meilensteine für Version 275 in PLAN.md angelegt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
