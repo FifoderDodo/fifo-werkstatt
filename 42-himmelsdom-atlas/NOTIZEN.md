@@ -7991,3 +7991,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (A
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: Atmosphärische Extinktion & Rayleigh-Streuung\nconst ZODIAKAL_FRAGMENT =').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: '// M195: Atmosphärische Extinktion & Rayleigh-Streuung\nconst ZODIAKAL_FRAGMENT =').)
 ```
+
+## Teil 856 (25.12.2026 17:24)
+Vorher verstanden: In diesem Schritt implementiere ich die visuellen Schichten für interstellares Staubleuchten und das linsenförmige Zodiakallicht, um dem Himmel mehr Tiefe zu verleihen. Zudem optimiere ich das HUD-Layout (schmalerer Katalog, kompaktere Infokarte), um die Immersion zu steigern und die Kritik an der unruhigen Typografie aufzugreifen.
+
+M253-Shader für Staubfilamente und Zodiakallicht in `atmosphaere.js` integriert; HUD-Breite im CSS von `index.html` für bessere Übersicht reduziert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
