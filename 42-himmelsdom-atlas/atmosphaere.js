@@ -37,18 +37,7 @@ export const SHADER_KONSTANTEN = {
     GROESSE_NAH_FAKTOR: 1.08,
     GROESSE_INTENSITAET_FAKTOR: 0.28,
     DOM_TIEFE_GROESSE_FAKTOR: 0.78,
-    RAND_WEICH_GLATT_START: 0.90,
-    RAND_WEICH_GLATT_ENDE: 0.05,
     TAA_KERN_DAempfung: 0.25,
-    HALO_EXPONENT: 42.0, // Frost-Optik: Minimales, fast unsichtbares Halo
-    HALO_BASE: 0.0001,
-    HALO_INTENSITAET_FAKTOR: 0.0002,
-    HALO_INTENSITAET_GLATT_START: 0.92,
-    KERN_MULTIPLIKATOR: 4.2,
-    HALO_MULTIPLIKATOR: 0.015, // Halo auf Minimum reduziert für Punkt-Schärfe
-    SPEKTRAL_KERN_GLATT_START: 0.0,
-    SPEKTRAL_KERN_GLATT_ENDE: 0.8,
-    SPEKTRAL_KERN_FAKTOR: 0.35,
     // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
     MIKRO_DAempfung: 0.85
   },
@@ -73,12 +62,7 @@ export const SHADER_KONSTANTEN = {
     PUNKTGROESSE_MIN_Z: 20.0,
     PUNKTGROESSE_MIN: 0.65,
     PUNKTGROESSE_MAX: 1.6,
-    DOM_TIEFE_GROESSE_FAKTOR: 0.75,
-    GAUSS_FAKTOR: 10.0, // Straffere Gauß-Verteilung für weniger Verwaschenheit
-    GAUSS_ABFALL: 1.0,
-    KERN_POTENZ_BASE: 1.0,
-    KERN_FAKTOR: 0.22,
-    ALPHA_KERN_FAKTOR: 0.15
+    DOM_TIEFE_GROESSE_FAKTOR: 0.75
   },
   // M195: Atmosphärische Extinktion & Rayleigh-Streuung
   ATMOSPHAERE: {
@@ -105,9 +89,7 @@ export const SHADER_KONSTANTEN = {
     RAYLEIGH: 0.7,
     MIE: 0.15,
     ABSORPTION: 0.12,
-    ANIM_SPEED: 0.08,
-    SCHICHTUNGEN: 4.0,
-    WEICHHEIT: 0.35
+    ANIM_SPEED: 0.08
   }
 };
 
@@ -154,9 +136,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uGasRayleigh: gw.RAYLEIGH,
     uGasMie: gw.MIE,
     uGasAbsorption: gw.ABSORPTION,
-    uGasAnimSpeed: gw.ANIM_SPEED,
-    uGasSchichtungen: gw.SCHICHTUNGEN,
-    uGasWeichheit: gw.WEICHHEIT
+    uGasAnimSpeed: gw.ANIM_SPEED
   };
 
   Object.entries(uniforms).forEach(([key, val]) => pipe.holeUniform(key, val));
@@ -535,8 +515,6 @@ export function konfiguriereGaswolkenUniforms(opt = {}) {
   pipe.updateUniform("uGasMie", opt.mie ?? 0.15);
   pipe.updateUniform("uGasAbsorption", opt.absorption ?? 0.12);
   pipe.updateUniform("uGasAnimSpeed", opt.animSpeed ?? 0.08);
-  pipe.updateUniform("uGasSchichtungen", opt.schichtungen ?? 4.0);
-  pipe.updateUniform("uGasWeichheit", opt.weichheit ?? 0.35);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
