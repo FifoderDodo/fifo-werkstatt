@@ -7861,3 +7861,12 @@ M250 umgesetzt: Dynamische Sternknoten mit pulsierenden Leuchtkränzen, kräftig
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als flache, teilweise etwas grobe geometrische Lichtpunkte dargestellt. Das Interface überlagert signifikante Bereiche des Bildschirms, insbesondere die Sektor-Radar-Karte und die Infobox oben rechts. Es gibt eine leichte visuelle Unruhe durch die Vielzahl an schwebenden Textboxen, Behebe genau das.
 ```
+
+## Teil 842 (25.12.2026 12:31)
+Vorher verstanden: Dieser Schritt setzt M250 um: Fokussierte Sternbilder erhalten an ihren Verbindungsecken leuchtende, pulsierende Sternknoten sowie eine ruhige 3D-Fokus-Rahmung mit feinen Diamant-Markern. Gleichzeitig werden UI-Hintergründe und Labels transparenter abgestimmt, damit das Interface das Himmelsbild nicht überlagert.
+
+Elegante Sternknoten-Verbindungen für fokussierte Sternbilder und ruhige 3D-Fokus-Rahmung in `himmelsKompass.js` integriert. HUD-Transparenz und Label-Größen für optimale Übersicht über den Nachthimmel verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
