@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Stille Nacht im Dodo-Dom
 2026-12-25
 
-![Stille Nacht im Dodo-Dom](20261225-222002.svg)
+![Stille Nacht im Dodo-Dom](20261225-222523.svg)
 
 ### Frostige Einsamkeit
 2026-12-25
