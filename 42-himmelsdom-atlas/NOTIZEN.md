@@ -7797,3 +7797,12 @@ Vorher verstanden: In diesem Schritt wird Meilenstein M248 umgesetzt, um das leu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 835 (25.12.2026 09:51)
+Vorher verstanden: Ich vertiefe das Milchstraßen-Band durch dreischichtige Parallaxe mit Dunkelnebel-Absorptionsadern und hellem Gasleuchten sowie plastischen Deep-Sky-Knoten (Orionnebel, Plejaden, Andromeda und Praesepe-Sternhaufen). Dabei muss geachtet werden, dass additive Nebelschichten auf allen Bildschirmen performant bleiben und Sterne nicht überstrahlt werden.
+
+Dreischichtiges Milchstraßen-Band mit Staub-Absorptionsbändern in `himmel.js` verfeinert und Deep-Sky-Objekte um mehrschichtige Emissions-/Reflexionsnebel und Sternhaufen-Staub erweitert. `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
