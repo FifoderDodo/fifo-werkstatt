@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenlicht: Himmelsdom
+2026-12-25
+
+![Sternenlicht: Himmelsdom](20261225-130835.svg)
+
 ### Stolzer Winter-Dodo
 2026-12-25
 
