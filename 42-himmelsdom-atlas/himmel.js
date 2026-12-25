@@ -455,25 +455,24 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
   });
 }
 
-// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik)
+// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik) - Visuell verstärkt
 const ZODIAKAL_FRAGMENT = `
   layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
   void main() {
     vec3 d = normalize(vDir);
     float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float maske = exp(-ekliptik * ekliptik * 24.0); // Breiterer Lichtkegel
-    float horiz = smoothstep(-0.35, 0.25, d.y + 0.2);
-    // Zentrum stärker betont für Sichtbarkeit
-    float zentrum = exp(-length(d - normalize(vec3(0.1, -0.02, -0.98))) * 1.4);
-    vec3 farbe = vec3(1.0, 0.92, 0.72) * (maske * 0.65 + zentrum * 1.2) * horiz;
-    float alpha = (maske * 0.55 + zentrum * 0.35) * horiz;
-    if (alpha < 0.005) discard;
+    float maske = exp(-ekliptik * ekliptik * 16.0); 
+    float horiz = smoothstep(-0.4, 0.4, d.y + 0.25);
+    float kegel = exp(-length(d - normalize(vec3(0.12, -0.05, -0.95))) * 1.1);
+    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.75 + kegel * 1.5) * horiz;
+    float alpha = clamp((maske * 0.45 + kegel * 0.8) * horiz, 0.0, 0.8);
+    if (alpha < 0.01) discard;
     gl_FragColor = vec4(farbe, alpha);
   }
 `;
 
-// M253: Shader-Logik für interstellare Staubfilamente (dunkle "Risse" & faserige Struktur)
+// M253: Shader-Logik für interstellare Staubfilamente - Feinere, sichtbarere Struktur
 const STAUB_FILAMENT_FRAGMENT = `
   layout (std140) uniform HimmelUniforms { float uZeit; };
   varying vec3 vDir;
@@ -483,19 +482,21 @@ const STAUB_FILAMENT_FRAGMENT = `
     return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
                mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
   }
+  float fbm(vec3 p) {
+    float s = 0.0, a = 0.5;
+    for(int i=0; i<3; i++) { s += a * noise(p); p *= 2.1; a *= 0.5; }
+    return s;
+  }
   void main() {
     vec3 d = normalize(vDir);
-    float t = uZeit * 0.025;
-    // Ridge-Noise für fädige Strukturen
-    float f1 = 1.0 - abs(noise(d * 12.0 + vec3(t, t*0.1, 0.0)) - 0.5) * 2.0;
-    float f2 = 1.0 - abs(noise(d * 24.0 - vec3(0.0, t*0.2, 0.5)) - 0.5) * 2.0;
-    float filament = smoothstep(0.4, 0.95, f1 * 0.6 + f2 * 0.4);
-    // Konzentration auf galaktisches Band
-    float galRegion = exp(-d.y * d.y * 6.5);
-    float alpha = filament * 0.55 * galRegion;
-    // Dunkle Umbra-Farbe mit leichtem Blau-Stich (Reflexion)
-    vec3 col = mix(vec3(0.01, 0.008, 0.012), vec3(0.08, 0.12, 0.18), noise(d * 15.0));
-    if (alpha < 0.01) discard;
+    float t = uZeit * 0.015;
+    float f1 = 1.0 - abs(fbm(d * 18.0 + vec3(t, 0.0, t*0.1)) - 0.5) * 2.0;
+    float f2 = 1.0 - abs(fbm(d * 42.0 - vec3(t*0.2, t, 0.0)) - 0.5) * 2.0;
+    float filament = smoothstep(0.45, 0.85, f1 * 0.55 + f2 * 0.45);
+    float galRegion = exp(-d.y * d.y * 12.0);
+    float alpha = filament * 0.75 * galRegion;
+    vec3 col = mix(vec3(0.005, 0.004, 0.008), vec3(0.04, 0.06, 0.12), noise(d * 22.0));
+    if (alpha < 0.02) discard;
     gl_FragColor = vec4(col, alpha);
   }
 `;
