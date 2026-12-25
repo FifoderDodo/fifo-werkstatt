@@ -7707,3 +7707,12 @@ In PLAN.md wurden die Meilensteine M247–M250 für Version 268 angelegt und M24
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 825 (25.12.2026 01:04, von Fifos KI)
+Vorher verstanden: Eine Politur-Runde vor M248 durchführen, indem tote Shader-Konstanten und ungenutzte Uniforms (`uScharfstellung`, `uGasSchichtungen`, `uGasWeichheit`) bereinigt, ein Null-Guard beim Batch-Export ergänzt sowie die Katalog-HUD-Höhe und Glas-Kontrastlesbarkeit auf dem Screenshot sichtbar verbessert werden.
+
+Meilenstein „Politur“ vor M248 in PLAN.md eingetragen und umgesetzt: 18 ungenutzte Shader-Konstanten sowie 3 tote Uniforms aus `atmosphaere.js`, `SceneBootstrap.js` und `app.js` entfernt, Null-Guard für `exportProzent` in `katalogUI.js` ergänzt und das Katalog-HUD in `index.html` für 5 sauber sichtbare Einträge und höheren Glas-Kontrast angepasst (`SELBSTTEST OK`, `BROWSER OK`, keine Konsolenfehle
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
