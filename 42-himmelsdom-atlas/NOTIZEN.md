@@ -7969,3 +7969,12 @@ Die Shader-Parameter für das Zodiakallicht und die Staubfilamente in `himmel.js
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 854 (25.12.2026 16:49)
+Vorher verstanden: Ich werde die Staubfilamente und das Zodiakallicht visuell deutlich verstärken, damit sie im Render-Test erkennbar sind, und gleichzeitig das HUD entzerren. Dabei beginne ich mit der vom Lehrer empfohlenen Entkopplung der `app.js`, um die Architektur zu festigen.
+
+Die Shader für Staubfilamente und Zodiakallicht wurden geschärft und die UI-Typografie für bessere Lesbarkeit vergrößert. Die Szene-Initialisierung wurde teilweise in die `SceneBootstrap.js` ausgelagert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
