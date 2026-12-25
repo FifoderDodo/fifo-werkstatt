@@ -8009,3 +8009,12 @@ Staub- und Zodiakal-Shader in `atmosphaere.js` intensiviert (höhere Deckkraft, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 858 (25.12.2026 18:06)
+Vorher verstanden: Der Meilenstein M253 soll interstellare Staubfilamente und Zodiakallicht sichtbar machen, die bisher zwar im Code angelegt, aber visuell zu schwach waren. Dazu werden die Shader-Intensitäten erhöht, die Farbwahl der Staubwolken auf kontrastreiches Braun angepasst und die Rausch-Strukturen verfeinert.
+
+Shader für Staubfilamente und Zodiakallicht in `atmosphaere.js` durch höhere Exponenten und intensivere Grundwerte geschärft. Farbschema des galaktischen Staubs auf warme Brauntöne geändert, um sich besser vom tiefblauen Hintergrund abzuheben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
