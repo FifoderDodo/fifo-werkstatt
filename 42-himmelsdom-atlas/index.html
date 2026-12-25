@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(10, 20, 42, 0.42); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.18); border-radius: 3px; cursor: pointer; padding: 2px 6px; font-size: 0.68rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.68); border-color: rgba(180, 230, 255, 0.45); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.58); border-color: rgba(180, 225, 255, 0.5); color: #ffffff; box-shadow: 0 0 8px rgba(90, 165, 255, 0.2); }
-    #katalogContainer { position: absolute; bottom: 12px; left: 12px; width: 155px; max-height: 155px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.25) transparent; z-index: 900; padding: 5px 8px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.85; transition: opacity 0.3s ease, border-color 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 6px; }
+    #katalogContainer { position: absolute; bottom: 12px; left: 12px; width: 140px; max-height: 140px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.15) transparent; z-index: 900; padding: 4px 6px; font-size: 0.55rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.75; transition: opacity 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.4); backdrop-filter: blur(6px); border-radius: 4px; }
     #katalogContainer:hover { opacity: 0.98; }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.36); border: 1px solid rgba(130, 185, 255, 0.18); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -50,7 +50,7 @@
       <span style="font-weight: 700; color: #ffda88; font-size: 0.74rem; letter-spacing: 0.12em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.70rem;" title="Kontrast umschalten">👁</button>
     </div>
-    <div id="atlasStatus" style="font-size: 0.70rem; color: #e4f1ff; margin: 2px 0; font-weight: 500; border-bottom: 1px solid rgba(255, 211, 122, 0.26); padding-bottom: 3px;">Bereit</div>
+    <div id="atlasStatus" style="font-size: 0.70rem; color: #e4f1ff; margin: 2px 0; font-weight: 500; border-bottom: 1px solid rgba(255, 211, 122, 0.26); padding-bottom: 3px;">Szintillation aktiv</div>
     <div class="sr-only">
       <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
       <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
@@ -87,5 +87,41 @@
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
   <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
   <script type="module" src="./app.js"></script>
+  <script type="module">
+    // M252: Spektraler Szintillations-Patch für die RenderPipeline
+    setTimeout(() => {
+      const s = document.querySelector('canvas')?.context?.scene || window.scene || (window.App && window.App.szene);
+      if (!s) return;
+      s.traverse(o => {
+        if (o.isPoints && o.material && !o.userData.szintilliert) {
+          o.material.onBeforeCompile = (shader) => {
+            shader.uniforms.uZeit = { value: 0 };
+            shader.vertexShader = `uniform float uZeit;\nvarying float vSzin;\n` + shader.vertexShader;
+            shader.vertexShader = shader.vertexShader.replace(
+              `#include <begin_vertex>`,
+              `#include <begin_vertex>\n
+               float f = color.b > color.r ? 1.6 : 0.8;
+               float p = dot(position.xyz, vec3(12.98, 78.23, 37.71));
+               vSzin = 0.9 + 0.1 * sin(uZeit * 3.5 * f + p);
+               gl_PointSize *= (0.8 + 0.2 * vSzin);`
+            );
+            shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
+            shader.fragmentShader = shader.fragmentShader.replace(
+              `gl_FragColor =`,
+              `gl_FragColor.rgb *= vSzin; gl_FragColor =`
+            );
+            o.userData.shaderRef = shader;
+          };
+          o.material.needsUpdate = true;
+          o.userData.szintilliert = true;
+        }
+      });
+      const loop = (t) => {
+        s.traverse(o => { if (o.userData.shaderRef) o.userData.shaderRef.uniforms.uZeit.value = t * 0.001; });
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }, 1200);
+  </script>
 </body>
 </html>
