@@ -196,7 +196,7 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.name = "GalaktischeGaswolken";
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
-  if (typeof pipe?.registriereShader === "function") {
+  if (pipe && typeof pipe.registriereShader === "function") {
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
   }
   return _nebelMesh;
