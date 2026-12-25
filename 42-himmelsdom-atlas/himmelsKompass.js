@@ -21,7 +21,82 @@ let _tierkreisKnoten = [], _aequinoktialKnoten = [], _sonnenMarker = null;
 let _sonnenWinkel = THREE.MathUtils.degToRad(258), _letzteAnimZeit = performance.now() * 0.001;
 let _radarCanvas = null, _radarCtx = null, _radarInfoEl = null, _radarPunkte = [];
 let _radarHoverIdx = -1, _radarAktivesSb = null, _radarLetzterWinkel = 0;
+let _sternKnotenGruppe = null, _fokusRahmenGruppe = null;
 const _blickrichtung = new THREE.Vector3();
+
+function aktualisiereFokusKnotenUndRahmen(sb) {
+  if (!_sternKnotenGruppe || !_fokusRahmenGruppe) return;
+  _sternKnotenGruppe.clear();
+  _fokusRahmenGruppe.clear();
+  if (!sb || !sb.indices) return;
+
+  const sternPos = gibSternPositionen();
+  if (!sternPos) return;
+
+  const benutzteIndices = new Set();
+  const zentrum = new THREE.Vector3();
+  let anzahl = 0;
+
+  sb.indices.forEach(([a, b]) => {
+    if (sternPos[a]) { benutzteIndices.add(a); zentrum.add(sternPos[a]); anzahl++; }
+    if (sternPos[b]) { benutzteIndices.add(b); zentrum.add(sternPos[b]); anzahl++; }
+  });
+  if (!anzahl) return;
+  zentrum.divideScalar(anzahl);
+
+  let maxRadius = 2.0;
+  benutzteIndices.forEach(idx => {
+    const p = sternPos[idx];
+    const dist = p.distanceTo(zentrum);
+    if (dist > maxRadius) maxRadius = dist;
+  });
+
+  const nodeGeo = new THREE.SphereGeometry(0.48, 12, 12);
+  const colHex = sb.farbe || 0x7fd4ff;
+
+  benutzteIndices.forEach(idx => {
+    const pos = sternPos[idx];
+    const nodeMat = new THREE.MeshBasicMaterial({
+      color: colHex,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending
+    });
+    const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+    mesh.position.copy(pos);
+    mesh.userData = { basisPos: pos.clone(), phase: idx * 0.4 };
+    _sternKnotenGruppe.add(mesh);
+  });
+
+  const rahmenRadius = maxRadius * 1.22;
+  const ringGeo = new THREE.TorusGeometry(rahmenRadius, 0.08, 8, 64);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: colHex,
+    transparent: true,
+    opacity: 0.45,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+
+  const diamantGeo = new THREE.OctahedronGeometry(0.65, 0);
+  const diamantMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending
+  });
+
+  for (let i = 0; i < 4; i++) {
+    const w = (i * Math.PI) / 2;
+    const dm = new THREE.Mesh(diamantGeo, diamantMat);
+    dm.position.set(Math.cos(w) * rahmenRadius, Math.sin(w) * rahmenRadius, 0);
+    ringMesh.add(dm);
+  }
+
+  ringMesh.position.copy(zentrum);
+  _fokusRahmenGruppe.add(ringMesh);
+}
 
 function erzeugeMedaillonTextur(symbol, name, gradText) {
   const canvas = document.createElement("canvas");
@@ -207,8 +282,13 @@ export function erzeugeHimmelsRinge(szene) {
   _sonnenMarker.position.set(Math.cos(_sonnenWinkel) * EKLIPTIK_RADIUS, 0, Math.sin(_sonnenWinkel) * EKLIPTIK_RADIUS);
   ekliptikGruppe.add(_sonnenMarker);
 
+  _sternKnotenGruppe = new THREE.Group();
+  _sternKnotenGruppe.name = "SternKnotenGruppe";
+  _fokusRahmenGruppe = new THREE.Group();
+  _fokusRahmenGruppe.name = "FokusRahmenGruppe";
+
   _ringeGruppe.add(ekliptikGruppe);
-  szene.add(_ringeGruppe, _meridianGruppe, _lokaleGruppe);
+  szene.add(_ringeGruppe, _meridianGruppe, _lokaleGruppe, _sternKnotenGruppe, _fokusRahmenGruppe);
   return _ringeGruppe;
 }
 
@@ -229,6 +309,20 @@ export function aktualisiereHimmelsKompass(kamera) {
     const puls = 0.5 + 0.5 * Math.sin(jetzt * 1.6 + ak.userData.phase);
     ak.scale.setScalar(0.95 + puls * 0.2);
     ak.userData.ringMat.opacity = 0.55 + puls * 0.35;
+  }
+
+  if (_sternKnotenGruppe && _sternKnotenGruppe.children.length > 0) {
+    _sternKnotenGruppe.children.forEach(node => {
+      const puls = 0.85 + 0.3 * Math.sin(jetzt * 3.5 + node.userData.phase);
+      node.scale.setScalar(puls);
+    });
+  }
+
+  if (_fokusRahmenGruppe && _fokusRahmenGruppe.children.length > 0 && kamera) {
+    _fokusRahmenGruppe.children.forEach(rahmen => {
+      rahmen.lookAt(kamera.position);
+      rahmen.rotation.z += dt * 0.15;
+    });
   }
 
   if (_sonnenMarker) {
@@ -283,7 +377,10 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
     return { sb, dir, farbe: "#" + new THREE.Color(sb.farbe || 0x88ccff).getHexString() };
   }).filter(Boolean);
 
-  Store.subscribe("fokus:wechsel", p => { _radarAktivesSb = p?.sternbild || null; });
+  Store.subscribe("fokus:wechsel", p => {
+    _radarAktivesSb = p?.sternbild || null;
+    aktualisiereFokusKnotenUndRahmen(_radarAktivesSb);
+  });
   const findePunkt = (ev) => {
     const rect = _radarCanvas.getBoundingClientRect();
     const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
@@ -354,9 +451,9 @@ function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
   const ctx = c.getContext("2d");
   
   // Kontrastreicher, gläserner 3D-Hintergrund-Badge mit scharfem Glow-Rand
-  ctx.fillStyle = "rgba(4, 12, 32, 0.92)";
+  ctx.fillStyle = "rgba(4, 12, 32, 0.72)";
   ctx.strokeStyle = farbe;
-  ctx.lineWidth = 3.8;
+  ctx.lineWidth = 2.6;
   ctx.beginPath();
   if (ctx.roundRect) {
     ctx.roundRect(8, 8, 496, 112, 24);
@@ -403,9 +500,9 @@ function erzeugeSternbildBadgeTextur(name, kuerzel, farbeHex) {
   const ctx = c.getContext("2d");
 
   // Edle Sternbild-Badge (Gold/Smaragd Glow mit dunklem Glas)
-  ctx.fillStyle = "rgba(6, 16, 42, 0.95)";
+  ctx.fillStyle = "rgba(6, 16, 42, 0.72)";
   ctx.strokeStyle = farbeHex;
-  ctx.lineWidth = 4.2;
+  ctx.lineWidth = 2.8;
   ctx.beginPath();
   if (ctx.roundRect) {
     ctx.roundRect(10, 10, 492, 108, 28);
