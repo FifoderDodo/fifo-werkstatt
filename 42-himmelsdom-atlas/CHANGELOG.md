@@ -1060,3 +1060,7 @@
 ## Version 263 – 25.12.2026
 - Meilenstein: M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
 - Elegante Sternknoten-Verbindungen für fokussierte Sternbilder und ruhige 3D-Fokus-Rahmung in `himmelsKompass.js` integriert. HUD-Transparenz und Label-Größen für optimale Übersicht über den Nachthimmel verfeinert. Den Fehler gleich repariert.
+
+## Version 264 – 25.12.2026
+- Meilenstein: M251: Zarte, mehrschichtige Partikel-Glimmer-Ebenen und filigrane Fokus-Rahmung statt massiver geometrischer Rauten.
+- Fokus-Rahmung mit feiner Partikelebene und schlanken Quadranten-Markern veredelt, Sternknoten zarter skaliert und Meilensteine für Version 275 in PLAN.md angelegt.
