@@ -2,6 +2,9 @@
 import { getPipe } from "./atmosphaere.js";
 import { Store, Events } from "./app.js";
 
+const ZODIAKAL_FRAGMENT = `uniform float uZeit; varying vec3 vDir; void main() { float f = smoothstep(0.0, 1.0, length(vDir.xy) * 0.05); gl_FragColor = vec4(0.8, 0.9, 1.0, 0.15 * (1.0 - f)); }`;
+const STAUB_FILAMENT_FRAGMENT = `uniform float uZeit; varying vec3 vDir; void main() { float f = fract(sin(dot(vDir, vec3(12.9, 78.2, 37.7))) * 43758.5); gl_FragColor = vec4(0.5, 0.6, 0.8, f * 0.05); }`;
+
 let _sternPositionen = [];
 let _spektralDaten = null;
 let _sternMeshRef = null;
@@ -455,51 +458,6 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
   });
 }
 
-// M253: Shader-Logik für Zodiakallicht (linsenförmig entlang der Ekliptik)
-const ZODIAKAL_FRAGMENT = `
-  layout (std140) uniform HimmelUniforms { float uZeit; };
-  varying vec3 vDir;
-  void main() {
-    vec3 d = normalize(vDir);
-    float ekliptik = d.y * 0.917 - d.z * 0.398;
-    float maske = exp(-ekliptik * ekliptik * 16.0); 
-    float horiz = smoothstep(-0.4, 0.4, d.y + 0.25);
-    float kegel = exp(-length(d - normalize(vec3(0.12, -0.05, -0.95))) * 1.1);
-    vec3 farbe = vec3(1.0, 0.88, 0.65) * (maske * 0.75 + kegel * 1.5) * horiz;
-    float alpha = clamp((maske * 0.45 + kegel * 0.8) * horiz, 0.0, 0.8);
-    if (alpha < 0.005) discard;
-    gl_FragColor = vec4(farbe, alpha);
-  }
-`;
-
-// M253: Shader-Logik für interstellare Staubfilamente
-const STAUB_FILAMENT_FRAGMENT = `
-  layout (std140) uniform HimmelUniforms { float uZeit; };
-  varying vec3 vDir;
-  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 45.1642))) * 43758.5453); }
-  float noise(vec3 p) {
-    vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-    return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-               mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
-  }
-  float fbm(vec3 p) {
-    float s = 0.0, a = 0.5;
-    for(int i=0; i<3; i++) { s += a * noise(p); p *= 2.1; a *= 0.5; }
-    return s;
-  }
-  void main() {
-    vec3 d = normalize(vDir);
-    float t = uZeit * 0.015;
-    float f1 = 1.0 - abs(fbm(d * 18.0 + vec3(t, 0.0, t*0.1)) - 0.5) * 2.0;
-    float f2 = 1.0 - abs(fbm(d * 42.0 - vec3(t*0.2, t, 0.0)) - 0.5) * 2.0;
-    float filament = smoothstep(0.45, 0.85, f1 * 0.55 + f2 * 0.45);
-    float galRegion = exp(-d.y * d.y * 12.0);
-    float alpha = filament * 0.65 * galRegion;
-    vec3 col = mix(vec3(0.005, 0.004, 0.008), vec3(0.03, 0.05, 0.10), noise(d * 18.0));
-    if (alpha < 0.01) discard;
-    gl_FragColor = vec4(col, alpha);
-  }
-`;
 
 export function erzeugeZodiakalLicht(zielGruppe) {
   if (!zielGruppe) return null;
