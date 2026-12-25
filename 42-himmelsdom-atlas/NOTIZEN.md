@@ -7716,3 +7716,12 @@ Meilenstein „Politur“ vor M248 in PLAN.md eingetragen und umgesetzt: 18 unge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 826 (25.12.2026 01:16, von Fifos KI)
+Vorher verstanden: Für M248 sollen das Milchstraßen-Band mit mehrschichtigen Filamenten und Dunkelwolken-Rissen sowie die Deep-Sky-Objekte (M42 Orionnebel, M45 Plejaden, M31 Andromeda) plastisch und direkt an den echten Sternbild-Koordinaten sichtbar werden. Dabei kann schiefgehen, dass die galaktische Ebene oder die Deep-Sky-Objekte durch veraltete Koordinaten außerhalb des Start-Blickfelds liegen oder sich additiv
+
+Meilenstein M248 umgesetzt und in `PLAN.md` abgehakt: `erzeugeDeepSpaceNebel` und `erzeugeSternenstaub` in `himmel.js` auf eine gemeinsame diagonale galaktische Ebene mit drei Tiefenschichten, warm-kaltem Farbverlauf und Dunkelwolken-Riss umgestellt sowie `erzeugeDeepSkyObjekte` in `app.js` nach `gruppiereSternbilderLokal` verschoben, sodass M42 Orionnebel, M45 Plejaden und M31 Andromeda plastisch
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
