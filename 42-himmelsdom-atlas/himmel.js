@@ -379,7 +379,8 @@ export function erzeugeDeepSkyObjekte(zielGruppe) {
   [[-0.9, 0.5, 1.2], [-0.4, 0.7, 1.0], [0.15, 0.4, 1.1], [0.55, 0.0, 1.15], [0.95, -0.3, 1.0], [0.35, -0.6, 0.9], [-0.2, -0.4, 0.95]].forEach(([x, y, s]) => {
     const sp = _dsSprite(pTex, s * 0.75, s * 0.75, 0.75, 0xccddee); sp.position.set(x * 1.8, y * 1.8, 0.2); plej.add(sp);
   });
-  plej.add(_dsSprite(_glowTex("rgba(100,150,255,0.25)", "rgba(40,80,200,0.12)", 0.3), 5.5, 4.2, 0.18));
+  const halo = _dsSprite(_glowTex("rgba(100,150,255,0.25)", "rgba(40,80,200,0.12)", 0.3), 5.5, 4.2, 0.18);
+  plej.add(halo);
   const pPts = []; for (let i = 0; i < 32; i++) pPts.push((Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 0.8);
   plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0x99ccee, size: 0.12, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
   const pLbl = _dsLabel("M45 Plejaden", "#9cd4ff"); pLbl.position.set(0, -4.5, 0); plej.add(pLbl);
