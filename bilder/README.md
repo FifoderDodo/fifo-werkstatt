@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Orion
+2026-12-25
+
+![Frostiger Orion](20261225-233329.svg)
+
 ### Stille Nacht im Dodo-Dom
 2026-12-25
 
