@@ -7752,3 +7752,12 @@ Die `erzeugeDeepSkyObjekte`-Logik in `himmel.js` wurde angepasst, um durch klein
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 830 (25.12.2026 08:21)
+Vorher verstanden: Dieser Schritt verbessert die plastische Tiefe von Deep-Sky-Objekten und Milchstraßen-Segmenten durch Anpassung der Nebel-Shader-Uniforms und verfeinerte, additive Sprite-Material-Kompositionen in `himmel.js`. Dabei besteht das Risiko, dass durch zu hohe Transparenz-Summierung die Objekte „auswaschen“ oder bei zu hoher Dichte als unnatürliche, flache „Wolken-Klumpen“ erscheinen.
+
+Habe die Nebel-Dichte und die Ray-Streuung im `himmel.js` angepasst sowie die Blend-Modi für die Deep-Sky-Objekte (Plejaden, Orion, Andromeda) durch eine differenziertere Halo-Exponenten-Logik geglättet, um eine echte 3D-räumliche Staffelung zu erreichen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
