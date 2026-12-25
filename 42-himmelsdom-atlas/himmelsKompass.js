@@ -313,7 +313,7 @@ export function aktualisiereSektorRadar(kamera, w = 0) {
   _radarLetzterWinkel = w;
   const ctx = _radarCtx, cx = 44, cy = 44, rMax = 37;
   ctx.clearRect(0, 0, 88, 88);
-  ctx.fillStyle = "rgba(5, 12, 30, 0.36)";
+  ctx.fillStyle = "rgba(5, 12, 30, 0.2)";
   ctx.beginPath(); ctx.arc(cx, cy, rMax + 2, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "rgba(130, 190, 255, 0.16)"; ctx.lineWidth = 1;
   [1, 0.5].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, rMax * f, 0, Math.PI * 2); ctx.stroke(); });
@@ -350,48 +350,53 @@ const HAUPTSTERNE = [
 
 function erzeugeSternLabelTextur(name, kuerzel, sternbild, farbe) {
   const c = document.createElement("canvas");
-  c.width = 360; c.height = 96;
+  c.width = 512; c.height = 128;
   const ctx = c.getContext("2d");
   
-  // Kontrastreicher, gläserner Hintergrund-Badge mit feinem Glow-Rand
-  ctx.fillStyle = "rgba(4, 12, 32, 0.82)";
+  // Kontrastreicher, gläserner 3D-Hintergrund-Badge mit scharfem Glow-Rand
+  ctx.fillStyle = "rgba(3, 8, 24, 0.88)";
   ctx.strokeStyle = farbe;
-  ctx.lineWidth = 3.0;
+  ctx.lineWidth = 3.5;
   ctx.beginPath();
-  ctx.roundRect(6, 6, 348, 84, 20);
+  if (ctx.roundRect) {
+    ctx.roundRect(8, 8, 496, 112, 24);
+  } else {
+    ctx.rect(8, 8, 496, 112);
+  }
   ctx.fill();
-  ctx.globalAlpha = 0.65;
+  ctx.shadowColor = farbe;
+  ctx.shadowBlur = 12;
   ctx.stroke();
-  ctx.globalAlpha = 1.0;
+  ctx.shadowBlur = 0;
 
-  // Stern-Marker Punkt mit Leuchtkranz
-  const grad = ctx.createRadialGradient(42, 48, 2, 42, 48, 16);
+  // Stern-Marker Punkt mit strahlendem Leuchtkranz
+  const grad = ctx.createRadialGradient(56, 64, 3, 56, 64, 22);
   grad.addColorStop(0, "#ffffff");
-  grad.addColorStop(0.4, farbe);
+  grad.addColorStop(0.45, farbe);
   grad.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.arc(42, 48, 16, 0, Math.PI * 2);
+  ctx.arc(56, 64, 22, 0, Math.PI * 2);
   ctx.fill();
 
-  // Hauptstern Name & Sternbild-Herkunft
+  // Hauptstern Name & Sternbild-Herkunft (groß, kontrastreich & perfekt lesbar)
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 32px 'Inter', system-ui, sans-serif";
   ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
   ctx.shadowBlur = 6;
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 32px system-ui, sans-serif";
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(name, 72, 34);
+  ctx.fillText(name, 96, 56);
 
+  ctx.fillStyle = "#a8d4ff";
+  ctx.font = "500 20px 'Inter', system-ui, sans-serif";
   ctx.shadowBlur = 0;
-  ctx.fillStyle = farbe;
-  ctx.font = "600 20px system-ui, monospace";
-  ctx.fillText(`${kuerzel} · ${sternbild}`, 72, 66);
+  ctx.fillText((kuerzel ? kuerzel + " • " : "") + sternbild, 98, 90);
 
   const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
 }
+
 export function initialisiereSternenLabels(szene) {
   _labelGruppe.clear(); _labelGruppe.name = "HauptsternLabels"; _sternLabels = [];
   const sternPos = gibSternPositionen();
@@ -429,7 +434,7 @@ export function aktualisiereSternenLabels(kamera) {
     const op = Math.min(0.92, (blickFaktor * distFaktor * 0.95) + (istFokus ? 0.35 : 0));
     item.sprite.visible = op > 0.1;
     item.sprite.material.opacity = op;
-    const s = THREE.MathUtils.clamp(dist * 0.065, 3.8, 10.0);
+    const s = THREE.MathUtils.clamp(dist * 0.045, 2.5, 6.0);
     item.sprite.scale.set(s, s * 0.266, 1);
   }
 }
