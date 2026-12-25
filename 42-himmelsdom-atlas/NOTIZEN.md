@@ -8063,3 +8063,12 @@ In `himmel.js` wurde die Shader-Logik für Staubfilamente (jetzt mit echtem Raus
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 864 (25.12.2026 20:22)
+Vorher verstanden: Dieser Schritt implementiert die prozedurale Generierung der interstellaren Staubfilamente und Zodiakallicht-Ebenen in `himmel.js`, um die räumliche Tiefe des Himmels zu steigern. Dabei kann es zu Performance-Einbußen durch komplexe Shader-Berechnungen oder zu "Aliasing"-Artefakten kommen, wenn die noise-basierten Strukturen zu aggressiv skaliert werden.
+
+Implementierung von `erzeugeZodiakalLicht` und `erzeugeStaubFilamente` in `himmel.js`. Die Shader nutzen prozedurales 3D-Noise für dynamische Strukturen. FRAGE: Wäre eine `DataTexture` mit vorberechnetem Perlin-Noise für die Staubfilamente effizienter, um GPU-Zyklen der `fbm`-Schleife zu sparen?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
