@@ -65,9 +65,8 @@ export const App = {
 
     this.szene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
-    erzeugeSternenstaub(this.himmelRotation, 1000);
+    erzeugeSternenstaub(this.himmelRotation, 2200);
     erzeugeDeepSpaceNebel(this.himmelRotation);
-    erzeugeDeepSkyObjekte(this.himmelRotation);
     erzeugePulsarLeuchtfeuer(this.himmelRotation);
     erzeugeIAUGrenzen(this.himmelRotation);
     erzeugeKometen(this.himmelRotation);
@@ -83,6 +82,7 @@ export const App = {
     const sternPositionen = gibSternPositionen();
     const linienProSternbild = new Map();
     gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+    erzeugeDeepSkyObjekte(this.himmelRotation, STERNBILDER, sternPositionen);
     setzeSternMeshRef(sternMesh);
 
     const sternZuSternbild = new Map();
