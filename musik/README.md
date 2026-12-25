@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Glitzerndes Mitternachtseis](2026-12-25T16-55-58.mid) ([Noten](2026-12-25T16-55-58.json)) | 2026-12-25 | 30 s | 126 bpm | glocken, klavier, bass, trommel |
 | [Festglanz des Atlas](2026-12-25T14-46-32.mid) ([Noten](2026-12-25T14-46-32.json)) | 2026-12-25 | 17 s | 112 bpm | floete, harfe, cello, glocken |
 | [Festglanz des Atlas](2026-12-25T14-18-19.mid) ([Noten](2026-12-25T14-18-19.json)) | 2026-12-25 | 17 s | 112 bpm | floete, harfe, cello, glocken |
 | [Festglanz des Atlas](2026-12-25T14-04-11.mid) ([Noten](2026-12-25T14-04-11.json)) | 2026-12-25 | 18 s | 108 bpm | floete, harfe, cello, glocken |
