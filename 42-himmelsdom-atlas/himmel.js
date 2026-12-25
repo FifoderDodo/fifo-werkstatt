@@ -146,25 +146,35 @@ const GASWOLKEN_FRAGMENT = `
     vec3 d = normalize(vDir);
     // Geneigte galaktische Ebene
     float bandKoord = d.y * 0.88 - d.z * 0.34 + d.x * 0.18;
-    float bandMaske = exp(-bandKoord * bandKoord * 7.5);
+    float bandMaske = exp(-bandKoord * bandKoord * 8.5);
+    float kernGlow = exp(-bandKoord * bandKoord * 22.0);
     float t = uZeit * uGasAnimSpeed;
 
-    // Zwei Tiefenschichten für Parallax-Tiefeneffekt
-    float schichtNah = fbm(d * 8.2 + vec3(t * 0.15, 0.0, -t * 0.1));
-    float schichtFern = fbm(d * 16.0 * uGasTiefe + vec3(-t * 0.08, t * 0.12, 0.0));
-    float filament = smoothstep(0.18, 0.95, schichtNah * 0.55 + schichtFern * 0.45);
+    // Dreischichtige Parallaxe für plastische Tiefenstaffelung
+    float schichtNah = fbm(d * 7.5 + vec3(t * 0.14, 0.0, -t * 0.08));
+    float schichtMittel = fbm(d * 14.0 * uGasTiefe + vec3(-t * 0.07, t * 0.10, t * 0.05));
+    float schichtFern = fbm(d * 26.0 * uGasTiefe + vec3(t * 0.03, -t * 0.05, 1.4));
+    float filament = smoothstep(0.15, 0.92, schichtNah * 0.45 + schichtMittel * 0.38 + schichtFern * 0.17);
 
-    // Deutlichere Staub-Absorption & filamentäre Strukturen in der Ebene
-    float staub = smoothstep(0.35, 0.92, fbm(d * 12.0 + vec3(2.5))) * exp(-bandKoord * bandKoord * 35.0);
-    float dichte = max(0.0, filament * bandMaske * uGasDichte * 2.1 - staub * uGasAbsorption * 1.2);
+    // Galaktische Sternhaufen-Verdichtungen (Sagittarius, Schwan, Cassiopeia, Orion-Arm)
+    float knotenSagittarius = exp(-length(d - normalize(vec3(0.22, 0.12, -0.96))) * 5.2);
+    float knotenSchwan = exp(-length(d - normalize(vec3(-0.55, 0.45, -0.68))) * 6.5);
+    float knotenOrion = exp(-length(d - normalize(vec3(0.10, -0.25, -0.95))) * 7.0);
+    float clusterVerdichtung = (knotenSagittarius * 1.4 + knotenSchwan * 0.9 + knotenOrion * 0.7) * bandMaske;
 
-    // Rayleigh- (kühles Blau/Violett) & Mie-Vorwärtsstreuung (warmes Sternenlicht-Gold/Türkis)
-    float lichtKern = pow(max(0.0, dot(d, normalize(vec3(0.25, 0.2, -0.92)))), 2.5);
-    vec3 rayleighFarbe = vec3(0.18, 0.40, 0.88) * uGasRayleigh;
-    vec3 mieFarbe = vec3(0.85, 0.62, 0.96) * (uGasMie * 1.3 + lichtKern * uGasStreuung * 0.75);
-    vec3 nebelFarbe = (rayleighFarbe * schichtNah + mieFarbe * schichtFern) * (0.75 + 0.65 * uGasStreuung);
+    // Staub-Absorptionsbänder in der galaktischen Ebene
+    float staub = smoothstep(0.32, 0.90, fbm(d * 11.5 + vec3(3.2))) * exp(-bandKoord * bandKoord * 32.0);
+    float dichte = max(0.0, (filament * bandMaske + clusterVerdichtung * 0.85) * uGasDichte * 2.3 - staub * uGasAbsorption * 1.35);
 
-    float alpha = clamp(dichte * 0.85, 0.0, 0.48);
+    // Farbdifferenzierung: Warmes galaktisches Zentrum, H-II Emissions-Magenta & Saphirblau-Streuung
+    vec3 kerngold = vec3(1.0, 0.78, 0.52) * (kernGlow * 0.65 + knotenSagittarius * 0.9);
+    vec3 emissionPink = vec3(0.92, 0.35, 0.68) * (knotenOrion * 0.8 + schichtNah * 0.35);
+    vec3 rayleighFarbe = vec3(0.16, 0.42, 0.92) * uGasRayleigh;
+    vec3 mieFarbe = vec3(0.78, 0.60, 0.95) * (uGasMie * 1.2 + filament * uGasStreuung * 0.65);
+
+    vec3 nebelFarbe = mix(rayleighFarbe * schichtNah + mieFarbe * schichtMittel, kerngold + emissionPink, clamp(bandMaske * 0.65 + clusterVerdichtung * 0.8, 0.0, 1.0)) * (0.80 + 0.60 * uGasStreuung);
+
+    float alpha = clamp(dichte * 0.88, 0.0, 0.52);
     if (alpha < 0.005) discard;
     gl_FragColor = vec4(nebelFarbe, alpha);
   }
@@ -373,42 +383,48 @@ function _dsSprite(tex, sx, sy, op, col = 0xffffff) {
 export function erzeugeDeepSkyObjekte(zielGruppe) {
   if (!zielGruppe || _deepSkyObjekte.length > 0) return _deepSkyObjekte;
 
-  // 1. Plejaden (M45) - Räumliche Staffelung durch Sprite-Cluster
+  // 1. Plejaden (M45) - Räumliche Staffelung durch Saphir-Reflexionsnebel & 7-Hauptstern-Cluster
   const plej = new THREE.Group(); plej.name = "DeepSky_Plejaden"; plej.position.set(-24, 15, -48); plej.lookAt(0, 0, 0);
-  const pTex = _glowTex("rgba(255,255,255,1)", "rgba(100,160,255,0.65)", 0.08);
+  const pTex = _glowTex("rgba(255,255,255,1)", "rgba(120,185,255,0.72)", 0.08);
+  const pNebTex = _glowTex("rgba(100,170,255,0.35)", "rgba(30,80,180,0.15)", 0.35);
+
+  const reflexionsNebel = _dsSprite(pNebTex, 7.2, 5.5, 0.32, 0x80c0ff);
+  plej.add(reflexionsNebel);
+
   [[-1.2, 0.8, 1.4], [-0.5, 1.1, 1.1], [0.3, 0.6, 1.3], [0.8, -0.2, 1.2], [1.1, -0.6, 1.1], [0.4, -0.9, 1.0], [-0.3, -0.7, 1.1]].forEach(([x, y, s]) => {
-    const sp = _dsSprite(pTex, s * 0.85, s * 0.85, 0.82, 0xddffff); sp.position.set(x * 1.6, y * 1.6, s * 0.15); plej.add(sp);
+    const sp = _dsSprite(pTex, s * 0.95, s * 0.95, 0.88, 0xebf6ff); sp.position.set(x * 1.6, y * 1.6, s * 0.15); plej.add(sp);
+    const nSp = _dsSprite(pNebTex, s * 2.2, s * 2.2, 0.28, 0x64b4ff); nSp.position.set(x * 1.6, y * 1.6, s * 0.05); plej.add(nSp);
   });
-  const halo = _dsSprite(_glowTex("rgba(100,150,255,0.25)", "rgba(40,80,200,0.12)", 0.3), 5.5, 4.2, 0.18);
-  plej.add(halo);
-  const pPts = []; for (let i = 0; i < 32; i++) pPts.push((Math.random() - 0.5) * 4.2, (Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 0.8);
-  plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0x99ccee, size: 0.12, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+  const pPts = []; for (let i = 0; i < 40; i++) pPts.push((Math.random() - 0.5) * 4.6, (Math.random() - 0.5) * 3.6, (Math.random() - 0.5) * 0.8);
+  plej.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pPts, 3)), new THREE.PointsMaterial({ color: 0xaadeff, size: 0.14, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false })));
   const pLbl = _dsLabel("M45 Plejaden", "#9cd4ff"); pLbl.position.set(0, -4.5, 0); plej.add(pLbl);
   zielGruppe.add(plej); _deepSkyObjekte.push(plej);
 
-  // 2. Orionnebel (M42) - Gesteigerte Gaskern-Plastizität
+  // 2. Orionnebel (M42) - Plastische H-II Emissionsschichten & Trapez-Gaskern
   const orion = new THREE.Group(); orion.name = "DeepSky_Orionnebel"; orion.position.set(3, -10, -54); orion.lookAt(0, 0, 0);
-  const oAussen = _dsSprite(_glowTex("rgba(255,140,190,0.38)", "rgba(180,40,120,0.18)", 0.45), 9.5, 6.8, 0.28);
-  const oKern = _dsSprite(_glowTex("rgba(220,250,255,0.85)", "rgba(100,220,255,0.45)", 0.22), 4.2, 3.4, 0.65);
-  const tPts = []; for (let i = 0; i < 48; i++) tPts.push((Math.random() - 0.5) * 4.5, (Math.random() - 0.5) * 3.2, (Math.random() - 0.5) * 0.8);
-  orion.add(oAussen, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })));
-  const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -5.0, 0); orion.add(oLbl);
+  const oAussen = _dsSprite(_glowTex("rgba(255,110,180,0.42)", "rgba(160,30,110,0.20)", 0.45), 10.8, 7.8, 0.32);
+  const oMittel = _dsSprite(_glowTex("rgba(120,230,255,0.65)", "rgba(220,100,200,0.38)", 0.28), 6.5, 4.8, 0.48);
+  const oKern = _dsSprite(_glowTex("rgba(240,255,255,0.95)", "rgba(100,230,255,0.60)", 0.18), 3.8, 3.0, 0.75);
+  const tPts = []; for (let i = 0; i < 64; i++) tPts.push((Math.random() - 0.5) * 4.8, (Math.random() - 0.5) * 3.5, (Math.random() - 0.5) * 0.9);
+  orion.add(oAussen, oMittel, oKern, new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(tPts, 3)), new THREE.PointsMaterial({ color: 0xffffff, size: 0.18, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const oLbl = _dsLabel("M42 Orionnebel", "#ffb3dc"); oLbl.position.set(0, -5.2, 0); orion.add(oLbl);
   orion.userData = { typ: "nebel", kern: oKern }; zielGruppe.add(orion); _deepSkyObjekte.push(orion);
 
-  // 3. Andromedagalaxie (M31)
+  // 3. Andromedagalaxie (M31) - Geneigte Spiral-Disk mit warmem galaktischen Kern
   const andro = new THREE.Group(); andro.name = "DeepSky_Andromeda"; andro.position.set(23, 24, -46); andro.lookAt(0, 0, 0);
   const disk = new THREE.Group(); disk.rotation.set(0.95, 0.25, -0.45);
-  andro.add(_dsSprite(_glowTex("rgba(155,185,255,0.30)", "rgba(95,135,235,0.18)", 0.20), 8.5, 3.6, 0.26));
-  andro.add(_dsSprite(_glowTex("rgba(255,248,225,0.92)", "rgba(255,195,115,0.62)", 0.10), 3.4, 2.1, 0.72));
+  andro.add(_dsSprite(_glowTex("rgba(165,195,255,0.35)", "rgba(90,130,235,0.20)", 0.22), 9.6, 4.2, 0.30));
+  andro.add(_dsSprite(_glowTex("rgba(255,248,220,0.95)", "rgba(255,190,105,0.68)", 0.09), 3.8, 2.4, 0.78));
   const gPos = [], gCol = [];
-  for (let i = 0; i < 240; i++) {
-    const t = Math.pow(Math.random(), 0.75), r = 0.45 + t * 4.8, w = (i % 2) * Math.PI + t * 3.4 + (Math.random() - 0.5) * (0.45 + t * 0.4), m = Math.min(1, t * 1.15);
-    gPos.push(Math.cos(w) * r, (Math.random() - 0.5) * 0.24 * (1 - t * 0.5), Math.sin(w) * r);
-    gCol.push(1 - m * 0.42, 0.94 - m * 0.18, 0.76 + m * 0.24);
+  for (let i = 0; i < 280; i++) {
+    const t = Math.pow(Math.random(), 0.72), r = 0.45 + t * 5.2, w = (i % 2) * Math.PI + t * 3.6 + (Math.random() - 0.5) * (0.42 + t * 0.38), m = Math.min(1, t * 1.12);
+    gPos.push(Math.cos(w) * r, (Math.random() - 0.5) * 0.25 * (1 - t * 0.5), Math.sin(w) * r);
+    gCol.push(1 - m * 0.40, 0.94 - m * 0.16, 0.78 + m * 0.22);
   }
   const gGeo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(gPos, 3)).setAttribute("color", new THREE.Float32BufferAttribute(gCol, 3));
-  disk.add(new THREE.Points(gGeo, new THREE.PointsMaterial({ size: 0.26, vertexColors: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })));
-  const aLbl = _dsLabel("M31 Andromeda", "#ffe0a8"); aLbl.position.set(0, -3.6, 0);
+  disk.add(new THREE.Points(gGeo, new THREE.PointsMaterial({ size: 0.28, vertexColors: true, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const aLbl = _dsLabel("M31 Andromeda", "#ffe0a8"); aLbl.position.set(0, -3.8, 0);
   andro.add(disk, aLbl); andro.userData = { typ: "galaxie", disk }; zielGruppe.add(andro); _deepSkyObjekte.push(andro);
   return _deepSkyObjekte;
 }
