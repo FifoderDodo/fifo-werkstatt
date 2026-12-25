@@ -51,39 +51,80 @@ function aktualisiereFokusKnotenUndRahmen(sb) {
     if (dist > maxRadius) maxRadius = dist;
   });
 
-  const nodeGeo = new THREE.SphereGeometry(0.48, 12, 12);
+  const nodeGeo = new THREE.SphereGeometry(0.24, 10, 10);
+  const nodeHaloGeo = new THREE.RingGeometry(0.26, 0.52, 16);
   const colHex = sb.farbe || 0x7fd4ff;
 
   benutzteIndices.forEach(idx => {
     const pos = sternPos[idx];
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: colHex,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending
     });
-    const mesh = new THREE.Mesh(nodeGeo, nodeMat);
-    mesh.position.copy(pos);
-    mesh.userData = { basisPos: pos.clone(), phase: idx * 0.4 };
-    _sternKnotenGruppe.add(mesh);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: colHex,
+      transparent: true,
+      opacity: 0.45,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const nodeKnoten = new THREE.Group();
+    nodeKnoten.add(new THREE.Mesh(nodeGeo, nodeMat));
+    nodeKnoten.add(new THREE.Mesh(nodeHaloGeo, haloMat));
+    nodeKnoten.position.copy(pos);
+    nodeKnoten.userData = { basisPos: pos.clone(), phase: idx * 0.4 };
+    _sternKnotenGruppe.add(nodeKnoten);
   });
 
   const rahmenRadius = maxRadius * 1.22;
-  const ringGeo = new THREE.TorusGeometry(rahmenRadius, 0.08, 8, 64);
+  const ringGeo = new THREE.TorusGeometry(rahmenRadius, 0.045, 8, 96);
+  const innenRingGeo = new THREE.TorusGeometry(rahmenRadius * 0.94, 0.02, 6, 64);
   const ringMat = new THREE.MeshBasicMaterial({
     color: colHex,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.40,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const innenRingMat = new THREE.MeshBasicMaterial({
+    color: 0x90dbff,
+    transparent: true,
+    opacity: 0.22,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
   const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+  ringMesh.add(new THREE.Mesh(innenRingGeo, innenRingMat));
 
-  const diamantGeo = new THREE.OctahedronGeometry(0.65, 0);
+  // Filigrane Partikel-Ebene entlang des Fokus-Umfangs
+  const partikelPunkte = [];
+  const partikelAnzahl = 48;
+  for (let p = 0; p < partikelAnzahl; p++) {
+    const w = (p / partikelAnzahl) * Math.PI * 2;
+    const rVar = rahmenRadius + ((p % 3) - 1) * 0.22;
+    partikelPunkte.push(Math.cos(w) * rVar, Math.sin(w) * rVar, (Math.sin(p * 2.7)) * 0.18);
+  }
+  const partikelGeo = new THREE.BufferGeometry();
+  partikelGeo.setAttribute("position", new THREE.Float32BufferAttribute(partikelPunkte, 3));
+  const partikelMat = new THREE.PointsMaterial({
+    color: colHex,
+    size: 0.32,
+    transparent: true,
+    opacity: 0.65,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  ringMesh.add(new THREE.Points(partikelGeo, partikelMat));
+
+  // Feine, elegante Quadranten-Marker statt klobiger Klötze
+  const diamantGeo = new THREE.OctahedronGeometry(0.24, 0);
   const diamantMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.75,
     blending: THREE.AdditiveBlending
   });
 
@@ -314,15 +355,16 @@ export function aktualisiereHimmelsKompass(kamera) {
 
   if (_sternKnotenGruppe && _sternKnotenGruppe.children.length > 0) {
     _sternKnotenGruppe.children.forEach(node => {
-      const puls = 0.85 + 0.3 * Math.sin(jetzt * 3.5 + node.userData.phase);
+      const puls = 0.88 + 0.22 * Math.sin(jetzt * 3.2 + node.userData.phase);
       node.scale.setScalar(puls);
+      if (kamera) node.lookAt(kamera.position);
     });
   }
 
   if (_fokusRahmenGruppe && _fokusRahmenGruppe.children.length > 0 && kamera) {
     _fokusRahmenGruppe.children.forEach(rahmen => {
       rahmen.lookAt(kamera.position);
-      rahmen.rotation.z += dt * 0.15;
+      rahmen.rotation.z += dt * 0.12;
     });
   }
 
