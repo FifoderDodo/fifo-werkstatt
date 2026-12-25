@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Festglanz des Atlas](2026-12-25T14-46-32.mid) ([Noten](2026-12-25T14-46-32.json)) | 2026-12-25 | 17 s | 112 bpm | floete, harfe, cello, glocken |
 | [Festglanz des Atlas](2026-12-25T14-18-19.mid) ([Noten](2026-12-25T14-18-19.json)) | 2026-12-25 | 17 s | 112 bpm | floete, harfe, cello, glocken |
 | [Festglanz des Atlas](2026-12-25T14-04-11.mid) ([Noten](2026-12-25T14-04-11.json)) | 2026-12-25 | 18 s | 108 bpm | floete, harfe, cello, glocken |
 | [Stilles Polarlicht](2026-12-25T00-02-31.mid) ([Noten](2026-12-25T00-02-31.json)) | 2026-12-25 | 10 s | 92 bpm | klavier, bass, glocken, cello |
