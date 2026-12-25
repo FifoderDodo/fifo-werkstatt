@@ -7788,3 +7788,12 @@ In `himmel.js` wurden die Fragment-Shader für `DeepSkyObjekte` und die `Galakti
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 834 (25.12.2026 09:31)
+Vorher verstanden: In diesem Schritt wird Meilenstein M248 umgesetzt, um das leuchtende Milchstraßen-Band mit mehrschichtigem Tiefen-Shader, organischen Sternhaufen-Knoten und plastischen Deep-Sky-Nebeln (Orionnebel, Plejaden, Andromeda) räumlich herauszuarbeiten. Dabei muss darauf geachtet werden, dass die additiven Blending-Werte ausgewogen bleiben und keine überstrahlenden Klumpen entstehen.
+
+`GASWOLKEN_FRAGMENT` in `himmel.js` um dreischichtige Parallaxe, galaktische Knoten und Emissionsnebel-Nuancen aufgewertet; Deep-Sky-Objekte (M42 Orionnebel, M45 Plejaden, M31 Andromeda) mit mehrschichtigen Reflexions- und Emissionswolken verfeinert; `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
