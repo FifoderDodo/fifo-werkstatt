@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schleimspur im Morgentau](2026-12-25T20-32-21.mid) ([Noten](2026-12-25T20-32-21.json)) | 2026-12-25 | 17 s | 110 bpm | klavier, bass, glocken, cello |
 | [Frostiger Nieselregen](2026-12-25T18-58-47.mid) ([Noten](2026-12-25T18-58-47.json)) | 2026-12-25 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Frostiger Nieselregen](2026-12-25T18-50-35.mid) ([Noten](2026-12-25T18-50-35.json)) | 2026-12-25 | 46 s | 84 bpm | klavier, bass, glocken, cello |
 | [Sternenstaub im Himmelsdom](2026-12-25T18-16-11.mid) ([Noten](2026-12-25T18-16-11.json)) | 2026-12-25 | 10 s | 92 bpm | klavier, harfe, glocken, cello |
