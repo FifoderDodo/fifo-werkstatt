@@ -75,5 +75,11 @@
 - [x] M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
 - [x] M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
 
+## Meilensteine Version 275 (Nächste Hauptversion)
+- [x] M251: Zarte, mehrschichtige Partikel-Glimmer-Ebenen und filigrane Fokus-Rahmung statt massiver geometrischer Rauten.
+- [ ] M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
+- [ ] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
+- [ ] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
+
 ## Nächstes Mal
-M250 erfolgreich umgesetzt: Sternbild-Verbindungen leuchten nun mit edlen Sternknoten an den Eckpunkten und einer ruhigen 3D-Fokus-Rahmung am Nachthimmel.
+M251 erfolgreich umgesetzt: Sternknoten und Fokus-Rahmen wirken nun filigran und edel, ergänzt durch eine sanft schwebende Partikel-Glimmer-Ebene.
