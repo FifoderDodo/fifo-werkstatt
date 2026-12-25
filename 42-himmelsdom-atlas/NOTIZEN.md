@@ -8036,3 +8036,12 @@ Die Staub- und Zodiakallicht-Fragmente wurden in die zentrale `atmosphaere.js` i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 861 (25.12.2026 20:01)
+Vorher verstanden: Ich implementiere M253, indem ich `erzeugeStaubFilamente` und `erzeugeZodiakalLicht` direkt in der Szene aktiviere und die Shader-Konstanten für die Staubdichte korrekt an die RenderPipeline binde. Es kann dabei schiefgehen, dass die Shader zu hell oder zu dominant sind und die Lesbarkeit des Sternenhimmels stören, daher achte ich auf dezente Transparenz.
+
+Staubfilamente und Zodiakallicht sind nun als `ShaderMaterial`-Ebenen prozedural über den Himmel gelegt. FRAGE: Wäre für noch realistischere Staubfilamente eine prozedurale Noise-Textur auf der GPU (per `DataTexture`) performanter als die aktuelle Sinus-Approximation?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
