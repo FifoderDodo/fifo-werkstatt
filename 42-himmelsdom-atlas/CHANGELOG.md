@@ -1048,3 +1048,7 @@
 ## Version 260 – 25.12.2026
 - Meilenstein: Politur: Tote Shader-Konstanten & ungenutzte Uniforms (`uScharfstellung`, `uGasSchichtungen`, `uGasWeichheit`) entfernen, Katalog-HUD-Höhe & Listen-Kontrast verbessern sowie Batch-Export-Guard ergänzen.
 - Meilenstein „Politur“ vor M248 in PLAN.md eingetragen und umgesetzt: 18 ungenutzte Shader-Konstanten sowie 3 tote Uniforms aus `atmosphaere.js`, `SceneBootstrap.js` und `app.js` entfernt, Null-Guard für `exportProzent` in `katalogUI.js` ergänzt und das Katalog-HUD in `index.html` für 5 sauber sichtbare Einträge und höheren Glas-Kontrast angepasst (`SELBSTTEST OK`, `BROWSER OK`, keine Konsolenfehle
+
+## Version 261 – 25.12.2026
+- Meilenstein: M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
+- Dreischichtiges Milchstraßen-Band mit Staub-Absorptionsbändern in `himmel.js` verfeinert und Deep-Sky-Objekte um mehrschichtige Emissions-/Reflexionsnebel und Sternhaufen-Staub erweitert. `PLAN.md` aktualisiert.
