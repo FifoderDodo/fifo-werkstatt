@@ -8091,3 +8091,12 @@ M253 in `himmel.js` vollständig implementiert; `app.js` Kameraposition auf (0, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 867 (25.12.2026 21:27)
+Vorher verstanden: Ich implementiere M253 (Staubfilamente und Zodiakallicht) durch eine saubere Shader-Integration in `himmel.js`, um visuelle Tiefe ohne "Klecksbildung" zu erreichen. Fehlerquellen sind falsch skalierte Uniforms oder Z-Fighting durch falsch gesetzte Layer-Reihenfolgen bei den BackSide-Sphären.
+
+Habe die Shader-Logik für Zodiakallicht und Staubfilamente in `himmel.js` finalisiert und die Shader-Registry-Registrierung korrigiert. FRAGE: Wäre eine Performance-Untersuchung (DrawCall-Profiling) für die neuen Shader-Layer sinnvoll, um die FPS auf mobilen Geräten stabil bei 60 zu halten? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
