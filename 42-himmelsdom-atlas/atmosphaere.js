@@ -41,7 +41,6 @@ export const SHADER_KONSTANTEN = {
     // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
     MIKRO_DAempfung: 0.85
   },
-  // Cluster-Shader: Ruhigeres Galaxie-Zentrum, weniger Klumpen
   CLUSTER: {
     LEUCHT_STAERKE: 0.08,
     HALO_WEICHHEIT: 0.28, // Strafferes Halo für Plastizität
@@ -126,10 +125,10 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
     uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
     uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
-    uAntiFuzzy: 4.5,
-    uStaubDichte: 0.48,
-    uZodiakalStaerke: 0.68,
-    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * 0.7,
+    uAntiFuzzy: 2.8,
+    uStaubDichte: 0.38,
+    uZodiakalStaerke: 0.55,
+    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * 0.45,
     uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT * 0.8,
     uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
     uGasDichte: gw.DICHTE,
