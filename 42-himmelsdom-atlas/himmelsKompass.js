@@ -583,7 +583,9 @@ function erzeugeSternbildBadgeTextur(name, kuerzel, farbeHex) {
 }
 
 export function initialisiereSternenLabels(szene) {
-  _labelGruppe.clear(); _labelGruppe.name = "HauptsternLabels"; _sternLabels = [];
+  _labelGruppe.clear();
+  _labelGruppe.name = "HauptsternLabels";
+  _sternLabels = [];
   const sternPos = gibSternPositionen();
   
   // 1. 3D Hauptstern-Labels
