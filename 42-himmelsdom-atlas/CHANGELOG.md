@@ -1064,3 +1064,7 @@
 ## Version 264 – 25.12.2026
 - Meilenstein: M251: Zarte, mehrschichtige Partikel-Glimmer-Ebenen und filigrane Fokus-Rahmung statt massiver geometrischer Rauten.
 - Fokus-Rahmung mit feiner Partikelebene und schlanken Quadranten-Markern veredelt, Sternknoten zarter skaliert und Meilensteine für Version 275 in PLAN.md angelegt.
+
+## Version 265 – 25.12.2026
+- Meilenstein: Politur: Entflechtung des unteren HUDs (Hinweisbox kollisionsfrei zentriert, Atlas-Container auf 155px entzerrt) und kosmische Tiefen-Vignette für mehr Raumtiefe.
+- Hinweisbox auf der unteren Achse zentriert und entkoppelt, Atlas-Container auf 155px erweitert um Kantenkollisionen zu lösen, und kosmische Hintergrund-Vignette für mehr Bildtiefe verfeinert. Den Fehler gleich repariert.
