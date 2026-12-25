@@ -7942,3 +7942,12 @@ Vorher verstanden: Implementierung von M253 zur Steigerung der kosmischen Immers
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 851 (25.12.2026 15:48)
+Vorher verstanden: In diesem Schritt verstärke ich die visuelle Präsenz des Zodiakallichts und der interstellaren Staubfilamente in `himmel.js`, indem ich die Shader-Parameter für Kontrast, Opazität und Frequenz optimiere. Dabei achte ich darauf, dass die Strukturen plastischer wirken und die Tiefenebenen deutlicher voneinander unterscheidbar sind, um den Meilenstein M253 sichtbar zu erfüllen.
+
+Shader-Logik für Zodiakallicht und Staubfilamente in `himmel.js` verfeinert (höhere Frequenz, stärkerer Kontrast). Meilenstein M253 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
