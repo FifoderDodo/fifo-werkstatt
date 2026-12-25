@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Winterfunke
+2026-12-25
+
+![Geometrischer Winterfunke](20261225-174441.svg)
+
 ### Wintersonne bei der Eiche
 2026-12-25
 
