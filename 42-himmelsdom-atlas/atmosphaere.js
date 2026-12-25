@@ -239,6 +239,7 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   if (typeof getPipe()?.registriereShader === "function") {
     getPipe().registriereShader("AtmosphaerenHorizont", mat, { typ: "Mesh", modul: "atmosphaere" });
     getPipe().registriereShader("StaubFilamente", staubMat, { typ: "Mesh", modul: "atmosphaere" });
+    getPipe().registriereShader("Zodiakallicht", zodMat, { typ: "Mesh", modul: "atmosphaere" });
   }
   return _horizontMesh;
 }
@@ -476,7 +477,7 @@ export function aktiviereSternFunkeln(sternMesh) {
     getPipe().registriereShader("SternFunkeln", funkelMaterial, { typ: "Points", modul: "atmosphaere" });
   }
 
-  // Atmosphaeren-Horizontring direkt in die uebergeordnete Szene einbinden
+  // Atmosphaeren-Horizontring und Staub-Layer direkt in die uebergeordnete Szene einbinden
   if (sternMesh.parent && !_horizontMesh) {
     erzeugeAtmosphaerenHorizont(sternMesh.parent);
   }
