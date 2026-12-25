@@ -373,6 +373,30 @@ export function aktualisiereHimmelHighlight(dt) {
   }
 }
 
+export function erzeugeStaubFilamente(zielGruppe) {
+  const geo = new THREE.BufferGeometry();
+  const pos = [];
+  for (let i = 0; i < 800; i++) {
+    const w = Math.random() * Math.PI * 2;
+    const r = 70 + Math.random() * 30;
+    pos.push(Math.cos(w) * r, (Math.random() - 0.5) * 4, Math.sin(w) * r);
+  }
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ color: 0x446688, size: 0.8, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending });
+  const p = new THREE.Points(geo, mat);
+  p.userData.isStaub = true;
+  zielGruppe.add(p);
+}
+
+export function erzeugeZodiakalLicht(zielGruppe) {
+  const geo = new THREE.PlaneGeometry(200, 20);
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffd288, transparent: true, opacity: 0.06, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = Math.PI / 2;
+  mesh.position.y = -0.5;
+  zielGruppe.add(mesh);
+}
+
 function _glowTex(innen, mittel, k = 0.16) {
   const c = document.createElement("canvas"); c.width = 128; c.height = 128;
   const ctx = c.getContext("2d"), g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -458,39 +482,6 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
   });
 }
 
-
-export function erzeugeZodiakalLicht(zielGruppe) {
-  if (!zielGruppe) return null;
-  const geo = new THREE.SphereGeometry(120, 64, 32);
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { uZeit: { value: 0 } },
-    vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: ZODIAKAL_FRAGMENT,
-    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-  });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.name = "Zodiakallicht";
-  mesh.renderOrder = 0;
-  zielGruppe.add(mesh);
-  return mesh;
-}
-
-export function erzeugeStaubFilamente(zielGruppe) {
-  if (!zielGruppe) return null;
-  const geo = new THREE.SphereGeometry(98, 48, 32);
-  const mat = new THREE.ShaderMaterial({
-    uniformsGroups: [_sicherHimmelUniforms()],
-    glslVersion: THREE.GLSL3,
-    vertexShader: GASWOLKEN_VERTEX,
-    fragmentShader: STAUB_FILAMENT_FRAGMENT,
-    side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-  });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.name = "Staubfilamente";
-  mesh.renderOrder = 0;
-  zielGruppe.add(mesh);
-  return mesh;
-}
 
 export function aktualisiereHimmel(kamera, dt) {
   _highlightZeit += dt;
