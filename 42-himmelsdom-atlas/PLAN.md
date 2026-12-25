@@ -68,5 +68,11 @@
 - [x] ~~M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.~~ (gestrichen: internes Refactoring ohne Foto-Wirkung)
 - [x] M246: Klarere Sternbild-Verbindungslinien und besser lesbare Katalog-/HUD-Typografie für mehr Brillanz am Nachthimmel.
 
+## Meilensteine Version 268 (Nächste Hauptversion)
+- [x] M247: Brillante Sternpunkte & sichtbare 4-fach Beugungs-Spikes (klare Größen-Hierarchie von feinen Hintergrundsternen bis zu strahlenden Hauptsternen mit Airy-Disk und Spikes).
+- [ ] M248: Plastische Sternhaufen- & Milchstraßen-Tiefe (mehrschichtig leuchtendes Milchstraßen-Band und deutlich erkennbare Deep-Sky-Nebel wie Orionnebel & Plejaden).
+- [ ] M249: Lesbare 3D-Sternbild- und Hauptstern-Beschriftungen (größere, kontrastreiche 3D-Labels am Nachthimmel ohne Überlappung).
+- [ ] M250: Elegante Sternbild-Verbindungen & Fokus-Inszenierung (kräftigere Linien mit Sternknoten und ruhiger Fokus-Rahmung).
+
 ## Nächstes Mal
-Die Sternbild-Linien und Katalog-Schriften wirken jetzt spürbar klarer und besser lesbar, ohne den Nachthimmel zuzudecken. Beim nächsten Meilenstein plane ich von Anfang an nur sichtbar prüfbare Ziele ein, statt reine Umbauten als Meilenstein mitzuschleppen.
+M248 umsetzen: Das Milchstraßen-Band und Deep-Sky-Objekte (Orionnebel, Plejaden, Andromeda) plastischer und räumlich tiefer am Nachthimmel herausarbeiten.
