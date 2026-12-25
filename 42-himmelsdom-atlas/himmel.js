@@ -2,8 +2,30 @@
 import { getPipe } from "./atmosphaere.js";
 import { Store, Events } from "./app.js";
 
-const ZODIAKAL_FRAGMENT = `uniform float uZeit; varying vec3 vDir; void main() { float f = smoothstep(0.0, 1.0, length(vDir.xy) * 0.05); gl_FragColor = vec4(0.8, 0.9, 1.0, 0.15 * (1.0 - f)); }`;
-const STAUB_FILAMENT_FRAGMENT = `uniform float uZeit; varying vec3 vDir; void main() { float f = fract(sin(dot(vDir, vec3(12.9, 78.2, 37.7))) * 43758.5); gl_FragColor = vec4(0.5, 0.6, 0.8, f * 0.05); }`;
+const ZODIAKAL_VERTEX = `
+  varying vec3 vDir;
+  void main() {
+    vDir = normalize(position);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+const ZODIAKAL_FRAGMENT = `
+  layout (std140) uniform HimmelUniforms { float uZeit; };
+  uniform vec3 uFarbe;
+  uniform float uStaerke;
+  uniform float uBreite;
+  varying vec3 vDir;
+  out vec4 fragColor;
+  void main() {
+    vec3 d = normalize(vDir);
+    float band = exp(-d.y * d.y * uBreite);
+    float welle = 0.72 + 0.28 * cos(atan(d.z, d.x) * 2.0 + uZeit * 0.04);
+    float gegenschein = exp(-length(d - normalize(vec3(0.15, 0.0, -1.0))) * 2.8) * 0.55;
+    float alpha = (band * welle + gegenschein * band) * uStaerke;
+    if (alpha < 0.004) discard;
+    fragColor = vec4(uFarbe, clamp(alpha, 0.0, 0.28));
+  }
+`;
 
 let _sternPositionen = [];
 let _spektralDaten = null;
@@ -122,6 +144,7 @@ const GASWOLKEN_FRAGMENT = `
   uniform float uGasDichte, uGasStreuung, uGasTiefe;
   uniform float uGasRayleigh, uGasMie, uGasAbsorption, uGasAnimSpeed;
   varying vec3 vDir;
+  out vec4 fragColor;
 
   float hash31(vec3 p) {
     p = fract(p * 0.1031);
@@ -189,9 +212,9 @@ const GASWOLKEN_FRAGMENT = `
 
     vec3 nebelFarbe = mix(rayleighFarbe * schichtNah + mieFarbe * schichtMittel, kerngold + emissionPink, clamp(bandMaske * 0.70 + clusterVerdichtung * 0.85, 0.0, 1.0)) * (0.85 + 0.65 * uGasStreuung);
 
-    float alpha = clamp(dichte * 0.92, 0.0, 0.64);
+    float alpha = clamp(dichte * 0.62, 0.0, 0.42);
     if (alpha < 0.005) discard;
-    gl_FragColor = vec4(nebelFarbe, alpha);
+    fragColor = vec4(nebelFarbe, alpha);
   }
 `;
 
@@ -374,27 +397,125 @@ export function aktualisiereHimmelHighlight(dt) {
 }
 
 export function erzeugeStaubFilamente(zielGruppe) {
-  const geo = new THREE.BufferGeometry();
+  if (!zielGruppe) return null;
+  const staubGruppe = new THREE.Group();
+  staubGruppe.name = "InterstellareStaubFilamente";
+  staubGruppe.rotation.set(0.22, 0.0, -0.34);
+
   const pos = [];
-  for (let i = 0; i < 800; i++) {
-    const w = Math.random() * Math.PI * 2;
-    const r = 70 + Math.random() * 30;
-    pos.push(Math.cos(w) * r, (Math.random() - 0.5) * 4, Math.sin(w) * r);
+  const col = [];
+  const anzahlStraenge = 10;
+
+  for (let s = 0; s < anzahlStraenge; s++) {
+    const startW = (s / anzahlStraenge) * Math.PI * 2;
+    const bogenLaenge = 0.85 + (s % 3) * 0.42;
+    const rBasis = 68 + (s % 4) * 7.2;
+    const yBasis = ((s % 5) - 2) * 3.4;
+    const wellenFreq = 2.5 + (s % 3) * 1.3;
+    const warm = s % 3 === 0;
+    const linienPts = [];
+
+    for (let k = 0; k <= 48; k++) {
+      const t = k / 48;
+      const w = startW + t * bogenLaenge;
+      const r = rBasis + Math.sin(t * Math.PI * 2 + s) * 2.4;
+      const y = yBasis + Math.sin(t * Math.PI * wellenFreq + s * 1.7) * 3.2;
+      const x = Math.cos(w) * r;
+      const z = Math.sin(w) * r;
+      linienPts.push(new THREE.Vector3(x, y, z));
+
+      // Feine Staub-Partikel entlang des Filaments
+      const schwarm = 2 + (k % 2);
+      for (let m = 0; m < schwarm; m++) {
+        const streu = 0.9 + Math.random() * 1.8;
+        pos.push(
+          x + (Math.random() - 0.5) * streu,
+          y + (Math.random() - 0.5) * streu * 0.7,
+          z + (Math.random() - 0.5) * streu
+        );
+        const h = 0.65 + Math.random() * 0.35;
+        if (warm) {
+          col.push(0.88 * h, 0.58 * h, 0.42 * h);
+        } else {
+          col.push(0.38 * h, 0.62 * h, 0.96 * h);
+        }
+      }
+    }
+
+    const lGeo = new THREE.BufferGeometry().setFromPoints(linienPts);
+    const lMat = new THREE.LineBasicMaterial({
+      color: warm ? 0xd99264 : 0x5c8ee6,
+      transparent: true,
+      opacity: 0.14,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    staubGruppe.add(new THREE.Line(lGeo, lMat));
   }
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({ color: 0x446688, size: 0.8, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending });
-  const p = new THREE.Points(geo, mat);
-  p.userData.isStaub = true;
-  zielGruppe.add(p);
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  pGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const staubTex = _glowTex("rgba(220,235,255,0.7)", "rgba(100,150,230,0.2)", 0.22);
+  const pMat = new THREE.PointsMaterial({
+    size: 0.72,
+    map: staubTex,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.26,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const punkte = new THREE.Points(pGeo, pMat);
+  punkte.userData.isStaub = true;
+  punkte.frustumCulled = false;
+  staubGruppe.add(punkte);
+
+  zielGruppe.add(staubGruppe);
+  return staubGruppe;
 }
 
 export function erzeugeZodiakalLicht(zielGruppe) {
-  const geo = new THREE.PlaneGeometry(200, 20);
-  const mat = new THREE.MeshBasicMaterial({ color: 0xffd288, transparent: true, opacity: 0.06, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.rotation.x = Math.PI / 2;
-  mesh.position.y = -0.5;
-  zielGruppe.add(mesh);
+  if (!zielGruppe) return null;
+  const pipe = getPipe();
+  const group = _sicherHimmelUniforms();
+  const zodiakalGruppe = new THREE.Group();
+  zodiakalGruppe.name = "ZodiakalLichtTiefenebenen";
+  zodiakalGruppe.rotation.set(0.16, 0.22, 0.41);
+
+  const ebenen = [
+    { radius: 86, farbe: new THREE.Color(0xffcc77), staerke: 0.11, breite: 18.0, name: "ZodiakEbene_Innen" },
+    { radius: 99, farbe: new THREE.Color(0x6b9eff), staerke: 0.075, breite: 9.5, name: "ZodiakEbene_Aussen" }
+  ];
+
+  ebenen.forEach((eb) => {
+    const geo = new THREE.SphereGeometry(eb.radius, 48, 24);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uFarbe: { value: eb.farbe },
+        uStaerke: { value: eb.staerke },
+        uBreite: { value: eb.breite }
+      },
+      uniformsGroups: [group],
+      glslVersion: THREE.GLSL3,
+      vertexShader: ZODIAKAL_VERTEX,
+      fragmentShader: ZODIAKAL_FRAGMENT,
+      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.name = eb.name;
+    mesh.frustumCulled = false;
+    zodiakalGruppe.add(mesh);
+    if (pipe && typeof pipe.registriereShader === "function") {
+      pipe.registriereShader(eb.name, mat, { typ: "Mesh", modul: "himmel" });
+    }
+  });
+
+  zielGruppe.add(zodiakalGruppe);
+  return zodiakalGruppe;
 }
 
 function _glowTex(innen, mittel, k = 0.16) {
