@@ -149,13 +149,13 @@ const GASWOLKEN_FRAGMENT = `
     float bandMaske = exp(-bandKoord * bandKoord * 7.5);
     float t = uZeit * uGasAnimSpeed;
 
-    // Zwei Tiefenschichten für Parallax-Tiefeneffekt mit erhöhter Frequenz-Varianz
-    float schichtNah = fbm(d * 6.8 + vec3(t * 0.12, 0.0, -t * 0.08));
-    float schichtFern = fbm(d * 12.5 * uGasTiefe + vec3(-t * 0.05, t * 0.06, 0.0));
-    float filament = smoothstep(0.22, 0.92, schichtNah * 0.48 + schichtFern * 0.52);
+    // Zwei Tiefenschichten für Parallax-Tiefeneffekt
+    float schichtNah = fbm(d * 8.2 + vec3(t * 0.15, 0.0, -t * 0.1));
+    float schichtFern = fbm(d * 16.0 * uGasTiefe + vec3(-t * 0.08, t * 0.12, 0.0));
+    float filament = smoothstep(0.18, 0.95, schichtNah * 0.55 + schichtFern * 0.45);
 
     // Deutlichere Staub-Absorption & filamentäre Strukturen in der Ebene
-    float staub = smoothstep(0.42, 0.88, fbm(d * 9.5 + vec3(1.5))) * exp(-bandKoord * bandKoord * 28.0);
+    float staub = smoothstep(0.35, 0.92, fbm(d * 12.0 + vec3(2.5))) * exp(-bandKoord * bandKoord * 35.0);
     float dichte = max(0.0, filament * bandMaske * uGasDichte * 2.1 - staub * uGasAbsorption * 1.2);
 
     // Rayleigh- (kühles Blau/Violett) & Mie-Vorwärtsstreuung (warmes Sternenlicht-Gold/Türkis)
@@ -373,11 +373,11 @@ function _dsSprite(tex, sx, sy, op, col = 0xffffff) {
 export function erzeugeDeepSkyObjekte(zielGruppe) {
   if (!zielGruppe || _deepSkyObjekte.length > 0) return _deepSkyObjekte;
 
-  // 1. Plejaden (M45) - Gesteigerte räumliche Staffelung durch Sprite-Cluster
+  // 1. Plejaden (M45) - Räumliche Staffelung durch Sprite-Cluster
   const plej = new THREE.Group(); plej.name = "DeepSky_Plejaden"; plej.position.set(-24, 15, -48); plej.lookAt(0, 0, 0);
   const pTex = _glowTex("rgba(255,255,255,1)", "rgba(100,160,255,0.65)", 0.08);
-  [[-0.9, 0.5, 1.2], [-0.4, 0.7, 1.0], [0.15, 0.4, 1.1], [0.55, 0.0, 1.15], [0.95, -0.3, 1.0], [0.35, -0.6, 0.9], [-0.2, -0.4, 0.95]].forEach(([x, y, s]) => {
-    const sp = _dsSprite(pTex, s * 0.75, s * 0.75, 0.75, 0xccddee); sp.position.set(x * 1.8, y * 1.8, 0.2); plej.add(sp);
+  [[-1.2, 0.8, 1.4], [-0.5, 1.1, 1.1], [0.3, 0.6, 1.3], [0.8, -0.2, 1.2], [1.1, -0.6, 1.1], [0.4, -0.9, 1.0], [-0.3, -0.7, 1.1]].forEach(([x, y, s]) => {
+    const sp = _dsSprite(pTex, s * 0.85, s * 0.85, 0.82, 0xddffff); sp.position.set(x * 1.6, y * 1.6, s * 0.15); plej.add(sp);
   });
   const halo = _dsSprite(_glowTex("rgba(100,150,255,0.25)", "rgba(40,80,200,0.12)", 0.3), 5.5, 4.2, 0.18);
   plej.add(halo);
