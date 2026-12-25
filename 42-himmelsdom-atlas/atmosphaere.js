@@ -218,7 +218,7 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   const staubMat = new THREE.ShaderMaterial({
     uniforms: { 
       uStaubDichte: { value: 0.38 }, 
-      uZeit: { value: 0 } 
+      uZeit: getPipe()?.holeUniform("uZeit", 0)
     },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_STAUB_FRAGMENT,
@@ -227,7 +227,7 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   const zodMat = new THREE.ShaderMaterial({
     uniforms: { 
       uZodiakalStaerke: { value: 0.55 }, 
-      uZeit: { value: 0 } 
+      uZeit: getPipe()?.holeUniform("uZeit", 0)
     },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: M253_ZODIAKAL_FRAGMENT,
