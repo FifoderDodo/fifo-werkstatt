@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Einsamkeit
+2026-12-25
+
+![Frostige Einsamkeit](20261225-205413.svg)
+
 ### Geometrischer Winterfunke
 2026-12-25
 
