@@ -8172,3 +8172,12 @@ Implementierung von `erzeugeMeridianSkala` in `himmelsKompass.js`, um die Orient
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 876 (26.12.2026 00:40, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die prozedurale Strukturierung für interstellare Staubfilamente und Zodiakallicht-Tiefenebenen in `himmel.js`, um den Meilenstein M253 visuell abzuschließen. Dabei kann es zu Performance-Einbußen kommen, wenn die Shader-Berechnungen für die Staubwolken zu komplex werden.
+
+Implementierung der Staubfilament-Geometrie und Zodiakallicht-Farbverläufe in `himmel.js` sowie entsprechende Anpassung der Render-Pipeline. Der Meilenstein M253 ist nun vollständig visualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
