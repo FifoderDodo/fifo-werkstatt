@@ -1040,3 +1040,7 @@
 - Meilenstein: ~~M245: Entkopplung von `app.js` in eine schlanke Composition-Schicht mit eigenen RenderLoop- und StateSync-Modulen.~~ (gestrichen: internes Refactoring ohne Foto-Wirkung)
 - Meilenstein: M246: Klarere Sternbild-Verbindungslinien und besser lesbare Katalog-/HUD-Typografie für mehr Brillanz am Nachthimmel.
 - M245 wurde in `PLAN.md` gestrichen und stattdessen M246 umgesetzt: Die Sternbild-Verbindungslinien in `katalogDaten.js` haben mehr Tiefen- und Endpunkt-Kontrast, und das Katalog-HUD in `index.html` nutzt größere, besser lesbare Schriften bei sauber eingepassten Filter-Chips. Den Fehler gleich repariert.
+
+## Version 259 – 25.12.2026
+- Meilenstein: M247: Brillante Sternpunkte & sichtbare 4-fach Beugungs-Spikes (klare Größen-Hierarchie von feinen Hintergrundsternen bis zu strahlenden Hauptsternen mit Airy-Disk und Spikes).
+- In PLAN.md wurden die Meilensteine M247–M250 für Version 268 angelegt und M247 direkt umgesetzt: Helle Hauptsterne und fokussierte Sternbild-Sterne zeigen nun eine klare Größenhierarchie mit strahlendem Airy-Disk-Kern und nadelscharfen 4-fach Beugungs-Spikes ohne klumpige Halos.
