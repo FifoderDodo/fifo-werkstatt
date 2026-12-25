@@ -13,17 +13,17 @@
     .hud-knopf { background: rgba(10, 20, 42, 0.42); color: #b0cfff; border: 1px solid rgba(145, 205, 255, 0.18); border-radius: 3px; cursor: pointer; padding: 2px 6px; font-size: 0.68rem; font-weight: 500; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-knopf:hover { background: rgba(28, 64, 124, 0.68); border-color: rgba(180, 230, 255, 0.45); color: #ffffff; }
     .hud-knopf.aktiv { background: rgba(40, 90, 180, 0.58); border-color: rgba(180, 225, 255, 0.5); color: #ffffff; box-shadow: 0 0 8px rgba(90, 165, 255, 0.2); }
-    #katalogContainer { position: absolute; top: 10px; left: 10px; width: 125px; max-height: 175px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.1) transparent; z-index: 900; padding: 4px; font-size: 0.54rem; display: flex; flex-direction: column; gap: 1px; opacity: 0.62; transition: all 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.32); backdrop-filter: blur(8px); border-radius: 5px; border: 1px solid rgba(160, 215, 255, 0.08); }
-    #katalogContainer:hover { opacity: 0.92; background: rgba(3, 9, 24, 0.6); }
+    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 165px; max-height: 240px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(140, 200, 255, 0.2) transparent; z-index: 900; padding: 8px; font-size: 0.68rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.85; transition: all 0.3s ease; pointer-events: auto; background: rgba(3, 9, 24, 0.55); backdrop-filter: blur(12px); border-radius: 6px; border: 1px solid rgba(160, 215, 255, 0.15); }
+    #katalogContainer:hover { opacity: 0.98; background: rgba(3, 9, 24, 0.72); }
     #katalogContainer * { pointer-events: auto; }
-    .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.36); border: 1px solid rgba(130, 185, 255, 0.18); border-radius: 5px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
+    .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.45); border: 1px solid rgba(130, 185, 255, 0.25); border-radius: 4px; color: #fff; padding: 5px 9px; font-size: 0.75rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
     .filter-bar { display: flex; gap: 3px; margin-top: 2px; margin-bottom: 1px; flex-wrap: nowrap; }
     .filter-chip { background: rgba(24, 48, 90, 0.28); border: 1px solid rgba(145, 195, 255, 0.20); color: #cde2ff; border-radius: 4px; padding: 2px 6px; font-size: 0.64rem; cursor: pointer; transition: all 0.15s; font-weight: 500; white-space: nowrap; }
     .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
     .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
     .katalog-liste { flex: 1 1 auto; min-height: 60px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.14); padding-top: 3px; }
-    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; border: none; border-radius: 2px; background: transparent; font-size: 0.70rem; color: #e8f0ff; cursor: pointer; transition: all 0.2s ease-out; border-left: 2px solid rgba(100, 160, 255, 0.15); text-shadow: 0 1px 2px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border: none; border-radius: 3px; background: transparent; font-size: 0.78rem; color: #e8f0ff; cursor: pointer; transition: all 0.2s ease-out; border-left: 3px solid rgba(100, 160, 255, 0.2); text-shadow: 0 1px 2px rgba(0,0,0,0.8); position: relative; overflow: hidden; margin-bottom: 1px; }
     .katalog-eintrag:hover { background: linear-gradient(90deg, rgba(60, 110, 200, 0.45), transparent); color: #ffffff; border-left-color: #90d0ff; padding-left: 10px; }
     .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
     .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
