@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Weihnachtsstern über dem Park
+2026-12-25
+
+![Weihnachtsstern über dem Park](20261225-155607.svg)
+
 ### Sternenlicht: Himmelsdom
 2026-12-25
 
