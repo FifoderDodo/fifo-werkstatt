@@ -503,16 +503,16 @@ const STAUB_FILAMENT_FRAGMENT = `
 
 export function erzeugeZodiakalLicht(zielGruppe) {
   if (!zielGruppe) return null;
-  const geo = new THREE.SphereGeometry(100, 32, 24);
+  const geo = new THREE.SphereGeometry(120, 64, 32);
   const mat = new THREE.ShaderMaterial({
-    uniformsGroups: [_sicherHimmelUniforms()],
-    glslVersion: THREE.GLSL3,
-    vertexShader: GASWOLKEN_VERTEX, fragmentShader: ZODIAKAL_FRAGMENT,
+    uniforms: { uZeit: { value: 0 } },
+    vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: ZODIAKAL_FRAGMENT,
     side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "Zodiakallicht";
-  mesh.renderOrder = 1;
+  mesh.renderOrder = 0;
   zielGruppe.add(mesh);
   return mesh;
 }
