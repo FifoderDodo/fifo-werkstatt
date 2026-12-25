@@ -15,8 +15,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 24.0,
-    MIN_PUNKTGROESSE: 1.4, // Feine Hintergrundsterne als zarte Lichtpunkte
-    MAX_PUNKTGROESSE: 14.0, // Helle Hauptsterne mit sichtbarer Airy-Disk und Beugungsspitzen
+    MIN_PUNKTGROESSE: 0.8, // Feine Hintergrundsterne als zarte Lichtpunkte
+    MAX_PUNKTGROESSE: 8.0, // Helle Hauptsterne mit sichtbarer Airy-Disk und Beugungsspitzen
     INTENSITAET_BASE: 0.84,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -352,11 +352,10 @@ const CLUSTER_FRAGMENT_SHADER = `
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
     // M232: Strafferes Gauß-Halo (höherer Basis-Faktor), stärkerer Kern-Kontrast
-    float gauss = exp(-dist * dist * (36.0 * uHaloWeichheit)) * (1.0 - dist) * 0.22;
-    float kern = exp(-dist * dist * (26.0 + uKernKontrast * 3.0));
-    // Mehr Kern-Gewichtung, weniger Halo-Beimischung für ruhigeres Zentrum
-    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.72) * (gauss * 0.22 + kern * 0.88) * vStaerke * uLeuchtStaerke;
-    gl_FragColor = vec4(farbe, clamp((gauss * 0.20 + kern * 0.76) * vStaerke, 0.0, 1.0));
+    float gauss = exp(-dist * dist * (48.0 * uHaloWeichheit)) * (1.0 - dist) * 0.12;
+    float kern = exp(-dist * dist * (32.0 + uKernKontrast * 4.0));
+    vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.85) * (gauss * 0.15 + kern * 0.95) * vStaerke * uLeuchtStaerke;
+    gl_FragColor = vec4(farbe, clamp((gauss * 0.10 + kern * 0.85) * vStaerke, 0.0, 1.0));
   }
 `;
 
