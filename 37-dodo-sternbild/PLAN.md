@@ -10,6 +10,7 @@ Am Ende kann man damit: Das Dodo-Sternbild am Nachthimmel betrachten und die Ste
 - [x] Ein neunter Stern für den Flügel hinzugefügt, um die Silhouette zu vervollständigen.
 - [x] Stern-Korona mit schärferen Beugungsstrahlen, lebendigerem Funkeln und kompakterem Infokasten verfeinert.
 - [x] Statische Sternbild-Funktionen durch eine dynamische Sternbild-Klasse für Koordinaten-Arrays ersetzt und toten Code entfernt.
+- [x] Toten Code in szene.js entfernt, Sternbild-Klasse mit funkelnden Korona-Sternen und Hintergrund-Sternenfeld umgesetzt.
 
 ## Bauplan
 szene.js: Sternbild (Klasse) -> baut Sterne und Verbindungslinien aus Koordinaten-Arrays, mit funkle(zeit)
