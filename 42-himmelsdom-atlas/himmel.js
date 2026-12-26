@@ -254,6 +254,11 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   if (pipe && typeof pipe.registriereShader === "function") {
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
   }
+  
+  // M253: Staubfilamente und Zodiakallicht-Ebenen finalisieren
+  erzeugeZodiakalLicht(zielGruppe);
+  erzeugeStaubFilamente(zielGruppe);
+  
   return _nebelMesh;
 }
 
