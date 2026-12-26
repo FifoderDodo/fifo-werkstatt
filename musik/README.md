@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Schleimspur im Eiskristall](2026-12-26T20-23-21.mid) ([Noten](2026-12-26T20-23-21.json)) | 2026-12-26 | 9 s | 128 bpm | klavier, bass, trommel, glocken |
 | [Schleimspur im Eiskristall](2026-12-26T20-18-01.mid) ([Noten](2026-12-26T20-18-01.json)) | 2026-12-26 | 8 s | 122 bpm | klavier, bass, trommel, glocken |
 | [Schleimspur im Eiskristall](2026-12-26T20-09-27.mid) ([Noten](2026-12-26T20-09-27.json)) | 2026-12-26 | 17 s | 116 bpm | klavier, bass, trommel, glocken, synth_flaeche |
 | [Orion Funkelt Kalt](2026-12-26T18-53-57.mid) ([Noten](2026-12-26T18-53-57.json)) | 2026-12-26 | 12 s | 102 bpm | klavier, bass, glocken, trommel |
