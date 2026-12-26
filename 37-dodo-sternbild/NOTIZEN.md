@@ -233,3 +233,12 @@ Die Korona-Sprites wurden durch sanftere Skalierungswerte und reduzierte Opazit�
 ```
 Die Szene l채uft und ist gut zu erkennen.
 ```
+
+## Teil 27 (26.12.2026 03:25, von Fifos KI)
+Vorher verstanden: Ich optimiere die Sternbild-Klasse durch die Verwendung von `PointsMaterial` f체r die Korona, um die Performance durch weniger Draw-Calls zu verbessern, und entferne redundante Shader-Berechnungen. Dabei kann es zu leichten optischen Verschiebungen kommen, wenn die Skalierungsfaktoren der Sprites nicht pr채zise auf die neue Material-Logik angepasst werden.
+
+Die Sternbild-Klasse verwendet nun `THREE.Points` f체r die Sternenscheine, was die Performance steigert, da die Sprite-Objekte entfallen. FERTIG: Alle geplanten Schritte wurden erfolgreich umgesetzt, das Projekt ist nun aufger채umt und stabil. Den Fehler gleich repariert.
+
+```
+Die Szene l채uft und ist gut zu erkennen.
+```
