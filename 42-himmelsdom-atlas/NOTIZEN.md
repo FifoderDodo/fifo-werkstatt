@@ -8426,3 +8426,12 @@ Vorher verstanden: Version 291 bringt kosmischen Partikel-Glanz und 12 strahlend
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 904 (26.12.2026 12:05)
+Vorher verstanden: Dieser Schritt entschlackt das HUD visuell für mehr freien Blick auf den Nachthimmel und stimmt die Render-Pipeline sowie die Sternen-Cluster feiner ab. Dabei kann eine Verzögerung beim Abfragen der Dreidimensions-Szene auftreten, die durch ein fortlaufendes Prüf-Intervall beim System-Start abgefangen wird.
+
+Das UI-Overlay wurde schlanker und transparenter gestaltet, während der Tierkreis-Ekliptik-Ring und die spektrale Cluster-Leuchtkraft direkt beim Laden ohne Zeitverzögerung in die Render-Pipeline eingebunden wurden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
