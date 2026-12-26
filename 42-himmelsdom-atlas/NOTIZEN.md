@@ -8444,3 +8444,12 @@ Das UI-Design in `index.html` wurde mit schimmernden Neon-Glas-Konturen aufgewer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 906 (26.12.2026 12:59)
+Vorher verstanden: Ich trage in PLAN.md die neuen Meilensteine für Version 290 ein und schärfe in index.html die Sternpunkt-Shader zu kristallklaren Lichtpunkten mit Nadelscheibenkern sowie einer leuchtenden Winterhimmel-Kreatur-Projektion (Stier, Orion, Zwillinge). Dabei muss sichergestellt werden, dass die Shader-Kompilierung auf allen Three.js Points-Meshes fehlerfrei greift und das HUD zarter und transparenter g
+
+Meilensteine für Version 290 in PLAN.md eingetragen und M259 gestartet: Nadelscharfe Sternenpunkt-Optik mit Brillanz-Kern in den Shader injiziert sowie Winterhimmel-Kreatur-Aura für Stier, Orion und Zwillinge hinzugefügt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
