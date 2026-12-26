@@ -43,22 +43,22 @@
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.1) 0%, rgba(3, 7, 18, 0.4) 100%); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
-      max-width: clamp(140px, 16vw, 175px) !important;
-      font-size: 0.58rem !important;
-      padding: 8px 10px !important;
-      right: 14px !important;
-      top: 14px !important;
-      background: rgba(3, 9, 22, 0.32) !important;
-      backdrop-filter: blur(16px) !important;
-      opacity: 0.62 !important;
-      border: 1px solid rgba(140, 205, 255, 0.18) !important;
-      border-radius: 8px !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
-      transition: opacity 0.25s ease, background 0.25s ease !important;
+      max-width: clamp(130px, 14vw, 160px) !important;
+      font-size: 0.54rem !important;
+      padding: 6px 8px !important;
+      right: 12px !important;
+      top: 12px !important;
+      background: rgba(3, 9, 22, 0.18) !important; /* M260: Radikale Transparenz */
+      backdrop-filter: blur(12px) !important;
+      opacity: 0.45 !important;
+      border: 1px solid rgba(140, 205, 255, 0.12) !important;
+      border-radius: 6px !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+      transition: opacity 0.3s ease, background 0.3s ease !important;
     }
     #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
-      opacity: 0.95 !important;
-      background: rgba(4, 14, 32, 0.78) !important;
+      opacity: 0.92 !important;
+      background: rgba(4, 14, 32, 0.82) !important;
     }
   </style>
 </head>
@@ -215,10 +215,15 @@
 
       const loop = (t) => {
         if (szene.userData.hexLinie) {
-          szene.userData.hexLinie.material.opacity = 0.55 + 0.20 * Math.sin(t * 0.0018);
+          szene.userData.hexLinie.material.opacity = 0.45 + 0.25 * Math.sin(t * 0.0012);
         }
         if (szene.userData.astrolabiumGruppe) {
-          szene.userData.astrolabiumGruppe.rotation.z = Math.sin(t * 0.00015) * 0.05;
+          // M260: Elegante, mehrachsige Rotation
+          szene.userData.astrolabiumGruppe.rotation.z += 0.00015;
+          szene.userData.astrolabiumGruppe.rotation.x = Math.sin(t * 0.0001) * 0.08;
+          szene.userData.astrolabiumGruppe.children.forEach((c, idx) => {
+             if (c.isLine) c.rotation.z = Math.cos(t * 0.0002 + idx) * 0.05;
+          });
         }
         requestAnimationFrame(loop);
       };
