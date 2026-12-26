@@ -8640,3 +8640,12 @@ Vorher verstanden: Ich bereinige den `app.js` Composition-Layer, indem ich die I
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 927 (26.12.2026 23:16)
+Vorher verstanden: Ich implementiere eine `RenderPipeline` als zentrale Klasse und entkopple `app.js` von der Simulationslogik, um das „God Object“-Problem zu lösen und den RenderLoop zu stabilisieren. Dabei kann durch die Umstellung der Modul-Abhängigkeiten temporär der Rendering-Kontext verloren gehen, falls die Instanziierung der Controller nicht in der korrekten Reihenfolge erfolgt.
+
+`app.js` wurde auf eine minimale Composition-Ebene reduziert. `SceneBootstrap.js` wurde um eine `RenderPipeline`-Klasse erweitert, die den RenderLoop und die Pipeline-Konfiguration zentral steuert. Ein neuer Politur-Meilenstein wurde eingefügt, der Fokus-Auren bei Sternbild-Interaktion weicher und organischer pulsieren lässt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, fast unleserlichen UI-Kasten oben links in der Ecke und einem kleinen Bedienungshinweis am unteren ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 7 von 10): Der Bildschirm ist nahezu leer und dunkel; es sind keine Sterne oder Himmelskörper erkennbar, was den Zweck der Anwendung verfehlt. Der Inhalt ist fast vollständig verschwunden oder nicht geladen. Das UI ist auf die Ecke gequetscht und wirkt verloren in der massiven Leere. Behebe genau das.
+```
