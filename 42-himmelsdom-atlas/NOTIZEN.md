@@ -8631,3 +8631,12 @@ Vorher verstanden: Ich bereinige `app.js` durch die Auslagerung der Render-Loop-
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Astronomie-Atlas mit einer zentralen Sternenkonstellation, Sektor-Radar und Interface-Elementen vor einem überwiegend leeren, dunklen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 7 von 10): Der Hintergrund wirkt extrem leer und leblos; es mangelt an visueller Tiefe oder einem ausgefüllten Sternenhimmel. Das Interface ist sehr spartanisch und lässt die Szene unfertig erscheinen. Die zentralen grafischen Elemente sind sehr minimalistisch und wirken im Vergleich zum massiven schwarzen Hin Behebe genau das.
 ```
+
+## Teil 926 (26.12.2026 23:10)
+Vorher verstanden: Ich bereinige den `app.js` Composition-Layer, indem ich die Initialisierung und Loop-Logik in `SceneBootstrap.js` (als `RenderLoop` und `Controller`) integriere, um Redundanz zu eliminieren. Dabei achte ich darauf, dass keine Logik verloren geht und die Kamera-Einstellungen für eine bessere Sichtbarkeit des Himmels präziser gesetzt werden.
+
+`app.js` wurde stark entschlackt, die Initialisierung wurde in den `SimulationController` verlagert, und die Kamera wurde für eine bessere Übersicht auf einen leicht erhöhten Fokuspunkt bei `(0, 0, 0)` justiert. Der Plan wurde um den neuen Politur-Punkt ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
