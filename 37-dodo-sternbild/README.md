@@ -4,7 +4,7 @@ Ein virtueller Nachthimmel mit einem neuen, eigenen Sternbild für den Dodo
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 26 von etwa 25
+Stand: in Arbeit, Teil 27 von etwa 36
 
 ## Ausprobieren
 
