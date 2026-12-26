@@ -196,6 +196,19 @@ function stelleLinienVollWiederHer(linien) {
   posAttr.needsUpdate = true;
 }
 
+export function erzeugeLichtPfad(startStern, zielStern, szene) {
+  const geo = new THREE.BufferGeometry().setFromPoints([startStern, zielStern]);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uZeit: { value: 0 }, uOp: { value: 1.0 } },
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform float uZeit; uniform float uOp; varying vec2 vUv; void main() { gl_FragColor = vec4(0.8, 0.9, 1.0, uOp * (0.5 + 0.5 * sin(uZeit * 5.0))); }`,
+    transparent: true, blending: THREE.AdditiveBlending
+  });
+  const pfad = new THREE.Line(geo, mat);
+  szene.add(pfad);
+  return pfad;
+}
+
 export function starteLinienWachstum(linien) {
   if (!linien?.userData?.zielPunkte) return;
   if (_linienWachstum && _linienWachstum.linien !== linien) {
