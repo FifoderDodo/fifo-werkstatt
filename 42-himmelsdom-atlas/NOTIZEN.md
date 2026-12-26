@@ -8235,3 +8235,12 @@ In `himmelsKompass.js` wurde die Funktion `erzeugeMeridianSkalen` hinzugefügt, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 883 (26.12.2026 02:17, von Fifos KI)
+Vorher verstanden: Ich implementiere astronomische Meridian- und Stundenwinkel-Skalen, indem ich in `himmelsKompass.js` eine dynamische Fading-Logik hinzufüge, die die Sichtbarkeit dieser Skalen basierend auf der Kameradistanz steuert, um eine Überfrachtung des Nachthimmels zu vermeiden. Dabei besteht das Risiko, dass die Skalen bei falscher Berechnung entweder flackern oder durch zu hohe Opazität den 3D-Effekt stör
+
+Ich habe `erzeugeMeridianSkalen` in `himmelsKompass.js` überarbeitet, um ein distanzabhängiges Fading für die Meridian-Skalen zu implementieren, und die `aktualisiereHimmelsKompass`-Logik angepasst, damit diese Skalen organisch mit der Kamerabewegung verblassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
