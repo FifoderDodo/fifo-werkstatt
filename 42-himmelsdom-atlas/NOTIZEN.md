@@ -8372,3 +8372,12 @@ Ekliptik-Pfade um Sonnenwenden-Marker und geschmeidige Farbverläufe erweitert; 
 Auf dem Bild ist kaum etwas zu erkennen (Eine komplett schwarze Darstellung der 3D-Szene 'Himmelsdom-Atlas', bei der keine Sterne oder Himmelskörper erkennbar sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Das Bild ist leer und dunkel, es sind keinerlei Sterne oder Teilchen als Punkte sichtbar. Die Szene ist faktisch nicht existent. Es gibt keine Überlappungen oder Überstrahlungen, da nichts gerendert wurde. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n    init: () => {\n      buehne(0x030714);\n      steuerung(window.camera,').)
 ```
+
+## Teil 898 (26.12.2026 10:02)
+Vorher verstanden: In diesem Schritt wird Meilenstein M259 umgesetzt: Die Ekliptik-Pfade werden mit präziser 23,44°-Schrägstellung, leuchtenden Äquinoktium- und Solstitium-Knotenpunkten sowie einer sanft animierten Sonnenbahn entlang des Tierkreises verfeinert. Dabei muss geachtet werden, dass keine Render-Fehler oder Überlappungen im 3D-Raum entstehen und die Sterndarstellung gewohnt brillant und sichtbar bleibt.
+
+PLAN.md um Hauptversion 290 mit Meilenstein M259 erweitert und abgehakt. app.js aktualisiert, um Zeit-Delta an die Himmelskompass- und Ekliptik-Animation zu übergeben.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
