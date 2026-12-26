@@ -225,7 +225,9 @@ export function initialisiereHimmelsKompass() {
 }
 
 function erzeugeMeridianSkalen(szene) {
-  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.12, depthWrite: false });
+  _meridianGruppe = new THREE.Group();
+  _meridianGruppe.name = "MeridianSkalenGruppe";
+  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending });
   for (let i = 0; i < 12; i++) {
     const w = (i / 12) * Math.PI * 2;
     const pts = [];
@@ -238,6 +240,7 @@ function erzeugeMeridianSkalen(szene) {
     _meridianGruppe.add(line);
     _meridianSkalen.push(line);
   }
+  szene.add(_meridianGruppe);
 }
 
 export function erzeugeHimmelsRinge(szene) {
@@ -385,8 +388,8 @@ export function aktualisiereHimmelsKompass(kamera) {
     });
   }
 
-  const distFading = kamera ? THREE.MathUtils.smoothstep(kamera.position.length(), 20.0, 160.0) : 1.0;
-  _meridianSkalen.forEach(m => m.material.opacity = 0.08 * distFading);
+  const distFading = kamera ? THREE.MathUtils.smoothstep(kamera.position.length(), 40.0, 220.0) : 1.0;
+  _meridianSkalen.forEach(m => m.material.opacity = 0.12 * distFading);
 
   if (_sonnenMarker) {
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
