@@ -2,6 +2,8 @@
 import { getPipe } from "./atmosphaere.js";
 import { Store, Events } from "./app.js";
 
+let _himmelZeit = 0;
+
 const ZODIAKAL_VERTEX = `
   varying vec3 vDir;
   void main() {
@@ -599,10 +601,11 @@ export function aktualisiereDeepSkyObjekte(dt, zeit = 0) {
 
 
 export function aktualisiereHimmel(kamera, dt) {
+  _himmelZeit += dt;
   _highlightZeit += dt;
   if (_himmelUniformsGroup) {
-    _himmelUniformsGroup.uniforms[0].value = _highlightZeit;
+    _himmelUniformsGroup.uniforms[0].value = _himmelZeit;
   }
   aktualisiereKometen(dt);
-  aktualisiereDeepSkyObjekte(dt, _highlightZeit);
+  aktualisiereDeepSkyObjekte(dt, _himmelZeit);
 }
