@@ -118,9 +118,9 @@
       // 1. Dreiteilige leuchtende Armillarsphären-Ringe (M261: Zartere Opazität für Politur)
       const ringRadien = [4.5, 7.8, 11.2];
       const ringMaterialien = [
-        new THREE.LineBasicMaterial({ color: 0x64b5f6, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending }),
-        new THREE.LineBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending }),
-        new THREE.LineBasicMaterial({ color: 0x4dd0e1, transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending })
+        new THREE.LineBasicMaterial({ color: 0x64b5f6, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }),
+        new THREE.LineBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false }),
+        new THREE.LineBasicMaterial({ color: 0x4dd0e1, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false })
       ];
 
       ringRadien.forEach((r, idx) => {
@@ -150,9 +150,9 @@
       const hexMat = new THREE.LineBasicMaterial({
         color: 0x82b1ff,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.35,
         blending: THREE.AdditiveBlending,
-        depthWrite: false
+        depthWrite: true
       });
       const hexLinie = new THREE.Line(hexGeo, hexMat);
       astroGruppe.add(hexLinie);
@@ -181,9 +181,9 @@
       knotenGeo.setAttribute('position', new THREE.Float32BufferAttribute(knotenPos, 3));
       const knotenMat = new THREE.PointsMaterial({
         color: 0xffffff,
-        size: 0.55,
+        size: 0.35,
         transparent: true,
-        opacity: 0.95,
+        opacity: 0.70,
         blending: THREE.AdditiveBlending
       });
       const knotenMesh = new THREE.Points(knotenGeo, knotenMat);
