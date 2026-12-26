@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Polar-Gekicher](2026-12-26T15-28-13.mid) ([Noten](2026-12-26T15-28-13.json)) | 2026-12-26 | 33 s | 116 bpm | klavier, bass, trommel, glocken |
 | [Atlas der Freude](2026-12-26T12-37-33.mid) ([Noten](2026-12-26T12-37-33.json)) | 2026-12-26 | 32 s | 120 bpm | floete, klavier, bass, trommel |
 | [Atlas der Freude](2026-12-26T12-31-21.mid) ([Noten](2026-12-26T12-31-21.json)) | 2026-12-26 | 28 s | 104 bpm | marimba, klavier, bass, trommel |
 | [Atlas der Freude](2026-12-26T12-13-06.mid) ([Noten](2026-12-26T12-13-06.json)) | 2026-12-26 | 15 s | 128 bpm | glocken, floete, klavier, bass, trommel |
