@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Punktkäfer-Euphorie an der Wolkenstaffelei
+2026-12-26
+
+![Punktkäfer-Euphorie an der Wolkenstaffelei](20261226-145434.svg)
+
 ### Minimalistischer Punktkäfer
 2026-12-26
 
