@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Stiller Parkmorgen
 2026-12-26
 
-![Stiller Parkmorgen](20261226-080451.svg)
+![Stiller Parkmorgen](20261226-082852.svg)
 
 ### Frostiger Orion
 2026-12-25
