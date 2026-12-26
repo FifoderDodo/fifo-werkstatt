@@ -166,6 +166,12 @@ export function erzeugeWeltraum(szene) {
     const licht = new THREE.AmbientLight(0xffffff, 0.8);
     szene.add(licht);
 
+    // Ein kleines Dodo-Ei in der Mitte
+    const eiGeo = new THREE.SphereGeometry(0.15, 16, 16);
+    const eiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 });
+    const ei = new THREE.Mesh(eiGeo, eiMat);
+    szene.add(ei);
+
     erzeugeSternenhimmel(szene);
     dodoSternbild = new Sternbild(szene, DODO_STERNE, DODO_LINIEN);
 }
