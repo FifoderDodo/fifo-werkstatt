@@ -227,16 +227,17 @@ export function initialisiereHimmelsKompass() {
 function erzeugeMeridianSkalen(szene) {
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "MeridianSkalenGruppe";
-  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending });
   for (let i = 0; i < 12; i++) {
     const w = (i / 12) * Math.PI * 2;
     const pts = [];
-    for (let j = 0; j <= 32; j++) {
-      const lat = (j / 32) * Math.PI;
-      const r = Math.sin(lat) * 98.0;
-      pts.push(new THREE.Vector3(Math.cos(w) * r, Math.cos(lat) * 98.0, Math.sin(w) * r));
+    for (let j = 0; j <= 24; j++) {
+      const lat = (j / 24) * Math.PI;
+      const r = Math.sin(lat) * 95.0;
+      pts.push(new THREE.Vector3(Math.cos(w) * r, Math.cos(lat) * 95.0, Math.sin(w) * r));
     }
-    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(geo, mat);
     _meridianGruppe.add(line);
     _meridianSkalen.push(line);
   }
@@ -389,7 +390,8 @@ export function aktualisiereHimmelsKompass(kamera) {
   }
 
   const distFading = kamera ? THREE.MathUtils.smoothstep(kamera.position.length(), 40.0, 220.0) : 1.0;
-  _meridianSkalen.forEach(m => m.material.opacity = 0.12 * distFading);
+  const alpha = 0.08 * distFading;
+  _meridianSkalen.forEach(m => m.material.opacity = alpha);
 
   if (_sonnenMarker) {
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
