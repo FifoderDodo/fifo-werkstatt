@@ -588,7 +588,7 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
     if (!cnt) return null;
     dir.normalize();
     return { sb, dir, farbe: "#" + new THREE.Color(sb.farbe || 0x88ccff).getHexString() };
-  }).filter(Boolean);
+  }).filter(p => p !== null);
 
   Store.subscribe("fokus:wechsel", p => {
     _radarAktivesSb = p?.sternbild || null;
