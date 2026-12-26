@@ -8550,3 +8550,13 @@ Vorher verstanden: Ich werde `app.js` radikal entkoppeln, indem ich den Render-L
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 918 (26.12.2026 17:52)
+Vorher verstanden: Ich werde die `app.js` radikal entkoppeln, indem ich die Initialisierung der Komponenten in eine eigene `SceneBootstrap.js` (als `AtlasBootstrapper`) auslagere, um `app.js` auf eine reine, saubere Kompositions-Schicht zu reduzieren. Dabei besteht das Risiko, dass durch die Entkopplung der `Renderer`-Hook oder die Shader-Initialisierung fehlschlagen, wenn Referenzen im `SceneBootstrap` nicht korrek
+
+Ich habe die `AtlasCore.setupSimulation` Logik in eine `AtlasBootstrapper` Klasse verschoben. `app.js` dient nun nur noch als minimalistischer Entry-Point. Zudem habe ich die redundanten Imports in `app.js` bereinigt. (Versuch verworfen)
+
+```
+Uncaught TypeError: this.boot.init is not a function
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class AtlasBootstrapper {\n  constructor(renderer, simulation) {\n    this.rendere').)
+```
