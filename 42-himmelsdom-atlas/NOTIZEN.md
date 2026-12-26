@@ -8560,3 +8560,12 @@ Ich habe die `AtlasCore.setupSimulation` Logik in eine `AtlasBootstrapper` Klass
 Uncaught TypeError: this.boot.init is not a function
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class AtlasBootstrapper {\n  constructor(renderer, simulation) {\n    this.rendere').)
 ```
+
+## Teil 919 (26.12.2026 18:23)
+Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungslogik aus `app.js` in neue Module `RenderLoop.js` und `StateSync.js`, um die `AtlasCore.starte`-Methode auf ein Minimum zu reduzieren. Dabei kann es zu Synchronisationsproblemen zwischen den Modul-Importen kommen, wenn Referenzen im `SceneBootstrap` nicht korrekt weitergereicht werden.
+
+`app.js` wurde auf ein schlankes Interface reduziert. RenderLoop und State-Handling wurden in spezialisierte Module ausgelagert, die Struktur folgt nun dem Composition-Pattern. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
