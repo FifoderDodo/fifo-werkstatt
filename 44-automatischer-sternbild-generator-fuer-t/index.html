@@ -6,15 +6,17 @@ const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
 renderer.setClearColor(0x040614, 1);
 renderer.setSize(window.innerWidth, window.innerHeight);
 kamera.position.set(0.3, 1.6, 15.8);
-steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0));
+const steuerungZiel = steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0));
 
 // 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
 const hintergrundSterne = erzeugeHintergrundSterne(szene);
 
 // Aktuelles Sternbild erzeugen (Orion als Standard) und per Dropdown wechselbar machen
 let sternbild = erzeugeSternbild(szene, "orion");
+let kameraFahrt = null;
 
 function waehleSternbild(name) {
+  kameraFahrt = null;
   if (sternbild) {
     szene.remove(sternbild);
   }
@@ -63,11 +65,19 @@ info.style.cssText = [
 info.innerHTML = `<div style="font-weight:700;font-size:11px;letter-spacing:0.5px;color:#fff;">FIFOS STERNEN-ATLAS</div><div style="font-size:9px;opacity:0.8;margin-top:1px;">Ziehen: Drehen · Rad: Zoomen · Hover: Sternname</div>`;
 document.body.appendChild(info);
 
-// Sanfte Rotation für räumliche Dynamik
+// Sanfte Rotation für räumliche Dynamik und optionale Kamera-Fahrt
 los(() => {
   sternbild.rotation.y += 0.0005;
   sternbild.rotation.x += 0.00015;
   hintergrundSterne.rotation.y += 0.00008;
+  if (kameraFahrt) {
+    kameraFahrt.t = Math.min(1, kameraFahrt.t + 0.04);
+    const e = 1 - Math.pow(1 - kameraFahrt.t, 3);
+    kamera.position.lerpVectors(kameraFahrt.startPos, kameraFahrt.endPos, e);
+    steuerungZiel.lerpVectors(kameraFahrt.startZiel, kameraFahrt.endZiel, e);
+    kamera.lookAt(steuerungZiel);
+    if (kameraFahrt.t >= 1) kameraFahrt = null;
+  }
 });
 
 // Maus-Hover und Touch-Tippen per Raycaster + Bildschirm-Toleranz für Stern-Tooltips
@@ -104,8 +114,13 @@ function sternBeiPointer(e) {
 }
 
 renderer.domElement.addEventListener("pointerdown", (e) => {
+  kameraFahrt = null;
   tippStart = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
 });
+
+renderer.domElement.addEventListener("wheel", () => {
+  kameraFahrt = null;
+}, { passive: true });
 
 renderer.domElement.addEventListener("pointermove", (e) => {
   if (e.pointerType === "touch" || e.buttons !== 0) {
@@ -128,14 +143,13 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   if (stern) {
     const zielPos = new THREE.Vector3();
     stern.getWorldPosition(zielPos);
-    // Sanfte Kamera-Animation zum Stern
-    const start = kamera.position.clone();
-    let t = 0;
-    los(() => {
-      if (t >= 1) return;
-      t += 0.05;
-      kamera.position.lerpVectors(start, zielPos.clone().add(new THREE.Vector3(0, 0, 5)), t * t);
-    });
+    kameraFahrt = {
+      startPos: kamera.position.clone(),
+      endPos: zielPos.clone().add(new THREE.Vector3(0, 0, 5)),
+      startZiel: steuerungZiel.clone(),
+      endZiel: zielPos.clone(),
+      t: 0
+    };
   }
 });
 
