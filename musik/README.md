@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiges Funkeln](2026-12-26T17-44-14.mid) ([Noten](2026-12-26T17-44-14.json)) | 2026-12-26 | 8 s | 126 bpm | klavier, bass, trommel, glocken |
 | [Frostiges Funkeln](2026-12-26T17-38-47.mid) ([Noten](2026-12-26T17-38-47.json)) | 2026-12-26 | 9 s | 112 bpm | klavier, bass, marimba, glocken |
 | [Frostiges Funkeln](2026-12-26T17-24-13.mid) ([Noten](2026-12-26T17-24-13.json)) | 2026-12-26 | 10 s | 96 bpm | klavier, bass, glocken, marimba |
 | [Polar-Gekicher](2026-12-26T15-28-13.mid) ([Noten](2026-12-26T15-28-13.json)) | 2026-12-26 | 33 s | 116 bpm | klavier, bass, trommel, glocken |
