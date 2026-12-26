@@ -368,3 +368,12 @@ Den Canvas mit fixer Randabdeckung und exaktem Renderer-Resize abgesichert; das 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 41 (26.12.2026 01:18, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert eine sanfte Kamera-Zentrierung beim Anklicken eines Sterns, um die räumliche Navigation zu verbessern, sowie eine visuelle Aufwertung durch eine additive Leucht-Textur für die Sterne. Dabei kann die automatische Steuerung mit dem manuellen Orbit der `steuerung`-Funktion kollidieren, was durch ein kurzes Aussetzen der Benutzereingaben während der Animation abgefangen wi
+
+Kamera-Logik in `index.html` durch `TWEEN`-ähnliche Interpolation zur Zentrierung auf gewählte Sterne ergänzt und die `sternbild.js` für atmosphärischeres Leuchten (Additive Blending) angepasst. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
