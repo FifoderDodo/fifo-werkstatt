@@ -42,16 +42,19 @@ const AtlasCore = {
     STERNBILDER.forEach(sb => sb.indices?.forEach(([a, b]) => { sternZuSternbild.set(a, sb); sternZuSternbild.set(b, sb); }));
     const sternbildLinien = erzeugeSternbildLinien(STERNBILDER, sternPositionen, Renderer.szene, linienProSternbild);
     this.root.add(sternbildLinien);
+    
     initialisiereHimmelsKompass();
     this.root.add(erzeugeHimmelsRinge(Renderer.szene));
     initialisiereSternenLabels(this.root);
     initialisiereSektorHighlights(Renderer.szene);
     initialisiereSektorRadar(STERNBILDER, sternPositionen);
+    
     initialisiereKarte();
     initialisiereKatalog(STERNBILDER, document.getElementById("katalogContainer"), (sb) => Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb }));
     initialisiereKameraSteuerung({ kamera: Renderer.kamera, szene: Renderer.szene, renderer: Renderer.gl, steuerZiel: new THREE.Vector3(0,0,0), sternPositionen, linienGruppe: sternbildLinien, linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER });
     initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({ renderer: Renderer.gl, kamera: Renderer.kamera, sternMesh, sternZuSternbild, istZiehenAktiv: () => false });
+    
     Store.subscribe(Events.FOKUS_WECHSEL, (p) => p?.sternbild && zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.root));
     Store.hydriere();
   },
