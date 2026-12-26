@@ -8289,3 +8289,12 @@ Implementierung M256: H-Alpha-Rosé- und O-III-Türkis-Nebel-Shader-Logik in `hi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 889 (26.12.2026 03:47, von Fifos KI)
+Vorher verstanden: Ich implementiere M257, indem ich in `katalogDaten.js` eine Funktion zur Erzeugung animierter Lichtpfade hinzufüge, die beim Sternbildwechsel die Hauptsterne mittels `THREE.BufferGeometry` und einem pulsierenden Alpha-Effekt verbindet. Dabei muss ich sicherstellen, dass die Linien-Geometrie für jeden Fokuswechsel sauber neu berechnet und die Animation mit dem globalen Frame-Loop synchronisiert wir
+
+Implementierung der `erzeugeLichtPfad` Logik in `katalogDaten.js`. Die Linien werden nun dynamisch zwischen den Hauptsternen eines Sternbilds bei Auswahl gezeichnet und per Vertex-Shader-Alpha-Animation "lebendig" gemacht. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
