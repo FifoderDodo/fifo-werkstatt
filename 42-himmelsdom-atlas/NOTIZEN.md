@@ -8604,3 +8604,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 923 (26.12.2026 20:54)
+Vorher verstanden: Ich bereinige `app.js` durch die Auslagerung des Render-Loops und der Simulations-Logik, um die Composition-Struktur zu erzwingen und das God-Object-Problem zu lösen. Dabei besteht das Risiko, dass die Timing-Synchronisation zwischen Kamera-Steuerung und Simulation durch die neue Schicht leicht driftet, was durch sauberes Prop-Passing gelöst wird.
+
+`app.js` wurde auf ein reines Composition-Modul reduziert. Der Render-Loop und das Setup der Simulations-Schichten wurden in den `SceneBootstrap.js` integriert oder in `SimulationController` überführt, um Abhängigkeiten sauber zu entkoppeln. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Sektor-Radar, zentralem Koordinatensystem und Einstellungsmenüs.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Bildinhalt ist fast vollständig leer; der Sternenhimmel ist nicht als solcher erkennbar, da keine Sterne oder Teilchen sichtbar sind. Es gibt keine visuelle Tiefe oder atmosphärische Gestaltung. Die Benutzeroberfläche dominiert den leeren Raum, wirkt jedoch isoliert und lieblos platziert. Es ist Behebe genau das.
+```
