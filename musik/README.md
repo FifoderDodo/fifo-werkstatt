@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenatlas der Himmelsdom-Freude](2026-12-26T22-33-00.mid) ([Noten](2026-12-26T22-33-00.json)) | 2026-12-26 | 26 s | 74 bpm | klavier, bass, trommel, glocken |
 | [Schleimspur im Eiskristall](2026-12-26T20-23-21.mid) ([Noten](2026-12-26T20-23-21.json)) | 2026-12-26 | 9 s | 128 bpm | klavier, bass, trommel, glocken |
 | [Schleimspur im Eiskristall](2026-12-26T20-18-01.mid) ([Noten](2026-12-26T20-18-01.json)) | 2026-12-26 | 8 s | 122 bpm | klavier, bass, trommel, glocken |
 | [Schleimspur im Eiskristall](2026-12-26T20-09-27.mid) ([Noten](2026-12-26T20-09-27.json)) | 2026-12-26 | 17 s | 116 bpm | klavier, bass, trommel, glocken, synth_flaeche |
