@@ -142,10 +142,7 @@ export const App = {
     if (this._frameZaehler % 15 === 0) {
       this.uiOverlay?.aktualisierePerf(s.frameZeit, s.fps, s.drossel);
       this.uiOverlay?.aktualisiereDatum(this.simulation.basisDatum, this.simulation.simulierteSekunden);
-      const registryPanel = document.getElementById("shaderRegistryPanel");
-      if (registryPanel && registryPanel.style.display === "block" && Renderer.pipeline?.aktualisiereRegistryPanel) {
-        Renderer.pipeline.aktualisiereRegistryPanel();
-      }
+      if (Renderer.pipeline?.aktualisiereRegistryPanel) Renderer.pipeline.aktualisiereRegistryPanel();
     }
 
     if (this.himmelRotation) this.himmelRotation.rotation.y = s.himmelWinkel;
