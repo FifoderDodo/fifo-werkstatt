@@ -8435,3 +8435,12 @@ Das UI-Overlay wurde schlanker und transparenter gestaltet, während der Tierkre
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 905 (26.12.2026 12:22)
+Vorher verstanden: In diesem Schritt wird M259 umgesetzt, um das HUD (Katalog, Sektor-Radar und Infokarten) mit einer edlen, nahtlosen Neon-Glas-Ästhetik organisch in den 3D-Nachthimmel einzubinden. Dabei könnte bei falschen Transparenzen oder Schatten-Effekten die Lesbarkeit leiden oder das Sternenfeld überdeckt werden.
+
+Das UI-Design in `index.html` wurde mit schimmernden Neon-Glas-Konturen aufgewertet und die Meilensteine für Version 290 in `PLAN.md` eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
