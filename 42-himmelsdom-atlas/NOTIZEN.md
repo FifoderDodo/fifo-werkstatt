@@ -8408,3 +8408,12 @@ Neues Modul `partikelEffekte.js` mit Shader-basierten Glimmer-Partikeln erstellt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 902 (26.12.2026 11:42)
+Vorher verstanden: Dieser Schritt erweitert den Himmelsdom-Atlas um die Version 290 mit einer visuellen Ekliptik-Tierkreis-Hervorhebung (M259) und vergrößerter HUD-Typografie für bessere Lesbarkeit. Dabei kann es zu UI-Überlappungen kommen, wenn Schriftgrößen zu stark skaliert werden.
+
+Neue Meilensteine für Version 290 in PLAN.md eingetragen, M259 umgesetzt und die HUD-Schriftgrößen in index.html für deutlich verbesserte Lesbarkeit optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
