@@ -8569,3 +8569,16 @@ Vorher verstanden: Dieser Schritt entkoppelt die Initialisierungslogik aus `app.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 920 (26.12.2026 19:19)
+Vorher verstanden: Der aktuelle Schritt entkoppelt die `app.js` durch die Auslagerung der Simulation-Logik in ein dediziertes Modul, um den Composition-Layer-Ansatz zu vervollständigen. Dabei kann die Referenzierung der Rendering-Pipeline in den Modulen beim Refactoring kurzzeitig den Fluss unterbrechen, was durch eine saubere Übergabe der Renderer-Instanz gelöst wird.
+
+Ich habe `SimulationController` und die Initialisierung der Hauptlogik in `app.js` auf eine reine Kompositions-Ebene gestrafft. Die `PLAN.md` wurde um den Politur-Meilenstein ergänzt. FRAGE: Wäre eine automatische Performance-Überwachung der Shader-Registry über einen Event-Emitter besser als die manuelle Panel-Aktualisierung? (Versuch verworfen)
+
+```
+Uncaught TypeError: this.simulation.initialisiereSysteme is not a function
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SimulationController {\n    constructor() {\n        this.simulation.initial').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
