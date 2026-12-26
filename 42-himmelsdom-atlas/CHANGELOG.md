@@ -1080,3 +1080,7 @@
 ## Version 268 – 26.12.2026
 - Meilenstein: M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 - In `himmelsKompass.js` wurden 24 Stundenwinkel-Meridiane (12 Hauptmeridiane mit 15°-Teilstrichen und Stundenwinkel-Labels sowie ±30°/±60°-Breitenkreisen) in die Himmelskugel integriert, deren Transparenz über `aktualisiereHimmelsKompass` dynamisch mit der Blickrichtung fadet, und `M254` wurde in `PLAN.md` abgehakt.
+
+## Version 269 – 26.12.2026
+- Meilenstein: M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD (doppelte Fokus-Ringe und klobige Stern-Knoten durch zarte Lichtpunkte ersetzen, Katalog-Container ohne Abschneiden entzerren, Infokarte kompakter).
+- In `PLAN.md` sind die neuen Meilensteine M255–M258 eingetragen und M255 umgesetzt: `himmelsKompass.js` nutzt nun feine Stern-Knoten und nur noch einen dezenten Partikel-Schimmer statt doppelter Ringe, `katalogDaten.js` rendert schärfere `HauptsternMarker` (`gl_PointSize` 4.5–11.0), und `index.html`, `infokarte.js` sowie `himmelsKompass.js` bieten ein schlankeres, unbeschnittenes HUD mit freierem N
