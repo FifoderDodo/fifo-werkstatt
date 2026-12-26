@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orion ueber dem Dodo-Nest
 2026-12-26
 
-![Orion ueber dem Dodo-Nest](20261226-224336.svg)
+![Orion ueber dem Dodo-Nest](20261226-224900.svg)
 
 ### Frostiger Brunnen am Himmelsdom
 2026-12-26
