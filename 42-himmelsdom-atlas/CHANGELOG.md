@@ -1076,3 +1076,7 @@
 ## Version 267 – 26.12.2026
 - Meilenstein: M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
 - Die interstellaren Staubfilamente in `himmel.js` wurden auf 18 organisch geschwungene Partikelstränge ohne harte Linien verfeinert und das Zodiakallicht um eine dritte Tiefenebene erweitert, während Sektor-Radar (`himmelsKompass.js`) und Infokarten-Breite (`index.html`) entzerrt sowie M253 in `PLAN.md` abgehakt wurden.
+
+## Version 268 – 26.12.2026
+- Meilenstein: M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
+- In `himmelsKompass.js` wurden 24 Stundenwinkel-Meridiane (12 Hauptmeridiane mit 15°-Teilstrichen und Stundenwinkel-Labels sowie ±30°/±60°-Breitenkreisen) in die Himmelskugel integriert, deren Transparenz über `aktualisiereHimmelsKompass` dynamisch mit der Blickrichtung fadet, und `M254` wurde in `PLAN.md` abgehakt.
