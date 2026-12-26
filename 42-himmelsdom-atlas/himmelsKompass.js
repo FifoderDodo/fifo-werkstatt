@@ -809,12 +809,12 @@ export function aktualisiereSternenLabels(kamera) {
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
     
     // Weichere Blickfeld-Kegel-Schwelle und stufenloses Tiefen-Fading für verstärkte Räumlichkeit
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.10, 0.85);
-    const distFaktor = THREE.MathUtils.smoothstep(dist, 4.0, 35.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 190.0, 290.0));
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.32, 0.88);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 4.0, 35.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 180.0, 270.0));
     const istFokus = _radarAktivesSb?.name === item.sternbild;
     
-    const basisOp = item.typ === "sternbild" ? 0.90 : 0.84;
-    const op = Math.min(0.98, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.38 : 0.12));
+    const basisOp = item.typ === "sternbild" ? 0.78 : 0.68;
+    const op = Math.min(0.95, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.35 : 0.04));
     item.sprite.visible = op > 0.06;
     item.sprite.material.opacity = op;
     const skaBase = item.typ === "sternbild" ? 0.052 : 0.042;
