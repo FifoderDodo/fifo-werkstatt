@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas der Freude](2026-12-26T12-13-06.mid) ([Noten](2026-12-26T12-13-06.json)) | 2026-12-26 | 15 s | 128 bpm | glocken, floete, klavier, bass, trommel |
 | [Frostiger Hauch](2026-12-25T23-28-23.mid) ([Noten](2026-12-25T23-28-23.json)) | 2026-12-25 | 26 s | 112 bpm | klavier, bass, glocken, cello |
 | [Frostiger Hauch](2026-12-25T23-22-39.mid) ([Noten](2026-12-25T23-22-39.json)) | 2026-12-25 | 40 s | 96 bpm | klavier, bass, glocken |
 | [Frostiger Hauch](2026-12-25T23-17-07.mid) ([Noten](2026-12-25T23-17-07.json)) | 2026-12-25 | 12 s | 82 bpm | klavier, bass, glocken, cello |
