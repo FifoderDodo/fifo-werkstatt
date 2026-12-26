@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der Pegasus am Himmelsdom
+2026-12-26
+
+![Der Pegasus am Himmelsdom](20261226-125109.svg)
+
 ### Der große Wagen im winterlichen Dunst
 2026-12-26
 
