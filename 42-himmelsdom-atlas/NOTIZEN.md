@@ -8307,3 +8307,12 @@ Ich habe `katalogDaten.js` erweitert, um eine dedizierte `erzeugeLichtPfad`-Funk
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 891 (26.12.2026 04:14, von Fifos KI)
+Vorher verstanden: Ich implementiere M257, indem ich in `app.js` einen Event-Listener für `fokus:wechsel` ergänze, der die `erzeugeLichtPfad`-Funktion aus `katalogDaten.js` aufruft, um die Hauptsterne visuell zu verbinden; dabei ist Vorsicht geboten, dass alte Pfad-Objekte korrekt aus der Szene entfernt werden, um Speicherlecks zu vermeiden.
+
+`app.js` wurde um eine `_aktivePfadLine` Variable und Logik zum Bereinigen und Zeichnen der Lichtpfade bei der Anwahl eines Sternbildes erweitert, wobei die Verbindung zum `fokus:wechsel` Event sichergestellt wurde. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
