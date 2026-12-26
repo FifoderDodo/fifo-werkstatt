@@ -79,8 +79,8 @@
 - [x] M251: Zarte, mehrschichtige Partikel-Glimmer-Ebenen und filigrane Fokus-Rahmung statt massiver geometrischer Rauten.
 - [x] Politur: Entflechtung des unteren HUDs (Hinweisbox kollisionsfrei zentriert, Atlas-Container auf 155px entzerrt) und kosmische Tiefen-Vignette für mehr Raumtiefe.
 - [x] M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
-- [ ] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
+- [x] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
 - [ ] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 
 ## Nächstes Mal
-M252 erfolgreich umgesetzt: Sterne funkeln nun dynamisch, wobei ihre Spektralfarbe die Frequenz beeinflusst – blaue Riesen wirken energetischer und flirrender als ruhig leuchtende rote Überriesen.
+M253 sichtbar abgeschlossen: Die dreischichtigen Zodiakallicht-Tiefenebenen und feinen Staubfilamente geben dem Nachthimmel spürbare Raumtiefe, und die entzerrten HUD-Elemente (Sektor-Radar und Infokarte) lassen den Himmel wieder atmen. Bei M254 achte ich von Anfang an auf dezentes Distanz-Fading der Skalen, damit keine harten Linien den Sternenhimmel überfrachten.
