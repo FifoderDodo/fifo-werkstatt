@@ -8582,3 +8582,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 921 (26.12.2026 20:36)
+Vorher verstanden: Dieser Schritt führt eine gezielte visuelle Politur durch, um die Brillanz der Sternpunkte zu erhöhen, und bereitet die Entkopplung der `app.js` durch eine stabilere `RenderPipeline`-Struktur vor. Es besteht das Risiko, dass durch die Konsolidierung der Shader-Uniforms kurzzeitig Artefakte entstehen, wenn die Zuweisungs-Logik nicht exakt greift.
+
+Politur des `himmelsKompass.js` zur visuellen Glättung und Vorbereitung der `app.js`-Architektur durch striktere Trennung der Initialisierungslogik. FRAGE: Wäre eine automatische, zeitbasierte Pufferung der Uniform-Updates in der `RenderPipeline` performanter als das direkte Update pro Shader? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
