@@ -8271,3 +8271,12 @@ In `PLAN.md` sind die neuen Meilensteine M255–M258 eingetragen und M255 umgese
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 887 (26.12.2026 03:08, von Fifos KI)
+Vorher verstanden: Der aktuelle Schritt implementiert Meilenstein M256 durch ein galaktisches Nebel-Panorama, wobei `himmel.js` um farblich differenzierte Shader-Parameter für Emissions- und Reflexionsnebel erweitert wird. Risiken sind Überladung des Himmels und Performance-Einbußen durch zu viele komplexe Shader-Berechnungen.
+
+Implementierung von M256: H-Alpha-Rosé- und O-III-Türkis-Nebel-Shader in `himmel.js` hinzugefügt; `PLAN.md` aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
