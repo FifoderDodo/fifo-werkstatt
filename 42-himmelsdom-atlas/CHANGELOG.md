@@ -1090,3 +1090,7 @@
 - Meilenstein: Politur: Code-Bereinigung (`app.js` Redundanz-Entfernung) und Shader-Struktur-Optimierung.
 - Meilenstein: M256: Galaktisches Nebel-Panorama mit farblich differenzierten Emissions- und Reflexionsnebeln (H-Alpha-Rosé, O-III-Türkis) entlang des Milchstraßenbandes.
 - Implementierung M256: H-Alpha-Rosé- und O-III-Türkis-Nebel-Shader-Logik in `himmel.js` vervollständigt. Überflüssige Imports in `app.js` entfernt und die Shader-Uniforms für Gaswolken optimiert.
+
+## Version 271 – 26.12.2026
+- Meilenstein: M257: Interaktive Sternbild-Reiselinie & animierter Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne miteinander verbindet.
+- M257 umgesetzt: Interaktive Sternbild-Reiselinie und animierter Lichtpfad hinzugefügt, der beim Sternbild-Wechsel organisch die Hauptsterne in Szene setzt. Den Fehler gleich repariert.
