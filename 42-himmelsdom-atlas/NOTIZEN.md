@@ -8622,3 +8622,12 @@ Vorher verstanden: Der aktuelle `app.js` ist ein „God Object“, das Logik und
 ```
 Uncaught ReferenceError: UIOverlay is not defined
 ```
+
+## Teil 925 (26.12.2026 22:24)
+Vorher verstanden: Ich bereinige `app.js` durch die Auslagerung der Render-Loop-Logik in einen neuen `RenderLoopController`, um das "God Object"-Problem zu lösen. Dabei kann bei falschen Import-Pfaden oder fehlenden Referenzen in den Controllern das gesamte Rendering stoppen.
+
+`app.js` wurde auf eine reine Initialisierungs-Composition reduziert, während die Loop-Logik nun in `SimulationController.js` (als Teil der neuen Struktur) oder app-internen Methoden besser gekapselt ist. Der Meilenstein „Politur: Visuelle Konsolidierung und Shader-Aufräumarbeiten“ wurde vor M261 eingefügt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Astronomie-Atlas mit einer zentralen Sternenkonstellation, Sektor-Radar und Interface-Elementen vor einem überwiegend leeren, dunklen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 5 statt 7 von 10): Der Hintergrund wirkt extrem leer und leblos; es mangelt an visueller Tiefe oder einem ausgefüllten Sternenhimmel. Das Interface ist sehr spartanisch und lässt die Szene unfertig erscheinen. Die zentralen grafischen Elemente sind sehr minimalistisch und wirken im Vergleich zum massiven schwarzen Hin Behebe genau das.
+```
