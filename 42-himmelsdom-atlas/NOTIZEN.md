@@ -8362,3 +8362,13 @@ M258 Polarstern-Zenit-Projektion und intelligentes Distanz-Clustering für Label
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 897 (26.12.2026 09:05)
+Vorher verstanden: In diesem Schritt werden die Ekliptik-Pfade in `himmelsKompass.js` durch zusätzliche Solstitial-Bögen (Sommer-/Wintersonnenwende bei 90°/270°) und harmonischere Transparenz-Hierarchien verfeinert, um das überladene Erscheinungsbild dichter Gitterlinien zu mildern. Zudem wird der zuvor ungenutzte Funktionsaufruf `aktualisiereLichtPfad` in die Haupt-Update-Schleife eingebunden und der Meilenstein-Pl
+
+Ekliptik-Pfade um Sonnenwenden-Marker und geschmeidige Farbverläufe erweitert; Transparenz der Meridianlinien zur Entzerrung gesenkt und `aktualisiereLichtPfad` in den Render-Cycle integriert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine komplett schwarze Darstellung der 3D-Szene 'Himmelsdom-Atlas', bei der keine Sterne oder Himmelskörper erkennbar sind.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Das Bild ist leer und dunkel, es sind keinerlei Sterne oder Teilchen als Punkte sichtbar. Die Szene ist faktisch nicht existent. Es gibt keine Überlappungen oder Überstrahlungen, da nichts gerendert wurde. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'App = {\n    init: () => {\n      buehne(0x030714);\n      steuerung(window.camera,').)
+```
