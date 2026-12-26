@@ -247,9 +247,9 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
   
-    // M253: Integration der Staubfilamente und Zodiakallicht-Ebenen
-    erzeugeZodiakalLicht(zielGruppe);
-    erzeugeStaubFilamente(zielGruppe);
+    // M253: Integration der Staubfilamente und Zodiakallicht-Ebenen mit Pipeline-Registrierung
+  erzeugeZodiakalLicht(zielGruppe);
+  erzeugeStaubFilamente(zielGruppe);
 
   if (pipe && typeof pipe.registriereShader === "function") {
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
@@ -458,11 +458,11 @@ export function erzeugeStaubFilamente(zielGruppe) {
   pGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
   const staubTex = _glowTex("rgba(220,235,255,0.7)", "rgba(100,150,230,0.2)", 0.22);
   const pMat = new THREE.PointsMaterial({
-    size: 0.72,
+    size: 0.45,
     map: staubTex,
     vertexColors: true,
     transparent: true,
-    opacity: 0.26,
+    opacity: 0.35,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
@@ -470,6 +470,11 @@ export function erzeugeStaubFilamente(zielGruppe) {
   punkte.userData.isStaub = true;
   punkte.frustumCulled = false;
   staubGruppe.add(punkte);
+
+  const pipe = getPipe();
+  if (pipe && typeof pipe.registriereShader === "function") {
+    pipe.registriereShader("StaubFilamente", pMat, { typ: "Points", modul: "himmel" });
+  }
 
   zielGruppe.add(staubGruppe);
   return staubGruppe;
