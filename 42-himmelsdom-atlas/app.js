@@ -10,85 +10,74 @@ import { Renderer, SimulationController, SceneController, Store, Events } from "
 export { Store, Events };
 
 const AtlasCore = {
-  simulation: new SimulationController(),
-  himmelRotation: new THREE.Group(),
-  _frameZaehler: 0,
-
   starte() {
     Renderer.initialisiere();
-    this.himmelRotation.name = "HimmelRotation";
-    Renderer.szene.add(this.himmelRotation);
+    this.root = new THREE.Group();
+    Renderer.szene.add(this.root);
+    this.simulation = new SimulationController();
+    this.ui = new UIOverlay(Renderer.pipeline);
+    this.setupSimulation();
+    this.startRenderLoop();
+  },
+  setupSimulation() {
     initialisiereAtmosphaereUniforms(Renderer.pipeline);
-    
-    const sternMesh = erzeugeSternenfeld(this.himmelRotation, 5000);
+    const sternMesh = erzeugeSternenfeld(this.root, 5000);
     const sternPositionen = gibSternPositionen();
-    const linienProSternbild = new Map();
-    
-    erzeugeSternenstaub(this.himmelRotation, 2200);
-    erzeugeDeepSpaceNebel(this.himmelRotation);
-    erzeugePulsarLeuchtfeuer(this.himmelRotation);
-    erzeugeIAUGrenzen(this.himmelRotation);
-    erzeugeKometen(this.himmelRotation);
-    erzeugeDoppelsternsysteme(this.himmelRotation);
-    erzeugeAtmosphaerenHorizont(this.himmelRotation);
-    
+    erzeugeSternenstaub(this.root, 2200);
+    erzeugeDeepSpaceNebel(this.root);
+    erzeugePulsarLeuchtfeuer(this.root);
+    erzeugeIAUGrenzen(this.root);
+    erzeugeKometen(this.root);
+    erzeugeDoppelsternsysteme(this.root);
+    erzeugeAtmosphaerenHorizont(this.root);
     aktiviereSternFunkeln(sternMesh);
     aktiviereSpektralFarben(true);
     konfiguriereGaswolkenUniforms({ dichte: 0.38, streuung: 0.65, tiefe: 1.6, rayleigh: 0.85, mie: 0.1, animSpeed: 0.08 });
     konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.85 });
-
     gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
-    erzeugeDeepSkyObjekte(this.himmelRotation, STERNBILDER, sternPositionen);
+    erzeugeDeepSkyObjekte(this.root, STERNBILDER, sternPositionen);
     setzeSternMeshRef(sternMesh);
-
+    const linienProSternbild = new Map();
     const sternZuSternbild = new Map();
     STERNBILDER.forEach(sb => sb.indices?.forEach(([a, b]) => { sternZuSternbild.set(a, sb); sternZuSternbild.set(b, sb); }));
-
     const sternbildLinien = erzeugeSternbildLinien(STERNBILDER, sternPositionen, Renderer.szene, linienProSternbild);
-    this.himmelRotation.add(sternbildLinien);
-    
+    this.root.add(sternbildLinien);
     initialisiereHimmelsKompass();
-    this.himmelRotation.add(erzeugeHimmelsRinge(Renderer.szene));
-    initialisiereSternenLabels(this.himmelRotation);
+    this.root.add(erzeugeHimmelsRinge(Renderer.szene));
+    initialisiereSternenLabels(this.root);
     initialisiereSektorHighlights(Renderer.szene);
     initialisiereSektorRadar(STERNBILDER, sternPositionen);
-
     initialisiereKarte();
     initialisiereKatalog(STERNBILDER, document.getElementById("katalogContainer"), (sb) => Store.emit(Events.FOKUS_WECHSEL, { sternbild: sb }));
     initialisiereKameraSteuerung({ kamera: Renderer.kamera, szene: Renderer.szene, renderer: Renderer.gl, steuerZiel: new THREE.Vector3(0,0,0), sternPositionen, linienGruppe: sternbildLinien, linienProSternbild, sternMesh, sternZuSternbild, sternbilder: STERNBILDER });
     initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({ renderer: Renderer.gl, kamera: Renderer.kamera, sternMesh, sternZuSternbild, istZiehenAktiv: () => false });
-
-    this.ui = new UIOverlay(Renderer.pipeline);
-    Store.subscribe(Events.FOKUS_WECHSEL, (p) => p?.sternbild && zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.himmelRotation));
+    Store.subscribe(Events.FOKUS_WECHSEL, (p) => p?.sternbild && zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.root));
     Store.hydriere();
-    
-    let _last = performance.now();
+  },
+  startRenderLoop() {
+    let last = performance.now();
+    let frameZaehler = 0;
     Renderer.los(() => {
       const t = performance.now();
-      const dt = Math.min(0.05, (t - _last) * 0.001);
-      _last = t;
-      this.frame(dt);
+      const dt = Math.min(0.05, (t - last) * 0.001);
+      last = t;
+      const s = this.simulation.update(dt);
+      Renderer.validiereKamera();
+      if (++frameZaehler % 15 === 0) {
+        this.ui.aktualisierePerf(s.frameZeit, s.fps, 1);
+        Renderer.pipeline.aktualisiereRegistryPanel?.();
+      }
+      this.root.rotation.y = s.himmelWinkel;
+      aktualisiereHimmel(Renderer.kamera, dt * (Store.get("zeit.speed") || 1));
+      aktualisiereAtmosphaere(Renderer.kamera, dt);
+      aktualisiereLinienWachstum(dt);
+      aktualisiereMythologieKontur(dt);
+      aktualisiereKameraSteuerung(dt);
+      aktualisiereHimmelsKompass(Renderer.kamera, dt);
+      aktualisiereSektorRadar(Renderer.kamera, s.himmelWinkel);
+      aktualisiereSternenLabels(Renderer.kamera);
     });
-  },
-
-  frame(dt) {
-    const s = this.simulation.update(dt);
-    Renderer.validiereKamera();
-    if (++this._frameZaehler % 15 === 0) {
-      this.ui.aktualisierePerf(s.frameZeit, s.fps, 1);
-      Renderer.pipeline.aktualisiereRegistryPanel?.();
-    }
-    this.himmelRotation.rotation.y = s.himmelWinkel;
-    aktualisiereHimmel(Renderer.kamera, dt * (Store.get("zeit.speed") || 1));
-    aktualisiereAtmosphaere(Renderer.kamera, dt);
-    aktualisiereLinienWachstum(dt);
-    aktualisiereMythologieKontur(dt);
-    aktualisiereKameraSteuerung(dt);
-    aktualisiereHimmelsKompass(Renderer.kamera, dt);
-    aktualisiereSektorRadar(Renderer.kamera, s.himmelWinkel);
-    aktualisiereSternenLabels(Renderer.kamera);
   }
 };
-
 AtlasCore.starte();
