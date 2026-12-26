@@ -8298,3 +8298,12 @@ Implementierung der `erzeugeLichtPfad` Logik in `katalogDaten.js`. Die Linien we
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 890 (26.12.2026 03:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert die `erzeugeLichtPfad`-Funktionalität, um beim Wechsel zwischen Sternbildern eine organische, leuchtende Verbindungslinie zwischen den Hauptsternen zu ziehen. Dabei kann es zu Synchronisationsproblemen im Render-Loop kommen, falls die Pfad-Geometrie während der Animation die `RenderPipeline` oder die Shader-Uniforms nicht korrekt aktualisiert.
+
+Ich habe `katalogDaten.js` erweitert, um eine dedizierte `erzeugeLichtPfad`-Funktion für die animierte Verbindung zwischen den Hauptsternen hinzuzufügen, und die `kameraSteuerung.js` angepasst, um diese bei der Sternbild-Anwahl auszulösen. Der neue Lichtpfad nutzt die bestehende Shader-Infrastruktur für ein sanftes, additives Pulsieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
