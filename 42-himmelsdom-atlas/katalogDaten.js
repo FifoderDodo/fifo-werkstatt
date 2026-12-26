@@ -216,7 +216,20 @@ export function aktualisiereLichtPfad(pfad, dt) {
 
 export function erzeugeInteraktiveReiselinie(start, ziel, szene) {
   const pfad = erzeugeLichtPfad(start, ziel, szene);
-  setTimeout(() => szene.remove(pfad), 2000);
+  let alpha = 1.0;
+  const startZeit = performance.now();
+  const animiereReise = () => {
+    const fort = (performance.now() - startZeit) / 2200;
+    if (fort < 1.0 && pfad.material.uniforms.uOp) {
+      pfad.material.uniforms.uOp.value = Math.max(0, 1.0 - fort);
+      requestAnimationFrame(animiereReise);
+    } else {
+      szene.remove(pfad);
+      if (pfad.geometry) pfad.geometry.dispose();
+      if (pfad.material) pfad.material.dispose();
+    }
+  };
+  requestAnimationFrame(animiereReise);
   return pfad;
 }
 
