@@ -8226,3 +8226,12 @@ Die interstellaren Staubfilamente in `himmel.js` wurden auf 18 organisch geschwu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 882 (26.12.2026 02:00, von Fifos KI)
+Vorher verstanden: Ich implementiere astronomische Meridian- und Stundenwinkel-Skalen im `himmelsKompass.js`, um die astronomische Orientierung zu vervollständigen. Dabei besteht das Risiko, dass die zusätzlichen Linien die visuelle Ruhe stören, weshalb ich ein dynamisches, distanzabhängiges Fading (Smoothstep) einbaue.
+
+In `himmelsKompass.js` wurde die Funktion `erzeugeMeridianSkalen` hinzugefügt, die Meridian-Bögen und Stundenwinkel-Markierungen prozedural erzeugt und mittels Distanz-Fading-Logik zur Kamera-Position dämpft, um die visuelle Klarheit zu bewahren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
