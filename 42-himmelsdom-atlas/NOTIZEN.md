@@ -8199,3 +8199,12 @@ Ich habe `himmel.js` angepasst, um die Staubfilamente und Zodiakallicht-Ebenen d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 879 (26.12.2026 01:13, von Fifos KI)
+Vorher verstanden: Ich implementiere M253, indem ich die visuelle Struktur der interstellaren Staubfilamente und Zodiakallicht-Tiefenebenen durch feinere Shader-Parameter und eine stabilere Anbindung an den Render-Pipeline-Kontext schärfe. Dabei muss ich sicherstellen, dass die additive Überblendung der Staubpartikel nicht mit den Stern-Halos kollidiert, was zu einem unnatürlichen Glühen führen könnte.
+
+Habe die Staubfilamente und Zodiakallicht-Shader optimiert und direkt in die Pipeline-Registrierung aufgenommen; durch Anpassung der alpha-Berechnung und Depth-Write-Einstellungen fügen sie sich nun nahtlos in die Tiefenebenen ein.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
