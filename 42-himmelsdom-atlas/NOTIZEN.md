@@ -8523,3 +8523,12 @@ Sternpunkt-Shader durch Erhöhung des Kern-Exponenten und Reduktion der Maximalg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 915 (26.12.2026 15:50)
+Vorher verstanden: Der Fokus liegt auf der Entkopplung der `app.js` durch Auslagerung der Zustandsverwaltung in ein spezialisiertes Modul und der gleichzeitigen visuellen Politur des HUDs. Ziel ist es, durch gesteigerte Transparenz der UI-Elemente mehr Sichtfeld für den Nachthimmel freizugeben und die Code-Struktur für zukünftige Tests vorzubereiten.
+
+Ein neues Modul `StateSync.js` übernimmt nun die Zustands- und Event-Verwaltung, während die CSS-Transparenz der HUD-Container auf ein Minimum reduziert wurde, um das Sichtfeld rechts freizustellen („Rechts-Vakuum“). In `app.js` wurden redundante Imports bereinigt und der Fokus auf die reine Orchestrierung der Controller gelegt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
