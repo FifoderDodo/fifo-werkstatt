@@ -160,15 +160,15 @@ export function verbindeSterne(group, daten) {
     const mitte = pA.clone().add(pB).multiplyScalar(0.5);
     richtung.subVectors(pB, pA).normalize();
 
-    const kernGeo = new THREE.CylinderGeometry(0.012, 0.012, laenge, 4, 1, false);
+    const kernGeo = new THREE.CylinderGeometry(0.02, 0.02, laenge, 6, 1, false);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x7090d0,
+      color: 0x90b0ff,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
-      depthWrite: false,
+      depthWrite: true,
     });
-    kernMat.userData.zielOpacity = 0.4;
+    kernMat.userData.zielOpacity = 0.6;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
@@ -212,16 +212,16 @@ export function erzeugeSternbild(szene, name = "orion") {
   const kernGeo = new THREE.SphereGeometry(1, 20, 20);
 
   daten.sterne.forEach((s) => {
-    const groesse = Math.max(0.020, 0.062 - s.mag * 0.008);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.7);
+    const groesse = Math.max(0.015, 0.04 - s.mag * 0.006);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.3);
 
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
       transparent: true,
       opacity: 0,
-      depthWrite: !s.nebel
+      depthWrite: true
     });
-    kernMat.userData.zielOpacity = s.nebel ? 0.0 : 0.96;
+    kernMat.userData.zielOpacity = s.nebel ? 0.0 : 1.0;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
     stern.scale.setScalar(groesse);
@@ -237,9 +237,9 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.28 : Math.max(0.2, 0.45 - s.mag * 0.05);
+    haloMat.userData.zielOpacity = s.nebel ? 0.15 : Math.max(0.1, 0.25 - s.mag * 0.02);
 
-    const haloWelt = s.nebel ? 2.2 : Math.max(0.6, 1.2 - s.mag * 0.08);
+    const haloWelt = s.nebel ? 1.5 : Math.max(0.2, 0.5 - s.mag * 0.03);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt);
     stern.add(halo);
