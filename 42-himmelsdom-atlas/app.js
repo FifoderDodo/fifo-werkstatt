@@ -9,26 +9,25 @@ import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktuali
 import { Renderer, SimulationController, SceneController, Store, Events } from "./SceneBootstrap.js";
 export { Store, Events };
 
-const AtlasCore = {
-  starte() {
+const App = {
+  async initialisiere() {
     Renderer.initialisiere();
     this.root = new THREE.Group();
     Renderer.szene.add(this.root);
-    this.sim = new SimulationController(this.root);
-    this.sim.init(STERNBILDER, {
-      ui: new UIOverlay(Renderer.pipeline),
-      kamera: Renderer.kamera,
-      renderer: Renderer.gl
-    });
-    this.loop();
+    this.sim = new SimulationController();
+    this.sim.init();
+    
+    this.ui = new UIOverlay(Renderer.pipeline);
+    this.startLoop();
   },
-  loop() {
+  startLoop() {
     let last = performance.now();
     Renderer.los((t) => {
       const dt = Math.min(0.05, (t - last) * 0.001);
       last = t;
-      this.sim.update(dt, Renderer.kamera, this.root);
+      const simData = this.sim.update(dt);
+      Renderer.pipeline.rendere();
     });
   }
 };
-AtlasCore.starte();
+App.initialisiere();
