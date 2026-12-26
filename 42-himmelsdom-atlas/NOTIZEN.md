@@ -8399,3 +8399,12 @@ HUD-Glasflächen schlanker und transparenter skaliert, goldene Ekliptik-Pfade he
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 901 (26.12.2026 10:33)
+Vorher verstanden: In diesem Schritt implementieren wir prozedurale kosmische Partikel-Effekte (Glimmer-Staubwirbel mit sanftem Pulsieren) für den Himmelsdom und schlanken das UI-Overlay für eine ungestörtere 3D-Sicht ab. Ein Risiko ist eine zu starke Rechenlast bei hoher Partikelanzahl oder Überblendungskonflikte bei Transparenzen, was wir durch AdditiveBlending und adaptive Punktgrößen abfangen.
+
+Neues Modul `partikelEffekte.js` mit Shader-basierten Glimmer-Partikeln erstellt, in `himmel.js` eingebunden und HUD-Glaselemente in `index.html` transparenter und unaufdringlicher skaliert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
