@@ -8505,3 +8505,12 @@ M260 abgeschlossen (HUD-Entschlackung & Astrolabium-Politur). `app.js` entkoppel
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 913 (26.12.2026 15:35)
+Vorher verstanden: Der Fokus liegt auf der visuellen Politur, um die Sterne von groben Klumpen in nadelspitze Brillanzpunkte zu verwandeln und redundante Code-Strukturen sowie doppelte Meilensteine zu entfernen. Dabei wird die HUD-Präsenz weiter reduziert, um die Immersion in den 3D-Himmel zu steigern.
+
+Sterne durch Shader-Parameter geschärft, doppelte Meilensteine in `PLAN.md` bereinigt, HUD-Skalierung für mehr Fokus auf den Nachthimmel verfeinert und Redundanzen in `atmosphaere.js` entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
