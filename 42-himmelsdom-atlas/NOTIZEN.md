@@ -8381,3 +8381,12 @@ PLAN.md um Hauptversion 290 mit Meilenstein M259 erweitert und abgehakt. app.js 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 899 (26.12.2026 10:10)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M259 (Prominente Sonnenbahn & Äquinoktium-Markierungen mit Frühlings-/Herbstpunkt) in `himmelsKompass.js`, rufen den ungenutzten `aktualisiereLichtPfad` in `app.js` auf und ergänzen die Meilensteine für Hauptversion 290 in `PLAN.md`. Dabei muss geachtet werden, dass die 3D-Markierungen ohne Performance-Einbußen und ohne visuellen Flacker-Effekt tran
+
+Sonnenbahn und Tag-Nacht-Gleichen-Markierungen (Frühlings- & Herbstpunkt) am Himmelsdom integriert und `aktualisiereLichtPfad` in die Hauptschleife eingebunden. Neue Hauptversion 290 im Plan verankert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
