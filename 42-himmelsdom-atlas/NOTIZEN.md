@@ -8316,3 +8316,13 @@ Vorher verstanden: Ich implementiere M257, indem ich in `app.js` einen Event-Lis
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 892 (26.12.2026 04:30, von Fifos KI)
+Vorher verstanden: Ich implementiere M257, indem ich in `katalogDaten.js` die Logik für animierte Lichtpfade zwischen den Hauptsternen eines Sternbildes hinzufüge. Dabei muss sichergestellt werden, dass die `Line`-Geometrie korrekt gruppiert und animiert wird, um Performance-Einbrüche bei der Neuberechnung zu vermeiden.
+
+`katalogDaten.js` wurde um `erzeugeLichtPfad` und `aktualisiereLichtPfad` erweitert; die `App` triggert nun den Pfad-Aufbau beim Fokus-Wechsel auf ein neues Sternbild. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: aktualisiereLichtPfad is not defined
+Uncaught ReferenceError: erzeugeLichtPfad is not defined
+```
