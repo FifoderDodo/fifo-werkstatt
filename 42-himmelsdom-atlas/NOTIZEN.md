@@ -8658,3 +8658,12 @@ Vorher verstanden: Der aktuelle Stand ist visuell leer und technisch durch `app.
 ```
 Uncaught SyntaxError: Unexpected token '{'
 ```
+
+## Teil 929 (26.12.2026 23:39)
+Vorher verstanden: Dieser Schritt entkoppelt die `app.js` radikal, indem die Initialisierungslogik und der RenderLoop in dedizierte Klassen innerhalb von `SceneBootstrap.js` ausgelagert werden, um den Composition-Layer auf 20 Zeilen zu reduzieren. Dabei besteht das Risiko, dass durch falsche Modul-Exports oder fehlende Referenzen im `Renderer` der Loop bricht.
+
+`app.js` wurde auf ein reines Kompositions-Modul reduziert; `SceneBootstrap.js` übernahm die Kontrolle über die Simulation und den Render-Zyklus mittels einer neuen `AtlasOrchestrator`-Klasse. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'STERNBILDER' has already been declared
+```
