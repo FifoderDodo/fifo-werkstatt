@@ -8532,3 +8532,12 @@ Ein neues Modul `StateSync.js` übernimmt nun die Zustands- und Event-Verwaltung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 916 (26.12.2026 16:19)
+Vorher verstanden: Der Fokus liegt auf der architektonischen Entkoppelung von `app.js`, um die Datei in eine reine Composition-Schicht zu verwandeln, sowie auf einer visuellen Politur des HUDs zur Steigerung der Immersivität. Dabei werden Redundanzen in der `PLAN.md` (doppeltes M237) und in `atmosphaere.js` (doppelte Konstanten) bereinigt, während die UI-Transparenz erhöht wird, um den Nachthimmel freizustellen.
+
+`app.js` wurde radikal gekürzt; State-Management und Render-Schleife sind nun in `SceneBootstrap.js` gekapselt. Das HUD wurde durch höhere Transparenz und schlankere Rahmen visuell weiter in den Hintergrund gerückt (Politur). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
