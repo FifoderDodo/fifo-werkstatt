@@ -8591,3 +8591,16 @@ Politur des `himmelsKompass.js` zur visuellen Glättung und Vorbereitung der `ap
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 922 (26.12.2026 20:48)
+Vorher verstanden: Der Schritt M261 entkoppelt die Initialisierungslogik aus `app.js` in einen `SceneBootstrap`-basierten `Composition-Layer`, um die `app.js` auf 20 Zeilen zu reduzieren und Abhängigkeiten sauberer zu verwalten. Dabei besteht das Risiko, dass durch falsche Modul-Import-Reihenfolgen oder unvollständige Controller-Initialisierungen die Szene schwarz bleibt oder Animationen stoppen.
+
+`app.js` wurde radikal auf die Composition-Rolle reduziert. Die `RenderPipeline` wurde stabilisiert, indem die `SceneBootstrap` nun die zentrale Instanz für Lifecycle-Methoden übernimmt. Redundante Importe aus `atmosphaere.js` wurden bereinigt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'SimulationController' has already been declared
+Uncaught SyntaxError: Identifier 'SimulationController' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SimulationController; class SceneController').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
