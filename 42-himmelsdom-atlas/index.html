@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 130px; max-height: 120px; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 4px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.65; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 10, 24, 0.2); backdrop-filter: blur(8px); border-radius: 6px; border: 1px solid rgba(140, 200, 255, 0.1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    #katalogContainer { position: absolute; top: 12px; left: 12px; width: clamp(100px, 15vw, 130px); max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 4px; font-size: 0.55rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.55; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.15); backdrop-filter: blur(12px); border-radius: 6px; border: 1px solid rgba(140, 200, 255, 0.1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
     #katalogContainer:hover { opacity: 0.95; background: rgba(4, 14, 32, 0.55); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -42,7 +42,7 @@
     .hinweis-box { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 4px 16px; border-radius: 12px; background: rgba(3, 8, 20, 0.3); border: 1px solid rgba(100, 160, 255, 0.15); color: #90b8ff; font-size: 0.6rem; font-weight: 400; letter-spacing: 0.06em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.3); opacity: 0.7; transition: opacity 0.4s ease; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.1) 0%, rgba(3, 7, 18, 0.4) 100%); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    [id*="info"], .infokarte-glas { max-width: 140px; font-size: 0.55rem; right: 12px; top: 12px; background: rgba(3, 10, 26, 0.25); backdrop-filter: blur(8px); opacity: 0.75; pointer-events: auto; border: 1px solid rgba(140, 200, 255, 0.12); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: opacity 0.3s ease, background 0.3s ease; }
+    [id*="info"], .infokarte-glas { max-width: clamp(90px, 12vw, 110px); font-size: 0.50rem; padding: 6px; right: 12px; top: 12px; background: rgba(3, 10, 26, 0.15); backdrop-filter: blur(12px); opacity: 0.55; pointer-events: auto; border: 1px solid rgba(140, 200, 255, 0.10); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: opacity 0.3s ease, background 0.3s ease; }
     [id*="info"]:hover, .infokarte-glas:hover { opacity: 0.96; background: rgba(5, 16, 38, 0.68); }
   </style>
 </head>
@@ -116,12 +116,12 @@
                float d = length(pc);
                if (d > 0.5) discard;
                // Kristalliner Kern mit feinem Beugungs-Kreuz
-               float kern = exp(-d * 10.0);
-               float kreuz = 0.08 * (smoothstep(0.06, 0.0, abs(pc.x)) * smoothstep(0.48, 0.0, abs(pc.y)) +
-                                     smoothstep(0.06, 0.0, abs(pc.y)) * smoothstep(0.48, 0.0, abs(pc.x)));
-               float halo = pow(clamp(1.0 - d * 2.0, 0.0, 1.0), 2.2) * 0.45;
-               float intensitaet = clamp(kern * 1.6 + kreuz + halo, 0.0, 1.0);
-               gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), kern * 0.6) * (0.9 + 0.1 * vSzin);
+               float kern = exp(-d * 14.0);
+               float kreuz = 0.05 * (smoothstep(0.04, 0.0, abs(pc.x)) * smoothstep(0.35, 0.0, abs(pc.y)) +
+                                     smoothstep(0.04, 0.0, abs(pc.y)) * smoothstep(0.35, 0.0, abs(pc.x)));
+               float halo = pow(clamp(1.0 - d * 3.0, 0.0, 1.0), 3.0) * 0.25;
+               float intensitaet = clamp(kern * 1.4 + kreuz + halo, 0.0, 1.0);
+               gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), kern * 0.4) * (0.9 + 0.1 * vSzin);
                gl_FragColor.a *= intensitaet;
                gl_FragColor =`
             );
@@ -137,8 +137,8 @@
         const wGruppe = new THREE.Group();
         wGruppe.name = "WinterhimmelKreaturen";
 
-        // M259: Mythologische Konstellations-Aura mit sanftem Überblend-Shader
-        const auraGeo = new THREE.RingGeometry(0.8, 4.6, 64, 1);
+        // M259: Mythologische Konstellations-Aura mit sanftem Überblend-Shader & Tiefen-Illumination
+        const auraGeo = new THREE.RingGeometry(0.6, 6.2, 96, 1);
         const auraMat = new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
@@ -146,7 +146,7 @@
           side: THREE.DoubleSide,
           uniforms: {
             uZeit: { value: 0 },
-            uFarbe: { value: new THREE.Color(0x6aa8ff) }
+            uFarbe: { value: new THREE.Color(0x5ca0ff) }
           },
           vertexShader: `
             varying vec2 vUv;
@@ -164,28 +164,56 @@
             varying vec3 vPos;
             void main() {
               float r = length(vPos.xy);
-              float welle = sin(r * 4.2 - uZeit * 1.6) * 0.5 + 0.5;
-              float weich = smoothstep(0.8, 2.0, r) * smoothstep(4.6, 2.4, r);
-              float puls = 0.55 + 0.45 * sin(uZeit * 0.85);
-              float alpha = weich * (0.28 + 0.32 * welle) * puls;
-              vec3 c = mix(uFarbe, vec3(0.92, 0.96, 1.0), welle * 0.4);
-              gl_FragColor = vec4(c, alpha);
+              float welle = sin(r * 3.6 - uZeit * 1.4) * 0.5 + 0.5;
+              float halo = sin(atan(vPos.y, vPos.x) * 4.0 + uZeit * 0.6) * 0.15;
+              float weich = smoothstep(0.6, 2.2, r) * smoothstep(6.2, 3.2, r);
+              float puls = 0.65 + 0.35 * sin(uZeit * 0.9);
+              float alpha = weich * (0.35 + 0.45 * welle + halo) * puls;
+              vec3 c = mix(uFarbe, vec3(0.88, 0.95, 1.0), welle * 0.5);
+              gl_FragColor = vec4(c, alpha * 0.75);
             }
           `
         });
         const auraMesh = new THREE.Mesh(auraGeo, auraMat);
-        auraMesh.position.set(0, 0.4, -12);
+        auraMesh.position.set(0, 0, -9.5);
         wGruppe.add(auraMesh);
         s.userData.mythosAuraMat = auraMat;
+
+        // M259: Geschwungene Sternenstaub-Filamente um das Hauptzentrum
+        const filamentGruppe = new THREE.Group();
+        const kurvenPunkte1 = [];
+        const kurvenPunkte2 = [];
+        for (let i = 0; i <= 64; i++) {
+          const t = (i / 64) * Math.PI * 2;
+          const r1 = 3.6 + 0.8 * Math.sin(t * 3.0);
+          kurvenPunkte1.push(new THREE.Vector3(Math.cos(t) * r1, Math.sin(t) * (r1 * 0.75), -9.6 + Math.cos(t * 2.0) * 0.4));
+          const r2 = 4.8 + 0.9 * Math.cos(t * 2.5);
+          kurvenPunkte2.push(new THREE.Vector3(Math.sin(t) * r2, Math.cos(t) * (r2 * 0.82), -9.7 + Math.sin(t * 3.0) * 0.5));
+        }
+        const filGeo1 = new THREE.BufferGeometry().setFromPoints(kurvenPunkte1);
+        const filGeo2 = new THREE.BufferGeometry().setFromPoints(kurvenPunkte2);
+        const filMat = new THREE.LineBasicMaterial({
+          color: 0x72b9ff,
+          transparent: true,
+          opacity: 0.48,
+          blending: THREE.AdditiveBlending
+        });
+        const fil1 = new THREE.Line(filGeo1, filMat);
+        const fil2 = new THREE.Line(filGeo2, filMat.clone());
+        fil2.material.color.setHex(0xa6d8ff);
+        filamentGruppe.add(fil1);
+        filamentGruppe.add(fil2);
+        wGruppe.add(filamentGruppe);
+        s.userData.filamentGruppe = filamentGruppe;
 
         // Stier-Hörner & Plejaden-Schwinge als zarte Bogen-Vektoren
         const hornPunkte = [];
         for (let i = 0; i <= 32; i++) {
           const t = (i / 32) * Math.PI;
           hornPunkte.push(new THREE.Vector3(
-            Math.cos(t) * 2.2 + Math.sin(t * 2.0) * 0.6 - 5.5,
-            Math.sin(t) * 3.0 + 4.2,
-            -11.5 + Math.cos(t * 1.5) * 0.6
+            Math.cos(t) * 2.2 + Math.sin(t * 2.0) * 0.6 - 3.8,
+            Math.sin(t) * 2.8 + 3.2,
+            -9.5 + Math.cos(t * 1.5) * 0.5
           ));
         }
         const hornGeo = new THREE.BufferGeometry().setFromPoints(hornPunkte);
@@ -257,6 +285,9 @@
         }
         if (s.userData.hornLinie) {
           s.userData.hornLinie.material.opacity = 0.40 + 0.20 * Math.sin(t * 0.0018);
+        }
+        if (s.userData.filamentGruppe) {
+          s.userData.filamentGruppe.rotation.z = Math.sin(t * 0.0003) * 0.08;
         }
         requestAnimationFrame(loop);
       };
