@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Käfer auf Halmschwung
+2026-12-26
+
+![Käfer auf Halmschwung](20261226-135941.svg)
+
 ### Wintersternbild: Orion-Gürtel
 2026-12-26
 
