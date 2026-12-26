@@ -89,5 +89,12 @@
 - [x] M257: Interaktive Sternbild-Reiselinie & animierter Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne miteinander verbindet.
 - [x] M258: Polarstern-Zenit-Projektion & zarte ekliptikale Tierkreis-Pfade ohne Label-Überfüllung (intelligentes Distanz-Clustering für 3D-Labels).
 
+## Meilensteine Version 290 (Aktuell)
+- [x] M259: Astrolabium-Expansion & Wintersechseck-Integration als zentrales 3D-Leitelement.
+- [x] M260: HUD-Entschlackung (Rechtsseitige Transparenz-Kur zur Freistellung des Nachthimmels).
+- [ ] M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
+- [ ] M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
+- [ ] M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
+
 ## Nächstes Mal
-M258 abgeschlossen: Polarstern-Zenit-Projektionslinien und zarte ekliptikale Tierkreis-Pfade mit intelligentem Distanz-Clustering für gestochen scharfe und unüberladene 3D-Labels implementiert.
+M260 abgeschlossen: HUD-Transparenz optimiert (Sichtfeld rechts befreit) und Astrolabium-Animationen verfeinert. Start der Architektur-Konsolidierung in Version 290.
