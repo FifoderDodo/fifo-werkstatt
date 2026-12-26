@@ -241,7 +241,7 @@ export function erzeugeSternbild(szene, name = "orion") {
 
     const haloWelt = s.nebel ? 1.5 : Math.max(0.2, 0.5 - s.mag * 0.03);
     const halo = new THREE.Sprite(haloMat);
-    halo.scale.setScalar(haloWelt);
+    halo.scale.setScalar(haloWelt / groesse);
     stern.add(halo);
 
     // Scharfer Sternenglanz mit feinen Spikes für helle Hauptsterne
@@ -257,7 +257,7 @@ export function erzeugeSternbild(szene, name = "orion") {
       glanzMat.userData.zielOpacity = Math.max(0.2, 0.6 - s.mag * 0.15);
       const glanzWelt = Math.max(0.4, 0.9 - s.mag * 0.12);
       const glanz = new THREE.Sprite(glanzMat);
-      glanz.scale.setScalar(glanzWelt);
+      glanz.scale.setScalar(glanzWelt / groesse);
       stern.add(glanz);
     }
 
