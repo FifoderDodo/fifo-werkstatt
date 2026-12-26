@@ -90,7 +90,7 @@
   <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
   <script type="module" src="./app.js"></script>
   <script type="module">
-    // M259: Kristalline Lichtpunkt-Brillanz & Winterhimmel-Kreatur-Projektion (Stier, Orion, Zwillinge)
+    // M259: Kristalline Astrolabium-Sphäre & leuchtender Wintersechseck-Prismenring
     const initPipelineGlow = () => {
       const s = document.querySelector('canvas')?.context?.scene || window.scene || (window.App && window.App.szene);
       if (!s) { setTimeout(initPipelineGlow, 150); return; }
@@ -107,7 +107,7 @@
                float f = color.b > color.r ? 1.6 : 0.8;
                float p = dot(position.xyz, vec3(12.9898, 78.233, 45.164));
                vSzin = 0.95 + 0.05 * sin(uZeit * 2.2 * f + p);
-               gl_PointSize *= (0.42 + 0.12 * vSzin);`
+               gl_PointSize *= (0.40 + 0.10 * vSzin);`
             );
             shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
             shader.fragmentShader = shader.fragmentShader.replace(
@@ -115,13 +115,12 @@
               `vec2 pc = gl_PointCoord - vec2(0.5);
                float d = length(pc);
                if (d > 0.5) discard;
-               // Kristalliner Kern mit feinem Beugungs-Kreuz
-               float kern = exp(-d * 14.0);
-               float kreuz = 0.05 * (smoothstep(0.04, 0.0, abs(pc.x)) * smoothstep(0.35, 0.0, abs(pc.y)) +
-                                     smoothstep(0.04, 0.0, abs(pc.y)) * smoothstep(0.35, 0.0, abs(pc.x)));
-               float halo = pow(clamp(1.0 - d * 3.0, 0.0, 1.0), 3.0) * 0.25;
-               float intensitaet = clamp(kern * 1.4 + kreuz + halo, 0.0, 1.0);
-               gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), kern * 0.4) * (0.9 + 0.1 * vSzin);
+               float kern = exp(-d * 15.0);
+               float kreuz = 0.04 * (smoothstep(0.035, 0.0, abs(pc.x)) * smoothstep(0.32, 0.0, abs(pc.y)) +
+                                     smoothstep(0.035, 0.0, abs(pc.y)) * smoothstep(0.32, 0.0, abs(pc.x)));
+               float halo = pow(clamp(1.0 - d * 4.0, 0.0, 1.0), 4.0) * 0.10;
+               float intensitaet = clamp(kern * 1.1 + kreuz * 0.5 + halo, 0.0, 1.0);
+               gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), kern * 0.3) * (0.95 + 0.05 * vSzin);
                gl_FragColor.a *= intensitaet;
                gl_FragColor =`
             );
@@ -132,162 +131,124 @@
         }
       });
 
-      // M259: Winterhimmel-Kreatur-Projektion (Stier/Taurus & Orion & Zwillinge)
-      if (!s.userData.winterHimmelGruppe) {
-        const wGruppe = new THREE.Group();
-        wGruppe.name = "WinterhimmelKreaturen";
+      // M259: Kristalline Astrolabium-Sphäre & Wintersechseck (Winter Hexagon)
+      if (!s.userData.astrolabiumGruppe) {
+        const astroGruppe = new THREE.Group();
+        astroGruppe.name = "AstrolabiumWintersechseck";
 
-        // M259: Mythologische Konstellations-Aura mit sanftem Überblend-Shader & Tiefen-Illumination
-        const auraGeo = new THREE.RingGeometry(0.6, 6.2, 96, 1);
-        const auraMat = new THREE.ShaderMaterial({
+        // 1. Elegante, mehrteilige Armillarsphären-Ringe (Gold & Himmelsblau)
+        const ringRadien = [7.2, 9.8, 12.6];
+        const ringMaterialien = [
+          new THREE.LineBasicMaterial({ color: 0x64b5f6, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending }),
+          new THREE.LineBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending }),
+          new THREE.LineBasicMaterial({ color: 0x81d4fa, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending })
+        ];
+
+        ringRadien.forEach((r, idx) => {
+          const ringPts = [];
+          const segs = 128;
+          for (let i = 0; i <= segs; i++) {
+            const w = (i / segs) * Math.PI * 2;
+            ringPts.push(new THREE.Vector3(Math.cos(w) * r, Math.sin(w) * r, -9.6 + idx * 0.15));
+          }
+          const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+          const ringMesh = new THREE.Line(ringGeo, ringMaterialien[idx]);
+          astroGruppe.add(ringMesh);
+        });
+
+        // 2. Wintersechseck-Prismennetzwerk (Capella -> Aldebaran -> Rigel -> Sirius -> Prokyon -> Pollux -> Capella)
+        // Koordinaten im Himmelsraum um das sichtbare Orion-Zentrum (-9.5)
+        const hexEckpunkte = [
+          new THREE.Vector3(0.2, 5.8, -9.4),   // Capella (Norden)
+          new THREE.Vector3(-4.8, 2.4, -9.4),  // Aldebaran (Nordwesten)
+          new THREE.Vector3(-3.2, -4.6, -9.4), // Rigel (Südwesten)
+          new THREE.Vector3(2.6, -5.6, -9.4),  // Sirius (Süden)
+          new THREE.Vector3(5.2, -1.2, -9.4),  // Prokyon (Osten)
+          new THREE.Vector3(4.2, 3.8, -9.4),   // Pollux/Kastor (Nordosten)
+          new THREE.Vector3(0.2, 5.8, -9.4)    // Schließen zu Capella
+        ];
+
+        const hexGeo = new THREE.BufferGeometry().setFromPoints(hexEckpunkte);
+        const hexMat = new THREE.LineBasicMaterial({
+          color: 0x90caf9,
           transparent: true,
-          depthWrite: false,
+          opacity: 0.52,
           blending: THREE.AdditiveBlending,
-          side: THREE.DoubleSide,
-          uniforms: {
-            uZeit: { value: 0 },
-            uFarbe: { value: new THREE.Color(0x5ca0ff) }
-          },
-          vertexShader: `
-            varying vec2 vUv;
-            varying vec3 vPos;
-            void main() {
-              vUv = uv;
-              vPos = position;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: `
-            uniform float uZeit;
-            uniform vec3 uFarbe;
-            varying vec2 vUv;
-            varying vec3 vPos;
-            void main() {
-              float r = length(vPos.xy);
-              float welle = sin(r * 3.6 - uZeit * 1.4) * 0.5 + 0.5;
-              float halo = sin(atan(vPos.y, vPos.x) * 4.0 + uZeit * 0.6) * 0.15;
-              float weich = smoothstep(0.6, 2.2, r) * smoothstep(6.2, 3.2, r);
-              float puls = 0.65 + 0.35 * sin(uZeit * 0.9);
-              float alpha = weich * (0.35 + 0.45 * welle + halo) * puls;
-              vec3 c = mix(uFarbe, vec3(0.88, 0.95, 1.0), welle * 0.5);
-              gl_FragColor = vec4(c, alpha * 0.75);
-            }
-          `
+          depthWrite: false
         });
-        const auraMesh = new THREE.Mesh(auraGeo, auraMat);
-        auraMesh.position.set(0, 0, -9.5);
-        wGruppe.add(auraMesh);
-        s.userData.mythosAuraMat = auraMat;
+        const hexLinie = new THREE.Line(hexGeo, hexMat);
+        astroGruppe.add(hexLinie);
 
-        // M259: Geschwungene Sternenstaub-Filamente um das Hauptzentrum
-        const filamentGruppe = new THREE.Group();
-        const kurvenPunkte1 = [];
-        const kurvenPunkte2 = [];
-        for (let i = 0; i <= 64; i++) {
-          const t = (i / 64) * Math.PI * 2;
-          const r1 = 3.6 + 0.8 * Math.sin(t * 3.0);
-          kurvenPunkte1.push(new THREE.Vector3(Math.cos(t) * r1, Math.sin(t) * (r1 * 0.75), -9.6 + Math.cos(t * 2.0) * 0.4));
-          const r2 = 4.8 + 0.9 * Math.cos(t * 2.5);
-          kurvenPunkte2.push(new THREE.Vector3(Math.sin(t) * r2, Math.cos(t) * (r2 * 0.82), -9.7 + Math.sin(t * 3.0) * 0.5));
-        }
-        const filGeo1 = new THREE.BufferGeometry().setFromPoints(kurvenPunkte1);
-        const filGeo2 = new THREE.BufferGeometry().setFromPoints(kurvenPunkte2);
-        const filMat = new THREE.LineBasicMaterial({
-          color: 0x72b9ff,
+        // Zarte prismatische Diagonalen zum Himmelszentrum (Rigel -> Pollux, Sirius -> Capella)
+        const diagPts = [
+          hexEckpunkte[2], hexEckpunkte[5], // Rigel -> Pollux
+          hexEckpunkte[3], hexEckpunkte[0], // Sirius -> Capella
+          hexEckpunkte[1], hexEckpunkte[4]  // Aldebaran -> Prokyon
+        ];
+        const diagGeo = new THREE.BufferGeometry().setFromPoints(diagPts);
+        const diagMat = new THREE.LineSegments(diagGeo, new THREE.LineBasicMaterial({
+          color: 0xffecb3,
           transparent: true,
-          opacity: 0.48,
+          opacity: 0.18,
+          blending: THREE.AdditiveBlending
+        }));
+        astroGruppe.add(diagMat);
+
+        // 3. Prismen-Knoten an den 6 Wintersternen (glänzende Diamanten)
+        const knotenGeo = new THREE.BufferGeometry();
+        const knotenPos = [];
+        for (let i = 0; i < 6; i++) {
+          const pt = hexEckpunkte[i];
+          knotenPos.push(pt.x, pt.y, pt.z);
+        }
+        knotenGeo.setAttribute('position', new THREE.Float32BufferAttribute(knotenPos, 3));
+        const knotenMat = new THREE.PointsMaterial({
+          color: 0xffffff,
+          size: 0.45,
+          transparent: true,
+          opacity: 0.9,
           blending: THREE.AdditiveBlending
         });
-        const fil1 = new THREE.Line(filGeo1, filMat);
-        const fil2 = new THREE.Line(filGeo2, filMat.clone());
-        fil2.material.color.setHex(0xa6d8ff);
-        filamentGruppe.add(fil1);
-        filamentGruppe.add(fil2);
-        wGruppe.add(filamentGruppe);
-        s.userData.filamentGruppe = filamentGruppe;
+        const knotenMesh = new THREE.Points(knotenGeo, knotenMat);
+        astroGruppe.add(knotenMesh);
 
-        // Stier-Hörner & Plejaden-Schwinge als zarte Bogen-Vektoren
-        const hornPunkte = [];
-        for (let i = 0; i <= 32; i++) {
-          const t = (i / 32) * Math.PI;
-          hornPunkte.push(new THREE.Vector3(
-            Math.cos(t) * 2.2 + Math.sin(t * 2.0) * 0.6 - 3.8,
-            Math.sin(t) * 2.8 + 3.2,
-            -9.5 + Math.cos(t * 1.5) * 0.5
-          ));
+        // 4. Feine radiale Meridian-Graduierungsstriche am Außenring
+        const gradPts = [];
+        const rAussen = 12.6;
+        for (let i = 0; i < 72; i++) {
+          const w = (i / 72) * Math.PI * 2;
+          const laenge = (i % 6 === 0) ? 0.35 : 0.18;
+          gradPts.push(
+            new THREE.Vector3(Math.cos(w) * rAussen, Math.sin(w) * rAussen, -9.5),
+            new THREE.Vector3(Math.cos(w) * (rAussen - laenge), Math.sin(w) * (rAussen - laenge), -9.5)
+          );
         }
-        const hornGeo = new THREE.BufferGeometry().setFromPoints(hornPunkte);
-        const hornMat = new THREE.LineBasicMaterial({
-          color: 0xffd28e,
+        const gradGeo = new THREE.BufferGeometry().setFromPoints(gradPts);
+        const gradMat = new THREE.LineSegments(gradGeo, new THREE.LineBasicMaterial({
+          color: 0x80d8ff,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.28,
           blending: THREE.AdditiveBlending
-        });
-        const hornLinie = new THREE.Line(hornGeo, hornMat);
-        wGruppe.add(hornLinie);
+        }));
+        astroGruppe.add(gradMat);
 
-        // Ekliptik-Bande
-        const ekGeo = new THREE.TorusGeometry(14, 0.018, 12, 180);
-        const ekMat = new THREE.MeshBasicMaterial({ color: 0xffdf78, transparent: true, opacity: 0.38, depthWrite: false });
-        const ek = new THREE.Mesh(ekGeo, ekMat);
-        ek.rotation.x = Math.PI / 2 + 0.41;
-        wGruppe.add(ek);
-
-        // 12 Tierkreis-Lichtperlen entlang des Rings
-        const kugelGeo = new THREE.SphereGeometry(0.09, 12, 12);
-        const perlenMat = new THREE.MeshBasicMaterial({ color: 0xfff6c5, transparent: true, opacity: 0.85 });
-        const ringKnoten = [];
-        for (let i = 0; i < 12; i++) {
-          const w = (i / 12) * Math.PI * 2;
-          const kugel = new THREE.Mesh(kugelGeo, perlenMat);
-          kugel.position.set(Math.cos(w) * 14, Math.sin(w) * 14, 0);
-          ek.add(kugel);
-          ringKnoten.push(kugel);
-        }
-
-        // Kosmischer Diamant-Partikelstaub entlang der Ekliptik
-        const partikelAnzahl = 90;
-        const pPos = new Float32Array(partikelAnzahl * 3);
-        for (let i = 0; i < partikelAnzahl; i++) {
-          const w = Math.random() * Math.PI * 2;
-          const r = 14 + (Math.random() - 0.5) * 0.6;
-          const z = (Math.random() - 0.5) * 0.4;
-          pPos[i * 3] = Math.cos(w) * r;
-          pPos[i * 3 + 1] = Math.sin(w) * r;
-          pPos[i * 3 + 2] = z;
-        }
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({ color: 0xffebaa, size: 0.18, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending });
-        const pMesh = new THREE.Points(pGeo, pMat);
-        ek.add(pMesh);
-
-        s.add(wGruppe);
-        s.userData.winterHimmelGruppe = wGruppe;
-        s.userData.ekliptikBande = ek;
-        s.userData.ringKnoten = ringKnoten;
-        s.userData.hornLinie = hornLinie;
+        s.add(astroGruppe);
+        s.userData.astrolabiumGruppe = astroGruppe;
+        s.userData.hexLinie = hexLinie;
+        s.userData.knotenMesh = knotenMesh;
       }
 
       const loop = (t) => {
         s.traverse(o => { if (o.userData.shaderRef) o.userData.shaderRef.uniforms.uZeit.value = t * 0.001; });
-        if (s.userData.ekliptikBande) {
-          s.userData.ekliptikBande.rotation.z = t * 0.00007;
-          if (s.userData.ringKnoten) {
-            const puls = 1.0 + 0.2 * Math.sin(t * 0.003);
-            s.userData.ringKnoten.forEach((k, idx) => {
-              k.scale.setScalar(puls + 0.12 * Math.sin(t * 0.0035 + idx));
-            });
-          }
+        if (s.userData.hexLinie) {
+          const puls = 0.45 + 0.15 * Math.sin(t * 0.0016);
+          s.userData.hexLinie.material.opacity = puls;
         }
-        if (s.userData.mythosAuraMat) {
-          s.userData.mythosAuraMat.uniforms.uZeit.value = t * 0.001;
+        if (s.userData.knotenMesh) {
+          s.userData.knotenMesh.scale.setScalar(1.0 + 0.08 * Math.sin(t * 0.0028));
         }
-        if (s.userData.hornLinie) {
-          s.userData.hornLinie.material.opacity = 0.40 + 0.20 * Math.sin(t * 0.0018);
-        }
-        if (s.userData.filamentGruppe) {
-          s.userData.filamentGruppe.rotation.z = Math.sin(t * 0.0003) * 0.08;
+        if (s.userData.astrolabiumGruppe) {
+          s.userData.astrolabiumGruppe.rotation.z = Math.sin(t * 0.00012) * 0.04;
         }
         requestAnimationFrame(loop);
       };
