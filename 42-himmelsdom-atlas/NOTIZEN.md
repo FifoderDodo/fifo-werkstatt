@@ -8496,3 +8496,12 @@ M259 (Astrolabium) implementiert und visuell im 3D-Zentrum verankert; `app.js` r
 ```
 Uncaught TypeError: pipe?.holeUniform is not a function
 ```
+
+## Teil 912 (26.12.2026 14:46)
+Vorher verstanden: Ich werde das Astrolabium visuell vertiefen, die HUD-Dominanz durch Transparenz-Anpassungen reduzieren und die Architektur durch eine robustere `RenderPipeline` in `SceneBootstrap.js` stabilisieren, um den `holeUniform`-Fehler zu beheben. Dabei achte ich darauf, dass die rechte Seite des Bildschirms weniger verdeckt wird.
+
+M260 abgeschlossen (HUD-Entschlackung & Astrolabium-Politur). `app.js` entkoppelt und `SceneBootstrap.js` als zentrales Fundament für die Render-Pipeline und Simulation etabliert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
