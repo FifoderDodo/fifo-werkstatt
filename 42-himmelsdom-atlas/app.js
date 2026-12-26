@@ -5,7 +5,7 @@ import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKo
 import { initialisiereKarte } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip, UIOverlay } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, zeigeMythologieKontur, aktualisiereMythologieKontur } from "./katalogDaten.js"; 
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, zeigeMythologieKontur, aktualisiereMythologieKontur, aktualisiereLichtPfad } from "./katalogDaten.js"; 
 import { Renderer, SimulationController, SceneController } from "./SceneBootstrap.js";
 
 // STATE MACHINE (M209/M240 Integriert)
@@ -188,6 +188,7 @@ export const App = {
     aktualisiereAtmosphaere(Renderer.kamera, simDt);
     aktualisiereLinienWachstum(dt);
     aktualisiereMythologieKontur(dt);
+    aktualisiereLichtPfad(null, dt);
     
     if (this.sternbildLinienBatch) {
       const d = camPos.lengthSq();
