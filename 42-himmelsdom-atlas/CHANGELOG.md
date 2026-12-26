@@ -1098,3 +1098,8 @@
 ## Version 272 – 26.12.2026
 - Meilenstein: M258: Polarstern-Zenit-Projektion & zarte ekliptikale Tierkreis-Pfade ohne Label-Überfüllung (intelligentes Distanz-Clustering für 3D-Labels).
 - M258 Polarstern-Zenit-Projektion und intelligentes Distanz-Clustering für Labels in `himmelsKompass.js` integriert sowie `PLAN.md` aktualisiert.
+
+## Version 273 – 26.12.2026
+- Meilenstein: M259: Astrolabium-Expansion & Wintersechseck-Integration als zentrales 3D-Leitelement.
+- Meilenstein: M260: HUD-Entschlackung (Rechtsseitige Transparenz-Kur zur Freistellung des Nachthimmels).
+- M260 abgeschlossen (HUD-Entschlackung & Astrolabium-Politur). `app.js` entkoppelt und `SceneBootstrap.js` als zentrales Fundament für die Render-Pipeline und Simulation etabliert.
