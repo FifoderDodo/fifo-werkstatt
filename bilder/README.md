@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zitronenflatterer im Weihnachtslicht - Frostiger Hauch
+2026-12-26
+
+![Zitronenflatterer im Weihnachtslicht - Frostiger Hauch](20261226-095112.svg)
+
 ### Zitronenflatterer im Weihnachtslicht
 2026-12-26
 
