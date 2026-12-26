@@ -80,6 +80,8 @@ export const Renderer = {
 export class SimulationController {
   constructor() {
     this.simulierteSekunden = 0;
+  }
+  init() {
     this.basisDatum = new Date(2026, 4, 12, 22, 0, 0).getTime();
     this.letzterFrame = performance.now();
   }
