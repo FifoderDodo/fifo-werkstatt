@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenwinter-Dodo
+2026-12-26
+
+![Sternenwinter-Dodo](20261226-101642.svg)
+
 ### Zitronenflatterer im Weihnachtslicht - Frostiger Hauch
 2026-12-26
 
