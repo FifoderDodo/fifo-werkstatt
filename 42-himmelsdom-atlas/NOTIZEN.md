@@ -8390,3 +8390,12 @@ Sonnenbahn und Tag-Nacht-Gleichen-Markierungen (Frühlings- & Herbstpunkt) am Hi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 900 (26.12.2026 10:24)
+Vorher verstanden: Ich entschlacke das HUD-Interface für weniger visuelle Überladung und mehr Raumwirkung am Nachthimmel und bringe das gold leuchtende Ekliptik-Band sowie Äquinoktium-Markierungen direkt zum Vorschein. Dabei dürfen keine CSS-Selektoren oder Inline-Skripten beschädigt werden.
+
+HUD-Glasflächen schlanker und transparenter skaliert, goldene Ekliptik-Pfade hervorgehoben und Meilensteine für Version 290 in PLAN.md eingetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
