@@ -1094,3 +1094,7 @@
 ## Version 271 – 26.12.2026
 - Meilenstein: M257: Interaktive Sternbild-Reiselinie & animierter Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne miteinander verbindet.
 - M257 umgesetzt: Interaktive Sternbild-Reiselinie und animierter Lichtpfad hinzugefügt, der beim Sternbild-Wechsel organisch die Hauptsterne in Szene setzt. Den Fehler gleich repariert.
+
+## Version 272 – 26.12.2026
+- Meilenstein: M258: Polarstern-Zenit-Projektion & zarte ekliptikale Tierkreis-Pfade ohne Label-Überfüllung (intelligentes Distanz-Clustering für 3D-Labels).
+- M258 Polarstern-Zenit-Projektion und intelligentes Distanz-Clustering für Labels in `himmelsKompass.js` integriert sowie `PLAN.md` aktualisiert.
