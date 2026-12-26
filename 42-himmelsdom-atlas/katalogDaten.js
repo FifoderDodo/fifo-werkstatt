@@ -432,6 +432,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
+
   const mat = new THREE.ShaderMaterial({
     uniforms: { uOp: { value: 0.95 } },
     vertexShader: `
