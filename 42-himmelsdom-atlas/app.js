@@ -199,7 +199,7 @@ export const App = {
 
     this.sceneCtrl.update(dt);
     aktualisiereKameraSteuerung(dt);
-    aktualisiereHimmelsKompass(Renderer.kamera);
+    aktualisiereHimmelsKompass(Renderer.kamera, simDt);
     aktualisiereSektorRadar(Renderer.kamera, s.himmelWinkel);
     aktualisiereSternenLabels(Renderer.kamera);
     aktualisiereHimmelHighlight(dt);
