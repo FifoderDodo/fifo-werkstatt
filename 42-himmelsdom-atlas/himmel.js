@@ -23,7 +23,7 @@ const ZODIAKAL_FRAGMENT = `
     float gegenschein = exp(-length(d - normalize(vec3(0.15, 0.0, -1.0))) * 2.8) * 0.55;
     float alpha = (band * welle + gegenschein * band) * uStaerke;
     if (alpha < 0.004) discard;
-    fragColor = vec4(uFarbe, clamp(alpha, 0.0, 0.28));
+    fragColor = vec4(uFarbe, clamp(alpha, 0.0, 0.34));
   }
 `;
 
@@ -404,65 +404,54 @@ export function erzeugeStaubFilamente(zielGruppe) {
 
   const pos = [];
   const col = [];
-  const anzahlStraenge = 10;
+  const anzahlStraenge = 18;
 
   for (let s = 0; s < anzahlStraenge; s++) {
     const startW = (s / anzahlStraenge) * Math.PI * 2;
-    const bogenLaenge = 0.85 + (s % 3) * 0.42;
-    const rBasis = 68 + (s % 4) * 7.2;
-    const yBasis = ((s % 5) - 2) * 3.4;
-    const wellenFreq = 2.5 + (s % 3) * 1.3;
+    const bogenLaenge = 0.95 + (s % 4) * 0.36;
+    const rBasis = 60 + (s % 3) * 10.5;
+    const yBasis = ((s % 5) - 2) * 3.8;
+    const wellenFreq = 2.6 + (s % 3) * 1.4;
     const warm = s % 3 === 0;
-    const linienPts = [];
+    const schritte = 72;
 
-    for (let k = 0; k <= 48; k++) {
-      const t = k / 48;
+    for (let k = 0; k <= schritte; k++) {
+      const t = k / schritte;
       const w = startW + t * bogenLaenge;
-      const r = rBasis + Math.sin(t * Math.PI * 2 + s) * 2.4;
-      const y = yBasis + Math.sin(t * Math.PI * wellenFreq + s * 1.7) * 3.2;
+      const r = rBasis + Math.sin(t * Math.PI * 2.5 + s) * 2.8;
+      const y = yBasis + Math.sin(t * Math.PI * wellenFreq + s * 1.7) * 3.6 + Math.cos(t * Math.PI * 5.0 + s) * 0.9;
       const x = Math.cos(w) * r;
       const z = Math.sin(w) * r;
-      linienPts.push(new THREE.Vector3(x, y, z));
 
-      // Feine Staub-Partikel entlang des Filaments
-      const schwarm = 2 + (k % 2);
+      // Dichte, fein strukturierte Staub-Partikel entlang des gekrümmten Filaments
+      const schwarm = 3 + (k % 2);
       for (let m = 0; m < schwarm; m++) {
-        const streu = 0.9 + Math.random() * 1.8;
+        const streu = 0.55 + Math.random() * 1.35;
         pos.push(
           x + (Math.random() - 0.5) * streu,
-          y + (Math.random() - 0.5) * streu * 0.7,
+          y + (Math.random() - 0.5) * streu * 0.65,
           z + (Math.random() - 0.5) * streu
         );
-        const h = 0.65 + Math.random() * 0.35;
+        const h = (0.55 + Math.random() * 0.45) * (0.45 + 0.55 * Math.sin(t * Math.PI));
         if (warm) {
-          col.push(0.88 * h, 0.58 * h, 0.42 * h);
+          col.push(0.95 * h, 0.62 * h, 0.38 * h);
         } else {
-          col.push(0.38 * h, 0.62 * h, 0.96 * h);
+          col.push(0.42 * h, 0.68 * h, 1.0 * h);
         }
       }
     }
-
-    const lGeo = new THREE.BufferGeometry().setFromPoints(linienPts);
-    const lMat = new THREE.LineBasicMaterial({
-      color: warm ? 0xd99264 : 0x5c8ee6,
-      transparent: true,
-      opacity: 0.14,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    staubGruppe.add(new THREE.Line(lGeo, lMat));
   }
 
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   pGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  const staubTex = _glowTex("rgba(220,235,255,0.7)", "rgba(100,150,230,0.2)", 0.22);
+  const staubTex = _glowTex("rgba(235,245,255,0.85)", "rgba(110,165,240,0.28)", 0.2);
   const pMat = new THREE.PointsMaterial({
-    size: 0.45,
+    size: 0.58,
     map: staubTex,
     vertexColors: true,
     transparent: true,
-    opacity: 0.35,
+    opacity: 0.52,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
@@ -489,8 +478,9 @@ export function erzeugeZodiakalLicht(zielGruppe) {
   zodiakalGruppe.rotation.set(0.16, 0.22, 0.41);
 
   const ebenen = [
-    { radius: 86, farbe: new THREE.Color(0xffcc77), staerke: 0.11, breite: 18.0, name: "ZodiakEbene_Innen" },
-    { radius: 99, farbe: new THREE.Color(0x6b9eff), staerke: 0.075, breite: 9.5, name: "ZodiakEbene_Aussen" }
+    { radius: 78, farbe: new THREE.Color(0xffcf82), staerke: 0.21, breite: 26.0, name: "ZodiakEbene_Innen" },
+    { radius: 89, farbe: new THREE.Color(0xe8a8ff), staerke: 0.14, breite: 13.0, name: "ZodiakEbene_Mitte" },
+    { radius: 100, farbe: new THREE.Color(0x5c96ff), staerke: 0.12, breite: 6.5, name: "ZodiakEbene_Aussen" }
   ];
 
   ebenen.forEach((eb) => {
