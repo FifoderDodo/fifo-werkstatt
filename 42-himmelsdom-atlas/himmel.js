@@ -204,13 +204,12 @@ const GASWOLKEN_FRAGMENT = `
     float staubAder = smoothstep(0.26, 0.84, fbm(d * 13.5 + vec3(4.1, 1.2, -2.4))) * exp(-bandKoord * bandKoord * 36.0);
     float dichte = max(0.0, (filament * bandMaske * 1.4 + clusterVerdichtung * 0.95) * uGasDichte * 2.8 - staubAder * uGasAbsorption * 1.8);
 
-    // Farbdifferenzierung: Warmes galaktisches Zentrum, H-II Emissions-Magenta & Saphirblau-Streuung
-    vec3 kerngold = vec3(1.0, 0.76, 0.48) * (kernGlow * 0.75 + knotenSagittarius * 1.1);
-    vec3 emissionPink = vec3(0.95, 0.30, 0.65) * (knotenOrion * 1.1 + knotenSchwan * 0.6 + schichtNah * 0.4);
-    vec3 rayleighFarbe = vec3(0.18, 0.45, 0.98) * uGasRayleigh;
-    vec3 mieFarbe = vec3(0.72, 0.55, 0.98) * (uGasMie * 1.3 + filament * uGasStreuung * 0.7);
-
-    vec3 nebelFarbe = mix(rayleighFarbe * schichtNah + mieFarbe * schichtMittel, kerngold + emissionPink, clamp(bandMaske * 0.70 + clusterVerdichtung * 0.85, 0.0, 1.0)) * (0.85 + 0.65 * uGasStreuung);
+    // Farbdifferenzierung: H-Alpha-Rosé (Emission), O-III-Türkis (Reflexion) & Warmes galaktisches Zentrum
+    vec3 hAlpha = vec3(0.98, 0.25, 0.45) * (knotenOrion + schichtNah * 0.3);
+    vec3 oIII = vec3(0.20, 0.85, 0.75) * (knotenSchwan + schichtMittel * 0.4);
+    vec3 kerngold = vec3(1.0, 0.76, 0.48) * (kernGlow * 0.6 + knotenSagittarius * 0.9);
+    
+    vec3 nebelFarbe = mix(hAlpha + oIII, kerngold, clamp(bandMaske * 0.5 + clusterVerdichtung * 0.6, 0.0, 1.0)) * (0.9 + 0.5 * uGasStreuung);
 
     float alpha = clamp(dichte * 0.62, 0.0, 0.42);
     if (alpha < 0.005) discard;
