@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 12px; left: 12px; width: clamp(80px, 10vw, 110px); max-height: 20vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 3px; font-size: 0.45rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.20; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.02); backdrop-filter: blur(6px); border-radius: 4px; border: 1px solid rgba(140, 200, 255, 0.02); }
+    #katalogContainer { position: absolute; top: 20px; left: 20px; width: clamp(140px, 15vw, 220px); max-height: 35vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 8px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.85; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.4); backdrop-filter: blur(12px); border-radius: 8px; border: 1px solid rgba(140, 200, 255, 0.2); }
     #katalogContainer:hover { opacity: 0.92; background: rgba(4, 14, 32, 0.45); border-color: rgba(140, 200, 255, 0.12); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -115,8 +115,8 @@
       const astroGruppe = new THREE.Group();
       astroGruppe.name = "AstrolabiumWintersechseck";
 
-      // 1. Dreiteilige leuchtende Armillarsphären-Ringe (M261: Zartere Opazität für Politur)
-      const ringRadien = [4.5, 7.8, 11.2];
+      // 1. Dreiteilige leuchtende Armillarsphären-Ringe (M264: Skalierung für mehr visuelle Präsenz)
+      const ringRadien = [7.5, 12.8, 18.2];
       const ringMaterialien = [
         new THREE.LineBasicMaterial({ color: 0x64b5f6, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }),
         new THREE.LineBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false }),
@@ -135,15 +135,15 @@
         astroGruppe.add(ringMesh);
       });
 
-      // 2. Wintersechseck-Polygon (Capella -> Aldebaran -> Rigel -> Sirius -> Prokyon -> Pollux -> Capella)
+      // 2. Wintersechseck-Polygon (Skalierte Koordinaten für prägnante Mitte)
       const hexEckpunkte = [
-        new THREE.Vector3(0.3, 5.2, -9.2),   // Capella (N)
-        new THREE.Vector3(-4.4, 2.2, -9.2),  // Aldebaran (NW)
-        new THREE.Vector3(-2.8, -4.2, -9.2), // Rigel (SW)
-        new THREE.Vector3(2.4, -5.0, -9.2),  // Sirius (S)
-        new THREE.Vector3(4.8, -1.0, -9.2),  // Prokyon (O)
-        new THREE.Vector3(3.8, 3.5, -9.2),   // Pollux/Kastor (NO)
-        new THREE.Vector3(0.3, 5.2, -9.2)    // Rückkehr
+        new THREE.Vector3(0.5, 8.5, -9.2),   // Capella (N)
+        new THREE.Vector3(-7.2, 3.8, -9.2),  // Aldebaran (NW)
+        new THREE.Vector3(-4.5, -6.8, -9.2), // Rigel (SW)
+        new THREE.Vector3(3.8, -8.2, -9.2),  // Sirius (S)
+        new THREE.Vector3(7.8, -1.6, -9.2),  // Prokyon (O)
+        new THREE.Vector3(6.2, 5.8, -9.2),   // Pollux (NO)
+        new THREE.Vector3(0.5, 8.5, -9.2)    // Rückkehr
       ];
 
       const hexGeo = new THREE.BufferGeometry().setFromPoints(hexEckpunkte);
