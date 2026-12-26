@@ -758,6 +758,37 @@ export function initialisiereSternenLabels(szene) {
   _sternLabels = [];
   const sternPos = gibSternPositionen();
   
+  // Polarstern-Zenit-Projektionslinie (Lot vom Himmelsnordpol y = 95 zum Zenit/Zentrum)
+  const polarisPts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 95, 0)];
+  const polarisLineGeo = new THREE.BufferGeometry().setFromPoints(polarisPts);
+  const polarisLineMat = new THREE.LineBasicMaterial({
+    color: 0x8fd4ff,
+    transparent: true,
+    opacity: 0.28,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  _labelGruppe.add(new THREE.Line(polarisLineGeo, polarisLineMat));
+
+  // Zarte ekliptikale Tierkreis-Lotlinien (Verbindung Ekliptik zur Äquatorebene)
+  for (let i = 0; i < 12; i++) {
+    const w = (i / 12) * Math.PI * 2;
+    const r = 98.5;
+    const eklLotPts = [
+      new THREE.Vector3(Math.cos(w) * r * 0.92, 0, Math.sin(w) * r * 0.92),
+      new THREE.Vector3(Math.cos(w) * r, Math.sin(w * 0.5) * 8.5, Math.sin(w) * r)
+    ];
+    const lotGeo = new THREE.BufferGeometry().setFromPoints(eklLotPts);
+    const lotMat = new THREE.LineBasicMaterial({
+      color: 0xffcc70,
+      transparent: true,
+      opacity: 0.16,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    _labelGruppe.add(new THREE.Line(lotGeo, lotMat));
+  }
+
   // 1. 3D Hauptstern-Labels
   HAUPTSTERNE.forEach(([name, kuerzel, sternbild, idxPos, farbe], i) => {
     const sb = STERNBILDER.find(s => s.name === sternbild);
@@ -801,6 +832,9 @@ export function aktualisiereSternenLabels(kamera) {
   _labelGruppe.visible = true;
   kamera.getWorldDirection(_blickrichtung);
   _labelGruppe.updateMatrixWorld();
+
+  // Intelligentes Distanz-Clustering zur Vermeidung von Label-Überfüllung
+  const sichtbareIndices = [];
   for (let i = 0; i < _sternLabels.length; i++) {
     const item = _sternLabels[i];
     _tmpLabelPos.copy(item.pos).applyMatrix4(_labelGruppe.matrixWorld);
@@ -808,17 +842,44 @@ export function aktualisiereSternenLabels(kamera) {
     const dist = _tmpLabelDir.length();
     _tmpLabelDir.divideScalar(Math.max(0.001, dist));
     
-    // Weichere Blickfeld-Kegel-Schwelle und stufenloses Tiefen-Fading für verstärkte Räumlichkeit
-    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.32, 0.88);
-    const distFaktor = THREE.MathUtils.smoothstep(dist, 4.0, 35.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 180.0, 270.0));
+    const blickFaktor = THREE.MathUtils.smoothstep(_tmpLabelDir.dot(_blickrichtung), 0.35, 0.88);
+    const distFaktor = THREE.MathUtils.smoothstep(dist, 4.0, 35.0) * (1.0 - THREE.MathUtils.smoothstep(dist, 170.0, 260.0));
     const istFokus = _radarAktivesSb?.name === item.sternbild;
     
-    const basisOp = item.typ === "sternbild" ? 0.78 : 0.68;
-    const op = Math.min(0.95, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.35 : 0.04));
-    item.sprite.visible = op > 0.06;
+    const basisOp = item.typ === "sternbild" ? 0.72 : 0.62;
+    const op = Math.min(0.92, (blickFaktor * distFaktor * basisOp) + (istFokus ? 0.38 : 0.02));
+    
+    item.currentOp = op;
+    item.currentDist = dist;
+    if (op > 0.08) sichtbareIndices.push(i);
+  }
+
+  // Kollisionsprüfung und Clustering im Bildschirmraum / Distanzraum
+  for (let a = 0; a < sichtbareIndices.length; a++) {
+    const itemA = _sternLabels[sichtbareIndices[a]];
+    for (let b = a + 1; b < sichtbareIndices.length; b++) {
+      const itemB = _sternLabels[sichtbareIndices[b]];
+      const dSpa = itemA.pos.distanceTo(itemB.pos);
+      if (dSpa < 9.5) {
+        // Bei zu geringem Abstand das weniger wichtige Label (Stern statt Sternbild oder weiter entfernt) dimmen
+        if (itemA.typ === "stern" && itemB.typ === "sternbild") {
+          itemA.currentOp *= 0.3;
+        } else if (itemA.currentDist > itemB.currentDist) {
+          itemA.currentOp *= 0.4;
+        } else {
+          itemB.currentOp *= 0.4;
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < _sternLabels.length; i++) {
+    const item = _sternLabels[i];
+    const op = item.currentOp || 0;
+    item.sprite.visible = op > 0.08;
     item.sprite.material.opacity = op;
-    const skaBase = item.typ === "sternbild" ? 0.052 : 0.042;
-    const s = THREE.MathUtils.clamp(dist * skaBase, 2.6, 7.2);
+    const skaBase = item.typ === "sternbild" ? 0.050 : 0.040;
+    const s = THREE.MathUtils.clamp(item.currentDist * skaBase, 2.4, 6.8);
     item.sprite.scale.set(s, s * 0.25, 1);
   }
 }
