@@ -8471,3 +8471,12 @@ Meilensteine für Version 290 in PLAN.md eingetragen und M259 in index.html mit 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 909 (26.12.2026 13:48)
+Vorher verstanden: Wir tragen 4 neue Hauptmeilensteine für Version 290 in PLAN.md ein und setzen M259 um: ein sichtbares, kristallines Astrolabium-Prismennetzwerk (Armillarsphäre mit Wintersechseck-Verbindungslinien und feinen Meridian-Skalenringen), das den Himmelsdom sofort erkennbar veredelt, während die überlagernden Linien im Zentrum entschlackt werden.
+
+Meilensteine für Version 290 in PLAN.md ergänzt. In index.html das kristalline Astrolabium-Ringnetzwerk und das leuchtende Wintersechseck mit prismatischen Glanzakzenten um Orion implementiert sowie die HUD-Überladung visuell beruhigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
