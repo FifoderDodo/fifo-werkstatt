@@ -83,8 +83,9 @@
 - [x] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 
 ## Meilensteine Version 282 (Nächste Hauptversion)
-- [x] M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD (doppelte Fokus-Ringe und klobige Stern-Knoten durch zarte Lichtpunkte ersetzen, Katalog-Container ohne Abschneiden entzerren, Infokarte kompakter).
-- [ ] M256: Galaktisches Nebel-Panorama mit farblich differenzierten Emissions- und Reflexionsnebeln (H-Alpha-Rosé, O-III-Türkis) entlang des Milchstraßenbandes.
+- [x] M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD.
+- [x] Politur: Code-Bereinigung (`app.js` Redundanz-Entfernung) und Shader-Struktur-Optimierung.
+- [x] M256: Galaktisches Nebel-Panorama mit farblich differenzierten Emissions- und Reflexionsnebeln (H-Alpha-Rosé, O-III-Türkis) entlang des Milchstraßenbandes.
 - [ ] M257: Interaktive Sternbild-Reiselinie & animierter Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne miteinander verbindet.
 - [ ] M258: Polarstern-Zenit-Projektion & zarte ekliptikale Tierkreis-Pfade ohne Label-Überfüllung (intelligentes Distanz-Clustering für 3D-Labels).
 
