@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Licht-Jungfer
+2026-12-26
+
+![Frostige Licht-Jungfer](20261226-163510.svg)
+
 ### Frostige Geometrie am Himmelsdom
 2026-12-26
 
