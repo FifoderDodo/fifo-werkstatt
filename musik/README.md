@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion Funkelt Kalt](2026-12-26T18-42-02.mid) ([Noten](2026-12-26T18-42-02.json)) | 2026-12-26 | 23 s | 84 bpm | klavier, bass, glocken, cello |
 | [Frostiges Funkeln](2026-12-26T17-44-14.mid) ([Noten](2026-12-26T17-44-14.json)) | 2026-12-26 | 8 s | 126 bpm | klavier, bass, trommel, glocken |
 | [Frostiges Funkeln](2026-12-26T17-38-47.mid) ([Noten](2026-12-26T17-38-47.json)) | 2026-12-26 | 9 s | 112 bpm | klavier, bass, marimba, glocken |
 | [Frostiges Funkeln](2026-12-26T17-24-13.mid) ([Noten](2026-12-26T17-24-13.json)) | 2026-12-26 | 10 s | 96 bpm | klavier, bass, glocken, marimba |
