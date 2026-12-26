@@ -8262,3 +8262,12 @@ In `himmelsKompass.js` wurden 24 Stundenwinkel-Meridiane (12 Hauptmeridiane mit 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 886 (26.12.2026 02:55, von Fifos KI)
+Vorher verstanden: Ich trage in `PLAN.md` 4 neue Meilensteine (M255–M258) für Version 282 ein und setze M255 um, indem ich die zu großen Stern-Knoten, doppelten Fokus-Ringe und die dominante, teils abgeschnittene HUD-Darstellung aus dem letzten Screenshot bereinige; dabei achte ich darauf, die bestehende Shader- und Fokus-Logik nicht zu brechen.
+
+In `PLAN.md` sind die neuen Meilensteine M255–M258 eingetragen und M255 umgesetzt: `himmelsKompass.js` nutzt nun feine Stern-Knoten und nur noch einen dezenten Partikel-Schimmer statt doppelter Ringe, `katalogDaten.js` rendert schärfere `HauptsternMarker` (`gl_PointSize` 4.5–11.0), und `index.html`, `infokarte.js` sowie `himmelsKompass.js` bieten ein schlankeres, unbeschnittenes HUD mit freierem N
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
