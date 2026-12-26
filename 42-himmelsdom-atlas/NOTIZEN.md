@@ -8487,3 +8487,12 @@ Weitergebastelt. Den Fehler gleich repariert.
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 911 (26.12.2026 14:29)
+Vorher verstanden: Der Fokus liegt auf der Visualisierung des Astrolabiums (M259) und der Entkopplung der `app.js`, um die vom "Lehrer" kritisierte monolithische Struktur aufzubrechen. Dabei werden Render-Loop und State-Handling in dedizierte Module ausgelagert, um eine saubere Composition-Schicht zu schaffen.
+
+M259 (Astrolabium) implementiert und visuell im 3D-Zentrum verankert; `app.js` radikal entkoppelt durch Einführung von `RenderLoop.js` und `StateSync.js`. (Versuch verworfen)
+
+```
+Uncaught TypeError: pipe?.holeUniform is not a function
+```
