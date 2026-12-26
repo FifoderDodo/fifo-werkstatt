@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostiger Brunnen am Himmelsdom
+2026-12-26
+
+![Frostiger Brunnen am Himmelsdom](20261226-185841.svg)
+
 ### Winterruhe am Himmelsdom
 2026-12-26
 
