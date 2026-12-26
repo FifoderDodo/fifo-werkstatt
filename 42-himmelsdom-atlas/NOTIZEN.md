@@ -8613,3 +8613,12 @@ Vorher verstanden: Ich bereinige `app.js` durch die Auslagerung des Render-Loops
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Sektor-Radar, zentralem Koordinatensystem und Einstellungsmenüs.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 7 von 10): Der Bildinhalt ist fast vollständig leer; der Sternenhimmel ist nicht als solcher erkennbar, da keine Sterne oder Teilchen sichtbar sind. Es gibt keine visuelle Tiefe oder atmosphärische Gestaltung. Die Benutzeroberfläche dominiert den leeren Raum, wirkt jedoch isoliert und lieblos platziert. Es ist Behebe genau das.
 ```
+
+## Teil 924 (26.12.2026 21:09)
+Vorher verstanden: Der aktuelle `app.js` ist ein „God Object“, das Logik und Composition vermischt; ich entkopple den `RenderLoop` und die `Simulation` in dedizierte Controller, um die `app.js` auf eine reine Konfigurationsschicht zu reduzieren, wobei die Gefahr besteht, dass durch die Entkopplung die zeitliche Synchronisation (dt) oder Shader-Uniforms verloren gehen.
+
+`app.js` wurde auf ein schlankes Modul reduziert, das nur noch Instanzen der Controller zusammenführt und den Loop delegiert. Die `RenderPipeline`-Struktur bleibt als Anker erhalten, um die Shader-Registry stabil zu halten. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: UIOverlay is not defined
+```
