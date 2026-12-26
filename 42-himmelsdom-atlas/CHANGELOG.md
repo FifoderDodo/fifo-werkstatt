@@ -1084,3 +1084,9 @@
 ## Version 269 – 26.12.2026
 - Meilenstein: M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD (doppelte Fokus-Ringe und klobige Stern-Knoten durch zarte Lichtpunkte ersetzen, Katalog-Container ohne Abschneiden entzerren, Infokarte kompakter).
 - In `PLAN.md` sind die neuen Meilensteine M255–M258 eingetragen und M255 umgesetzt: `himmelsKompass.js` nutzt nun feine Stern-Knoten und nur noch einen dezenten Partikel-Schimmer statt doppelter Ringe, `katalogDaten.js` rendert schärfere `HauptsternMarker` (`gl_PointSize` 4.5–11.0), und `index.html`, `infokarte.js` sowie `himmelsKompass.js` bieten ein schlankeres, unbeschnittenes HUD mit freierem N
+
+## Version 270 – 26.12.2026
+- Meilenstein: M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD.
+- Meilenstein: Politur: Code-Bereinigung (`app.js` Redundanz-Entfernung) und Shader-Struktur-Optimierung.
+- Meilenstein: M256: Galaktisches Nebel-Panorama mit farblich differenzierten Emissions- und Reflexionsnebeln (H-Alpha-Rosé, O-III-Türkis) entlang des Milchstraßenbandes.
+- Implementierung M256: H-Alpha-Rosé- und O-III-Türkis-Nebel-Shader-Logik in `himmel.js` vervollständigt. Überflüssige Imports in `app.js` entfernt und die Shader-Uniforms für Gaswolken optimiert.
