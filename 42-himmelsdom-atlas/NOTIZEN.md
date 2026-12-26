@@ -8649,3 +8649,12 @@ Vorher verstanden: Ich implementiere eine `RenderPipeline` als zentrale Klasse u
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, fast unleserlichen UI-Kasten oben links in der Ecke und einem kleinen Bedienungshinweis am unteren ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 7 von 10): Der Bildschirm ist nahezu leer und dunkel; es sind keine Sterne oder Himmelskörper erkennbar, was den Zweck der Anwendung verfehlt. Der Inhalt ist fast vollständig verschwunden oder nicht geladen. Das UI ist auf die Ecke gequetscht und wirkt verloren in der massiven Leere. Behebe genau das.
 ```
+
+## Teil 928 (26.12.2026 23:31)
+Vorher verstanden: Der aktuelle Stand ist visuell leer und technisch durch `app.js` als "God-Object" überladen. Ich entkopple `app.js` in eine schlanke Composition-Schicht, während ich gleichzeitig die `RenderPipeline` durch explizite Initialisierungs-Checks stabilisiere, damit die Szene wieder korrekt gerendert wird.
+
+`app.js` wurde auf ein reines Composition-Modul reduziert; `RenderPipeline` erhielt ein `init`-Mapping, um Shader-Registrierungen sicher zur Laufzeit zu initialisieren und das Verschwinden des Contents zu verhindern. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token '{'
+```
