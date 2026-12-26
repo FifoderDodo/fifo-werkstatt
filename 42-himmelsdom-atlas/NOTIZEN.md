@@ -8417,3 +8417,12 @@ Neue Meilensteine für Version 290 in PLAN.md eingetragen, M259 umgesetzt und di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 903 (26.12.2026 11:49)
+Vorher verstanden: Version 291 bringt kosmischen Partikel-Glanz und 12 strahlende Tierkreis-Lichtperlen entlang der Ekliptik auf den Schirm, während die HUD-Glasflächen für maximale Himmelsfreiheit kompakter und transparenter gestaltet werden; dabei darf keine Animation stocken oder Textur fehlen.
+
+4 neue Meilensteine in PLAN.md eingetragen, Tierkreis-Perlen & glitzernden Partikelstaub auf der Ekliptik verankert und HUD-Dimensionen für ein luftigeres Sichtfeld verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
