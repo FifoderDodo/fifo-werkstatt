@@ -242,3 +242,12 @@ Die Sternbild-Klasse verwendet nun `THREE.Points` für die Sternenscheine, was d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 28 (26.12.2026 03:52, von Fifos KI)
+Vorher verstanden: Dieser Schritt entfernt den toten Linien-Code und die leere Funkel-Funktion in `szene.js` und setzt stattdessen die im Bauplan vorgesehene `Sternbild`-Klasse mit leuchtenden Korona-Sternen, lebendigem Funkeln sowie einem feinen Hintergrund-Sternenfeld um; dabei könnten zu große Sprite- oder Punktgrößen die Sterne klumpig wirken lassen oder die Textur-Erzeugung im Browser fehlschlagen.
+
+Toten Platzhalter-Code in `szene.js` entfernt, die `Sternbild`-Klasse mit Beugungsstrahlen-Koronas und unabhängigem Funkeln sowie ein 3D-Hintergrund-Sternenfeld ergänzt und den Punkt in `PLAN.md` nachgetragen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
