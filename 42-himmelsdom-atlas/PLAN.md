@@ -80,7 +80,7 @@
 - [x] Politur: Entflechtung des unteren HUDs (Hinweisbox kollisionsfrei zentriert, Atlas-Container auf 155px entzerrt) und kosmische Tiefen-Vignette für mehr Raumtiefe.
 - [x] M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
 - [x] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
-- [ ] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
+- [x] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 
 ## Nächstes Mal
-M253 sichtbar abgeschlossen: Die dreischichtigen Zodiakallicht-Tiefenebenen und feinen Staubfilamente geben dem Nachthimmel spürbare Raumtiefe, und die entzerrten HUD-Elemente (Sektor-Radar und Infokarte) lassen den Himmel wieder atmen. Bei M254 achte ich von Anfang an auf dezentes Distanz-Fading der Skalen, damit keine harten Linien den Sternenhimmel überfrachten.
+M254 sichtbar abgeschlossen: Die 24 Stundenwinkel-Meridiane mit 15°-Deklinations-Teilstrichen und Breitenkreisen faden nun dynamisch mit der Blickrichtung auf und ab und binden sich sauber in die Himmelsrotation ein. Beim nächsten Meilenstein prüfe ich noch gezielter, in welche Hemisphäre die Startkamera blickt, damit optionale Skalen-Labels sofort im optimalen Blickfeld liegen.
