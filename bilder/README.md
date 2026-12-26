@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der große Wagen im winterlichen Dunst
 2026-12-26
 
-![Der große Wagen im winterlichen Dunst](20261226-111131.svg)
+![Der große Wagen im winterlichen Dunst](20261226-112301.svg)
 
 ### Frostige Pelzraupe am Himmelsdom
 2026-12-26
