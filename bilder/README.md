@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Pelzraupe am Himmelsdom
+2026-12-26
+
+![Frostige Pelzraupe am Himmelsdom](20261226-105249.svg)
+
 ### Sternenwinter-Dodo
 2026-12-26
 
