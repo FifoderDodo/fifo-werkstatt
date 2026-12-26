@@ -449,8 +449,10 @@ export function pruefeKameraKonsistenz() {
 
 export function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) return;
+  const altesSternbild = Store.get("fokus.sternbild");
   Store.set("fokus.sternbild", sternbild);
   highlightSternbilderIn3D([sternbild]);
+  
   if (_linienProSternbild) {
     for (const [name, linien] of _linienProSternbild.entries()) {
       const basis = linien.userData.basisOpazitaet || 0.42;
@@ -463,6 +465,19 @@ export function waehleSternbild(sternbild, istTour = false) {
       }
     }
   }
+
+  // M257: Animierter Lichtpfad zwischen altem und neuen Sternbild-Zentrum
+  if (altesSternbild && altesSternbild.name !== sternbild.name && _szene) {
+    const startPos = berechneSternbildZentrum(altesSternbild);
+    const zielPos = berechneSternbildZentrum(sternbild);
+    const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
+    startPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    zielPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    import("./katalogDaten.js").then(mod => {
+      mod.erzeugeInteraktiveReiselinie(startPos, zielPos, _szene);
+    });
+  }
+
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
   const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zentrum);
