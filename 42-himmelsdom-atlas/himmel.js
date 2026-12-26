@@ -247,15 +247,10 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   _nebelMesh.frustumCulled = false;
   zielGruppe.add(_nebelMesh);
   
-    // M253: Integration der Staubfilamente und Zodiakallicht-Ebenen mit Pipeline-Registrierung
-  erzeugeZodiakalLicht(zielGruppe);
-  erzeugeStaubFilamente(zielGruppe);
-
-  if (pipe && typeof pipe.registriereShader === "function") {
+    if (pipe && typeof pipe.registriereShader === "function") {
     pipe.registriereShader("GalaktischeGaswolken", mat, { typ: "Mesh", modul: "himmel" });
   }
-  
-  // M253: Staubfilamente und Zodiakallicht-Ebenen finalisieren
+
   erzeugeZodiakalLicht(zielGruppe);
   erzeugeStaubFilamente(zielGruppe);
   
