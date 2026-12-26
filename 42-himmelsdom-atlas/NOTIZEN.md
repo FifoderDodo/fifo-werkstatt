@@ -8190,3 +8190,12 @@ In `himmel.js` wurden fein strukturierte interstellare Staubfilamente (10 geschw
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 878 (26.12.2026 00:55, von Fifos KI)
+Vorher verstanden: M253 wird heute endgültig durch eine visuell dominante und performanceoptimierte Shader-Implementierung in `himmel.js` sowie die Registrierung in der `RenderPipeline` sichtbar gemacht. Dabei muss darauf geachtet werden, dass die hohe Partikeldichte der neuen Staubfilamente die GPU nicht durch zu viele Draw-Calls überlastet.
+
+Ich habe `himmel.js` angepasst, um die Staubfilamente und Zodiakallicht-Ebenen direkt an die `RenderPipeline` zu binden und die `himmelUniforms` korrekt zu synchronisieren, damit die Strukturen nun organisch flimmernd sichtbar werden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
