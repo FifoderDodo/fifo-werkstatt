@@ -224,31 +224,148 @@ export function initialisiereHimmelsKompass() {
   container.appendChild(_anzeigeEl);
 }
 
-function erzeugeMeridianSkalen(szene) {
+function erzeugeStundenwinkelTextur(stundenText) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, 128, 64);
+
+  ctx.fillStyle = "rgba(6, 16, 40, 0.72)";
+  ctx.strokeStyle = "rgba(110, 195, 255, 0.65)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(14, 10, 100, 44, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#b8e4ff";
+  ctx.font = "700 24px monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(stundenText, 64, 32);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function erzeugeMeridianSkalen() {
   _meridianGruppe = new THREE.Group();
   _meridianGruppe.name = "MeridianSkalenGruppe";
-  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending });
-  for (let i = 0; i < 12; i++) {
-    const w = (i / 12) * Math.PI * 2;
+  _meridianSkalen = [];
+  const R = 96.4;
+
+  // 24 Stundenwinkel-Meridiane (alle 1h = 15°), davon 12 Hauptmeridiane (alle 2h) mit Skalen-Ticks & Labels
+  for (let i = 0; i < 24; i++) {
+    const istHaupt = i % 2 === 0;
+    const w = (i / 24) * Math.PI * 2;
+    const cosW = Math.cos(w);
+    const sinW = Math.sin(w);
+
     const pts = [];
-    for (let j = 0; j <= 24; j++) {
-      const lat = (j / 24) * Math.PI;
-      const r = Math.sin(lat) * 95.0;
-      pts.push(new THREE.Vector3(Math.cos(w) * r, Math.cos(lat) * 95.0, Math.sin(w) * r));
+    for (let j = 0; j <= 48; j++) {
+      const lat = (j / 48) * Math.PI;
+      const r = Math.sin(lat) * R;
+      pts.push(new THREE.Vector3(cosW * r, Math.cos(lat) * R, sinW * r));
     }
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({
+      color: istHaupt ? 0x6ab8ff : 0x457bb5,
+      transparent: true,
+      opacity: istHaupt ? 0.28 : 0.12,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
     const line = new THREE.Line(geo, mat);
     _meridianGruppe.add(line);
-    _meridianSkalen.push(line);
+
+    let ticks = null;
+    let label = null;
+
+    if (istHaupt) {
+      // Feine Deklinations-Teilstriche (alle 15° Breite) quer zum Meridian
+      const tickPts = [];
+      const tx = -sinW;
+      const tz = cosW;
+      for (let deg = -75; deg <= 75; deg += 15) {
+        if (deg === 0) continue;
+        const lat = THREE.MathUtils.degToRad(90 - deg);
+        const r = Math.sin(lat) * R;
+        const y = Math.cos(lat) * R;
+        const cx = cosW * r;
+        const cz = sinW * r;
+        const len = deg % 30 === 0 ? 1.55 : 0.85;
+        tickPts.push(cx - tx * len, y, cz - tz * len, cx + tx * len, y, cz + tz * len);
+      }
+      const tickGeo = new THREE.BufferGeometry();
+      tickGeo.setAttribute("position", new THREE.Float32BufferAttribute(tickPts, 3));
+      const tickMat = new THREE.LineBasicMaterial({
+        color: 0x8fd4ff,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      ticks = new THREE.LineSegments(tickGeo, tickMat);
+      _meridianGruppe.add(ticks);
+
+      // Stundenwinkel-Label (0h, 2h, ..., 22h) bei -52° Deklination (im polnahen Sichtfeld gut ablesbar)
+      const latLabel = THREE.MathUtils.degToRad(90 - (-52));
+      const rL = Math.sin(latLabel) * (R - 0.5);
+      const yL = Math.cos(latLabel) * (R - 0.5);
+      const spriteMat = new THREE.SpriteMaterial({
+        map: erzeugeStundenwinkelTextur(`${i}h`),
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false
+      });
+      label = new THREE.Sprite(spriteMat);
+      label.position.set(cosW * rL, yL, sinW * rL);
+      label.scale.set(3.2, 1.6, 1);
+      _meridianGruppe.add(label);
+    }
+
+    _meridianSkalen.push({
+      line,
+      ticks,
+      label,
+      istHaupt,
+      winkel: w,
+      normal: new THREE.Vector3(-sinW, 0, cosW),
+      richtung: label ? label.position.clone().normalize() : new THREE.Vector3(cosW * 0.6, -0.8, sinW * 0.6)
+    });
   }
-  szene.add(_meridianGruppe);
+
+  // Deklinations-Breitenkreise bei ±30° und ±60° für astronomische Orientierung
+  [-60, -30, 30, 60].forEach(deg => {
+    const rad = THREE.MathUtils.degToRad(deg);
+    const r = Math.cos(rad) * R;
+    const y = Math.sin(rad) * R;
+    const pts = [];
+    for (let s = 0; s <= 96; s++) {
+      const th = (s / 96) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({
+      color: 0x4f90cc,
+      transparent: true,
+      opacity: Math.abs(deg) === 30 ? 0.22 : 0.15,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    _meridianGruppe.add(new THREE.Line(geo, mat));
+  });
+
+  return _meridianGruppe;
 }
 
 export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe = new THREE.Group();
   _ringeGruppe.name = "HimmelsRingeGruppe";
-  _meridianGruppe = new THREE.Group();
-  erzeugeMeridianSkalen(szene);
+  _ringeGruppe.add(erzeugeMeridianSkalen());
   _lokaleGruppe = new THREE.Group();
   _tierkreisKnoten = [];
   _aequinoktialKnoten = [];
@@ -350,14 +467,20 @@ export function erzeugeHimmelsRinge(szene) {
   _fokusRahmenGruppe.name = "FokusRahmenGruppe";
 
   _ringeGruppe.add(ekliptikGruppe);
-  szene.add(_ringeGruppe, _meridianGruppe, _lokaleGruppe, _sternKnotenGruppe, _fokusRahmenGruppe);
+  szene.add(_ringeGruppe, _lokaleGruppe, _sternKnotenGruppe, _fokusRahmenGruppe);
   return _ringeGruppe;
 }
+
+const _meridianWeltQuat = new THREE.Quaternion();
+const _tmpMeridianNorm = new THREE.Vector3();
+const _tmpMeridianDir = new THREE.Vector3();
 
 export function aktualisiereHimmelsKompass(kamera) {
   const jetzt = performance.now() * 0.001;
   const dt = Math.min(0.1, Math.max(0.001, jetzt - _letzteAnimZeit));
   _letzteAnimZeit = jetzt;
+
+  if (kamera) kamera.getWorldDirection(_blickrichtung);
 
   for (let i = 0; i < _tierkreisKnoten.length; i++) {
     const k = _tierkreisKnoten[i];
@@ -389,9 +512,32 @@ export function aktualisiereHimmelsKompass(kamera) {
     });
   }
 
-  const distFading = kamera ? THREE.MathUtils.smoothstep(kamera.position.length(), 40.0, 220.0) : 1.0;
-  const alpha = 0.08 * distFading;
-  _meridianSkalen.forEach(m => m.material.opacity = alpha);
+  if (_meridianGruppe && _meridianSkalen.length > 0) {
+    _meridianGruppe.getWorldQuaternion(_meridianWeltQuat);
+    for (let i = 0; i < _meridianSkalen.length; i++) {
+      const m = _meridianSkalen[i];
+      _tmpMeridianNorm.copy(m.normal).applyQuaternion(_meridianWeltQuat);
+      _tmpMeridianDir.copy(m.richtung).applyQuaternion(_meridianWeltQuat);
+
+      const blickNaehe = kamera
+        ? 1.0 - THREE.MathUtils.smoothstep(Math.abs(_blickrichtung.dot(_tmpMeridianNorm)), 0.0, 0.72)
+        : 0.5;
+      const winkelPuls = 0.86 + 0.14 * Math.sin(jetzt * 1.4 - m.winkel * 2.0);
+      const basisOp = m.istHaupt ? 0.09 : 0.035;
+      const fokusOp = m.istHaupt ? 0.34 : 0.14;
+
+      m.line.material.opacity = (basisOp + blickNaehe * fokusOp) * winkelPuls;
+      if (m.ticks) {
+        m.ticks.material.opacity = (0.08 + blickNaehe * 0.44) * winkelPuls;
+      }
+      if (m.label) {
+        const vorne = kamera ? THREE.MathUtils.smoothstep(_tmpMeridianDir.dot(_blickrichtung), 0.05, 0.65) : 1.0;
+        const labelOp = (0.06 + blickNaehe * 0.78) * vorne;
+        m.label.material.opacity = labelOp;
+        m.label.visible = labelOp > 0.05;
+      }
+    }
+  }
 
   if (_sonnenMarker) {
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
@@ -402,7 +548,6 @@ export function aktualisiereHimmelsKompass(kamera) {
   }
 
   if (!kamera || !_anzeigeEl) return;
-  kamera.getWorldDirection(_blickrichtung);
   const grad = THREE.MathUtils.radToDeg(Math.atan2(_blickrichtung.x, -_blickrichtung.z));
   const azimut = ((grad % 360) + 360) % 360;
   const hoehe = Math.round(THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(_blickrichtung.y, -1, 1))));
