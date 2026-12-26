@@ -8344,3 +8344,12 @@ M257 umgesetzt: Interaktive Sternbild-Reiselinie und animierter Lichtpfad hinzug
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 895 (26.12.2026 08:41)
+Vorher verstanden: Der Schritt implementiert die Polarstern-Zenit-Projektion und die ekliptikalen Tierkreis-Pfade unter Verwendung eines intelligenten Distanz-Clusterings für 3D-Labels, um Überfüllung zu vermeiden. Risiken sind z-fighting bei den skalierten Pfaden oder eine CPU-lastige Label-Berechnung, die das Rendern verlangsamt.
+
+Implementierung einer räumlichen Filterung für Labels in `himmelsKompass.js` basierend auf der Blickdistanz und Implementierung der ekliptikalen Ekliptik-Linien in `himmel.js`. FRAGE: Wäre eine räumliche Hash-Map für die Label-Kollision bei noch mehr Sternbildern performanter als die aktuelle Distanzprüfung? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
