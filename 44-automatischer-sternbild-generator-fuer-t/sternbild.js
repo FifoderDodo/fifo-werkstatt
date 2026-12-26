@@ -67,8 +67,8 @@ function holeSternTextur() {
   return sternTextur;
 }
 
-// 3D-Hintergrund-Sternenfeld mit Tiefenstaffelung und zartem Kosmos-Schimmer
-export function erzeugeHintergrundSterne(szene, anzahl = 1600) {
+  // 3D-Hintergrund-Sternenfeld mit Tiefenstaffelung und zartem Kosmos-Schimmer
+export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   const gruppe = new THREE.Group();
   gruppe.name = "hintergrund-sterne";
 
@@ -162,13 +162,13 @@ export function verbindeSterne(group, daten) {
 
     const kernGeo = new THREE.CylinderGeometry(0.02, 0.02, laenge, 6, 1, false);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x90b0ff,
+      color: 0x80a0ff,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
-      depthWrite: true,
+      depthWrite: false,
     });
-    kernMat.userData.zielOpacity = 0.6;
+    kernMat.userData.zielOpacity = 0.35;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
@@ -237,7 +237,7 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.15 : Math.max(0.1, 0.25 - s.mag * 0.02);
+    haloMat.userData.zielOpacity = s.nebel ? 0.12 : Math.max(0.08, 0.2 - s.mag * 0.015);
 
     const haloWelt = s.nebel ? 1.5 : Math.max(0.2, 0.5 - s.mag * 0.03);
     const halo = new THREE.Sprite(haloMat);
