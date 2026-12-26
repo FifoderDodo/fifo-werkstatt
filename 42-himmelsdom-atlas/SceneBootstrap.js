@@ -1,7 +1,16 @@
 // SceneBootstrap.js – Infrastruktur und Simulation-Logik für den Himmelsdom
 import { buehne, steuerung } from "./buehne.js";
-import { Store } from "./app.js";
 import { konfiguriereBloomUniforms, konfiguriereSternLOD, justiereClusterHalo } from "./atmosphaere.js";
+
+export const Events = { FOKUS_WECHSEL: "fokus_wechsel" };
+export const Store = {
+  _s: new Map(), _l: new Map(),
+  get(k) { return this._s.get(k); },
+  set(k, v) { this._s.set(k, v); },
+  subscribe(e, f) { if(!this._l.has(e)) this._l.set(e, []); this._l.get(e).push(f); },
+  emit(e, p) { (this._l.get(e) || []).forEach(f => f(p)); },
+  hydriere() {} 
+};
 import { gibAudioResonanz } from "./infokarte.js";
 
 export class RenderPipeline {
