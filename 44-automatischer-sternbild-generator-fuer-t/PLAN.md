@@ -18,8 +18,9 @@
 - [x] Sterne zu feinen, punktförmigen Lichtern mit exponentiellem Glanz verfeinern und Dropdown sowie Info-Karte besser lesbar skalieren
 - [x] Fehlende Konstellation „Die eisige Winternacht“ in sterne.js ergänzen und Sternen-Leuchten mit Spektral-Halo feiner ausarbeiten
 - [x] Sternkerne und radiale Leuchttexturen zu feinen Lichtpunkten ohne klumpige Scheiben schärfen sowie M42-Nebelkern ausblenden
+- [x] Kamera-Fahrt bei Sternklick in die Hauptschleife integrieren (ohne Rotation zu stoppen) und Welt-Skalierung der Stern-Halos/Spikes korrigieren
 
-**Status: Fertig!** Alle 16 Schritte umgesetzt, Szene läuft flüssig.
+**Status: Fertig!** Alle 17 Schritte umgesetzt, Szene läuft flüssig.
 
 ## Quick Start
 ```html
