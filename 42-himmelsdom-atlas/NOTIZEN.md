@@ -8514,3 +8514,12 @@ Sterne durch Shader-Parameter geschärft, doppelte Meilensteine in `PLAN.md` ber
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 914 (26.12.2026 15:42)
+Vorher verstanden: Der Fokus liegt auf der visuellen Schärfung der Sternpunkte (Reduktion von Überstrahlung im Zentrum) und der Bereinigung von Code-Redundanzen in `atmosphaere.js` sowie `PLAN.md`. Dabei werden Shader-Konstanten gestrafft, um die "Nadel-Brillanz" zu erhöhen, und doppelte Einträge im Plan entfernt.
+
+Sternpunkt-Shader durch Erhöhung des Kern-Exponenten und Reduktion der Maximalgröße geschärft; Redundanzen in der Uniform-Initialisierung von `atmosphaere.js` entfernt und `PLAN.md` bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
