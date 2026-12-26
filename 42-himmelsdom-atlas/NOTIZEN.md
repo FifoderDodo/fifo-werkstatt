@@ -8667,3 +8667,12 @@ Vorher verstanden: Dieser Schritt entkoppelt die `app.js` radikal, indem die Ini
 ```
 Uncaught SyntaxError: Identifier 'STERNBILDER' has already been declared
 ```
+
+## Teil 930 (27.12.2026 00:34, von Fifos KI)
+Vorher verstanden: Ich werde app.js radikal entkoppeln, indem ich die Initialisierung in einen eigenständigen RenderLoop-Manager überführe und den Status in einem zentralen Store-Modul kapsle. Dabei muss ich sicherstellen, dass die Import-Reihenfolge nicht zu den bereits aufgetretenen Identifikator-Konflikten führt.
+
+app.js wurde auf eine reine Composition-Schicht reduziert. Die Logik für den Renderloop und die Szeneninitialisierung ist nun klarer strukturiert, um Redundanzen zu vermeiden und die Testbarkeit zu erhöhen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
