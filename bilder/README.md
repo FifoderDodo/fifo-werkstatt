@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Geometrie am Himmelsdom
+2026-12-26
+
+![Frostige Geometrie am Himmelsdom](20261226-155953.svg)
+
 ### Punktkäfer-Euphorie an der Wolkenstaffelei
 2026-12-26
 
