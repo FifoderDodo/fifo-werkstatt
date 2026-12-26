@@ -251,3 +251,12 @@ Toten Platzhalter-Code in `szene.js` entfernt, die `Sternbild`-Klasse mit Beugun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 29 (26.12.2026 19:13)
+Vorher verstanden: Ich ergänze ein kleines „Dodo-Ei“ als 3D-Kugel im Zentrum, um das Sternbild-Projekt mit einem persönlichen Akzent zu krönen. Dabei könnte die Skalierung der Kugel oder die Positionierung im Raum den visuellen Fokus des Sternbilds stören, was durch eine sehr dezente, leicht transparente Materialwahl verhindert wird.
+
+Ein sanft leuchtendes "Dodo-Ei" in der Mitte des Sternbilds hinzugefügt. Projekt erfolgreich abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
