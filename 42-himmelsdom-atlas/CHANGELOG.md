@@ -1072,3 +1072,7 @@
 ## Version 266 – 25.12.2026
 - Meilenstein: M252: Dynamische Szintillation & spektrales Funkeln für unterschiedliche Sternklassen.
 - Shader-Patch via onBeforeCompile für das Sternenfeld implementiert, um zeitabhängige Helligkeitsschwankungen basierend auf der Spektralfarbe zu erzeugen. HUD-Status auf "Szintillation aktiv" gesetzt. Den Fehler gleich repariert.
+
+## Version 267 – 26.12.2026
+- Meilenstein: M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
+- Die interstellaren Staubfilamente in `himmel.js` wurden auf 18 organisch geschwungene Partikelstränge ohne harte Linien verfeinert und das Zodiakallicht um eine dritte Tiefenebene erweitert, während Sektor-Radar (`himmelsKompass.js`) und Infokarten-Breite (`index.html`) entzerrt sowie M253 in `PLAN.md` abgehakt wurden.
