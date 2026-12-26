@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Minimalistischer Punktkäfer
+2026-12-26
+
+![Minimalistischer Punktkäfer](20261226-143847.svg)
+
 ### Käfer auf Halmschwung
 2026-12-26
 
