@@ -8208,3 +8208,12 @@ Habe die Staubfilamente und Zodiakallicht-Shader optimiert und direkt in die Pip
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 880 (26.12.2026 01:34, von Fifos KI)
+Vorher verstanden: Ich implementiere M253, indem ich in `himmel.js` eine prozedurale Staubfilament-Struktur mit fließenden Noise-Parametern ergänze und das Zodiakallicht als diffuse, keilförmige Himmels-Ebene integriere. Dabei muss ich darauf achten, dass die Tiefen-Sortierung der transparenten Staubpartikel nicht mit den Sternpunkten flimmert.
+
+Implementierung der Staubfilamente über ein modifiziertes `BufferGeometry`-System in `himmel.js` und Zodiakallicht-Glanz als flache, rotierte Ebene. Die Transparenz-Hierarchie wurde so angepasst, dass sie hinter den Hauptsternen, aber vor dem Deep-Space-Hintergrund liegt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
