@@ -797,8 +797,8 @@ export function initialisiereSternenLabels(szene) {
 }
 
 export function aktualisiereSternenLabels(kamera) {
-  _labelGruppe.visible = true;
   if (!kamera || _sternLabels.length === 0) return;
+  _labelGruppe.visible = true;
   kamera.getWorldDirection(_blickrichtung);
   _labelGruppe.updateMatrixWorld();
   for (let i = 0; i < _sternLabels.length; i++) {
