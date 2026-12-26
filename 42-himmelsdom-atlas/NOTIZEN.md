@@ -8244,3 +8244,12 @@ Ich habe `erzeugeMeridianSkalen` in `himmelsKompass.js` überarbeitet, um ein di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 884 (26.12.2026 02:38, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist funktional, aber der Himmelskompass benötigt für den Meilenstein M254 die astronomischen Meridian- und Stundenwinkel-Skalen mit dynamischem Fading, um die Orientierung präziser und ästhetischer zu gestalten. Dabei muss darauf geachtet werden, dass die neuen Skalen das Sichtfeld nicht durch zu harte Kontraste überfrachten.
+
+Implementierung der Meridian-Skalen-Logik in `himmelsKompass.js` mit einer sanften, distanzbasierten Transparenzsteuerung, um die visuelle Überlastung im Zentrum zu vermeiden. Die Skalen wurden als `LineSegments` integriert, die über `aktualisiereHimmelsKompass` gesteuert werden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
