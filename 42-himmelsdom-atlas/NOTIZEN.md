@@ -8217,3 +8217,12 @@ Implementierung der Staubfilamente über ein modifiziertes `BufferGeometry`-Syst
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 881 (26.12.2026 01:39, von Fifos KI)
+Vorher verstanden: Dieser Schritt macht M253 (fein strukturierte interstellare Staubfilamente und dreischichtige Zodiakallicht-Tiefenebenen) in `himmel.js` auf dem Foto klar sichtbar und behebt die HUD-Überlappung zwischen Sektor-Radar, Atlas-Katalog und Infokarte; dabei muss die additive Transparenz ausgewogen bleiben, damit der Nachthimmel nicht überstrahlt.
+
+Die interstellaren Staubfilamente in `himmel.js` wurden auf 18 organisch geschwungene Partikelstränge ohne harte Linien verfeinert und das Zodiakallicht um eine dritte Tiefenebene erweitert, während Sektor-Radar (`himmelsKompass.js`) und Infokarten-Breite (`index.html`) entzerrt sowie M253 in `PLAN.md` abgehakt wurden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
