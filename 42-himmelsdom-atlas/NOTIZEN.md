@@ -8253,3 +8253,12 @@ Implementierung der Meridian-Skalen-Logik in `himmelsKompass.js` mit einer sanft
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 885 (26.12.2026 02:43, von Fifos KI)
+Vorher verstanden: Ich mache die astronomischen Meridian- und Stundenwinkel-Skalen in `himmelsKompass.js` durch 24 Stundenkreise, 15°-Deklinations-Teilstriche, Breitenkreise und ein blickrichtungsabhängiges dynamisches Fading sichtbar, weil die bisherigen Meridiane wegen eines fehlerhaften Distanz-Fadings bei Kameraabstand ~34 praktisch unsichtbar waren; schiefgehen könnte dabei eine Überladung des Zentrums oder fal
+
+In `himmelsKompass.js` wurden 24 Stundenwinkel-Meridiane (12 Hauptmeridiane mit 15°-Teilstrichen und Stundenwinkel-Labels sowie ±30°/±60°-Breitenkreisen) in die Himmelskugel integriert, deren Transparenz über `aktualisiereHimmelsKompass` dynamisch mit der Blickrichtung fadet, und `M254` wurde in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
