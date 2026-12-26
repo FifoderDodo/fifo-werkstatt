@@ -8335,3 +8335,12 @@ Implementierung von `erzeugeInteraktiveReiselinie` in `katalogDaten.js` und Inte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 894 (26.12.2026 08:14)
+Vorher verstanden: M257 implementiert eine interaktive Reiselinie und einen animierten Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne des neuen Sternbilds verbindet. Dabei kann es zu Shader- oder Timing-Fehlern kommen, wenn die Linien-Geometrien nicht korrekt aktualisiert oder im Render-Loop nicht rechtzeitig aufgeräumt werden.
+
+M257 umgesetzt: Interaktive Sternbild-Reiselinie und animierter Lichtpfad hinzugefügt, der beim Sternbild-Wechsel organisch die Hauptsterne in Szene setzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
