@@ -377,3 +377,12 @@ Kamera-Logik in `index.html` durch `TWEEN`-ähnliche Interpolation zur Zentrieru
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 42 (26.12.2026 01:55, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt zwei Fehler in der Sternbild-Szene: Erstens hat ein Sternklick in `index.html` bisher `los()` überschrieben und damit die Rotation der Konstellation gestoppt sowie das Steuerungsziel außer Takt gebracht, und zweitens waren die Halo- und Glanz-Sprites in `sternbild.js` Kinder der stark verkleinerten Sternkugel (`groesse`), wodurch Sternleuchten und der Orionnebel M42 fast unsi
+
+Die Kamera-Fahrt beim Sternklick läuft jetzt über `kameraFahrt` und `steuerungZiel` in der gemeinsamen `los()`-Schleife von `index.html`, sodass die Sternbild-Rotation weiterläuft, und in `sternbild.js` sind die Halo- und Glanz-Sprites durch `groesse` geteilt wieder in echter Weltgröße sichtbar (inklusive Orionnebel M42). Alle 17 Punkte in `PLAN.md` sind umgesetzt und im Browser ohne Konsolenfehle
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
