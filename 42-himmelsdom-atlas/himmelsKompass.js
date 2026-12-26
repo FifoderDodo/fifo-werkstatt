@@ -17,7 +17,7 @@ const TIERKREIS_DATEN = [
 ];
 
 let _anzeigeEl, _ringeGruppe, _meridianGruppe, _lokaleGruppe;
-let _tierkreisKnoten = [], _aequinoktialKnoten = [], _sonnenMarker = null;
+let _tierkreisKnoten = [], _aequinoktialKnoten = [], _sonnenMarker = null, _meridianSkalen = [];
 let _sonnenWinkel = THREE.MathUtils.degToRad(258), _letzteAnimZeit = performance.now() * 0.001;
 let _radarCanvas = null, _radarCtx = null, _radarInfoEl = null, _radarPunkte = [];
 let _radarHoverIdx = -1, _radarAktivesSb = null, _radarLetzterWinkel = 0;
@@ -224,10 +224,27 @@ export function initialisiereHimmelsKompass() {
   container.appendChild(_anzeigeEl);
 }
 
+function erzeugeMeridianSkalen(szene) {
+  const mat = new THREE.LineBasicMaterial({ color: 0x4a7eb0, transparent: true, opacity: 0.12, depthWrite: false });
+  for (let i = 0; i < 12; i++) {
+    const w = (i / 12) * Math.PI * 2;
+    const pts = [];
+    for (let j = 0; j <= 32; j++) {
+      const lat = (j / 32) * Math.PI;
+      const r = Math.sin(lat) * 98.0;
+      pts.push(new THREE.Vector3(Math.cos(w) * r, Math.cos(lat) * 98.0, Math.sin(w) * r));
+    }
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    _meridianGruppe.add(line);
+    _meridianSkalen.push(line);
+  }
+}
+
 export function erzeugeHimmelsRinge(szene) {
   _ringeGruppe = new THREE.Group();
   _ringeGruppe.name = "HimmelsRingeGruppe";
   _meridianGruppe = new THREE.Group();
+  erzeugeMeridianSkalen(szene);
   _lokaleGruppe = new THREE.Group();
   _tierkreisKnoten = [];
   _aequinoktialKnoten = [];
@@ -367,6 +384,9 @@ export function aktualisiereHimmelsKompass(kamera) {
       rahmen.rotation.z += dt * 0.12;
     });
   }
+
+  const distFading = kamera ? THREE.MathUtils.smoothstep(kamera.position.length(), 20.0, 160.0) : 1.0;
+  _meridianSkalen.forEach(m => m.material.opacity = 0.08 * distFading);
 
   if (_sonnenMarker) {
     const zeitSpeed = Store.get("zeit.speed") ?? 1;
