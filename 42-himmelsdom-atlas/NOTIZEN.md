@@ -8353,3 +8353,12 @@ Implementierung einer räumlichen Filterung für Labels in `himmelsKompass.js` b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 896 (26.12.2026 08:48)
+Vorher verstanden: In diesem Schritt bauen wir M258 aus: Polarstern-Zenit-Projektion und zarte ekliptikale Tierkreis-Pfade mit intelligentem Distanz-Clustering für 3D-Labels. Dabei kann es zu visueller Überladung oder unpräzisen Projektionskoordinaten kommen, weshalb wir Transparenzen straffen und Labels dynamisch clustern.
+
+M258 Polarstern-Zenit-Projektion und intelligentes Distanz-Clustering für Labels in `himmelsKompass.js` integriert sowie `PLAN.md` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
