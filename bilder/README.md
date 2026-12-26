@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zitronenflatterer im Weihnachtslicht
+2026-12-26
+
+![Zitronenflatterer im Weihnachtslicht](20261226-094239.svg)
+
 ### Stiller Parkmorgen
 2026-12-26
 
