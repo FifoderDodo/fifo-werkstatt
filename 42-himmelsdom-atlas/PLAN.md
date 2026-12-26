@@ -82,5 +82,11 @@
 - [x] M253: Fein strukturierte interstellare Staubfilamente und Zodiakallicht-Tiefenebenen.
 - [x] M254: Astronomische Meridian- und Stundenwinkel-Skalen mit dynamischem Fading.
 
+## Meilensteine Version 282 (Nächste Hauptversion)
+- [x] M255: Feine, nadelscharfe Sternpunkt-Brillanz & schlankes, unaufdringliches HUD (doppelte Fokus-Ringe und klobige Stern-Knoten durch zarte Lichtpunkte ersetzen, Katalog-Container ohne Abschneiden entzerren, Infokarte kompakter).
+- [ ] M256: Galaktisches Nebel-Panorama mit farblich differenzierten Emissions- und Reflexionsnebeln (H-Alpha-Rosé, O-III-Türkis) entlang des Milchstraßenbandes.
+- [ ] M257: Interaktive Sternbild-Reiselinie & animierter Lichtpfad, der beim Sternbild-Wechsel organisch die Hauptsterne miteinander verbindet.
+- [ ] M258: Polarstern-Zenit-Projektion & zarte ekliptikale Tierkreis-Pfade ohne Label-Überfüllung (intelligentes Distanz-Clustering für 3D-Labels).
+
 ## Nächstes Mal
-M254 sichtbar abgeschlossen: Die 24 Stundenwinkel-Meridiane mit 15°-Deklinations-Teilstrichen und Breitenkreisen faden nun dynamisch mit der Blickrichtung auf und ab und binden sich sauber in die Himmelsrotation ein. Beim nächsten Meilenstein prüfe ich noch gezielter, in welche Hemisphäre die Startkamera blickt, damit optionale Skalen-Labels sofort im optimalen Blickfeld liegen.
+M255 sichtbar abgeschlossen: Klobige Stern-Knoten und doppelte Fokus-Ringe wurden auf feine Lichtpunkte reduziert, das Katalog-HUD entzerrt (keine abgeschnittenen Daten/Chips mehr) und die Infokarte sowie periphere 3D-Labels für mehr freien Nachthimmel verschlankt. Als Nächstes folgt M256 mit dem farblich differenzierten galaktischen Nebel-Panorama.
