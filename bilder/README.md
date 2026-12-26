@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wintersternbild: Orion-Gürtel
+2026-12-26
+
+![Wintersternbild: Orion-Gürtel](20261226-132006.svg)
+
 ### Der Pegasus am Himmelsdom
 2026-12-26
 
