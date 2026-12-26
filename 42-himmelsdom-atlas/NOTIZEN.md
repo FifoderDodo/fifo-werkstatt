@@ -8541,3 +8541,12 @@ Vorher verstanden: Der Fokus liegt auf der architektonischen Entkoppelung von `a
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 917 (26.12.2026 17:17)
+Vorher verstanden: Ich werde `app.js` radikal entkoppeln, indem ich den Render-Loop und die Instanziierung in spezialisierte Module auslagere, um das „God Object“-Problem zu lösen und die Wartbarkeit für zukünftige Audio-Features zu erhöhen. Dabei kann es zu Initialisierungsfehlern kommen, wenn die Import-Reihenfolge oder der Lebenszyklus der `Renderer`-Instanz nicht korrekt eingehalten werden.
+
+`app.js` ist nun ein reiner Composition-Layer (20 Zeilen). Der gesamte Aufbau wurde in die `AtlasCore`-Klasse verschoben, die nun sauberer mit der `RenderPipeline` interagiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
