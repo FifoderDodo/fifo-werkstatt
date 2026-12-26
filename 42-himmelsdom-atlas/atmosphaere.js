@@ -547,13 +547,13 @@ export function konfiguriereBloomUniforms(opt = {}) {
 export function konfiguriereGaswolkenUniforms(opt = {}) {
   const pipe = getPipe();
   if (!pipe || typeof pipe.updateUniform !== 'function') return;
-  pipe.updateUniform("uGasDichte", opt.dichte ?? 0.35);
-  pipe.updateUniform("uGasStreuung", opt.streuung ?? 0.6);
-  pipe.updateUniform("uGasTiefe", opt.tiefe ?? 1.2);
-  pipe.updateUniform("uGasRayleigh", opt.rayleigh ?? 0.7);
-  pipe.updateUniform("uGasMie", opt.mie ?? 0.15);
-  pipe.updateUniform("uGasAbsorption", opt.absorption ?? 0.12);
-  pipe.updateUniform("uGasAnimSpeed", opt.animSpeed ?? 0.08);
+  pipe.updateUniform("uGasDichte", opt.dichte !== undefined ? opt.dichte : 0.35);
+  pipe.updateUniform("uGasStreuung", opt.streuung !== undefined ? opt.streuung : 0.6);
+  pipe.updateUniform("uGasTiefe", opt.tiefe !== undefined ? opt.tiefe : 1.2);
+  pipe.updateUniform("uGasRayleigh", opt.rayleigh !== undefined ? opt.rayleigh : 0.7);
+  pipe.updateUniform("uGasMie", opt.mie !== undefined ? opt.mie : 0.15);
+  pipe.updateUniform("uGasAbsorption", opt.absorption !== undefined ? opt.absorption : 0.12);
+  pipe.updateUniform("uGasAnimSpeed", opt.animSpeed !== undefined ? opt.animSpeed : 0.08);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
