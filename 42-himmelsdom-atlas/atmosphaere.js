@@ -5,18 +5,18 @@ import { Store, Events } from "./app.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 85.0, // Höherer Kern-Kontrast für Schärfe
-    BLOOM_SCHWELLE: 0.99, // Weniger Überstrahlung
+    KERN_EXPONENT: 135.0, // Schärfere Kerne gegen Klumpen-Effekt
+    BLOOM_SCHWELLE: 0.99,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.78,
+    LOD_MIN_OPAZITAET: 0.82,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 24.0,
-    MIN_PUNKTGROESSE: 0.6, // Feine Hintergrundsterne als zarte Lichtpunkte
-    MAX_PUNKTGROESSE: 2.2, // Reduziert für schärfere, punktförmige Brillanz
+    BASIS_GROESSE: 18.0, // Kleiner für realistischere Distanzwirkung
+    MIN_PUNKTGROESSE: 0.4, 
+    MAX_PUNKTGROESSE: 1.6, // Deutlich reduziert für nadelartige Brillanz
     INTENSITAET_BASE: 0.65,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -38,15 +38,14 @@ export const SHADER_KONSTANTEN = {
     GROESSE_INTENSITAET_FAKTOR: 0.28,
     DOM_TIEFE_GROESSE_FAKTOR: 0.78,
     TAA_KERN_DAempfung: 0.25,
-    // Politur: leicht gedämpftes Mikro-Funkeln für ruhigere Sterne
-    MIKRO_DAempfung: 0.85
+    MIKRO_DAempfung: 0.82
   },
   CLUSTER: {
-    LEUCHT_STAERKE: 0.08,
-    HALO_WEICHHEIT: 0.28, // Strafferes Halo für Plastizität
-    KERN_KONTRAST: 4.20, // Erhöhter Kontrast für definiertere Deep-Sky-Struktur
-    BASIS_BLOOM_SCHWELLE: 0.96,
-    BASIS_LEUCHT_STAERKE: 0.10, // Deutlich gedämpft für ruhigeres Zentrum
+    LEUCHT_STAERKE: 0.06,
+    HALO_WEICHHEIT: 0.22, 
+    KERN_KONTRAST: 4.80, 
+    BASIS_BLOOM_SCHWELLE: 0.98,
+    BASIS_LEUCHT_STAERKE: 0.07, // Zentrum beruhigt
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -105,42 +104,28 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const pipe = pipeline || getPipe();
   if (!pipe || typeof pipe.holeUniform !== 'function') return;
 
+  const f = SHADER_KONSTANTEN.FUNKEL;
+  const c = SHADER_KONSTANTEN.CLUSTER;
+  const a = SHADER_KONSTANTEN.ATMOSPHAERE;
   const gw = SHADER_KONSTANTEN.GASWOLKEN;
-  const uniforms = {
-    uZeit: 0,
-    uBloomSchwelle: SHADER_KONSTANTEN.FUNKEL.BLOOM_SCHWELLE,
-    uKernExponent: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT,
-    uLodNah: SHADER_KONSTANTEN.FUNKEL.LOD_NAH,
-    uLodFern: SHADER_KONSTANTEN.FUNKEL.LOD_FERN,
-    uLodMinOpazitaet: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET,
-    uSpektralAktiv: SHADER_KONSTANTEN.FUNKEL.SPEKTRAL_AKTIV,
-    uBewegungsFaktor: SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_FAKTOR,
-    uTaaAktiv: SHADER_KONSTANTEN.FUNKEL.TAA_AKTIV,
-    uTaaStaerke: SHADER_KONSTANTEN.FUNKEL.TAA_STAERKE,
-    uExtinktionsKoef: SHADER_KONSTANTEN.ATMOSPHAERE.EXTINKTIONSKOEFFIZIENT,
-    uRayleighBlauVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_BLAU_VERLUST,
-    uRayleighGruenVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_GRUEN_VERLUST,
-    uRayleighRotVerlust: SHADER_KONSTANTEN.ATMOSPHAERE.RAYLEIGH_ROT_VERLUST,
-    uHorizontHoehe: SHADER_KONSTANTEN.ATMOSPHAERE.HORIZONT_HOEHE,
-    uMinTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.MIN_TRANSMISSION,
-    uZenitTransmission: SHADER_KONSTANTEN.ATMOSPHAERE.ZENIT_TRANSMISSION,
-    uAtmosphaereAktiv: SHADER_KONSTANTEN.ATMOSPHAERE.AKTIV,
-    uAntiFuzzy: 2.8,
-    uStaubDichte: 0.38,
-    uZodiakalStaerke: 0.55,
-    uLeuchtStaerke: SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * 0.45,
-    uHaloWeichheit: SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT * 0.8,
-    uKernKontrast: SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST,
-    uGasDichte: gw.DICHTE,
-    uGasStreuung: gw.STREUUNG,
-    uGasTiefe: gw.TIEFE,
-    uGasRayleigh: gw.RAYLEIGH,
-    uGasMie: gw.MIE,
-    uGasAbsorption: gw.ABSORPTION,
-    uGasAnimSpeed: gw.ANIM_SPEED
+
+  const m = {
+    uZeit: 0, uAntiFuzzy: 2.8, uStaubDichte: 0.38, uZodiakalStaerke: 0.55,
+    uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
+    uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
+    uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
+    uTaaAktiv: f.TAA_AKTIV, uTaaStaerke: f.TAA_STAERKE,
+    uExtinktionsKoef: a.EXTINKTIONSKOEFFIZIENT, uRayleighBlauVerlust: a.RAYLEIGH_BLAU_VERLUST,
+    uRayleighGruenVerlust: a.RAYLEIGH_GRUEN_VERLUST, uRayleighRotVerlust: a.RAYLEIGH_ROT_VERLUST,
+    uHorizontHoehe: a.HORIZONT_HOEHE, uMinTransmission: a.MIN_TRANSMISSION,
+    uZenitTransmission: a.ZENIT_TRANSMISSION, uAtmosphaereAktiv: a.AKTIV,
+    uLeuchtStaerke: c.BASIS_LEUCHT_STAERKE * 0.45, uHaloWeichheit: c.HALO_WEICHHEIT * 0.8,
+    uKernKontrast: c.KERN_KONTRAST,
+    uGasDichte: gw.DICHTE, uGasStreuung: gw.STREUUNG, uGasTiefe: gw.TIEFE,
+    uGasRayleigh: gw.RAYLEIGH, uGasMie: gw.MIE, uGasAbsorption: gw.ABSORPTION, uGasAnimSpeed: gw.ANIM_SPEED
   };
 
-  Object.entries(uniforms).forEach(([key, val]) => pipe.holeUniform(key, val));
+  Object.entries(m).forEach(([k, v]) => pipe.holeUniform(k, v));
 }
 
 let _clusterLeuchten = null;
