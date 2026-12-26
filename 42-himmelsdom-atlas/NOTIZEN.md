@@ -8453,3 +8453,12 @@ Meilensteine für Version 290 in PLAN.md eingetragen und M259 gestartet: Nadelsc
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 907 (26.12.2026 13:08)
+Vorher verstanden: Wir tragen für Version 290 vier neue Meilensteine ein und starten M259: Ein spezialisierter Shader für sanfte Sternen-Überblendungen und leuchtende mythologische Konstellations-Auren, der im 3D-Himmel organisch ein- und ausblendet; dabei darf die UI-Ästhetik nicht überdeckt werden.
+
+4 neue Meilensteine für Version 290 in PLAN.md ergänzt und M259 in index.html realisiert: Zarter mythologischer Konstellations-Shader mit Wellenüberblendung und dezent gestraffte HUD-Glasflächen für maximale Sichtbarkeit des Sternenhimmels. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
