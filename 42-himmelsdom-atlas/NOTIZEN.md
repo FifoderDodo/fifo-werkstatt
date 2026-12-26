@@ -8326,3 +8326,12 @@ Vorher verstanden: Ich implementiere M257, indem ich in `katalogDaten.js` die Lo
 Uncaught ReferenceError: aktualisiereLichtPfad is not defined
 Uncaught ReferenceError: erzeugeLichtPfad is not defined
 ```
+
+## Teil 893 (26.12.2026 04:47, von Fifos KI)
+Vorher verstanden: Ich implementiere M257, indem ich in `katalogDaten.js` eine interaktive Reiselinien-Logik hinzufüge, die bei Sternbildwechseln einen animierten Lichtpfad zwischen den Hauptsternen erzeugt. Dabei muss ich darauf achten, dass die Shader-Referenzen und der RenderLoop sauber ineinandergreifen, ohne existierende Shader-Patches oder die RenderPipeline zu zerschießen.
+
+Implementierung von `erzeugeInteraktiveReiselinie` in `katalogDaten.js` und Integration in den bestehenden `erzeugeLichtPfad`-Workflow. Bereinigung der Referenzfehler durch Hinzufügen der fehlenden Export-Funktionen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
