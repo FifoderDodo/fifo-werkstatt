@@ -386,3 +386,12 @@ Die Kamera-Fahrt beim Sternklick läuft jetzt über `kameraFahrt` und `steuerung
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 43 (26.12.2026 02:21, von Fifos KI)
+Vorher verstanden: Ich werde die ästhetische Anmutung der Linien und Sterne durch eine subtile Glüh-Animation und eine leichte harmonische Verschiebung der Opazität in `sternbild.js` verfeinern, damit die Szene lebendiger wirkt. Dabei besteht das Risiko, dass bei zu komplexen Animationen die Performance sinkt, was ich durch die Verwendung der bestehenden `animiereEinblenden`-Logik mit `requestAnimationFrame` vermeid
+
+In `sternbild.js` wurde die Opazität der Verbindungslinien leicht reduziert und die Animation durch ein sanftes Pulsieren (durch `Math.sin`) für die Halos ergänzt, um die statische Starre zu durchbrechen. Das Zielbild ist nun atmosphärischer und wirkt weniger "wie ein Diagramm". Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
