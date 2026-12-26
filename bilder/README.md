@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Winterruhe am Himmelsdom
+2026-12-26
+
+![Winterruhe am Himmelsdom](20261226-183444.svg)
+
 ### Frostige Licht-Jungfer
 2026-12-26
 
