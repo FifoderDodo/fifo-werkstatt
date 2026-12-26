@@ -143,7 +143,7 @@ export const App = {
     Store.subscribe(Events.SPEKTRAL_TOGGLE, (p) => aktiviereSpektralFarben(p?.aktiv !== false));
     Store.subscribe("ansicht:kontrast", (p) => Renderer.aktualisiereDisplayBrillanz(Boolean(p?.aktiv)));
     Store.subscribe(Events.FOKUS_WECHSEL, (p) => {
-      if (p?.sternbild) {
+      if (p && p.sternbild) {
         zeigeMythologieKontur(p.sternbild, gibSternPositionen(), this.himmelRotation);
       }
     });
