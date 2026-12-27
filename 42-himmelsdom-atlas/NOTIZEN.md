@@ -8899,3 +8899,12 @@ Ich habe die Planeten-Logik in `index.html` erweitert: Jeder Planet hat nun eine
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 955 (27.12.2026 15:22)
+Vorher verstanden: In diesem Schritt mache ich die planetaren Orbittrassen und Signal-Auren (M266) durch erhöhte Deckkraft und ein lebendigeres Pulsieren deutlich sichtbar, während ich gleichzeitig die galaktische "Klumpenbildung" durch schärfere Partikel-Shader und feinere Textur-Gradienten behebe. Schiefgehen könnte, dass die Orbittrassen bei zu hoher Deckkraft den Nachthimmel überladen oder das additive Blending 
+
+Orbittrassen-Opaizität auf 0.24 angehoben, Signal-Auren vergrößert und Partikel-Texturen für mehr Brillanz geschärft. PLAN.md aktualisiert und M266 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
