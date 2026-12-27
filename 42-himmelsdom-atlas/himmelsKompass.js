@@ -51,8 +51,8 @@ function aktualisiereFokusKnotenUndRahmen(sb) {
     if (dist > maxRadius) maxRadius = dist;
   });
 
-  const nodeGeo = new THREE.SphereGeometry(0.24, 10, 10);
-  const nodeHaloGeo = new THREE.RingGeometry(0.26, 0.52, 16);
+  const nodeGeo = new THREE.SphereGeometry(0.12, 8, 8);
+  const nodeHaloGeo = new THREE.RingGeometry(0.14, 0.32, 16);
   const colHex = sb.farbe || 0x7fd4ff;
 
   benutzteIndices.forEach(idx => {
@@ -60,7 +60,7 @@ function aktualisiereFokusKnotenUndRahmen(sb) {
     const nodeMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.75,
       blending: THREE.AdditiveBlending
     });
     const haloMat = new THREE.MeshBasicMaterial({
