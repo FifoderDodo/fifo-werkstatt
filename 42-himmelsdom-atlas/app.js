@@ -1,31 +1,27 @@
 // app.js – Schlanker Composition-Layer (M261)
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, erzeugeDeepSkyObjekte, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereHimmelHighlight, erzeugeKometen, aktualisiereKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./himmel.js";
-import { aktiviereSternFunkeln, verfeinereClusterLeuchten, aktiviereSpektralFarben, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereGaswolkenUniforms, konfiguriereTemporalStabilitaet } from "./atmosphaere.js";
-import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js"; 
-import { initialisiereKarte } from "./infokarte.js";
-import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip, UIOverlay } from "./katalogUI.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js"; 
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, zeigeMythologieKontur, aktualisiereMythologieKontur, aktualisiereLichtPfad } from "./katalogDaten.js"; 
+import { UIOverlay } from "./katalogUI.js";
 import { Renderer, SimulationController, SceneController, Store, Events } from "./SceneBootstrap.js";
 export { Store, Events };
 
 const App = {
   async initialisiere() {
     Renderer.initialisiere();
-    this.root = new THREE.Group();
-    Renderer.szene.add(this.root);
     this.sim = new SimulationController();
     this.sim.init();
-    
+    this.sceneCtrl = new SceneController(Renderer.szene);
+    this.sceneCtrl.initialisiere();
     this.ui = new UIOverlay(Renderer.pipeline);
     this.startLoop();
   },
   startLoop() {
     let last = performance.now();
-    Renderer.los((t) => {
+    Renderer.los(() => {
+      const t = performance.now();
       const dt = Math.min(0.05, (t - last) * 0.001);
       last = t;
       const simData = this.sim.update(dt);
+      this.sceneCtrl.update(dt, simData);
+      this.ui.aktualisiereDatum(this.sim.basisDatum, this.sim.simulierteSekunden);
       Renderer.pipeline.rendere();
     });
   }
