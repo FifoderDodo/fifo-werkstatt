@@ -8800,3 +8800,12 @@ Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M262: einen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 944 (27.12.2026 12:23)
+Vorher verstanden: Wir implementieren die globale Ephemeriden-Synchronisation für Mars, Jupiter und Saturn mit 3D-Körpern, Ringen, Monden und Labels entlang der Ekliptik; schiefgehen könnte eine falsche Ausrichtung relativ zur geneigten Ekliptik oder ein Doppel-Aufruf im Scene-Hook.
+
+Ephemeriden-Planeten Mars, Jupiter und Saturn mit Galileischen Monden, Saturnringen, leuchtenden Labels und Synchronisations-HUD in index.html integriert und PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
