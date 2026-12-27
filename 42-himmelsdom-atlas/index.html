@@ -573,7 +573,6 @@
           if (!obj.isMesh || !obj.material) return;
           const n = (obj.name || "").toLowerCase();
           if (n.includes("nebel") || n.includes("gas") || n.includes("wolke") || n.includes("dust")) {
-            // Gezielte Schärfung: Hintergrund-Nebel dämpfen, Kern-Strukturen für Brillanz leicht betonen
             obj.material.opacity = n.includes("kern") ? 0.22 : 0.06;
             obj.material.transparent = true;
             obj.material.depthWrite = false;
@@ -687,7 +686,7 @@
       return res;
     };
   </script>
-  <script type="module">
+    <script type="module">
     import { initialisiere } from "./app.js";
     initialisiere();
   </script>
