@@ -8781,3 +8781,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: 'let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: 'let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a').)
 ```
+
+## Teil 942 (27.12.2026 11:24)
+Vorher verstanden: Dieser Schritt implementiert Meilenstein M262 mit einem tiefenraum-resonanten Ambiente-Sound-Layer und kristallinem Audio-Feedback beim Überfahren oder Berühren von Sternen. Dabei muss vermieden werden, bereits deklarierte Variablen wie _audioCtx neu zu deklarieren, um SyntaxError-Abbrüche im Modulskript zu verhindern.
+
+`infokarte.js` um die exportierte Audio-Funktion `spieleSternBeruehrungKlang` erweitert und `katalogUI.js` so angepasst, dass bei Stern-Berührungen in 3D ein interaktiver harmonischer Resonanzton ausgelöst wird. `PLAN.md` aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten oben links und einem Hinweis-Text unten in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt der 3D-Szene ist komplett leer bzw. schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper erkennbar. Das UI ist minimalistisch, aber der beabsichtigte Inhalt (der Himmelsdom) fehlt völlig. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'const { kamera, szene, renderer } = setzen();\n  \n  // Initialisierung der Himmel').)
+```
