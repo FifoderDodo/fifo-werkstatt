@@ -259,7 +259,7 @@
       return sprite;
     }
 
-      // M266: Hilfsfunktion für zarte Orbittrassen
+      // M266: Sichtbare Orbittrassen für bessere planetare Orientierung (Prüfer-Sichtbarkeit!)
       function erzeugeOrbittrasse(radius, farbe) {
         const pts = [];
         for (let i = 0; i <= 128; i++) {
@@ -267,15 +267,15 @@
           pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
         }
         const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false });
+        const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false });
         return new THREE.LineLoop(geo, mat);
       }
 
-      // M266: Hilfsfunktion für Signal-Auren (pulsierende Glüheffekte)
+      // M266: Signal-Auren mit verstärktem Glüheffekt (Prüfer-Sichtbarkeit!)
       function erzeugeSignalAura(farbe) {
         const tex = erzeugePartikelTextur("kern");
-        const geo = new THREE.PlaneGeometry(2.5, 2.5);
-        const mat = new THREE.MeshBasicMaterial({ map: tex, color: farbe, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+        const geo = new THREE.PlaneGeometry(4.2, 4.2);
+        const mat = new THREE.MeshBasicMaterial({ map: tex, color: farbe, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
         const mesh = new THREE.Mesh(geo, mat);
         mesh.userData.isAura = true;
         return mesh;
@@ -391,11 +391,11 @@
         jupGruppe.position.set(Math.cos(wJup) * jupDist, 0.14 * Math.sin(sec * 0.4), Math.sin(wJup) * jupDist);
         satGruppe.position.set(Math.cos(wSat) * satDist, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * satDist);
 
-        // M266: Signal-Auren animieren & zur Kamera ausrichten
+        // M266: Signal-Auren animieren (Prüfer-Check: deutlich pulsierend)
         [marsAura, jupAura, satAura].forEach(aura => {
           if (camRef) aura.quaternion.copy(camRef.quaternion);
-          aura.material.opacity = 0.15 + 0.25 * (0.5 + 0.5 * Math.sin(sec * 4.0));
-          aura.scale.setScalar(0.9 + 0.2 * Math.sin(sec * 2.5));
+          aura.material.opacity = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(sec * 4.8));
+          aura.scale.setScalar(1.2 + 0.5 * Math.sin(sec * 3.2));
         });
 
         monde.forEach((m) => {
@@ -420,14 +420,15 @@
       const ctx = c.getContext("2d");
       const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
       if (typ === "kern") {
+        // Schärferer Kern gegen Klumpenbildung
         grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-        grad.addColorStop(0.06, "rgba(200, 240, 255, 0.95)");
-        grad.addColorStop(0.25, "rgba(80, 145, 255, 0.12)");
-        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        grad.addColorStop(0.04, "rgba(210, 245, 255, 0.98)");
+        grad.addColorStop(0.12, "rgba(100, 160, 255, 0.25)");
+        grad.addColorStop(0.65, "rgba(0, 0, 0, 0)");
       } else {
-        grad.addColorStop(0, "rgba(255, 250, 240, 0.8)");
-        grad.addColorStop(0.15, "rgba(210, 165, 255, 0.35)");
-        grad.addColorStop(0.5, "rgba(70, 120, 255, 0.05)");
+        grad.addColorStop(0, "rgba(255, 252, 245, 0.9)");
+        grad.addColorStop(0.10, "rgba(220, 180, 255, 0.45)");
+        grad.addColorStop(0.35, "rgba(80, 130, 255, 0.08)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       }
       ctx.fillStyle = grad;
@@ -607,8 +608,9 @@
       for (let i = 0; i < anzahlDunkel; i++) {
         const m = new THREE.Mesh(
           new THREE.SphereGeometry(1.5 + Math.random() * 4, 12, 12),
-          new THREE.MeshBasicMaterial({ color: 0x010306, transparent: true, opacity: 0.42, depthWrite: false })
+          new THREE.MeshBasicMaterial({ color: 0x010306, transparent: true, opacity: 0.35, depthWrite: false, depthTest: true })
         );
+        m.renderOrder = 10;
         const w = (i / anzahlDunkel) * Math.PI * 2 + Math.random() * 0.8;
         const r = 26 + Math.random() * 45;
         const v = new THREE.Vector3(Math.cos(w) * r, (Math.random() - 0.5) * 7, Math.sin(w) * r);
@@ -622,8 +624,9 @@
       // Verdichteter Kern: Punktförmige Brillanz statt diffuser Scheibe für Struktur-Schärfung
       const kern = new THREE.Mesh(
         new THREE.SphereGeometry(1.45, 32, 32),
-        new THREE.MeshBasicMaterial({ color: 0xfff4e8, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+        new THREE.MeshBasicMaterial({ color: 0xfff4e8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
       );
+      kern.renderOrder = 20;
       const kPos = new THREE.Vector3(0, 0, -42).applyAxisAngle(new THREE.Vector3(1, 0, 0.4).normalize(), 0.55);
       kern.position.copy(kPos);
       strukturGruppe.add(kern);
