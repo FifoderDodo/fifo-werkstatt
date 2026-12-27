@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sockenfrühstück am Essladen
+2026-12-27
+
+![Sockenfrühstück am Essladen](20261227-080623.svg)
+
 ### Orion ueber dem Dodo-Nest
 2026-12-26
 
