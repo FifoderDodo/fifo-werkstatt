@@ -15,8 +15,8 @@ export const SHADER_KONSTANTEN = {
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 18.0, // Kleiner für realistischere Distanzwirkung
-    MIN_PUNKTGROESSE: 0.4, 
-    MAX_PUNKTGROESSE: 1.6, // Deutlich reduziert für nadelartige Brillanz
+    MIN_PUNKTGROESSE: 0.15, 
+    MAX_PUNKTGROESSE: 0.95, // Deutlich reduziert gegen Pixelklumpen
     INTENSITAET_BASE: 0.65,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -342,13 +342,13 @@ const FUNKEL_FRAGMENT_SHADER = `
     float d = length(uv) * 2.0;
     if (d > 1.0) discard;
 
-    // Natürlicher Lichtpunkt: strahlender Airy-Disk-Kern + weicher spektraler Lichthof + klare 4-fach Beugungsspitzen
-    float praezision = clamp(uAntiFuzzy * 0.32, 0.75, 1.8);
-    float randWeich = 1.0 - smoothstep(0.78, 1.0, d);
+    // Natürlicher Lichtpunkt: strahlender Kern + sanfter Hof
+    float praezision = clamp(uAntiFuzzy * 0.45, 0.8, 2.0);
+    float randWeich = 1.0 - smoothstep(0.65, 1.0, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 32.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 14.0) * 0.12 * (1.0 - d * d);
+    float kern = exp(-d * d * 45.0 * praezision * taaDaempfung);
+    float halo = exp(-d * d * 12.0) * 0.08 * (1.0 - d * d);
     float spike = (exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 6.0) + exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 6.0))
       * smoothstep(3.0, 4.0, vPointSize) * 0.40;
 
