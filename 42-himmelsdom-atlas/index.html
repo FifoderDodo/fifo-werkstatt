@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 5px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.35; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.08); backdrop-filter: blur(6px); border-radius: 5px; border: 1px solid rgba(140, 200, 255, 0.05); }
-    #katalogContainer:hover { opacity: 0.92; background: rgba(4, 14, 32, 0.65); border-color: rgba(140, 200, 255, 0.20); }
+    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 5px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.12; transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.04); backdrop-filter: blur(4px); border-radius: 5px; border: 1px solid rgba(140, 200, 255, 0.03); }
+    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 14, 32, 0.75); border-color: rgba(140, 200, 255, 0.25); backdrop-filter: blur(12px); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -41,17 +41,15 @@
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
     .hinweis-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 3px 14px; border-radius: 12px; background: rgba(3, 8, 20, 0.22); border: 1px solid rgba(100, 160, 255, 0.12); color: #a4c8ff; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0.65; transition: opacity 0.4s ease; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.05) 0%, rgba(3, 7, 18, 0.15) 100%); }
-    /* M264: Sektor-Radar dezenter, schlanker und nicht sichtbehindernd */
+    /* M265: Sektor-Radar massiv reduziert und ins Layout integriert */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
-      opacity: 0.28 !important;
-      transform: scale(0.78) !important;
-      transform-origin: top left !important;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)) !important;
-      transition: opacity 0.4s ease, transform 0.4s ease !important;
+      opacity: 0.12 !important;
+      transform: scale(0.65) !important;
+      filter: none !important;
+      transition: opacity 0.6s ease !important;
     }
     #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
-      opacity: 0.92 !important;
-      transform: scale(0.90) !important;
+      opacity: 0.8 !important;
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
@@ -256,10 +254,10 @@
         const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
         const sprite = new THREE.Sprite(mat);
         sprite.renderOrder = 999;
-        // M264: Kompaktere Skalierung verhindert visuelles Zupflastern des Zentrums
-        sprite.scale.set(1.9, 0.48, 1);
-        return sprite;
-      }
+      // M265: Noch kompaktere Skalierung für minimale visuelle Interferenz
+      sprite.scale.set(1.4, 0.35, 1);
+      return sprite;
+    }
 
       // 1. MARS
       const marsGruppe = new THREE.Group();
@@ -447,7 +445,7 @@
         sizeAttenuation: true
       });
 
-      // Politur: Organisches, kristallines Funkeln (Micro-Glimmer mit pseudo-random Offset)
+      // M264: Organisches, spektrales Funkeln (Micro-Glimmer mit differenzierter Frequenz pro Partikel)
       matMikro.onBeforeCompile = (shader) => {
         shader.uniforms.uZeit = { value: 0 };
         shader.vertexShader = `
@@ -459,10 +457,10 @@
         shader.vertexShader = shader.vertexShader.replace(
           `gl_PointSize = size;`,
           `
-          float h = hash(position.x + position.y + position.z);
-          float puls = pow(sin(uZeit * (1.8 + h * 1.2) + h * 6.28), 8.0);
-          gl_PointSize = size * (0.7 + 1.3 * puls);
-          vSzin = 0.4 + 0.6 * puls;
+          float h = hash(position.x * 12.9898 + position.y * 78.233);
+          float puls = pow(0.5 + 0.5 * sin(uZeit * (2.2 + h * 1.8) + h * 6.28), 12.0);
+          gl_PointSize = size * (0.85 + 1.6 * puls);
+          vSzin = 0.3 + 0.7 * puls;
           `
         );
         shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
@@ -525,22 +523,19 @@
       szene.add(partikelGruppe);
       szene.userData.partikelGruppe = partikelGruppe;
 
-      // Entblendung & Glättung überstrahlender Zentrumswolken
+      // Politur: Entblendung & Glättung überstrahlender Zentrumswolken (konsolidiert)
       const entblendeZentrumswolken = () => {
         szene.traverse((obj) => {
           if (!obj.isMesh || !obj.material) return;
           const name = (obj.name || "").toLowerCase();
-          const mat = obj.material;
-          // Große Nebel- und Wolkenebenen aggressiver dämpfen zur Entzerrung des Zentrums
           if (name.includes("nebel") || name.includes("gas") || name.includes("wolke") || name.includes("dust")) {
-            mat.opacity = 0.12;
-            mat.transparent = true;
-            mat.depthWrite = false;
+            obj.material.opacity = 0.11;
+            obj.material.transparent = true;
+            obj.material.depthWrite = false;
           }
         });
       };
-      setTimeout(entblendeZentrumswolken, 300);
-      setTimeout(entblendeZentrumswolken, 1200);
+      setTimeout(entblendeZentrumswolken, 450);
 
       // Sanfte Animation des Partikel-Funkelns
       const loopPartikel = (t) => {
