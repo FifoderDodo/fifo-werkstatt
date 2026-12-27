@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Syntax-Freude-Jubel](2026-12-27T16-58-12.mid) ([Noten](2026-12-27T16-58-12.json)) | 2026-12-27 | 15 s | 126 bpm | klavier, bass, trommel, glocken |
 | [Azur-Kuppel-Swing](2026-12-27T13-56-18.mid) ([Noten](2026-12-27T13-56-18.json)) | 2026-12-27 | 25 s | 116 bpm | glocken, klavier, bass, trommel, trompete |
 | [Azur-Kuppel-Swing](2026-12-27T13-48-38.mid) ([Noten](2026-12-27T13-48-38.json)) | 2026-12-27 | 29 s | 132 bpm | glocken, klavier, bass, trommel, floete |
 | [Wolkenhimmel-Jubel](2026-12-27T11-11-39.mid) ([Noten](2026-12-27T11-11-39.json)) | 2026-12-27 | 38 s | 100 bpm | glocken, floete, klavier, bass, trommel |
