@@ -68,6 +68,29 @@ export function getSternbild(name) {
         [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0],
         [7, 1], [7, 2], [7, 3], [7, 8], [8, 4], [8, 5], [8, 0]
       ]
+    },
+    fliegender_federnfisch: {
+      name: "Der Fliegende Federnfisch",
+      sterne: [
+        { name: "Kopfstern", x: -2.4, y: 0.4, z: 0.2, mag: 1.4, farbe: 0x99ddff },
+        { name: "Schnabelspitze", x: -3.2, y: 0.1, z: 0.35, mag: 2.4, farbe: 0xbbeeff },
+        { name: "Kiemenstern", x: -1.3, y: 0.2, z: -0.1, mag: 1.9, farbe: 0x88ccff },
+        { name: "Rückenflosse", x: -0.2, y: 0.9, z: 0.15, mag: 1.6, farbe: 0xffeedd },
+        { name: "Bauchflosse", x: -0.4, y: -0.7, z: 0.25, mag: 2.1, farbe: 0xaaddff },
+        { name: "Schwanzansatz", x: 1.3, y: 0.0, z: -0.2, mag: 1.8, farbe: 0x99ccff },
+        { name: "Obere Schwanzspitze", x: 2.7, y: 1.0, z: -0.45, mag: 1.5, farbe: 0xffe4aa },
+        { name: "Untere Schwanzspitze", x: 2.5, y: -1.1, z: -0.35, mag: 2.2, farbe: 0x99bbff },
+        { name: "Linke Federschwinge", x: -0.7, y: 2.3, z: -0.55, mag: 1.1, farbe: 0x77ccff },
+        { name: "Federspitze Nord", x: 0.6, y: 2.5, z: -0.4, mag: 2.0, farbe: 0xcceeff },
+        { name: "Rechte Federschwinge", x: 0.5, y: 1.8, z: 0.65, mag: 1.3, farbe: 0xffcc99 },
+        { name: "Bauchfeder", x: -1.1, y: -1.6, z: 0.5, mag: 2.5, farbe: 0xb8d8ff }
+      ],
+      verbindungen: [
+        [1, 0], [0, 2], [2, 3], [3, 5], [5, 4], [4, 2],
+        [5, 6], [5, 7], [6, 7],
+        [2, 8], [8, 9], [9, 3], [3, 10], [10, 9],
+        [4, 11], [11, 2]
+      ]
     }
   };
   return daten[name.toLowerCase()] || daten.orion;
