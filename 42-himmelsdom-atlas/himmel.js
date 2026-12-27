@@ -80,11 +80,11 @@ export function erzeugeHimmelsGitternetz(szene) {
   const gitterGruppe = new THREE.Group();
   gitterGruppe.name = "HimmelsdomGitter";
   const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x406090, transparent: true, opacity: 0.08, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.LineBasicMaterial({ color: 0x204060, transparent: true, opacity: 0.15, depthWrite: false, blending: THREE.AdditiveBlending });
   
   // Meridiane (Längengrade)
-  for (let i = 0; i < 16; i++) {
-    const theta = (i / 16) * Math.PI * 2;
+  for (let i = 0; i < 24; i++) {
+    const theta = (i / 24) * Math.PI * 2;
     const geo = new THREE.BufferGeometry().setFromPoints(new Array(64).fill(0).map((_, j) => {
       const phi = (j / 63) * Math.PI;
       return new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
@@ -93,8 +93,8 @@ export function erzeugeHimmelsGitternetz(szene) {
   }
   
   // Parallelen (Breitengrade)
-  for (let i = 1; i < 8; i++) {
-    const phi = (i / 8) * Math.PI;
+  for (let i = 1; i < 12; i++) {
+    const phi = (i / 12) * Math.PI;
     const r = radius * Math.sin(phi);
     const y = radius * Math.cos(phi);
     const geo = new THREE.BufferGeometry().setFromPoints(new Array(64).fill(0).map((_, j) => {
