@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Gefrorene Stille
+2026-12-27
+
+![Gefrorene Stille](20261227-220834.svg)
+
 ### Neon-Himmelsdom
 2026-12-27
 
