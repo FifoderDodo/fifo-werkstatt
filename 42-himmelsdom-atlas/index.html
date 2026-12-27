@@ -41,6 +41,18 @@
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
     .hinweis-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 3px 14px; border-radius: 12px; background: rgba(3, 8, 20, 0.22); border: 1px solid rgba(100, 160, 255, 0.12); color: #a4c8ff; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0.65; transition: opacity 0.4s ease; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.1) 0%, rgba(3, 7, 18, 0.4) 100%); }
+    /* M264: Sektor-Radar dezenter, schlanker und nicht sichtbehindernd */
+    #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
+      opacity: 0.42 !important;
+      transform: scale(0.82) !important;
+      transform-origin: top left !important;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)) !important;
+      transition: opacity 0.3s ease, transform 0.3s ease !important;
+    }
+    #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
+      opacity: 0.92 !important;
+      transform: scale(0.90) !important;
+    }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
       max-width: clamp(120px, 12vw, 145px) !important;
@@ -122,99 +134,69 @@
       const astroGruppe = new THREE.Group();
       astroGruppe.name = "AstrolabiumWintersechseck";
 
-      // 1. Dreiteilige leuchtende Armillarsphären-Ringe (M264: Skalierung für mehr visuelle Präsenz)
-      const ringRadien = [7.5, 12.8, 18.2];
-      const ringMaterialien = [
-        new THREE.LineBasicMaterial({ color: 0x64b5f6, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }),
-        new THREE.LineBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false }),
-        new THREE.LineBasicMaterial({ color: 0x4dd0e1, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false })
+      // M264: Sphärisch integriertes Astrolabium auf der Kuppelebene (R=92) statt störender 2D-Fläche im Zentrum
+      const kuppelRadius = 92.0;
+
+      // Zarte, sphärische Koordinaten der 6 Wintersechseck-Leitsterne (Capella, Aldebaran, Rigel, Sirius, Prokyon, Pollux)
+      const astroSterne = [
+        new THREE.Vector3( 0.08,  0.78, -0.62).normalize().multiplyScalar(kuppelRadius), // Capella
+        new THREE.Vector3(-0.48,  0.28, -0.83).normalize().multiplyScalar(kuppelRadius), // Aldebaran
+        new THREE.Vector3(-0.35, -0.16, -0.92).normalize().multiplyScalar(kuppelRadius), // Rigel
+        new THREE.Vector3( 0.12, -0.32, -0.94).normalize().multiplyScalar(kuppelRadius), // Sirius
+        new THREE.Vector3( 0.52,  0.05, -0.85).normalize().multiplyScalar(kuppelRadius), // Prokyon
+        new THREE.Vector3( 0.42,  0.52, -0.74).normalize().multiplyScalar(kuppelRadius)  // Pollux
       ];
 
-      ringRadien.forEach((r, idx) => {
-        const ringPts = [];
-        const segs = 120;
-        for (let i = 0; i <= segs; i++) {
-          const w = (i / segs) * Math.PI * 2;
-          ringPts.push(new THREE.Vector3(Math.cos(w) * r, Math.sin(w) * r, -9.4 + idx * 0.12));
+      // Großkreis-Segmentschleife harmonisch entlang der Himmelskuppel
+      const hexPts = [];
+      for (let i = 0; i < astroSterne.length; i++) {
+        const start = astroSterne[i];
+        const ziel = astroSterne[(i + 1) % astroSterne.length];
+        const segmente = 16;
+        for (let s = 0; s <= segmente; s++) {
+          const v = new THREE.Vector3().lerpVectors(start, ziel, s / segmente).normalize().multiplyScalar(kuppelRadius);
+          hexPts.push(v);
         }
-        const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
-        const ringMesh = new THREE.Line(ringGeo, ringMaterialien[idx]);
-        astroGruppe.add(ringMesh);
-      });
+      }
 
-      // 2. Wintersechseck-Polygon (Skalierte Koordinaten für prägnante Mitte)
-      const hexEckpunkte = [
-        new THREE.Vector3(0.5, 8.5, -9.2),   // Capella (N)
-        new THREE.Vector3(-7.2, 3.8, -9.2),  // Aldebaran (NW)
-        new THREE.Vector3(-4.5, -6.8, -9.2), // Rigel (SW)
-        new THREE.Vector3(3.8, -8.2, -9.2),  // Sirius (S)
-        new THREE.Vector3(7.8, -1.6, -9.2),  // Prokyon (O)
-        new THREE.Vector3(6.2, 5.8, -9.2),   // Pollux (NO)
-        new THREE.Vector3(0.5, 8.5, -9.2)    // Rückkehr
-      ];
-
-      const hexGeo = new THREE.BufferGeometry().setFromPoints(hexEckpunkte);
+      const hexGeo = new THREE.BufferGeometry().setFromPoints(hexPts);
       const hexMat = new THREE.LineBasicMaterial({
-        color: 0x82b1ff,
+        color: 0x70a8ff,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.18,
         blending: THREE.AdditiveBlending,
-        depthWrite: true
+        depthWrite: false
       });
       const hexLinie = new THREE.Line(hexGeo, hexMat);
       astroGruppe.add(hexLinie);
 
-      // Prismatische Diagonal-Strahlen
-      const diagPts = [
-        hexEckpunkte[2], hexEckpunkte[5],
-        hexEckpunkte[3], hexEckpunkte[0],
-        hexEckpunkte[1], hexEckpunkte[4]
-      ];
-      const diagGeo = new THREE.BufferGeometry().setFromPoints(diagPts);
-      const diagMat = new THREE.LineSegments(diagGeo, new THREE.LineBasicMaterial({
-        color: 0xffe082,
-        transparent: true,
-        opacity: 0.28,
-        blending: THREE.AdditiveBlending
-      }));
-      astroGruppe.add(diagMat);
-
-      // 3. Kristalline Knoten-Sterne an den Eckpunkten
-      const knotenGeo = new THREE.BufferGeometry();
-      const knotenPos = [];
-      for (let i = 0; i < 6; i++) {
-        knotenPos.push(hexEckpunkte[i].x, hexEckpunkte[i].y, hexEckpunkte[i].z);
-      }
-      knotenGeo.setAttribute('position', new THREE.Float32BufferAttribute(knotenPos, 3));
+      // Zarte Sternknotenpunkte
+      const knotenGeo = new THREE.BufferGeometry().setFromPoints(astroSterne);
       const knotenMat = new THREE.PointsMaterial({
-        color: 0xffffff,
-        size: 0.22,
+        color: 0xe0f2fe,
+        size: 0.75,
         transparent: true,
-        opacity: 0.85,
-        blending: THREE.AdditiveBlending
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       });
-      const knotenMesh = new THREE.Points(knotenGeo, knotenMat);
-      astroGruppe.add(knotenMesh);
+      astroGruppe.add(new THREE.Points(knotenGeo, knotenMat));
 
-      // 4. Feine Kompass-Graduierungen am Außenring
-      const gradPts = [];
-      const rAussen = 11.2;
-      for (let i = 0; i < 72; i++) {
-        const w = (i / 72) * Math.PI * 2;
-        const laenge = (i % 6 === 0) ? 0.45 : 0.22;
-        gradPts.push(
-          new THREE.Vector3(Math.cos(w) * rAussen, Math.sin(w) * rAussen, -9.3),
-          new THREE.Vector3(Math.cos(w) * (rAussen - laenge), Math.sin(w) * (rAussen - laenge), -9.3)
-        );
+      // Dezente Himmelsring-Skala als sphärischer Leitkreis
+      const ringPts = [];
+      for (let i = 0; i <= 144; i++) {
+        const w = (i / 144) * Math.PI * 2;
+        ringPts.push(new THREE.Vector3(Math.cos(w) * 91.5, Math.sin(w) * 91.5, -5.0));
       }
-      const gradGeo = new THREE.BufferGeometry().setFromPoints(gradPts);
-      const gradMat = new THREE.LineSegments(gradGeo, new THREE.LineBasicMaterial({
-        color: 0x80d8ff,
+      const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+      const ringMat = new THREE.LineBasicMaterial({
+        color: 0x4fc3f7,
         transparent: true,
-        opacity: 0.38,
-        blending: THREE.AdditiveBlending
-      }));
-      astroGruppe.add(gradMat);
+        opacity: 0.08,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      astroGruppe.add(new THREE.Line(ringGeo, ringMat));
 
       szene.add(astroGruppe);
       szene.userData.astrolabiumGruppe = astroGruppe;
@@ -222,15 +204,7 @@
 
       const loop = (t) => {
         if (szene.userData.hexLinie) {
-          szene.userData.hexLinie.material.opacity = 0.45 + 0.25 * Math.sin(t * 0.0012);
-        }
-        if (szene.userData.astrolabiumGruppe) {
-          // M260: Elegante, mehrachsige Rotation
-          szene.userData.astrolabiumGruppe.rotation.z += 0.00015;
-          szene.userData.astrolabiumGruppe.rotation.x = Math.sin(t * 0.0001) * 0.08;
-          szene.userData.astrolabiumGruppe.children.forEach((c, idx) => {
-             if (c.isLine) c.rotation.z = Math.cos(t * 0.0002 + idx) * 0.05;
-          });
+          szene.userData.hexLinie.material.opacity = 0.15 + 0.06 * Math.sin(t * 0.001);
         }
         requestAnimationFrame(loop);
       };
@@ -253,11 +227,11 @@
         canvas.width = 256;
         canvas.height = 64;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "rgba(4, 12, 30, 0.82)";
+        ctx.fillStyle = "rgba(4, 12, 30, 0.55)";
         ctx.strokeStyle = farbeHex;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 1.8;
 
-        const x = 8, y = 8, w = 240, h = 48, r = 14;
+        const x = 12, y = 12, w = 232, h = 40, r = 10;
         ctx.beginPath();
         ctx.moveTo(x + r, y);
         ctx.lineTo(x + w - r, y);
@@ -272,80 +246,76 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = "bold 23px system-ui, sans-serif";
-        ctx.fillStyle = "#ffffff";
+        ctx.font = "500 20px system-ui, sans-serif";
+        ctx.fillStyle = "#e2eeff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.shadowColor = farbeHex;
-        ctx.shadowBlur = 8;
         ctx.fillText(text, 128, 32);
 
         const tex = new THREE.CanvasTexture(canvas);
-        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
         const sprite = new THREE.Sprite(mat);
         sprite.renderOrder = 999;
-        sprite.scale.set(3.4, 0.85, 1);
+        // M264: Kompaktere Skalierung verhindert visuelles Zupflastern des Zentrums
+        sprite.scale.set(1.9, 0.48, 1);
         return sprite;
       }
 
-      // 1. MARS (Roter Planet mit pulsierendem Halo)
+      // 1. MARS
       const marsGruppe = new THREE.Group();
-      const marsGeo = new THREE.SphereGeometry(0.42, 24, 24);
-      const marsMat = new THREE.MeshBasicMaterial({ color: 0xff5722 });
+      const marsGeo = new THREE.SphereGeometry(0.32, 24, 24);
+      const marsMat = new THREE.MeshBasicMaterial({ color: 0xff7043 });
       marsGruppe.add(new THREE.Mesh(marsGeo, marsMat));
 
-      const marsHaloGeo = new THREE.RingGeometry(0.45, 0.82, 32);
-      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff3d00, transparent: true, opacity: 0.5, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const marsHaloGeo = new THREE.RingGeometry(0.35, 0.60, 32);
+      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff5722, transparent: true, opacity: 0.35, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
       const marsHalo = new THREE.Mesh(marsHaloGeo, marsHaloMat);
       marsGruppe.add(marsHalo);
 
-      const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff6e40");
-      marsLabel.position.set(0, 1.05, 0);
+      const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff8a65");
+      marsLabel.position.set(0, 0.85, 0);
       marsGruppe.add(marsLabel);
       planetenGruppe.add(marsGruppe);
 
-      // 2. JUPITER (Gasriese mit Bändern & 4 Galileischen Monden)
+      // 2. JUPITER
       const jupGruppe = new THREE.Group();
-      const jupGeo = new THREE.SphereGeometry(0.62, 24, 24);
-      const jupMat = new THREE.MeshBasicMaterial({ color: 0xffd54f });
+      const jupGeo = new THREE.SphereGeometry(0.48, 24, 24);
+      const jupMat = new THREE.MeshBasicMaterial({ color: 0xffca28 });
       jupGruppe.add(new THREE.Mesh(jupGeo, jupMat));
 
-      const bandGeo = new THREE.TorusGeometry(0.63, 0.045, 8, 32);
-      const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.65 });
+      const bandGeo = new THREE.TorusGeometry(0.49, 0.035, 8, 32);
+      const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.45 });
       const band1 = new THREE.Mesh(bandGeo, bandMat);
       band1.rotation.x = Math.PI / 2;
-      band1.position.y = 0.14;
-      const band2 = band1.clone();
-      band2.position.y = -0.14;
+      band1.position.y = 0.10;
       jupGruppe.add(band1);
-      jupGruppe.add(band2);
 
       const monde = [];
-      const mondAbstaende = [0.98, 1.40, 1.95, 2.55];
+      const mondAbstaende = [0.85, 1.20, 1.65, 2.15];
       const mondTempi = [2.2, 1.4, 0.85, 0.45];
       for (let m = 0; m < 4; m++) {
-        const mM = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        const mM = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }));
         jupGruppe.add(mM);
         monde.push({ mesh: mM, r: mondAbstaende[m], tempo: mondTempi[m], w: m * 1.57 });
       }
 
       const jupLabel = erzeugePlanetenLabel("♃ Jupiter 102°", "#ffe082");
-      jupLabel.position.set(0, 1.35, 0);
+      jupLabel.position.set(0, 1.10, 0);
       jupGruppe.add(jupLabel);
       planetenGruppe.add(jupGruppe);
 
-      // 3. SATURN (Ringplanet mit doppelter Scheibe)
+      // 3. SATURN
       const satGruppe = new THREE.Group();
-      const satGeo = new THREE.SphereGeometry(0.52, 24, 24);
+      const satGeo = new THREE.SphereGeometry(0.40, 24, 24);
       const satMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
       satGruppe.add(new THREE.Mesh(satGeo, satMat));
 
-      const satRingGeo = new THREE.RingGeometry(0.75, 1.55, 48);
+      const satRingGeo = new THREE.RingGeometry(0.55, 1.15, 48);
       const satRingMat = new THREE.MeshBasicMaterial({
-        color: 0xffe57f,
+        color: 0xffe082,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.75,
+        opacity: 0.55,
         blending: THREE.AdditiveBlending
       });
       const satRing = new THREE.Mesh(satRingGeo, satRingMat);
@@ -354,7 +324,7 @@
       satGruppe.add(satRing);
 
       const satLabel = erzeugePlanetenLabel("♄ Saturn 354°", "#ffecb3");
-      satLabel.position.set(0, 1.25, 0);
+      satLabel.position.set(0, 1.05, 0);
       satGruppe.add(satLabel);
       planetenGruppe.add(satGruppe);
 
