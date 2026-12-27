@@ -9021,3 +9021,12 @@ Fehler in der Szenen-Injektion behoben, indem `erzeugeHimmelsGitternetz` beim er
 ```
 Uncaught SyntaxError: Invalid left-hand side in assignment
 ```
+
+## Teil 968 (27.12.2026 21:08)
+Vorher verstanden: Der Syntaxfehler in `index.html` durch eine fehlerhafte `requestAnimationFrame`-Struktur im `loopPlaneten` wird behoben, indem das `requestAnimationFrame` korrekt innerhalb des Scopes der Funktion platziert und die Syntax-Klammerung bereinigt wird. Danach wird die `loop`-Funktion in `baueAstrolabiumWintersechseck` auf die gleiche saubere Weise korrigiert, um Stabilität zu gewährleisten.
+
+Syntaxfehler in `index.html` behoben, indem die `requestAnimationFrame`-Aufrufe innerhalb der `loop`-Funktionen sauber geklammert und die fehlerhaften Zuweisungen entfernt wurden.
+
+```
+Uncaught SyntaxError: Invalid left-hand side in assignment
+```
