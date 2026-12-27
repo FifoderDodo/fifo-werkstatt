@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 20px; left: 20px; width: 220px; max-height: 40vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 12px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.85; transition: opacity 0.6s ease; pointer-events: auto; background: rgba(5, 12, 28, 0.5); backdrop-filter: blur(12px); border-radius: 8px; border: 1px solid rgba(140, 200, 255, 0.25); }
+    #katalogContainer { position: absolute; top: 20px; left: 20px; width: 150px; max-height: 35vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.70rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.75; transition: opacity 0.4s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.25); backdrop-filter: blur(8px); border-radius: 6px; border: 1px solid rgba(100, 160, 255, 0.1); }
     #katalogContainer:hover { opacity: 0.9; background: rgba(5, 12, 28, 0.4); border-color: rgba(100, 150, 255, 0.2); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -265,15 +265,15 @@
         return sprite;
       }
 
-      // M266: Sichtbare Orbittrassen für bessere planetare Orientierung (Prüfer-Sichtbarkeit!)
+      // M266: Sichtbare Orbittrassen mit höherer Segmentierung (Prüfer-Sichtbarkeit!)
       function erzeugeOrbittrasse(radius, farbe) {
         const pts = [];
-        for (let i = 0; i <= 128; i++) {
-          const w = (i / 128) * Math.PI * 2;
+        for (let i = 0; i <= 256; i++) {
+          const w = (i / 256) * Math.PI * 2;
           pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
         }
         const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false });
+        const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
         return new THREE.LineLoop(geo, mat);
       }
 
@@ -449,8 +449,8 @@
       const partikelGruppe = new THREE.Group();
       partikelGruppe.name = "KosmischePartikelMaterialien";
 
-      // 1. Mikro-Sternenstaub mit feinerer Punkt-Hierarchie
-      const anzahlMikro = 1800;
+      // 1. Mikro-Sternenstaub mit feinerer Punkt-Hierarchie (reduzierte Größe für Brillanz)
+      const anzahlMikro = 2400;
       const posMikro = new Float32Array(anzahlMikro * 3);
       const farbenMikro = new Float32Array(anzahlMikro * 3);
       const groessenMikro = new Float32Array(anzahlMikro);
@@ -466,7 +466,7 @@
         posMikro[i * 3 + 2] = r * Math.cos(v);
         const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
         farbenMikro[i * 3] = farbe.r; farbenMikro[i * 3 + 1] = farbe.g; farbenMikro[i * 3 + 2] = farbe.b;
-        groessenMikro[i] = 0.15 + Math.random() * 0.45;
+        groessenMikro[i] = 0.08 + Math.random() * 0.22;
       }
 
       const geoMikro = new THREE.BufferGeometry();
@@ -474,12 +474,13 @@
       geoMikro.setAttribute("color", new THREE.BufferAttribute(farbenMikro, 3));
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
-      const matMikro = new THREE.PointsMaterial({
-        size: 0.35,
+        const matMikro = new THREE.PointsMaterial({
+        size: 0.42,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.9,
+        alphaTest: 0.1,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -498,9 +499,9 @@
           `gl_PointSize = size;`,
           `
           float h = hash(position.x * 12.9898 + position.y * 78.233);
-          float puls = pow(0.5 + 0.5 * sin(uZeit * (2.2 + h * 1.8) + h * 6.28), 12.0);
-          gl_PointSize = size * (0.85 + 1.6 * puls);
-          vSzin = 0.3 + 0.7 * puls;
+          float puls = pow(0.5 + 0.5 * sin(uZeit * (1.5 + h * 1.0) + h * 6.28), 8.0);
+          gl_PointSize = size * (1.2 + 2.0 * puls);
+          vSzin = 0.5 + 0.5 * puls;
           `
         );
         shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
@@ -514,8 +515,8 @@
       const punkteMikro = new THREE.Points(geoMikro, matMikro);
       partikelGruppe.add(punkteMikro);
 
-      // 2. Interstellare Filament-Partikel entlang des galaktischen Äquators
-      const anzahlFilament = 700;
+      // 2. Interstellare Filament-Partikel entlang des galaktischen Äquators (feiner gestreut)
+      const anzahlFilament = 900;
       const posFilament = new Float32Array(anzahlFilament * 3);
       const farbenFilament = new Float32Array(anzahlFilament * 3);
 
@@ -547,7 +548,7 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 0.65,
+        size: 0.45,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
@@ -620,16 +621,21 @@
 
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const { szene, kamera, renderer, los } = buehne(0x030714);
+      const { szene, kamera, renderer, los } = buehne(0x02040a);
       
-      kamera.position.set(0, 0, 150);
+      kamera.position.set(0, 20, 130);
       steuerung(kamera, renderer);
 
       baueAstrolabiumWintersechseck(szene);
       bauePlanetenEphemeriden(szene);
       bauePartikelMaterialien(szene);
       baueGalaktischeStrukturen(szene);
-      erzeugeHimmelsGitternetz(szene);
+      
+      // Gitternetz-Toggle Logik
+      document.getElementById('atlasGridToggle').addEventListener('click', () => {
+        const gitter = szene.getObjectByName("HimmelsdomGitter");
+        if (gitter) gitter.visible = !gitter.visible;
+      });
 
       los((t) => {
         if (szene.userData.loopFn) szene.userData.loopFn(t);
