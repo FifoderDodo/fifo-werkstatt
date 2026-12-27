@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kosmischer Glanz](2026-12-27T20-57-34.mid) ([Noten](2026-12-27T20-57-34.json)) | 2026-12-27 | 23 s | 124 bpm | klavier, bass, trommel, glocken |
 | [Kosmischer Glanz](2026-12-27T20-52-11.mid) ([Noten](2026-12-27T20-52-11.json)) | 2026-12-27 | 33 s | 118 bpm | synth_flaeche, glocken, bass, trommel |
 | [Himmelsfreuden-Atlas](2026-12-27T20-47-02.mid) ([Noten](2026-12-27T20-47-02.json)) | 2026-12-27 | 13 s | 76 bpm | klavier, bass, harfe, glocken |
 | [Kristall-Flimmern](2026-12-27T19-10-41.mid) ([Noten](2026-12-27T19-10-41.json)) | 2026-12-27 | 15 s | 132 bpm | klavier, glocken, bass, trommel |
