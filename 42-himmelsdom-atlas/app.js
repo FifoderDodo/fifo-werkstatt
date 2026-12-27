@@ -22,9 +22,12 @@ const App = {
       const simData = this.sim.update(dt);
       this.sceneCtrl.update(dt, simData);
       
-      // M261: Dynamische Licht-Reaktion via Atmosphere-Hook
+      // M261: Dynamische Licht-Reaktion & Gaswolken-Sync via Atmosphere-Hook
       if (typeof window.aktualisiereAtmosphaere === 'function') {
         window.aktualisiereAtmosphaere(Renderer.kamera, dt);
+      }
+      if (typeof window.konfiguriereGaswolkenUniforms === 'function') {
+        window.konfiguriereGaswolkenUniforms({ dichte: 0.85 });
       }
 
       this.ui.aktualisiereDatum(this.sim.basisDatum, this.sim.simulierteSekunden);
