@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrisches Jungfernglück
+2026-12-27
+
+![Geometrisches Jungfernglück](20261227-131606.svg)
+
 ### Stierlicht im Morgentau
 2026-12-27
 
