@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Winterruhe der Rinde
+2026-12-27
+
+![Winterruhe der Rinde](20261227-104702.svg)
+
 ### Serie Himmelsdom: Winterwolkenspiel
 2026-12-27
 
