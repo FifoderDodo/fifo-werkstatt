@@ -31,6 +31,50 @@ export function gibAudioResonanz() {
   return summe / (n * 255);
 }
 
+export function spieleSternBeruehrungKlang(sternbild, sternIndex = 0) {
+  if (!_audioAktiv) return;
+  try {
+    const ctx = sicherAudioCtx();
+    if (!ctx) return;
+    starteTiefenAmbiente();
+    const jetzt = ctx.currentTime;
+    
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    
+    const hash = (sternbild?.name || "Stern").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    const tonleiter = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+    const tonIndex = (hash + (sternIndex % 12)) % tonleiter.length;
+    const freq = tonleiter[tonIndex];
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, jetzt);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.4, jetzt + 0.15);
+
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan) {
+      const pVal = Math.max(-0.75, Math.min(0.75, ((sternIndex % 7) - 3) / 4));
+      pan.pan.setValueAtTime(pVal, jetzt);
+    }
+
+    gain.gain.setValueAtTime(0.0001, jetzt);
+    gain.gain.linearRampToValueAtTime(0.04, jetzt + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, jetzt + 0.4);
+
+    if (pan) {
+      osc.connect(gain);
+      gain.connect(pan);
+      pan.connect(ctx.destination);
+    } else {
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+    }
+
+    osc.start(jetzt);
+    osc.stop(jetzt + 0.45);
+  } catch (e) { /* Audio optional */ }
+}
+
 function ladeKapitelStatus() {
   try {
     const raw = localStorage.getItem(STORAGE_KAPITEL);
