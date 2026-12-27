@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild über dem Park
+2026-12-27
+
+![Sternbild über dem Park](20261227-174528.svg)
+
 ### Geometrische Park-Miez im Nebelglück
 2026-12-27
 
