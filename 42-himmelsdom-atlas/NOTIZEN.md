@@ -8724,3 +8724,12 @@ Vorher verstanden: Ich werde `app.js` radikal in eine Kompositions-Schicht umwan
 ```
 Uncaught SyntaxError: Identifier 'Renderer' has already been declared
 ```
+
+## Teil 936 (27.12.2026 09:46)
+Vorher verstanden: In diesem Schritt fügen wir den geforderten Politur-Meilenstein vor M261 im Entwicklungsplan ein und reduzieren die visuelle Dominanz der linken Katalog-Seitenleiste sowie der HUD-Glasflächen, damit der 3D-Nachthimmel und die Sternbilder uneingeschränkt sichtbar bleiben. Schiefgehen könnte dabei nur ein Tippfehler im CSS-Selektor oder in der Markdown-Formatierung des Plans.
+
+Katalog-Container-Breite und -Höhe mittels clamp auf kompakte 120-175px verkleinert und HUD-Transparenzen für maximale Himmelsfreistellung verfeinert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
