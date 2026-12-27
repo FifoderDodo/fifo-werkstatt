@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 958 von etwa 9999
+Stand: in Arbeit, Teil 959 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,8 @@ Stand: in Arbeit, Teil 958 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'aktualisiereHimmelHighlight'
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeDeepSpaceNebel'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: 'baueGalaktischeStrukturen(szene);\n      loopStrukturen(t)\n    }\n\n    // Interzep').)
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
