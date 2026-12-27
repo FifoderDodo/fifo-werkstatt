@@ -8809,3 +8809,12 @@ Ephemeriden-Planeten Mars, Jupiter und Saturn mit Galileischen Monden, Saturnrin
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 945 (27.12.2026 12:44)
+Vorher verstanden: In diesem Schritt implementiere ich prozedurale galaktische Kerne als neue visuelle Ankerpunkte (M264) und verfeinere die Shader-Übergänge der Sternencluster für eine organischere Tiefenwirkung. Dabei besteht die Gefahr, dass die neuen rotierenden Elemente das Zentrum visuell überladen, weshalb ich auf hohe Transparenz und additive Mischung setze.
+
+Ich habe die neue Datei `galaktik.js` erstellt, um die rotierenden Galaxienkerne modular zu verwalten, und in `atmosphaere.js` die Leuchtkraft der Sternhaufen sanfter kalibriert. In `PLAN.md` wurden die Meilensteine für die nächste Hauptversion 300 definiert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI-Elemente wirken unübersichtlich und überladen, insbesondere durch die Sektor-Radar-Einblendung und die zahlreichen Text-Labels, die teilweise über das Zentrum der Szene hinausgehen. Einige Sternkonstellationen erscheinen als unsaubere Liniensegmente, die nicht harmonisch in das 3D-Gitter inte Behebe genau das.
+```
