@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Stierlicht im Morgentau
+2026-12-27
+
+![Stierlicht im Morgentau](20261227-130400.svg)
+
 ### Fifos flüssiges Glück
 2026-12-27
 
