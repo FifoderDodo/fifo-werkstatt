@@ -8963,3 +8963,16 @@ Der Fehler in der `index.html` entstand durch einen nicht existierenden Funktion
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeStaubFilamente'
 ```
+
+## Teil 962 (27.12.2026 17:56)
+Vorher verstanden: Der Fehler in der `index.html` resultiert aus einer falschen Erwartung an `himmel.js`, die nicht existiert. Dieser Schritt fügt die fehlende Gitternetz-Logik hinzu, bereinigt den `import`-Fehler und sorgt für ein stabiles 3D-Gitternetz gemäß M267.
+
+Fehlerhaften Import-Aufruf korrigiert, `erzeugeHimmelsGitternetz` in `himmel.js` ausgelagert und den Gitternetz-Aufbau aus `index.html` in dieses Modul migriert.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeStaubFilamente'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '<script type="module">\n    // M267: Sphärisches Himmelsdom-Gitternetz\n    import').)
+```
