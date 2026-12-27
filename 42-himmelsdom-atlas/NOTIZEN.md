@@ -9088,3 +9088,12 @@ Gitternetz in `himmel.js` mit `gitterGruppe` zur `szene` hinzugefügt, steuerbar
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als einzelne, quadratische Pixel dargestellt, die zu stark im Kontrast stehen und unnatürlich wirken. Die Darstellung der Planetenbahnen ist sehr fein, verliert sich aber teilweise vor dem dunklen Hintergrund. Die Menübox oben links nimmt zwar nicht ein Drittel ein, wirkt aber durch  Behebe genau das.
 ```
+
+## Teil 975 (27.12.2026 23:45)
+Vorher verstanden: Dieser Schritt behebt die visuellen Artefakte der Sternenpunkte durch den korrekten Einsatz von Point-Sprites statt einfacher Quadrate und implementiert das Gitternetz als M267. Das Risiko besteht in der Performance, wenn das Gitternetz zu viele Segmente hat oder das Depth-Testing für die Planeten/Sterne falsch konfiguriert ist.
+
+Umstellung der Sternenpunkt-Darstellung auf `THREE.PointsMaterial` mit `sizeAttenuation: true` und einer sanften `alphaMap` (Partikel-Textur) zur Beseitigung der quadratischen Artefakte; Implementierung von `erzeugeHimmelsGitternetz` mit korrektem DepthWrite-Off für 3D-Immersivität. FRAGE: Wäre eine `InstancedMesh`-Lösung für die Sterne bei 2400+ Partikeln performanter als `THREE.Points`?
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne und Partikel im Hintergrund sind als sehr große, quadratische oder blockartige Lichtpunkte dargestellt, die nicht wie natürliche Sterne wirken. Das UI-Menü oben links ist zu klein, um als störendes Verdecken zu gelten, aber die grafische Darstellung der Sterne ist qualitativ minderwertig. Behebe genau das.
+```
