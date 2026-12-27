@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Sternenstrahlen am Himmelsdom v3
+2026-12-27
+
+![Serie Himmelslicht: Sternenstrahlen am Himmelsdom v3](20261227-093451.svg)
+
 ### Serie Himmelslicht: Sternenstrahlen am Himmelsdom
 2026-12-27
 
