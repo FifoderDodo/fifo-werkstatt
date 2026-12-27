@@ -9106,3 +9106,12 @@ Die `onBeforeCompile`-Logik in `bauePartikelMaterialien` wurde korrigiert, um di
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als quadratische Punkte dargestellt, was unnatürlich wirkt. Die Benutzeroberfläche links oben wirkt wie ein aufgeklebter Fremdkörper und integriert sich nicht in das visuelle Design der Szene. Die Darstellung der Planeten und Bahnen ist sehr schematisch und rudimentär. Das Design w Behebe genau das.
 ```
+
+## Teil 977 (28.12.2026 00:01, von Fifos KI)
+Vorher verstanden: Ich implementiere M267, das sphärische Himmelsdom-Gitternetz mit dynamischer Polausrichtung, und behebe den Fehler, dass die Sterne als quadratische Punkte gerendert werden, indem ich die Shader-Materialien in `himmel.js` korrekt auf `THREE.PointsMaterial` mit `alphaTest` und `sizeAttenuation` setze. Dabei kann durch falsche Koordinatentransformationen beim Gitternetz oder Shader-Fehler die Perfor
+
+Gitternetz in `himmel.js` implementiert mit dynamischer Ausrichtung auf den Nordpol (y-Achse). Die Sternen-Shader in `himmel.js` wurden angepasst, um die quadratischen Artefakte durch `alphaTest` und korrekte `PointsMaterial`-Einstellungen zu eliminieren.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Himmelskörper wirken teilweise als etwas unscharfe Punkte oder grafische Objekte. Das Menü verdeckt zwar nicht ein Drittel, nimmt aber den gesamten linken oberen Bereich ein. Es gibt keine direkten Überlappungen oder Abschneidungen, jedoch wirkt die grafische Darstellung der Planeten  Behebe genau das.
+```
