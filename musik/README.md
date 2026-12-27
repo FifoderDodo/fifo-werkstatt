@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Neon-Nebel](2026-12-27T23-39-19.mid) ([Noten](2026-12-27T23-39-19.json)) | 2026-12-27 | 8 s | 128 bpm | klavier, bass, trommel, glocken |
 | [Sternenstaub-Tanz](2026-12-27T23-34-07.mid) ([Noten](2026-12-27T23-34-07.json)) | 2026-12-27 | 7 s | 138 bpm | klavier, bass, glocken, trommel, synth_lead |
 | [Sternenstaub-Tanz](2026-12-27T23-28-45.mid) ([Noten](2026-12-27T23-28-45.json)) | 2026-12-27 | 10 s | 92 bpm | klavier, bass, glocken, cello, floete |
 | [Frostiges Funkeln](2026-12-27T22-03-30.mid) ([Noten](2026-12-27T22-03-30.json)) | 2026-12-27 | 8 s | 114 bpm | klavier, bass, glocken, trommel |
