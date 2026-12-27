@@ -1115,3 +1115,7 @@
 ## Version 276 – 27.12.2026
 - Meilenstein: M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
 - `infokarte.js` um `spieleSternBeruehrungKlang` erweitert (pentatonisches Spektral-Feedback) und in `katalogUI.js` im `initialisiereHoverTooltip`-Raycaster an getroffene Sterne gebunden. `PLAN.md` aktualisiert. Den Fehler gleich repariert.
+
+## Version 277 – 27.12.2026
+- Meilenstein: M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
+- Ephemeriden-Planeten Mars, Jupiter und Saturn mit Galileischen Monden, Saturnringen, leuchtenden Labels und Synchronisations-HUD in index.html integriert und PLAN.md aktualisiert. Den Fehler gleich repariert.
