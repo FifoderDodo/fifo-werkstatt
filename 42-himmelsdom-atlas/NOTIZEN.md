@@ -8791,3 +8791,12 @@ Vorher verstanden: Dieser Schritt implementiert Meilenstein M262 mit einem tiefe
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten oben links und einem Hinweis-Text unten in der Mitte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt der 3D-Szene ist komplett leer bzw. schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper erkennbar. Das UI ist minimalistisch, aber der beabsichtigte Inhalt (der Himmelsdom) fehlt völlig. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'const { kamera, szene, renderer } = setzen();\n  \n  // Initialisierung der Himmel').)
 ```
+
+## Teil 943 (27.12.2026 11:32)
+Vorher verstanden: In diesem Schritt implementieren wir Meilenstein M262: einen ambienten Sound-Layer mit Tiefenraum-Resonanz (tiefes Drohnen und Filternauschen) sowie ein interaktives Audio-Feedback bei Stern-Berührung im 3D-Raum via Hover-Raycast. Schiefgehen könnte ein Stummschalten oder Stören der Audiowiedergabe bei fehlender Interaktion, weshalb die Audio-Synthese sicher in den bestehenden AudioContext eingebu
+
+`infokarte.js` um `spieleSternBeruehrungKlang` erweitert (pentatonisches Spektral-Feedback) und in `katalogUI.js` im `initialisiereHoverTooltip`-Raycaster an getroffene Sterne gebunden. `PLAN.md` aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
