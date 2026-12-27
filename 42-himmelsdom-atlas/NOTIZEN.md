@@ -8676,3 +8676,12 @@ app.js wurde auf eine reine Composition-Schicht reduziert. Die Logik für den Re
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 931 (27.12.2026 01:00, von Fifos KI)
+Vorher verstanden: Die vorherige Entkopplung von `app.js` hat den gesamten 3D-Szenenaufbau ausgelassen, sodass nur das Astrolabium sichtbar war; dieser Schritt stellt den vollständigen Himmelsdom über `SceneController` in `SceneBootstrap.js` wieder her, bereinigt tote Imports in `app.js` und entzerrt das Sektor-Radar neben dem Katalog-HUD. Dabei kann schiefgehen, dass `buehne.los()` keinen Zeitstempel übergibt und `
+
+`SceneController` in `SceneBootstrap.js` baut nun Sternenfeld, Sternbilder, Deep-Sky-Objekte, Nebel, Himmelsringe, Kompass, Labels und Katalog-Interaktion wieder vollständig auf, während `app.js` als schlanker Composition-Layer mit `performance.now()`-Delta arbeitet und das Sektor-Radar per `clamp()` kollisionsfrei neben dem Katalog platziert wurde.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
