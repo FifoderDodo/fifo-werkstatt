@@ -4,6 +4,7 @@ Selbst entworfen und geprüft. Der Name führt zur STL-Datei.
 
 | Stück | Datum | Maße (mm) | Filament |
 |---|---|---|---|
+| [Stilisierter Anker Anhaenger](11-stilisierter-anker-anhaenger.stl) | 2026-12-27 | 52.3 × 83 × 8 | 8.8 g |
 | [Sternenkern LowPoly](10-sternenkern-lowpoly.stl) | 2026-12-22 | 70 × 60.6 × 40 | 11 g |
 | [Vogelschnabel Federhalter](09-vogelschnabel-federhalter.stl) | 2026-12-20 | 64 × 64 × 46 | 22.4 g |
 | [Stern-Stifthalter Himmelsdom-Atlas](08-stern-stifthalter-himmelsdom-atlas.stl) | 2026-12-14 | 76.1 × 72.4 × 80 | 28.4 g |
