@@ -1103,3 +1103,7 @@
 - Meilenstein: M259: Astrolabium-Expansion & Wintersechseck-Integration als zentrales 3D-Leitelement.
 - Meilenstein: M260: HUD-Entschlackung (Rechtsseitige Transparenz-Kur zur Freistellung des Nachthimmels).
 - M260 abgeschlossen (HUD-Entschlackung & Astrolabium-Politur). `app.js` entkoppelt und `SceneBootstrap.js` als zentrales Fundament für die Render-Pipeline und Simulation etabliert.
+
+## Version 274 – 27.12.2026
+- Meilenstein: Politur: Entlastung der Benutzeroberfläche durch schlankeren Katalog-Container (clamp 120-175px) & transparentere HUD-Glaselemente.
+- Katalog-Container-Breite und -Höhe mittels clamp auf kompakte 120-175px verkleinert und HUD-Transparenzen für maximale Himmelsfreistellung verfeinert.
