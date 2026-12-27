@@ -1111,3 +1111,7 @@
 ## Version 275 – 27.12.2026
 - Meilenstein: M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
 - `app.js` importiert nun `erzeugeLichtPfad` und `aktualisiereLichtPfad` aus `katalogDaten.js`, erzeugt beim Start pulsierende interstellare Lichtpfade im Astrolabium-Zentrum und hält den Composition-Renderloop stabil. `PLAN.md` wurde aktualisiert.
+
+## Version 276 – 27.12.2026
+- Meilenstein: M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
+- `infokarte.js` um `spieleSternBeruehrungKlang` erweitert (pentatonisches Spektral-Feedback) und in `katalogUI.js` im `initialisiereHoverTooltip`-Raycaster an getroffene Sterne gebunden. `PLAN.md` aktualisiert. Den Fehler gleich repariert.
