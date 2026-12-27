@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternen-Dodo im Reflexionsrausch
 2026-12-27
 
-![Sternen-Dodo im Reflexionsrausch](20261227-221344.svg)
+![Sternen-Dodo im Reflexionsrausch](20261227-221838.svg)
 
 ### Gefrorene Stille
 2026-12-27
