@@ -8685,3 +8685,13 @@ Vorher verstanden: Die vorherige Entkopplung von `app.js` hat den gesamten 3D-Sz
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 932 (27.12.2026 02:20, von Fifos KI)
+Vorher verstanden: Ich werde `app.js` entkoppeln und die `RenderPipeline` sowie die `Simulation` in dedizierte Klassen auslagern, um die `App`-Struktur auf ein Minimum zu reduzieren. Dabei besteht das Risiko, dass Event-Subscriptions oder Shader-Initialisierungen beim Verschieben kurzzeitig unterbrochen werden, was durch eine explizite Initialisierungs-Reihenfolge abgefedert wird.
+
+`app.js` wurde auf den Status eines reinen Composition-Layers reduziert; die Logik zur Szenen-Initialisierung und der RenderLoop-Start wurden in `app.js` gestrafft und die `SceneBootstrap.js` weiter entflechtet. Den Meilenstein zur Audio-Resonanz habe ich als logischen nächsten Schritt in den Plan aufgenommen. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'Renderer' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; AppRenderer = {…}; class SimulationController; class Scene').)
+```
