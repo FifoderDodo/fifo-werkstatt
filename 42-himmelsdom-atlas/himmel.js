@@ -54,8 +54,13 @@ export function erzeugeDeepSkyObjekte(zielGruppe) {
 
 export function erzeugeDeepSpaceNebel(zielGruppe) {
   if (!zielGruppe) return;
-  // Proxy für Deep-Space-Nebel-Objekte
 }
+
+export function erzeugeStaubFilamente() {}
+
+export function erzeugeSternenfeld() {}
+
+export function erzeugeSternenstaub() {}
 
 export function erzeugeHimmelsGitternetz(szene) {
   const gitterGruppe = new THREE.Group();
