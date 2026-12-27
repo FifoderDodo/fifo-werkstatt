@@ -8733,3 +8733,12 @@ Katalog-Container-Breite und -Höhe mittels clamp auf kompakte 120-175px verklei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 937 (27.12.2026 09:53)
+Vorher verstanden: In diesem Schritt entkoppeln wir `app.js` final als schlanken Composition-Layer, stabilisieren den RenderPipeline-Durchlauf und verfeinern die visuelle Sternpunkt- und UI-Filigranität für einen noch klareren Blick auf das Universum. Ein mögliches Risiko wäre ein fehlerhafter Render-Loop, den wir durch strikte Methodenkapselung in SceneBootstrap und schlanke Event-Schleifen absichern.
+
+M261 abgeschlossen: Composition-Layer in `app.js` vollendet, `RenderPipeline` weiter stabilisiert sowie Astrolabium-Knotenpunkte und Hinweis-HUDs optisch filigraner geglättet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
