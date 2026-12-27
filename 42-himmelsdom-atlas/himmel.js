@@ -79,36 +79,33 @@ export function erzeugeHimmelsGitternetz(szene) {
   if (szene.getObjectByName("HimmelsdomGitter")) return;
   const gitterGruppe = new THREE.Group();
   gitterGruppe.name = "HimmelsdomGitter";
-  gitterGruppe.visible = false; // Startet dezent/ausgeblendet
-  
-  // Ekliptik-Neigung 23.5 Grad
-  gitterGruppe.rotation.x = -23.5 * Math.PI / 180;
+  gitterGruppe.visible = false;
   
   const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x406080, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.15, depthWrite: false, blending: THREE.AdditiveBlending });
   
-  // Meridiane
-  for (let i = 0; i < 24; i++) {
-    const theta = (i / 24) * Math.PI * 2;
-    const points = [];
-    for (let j = 0; j <= 64; j++) {
-      const phi = (j / 64) * Math.PI;
-      points.push(new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta)));
+  // Meridiane (Längenkreise)
+  for (let i = 0; i < 12; i++) {
+    const theta = (i / 12) * Math.PI * 2;
+    const pts = [];
+    for (let j = 0; j <= 32; j++) {
+      const phi = (j / 32) * Math.PI;
+      pts.push(new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta)));
     }
-    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material));
+    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
   }
   
-  // Parallelen
-  for (let i = 1; i < 12; i++) {
-    const phi = (i / 12) * Math.PI;
+  // Parallelen (Breitenkreise)
+  for (let i = 1; i < 6; i++) {
+    const phi = (i / 6) * Math.PI;
     const r = radius * Math.sin(phi);
     const y = radius * Math.cos(phi);
-    const points = [];
+    const pts = [];
     for (let j = 0; j <= 64; j++) {
       const theta = (j / 64) * Math.PI * 2;
-      points.push(new THREE.Vector3(r * Math.cos(theta), y, r * Math.sin(theta)));
+      pts.push(new THREE.Vector3(r * Math.cos(theta), y, r * Math.sin(theta)));
     }
-    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material));
+    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
   }
   szene.add(gitterGruppe);
 }
