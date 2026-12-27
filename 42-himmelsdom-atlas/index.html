@@ -117,7 +117,6 @@
       <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
     </div>
   </div>
-    <div class="nebel-glow-vignette" style="background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.02) 0%, rgba(3, 5, 10, 0.08) 100%);"></div>
     <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
     <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
     <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
@@ -290,12 +289,12 @@
       // 1. MARS
       const marsGruppe = new THREE.Group();
       const marsDist = 14.8;
-      const marsGeo = new THREE.SphereGeometry(0.55, 24, 24);
-      const marsMat = new THREE.MeshBasicMaterial({ color: 0xff7043 });
+      const marsGeo = new THREE.SphereGeometry(0.85, 32, 32);
+      const marsMat = new THREE.MeshPhongMaterial({ color: 0xff7043, shininess: 10 });
       marsGruppe.add(new THREE.Mesh(marsGeo, marsMat));
 
-      const marsHaloGeo = new THREE.RingGeometry(0.35, 0.60, 32);
-      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff5722, transparent: true, opacity: 0.35, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const marsHaloGeo = new THREE.RingGeometry(0.85, 1.10, 32);
+      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff5722, transparent: true, opacity: 0.2, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
       const marsHalo = new THREE.Mesh(marsHaloGeo, marsHaloMat);
       marsGruppe.add(marsHalo);
 
@@ -311,16 +310,16 @@
       // 2. JUPITER
       const jupGruppe = new THREE.Group();
       const jupDist = 18.5;
-      const jupGeo = new THREE.SphereGeometry(0.85, 24, 24);
-      const jupMat = new THREE.MeshBasicMaterial({ color: 0xffca28 });
+      const jupGeo = new THREE.SphereGeometry(1.45, 32, 32);
+      const jupMat = new THREE.MeshPhongMaterial({ color: 0xffca28, shininess: 15 });
       jupGruppe.add(new THREE.Mesh(jupGeo, jupMat));
 
       const jupAura = erzeugeSignalAura(0xffca28);
       jupGruppe.add(jupAura);
       planetenGruppe.add(erzeugeOrbittrasse(jupDist, 0xffca28));
 
-      const bandGeo = new THREE.TorusGeometry(0.49, 0.035, 8, 32);
-      const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.45 });
+      const bandGeo = new THREE.TorusGeometry(1.55, 0.08, 8, 32);
+      const bandMat = new THREE.MeshBasicMaterial({ color: 0xffe0b2, transparent: true, opacity: 0.3 });
       const band1 = new THREE.Mesh(bandGeo, bandMat);
       band1.rotation.x = Math.PI / 2;
       band1.position.y = 0.10;
@@ -343,20 +342,20 @@
       // 3. SATURN
       const satGruppe = new THREE.Group();
       const satDist = 23.2;
-      const satGeo = new THREE.SphereGeometry(0.70, 24, 24);
-      const satMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
+      const satGeo = new THREE.SphereGeometry(1.20, 32, 32);
+      const satMat = new THREE.MeshPhongMaterial({ color: 0xffe082, shininess: 15 });
       satGruppe.add(new THREE.Mesh(satGeo, satMat));
 
       const satAura = erzeugeSignalAura(0xffe082);
       satGruppe.add(satAura);
       planetenGruppe.add(erzeugeOrbittrasse(satDist, 0xffe082));
 
-      const satRingGeo = new THREE.RingGeometry(0.55, 1.15, 48);
+      const satRingGeo = new THREE.RingGeometry(1.4, 2.2, 48);
       const satRingMat = new THREE.MeshBasicMaterial({
-        color: 0xffe082,
+        color: 0xffcc80,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.4,
         blending: THREE.AdditiveBlending
       });
       const satRing = new THREE.Mesh(satRingGeo, satRingMat);
@@ -449,8 +448,8 @@
       const partikelGruppe = new THREE.Group();
       partikelGruppe.name = "KosmischePartikelMaterialien";
 
-      // 1. Mikro-Sternenstaub mit feinerer Punkt-Hierarchie (reduzierte Größe für Brillanz)
-      const anzahlMikro = 2400;
+      // 1. Mikro-Sternenstaub mit höherer Dichte für vollen Nachthimmel
+      const anzahlMikro = 4800;
       const posMikro = new Float32Array(anzahlMikro * 3);
       const farbenMikro = new Float32Array(anzahlMikro * 3);
       const groessenMikro = new Float32Array(anzahlMikro);
@@ -475,11 +474,11 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
         const matMikro = new THREE.PointsMaterial({
-        size: 0.42,
+        size: 0.85,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.95,
         alphaTest: 0.1,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
@@ -630,11 +629,15 @@
       bauePlanetenEphemeriden(szene);
       bauePartikelMaterialien(szene);
       baueGalaktischeStrukturen(szene);
+      erzeugeHimmelsGitternetz(szene);
       
       // Gitternetz-Toggle Logik
       document.getElementById('atlasGridToggle').addEventListener('click', () => {
         const gitter = szene.getObjectByName("HimmelsdomGitter");
-        if (gitter) gitter.visible = !gitter.visible;
+        if (gitter) {
+           gitter.visible = !gitter.visible;
+           document.getElementById('atlasGridToggle').classList.toggle('aktiv');
+        }
       });
 
       los((t) => {
