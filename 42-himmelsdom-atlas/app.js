@@ -61,8 +61,6 @@ const App = {
     });
   }
 };
-App.boot();
-
 export function initialisiere() {
   App.boot();
 }
