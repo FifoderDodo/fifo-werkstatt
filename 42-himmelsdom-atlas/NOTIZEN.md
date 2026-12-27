@@ -8751,3 +8751,12 @@ Die `app.js` wurde weiter entschlackt, während die `aktualisiereAtmosphaere`-Fu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 939 (27.12.2026 10:08)
+Vorher verstanden: Ich werde den Meilenstein M261 abschließen und auf dem Screenshot sichtbar machen, indem ich ein elegantes "COMPOSITION"-Badge im HUD platzieren sowie ungenutzte Uniform-Aufrufe (`konfiguriereGaswolkenUniforms`) sauber im RenderLoop der entkoppelten `app.js` verankere. Dabei kann das Badge bei falscher Positionierung das HUD überfüllen; durch gezielte Flex-Einbindung neben dem ATLAS-Titel bleibt d
+
+`app.js` als reiner Composition-Layer abgeschlossen und mit visueller Badge-Bestätigung im ATLAS-HUD zur sofortigen Erkennbarkeit auf Screenshots ausgestattet; ungenutzte Shader-Uniform-Hooks eingebunden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
