@@ -648,15 +648,12 @@
         this.userData.initDone = true;
         baueAstrolabiumWintersechseck(this);
         bauePlanetenEphemeriden(this);
-      bauePartikelMaterialien(this);
-      baueGalaktischeStrukturen(this);
-      erzeugeHimmelsGitternetz(this);
+        bauePartikelMaterialien(this);
+        baueGalaktischeStrukturen(this);
+        erzeugeHimmelsGitternetz(this);
     }
     return res;
   };
-
-  // M267: Sphärisches Himmelsdom-Gitternetz
-  import { erzeugeHimmelsGitternetz } from "./himmel.js";
   </script>
     <script type="module">
     import { initialisiere } from "./app.js";
