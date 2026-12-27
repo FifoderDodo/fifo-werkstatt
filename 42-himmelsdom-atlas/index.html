@@ -122,6 +122,9 @@
     <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
     <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
     <script type="module">
+      import { buehne, steuerung } from "./buehne.js";
+      import { erzeugeHimmelsGitternetz } from "./himmel.js";
+
       // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck & Clipping-Fix
       let astroInitialisiert = false;
 
@@ -644,16 +647,20 @@
 
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const buehneSzene = window.__himmelsSzene;
-      const kamera = window.__himmelsKamera;
-      if (buehneSzene && kamera) {
-         kamera.position.set(0, 20, 100);
-         kamera.lookAt(0, 0, 0);
-         baueAstrolabiumWintersechseck(buehneSzene);
-         bauePlanetenEphemeriden(buehneSzene);
-         bauePartikelMaterialien(buehneSzene);
-         baueGalaktischeStrukturen(buehneSzene);
-      }
+      const { szene, kamera, renderer, los } = buehne(0x030714);
+      
+      kamera.position.set(0, 0, 150);
+      steuerung(kamera, renderer);
+
+      baueAstrolabiumWintersechseck(szene);
+      bauePlanetenEphemeriden(szene);
+      bauePartikelMaterialien(szene);
+      baueGalaktischeStrukturen(szene);
+      erzeugeHimmelsGitternetz(szene);
+
+      los((t) => {
+        if (szene.userData.loopFn) szene.userData.loopFn(t);
+      });
     </script>
 </body>
 </html>
