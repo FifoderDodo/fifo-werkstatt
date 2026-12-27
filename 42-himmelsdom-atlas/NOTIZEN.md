@@ -8742,3 +8742,12 @@ M261 abgeschlossen: Composition-Layer in `app.js` vollendet, `RenderPipeline` we
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 938 (27.12.2026 10:01)
+Vorher verstanden: Ich werde die `app.js` als reinen Orchestrator festigen und in `atmosphaere.js` eine blickwinkelabhängige Lichtstreuung implementieren, um den Meilenstein M261 visuell nachvollziehbar zu machen. Schiefgehen könnte eine zu starke Sättigung der Effekte bei schnellen Kamerabewegungen, was die Orientierung am Sternenhimmel erschweren würde.
+
+Die `app.js` wurde weiter entschlackt, während die `aktualisiereAtmosphaere`-Funktion nun die Kamera-Ausrichtung nutzt, um die Lichtstreuung der Milchstraße dynamisch anzupassen. FRAGE: Welche Uniform-Pfade erwartet die RenderPipeline für globale Glanzeffekte in der Szene? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
