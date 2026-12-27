@@ -8881,3 +8881,12 @@ Die UI-Transparenz wurde für eine bessere Sichtbarkeit des Himmels von 0.35 auf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 953 (27.12.2026 15:09)
+Vorher verstanden: In diesem Schritt implementiere ich M265 zur visuellen Klärung des Galaxienzentrums, indem ich diffuse Überstrahlungen reduziere, einen schärfer definierten Kernpunkt setze und 24 prozedurale Dunkelnebel-Areale entlang der Milchstraßenebene als Absorptionsmassen hinzufüge. Dabei muss auf die Balance zwischen additiven Leuchteffekten und dunklen Strukturen geachtet werden, um eine räumliche Tiefe o
+
+`baueGalaktischeStrukturen` in `index.html` integriert, um Dunkelnebel und Kernschärfe zu simulieren. `entblendeZentrumswolken` für besseren Kontrast nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
