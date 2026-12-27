@@ -97,5 +97,11 @@
 - [x] M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
 - [x] M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
 
+## Meilensteine Version 298 (Nächste Hauptversion)
+- [ ] M264: Organische Partikel-Materialien & Sternenstaub-Filamente (feine Mikro-Glimmer-Shader mit differenzierten Tiefenpartikeln statt diffuser Wolkenüberlagerung).
+- [ ] M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
+- [ ] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
+- [ ] M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
+
 ## Nächstes Mal
-M263 abgeschlossen: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn) mit differenzierten Himmelskörpern (Mars-Halo, 4 Galileische Jupitermonde, geneigter Saturnring), sichtbaren Labels und HUD-Sync-Status integriert.
+M264 begonnen: Neue spektrale Partikel-Materialien mit mikro-animiertem Sternenstaub und Filament-Glimmern integriert sowie diffuse Zentrumswolken entblendet.
