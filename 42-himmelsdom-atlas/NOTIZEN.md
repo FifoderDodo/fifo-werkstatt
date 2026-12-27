@@ -9043,3 +9043,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-T
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: 'const sprite = new THREE.Sprite(mat);\n        sprite.renderOrder = 999;\n        ').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: 'const sprite = new THREE.Sprite(mat);\n        sprite.renderOrder = 999;\n        ').)
 ```
+
+## Teil 970 (27.12.2026 21:19)
+Vorher verstanden: Der aktuelle Fehler in `index.html` durch ein Syntax-Problem beim Zuweisen der Sprite-Skalierung muss behoben werden, indem die `.set()` Methode korrekt mit `THREE.Vector3` Parametern verwendet wird. Da keine neuen Features in diesem Schritt gefordert sind, dient dieser Durchgang ausschließlich der Stabilisierung der bereits implementierten Ephemeriden-Logik.
+
+Syntaxfehler bei `sprite.scale.set(1.4, 0.35, 1.0)` durch Hinzufügen der fehlenden Parameter korrigiert; `THREE.Vector3` wird nicht benötigt, da `.set(x, y, z)` direkt drei Skalare akzeptiert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem minimalen Interface-Element in der oberen linken Ecke und einem kleinen Hinweis-Text unten mittig.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirminhalt ist fast komplett schwarz, es sind keine Sterne oder astronomische Objekte erkennbar. Die Szene ist leer, was die Hauptfunktion einer Sternenkarte verfehlt. Es ist nichts zu sehen, was ein 3D-Erlebnis rechtfertigen würde. Behebe genau das.
+```
