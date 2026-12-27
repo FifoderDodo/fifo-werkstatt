@@ -404,3 +404,12 @@ Habe alle expliziten `import`-Anweisungen für `three` entfernt und die Nutzung 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt sehr reduziert und fast schon künstlich simpel für eine 3D-Szene. Die Verbindungslinien sind sehr dünn und wirken nicht harmonisch integriert. Der Hintergrund ist sehr dunkel und flach, was dem '3D-Gefühl' entgegenwirkt. Das UI ist funktional, aber sehr einfach gehal Behebe genau das.
 ```
+
+## Teil 45 (28.12.2026 00:24, von Fifos KI)
+Vorher verstanden: Ich ergänze die gewünschte Konstellation „Der Fliegende Federnfisch“ aus Fifos Sternenbuch (Seite 31) in `sterne.js`, füge sie dem Auswahlmenü in `index.html` hinzu und dokumentiere sie als neuen abgeschlossenen Punkt in `PLAN.md`; dabei kann höchstens ein Tippfehler bei den Verbindungsindizes oder ein zu breites Dropdown entstehen, was im Browser-Test sofort sichtbar wäre.
+
+FERTIG: Sternbild „Der Fliegende Federnfisch“ mit 12 Sternen und 16 Verbindungen in `sterne.js` ergänzt, im Dropdown in `index.html` auswählbar gemacht und in `PLAN.md` eingetragen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
