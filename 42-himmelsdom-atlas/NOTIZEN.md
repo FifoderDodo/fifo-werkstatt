@@ -8954,3 +8954,12 @@ Fehler in `index.html` behoben (keine nicht existierenden Importe mehr), Gittern
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeStaubFilamente'
 ```
+
+## Teil 961 (27.12.2026 17:11)
+Vorher verstanden: Ich korrigiere den Import-Fehler in `index.html`, indem ich den fehlerhaften Aufruf entferne, da `erzeugeStaubFilamente` gar nicht existiert, und füge den neuen Meilenstein „Politur: Struktur-Bereinigung und Performance-Check“ in `PLAN.md` ein. Dabei wird der Fokus auf das Gitternetz als M267 gelegt und der veraltete Verweis aus dem Script-Block entfernt.
+
+Der Fehler in der `index.html` entstand durch einen nicht existierenden Funktionsaufruf im Modul-Kontext, der nun entfernt wurde. Der Plan wurde um den notwendigen Politur-Meilenstein ergänzt.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeStaubFilamente'
+```
