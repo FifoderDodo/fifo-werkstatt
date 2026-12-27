@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Fifos flüssiges Glück
+2026-12-27
+
+![Fifos flüssiges Glück](20261227-114900.svg)
+
 ### Winterruhe der Rinde
 2026-12-27
 
