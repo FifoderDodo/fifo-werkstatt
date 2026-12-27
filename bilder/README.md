@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Winterwolkenspiel
+2026-12-27
+
+![Serie Himmelsdom: Winterwolkenspiel](20261227-103435.svg)
+
 ### Serie Himmelslicht: Sternenstrahlen am Himmelsdom v3
 2026-12-27
 
