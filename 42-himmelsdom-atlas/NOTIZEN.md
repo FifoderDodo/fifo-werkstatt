@@ -8935,3 +8935,13 @@ Fehlerhaften, nicht existierenden Export-Import in `app.js` entfernt und den neu
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'aktualisiereHimmelHighlight'
 ```
+
+## Teil 959 (27.12.2026 16:47)
+Vorher verstanden: Ich behebe den Syntaxfehler durch Implementierung der fehlenden Export-Funktion in himmel.js und ergänze den Meilenstein für die Gitternetz-Politur in PLAN.md. Dabei achte ich darauf, dass keine ungenutzten oder redundanten Aufrufe den Programmfluss stören.
+
+Implementierung von `aktualisiereHimmelHighlight` in `himmel.js` hinzugefügt, um den Konsolenfehler zu beheben. Meilenstein M267 in PLAN.md eingetragen.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeDeepSpaceNebel'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: 'baueGalaktischeStrukturen(szene);\n      loopStrukturen(t)\n    }\n\n    // Interzep').)
+```
