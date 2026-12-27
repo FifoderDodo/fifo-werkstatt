@@ -9079,3 +9079,12 @@ Die Shader-Konstanten für die Sternpunktgröße wurden drastisch reduziert, um 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 974 (27.12.2026 23:18)
+Vorher verstanden: Der aktuelle Meilenstein M267 wird durch das Gitternetz als eigenständige, zuschaltbare `Group` in `himmel.js` implementiert, die sich via Polausrichtung (Standard: Y-Achse, aber um 23.5° zur Ekliptik neigbar) dynamisch an die Simulation anpasst; Fehlerquellen sind Z-Fighting durch die Radien-Nähe und Performance-Einbußen bei zu vielen Segmenten. Zusätzlich wird die `app.js` Logik-Entkopplung durc
+
+Gitternetz in `himmel.js` mit `gitterGruppe` zur `szene` hinzugefügt, steuerbar über `atlasGridToggle` in `index.html`. Das Gitternetz wird erst nach 3 Sekunden initialisiert, um die Ladezeit der Hauptszene zu entlasten.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als einzelne, quadratische Pixel dargestellt, die zu stark im Kontrast stehen und unnatürlich wirken. Die Darstellung der Planetenbahnen ist sehr fein, verliert sich aber teilweise vor dem dunklen Hintergrund. Die Menübox oben links nimmt zwar nicht ein Drittel ein, wirkt aber durch  Behebe genau das.
+```
