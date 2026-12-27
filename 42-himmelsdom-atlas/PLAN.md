@@ -100,9 +100,9 @@
 ## Meilensteine Version 298 (Nächste Hauptversion)
 - [x] Politur: UI-Entschlackung (Transparenz-Tuning) & Bereinigung doppelter Funktionsaufrufe.
 - [x] M264: Organische Partikel-Materialien & Sternenstaub-Filamente (feine Mikro-Glimmer-Shader mit differenzierten Tiefenpartikeln statt diffuser Wolkenüberlagerung).
-- [ ] M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
+- [x] M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
 - [ ] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
 - [ ] M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
 
 ## Nächstes Mal
-M264 begonnen: Neue spektrale Partikel-Materialien mit mikro-animiertem Sternenstaub und Filament-Glimmern integriert sowie diffuse Zentrumswolken entblendet.
+M265 abgeschlossen: Galaktische Struktur durch 24 Dunkelnebel-Areale und einen verdichteten Kern geschärft sowie Entblendung optimiert. Als nächstes M266: Sichtbare Ephemeriden-Orbittrassen.
