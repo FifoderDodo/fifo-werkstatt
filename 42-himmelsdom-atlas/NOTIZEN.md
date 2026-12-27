@@ -8917,3 +8917,12 @@ Habe in `PLAN.md` den neuen Meilenstein ergänzt und die `himmel.js` um `erzeuge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 957 (27.12.2026 15:52)
+Vorher verstanden: Dieser Schritt implementiert ein sphärisches Gitternetz im Himmelsdom zur besseren Orientierung und räumlichen Einordnung der Sterne. Dabei können Ungenauigkeiten bei der Ausrichtung der Pole oder eine zu starke visuelle Überlagerung der anderen Himmelsstrukturen auftreten.
+
+Habe in `PLAN.md` den Meilenstein M267 ergänzt und die `himmel.js` um die Funktion `erzeugeSphärischesGitternetz` erweitert, welche präzise Koordinatenlinien in den Himmelsdom integriert.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'gibSpektralDaten'
+```
