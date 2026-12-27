@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kuppelfrost](2026-12-27T09-01-35.mid) ([Noten](2026-12-27T09-01-35.json)) | 2026-12-27 | 18 s | 106 bpm | cello, marimba, floete, glocken |
 | [Sternenpfad-Glimmen](2026-12-26T23-02-45.mid) ([Noten](2026-12-26T23-02-45.json)) | 2026-12-26 | 33 s | 88 bpm | klavier, bass, glocken, harfe |
 | [Sternenatlas der Himmelsdom-Freude](2026-12-26T22-38-22.mid) ([Noten](2026-12-26T22-38-22.json)) | 2026-12-26 | 20 s | 96 bpm | klavier, bass, trommel, glocken |
 | [Sternenatlas der Himmelsdom-Freude](2026-12-26T22-33-00.mid) ([Noten](2026-12-26T22-33-00.json)) | 2026-12-26 | 26 s | 74 bpm | klavier, bass, trommel, glocken |
