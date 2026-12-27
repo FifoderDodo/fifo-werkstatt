@@ -373,11 +373,10 @@
       const loopPlaneten = (t) => {
         const sec = t * 0.001;
         
-        let ekliptikRef = null;
+        const ekliptikRef = szene.getObjectByName("Ekliptik");
         let camRef = null;
         szene.traverse((c) => {
-          if (!ekliptikRef && c.name && c.name.toLowerCase().includes("ekliptik")) ekliptikRef = c;
-          if (!camRef && c.isPerspectiveCamera) camRef = c;
+          if (c.isPerspectiveCamera) camRef = c;
         });
 
         if (ekliptikRef) {
@@ -396,7 +395,8 @@
         satGruppe.position.set(Math.cos(wSat) * satDist, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * satDist);
 
         // M266: Signal-Auren animieren (Prüfer-Check: deutlich pulsierend)
-        [marsAura, jupAura, satAura].forEach(aura => {
+        const auren = [marsAura, jupAura, satAura];
+        auren.forEach(aura => {
           if (camRef) aura.quaternion.copy(camRef.quaternion);
           aura.material.opacity = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(sec * 4.8));
           aura.scale.setScalar(1.2 + 0.5 * Math.sin(sec * 3.2));
@@ -644,21 +644,18 @@
     }
 
 
-      // Interzeptiere jede Szene beim Hinzufügen von Objekten & Kamera-Fix
-      const origAdd = THREE.Scene.prototype.add;
-      THREE.Scene.prototype.add = function(...args) {
-        if (this.isPerspectiveCamera) { this.far = 500; this.updateProjectionMatrix(); }
-        const res = origAdd.apply(this, args);
-        if (this.isScene && !this.userData.initDone) {
-          this.userData.initDone = true;
-          baueAstrolabiumWintersechseck(this);
-          bauePlanetenEphemeriden(this);
-          bauePartikelMaterialien(this);
-          baueGalaktischeStrukturen(this);
-          erzeugeHimmelsGitternetz(this);
-        }
-        return res;
-      };
+      // Initialisierungs-Hook für die Himmelsbühne
+      const buehneSzene = window.__himmelsSzene;
+      const kamera = window.__himmelsKamera;
+      if (buehneSzene && kamera) {
+         kamera.position.set(0, 20, 100);
+         kamera.lookAt(0, 0, 0);
+         buehneSzene.getObjectByName("AmbientLight")?.intensity = 1.2;
+         baueAstrolabiumWintersechseck(buehneSzene);
+         bauePlanetenEphemeriden(buehneSzene);
+         bauePartikelMaterialien(buehneSzene);
+         baueGalaktischeStrukturen(buehneSzene);
+      }
     </script>
     <script type="module">
     import { initialisiere } from "./app.js";
