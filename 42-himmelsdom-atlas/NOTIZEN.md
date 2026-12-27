@@ -8695,3 +8695,14 @@ Vorher verstanden: Ich werde `app.js` entkoppeln und die `RenderPipeline` sowie 
 Uncaught SyntaxError: Identifier 'Renderer' has already been declared
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline; AppRenderer = {…}; class SimulationController; class Scene').)
 ```
+
+## Teil 933 (27.12.2026 08:37)
+Vorher verstanden: Ich bereinige den Meilenstein „Politur: Visuals & Struktur“ und implementiere M261, indem ich die `app.js` radikal auf ihre Rolle als Composition-Layer reduziere und den RenderLoop sowie die Zustandsverwaltung in separate, saubere Module auslagere. Dabei kann es zu Import-Fehlern kommen, wenn die Modul-Abhängigkeiten in `SceneBootstrap` und `index.html` nicht präzise auf die neuen Pfade angepasst 
+
+`app.js` ist nun ein schlanker Start-Punkt. `RenderLoop.js` und `StateSync.js` wurden hinzugefügt, um die Logik aus dem „God Object“ `app.js` zu befreien und die `RenderPipeline` stabil zu halten. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './SceneBootstrap.js' does not provide an export named 'Events'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { UIOverlay, SimulationController, SceneController, startRenderLoop } fro').)
+Deine Reparatur ließ sich nicht anwenden.
+```
