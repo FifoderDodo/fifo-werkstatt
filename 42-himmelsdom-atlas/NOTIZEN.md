@@ -8818,3 +8818,12 @@ Ich habe die neue Datei `galaktik.js` erstellt, um die rotierenden Galaxienkerne
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die UI-Elemente wirken unübersichtlich und überladen, insbesondere durch die Sektor-Radar-Einblendung und die zahlreichen Text-Labels, die teilweise über das Zentrum der Szene hinausgehen. Einige Sternkonstellationen erscheinen als unsaubere Liniensegmente, die nicht harmonisch in das 3D-Gitter inte Behebe genau das.
 ```
+
+## Teil 946 (27.12.2026 12:50)
+Vorher verstanden: Das z=-9.2 Polygon des Wintersechsecks und die überdimensionierten Planeten-Sprites überlagern das Bildzentrum mit störenden Liniensegmenten und unübersichtlichen Labels, während das Sektor-Radar zu präsent wirkt. Wir verlegen das Wintersechseck als sphärisches Gitterelement auf den Kuppelradius, minimieren Liniensegmente, skalieren Text-Labels und Sektor-Radar dezent transparent herunter.
+
+Wintersechseck harmonisch auf die Himmelssphäre projiziert, störende Diagonallinien entfernt, Sektor-Radar und Text-Labels im Zentrum transparent und kompakt gestaltet sowie neue Meilensteine für v298 in PLAN.md ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
