@@ -7,6 +7,10 @@ export function aktiviereSektorHighlight(sternbildName) {
   // Platzhalter für Sektor-Highlight-Logik
 }
 
+export function initialisiereSektorHighlights() {
+  // Platzhalter für Sektor-Highlights-Initialisierung
+}
+
 export function aktualisiereHimmelHighlight(dt) {
   // Platzhalter für Highlight-Animation
 }
@@ -56,6 +60,11 @@ export function erzeugeDeepSpaceNebel(zielGruppe) {
   if (!zielGruppe) return;
 }
 
+export function erzeugeZodiakalLicht(zielGruppe) {
+  if (!zielGruppe) return;
+  // Zodiakal-Licht Implementierung
+}
+
 export function erzeugeStaubFilamente() {}
 
 export function erzeugeSternenfeld() {}
@@ -64,20 +73,23 @@ export function erzeugeSternenstaub() {}
 
 export function erzeugeHimmelsGitternetz(szene) {
   const gitterGruppe = new THREE.Group();
+  gitterGruppe.name = "HimmelsdomGitter";
   const radius = 95;
-  const material = new THREE.LineBasicMaterial({ color: 0x406080, transparent: true, opacity: 0.15, depthWrite: false });
+  const material = new THREE.LineBasicMaterial({ color: 0x5080b0, transparent: true, opacity: 0.08, depthWrite: false, blending: THREE.AdditiveBlending });
   
-  for (let i = 0; i < 12; i++) {
+  // Meridiane
+  for (let i = 0; i < 24; i++) {
     const geo = new THREE.BufferGeometry().setFromPoints(new Array(65).fill(0).map((_, j) => {
       const phi = (j / 64) * Math.PI;
-      const theta = (i / 12) * Math.PI * 2;
+      const theta = (i / 24) * Math.PI * 2;
       return new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
     }));
     gitterGruppe.add(new THREE.Line(geo, material));
   }
   
-  for (let i = 1; i < 6; i++) {
-    const phi = (i / 6) * Math.PI;
+  // Breitenkreise
+  for (let i = 1; i < 12; i++) {
+    const phi = (i / 12) * Math.PI;
     const r = radius * Math.sin(phi);
     const y = radius * Math.cos(phi);
     const geo = new THREE.BufferGeometry().setFromPoints(new Array(65).fill(0).map((_, j) => {
@@ -85,7 +97,6 @@ export function erzeugeHimmelsGitternetz(szene) {
       return new THREE.Vector3(r * Math.cos(theta), y, r * Math.sin(theta));
     }));
     gitterGruppe.add(new THREE.Line(geo, material));
-    const geo2 = geo.clone(); gitterGruppe.add(new THREE.Line(geo2.applyMatrix4(new THREE.Matrix4().makeScale(1, -1, 1)), material));
   }
   szene.add(gitterGruppe);
   szene.userData.gitterGruppe = gitterGruppe;
