@@ -8,8 +8,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #030714; height: 100%; width: 100%; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; width: 100vw; height: 100vh; }
-    .hud-glas { background: rgba(3, 8, 20, 0.12); border: 1px solid rgba(140, 205, 255, 0.08); border-radius: 8px; backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(0, 5, 20, 0.25), inset 0 0 8px rgba(100, 180, 255, 0.03); color: #d8e8ff; transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1); }
-    .hud-glas:hover { background: rgba(4, 12, 28, 0.35); border-color: rgba(160, 220, 255, 0.20); box-shadow: 0 8px 24px rgba(0, 120, 255, 0.14), inset 0 0 12px rgba(100, 200, 255, 0.08); }
+    .hud-glas { background: rgba(3, 8, 20, 0.06); border: 1px solid rgba(140, 205, 255, 0.06); border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 4px 15px rgba(0, 2, 10, 0.15), inset 0 0 6px rgba(100, 180, 255, 0.02); color: #d8e8ff; transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1); }
+    .hud-glas:hover { background: rgba(4, 12, 28, 0.18); border-color: rgba(160, 220, 255, 0.15); box-shadow: 0 6px 18px rgba(0, 80, 200, 0.10), inset 0 0 10px rgba(100, 200, 255, 0.05); }
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
@@ -40,14 +40,14 @@
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
     .hinweis-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 3px 14px; border-radius: 12px; background: rgba(3, 8, 20, 0.22); border: 1px solid rgba(100, 160, 255, 0.12); color: #a4c8ff; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0.65; transition: opacity 0.4s ease; }
-    .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.1) 0%, rgba(3, 7, 18, 0.4) 100%); }
+    .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.05) 0%, rgba(3, 7, 18, 0.15) 100%); }
     /* M264: Sektor-Radar dezenter, schlanker und nicht sichtbehindernd */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
-      opacity: 0.42 !important;
-      transform: scale(0.82) !important;
+      opacity: 0.28 !important;
+      transform: scale(0.78) !important;
       transform-origin: top left !important;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)) !important;
-      transition: opacity 0.3s ease, transform 0.3s ease !important;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)) !important;
+      transition: opacity 0.4s ease, transform 0.4s ease !important;
     }
     #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
       opacity: 0.92 !important;
@@ -375,19 +375,18 @@
 
     function erzeugePartikelTextur(typ = "glimmer") {
       const c = document.createElement("canvas");
-      c.width = 64;
-      c.height = 64;
+      c.width = 64; c.height = 64;
       const ctx = c.getContext("2d");
       const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
       if (typ === "kern") {
         grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-        grad.addColorStop(0.25, "rgba(180, 225, 255, 0.85)");
-        grad.addColorStop(0.6, "rgba(100, 160, 255, 0.25)");
+        grad.addColorStop(0.12, "rgba(200, 235, 255, 0.9)");
+        grad.addColorStop(0.4, "rgba(80, 140, 255, 0.15)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       } else {
-        grad.addColorStop(0, "rgba(255, 240, 210, 0.95)");
-        grad.addColorStop(0.3, "rgba(230, 180, 255, 0.6)");
-        grad.addColorStop(0.7, "rgba(90, 130, 255, 0.15)");
+        grad.addColorStop(0, "rgba(255, 248, 230, 0.9)");
+        grad.addColorStop(0.25, "rgba(210, 160, 255, 0.5)");
+        grad.addColorStop(0.6, "rgba(70, 110, 255, 0.1)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       }
       ctx.fillStyle = grad;
@@ -438,22 +437,23 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.95,
+        size: 0.85,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.75,
         blending: THREE.AdditiveBlending,
-        depthWrite: false
+        depthWrite: false,
+        sizeAttenuation: true
       });
 
-      // M264 Politur: Shader-Hook für individuelles Glitzern (Shimmer)
+      // M264 Politur: Verfeinerter Shader-Hook für organischeres Glitzern
       matMikro.onBeforeCompile = (shader) => {
         shader.uniforms.uZeit = { value: 0 };
         shader.vertexShader = `uniform float uZeit;\nattribute float size;\nvarying float vSzin;\n` + shader.vertexShader;
         shader.vertexShader = shader.vertexShader.replace(
           `gl_PointSize = size;`,
-          `gl_PointSize = size * (0.85 + 0.35 * sin(uZeit * 2.5 + position.x * 10.0));\nvSzin = 0.7 + 0.3 * sin(uZeit * 4.0 + position.y * 5.0);`
+          `gl_PointSize = size * (0.75 + 0.55 * sin(uZeit * 1.8 + position.x * 0.15 + position.z * 0.12));\nvSzin = 0.6 + 0.4 * sin(uZeit * 3.2 + position.y * 0.25);`
         );
         shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
         shader.fragmentShader = shader.fragmentShader.replace(
@@ -499,11 +499,11 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 2.4,
+        size: 1.15,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.58,
+        opacity: 0.35,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
