@@ -95,7 +95,7 @@
 - [x] Politur: Entlastung der Benutzeroberfläche durch schlankeren Katalog-Container (clamp 120-175px) & transparentere HUD-Glaselemente.
 - [x] M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
 - [x] M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
-- [ ] M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
+- [x] M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
 
 ## Nächstes Mal
-M262 abgeschlossen: Tiefenraum-Resonanz als ambienter Sound-Layer etabliert & interaktives pentatonisches Audio-Feedback bei Stern-Berührung (Raycast Hover) in `infokarte.js` und `katalogUI.js` integriert.
+M263 abgeschlossen: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn) mit differenzierten Himmelskörpern (Mars-Halo, 4 Galileische Jupitermonde, geneigter Saturnring), sichtbaren Labels und HUD-Sync-Status integriert.
