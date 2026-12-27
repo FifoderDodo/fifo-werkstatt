@@ -1124,3 +1124,7 @@
 - Meilenstein: Politur: UI-Entschlackung (Transparenz-Tuning) & Bereinigung doppelter Funktionsaufrufe.
 - Meilenstein: M264: Organische Partikel-Materialien & Sternenstaub-Filamente (feine Mikro-Glimmer-Shader mit differenzierten Tiefenpartikeln statt diffuser Wolkenüberlagerung).
 - Die UI-Transparenz wurde für eine bessere Sichtbarkeit des Himmels von 0.35 auf 0.12 gesenkt und die `entblendeZentrumswolken`-Aufrufe konsolidiert. Die M264-Partikel-Shader erhielten eine verbesserte Pulsations-Logik für organischeres Funkeln. Den Fehler gleich repariert.
+
+## Version 279 – 27.12.2026
+- Meilenstein: M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
+- `baueGalaktischeStrukturen` in `index.html` integriert, um Dunkelnebel und Kernschärfe zu simulieren. `entblendeZentrumswolken` für besseren Kontrast nachjustiert.
