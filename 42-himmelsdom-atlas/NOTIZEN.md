@@ -8827,3 +8827,12 @@ Wintersechseck harmonisch auf die Himmelssphäre projiziert, störende Diagonall
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 947 (27.12.2026 13:27)
+Vorher verstanden: Wir integrieren ein neues, mehrschichtiges Partikel-Materialsystem für kosmischen Sternenstaub und interstellare Filamente und dämpfen gleichzeitig die flächige Überstrahlung der Zentrumswolke. Dabei kann es zu Rucklern oder Überblendungen kommen, wenn die Shader-Partikel mit falscher Tiefenprüfung oder zu hoher Punktdichte gerendert werden.
+
+Neue Partikel-Materialien für funkelnden Sternenstaub und interstellare Filamente eingebaut sowie die Zentrumsüberstrahlung organisch entblendet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
