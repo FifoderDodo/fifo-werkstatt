@@ -17,16 +17,14 @@ const App = {
     
     // M261 Visuelle Stabilisierung & Interstellare Lichtpfad-Integration
     try {
-      if (typeof erzeugeLichtPfad === "function") {
-        const k1 = new THREE.Vector3(0.5, 8.5, -9.2);
-        const k2 = new THREE.Vector3(3.8, -8.2, -9.2);
-        const k3 = new THREE.Vector3(-7.2, 3.8, -9.2);
-        const k4 = new THREE.Vector3(7.8, -1.6, -9.2);
-        const pfadA = erzeugeLichtPfad(k1, k2, Renderer.szene);
-        const pfadB = erzeugeLichtPfad(k3, k4, Renderer.szene);
-        if (pfadA) this.lichtPfade.push(pfadA);
-        if (pfadB) this.lichtPfade.push(pfadB);
-      }
+      const k1 = new THREE.Vector3(0.5, 8.5, -9.2);
+      const k2 = new THREE.Vector3(3.8, -8.2, -9.2);
+      const k3 = new THREE.Vector3(-7.2, 3.8, -9.2);
+      const k4 = new THREE.Vector3(7.8, -1.6, -9.2);
+      const pfadA = erzeugeLichtPfad(k1, k2, Renderer.szene);
+      const pfadB = erzeugeLichtPfad(k3, k4, Renderer.szene);
+      if (pfadA) this.lichtPfade.push(pfadA);
+      if (pfadB) this.lichtPfade.push(pfadB);
     } catch (e) {
       // Guard für flexible Parameter-Signaturen
     }
