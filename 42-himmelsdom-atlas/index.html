@@ -45,16 +45,16 @@
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
       max-width: clamp(120px, 12vw, 145px) !important;
       font-size: 0.52rem !important;
-      padding: 5px 7px !important;
+      padding: 4px 6px !important;
       right: 12px !important;
       top: 12px !important;
-      background: rgba(3, 9, 22, 0.12) !important; /* M261-Politur: Gesteigerte Transparenz */
-      backdrop-filter: blur(10px) !important;
-      opacity: 0.35 !important;
-      border: 1px solid rgba(140, 205, 255, 0.08) !important;
-      border-radius: 6px !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
-      transition: opacity 0.3s ease, background 0.3s ease !important;
+      background: rgba(3, 9, 22, 0.05) !important;
+      backdrop-filter: blur(4px) !important;
+      opacity: 0.25 !important;
+      border: 1px solid rgba(140, 205, 255, 0.05) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      transition: opacity 0.4s ease, background 0.4s ease !important;
     }
     #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
       opacity: 0.92 !important;
@@ -83,6 +83,10 @@
       <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 4px; font-size: 0.62rem;">1x</button>
       <button id="zeit10x" class="hud-knopf" style="padding: 1px 4px; font-size: 0.62rem;">10x</button>
       <span id="datumAnzeige" style="font-size: 0.58rem; color: #cce2ff; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px; padding-top: 2px; border-top: 1px solid rgba(140, 205, 255, 0.12);">
+      <span style="font-size: 0.54rem; color: #a4c8ff; letter-spacing: 0.04em;">Ephemeriden</span>
+      <span id="ephemeridenBadge" style="font-size: 0.50rem; color: #ffd54f; background: rgba(255, 213, 79, 0.15); border: 1px solid rgba(255, 213, 79, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.05em;">♂ ♃ ♄ SYNC</span>
     </div>
     <details style="margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(135, 195, 255, 0.18);">
       <summary style="font-size: 0.68rem; color: #ffda88; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
@@ -233,12 +237,176 @@
       requestAnimationFrame(loop);
     }
 
+    // M263: Globale Ephemeriden-Berechnung & Planeten-Platzierung (Mars, Jupiter, Saturn)
+    let planetenInitialisiert = false;
+
+    function bauePlanetenEphemeriden(szene) {
+      if (planetenInitialisiert || szene.userData.planetenGruppe) return;
+      planetenInitialisiert = true;
+
+      const planetenGruppe = new THREE.Group();
+      planetenGruppe.name = "EphemeridenPlanetenGruppe";
+      planetenGruppe.renderOrder = 998;
+
+      function erzeugePlanetenLabel(text, farbeHex) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 64;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "rgba(4, 12, 30, 0.82)";
+        ctx.strokeStyle = farbeHex;
+        ctx.lineWidth = 2.5;
+
+        const x = 8, y = 8, w = 240, h = 48, r = 14;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "bold 23px system-ui, sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = farbeHex;
+        ctx.shadowBlur = 8;
+        ctx.fillText(text, 128, 32);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.renderOrder = 999;
+        sprite.scale.set(3.4, 0.85, 1);
+        return sprite;
+      }
+
+      // 1. MARS (Roter Planet mit pulsierendem Halo)
+      const marsGruppe = new THREE.Group();
+      const marsGeo = new THREE.SphereGeometry(0.42, 24, 24);
+      const marsMat = new THREE.MeshBasicMaterial({ color: 0xff5722 });
+      marsGruppe.add(new THREE.Mesh(marsGeo, marsMat));
+
+      const marsHaloGeo = new THREE.RingGeometry(0.45, 0.82, 32);
+      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff3d00, transparent: true, opacity: 0.5, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const marsHalo = new THREE.Mesh(marsHaloGeo, marsHaloMat);
+      marsGruppe.add(marsHalo);
+
+      const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff6e40");
+      marsLabel.position.set(0, 1.05, 0);
+      marsGruppe.add(marsLabel);
+      planetenGruppe.add(marsGruppe);
+
+      // 2. JUPITER (Gasriese mit Bändern & 4 Galileischen Monden)
+      const jupGruppe = new THREE.Group();
+      const jupGeo = new THREE.SphereGeometry(0.62, 24, 24);
+      const jupMat = new THREE.MeshBasicMaterial({ color: 0xffd54f });
+      jupGruppe.add(new THREE.Mesh(jupGeo, jupMat));
+
+      const bandGeo = new THREE.TorusGeometry(0.63, 0.045, 8, 32);
+      const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.65 });
+      const band1 = new THREE.Mesh(bandGeo, bandMat);
+      band1.rotation.x = Math.PI / 2;
+      band1.position.y = 0.14;
+      const band2 = band1.clone();
+      band2.position.y = -0.14;
+      jupGruppe.add(band1);
+      jupGruppe.add(band2);
+
+      const monde = [];
+      const mondAbstaende = [0.98, 1.40, 1.95, 2.55];
+      const mondTempi = [2.2, 1.4, 0.85, 0.45];
+      for (let m = 0; m < 4; m++) {
+        const mM = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        jupGruppe.add(mM);
+        monde.push({ mesh: mM, r: mondAbstaende[m], tempo: mondTempi[m], w: m * 1.57 });
+      }
+
+      const jupLabel = erzeugePlanetenLabel("♃ Jupiter 102°", "#ffe082");
+      jupLabel.position.set(0, 1.35, 0);
+      jupGruppe.add(jupLabel);
+      planetenGruppe.add(jupGruppe);
+
+      // 3. SATURN (Ringplanet mit doppelter Scheibe)
+      const satGruppe = new THREE.Group();
+      const satGeo = new THREE.SphereGeometry(0.52, 24, 24);
+      const satMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
+      satGruppe.add(new THREE.Mesh(satGeo, satMat));
+
+      const satRingGeo = new THREE.RingGeometry(0.75, 1.55, 48);
+      const satRingMat = new THREE.MeshBasicMaterial({
+        color: 0xffe57f,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.75,
+        blending: THREE.AdditiveBlending
+      });
+      const satRing = new THREE.Mesh(satRingGeo, satRingMat);
+      satRing.rotation.x = Math.PI * 0.38;
+      satRing.rotation.y = Math.PI * 0.12;
+      satGruppe.add(satRing);
+
+      const satLabel = erzeugePlanetenLabel("♄ Saturn 354°", "#ffecb3");
+      satLabel.position.set(0, 1.25, 0);
+      satGruppe.add(satLabel);
+      planetenGruppe.add(satGruppe);
+
+      szene.add(planetenGruppe);
+      szene.userData.planetenGruppe = planetenGruppe;
+
+      const rEkliptik = 18.2;
+      const loopPlaneten = (t) => {
+        const sec = t * 0.001;
+        
+        let ekliptikRef = null;
+        szene.traverse((c) => {
+          if (!ekliptikRef && c.name && c.name.toLowerCase().includes("ekliptik")) {
+            ekliptikRef = c;
+          }
+        });
+
+        if (ekliptikRef) {
+          planetenGruppe.rotation.copy(ekliptikRef.rotation);
+          planetenGruppe.position.copy(ekliptikRef.position);
+        } else {
+          planetenGruppe.rotation.x = 23.44 * (Math.PI / 180);
+        }
+
+        const wMars = 1.29 + sec * 0.015;
+        const wJup = 1.78 + sec * 0.006;
+        const wSat = 6.18 + sec * 0.0025;
+
+        marsGruppe.position.set(Math.cos(wMars) * rEkliptik, 0.22 * Math.sin(sec * 0.6), Math.sin(wMars) * rEkliptik);
+        jupGruppe.position.set(Math.cos(wJup) * rEkliptik, 0.14 * Math.sin(sec * 0.4), Math.sin(wJup) * rEkliptik);
+        satGruppe.position.set(Math.cos(wSat) * rEkliptik, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * rEkliptik);
+
+        monde.forEach((m) => {
+          m.w += m.tempo * 0.025;
+          m.mesh.position.set(Math.cos(m.w) * m.r, Math.sin(m.w * 0.5) * 0.22, Math.sin(m.w) * m.r);
+        });
+
+        marsHalo.rotation.z += 0.012;
+        marsHalo.scale.setScalar(1.0 + 0.09 * Math.sin(sec * 3.2));
+
+        requestAnimationFrame(loopPlaneten);
+      };
+      requestAnimationFrame(loopPlaneten);
+    }
+
     // Interzeptiere jede Szene beim Hinzufügen von Objekten
     const origAdd = THREE.Scene.prototype.add;
     THREE.Scene.prototype.add = function(...args) {
       const res = origAdd.apply(this, args);
-      if (!astroInitialisiert && this.isScene) {
-        baueAstrolabiumWintersechseck(this);
+      if (this.isScene) {
+        if (!astroInitialisiert) baueAstrolabiumWintersechseck(this);
+        if (!planetenInitialisiert) bauePlanetenEphemeriden(this);
       }
       return res;
     };
