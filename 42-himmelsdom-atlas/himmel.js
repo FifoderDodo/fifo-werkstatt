@@ -607,5 +607,7 @@ export function aktualisiereHimmel(kamera, dt) {
     _himmelUniformsGroup.uniforms[0].value = _himmelZeit;
   }
   aktualisiereKometen(dt);
+  aktualisiereDoppelsternsysteme(dt, _himmelZeit);
+  aktualisierePulsarSignale(dt, _himmelZeit);
   aktualisiereDeepSkyObjekte(dt, _himmelZeit);
 }
