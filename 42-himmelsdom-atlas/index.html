@@ -125,7 +125,7 @@
       // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck & Clipping-Fix
       let astroInitialisiert = false;
 
-    function baueAstrolabiumWintersechseck(szene) {
+      function baueAstrolabiumWintersechseck(szene) {
       if (astroInitialisiert || szene.userData.astrolabiumGruppe) return;
       astroInitialisiert = true;
 
@@ -208,9 +208,9 @@
         if (szene.userData.hexLinie) {
           szene.userData.hexLinie.material.opacity = 0.08 + 0.04 * Math.sin(t * 0.0008);
         }
-        requestAnimationFrame(loop);
       };
-      loop(0);
+      // In der Hauptschleife zu integrieren
+      szene.userData.loopFn = loop;
     }
 
     // M263: Globale Ephemeriden-Berechnung & Planeten-Platzierung (Mars, Jupiter, Saturn)
@@ -258,7 +258,6 @@
         const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
         const sprite = new THREE.Sprite(mat);
         sprite.renderOrder = 999;
-        // M265: Skalierung mittels set-Methode zur Vermeidung von Zuweisungsfehlern
         sprite.scale.set(1.4, 0.35, 1.0);
         return sprite;
       }
@@ -586,7 +585,7 @@
       setTimeout(entblendeZentrumswolken, 480);
 
       // Sanfte Animation des Partikel-Funkelns
-      const loopPartikel = (t) => {
+      function loopPartikel(t) {
         const sec = t * 0.001;
         if (matMikro.userData.shader) {
           matMikro.userData.shader.uniforms.uZeit.value = sec;
@@ -594,7 +593,7 @@
         matFilament.opacity = 0.42 + 0.12 * Math.cos(sec * 1.1);
         partikelGruppe.rotation.y = sec * 0.003;
         requestAnimationFrame(loopPartikel);
-      };
+      }
       loopPartikel(0);
     }
 
@@ -650,7 +649,6 @@
       if (buehneSzene && kamera) {
          kamera.position.set(0, 20, 100);
          kamera.lookAt(0, 0, 0);
-         buehneSzene.getObjectByName("AmbientLight")?.intensity = 1.2;
          baueAstrolabiumWintersechseck(buehneSzene);
          bauePlanetenEphemeriden(buehneSzene);
          bauePartikelMaterialien(buehneSzene);
