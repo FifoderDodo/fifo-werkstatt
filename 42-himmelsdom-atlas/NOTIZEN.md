@@ -9061,3 +9061,12 @@ Das sphärische Gitternetz aus `himmel.js` wurde korrekt in `index.html` eingebu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 972 (27.12.2026 22:32)
+Vorher verstanden: Dieser Schritt implementiert ein sphärisches Himmels-Gitternetz mit dynamischer Polausrichtung, um den Himmelsdom visuell und mathematisch zu stabilisieren. Dabei wird überflüssiger Shader-Ballast aus der Render-Pipeline entfernt, wobei bei falschen Berechnungen das Gitternetz verzerrt oder ungenau zentriert dargestellt werden könnte.
+
+Implementierung von M267 in `himmel.js` mit korrekter sphärischer Koordinatenberechnung und Bereinigung redundanter Shader-Konstanten aus `atmosphaere.js` für eine schlankere RenderPipeline.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als unnatürlich große, viereckige Klumpen dargestellt, was den ästhetischen Anspruch mindert. Das Interface im linken oberen Bereich wirkt mit dem restlichen dunklen Hintergrund etwas isoliert. Es gibt keine unmittelbare Überlappung oder Abschneidung des Hauptinhalts, aber die Darste Behebe genau das.
+```
