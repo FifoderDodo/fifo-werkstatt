@@ -93,7 +93,7 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
     positionen[i * 3 + 2] = radius * Math.cos(phi);
 
     const c = farbPalette[i % farbPalette.length];
-    const helligkeit = 0.5 + Math.random() * 0.5;
+    const helligkeit = 0.65 + Math.random() * 0.35;
     farben[i * 3] = c.r * helligkeit;
     farben[i * 3 + 1] = c.g * helligkeit;
     farben[i * 3 + 2] = c.b * helligkeit;
@@ -104,11 +104,11 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 0.56,
+    size: 0.85,
     map: holeLeuchtTextur(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.88,
+    opacity: 0.95,
     sizeAttenuation: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
@@ -118,13 +118,13 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
 
   // Zarte kosmische Nebelwolken im fernen Hintergrund für echte 3D-Tiefe
   const nebelTex = holeLeuchtTextur();
-  const nebelFarben = [0x1c2f6e, 0x2a1f5c, 0x16385e, 0x261d4f];
+  const nebelFarben = [0x243b8a, 0x352575, 0x1d4a7a, 0x2f2366];
   for (let i = 0; i < 14; i++) {
     const nMat = new THREE.SpriteMaterial({
       map: nebelTex,
       color: nebelFarben[i % nebelFarben.length],
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -132,7 +132,7 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
     const w = (i / 14) * Math.PI * 2;
     const dist = 42 + (i % 3) * 14;
     sprite.position.set(Math.cos(w) * dist, Math.sin(w * 2) * 14 - 2, Math.sin(w) * dist);
-    sprite.scale.setScalar(26 + (i % 4) * 8);
+    sprite.scale.setScalar(28 + (i % 4) * 9);
     gruppe.add(sprite);
   }
 
@@ -160,19 +160,34 @@ export function verbindeSterne(group, daten) {
     const mitte = pA.clone().add(pB).multiplyScalar(0.5);
     richtung.subVectors(pB, pA).normalize();
 
-    const kernGeo = new THREE.CylinderGeometry(0.02, 0.02, laenge, 6, 1, false);
+    const kernGeo = new THREE.CylinderGeometry(0.016, 0.016, laenge, 6, 1, false);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x80a0ff,
+      color: 0xaaccff,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    kernMat.userData.zielOpacity = 0.35;
+    kernMat.userData.zielOpacity = 0.48;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
     linienGruppe.add(kernLinie);
+
+    // Zarter äußerer Lichtschein um jede Verbindungslinie für räumliche Tiefe
+    const scheinGeo = new THREE.CylinderGeometry(0.055, 0.055, laenge, 6, 1, false);
+    const scheinMat = new THREE.MeshBasicMaterial({
+      color: 0x4477ee,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    scheinMat.userData.zielOpacity = 0.1;
+    const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
+    scheinLinie.position.copy(mitte);
+    scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
+    linienGruppe.add(scheinLinie);
   }
 
   group.add(linienGruppe);
@@ -212,20 +227,21 @@ export function erzeugeSternbild(szene, name = "orion") {
   const kernGeo = new THREE.SphereGeometry(1, 20, 20);
 
   daten.sterne.forEach((s) => {
-    const groesse = Math.max(0.015, 0.04 - s.mag * 0.006);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.3);
+    const groesse = Math.max(0.028, 0.065 - s.mag * 0.008);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.35);
 
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
       transparent: true,
       opacity: 0,
-      depthWrite: true
+      depthWrite: false
     });
     kernMat.userData.zielOpacity = s.nebel ? 0.0 : 1.0;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
     stern.scale.setScalar(groesse);
     stern.position.set(s.x, s.y, s.z);
+    stern.renderOrder = 2;
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
     // Weicher, atmosphärischer Spektral-Halo für natürliche Farbtiefe
@@ -237,15 +253,16 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.12 : Math.max(0.08, 0.2 - s.mag * 0.015);
+    haloMat.userData.zielOpacity = s.nebel ? 0.38 : Math.max(0.28, 0.58 - s.mag * 0.06);
 
-    const haloWelt = s.nebel ? 1.5 : Math.max(0.2, 0.5 - s.mag * 0.03);
+    const haloWelt = s.nebel ? 2.4 : Math.max(0.42, 0.95 - s.mag * 0.08);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
+    halo.renderOrder = 1;
     stern.add(halo);
 
     // Scharfer Sternenglanz mit feinen Spikes für helle Hauptsterne
-    if (!s.nebel && s.mag < 2.5) {
+    if (!s.nebel && s.mag < 3.5) {
       const glanzMat = new THREE.SpriteMaterial({
         map: holeSternTextur(),
         color: kernFarbe,
@@ -254,10 +271,11 @@ export function erzeugeSternbild(szene, name = "orion") {
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      glanzMat.userData.zielOpacity = Math.max(0.2, 0.6 - s.mag * 0.15);
-      const glanzWelt = Math.max(0.4, 0.9 - s.mag * 0.12);
+      glanzMat.userData.zielOpacity = Math.max(0.35, 0.85 - s.mag * 0.14);
+      const glanzWelt = Math.max(0.55, 1.35 - s.mag * 0.16);
       const glanz = new THREE.Sprite(glanzMat);
       glanz.scale.setScalar(glanzWelt / groesse);
+      glanz.renderOrder = 3;
       stern.add(glanz);
     }
 
