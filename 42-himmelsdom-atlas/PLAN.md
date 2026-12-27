@@ -101,8 +101,8 @@
 - [x] Politur: UI-Entschlackung (Transparenz-Tuning) & Bereinigung doppelter Funktionsaufrufe.
 - [x] M264: Organische Partikel-Materialien & Sternenstaub-Filamente (feine Mikro-Glimmer-Shader mit differenzierten Tiefenpartikeln statt diffuser Wolkenüberlagerung).
 - [x] M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
-- [ ] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
+- [x] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
 - [ ] M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
 
 ## Nächstes Mal
-M265 abgeschlossen: Galaktische Struktur durch 24 Dunkelnebel-Areale und einen verdichteten Kern geschärft sowie Entblendung optimiert. Als nächstes M266: Sichtbare Ephemeriden-Orbittrassen.
+M266 abgeschlossen: Planetare Orbittrassen (Opaizität 0.24) und pulsierende Signal-Auren deutlich visualisiert sowie Galaxien-Klumpen durch schärfere Shader-Texturen reduziert. Als nächstes M267: Sphärisches Gitternetz.
