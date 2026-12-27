@@ -523,19 +523,20 @@
       szene.add(partikelGruppe);
       szene.userData.partikelGruppe = partikelGruppe;
 
-      // Politur: Entblendung & Glättung überstrahlender Zentrumswolken (konsolidiert)
+      // M265: Politur: Entblendung & Glättung überstrahlender Zentrumswolken (differenziert)
       const entblendeZentrumswolken = () => {
         szene.traverse((obj) => {
           if (!obj.isMesh || !obj.material) return;
-          const name = (obj.name || "").toLowerCase();
-          if (name.includes("nebel") || name.includes("gas") || name.includes("wolke") || name.includes("dust")) {
-            obj.material.opacity = 0.11;
+          const n = (obj.name || "").toLowerCase();
+          if (n.includes("nebel") || n.includes("gas") || n.includes("wolke") || n.includes("dust")) {
+            // Gezielte Schärfung: Hintergrund-Nebel dämpfen, Kern-Strukturen für Brillanz leicht betonen
+            obj.material.opacity = n.includes("kern") ? 0.22 : 0.06;
             obj.material.transparent = true;
             obj.material.depthWrite = false;
           }
         });
       };
-      setTimeout(entblendeZentrumswolken, 450);
+      setTimeout(entblendeZentrumswolken, 480);
 
       // Sanfte Animation des Partikel-Funkelns
       const loopPartikel = (t) => {
@@ -550,6 +551,49 @@
       requestAnimationFrame(loopPartikel);
     }
 
+    // M265: Galaktische Struktur-Schärfung & Dunkelnebel-Areale (harmonische Zentrumsverdichtung)
+    let strukturenInitialisiert = false;
+    function baueGalaktischeStrukturen(szene) {
+      if (strukturenInitialisiert || szene.userData.strukturGruppe) return;
+      strukturenInitialisiert = true;
+      const strukturGruppe = new THREE.Group();
+      strukturGruppe.name = "GalaktischeStrukturen";
+      
+      // Dunkelnebel-Areale: Dunkle Absorptionswolken für visuelle Tiefe im Zentrum
+      const anzahlDunkel = 24;
+      for (let i = 0; i < anzahlDunkel; i++) {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(1.5 + Math.random() * 4, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0x010306, transparent: true, opacity: 0.42, depthWrite: false })
+        );
+        const w = (i / anzahlDunkel) * Math.PI * 2 + Math.random() * 0.8;
+        const r = 26 + Math.random() * 45;
+        const v = new THREE.Vector3(Math.cos(w) * r, (Math.random() - 0.5) * 7, Math.sin(w) * r);
+        v.applyAxisAngle(new THREE.Vector3(1, 0, 0.4).normalize(), 0.55); // Ausrichtung an Milchstraßen-Ebene
+        m.position.copy(v);
+        m.scale.set(1.7, 0.38, 1.25);
+        m.rotation.y = Math.random() * Math.PI;
+        strukturGruppe.add(m);
+      }
+
+      // Verdichteter Kern: Punktförmige Brillanz statt diffuser Scheibe für Struktur-Schärfung
+      const kern = new THREE.Mesh(
+        new THREE.SphereGeometry(1.45, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfff4e8, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+      );
+      const kPos = new THREE.Vector3(0, 0, -42).applyAxisAngle(new THREE.Vector3(1, 0, 0.4).normalize(), 0.55);
+      kern.position.copy(kPos);
+      strukturGruppe.add(kern);
+
+      szene.add(strukturGruppe);
+      szene.userData.strukturGruppe = strukturGruppe;
+      const loopStrukturen = (t) => {
+        strukturGruppe.rotation.y = t * 0.000015;
+        requestAnimationFrame(loopStrukturen);
+      };
+      requestAnimationFrame(loopStrukturen);
+    }
+
     // Interzeptiere jede Szene beim Hinzufügen von Objekten
     const origAdd = THREE.Scene.prototype.add;
     THREE.Scene.prototype.add = function(...args) {
@@ -558,6 +602,7 @@
         if (!astroInitialisiert) baueAstrolabiumWintersechseck(this);
         if (!planetenInitialisiert) bauePlanetenEphemeriden(this);
         if (!partikelInitialisiert) bauePartikelMaterialien(this);
+        if (!strukturenInitialisiert) baueGalaktischeStrukturen(this);
       }
       return res;
     };
