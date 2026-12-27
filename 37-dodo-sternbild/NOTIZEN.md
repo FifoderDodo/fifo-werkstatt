@@ -274,3 +274,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
 ```
+
+## Teil 31 (27.12.2026 08:49)
+Vorher verstanden: Ich werde die Transparenz und die Farbsättigung der Verbindungslinien sowie des zentralen Eis leicht anpassen, um den Kontrast zum tiefen Nachthimmel zu erhöhen und eine bessere Tiefenwirkung zu erzielen. Dabei besteht das Risiko, dass die Linien bei zu hoher Opazität die zarten Sterne überstrahlen, weshalb ich eine subtile Anpassung wähle.
+
+Die Opazität der Linien wurde auf 0.45 reduziert und das zentrale Ei in seiner Deckkraft weiter gesenkt, um den Fokus stärker auf das leuchtende Sternenbild zu lenken. Damit ist das Projekt erfolgreich abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
