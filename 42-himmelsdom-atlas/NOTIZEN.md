@@ -8890,3 +8890,12 @@ Vorher verstanden: In diesem Schritt implementiere ich M265 zur visuellen Kläru
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 954 (27.12.2026 15:12)
+Vorher verstanden: In diesem Schritt implementiere ich für Mars, Jupiter und Saturn leuchtende Orbittrassen (Linien-Pfade) und pulsierende Signal-Auren, um sie als aktive Ephemeriden am Nachthimmel hervorzuheben. Ein Risiko ist visuelles Rauschen durch zu dicke Linien oder Überlagerungen mit dem galaktischen Zentrum, was ich durch feine Transparenz und Additive Blending verhindere.
+
+Ich habe die Planeten-Logik in `index.html` erweitert: Jeder Planet hat nun eine eigene Umlaufbahn-Distanz, eine feine Orbittrasse als `LineLoop` und eine pulsierende Signal-Aura.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
