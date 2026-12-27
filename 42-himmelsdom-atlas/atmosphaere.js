@@ -14,9 +14,9 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 18.0, // Kleiner für realistischere Distanzwirkung
-    MIN_PUNKTGROESSE: 0.15, 
-    MAX_PUNKTGROESSE: 0.95, // Deutlich reduziert gegen Pixelklumpen
+    BASIS_GROESSE: 12.0, // Reduziert für schärfere Punktabbildung
+    MIN_PUNKTGROESSE: 0.08, 
+    MAX_PUNKTGROESSE: 0.65, // Korrektur: Klumpenbildung drastisch reduziert
     INTENSITAET_BASE: 0.65,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
