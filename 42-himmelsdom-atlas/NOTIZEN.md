@@ -8715,3 +8715,12 @@ Habe die `app.js` auf eine minimale Composition-Schicht reduziert und die Initia
 ```
 Uncaught SyntaxError: Identifier 'Renderer' has already been declared
 ```
+
+## Teil 935 (27.12.2026 08:55)
+Vorher verstanden: Ich werde `app.js` radikal in eine Kompositions-Schicht umwandeln, indem ich den Render-Loop und die App-Initialisierung in `SceneBootstrap.js` verlagere, um die Abhängigkeiten zu entflechten. Dabei besteht das Risiko, dass der Initialisierungs-Ablauf (Sync vs. Async) unterbrochen wird, weshalb ich die Export-Struktur präzise anpasse.
+
+`app.js` wurde auf ein schlankes Interface reduziert, das nur noch den Bootstrap-Controller aufruft; Render-Logik und State-Sync befinden sich nun zentral in `SceneBootstrap.js`. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'Renderer' has already been declared
+```
