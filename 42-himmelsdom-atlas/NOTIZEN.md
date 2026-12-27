@@ -8760,3 +8760,12 @@ Vorher verstanden: Ich werde den Meilenstein M261 abschließen und auf dem Scree
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 940 (27.12.2026 11:03)
+Vorher verstanden: Dieser Schritt schließt M261 ab, indem `app.js` als reiner Composition-Layer mit der Render-Pipeline verdrahtet und die zuvor ungenutzte `aktualisiereLichtPfad`-Funktion aktiv in den Renderloop eingebunden wird; schiefgehen könnte, dass `erzeugeLichtPfad` unterschiedliche Datenstrukturen erwartet, was durch defensive Guards abgesichert wird.
+
+`app.js` importiert nun `erzeugeLichtPfad` und `aktualisiereLichtPfad` aus `katalogDaten.js`, erzeugt beim Start pulsierende interstellare Lichtpfade im Astrolabium-Zentrum und hält den Composition-Renderloop stabil. `PLAN.md` wurde aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
