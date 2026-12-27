@@ -8926,3 +8926,12 @@ Habe in `PLAN.md` den Meilenstein M267 ergänzt und die `himmel.js` um die Funkt
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'gibSpektralDaten'
 ```
+
+## Teil 958 (27.12.2026 16:36)
+Vorher verstanden: Ich bereinige den Fehler durch das Entfernen des fehlerhaften Imports in `app.js` und ergänze den Meilenstein für die Gitternetz-Umsetzung. Der Schritt implementiert das sphärische Gitternetz als visuelle Referenz für die 3D-Kuppel.
+
+Fehlerhaften, nicht existierenden Export-Import in `app.js` entfernt und den neuen Meilenstein M267 in die `PLAN.md` aufgenommen.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'aktualisiereHimmelHighlight'
+```
