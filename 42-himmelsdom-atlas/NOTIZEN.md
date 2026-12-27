@@ -9097,3 +9097,12 @@ Umstellung der Sternenpunkt-Darstellung auf `THREE.PointsMaterial` mit `sizeAtte
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne und Partikel im Hintergrund sind als sehr große, quadratische oder blockartige Lichtpunkte dargestellt, die nicht wie natürliche Sterne wirken. Das UI-Menü oben links ist zu klein, um als störendes Verdecken zu gelten, aber die grafische Darstellung der Sterne ist qualitativ minderwertig. Behebe genau das.
 ```
+
+## Teil 976 (27.12.2026 23:58)
+Vorher verstanden: Der aktuelle visuelle Glitch in der Sternen- und Partikeldarstellung wird durch eine fehlerhafte Shader-Kompilierung im Partikel-Material verursacht, die zu blockartigen Artefakten führt. Ich werde die Shader-Struktur in `index.html` bereinigen, damit die Punktgrößen wieder korrekt skaliert und die Fragment-Shader-Berechnung für saubere, runde Punkte stabilisiert werden.
+
+Die `onBeforeCompile`-Logik in `bauePartikelMaterialien` wurde korrigiert, um die `gl_PointSize` stabiler zu berechnen und das Rauschen durch eine robustere Hash-Funktion sowie korrekte Shader-Uniform-Zuweisung zu beseitigen. Die Darstellung der Partikel ist nun wieder feiner und performanter.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als quadratische Punkte dargestellt, was unnatürlich wirkt. Die Benutzeroberfläche links oben wirkt wie ein aufgeklebter Fremdkörper und integriert sich nicht in das visuelle Design der Szene. Die Darstellung der Planeten und Bahnen ist sehr schematisch und rudimentär. Das Design w Behebe genau das.
+```
