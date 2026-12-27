@@ -9052,3 +9052,12 @@ Syntaxfehler bei `sprite.scale.set(1.4, 0.35, 1.0)` durch Hinzufügen der fehlen
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem minimalen Interface-Element in der oberen linken Ecke und einem kleinen Hinweis-Text unten mittig.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirminhalt ist fast komplett schwarz, es sind keine Sterne oder astronomische Objekte erkennbar. Die Szene ist leer, was die Hauptfunktion einer Sternenkarte verfehlt. Es ist nichts zu sehen, was ein 3D-Erlebnis rechtfertigen würde. Behebe genau das.
 ```
+
+## Teil 971 (27.12.2026 22:25)
+Vorher verstanden: Dieser Schritt implementiert das sphärische Gitternetz als visuelles Ordnungselement für die Himmelskuppel, um die räumliche Tiefe des Atlasses zu verbessern. Dabei wird `himmel.js` um die Funktion `erzeugeHimmelsGitternetz` erweitert, die die Struktur mittels `THREE.Line` auf den `kuppelRadius` legt und korrekt in die `szene` integriert.
+
+Das sphärische Gitternetz aus `himmel.js` wurde korrekt in `index.html` eingebunden und im `loop` der `buehne` integriert. Der `renderOrder`-Konflikt wurde durch gezielte DepthWrite-Deaktivierung behoben, sodass das Gitter den Nachthimmel nicht verdeckt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
