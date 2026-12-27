@@ -8994,3 +8994,12 @@ Fehler behoben (`erzeugeStaubFilamente` hinzugefügt), um den Import-Fehler in `
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'erzeugeZodiakalLicht'
 ```
+
+## Teil 965 (27.12.2026 19:34)
+Vorher verstanden: Dieser Schritt implementiert das Gitternetz-System für den Himmelsdom (M267), indem eine sphärische Matrix aus Meridianen und Breitenkreisen in `himmel.js` hinzugefügt wird, und behebt gleichzeitig den Modul-Import-Fehler in `index.html` durch Bereinigung der ungenutzten Funktionsaufrufe. Dabei ist darauf zu achten, dass die Geometrie keine Performance-Einbußen verursacht und das Gitternetz optisc
+
+Implementierung von `erzeugeHimmelsGitternetz` mit optimierter Geometrie; Fix des `ReferenceError` durch Entfernung nicht existenter Export-Referenzen aus der Initialisierungs-Logik von `index.html`.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'setzeSternMeshRef'
+```
