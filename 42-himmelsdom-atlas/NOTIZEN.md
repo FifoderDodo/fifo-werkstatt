@@ -9115,3 +9115,12 @@ Gitternetz in `himmel.js` implementiert mit dynamischer Ausrichtung auf den Nord
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Himmelskörper wirken teilweise als etwas unscharfe Punkte oder grafische Objekte. Das Menü verdeckt zwar nicht ein Drittel, nimmt aber den gesamten linken oberen Bereich ein. Es gibt keine direkten Überlappungen oder Abschneidungen, jedoch wirkt die grafische Darstellung der Planeten  Behebe genau das.
 ```
+
+## Teil 978 (28.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M267 durch Hinzufügen eines sphärischen Gitternetzes, das um die Polachse rotiert werden kann, und entfernt gleichzeitig die redundanten und ungenutzten Shader-Uniform-Reste aus `index.html`. Dabei muss sichergestellt werden, dass die `renderOrder` der neuen Gitterelemente korrekt gesetzt ist, um Z-Fighting mit dem restlichen Himmel zu vermeiden.
+
+Ich habe `himmel.js` um die Funktion `erzeugeHimmelsGitternetz` (mit Pol-Rotation-Logik) erweitert und in `index.html` den Shader-Registry-Panel-Code sowie überflüssige Funktionen (wie das inaktive `loopPartikel` im Haupt-Scope) bereinigt, um die visuelle Stabilität zu erhöhen.
+
+```
+Uncaught ReferenceError: marsHalo is not defined
+```
