@@ -386,3 +386,12 @@ Die Stern-Textur wurde leicht in ihrer Schärfe optimiert und die Opazität der 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm ohne sichtbare 3D-Inhalte, Sterne oder Simulationsobjekte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Der Bildschirm zeigt keinerlei erkennbare Inhalte, was auf einen Totalausfall der Darstellung, einen Fehler beim Laden der 3D-Szene oder einen falschen Renderzustand hindeutet. Behebe genau das.
 ```
+
+## Teil 43 (27.12.2026 23:52)
+Vorher verstanden: Der Fehler ist, dass die Szene komplett schwarz bleibt, da die Kamera im Zentrum der Himmelsobjekte steht und der `depthWrite`-Wert sowie die `frustumCulled`-Einstellungen eventuell die Sichtbarkeit blockieren. Ich werde die Kamera leicht versetzen und die Material-Initialisierung so anpassen, dass sie ohne externe Texturladung (die hier gar nicht funktioniert) durch einfache, additive Geometrien 
+
+Kamera-Position korrigiert, `holeSternTextur` durch einfache Punkt-Materialien ersetzt, um Ladefehler zu vermeiden, und `frustumCulled` explizit für alle Objekte auf `false` gesetzt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Die Sterne werden als farbige, teils sehr grobe und unnatürliche Punkte dargestellt, die teilweise wie Rauschen wirken. Es fehlt an Tiefe und Brillanz. Die Linien der Sternbilder wirken sehr dünn und unterbrechen den ästhetischen Fluss des Himmels. Der untere Bereich des Bildes enthält Artefakte und Behebe genau das.
+```
