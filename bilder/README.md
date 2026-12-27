@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenstaub-Park
 2026-12-27
 
-![Sternenstaub-Park](20261227-141723.svg)
+![Sternenstaub-Park](20261227-142402.svg)
 
 ### Geometrisches Jungfernglück
 2026-12-27
