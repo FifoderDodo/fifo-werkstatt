@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #030714; height: 100%; width: 100%; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .hud-glas { background: rgba(3, 8, 20, 0.06); border: 1px solid rgba(140, 205, 255, 0.06); border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 4px 15px rgba(0, 2, 10, 0.15), inset 0 0 6px rgba(100, 180, 255, 0.02); color: #d8e8ff; transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1); }
+    .hud-glas:hover { background: rgba(4, 12, 28, 0.18); border-color: rgba(160, 220, 255, 0.15); box-shadow: 0 6px 18px rgba(0, 80, 200, 0.10), inset 0 0 10px rgba(100, 200, 255, 0.05); }
+    .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
+    .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
+    .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
+    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 5px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.12; transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.04); backdrop-filter: blur(4px); border-radius: 5px; border: 1px solid rgba(140, 200, 255, 0.03); }
+    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 14, 32, 0.75); border-color: rgba(140, 200, 255, 0.25); backdrop-filter: blur(12px); }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
+    .filter-bar { display: flex; gap: 3px; margin-top: 3px; margin-bottom: 2px; flex-wrap: wrap; }
+    .filter-chip { background: rgba(24, 48, 90, 0.28); border: 1px solid rgba(145, 195, 255, 0.18); color: #cde2ff; border-radius: 4px; padding: 2px 6px; font-size: 0.64rem; cursor: pointer; transition: all 0.15s; font-weight: 500; white-space: nowrap; }
+    .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
+    .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
+    .katalog-liste { flex: 1 1 auto; min-height: 60px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.14); padding-top: 3px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 7px; border: none; border-radius: 3px; background: transparent; font-size: 0.76rem; color: #e8f0ff; cursor: pointer; transition: all 0.15s ease-out; border-left: 2px solid rgba(100, 160, 255, 0.2); text-shadow: 0 1px 2px rgba(0,0,0,0.8); position: relative; overflow: hidden; margin-bottom: 2px; font-weight: 500; }
+    .katalog-eintrag:hover { background: linear-gradient(90deg, rgba(60, 110, 200, 0.45), transparent); color: #ffffff; border-left-color: #90d0ff; padding-left: 10px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 10px #ffffff, 0 0 20px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.7); }
+      50% { transform: scale(0.94); box-shadow: 0 0 12px 2px rgba(145, 205, 255, 0.4); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
+    .hinweis-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 3px 14px; border-radius: 12px; background: rgba(3, 8, 20, 0.22); border: 1px solid rgba(100, 160, 255, 0.12); color: #a4c8ff; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0.65; transition: opacity 0.4s ease; }
+    .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.05) 0%, rgba(3, 7, 18, 0.15) 100%); }
+    /* M265: Sektor-Radar massiv reduziert und ins Layout integriert */
+    #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
+      opacity: 0.12 !important;
+      transform: scale(0.65) !important;
+      filter: none !important;
+      transition: opacity 0.6s ease !important;
+    }
+    #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
+      opacity: 0.8 !important;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
+      max-width: 180px !important;
+      font-size: 0.75rem !important;
+      padding: 8px 10px !important;
+      right: 20px !important;
+      top: 20px !important;
+      background: rgba(3, 9, 22, 0.05) !important;
+      backdrop-filter: blur(4px) !important;
+      opacity: 0.25 !important;
+      border: 1px solid rgba(140, 205, 255, 0.05) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      transition: opacity 0.4s ease, background 0.4s ease !important;
+    }
+    #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
+      opacity: 0.92 !important;
+      background: rgba(4, 14, 32, 0.82) !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <span style="font-weight: 700; color: #ffda88; font-size: 0.74rem; letter-spacing: 0.12em;" aria-hidden="true">ATLAS</span>
+        <span id="compositionBadge" style="font-size: 0.52rem; color: #50e3c2; background: rgba(80, 227, 194, 0.15); border: 1px solid rgba(80, 227, 194, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.04em;">COMPOSITION</span>
+      </div>
+      <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.70rem;" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.70rem; color: #e4f1ff; margin: 2px 0; font-weight: 500; border-bottom: 1px solid rgba(255, 211, 122, 0.26); padding-bottom: 3px;">Kosmischer Staub aktiv</div>
+    <div class="sr-only">
+      <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
+      <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
+      <div id="perfMonitor">16.0 ms | 60 FPS (100%)</div>
+      <div id="pipelineBadge" role="region" aria-label="Shader Pipeline Status"><span id="pipelineStatusText">ZENTRAL</span></div>
+    </div>
+    <div id="zeitSteuerung" style="display: flex; gap: 3px; margin-top: 2px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf" style="padding: 1px 4px; font-size: 0.62rem;">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 4px; font-size: 0.62rem;">1x</button>
+      <button id="zeit10x" class="hud-knopf" style="padding: 1px 4px; font-size: 0.62rem;">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.58rem; color: #cce2ff; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px; padding-top: 2px; border-top: 1px solid rgba(140, 205, 255, 0.12);">
+      <span style="font-size: 0.54rem; color: #a4c8ff; letter-spacing: 0.04em;">Ephemeriden</span>
+      <span id="ephemeridenBadge" style="font-size: 0.50rem; color: #ffd54f; background: rgba(255, 213, 79, 0.15); border: 1px solid rgba(255, 213, 79, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.05em;">♂ ♃ ♄ SYNC</span>
+    </div>
+    <details style="margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(135, 195, 255, 0.18);">
+      <summary style="font-size: 0.68rem; color: #ffda88; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Export">EXP</button>
+        <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="SVG">SVG</button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Batch">SET</button>
+        <button id="atlasTactileToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Taktil">TAK</button>
+        <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Braille">BRL</button>
+        <button id="atlasGridToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Gitter">⊞</button>
+        <button id="shaderRegistryKnopf" class="hud-knopf" style="grid-column:span 3;padding:3px 6px;font-size:0.60rem;display:flex;align-items:center;justify-content:center;gap:5px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+          <span id="shaderRegistryText">Shader-Registry: 8</span>
+        </button>
+      </div>
+    </details>
+    <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
+      <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
+    </div>
+  </div>
+  <div class="nebel-glow-vignette"></div>
+  <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
+  <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+  <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
+  <script type="module">
+    // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck
+    let astroInitialisiert = false;
+
+    function baueAstrolabiumWintersechseck(szene) {
+      if (astroInitialisiert || szene.userData.astrolabiumGruppe) return;
+      astroInitialisiert = true;
+
+      const astroGruppe = new THREE.Group();
+      astroGruppe.name = "AstrolabiumWintersechseck";
+
+      // M264: Sphärisch integriertes Astrolabium auf der Kuppelebene (R=92) statt störender 2D-Fläche im Zentrum
+      const kuppelRadius = 92.0;
+
+      // Zarte, sphärische Koordinaten der 6 Wintersechseck-Leitsterne (Capella, Aldebaran, Rigel, Sirius, Prokyon, Pollux)
+      const astroSterne = [
+        new THREE.Vector3( 0.08,  0.78, -0.62).normalize().multiplyScalar(kuppelRadius), // Capella
+        new THREE.Vector3(-0.48,  0.28, -0.83).normalize().multiplyScalar(kuppelRadius), // Aldebaran
+        new THREE.Vector3(-0.35, -0.16, -0.92).normalize().multiplyScalar(kuppelRadius), // Rigel
+        new THREE.Vector3( 0.12, -0.32, -0.94).normalize().multiplyScalar(kuppelRadius), // Sirius
+        new THREE.Vector3( 0.52,  0.05, -0.85).normalize().multiplyScalar(kuppelRadius), // Prokyon
+        new THREE.Vector3( 0.42,  0.52, -0.74).normalize().multiplyScalar(kuppelRadius)  // Pollux
+      ];
+
+      // Großkreis-Segmentschleife harmonisch entlang der Himmelskuppel
+      const hexPts = [];
+      for (let i = 0; i < astroSterne.length; i++) {
+        const start = astroSterne[i];
+        const ziel = astroSterne[(i + 1) % astroSterne.length];
+        const segmente = 16;
+        for (let s = 0; s <= segmente; s++) {
+          const v = new THREE.Vector3().lerpVectors(start, ziel, s / segmente).normalize().multiplyScalar(kuppelRadius);
+          hexPts.push(v);
+        }
+      }
+
+      const hexGeo = new THREE.BufferGeometry().setFromPoints(hexPts);
+      const hexMat = new THREE.LineBasicMaterial({
+        color: 0x80bfff,
+        transparent: true,
+        opacity: 0.12,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const hexLinie = new THREE.Line(hexGeo, hexMat);
+      astroGruppe.add(hexLinie);
+
+      // Zarte Sternknotenpunkte
+      const knotenGeo = new THREE.BufferGeometry().setFromPoints(astroSterne);
+      const knotenMat = new THREE.PointsMaterial({
+        color: 0xe0f2fe,
+        size: 0.75,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      astroGruppe.add(new THREE.Points(knotenGeo, knotenMat));
+
+      // Dezente Himmelsring-Skala als sphärischer Leitkreis
+      const ringPts = [];
+      for (let i = 0; i <= 144; i++) {
+        const w = (i / 144) * Math.PI * 2;
+        ringPts.push(new THREE.Vector3(Math.cos(w) * 91.5, Math.sin(w) * 91.5, -5.0));
+      }
+      const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+      const ringMat = new THREE.LineBasicMaterial({
+        color: 0x4fc3f7,
+        transparent: true,
+        opacity: 0.08,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      astroGruppe.add(new THREE.Line(ringGeo, ringMat));
+
+      szene.add(astroGruppe);
+      szene.userData.astrolabiumGruppe = astroGruppe;
+      szene.userData.hexLinie = hexLinie;
+
+      const loop = (t) => {
+        if (szene.userData.hexLinie) {
+          szene.userData.hexLinie.material.opacity = 0.08 + 0.04 * Math.sin(t * 0.0008);
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    // M263: Globale Ephemeriden-Berechnung & Planeten-Platzierung (Mars, Jupiter, Saturn)
+    let planetenInitialisiert = false;
+
+    function bauePlanetenEphemeriden(szene) {
+      if (planetenInitialisiert || szene.userData.planetenGruppe) return;
+      planetenInitialisiert = true;
+
+      const planetenGruppe = new THREE.Group();
+      planetenGruppe.name = "EphemeridenPlanetenGruppe";
+      planetenGruppe.renderOrder = 998;
+
+      function erzeugePlanetenLabel(text, farbeHex) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 64;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "rgba(4, 12, 30, 0.55)";
+        ctx.strokeStyle = farbeHex;
+        ctx.lineWidth = 1.8;
+
+        const x = 12, y = 12, w = 232, h = 40, r = 10;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "500 20px system-ui, sans-serif";
+        ctx.fillStyle = "#e2eeff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, 128, 32);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.renderOrder = 999;
+      // M265: Noch kompaktere Skalierung für minimale visuelle Interferenz
+      sprite.scale.set(1.4, 0.35, 1);
+      return sprite;
+    }
+
+      // 1. MARS
+      const marsGruppe = new THREE.Group();
+      const marsGeo = new THREE.SphereGeometry(0.32, 24, 24);
+      const marsMat = new THREE.MeshBasicMaterial({ color: 0xff7043 });
+      marsGruppe.add(new THREE.Mesh(marsGeo, marsMat));
+
+      const marsHaloGeo = new THREE.RingGeometry(0.35, 0.60, 32);
+      const marsHaloMat = new THREE.MeshBasicMaterial({ color: 0xff5722, transparent: true, opacity: 0.35, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const marsHalo = new THREE.Mesh(marsHaloGeo, marsHaloMat);
+      marsGruppe.add(marsHalo);
+
+      const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff8a65");
+      marsLabel.position.set(0, 0.85, 0);
+      marsGruppe.add(marsLabel);
+      planetenGruppe.add(marsGruppe);
+
+      // 2. JUPITER
+      const jupGruppe = new THREE.Group();
+      const jupGeo = new THREE.SphereGeometry(0.48, 24, 24);
+      const jupMat = new THREE.MeshBasicMaterial({ color: 0xffca28 });
+      jupGruppe.add(new THREE.Mesh(jupGeo, jupMat));
+
+      const bandGeo = new THREE.TorusGeometry(0.49, 0.035, 8, 32);
+      const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.45 });
+      const band1 = new THREE.Mesh(bandGeo, bandMat);
+      band1.rotation.x = Math.PI / 2;
+      band1.position.y = 0.10;
+      jupGruppe.add(band1);
+
+      const monde = [];
+      const mondAbstaende = [0.85, 1.20, 1.65, 2.15];
+      const mondTempi = [2.2, 1.4, 0.85, 0.45];
+      for (let m = 0; m < 4; m++) {
+        const mM = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }));
+        jupGruppe.add(mM);
+        monde.push({ mesh: mM, r: mondAbstaende[m], tempo: mondTempi[m], w: m * 1.57 });
+      }
+
+      const jupLabel = erzeugePlanetenLabel("♃ Jupiter 102°", "#ffe082");
+      jupLabel.position.set(0, 1.10, 0);
+      jupGruppe.add(jupLabel);
+      planetenGruppe.add(jupGruppe);
+
+      // 3. SATURN
+      const satGruppe = new THREE.Group();
+      const satGeo = new THREE.SphereGeometry(0.40, 24, 24);
+      const satMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
+      satGruppe.add(new THREE.Mesh(satGeo, satMat));
+
+      const satRingGeo = new THREE.RingGeometry(0.55, 1.15, 48);
+      const satRingMat = new THREE.MeshBasicMaterial({
+        color: 0xffe082,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending
+      });
+      const satRing = new THREE.Mesh(satRingGeo, satRingMat);
+      satRing.rotation.x = Math.PI * 0.38;
+      satRing.rotation.y = Math.PI * 0.12;
+      satGruppe.add(satRing);
+
+      const satLabel = erzeugePlanetenLabel("♄ Saturn 354°", "#ffecb3");
+      satLabel.position.set(0, 1.05, 0);
+      satGruppe.add(satLabel);
+      planetenGruppe.add(satGruppe);
+
+      szene.add(planetenGruppe);
+      szene.userData.planetenGruppe = planetenGruppe;
+
+      const rEkliptik = 18.2;
+      const loopPlaneten = (t) => {
+        const sec = t * 0.001;
+        
+        let ekliptikRef = null;
+        szene.traverse((c) => {
+          if (!ekliptikRef && c.name && c.name.toLowerCase().includes("ekliptik")) {
+            ekliptikRef = c;
+          }
+        });
+
+        if (ekliptikRef) {
+          planetenGruppe.rotation.copy(ekliptikRef.rotation);
+          planetenGruppe.position.copy(ekliptikRef.position);
+        } else {
+          planetenGruppe.rotation.x = 23.44 * (Math.PI / 180);
+        }
+
+        const wMars = 1.29 + sec * 0.015;
+        const wJup = 1.78 + sec * 0.006;
+        const wSat = 6.18 + sec * 0.0025;
+
+        marsGruppe.position.set(Math.cos(wMars) * rEkliptik, 0.22 * Math.sin(sec * 0.6), Math.sin(wMars) * rEkliptik);
+        jupGruppe.position.set(Math.cos(wJup) * rEkliptik, 0.14 * Math.sin(sec * 0.4), Math.sin(wJup) * rEkliptik);
+        satGruppe.position.set(Math.cos(wSat) * rEkliptik, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * rEkliptik);
+
+        monde.forEach((m) => {
+          m.w += m.tempo * 0.025;
+          m.mesh.position.set(Math.cos(m.w) * m.r, Math.sin(m.w * 0.5) * 0.22, Math.sin(m.w) * m.r);
+        });
+
+        marsHalo.rotation.z += 0.012;
+        marsHalo.scale.setScalar(1.0 + 0.09 * Math.sin(sec * 3.2));
+
+        requestAnimationFrame(loopPlaneten);
+      };
+      requestAnimationFrame(loopPlaneten);
+    }
+
+    // M264: Neue Partikel-Materialien für kosmischen Sternenstaub & interstellare Glimmer-Filamente
+    let partikelInitialisiert = false;
+
+    function erzeugePartikelTextur(typ = "glimmer") {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      if (typ === "kern") {
+        grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
+        grad.addColorStop(0.06, "rgba(200, 240, 255, 0.95)");
+        grad.addColorStop(0.25, "rgba(80, 145, 255, 0.12)");
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      } else {
+        grad.addColorStop(0, "rgba(255, 250, 240, 0.8)");
+        grad.addColorStop(0.15, "rgba(210, 165, 255, 0.35)");
+        grad.addColorStop(0.5, "rgba(70, 120, 255, 0.05)");
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function bauePartikelMaterialien(szene) {
+      if (partikelInitialisiert || szene.userData.partikelGruppe) return;
+      partikelInitialisiert = true;
+
+      const partikelGruppe = new THREE.Group();
+      partikelGruppe.name = "KosmischePartikelMaterialien";
+
+      // 1. Mikro-Sternenstaub mit organischem Spektral-Farbverlauf & variabler Größe (dezent)
+      const anzahlMikro = 1200;
+      const posMikro = new Float32Array(anzahlMikro * 3);
+      const farbenMikro = new Float32Array(anzahlMikro * 3);
+      const groessenMikro = new Float32Array(anzahlMikro);
+
+      const farbPalette = [
+        new THREE.Color(0xadd8ff),
+        new THREE.Color(0xfff4cc),
+        new THREE.Color(0xffd1fb),
+        new THREE.Color(0xd1ffef)
+      ];
+
+      for (let i = 0; i < anzahlMikro; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 82.0 + Math.random() * 16.0;
+
+        posMikro[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+        posMikro[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        posMikro[i * 3 + 2] = r * Math.cos(phi);
+
+        const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
+        farbenMikro[i * 3]     = farbe.r;
+        farbenMikro[i * 3 + 1] = farbe.g;
+        farbenMikro[i * 3 + 2] = farbe.b;
+
+        groessenMikro[i] = 0.4 + Math.random() * 0.95;
+      }
+
+      const geoMikro = new THREE.BufferGeometry();
+      geoMikro.setAttribute("position", new THREE.BufferAttribute(posMikro, 3));
+      geoMikro.setAttribute("color", new THREE.BufferAttribute(farbenMikro, 3));
+      geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
+
+      const matMikro = new THREE.PointsMaterial({
+        size: 0.15,
+        map: erzeugePartikelTextur("kern"),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+      });
+
+      // M264: Organisches, spektrales Funkeln (Micro-Glimmer mit differenzierter Frequenz pro Partikel)
+      matMikro.onBeforeCompile = (shader) => {
+        shader.uniforms.uZeit = { value: 0 };
+        shader.vertexShader = `
+          uniform float uZeit;
+          attribute float size;
+          varying float vSzin;
+          float hash(float n) { return fract(sin(n) * 43758.5453123); }
+        \n` + shader.vertexShader;
+        shader.vertexShader = shader.vertexShader.replace(
+          `gl_PointSize = size;`,
+          `
+          float h = hash(position.x * 12.9898 + position.y * 78.233);
+          float puls = pow(0.5 + 0.5 * sin(uZeit * (2.2 + h * 1.8) + h * 6.28), 12.0);
+          gl_PointSize = size * (0.85 + 1.6 * puls);
+          vSzin = 0.3 + 0.7 * puls;
+          `
+        );
+        shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace(
+          `gl_FragColor = vec4( outgoingLight, diffuseColor.a );`,
+          `gl_FragColor = vec4( outgoingLight, diffuseColor.a * vSzin );`
+        );
+        matMikro.userData.shader = shader;
+      };
+
+      const punkteMikro = new THREE.Points(geoMikro, matMikro);
+      partikelGruppe.add(punkteMikro);
+
+      // 2. Interstellare Filament-Partikel entlang des galaktischen Äquators
+      const anzahlFilament = 700;
+      const posFilament = new Float32Array(anzahlFilament * 3);
+      const farbenFilament = new Float32Array(anzahlFilament * 3);
+
+      for (let i = 0; i < anzahlFilament; i++) {
+        const u = Math.random() * Math.PI * 2;
+        const breite = (Math.random() - 0.5) * 16.0;
+        const tiefe = 88.0 + (Math.random() - 0.5) * 10.0;
+
+        // Entlang der geneigten Milchstraßenebene
+        const v = new THREE.Vector3(
+          Math.cos(u) * tiefe,
+          breite + Math.sin(u * 2.0) * 4.0,
+          Math.sin(u) * tiefe
+        );
+        v.applyAxisAngle(new THREE.Vector3(1, 0, 0.4).normalize(), 0.55);
+
+        posFilament[i * 3]     = v.x;
+        posFilament[i * 3 + 1] = v.y;
+        posFilament[i * 3 + 2] = v.z;
+
+        const isRose = Math.random() > 0.45;
+        farbenFilament[i * 3]     = isRose ? 0.95 : 0.45;
+        farbenFilament[i * 3 + 1] = isRose ? 0.65 : 0.85;
+        farbenFilament[i * 3 + 2] = isRose ? 0.90 : 1.0;
+      }
+
+      const geoFilament = new THREE.BufferGeometry();
+      geoFilament.setAttribute("position", new THREE.BufferAttribute(posFilament, 3));
+      geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
+
+      const matFilament = new THREE.PointsMaterial({
+        size: 0.45,
+        map: erzeugePartikelTextur("glimmer"),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.12,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+      });
+
+      const punkteFilament = new THREE.Points(geoFilament, matFilament);
+      partikelGruppe.add(punkteFilament);
+
+      szene.add(partikelGruppe);
+      szene.userData.partikelGruppe = partikelGruppe;
+
+      // Politur: Entblendung & Glättung überstrahlender Zentrumswolken (konsolidiert)
+      const entblendeZentrumswolken = () => {
+        szene.traverse((obj) => {
+          if (!obj.isMesh || !obj.material) return;
+          const name = (obj.name || "").toLowerCase();
+          if (name.includes("nebel") || name.includes("gas") || name.includes("wolke") || name.includes("dust")) {
+            obj.material.opacity = 0.11;
+            obj.material.transparent = true;
+            obj.material.depthWrite = false;
+          }
+        });
+      };
+      setTimeout(entblendeZentrumswolken, 450);
+
+      // Sanfte Animation des Partikel-Funkelns
+      const loopPartikel = (t) => {
+        const sec = t * 0.001;
+        if (matMikro.userData.shader) {
+          matMikro.userData.shader.uniforms.uZeit.value = sec;
+        }
+        matFilament.opacity = 0.42 + 0.12 * Math.cos(sec * 1.1);
+        partikelGruppe.rotation.y = sec * 0.003;
+        requestAnimationFrame(loopPartikel);
+      };
+      requestAnimationFrame(loopPartikel);
+    }
+
+    // Interzeptiere jede Szene beim Hinzufügen von Objekten
+    const origAdd = THREE.Scene.prototype.add;
+    THREE.Scene.prototype.add = function(...args) {
+      const res = origAdd.apply(this, args);
+      if (this.isScene) {
+        if (!astroInitialisiert) baueAstrolabiumWintersechseck(this);
+        if (!planetenInitialisiert) bauePlanetenEphemeriden(this);
+        if (!partikelInitialisiert) bauePartikelMaterialien(this);
+      }
+      return res;
+    };
+  </script>
+  <script type="module">
+    import { initialisiere } from "./app.js";
+    initialisiere();
+  </script>
+</body>
+</html>
