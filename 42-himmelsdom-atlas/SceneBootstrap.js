@@ -2,16 +2,27 @@
 import { buehne, steuerung } from "./buehne.js";
 import { konfiguriereBloomUniforms, konfiguriereSternLOD, justiereClusterHalo } from "./atmosphaere.js";
 
-export const Events = { FOKUS_WECHSEL: "fokus_wechsel" };
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, erzeugeDeepSkyObjekte, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereHimmelHighlight, erzeugeKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeStaubFilamente, erzeugeZodiakalLicht } from "./himmel.js";
+import { aktiviereSternFunkeln, verfeinereClusterLeuchten, aktiviereSpektralFarben, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereTemporalStabilitaet } from "./atmosphaere.js";
+import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
+import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
+import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip } from "./katalogUI.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+
+export const Events = {
+  FOKUS_WECHSEL: "fokus:wechsel",
+  BESUCHT_AENDERUNG: "besucht:aenderung",
+  NOTIZ_AENDERUNG: "notiz:aenderung"
+};
 export const Store = {
   _s: new Map(), _l: new Map(),
   get(k) { return this._s.get(k); },
   set(k, v) { this._s.set(k, v); },
   subscribe(e, f) { if(!this._l.has(e)) this._l.set(e, []); this._l.get(e).push(f); },
   emit(e, p) { (this._l.get(e) || []).forEach(f => f(p)); },
-  hydriere() {} 
+  hydriere() {}
 };
-import { gibAudioResonanz } from "./infokarte.js";
 
 export class RenderPipeline {
   constructor(szene, kamera, renderer) {
@@ -54,6 +65,7 @@ export const Renderer = {
     const setup = buehne(0x030714);
     this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer; this.los = setup.los;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
+    window.APP_PIPELINE = this.pipeline;
     this.resetKamera();
     this.steuerZiel = steuerung(this.kamera, this.gl);
     this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
@@ -98,18 +110,94 @@ export class SimulationController {
 
 export class SceneController {
   constructor(szene) {
-    this.szene = szene; this.galaktischerKern = new THREE.Group(); this.kernZeit = 0;
+    this.szene = szene;
+    this.himmelRotation = new THREE.Group();
+    this.himmelRotation.name = "HimmelRotation";
+    this.galaktischerKern = new THREE.Group();
+    this.kernZeit = 0;
   }
   initialisiere() {
+    this.szene.add(this.himmelRotation);
+    initialisiereAtmosphaereUniforms(Renderer.pipeline);
+    konfiguriereTemporalStabilitaet({ aktiv: true, staerke: 0.88 });
+
+    const sternMesh = erzeugeSternenfeld(this.himmelRotation, 5000);
+    sternMesh.frustumCulled = false;
+    const sternPositionen = gibSternPositionen();
+    gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+    setzeSternMeshRef(sternMesh);
+    aktiviereSternFunkeln(sternMesh);
+    aktiviereSpektralFarben(true);
+
+    erzeugeSternenstaub(this.himmelRotation, 1000);
+    erzeugeDeepSpaceNebel(this.himmelRotation);
+    erzeugeDeepSkyObjekte(this.himmelRotation);
+    erzeugePulsarLeuchtfeuer(this.himmelRotation);
+    erzeugeKometen(this.himmelRotation);
+    erzeugeDoppelsternsysteme(this.himmelRotation);
+    erzeugeStaubFilamente(this.himmelRotation);
+    erzeugeZodiakalLicht(this.himmelRotation);
+    erzeugeIAUGrenzen(this.himmelRotation);
+    erzeugeAtmosphaerenHorizont(this.szene);
+    verfeinereClusterLeuchten(this.himmelRotation, sternMesh, STERNBILDER, sternPositionen);
+    initialisiereSektorHighlights(this.himmelRotation);
+
+    const linienProSternbild = new Map();
+    const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, this.himmelRotation, linienProSternbild);
+    if (linienGruppe) {
+      linienGruppe.name = "SternbildLinienGruppe";
+      this.himmelRotation.add(linienGruppe);
+    }
+
+    const sternZuSternbild = new Map();
+    for (const sb of STERNBILDER) {
+      if (!sb.indices) continue;
+      for (const [a, b] of sb.indices) {
+        if (!sternZuSternbild.has(a)) sternZuSternbild.set(a, sb);
+        if (!sternZuSternbild.has(b)) sternZuSternbild.set(b, sb);
+      }
+    }
+
+    initialisiereHimmelsKompass();
+    erzeugeHimmelsRinge(this.himmelRotation);
+    initialisiereSektorRadar(STERNBILDER, sternPositionen);
+    initialisiereSternenLabels(this.himmelRotation);
+
+    initialisiereKameraSteuerung({
+      kamera: Renderer.kamera, szene: this.szene, renderer: Renderer.gl,
+      steuerZiel: Renderer.steuerZiel, sternPositionen,
+      linienGruppe: this.himmelRotation, linienProSternbild,
+      sternMesh, sternZuSternbild, sternbilder: STERNBILDER
+    });
+    initialisiereKarte();
+    initialisiereKatalog(STERNBILDER, document.getElementById("katalogContainer"), (sb) => waehleSternbild(sb));
+    initialisiereAtlasExport(STERNBILDER);
+    initialisiereHoverTooltip({ renderer: Renderer.gl, kamera: Renderer.kamera, sternMesh, sternZuSternbild, istZiehenAktiv: () => false });
+
     this.galaktischerKern.position.set(0, 16, -42);
     const halo = new THREE.Mesh(new THREE.RingGeometry(1.5, 9.5, 32), new THREE.MeshBasicMaterial({ color: 0x22386e, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false }));
     this.galaktischerKern.add(halo);
     this.szene.add(this.galaktischerKern);
   }
-  update(dt) {
+  update(dt, simData = {}) {
     this.kernZeit += dt;
+    if (simData.himmelWinkel !== undefined) {
+      this.himmelRotation.rotation.y = simData.himmelWinkel;
+    }
     const res = gibAudioResonanz() || 0;
     this.galaktischerKern.rotation.z += dt * 0.015;
     this.galaktischerKern.scale.setScalar(1.0 + res * 0.04);
+
+    aktualisiereHimmel(Renderer.kamera, dt);
+    aktualisiereAtmosphaere(Renderer.kamera, dt);
+    aktualisiereKameraSteuerung(dt);
+    aktualisiereHimmelsKompass(Renderer.kamera);
+    aktualisiereSektorRadar(Renderer.kamera, this.himmelRotation.rotation.y);
+    aktualisiereSternenLabels(Renderer.kamera);
+    aktualisiereLinienWachstum(dt);
+    aktualisiereMythologieKontur(dt);
+    aktualisiereHimmelHighlight(dt);
+    aktualisierePulsarSignale(dt, simData.jetzt || 0);
+    aktualisiereDoppelsternsysteme(dt, simData.jetzt || 0);
   }
 }
