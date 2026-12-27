@@ -8863,3 +8863,12 @@ Ich habe die Partikel-Texturen für schärfere Kerne optimiert und den Puls-Shad
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 951 (27.12.2026 14:41)
+Vorher verstanden: Dieser Schritt führt eine Politur-Runde durch, um die Mikro-Glimmer-Shader organischer zu gestalten und die visuelle Überladung im Zentrum zu reduzieren. Dabei wird der Partikel-Shader um eine pseudo-zufällige Frequenz-Verschiebung erweitert, um ein gleichmäßiges „Wellen“ zu verhindern und echtes kristallines Funkeln zu simulieren.
+
+Ich habe einen Politur-Meilenstein in den Plan eingefügt, den Mikro-Glimmer-Shader in `index.html` durch eine rauschbasierte Funkel-Logik verfeinert und die Linienstärke sowie Deckkraft des Astrolabiums für eine dezentere Integration reduziert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
