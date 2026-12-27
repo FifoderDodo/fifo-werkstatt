@@ -8845,3 +8845,12 @@ Ich habe die `app.js` auf eine schlanke Composition-Logik reduziert und die Part
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 949 (27.12.2026 14:03)
+Vorher verstanden: Der Fokus liegt auf der Politur der visuellen Balance: Die HUD-Elemente werden transparenter gestaltet, um dem Nachthimmel mehr Raum zu geben, und die Sternenstaub-Partikel werden verfeinert, um den „klumpigen“ Eindruck zu vermeiden. Dabei wird auch die Meilenstein-Struktur in der PLAN.md bereinigt und auf die nächste Hauptversion vorbereitet.
+
+Ich habe die Opazität der HUD-Elemente reduziert, um die visuelle Dominanz der Benutzeroberfläche zu brechen. In der Partikel-Simulation wurden die Größen halbiert und der Shimmer-Shader für eine feinere Brillanz optimiert; zudem wurde die PLAN.md um den Politur-Meilenstein ergänzt und von Redundanzen befreit. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
