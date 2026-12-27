@@ -79,9 +79,9 @@ class Sternbild {
         );
         const linienGeo = new THREE.BufferGeometry().setFromPoints(linienPunkte);
         this.linienMat = new THREE.LineBasicMaterial({
-            color: 0x5c9cff,
+            color: 0x88bbff,
             transparent: true,
-            opacity: 0.62
+            opacity: 0.45
         });
         this.gruppe.add(new THREE.LineSegments(linienGeo, this.linienMat));
 
@@ -91,12 +91,12 @@ class Sternbild {
     funkle(zeit) {
         for (const s of this.sterne) {
             const welle = 0.5 + 0.5 * Math.sin(zeit * s.tempo + s.phase);
-            s.schein.material.opacity = 0.55 + welle * 0.4;
-            const skalierung = s.basisGroesse * (0.88 + welle * 0.28);
+            s.schein.material.opacity = 0.5 + welle * 0.35;
+            const skalierung = s.basisGroesse * (0.9 + welle * 0.2);
             s.schein.scale.set(skalierung, skalierung, 1);
-            s.kern.scale.setScalar((s.basisGroesse / 0.42) * (0.94 + welle * 0.14));
+            s.kern.scale.setScalar((s.basisGroesse / 0.42) * (0.95 + welle * 0.1));
         }
-        this.linienMat.opacity = 0.52 + 0.12 * Math.sin(zeit * 0.9);
+        this.linienMat.opacity = 0.4 + 0.05 * Math.sin(zeit * 0.5);
     }
 }
 
@@ -168,7 +168,7 @@ export function erzeugeWeltraum(szene) {
 
     // Ein kleines Dodo-Ei in der Mitte
     const eiGeo = new THREE.SphereGeometry(0.15, 16, 16);
-    const eiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 });
+    const eiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 });
     const ei = new THREE.Mesh(eiGeo, eiMat);
     szene.add(ei);
 
