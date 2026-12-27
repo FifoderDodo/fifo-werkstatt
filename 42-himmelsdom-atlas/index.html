@@ -259,8 +259,31 @@
       return sprite;
     }
 
+      // M266: Hilfsfunktion für zarte Orbittrassen
+      function erzeugeOrbittrasse(radius, farbe) {
+        const pts = [];
+        for (let i = 0; i <= 128; i++) {
+          const w = (i / 128) * Math.PI * 2;
+          pts.push(new THREE.Vector3(Math.cos(w) * radius, 0, Math.sin(w) * radius));
+        }
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const mat = new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false });
+        return new THREE.LineLoop(geo, mat);
+      }
+
+      // M266: Hilfsfunktion für Signal-Auren (pulsierende Glüheffekte)
+      function erzeugeSignalAura(farbe) {
+        const tex = erzeugePartikelTextur("kern");
+        const geo = new THREE.PlaneGeometry(2.5, 2.5);
+        const mat = new THREE.MeshBasicMaterial({ map: tex, color: farbe, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.userData.isAura = true;
+        return mesh;
+      }
+
       // 1. MARS
       const marsGruppe = new THREE.Group();
+      const marsDist = 14.8;
       const marsGeo = new THREE.SphereGeometry(0.32, 24, 24);
       const marsMat = new THREE.MeshBasicMaterial({ color: 0xff7043 });
       marsGruppe.add(new THREE.Mesh(marsGeo, marsMat));
@@ -270,6 +293,10 @@
       const marsHalo = new THREE.Mesh(marsHaloGeo, marsHaloMat);
       marsGruppe.add(marsHalo);
 
+      const marsAura = erzeugeSignalAura(0xff5722);
+      marsGruppe.add(marsAura);
+      planetenGruppe.add(erzeugeOrbittrasse(marsDist, 0xff7043));
+
       const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff8a65");
       marsLabel.position.set(0, 0.85, 0);
       marsGruppe.add(marsLabel);
@@ -277,9 +304,14 @@
 
       // 2. JUPITER
       const jupGruppe = new THREE.Group();
+      const jupDist = 18.5;
       const jupGeo = new THREE.SphereGeometry(0.48, 24, 24);
       const jupMat = new THREE.MeshBasicMaterial({ color: 0xffca28 });
       jupGruppe.add(new THREE.Mesh(jupGeo, jupMat));
+
+      const jupAura = erzeugeSignalAura(0xffca28);
+      jupGruppe.add(jupAura);
+      planetenGruppe.add(erzeugeOrbittrasse(jupDist, 0xffca28));
 
       const bandGeo = new THREE.TorusGeometry(0.49, 0.035, 8, 32);
       const bandMat = new THREE.MeshBasicMaterial({ color: 0xbcaaa4, transparent: true, opacity: 0.45 });
@@ -304,9 +336,14 @@
 
       // 3. SATURN
       const satGruppe = new THREE.Group();
+      const satDist = 23.2;
       const satGeo = new THREE.SphereGeometry(0.40, 24, 24);
       const satMat = new THREE.MeshBasicMaterial({ color: 0xffe082 });
       satGruppe.add(new THREE.Mesh(satGeo, satMat));
+
+      const satAura = erzeugeSignalAura(0xffe082);
+      satGruppe.add(satAura);
+      planetenGruppe.add(erzeugeOrbittrasse(satDist, 0xffe082));
 
       const satRingGeo = new THREE.RingGeometry(0.55, 1.15, 48);
       const satRingMat = new THREE.MeshBasicMaterial({
@@ -329,15 +366,14 @@
       szene.add(planetenGruppe);
       szene.userData.planetenGruppe = planetenGruppe;
 
-      const rEkliptik = 18.2;
       const loopPlaneten = (t) => {
         const sec = t * 0.001;
         
         let ekliptikRef = null;
+        let camRef = null;
         szene.traverse((c) => {
-          if (!ekliptikRef && c.name && c.name.toLowerCase().includes("ekliptik")) {
-            ekliptikRef = c;
-          }
+          if (!ekliptikRef && c.name && c.name.toLowerCase().includes("ekliptik")) ekliptikRef = c;
+          if (!camRef && c.isPerspectiveCamera) camRef = c;
         });
 
         if (ekliptikRef) {
@@ -351,9 +387,16 @@
         const wJup = 1.78 + sec * 0.006;
         const wSat = 6.18 + sec * 0.0025;
 
-        marsGruppe.position.set(Math.cos(wMars) * rEkliptik, 0.22 * Math.sin(sec * 0.6), Math.sin(wMars) * rEkliptik);
-        jupGruppe.position.set(Math.cos(wJup) * rEkliptik, 0.14 * Math.sin(sec * 0.4), Math.sin(wJup) * rEkliptik);
-        satGruppe.position.set(Math.cos(wSat) * rEkliptik, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * rEkliptik);
+        marsGruppe.position.set(Math.cos(wMars) * marsDist, 0.22 * Math.sin(sec * 0.6), Math.sin(wMars) * marsDist);
+        jupGruppe.position.set(Math.cos(wJup) * jupDist, 0.14 * Math.sin(sec * 0.4), Math.sin(wJup) * jupDist);
+        satGruppe.position.set(Math.cos(wSat) * satDist, 0.30 * Math.sin(sec * 0.3), Math.sin(wSat) * satDist);
+
+        // M266: Signal-Auren animieren & zur Kamera ausrichten
+        [marsAura, jupAura, satAura].forEach(aura => {
+          if (camRef) aura.quaternion.copy(camRef.quaternion);
+          aura.material.opacity = 0.15 + 0.25 * (0.5 + 0.5 * Math.sin(sec * 4.0));
+          aura.scale.setScalar(0.9 + 0.2 * Math.sin(sec * 2.5));
+        });
 
         monde.forEach((m) => {
           m.w += m.tempo * 0.025;
