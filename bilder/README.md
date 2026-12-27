@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrische Park-Miez im Nebelglück
+2026-12-27
+
+![Geometrische Park-Miez im Nebelglück](20261227-143230.svg)
+
 ### Sternenstaub-Park
 2026-12-27
 
