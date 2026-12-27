@@ -8706,3 +8706,12 @@ Uncaught SyntaxError: The requested module './SceneBootstrap.js' does not provid
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { UIOverlay, SimulationController, SceneController, startRenderLoop } fro').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 934 (27.12.2026 08:43)
+Vorher verstanden: Dieser Schritt räumt die Architektur auf, indem die `app.js` durch ein sauberes Modul-System für RenderLoop und StateSync entkoppelt wird, um die "God-Object"-Problematik zu beheben. Dabei besteht das Risiko, dass durch falsche Modul-Exports oder Import-Pfade die Initialisierung der Szene unterbrochen wird.
+
+Habe die `app.js` auf eine minimale Composition-Schicht reduziert und die Initialisierungslogik in den `SceneController` und neue `State`-Logik überführt. Der Plan wurde um den Politur-Meilenstein ergänzt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'Renderer' has already been declared
+```
