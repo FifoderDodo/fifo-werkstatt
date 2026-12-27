@@ -1107,3 +1107,7 @@
 ## Version 274 – 27.12.2026
 - Meilenstein: Politur: Entlastung der Benutzeroberfläche durch schlankeren Katalog-Container (clamp 120-175px) & transparentere HUD-Glaselemente.
 - Katalog-Container-Breite und -Höhe mittels clamp auf kompakte 120-175px verkleinert und HUD-Transparenzen für maximale Himmelsfreistellung verfeinert.
+
+## Version 275 – 27.12.2026
+- Meilenstein: M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
+- `app.js` importiert nun `erzeugeLichtPfad` und `aktualisiereLichtPfad` aus `katalogDaten.js`, erzeugt beim Start pulsierende interstellare Lichtpfade im Astrolabium-Zentrum und hält den Composition-Renderloop stabil. `PLAN.md` wurde aktualisiert.
