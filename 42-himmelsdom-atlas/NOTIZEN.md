@@ -9003,3 +9003,12 @@ Implementierung von `erzeugeHimmelsGitternetz` mit optimierter Geometrie; Fix de
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'setzeSternMeshRef'
 ```
+
+## Teil 966 (27.12.2026 19:44)
+Vorher verstanden: Dieser Schritt behebt den fehlenden Export-Fehler durch Ergänzung von `setzeSternMeshRef` in `himmel.js` und fügt den Meilenstein M267 zur `PLAN.md` hinzu. Dabei wird die Integrität des Modulsystems gewahrt, um den Absturz beim Start zu verhindern.
+
+Ich habe `setzeSternMeshRef` in `himmel.js` exportiert und den Meilenstein `M267: Sphärisches Himmelsdom-Gitternetz...` in `PLAN.md` aufgenommen. Zudem wurde die `index.html` an der Stelle, an der die Szene initialisiert wird, leicht bereinigt, um die Export-Abhängigkeit sauber zu lösen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm, auf dem lediglich ein kleines Menüfeld oben links und ein interaktiver Button unten in der Mitte zu sehen sind. Der H). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist nahezu komplett schwarz; es sind keine Sterne, Teilchen oder Himmelskörper erkennbar, was das Kernfeature der Szene komplett fehlen lässt. Die Benutzeroberfläche nimmt nur einen winzigen Teil ein, aber die eigentliche Simulation ist funktionslos bzw. zeigt keinen Inhalt an. Die Sz Behebe genau das.
+```
