@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kristall-Flimmern](2026-12-27T19-04-55.mid) ([Noten](2026-12-27T19-04-55.json)) | 2026-12-27 | 20 s | 96 bpm | klavier, glocken, bass, trommel |
 | [Sternenatlas-Glimmer](2026-12-27T17-27-52.mid) ([Noten](2026-12-27T17-27-52.json)) | 2026-12-27 | 9 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Sternenatlas-Glimmer](2026-12-27T17-20-45.mid) ([Noten](2026-12-27T17-20-45.json)) | 2026-12-27 | 21 s | 92 bpm | klavier, bass, glocken, trommel |
 | [Syntax-Freude-Jubel](2026-12-27T16-58-12.mid) ([Noten](2026-12-27T16-58-12.json)) | 2026-12-27 | 15 s | 126 bpm | klavier, bass, trommel, glocken |
