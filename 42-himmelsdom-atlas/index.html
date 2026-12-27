@@ -8,13 +8,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #030714; height: 100%; width: 100%; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; width: 100vw; height: 100vh; }
-    .hud-glas { background: rgba(3, 8, 20, 0.18); border: 1px solid rgba(140, 205, 255, 0.10); border-radius: 8px; backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(0, 5, 20, 0.4), inset 0 0 12px rgba(100, 180, 255, 0.05); color: #d8e8ff; transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1); }
-    .hud-glas:hover { background: rgba(4, 12, 28, 0.40); border-color: rgba(160, 220, 255, 0.25); box-shadow: 0 10px 32px rgba(0, 120, 255, 0.18), inset 0 0 16px rgba(100, 200, 255, 0.1); }
+    .hud-glas { background: rgba(3, 8, 20, 0.12); border: 1px solid rgba(140, 205, 255, 0.08); border-radius: 8px; backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(0, 5, 20, 0.25), inset 0 0 8px rgba(100, 180, 255, 0.03); color: #d8e8ff; transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1); }
+    .hud-glas:hover { background: rgba(4, 12, 28, 0.35); border-color: rgba(160, 220, 255, 0.20); box-shadow: 0 8px 24px rgba(0, 120, 255, 0.14), inset 0 0 12px rgba(100, 200, 255, 0.08); }
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 20px; left: 20px; width: clamp(140px, 15vw, 220px); max-height: 35vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 8px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.85; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.4); backdrop-filter: blur(12px); border-radius: 8px; border: 1px solid rgba(140, 200, 255, 0.2); }
-    #katalogContainer:hover { opacity: 0.92; background: rgba(4, 14, 32, 0.45); border-color: rgba(140, 200, 255, 0.12); }
+    #katalogContainer { position: absolute; top: 16px; left: 16px; width: clamp(120px, 12vw, 175px); max-height: 28vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.78rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.72; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.22); backdrop-filter: blur(10px); border-radius: 6px; border: 1px solid rgba(140, 200, 255, 0.12); }
+    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 14, 32, 0.55); border-color: rgba(140, 200, 255, 0.25); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
