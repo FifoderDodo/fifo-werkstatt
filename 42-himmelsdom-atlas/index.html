@@ -640,16 +640,50 @@
       requestAnimationFrame(loopStrukturen);
     }
 
+    // M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung
+    function erzeugeHimmelsGitternetz(szene) {
+      const gitterGruppe = new THREE.Group();
+      const radius = 95;
+      const material = new THREE.LineBasicMaterial({ color: 0x406080, transparent: true, opacity: 0.15, depthWrite: false });
+      
+      // Längenkreise (Meridiane)
+      for (let i = 0; i < 12; i++) {
+        const geo = new THREE.BufferGeometry().setFromPoints(new Array(65).fill(0).map((_, j) => {
+          const phi = (j / 64) * Math.PI;
+          const theta = (i / 12) * Math.PI * 2;
+          return new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
+        }));
+        gitterGruppe.add(new THREE.Line(geo, material));
+      }
+      
+      // Breitenkreise (Parallelen)
+      for (let i = 1; i < 6; i++) {
+        const phi = (i / 6) * Math.PI;
+        const r = radius * Math.sin(phi);
+        const y = radius * Math.cos(phi);
+        const geo = new THREE.BufferGeometry().setFromPoints(new Array(65).fill(0).map((_, j) => {
+          const theta = (j / 64) * Math.PI * 2;
+          return new THREE.Vector3(r * Math.cos(theta), y, r * Math.sin(theta));
+        }));
+        gitterGruppe.add(new THREE.Line(geo, material));
+        const geo2 = geo.clone(); gitterGruppe.add(new THREE.Line(geo2.applyMatrix4(new THREE.Matrix4().makeScale(1, -1, 1)), material));
+      }
+      szene.add(gitterGruppe);
+      szene.userData.gitterGruppe = gitterGruppe;
+    }
+
     // Interzeptiere jede Szene beim Hinzufügen von Objekten
     const origAdd = THREE.Scene.prototype.add;
     THREE.Scene.prototype.add = function(...args) {
       const res = origAdd.apply(this, args);
-      if (this.isScene) {
-        if (!astroInitialisiert) baueAstrolabiumWintersechseck(this);
-        if (!planetenInitialisiert) bauePlanetenEphemeriden(this);
-      if (!partikelInitialisiert) bauePartikelMaterialien(this);
-      if (!strukturenInitialisiert) baueGalaktischeStrukturen(this);
-    }
+      if (this.isScene && !this.userData.initDone) {
+        this.userData.initDone = true;
+        baueAstrolabiumWintersechseck(this);
+        bauePlanetenEphemeriden(this);
+        bauePartikelMaterialien(this);
+        baueGalaktischeStrukturen(this);
+        erzeugeHimmelsGitternetz(this);
+      }
       return res;
     };
   </script>
