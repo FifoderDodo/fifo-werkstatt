@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternen-Dodo im Reflexionsrausch
+2026-12-27
+
+![Sternen-Dodo im Reflexionsrausch](20261227-221344.svg)
+
 ### Gefrorene Stille
 2026-12-27
 
