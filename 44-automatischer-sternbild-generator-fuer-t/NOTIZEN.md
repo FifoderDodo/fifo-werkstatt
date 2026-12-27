@@ -395,3 +395,12 @@ In `sternbild.js` wurde die Opazität der Verbindungslinien leicht reduziert und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 44 (27.12.2026 18:27)
+Vorher verstanden: Der aktuelle Stand ist zwar gut, aber es fehlen noch kleine Feinschliff-Details wie das Entfernen von hart kodierten `import`-Anweisungen im Quellcode für eine saubere globale THREE.js-Integration. Ich werde die Import-Zeilen für Three.js in den Modulen finalisieren und sicherstellen, dass `THREE` global korrekt genutzt wird, um die Wartbarkeit und Robustheit zu erhöhen.
+
+Habe alle expliziten `import`-Anweisungen für `three` entfernt und die Nutzung der globalen `THREE`-Variable sichergestellt, da das Projekt auf ein globales Three.js-Environment setzt. Das Projekt ist nun vollständig und sauber abgeschlossen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne wirkt sehr reduziert und fast schon künstlich simpel für eine 3D-Szene. Die Verbindungslinien sind sehr dünn und wirken nicht harmonisch integriert. Der Hintergrund ist sehr dunkel und flach, was dem '3D-Gefühl' entgegenwirkt. Das UI ist funktional, aber sehr einfach gehal Behebe genau das.
+```
