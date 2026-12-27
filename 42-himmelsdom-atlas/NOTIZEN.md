@@ -8854,3 +8854,12 @@ Ich habe die Opazität der HUD-Elemente reduziert, um die visuelle Dominanz der 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 950 (27.12.2026 14:10)
+Vorher verstanden: Ich werde die Sternpunkt-Brillanz schärfen und die HUD-Transparenz vereinheitlichen, um die "klumpige" Optik zu beseitigen. Dabei konzentriere ich mich auf die Verfeinerung der Partikel-Shader und der Canvas-Texturen, um einen echten Mikro-Glimmer-Effekt zu erzielen.
+
+Ich habe die Partikel-Texturen für schärfere Kerne optimiert und den Puls-Shader mit einer Potenzfunktion für kristallineres Funkeln ausgestattet. Das HUD wurde durch reduzierte Basis-Opazität und subtilere Rahmen noch weiter in den Hintergrund gerückt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
