@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Wolkenhimmel-Jubel](2026-12-27T11-11-39.mid) ([Noten](2026-12-27T11-11-39.json)) | 2026-12-27 | 38 s | 100 bpm | glocken, floete, klavier, bass, trommel |
 | [Eiskristall-Gezappel](2026-12-27T10-17-55.mid) ([Noten](2026-12-27T10-17-55.json)) | 2026-12-27 | 31 s | 122 bpm | glocken, harfe, klavier, bass, trommel |
 | [Kuppelfrost](2026-12-27T09-14-07.mid) ([Noten](2026-12-27T09-14-07.json)) | 2026-12-27 | 34 s | 114 bpm | bass, synth_lead, geige, glocken, trommel |
 | [Kuppelfrost](2026-12-27T09-01-35.mid) ([Noten](2026-12-27T09-01-35.json)) | 2026-12-27 | 18 s | 106 bpm | cello, marimba, floete, glocken |
