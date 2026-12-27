@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(12, 28, 60, 0.32); color: #c0e0ff; border: 1px solid rgba(130, 190, 255, 0.18); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.70rem; font-weight: 500; transition: all 0.2s; }
     .hud-knopf:hover { background: rgba(30, 75, 145, 0.75); border-color: rgba(190, 235, 255, 0.55); color: #ffffff; box-shadow: 0 0 10px rgba(100, 180, 255, 0.3); }
     .hud-knopf.aktiv { background: linear-gradient(135deg, rgba(45, 105, 210, 0.7), rgba(25, 75, 165, 0.85)); border-color: rgba(190, 235, 255, 0.65); color: #ffffff; box-shadow: 0 0 12px rgba(90, 175, 255, 0.35); }
-    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 5px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.65; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.15); backdrop-filter: blur(8px); border-radius: 5px; border: 1px solid rgba(140, 200, 255, 0.08); }
-    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 14, 32, 0.55); border-color: rgba(140, 200, 255, 0.25); }
+    #katalogContainer { position: absolute; top: 12px; left: 12px; width: 155px; max-height: 25vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 5px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.35; transition: opacity 0.3s ease, background 0.3s ease; pointer-events: auto; background: rgba(3, 8, 20, 0.08); backdrop-filter: blur(6px); border-radius: 5px; border: 1px solid rgba(140, 200, 255, 0.05); }
+    #katalogContainer:hover { opacity: 0.92; background: rgba(4, 14, 32, 0.65); border-color: rgba(140, 200, 255, 0.20); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -380,13 +380,13 @@
       const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
       if (typ === "kern") {
         grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-        grad.addColorStop(0.12, "rgba(200, 235, 255, 0.9)");
-        grad.addColorStop(0.4, "rgba(80, 140, 255, 0.15)");
+        grad.addColorStop(0.06, "rgba(200, 240, 255, 0.95)");
+        grad.addColorStop(0.25, "rgba(80, 145, 255, 0.12)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       } else {
-        grad.addColorStop(0, "rgba(255, 248, 230, 0.9)");
-        grad.addColorStop(0.25, "rgba(210, 160, 255, 0.5)");
-        grad.addColorStop(0.6, "rgba(70, 110, 255, 0.1)");
+        grad.addColorStop(0, "rgba(255, 250, 240, 0.8)");
+        grad.addColorStop(0.15, "rgba(210, 165, 255, 0.35)");
+        grad.addColorStop(0.5, "rgba(70, 120, 255, 0.05)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       }
       ctx.fillStyle = grad;
@@ -437,23 +437,23 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.85,
+        size: 0.38,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.75,
+        opacity: 0.85,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
       });
 
-      // M264 Politur: Verfeinerter Shader-Hook für organischeres Glitzern
+      // Politur: Hochfrequentes, kristallines Funkeln (Micro-Glimmer)
       matMikro.onBeforeCompile = (shader) => {
         shader.uniforms.uZeit = { value: 0 };
         shader.vertexShader = `uniform float uZeit;\nattribute float size;\nvarying float vSzin;\n` + shader.vertexShader;
         shader.vertexShader = shader.vertexShader.replace(
           `gl_PointSize = size;`,
-          `gl_PointSize = size * (0.75 + 0.55 * sin(uZeit * 1.8 + position.x * 0.15 + position.z * 0.12));\nvSzin = 0.6 + 0.4 * sin(uZeit * 3.2 + position.y * 0.25);`
+          `gl_PointSize = size * (0.8 + 0.6 * pow(sin(uZeit * 2.4 + position.x * 1.2 + position.z * 0.8), 6.0));\nvSzin = 0.5 + 0.5 * pow(sin(uZeit * 4.0 + position.y * 0.5), 10.0);`
         );
         shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
         shader.fragmentShader = shader.fragmentShader.replace(
@@ -499,13 +499,14 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 1.15,
+        size: 0.65,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.22,
         blending: THREE.AdditiveBlending,
-        depthWrite: false
+        depthWrite: false,
+        sizeAttenuation: true
       });
 
       const punkteFilament = new THREE.Points(geoFilament, matFilament);
