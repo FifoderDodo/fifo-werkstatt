@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelslicht: Sternenstrahlen am Himmelsdom
 2026-12-27
 
-![Serie Himmelslicht: Sternenstrahlen am Himmelsdom](20261227-092248.svg)
+![Serie Himmelslicht: Sternenstrahlen am Himmelsdom](20261227-092909.svg)
 
 ### Sockenfrühstück am Essladen
 2026-12-27
