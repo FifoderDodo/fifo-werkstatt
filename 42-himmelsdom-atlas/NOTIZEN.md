@@ -8769,3 +8769,15 @@ Vorher verstanden: Dieser Schritt schließt M261 ab, indem `app.js` als reiner C
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 941 (27.12.2026 11:18)
+Vorher verstanden: Ich implementiere den Ambienten Sound-Layer (Tiefenraum-Resonanz) und das interaktive Audio-Feedback. Dabei ist die größte Hürde die Autoplay-Restriktion von Browsern, die einen expliziten User-Klick erfordert, um den AudioContext zu starten.
+
+Implementierung der Web-Audio-Synthese in `infokarte.js` (tiefe Oszillatoren für Raum-Resonanz und FM-Synthese für Stern-Feedback), Bereinigung der `PLAN.md`-Duplikate und Hinzufügen eines visuellen Ambiente-Indikators im HUD. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier '_audioCtx' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: 'let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: 'let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: infokarte.js (ALT-Text nicht genau einmal gefunden: 'let _aktuellesSternbild = null, _aktuellesKapitel = 0, _speicherTimer = null, _a').)
+```
