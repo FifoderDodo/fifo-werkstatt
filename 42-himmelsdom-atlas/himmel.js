@@ -56,6 +56,10 @@ export function erzeugeDeepSkyObjekte(zielGruppe) {
   // Deep-Sky-Logik Implementierung folgt...
 }
 
+let _sternMesh = null;
+export function setzeSternMeshRef(mesh) { _sternMesh = mesh; }
+export function gibSternMesh() { return _sternMesh; }
+
 export function erzeugeDeepSpaceNebel(zielGruppe) {
   if (!zielGruppe) return;
 }
