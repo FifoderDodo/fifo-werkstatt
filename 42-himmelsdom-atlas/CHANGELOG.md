@@ -1128,3 +1128,7 @@
 ## Version 279 – 27.12.2026
 - Meilenstein: M265: Zentrums-Entblendung & galaktische Struktur-Schärfung (harmonische Verdichtung des Milchstraßen-Kerns mit differenzierten Dunkelnebel-Arealen).
 - `baueGalaktischeStrukturen` in `index.html` integriert, um Dunkelnebel und Kernschärfe zu simulieren. `entblendeZentrumswolken` für besseren Kontrast nachjustiert.
+
+## Version 280 – 27.12.2026
+- Meilenstein: M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
+- Orbittrassen-Opaizität auf 0.24 angehoben, Signal-Auren vergrößert und Partikel-Texturen für mehr Brillanz geschärft. PLAN.md aktualisiert und M266 abgehakt. Den Fehler gleich repariert.
