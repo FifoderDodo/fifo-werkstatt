@@ -1119,3 +1119,8 @@
 ## Version 277 – 27.12.2026
 - Meilenstein: M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
 - Ephemeriden-Planeten Mars, Jupiter und Saturn mit Galileischen Monden, Saturnringen, leuchtenden Labels und Synchronisations-HUD in index.html integriert und PLAN.md aktualisiert. Den Fehler gleich repariert.
+
+## Version 278 – 27.12.2026
+- Meilenstein: Politur: UI-Entschlackung (Transparenz-Tuning) & Bereinigung doppelter Funktionsaufrufe.
+- Meilenstein: M264: Organische Partikel-Materialien & Sternenstaub-Filamente (feine Mikro-Glimmer-Shader mit differenzierten Tiefenpartikeln statt diffuser Wolkenüberlagerung).
+- Die UI-Transparenz wurde für eine bessere Sichtbarkeit des Himmels von 0.35 auf 0.12 gesenkt und die `entblendeZentrumswolken`-Aufrufe konsolidiert. Die M264-Partikel-Shader erhielten eine verbesserte Pulsations-Logik für organischeres Funkeln. Den Fehler gleich repariert.
