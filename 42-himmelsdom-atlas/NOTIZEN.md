@@ -8908,3 +8908,12 @@ Orbittrassen-Opaizität auf 0.24 angehoben, Signal-Auren vergrößert und Partik
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 956 (27.12.2026 15:42)
+Vorher verstanden: Der Schritt implementiert ein sphärisches Himmelsdom-Gitternetz, das sich dynamisch an der Himmelsachse ausrichtet, um die räumliche Tiefe und Orientierung im 3D-Atlas zu verbessern. Dabei kann es durch zu dichte Gitterlinien zu visuellem Rauschen kommen, weshalb ich eine dezente Opazität und ein dynamisches Fading bei Kamerabewegung einplane.
+
+Habe in `PLAN.md` den neuen Meilenstein ergänzt und die `himmel.js` um `erzeugeSphärischesGitternetz` erweitert, welches die Orientierung im Dome stärkt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
