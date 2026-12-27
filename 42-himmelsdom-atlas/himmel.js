@@ -80,11 +80,11 @@ export function erzeugeHimmelsGitternetz(szene) {
   const gitterGruppe = new THREE.Group();
   gitterGruppe.name = "HimmelsdomGitter";
   gitterGruppe.visible = false;
+  gitterGruppe.renderOrder = 10;
   
   const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.15, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
   
-  // Meridiane (Längenkreise)
   for (let i = 0; i < 12; i++) {
     const theta = (i / 12) * Math.PI * 2;
     const pts = [];
@@ -95,7 +95,6 @@ export function erzeugeHimmelsGitternetz(szene) {
     gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
   }
   
-  // Parallelen (Breitenkreise)
   for (let i = 1; i < 6; i++) {
     const phi = (i / 6) * Math.PI;
     const r = radius * Math.sin(phi);
@@ -107,5 +106,8 @@ export function erzeugeHimmelsGitternetz(szene) {
     }
     gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
   }
+  
+  // M267: Dynamische Pol-Ausrichtung (Inklination der Erdachse 23.5°)
+  gitterGruppe.rotation.x = 23.5 * Math.PI / 180;
   szene.add(gitterGruppe);
 }
