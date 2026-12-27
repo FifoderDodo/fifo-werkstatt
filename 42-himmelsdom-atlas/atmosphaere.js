@@ -480,9 +480,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.45;
   const clusterPos = [], clusterFarben = [], clusterStaerke = [];
   const galaxieBasis = new THREE.Color(0x3060a0);
-  sternbilder.forEach((sb) => {
-    const mag = typeof sb.mag === "number" ? sb.mag : 2.5;
-    const magFaktor = Math.max(0.4, 1.1 - (mag - 1.0) * 0.1);
+    sternbilder.forEach((sb) => {
     const zentrum = new THREE.Vector3();
     const gesehen = new Set();
     if (sb.indices) {
@@ -490,10 +488,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
         [a, b].forEach(idx => {
           if (!gesehen.has(idx)) {
             gesehen.add(idx);
-            if (sternPositionen[idx]) {
-              zentrum.add(sternPositionen[idx]);
-              if (idx < anzahlSterne) sternClusterFaktor[idx] = Math.min(0.8, magFaktor * 0.6);
-            }
+            if (sternPositionen[idx]) zentrum.add(sternPositionen[idx]);
           }
         });
       });
@@ -503,8 +498,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
       clusterPos.push(zentrum.x, zentrum.y, zentrum.z);
       const farbe = new THREE.Color(sb.farbe || 0x88aaff).lerp(galaxieBasis, 0.6);
       clusterFarben.push(farbe.r, farbe.g, farbe.b);
-      const distFaktor = 1.0 / Math.max(1.0, zentrum.length() * 0.08);
-      clusterStaerke.push(0.04 * magFaktor * distFaktor);
+      clusterStaerke.push(0.05);
     }
   });
   if (intensitaetAttr) { intensitaetAttr.array.set(sternClusterFaktor); intensitaetAttr.needsUpdate = true; }
