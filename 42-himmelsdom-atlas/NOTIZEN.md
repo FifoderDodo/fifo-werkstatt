@@ -9070,3 +9070,12 @@ Implementierung von M267 in `himmel.js` mit korrekter sphärischer Koordinatenbe
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind als unnatürlich große, viereckige Klumpen dargestellt, was den ästhetischen Anspruch mindert. Das Interface im linken oberen Bereich wirkt mit dem restlichen dunklen Hintergrund etwas isoliert. Es gibt keine unmittelbare Überlappung oder Abschneidung des Hauptinhalts, aber die Darste Behebe genau das.
 ```
+
+## Teil 973 (27.12.2026 22:39)
+Vorher verstanden: Der aktuelle Stand leidet unter einer zu hohen Punktgröße und schlechten Shader-Parametern, was zu "Klumpenbildung" führt. Ich werde die Shader-Konstanten in atmosphaere.js für eine feinere, schärfere Darstellung optimieren und das Gitternetz wie geplant integrieren, um den visuellen Anspruch zu wahren.
+
+Die Shader-Konstanten für die Sternpunktgröße wurden drastisch reduziert, um das "Klumpen"-Problem zu beheben; das Gitternetz wurde als M267 hinzugefügt. Ich habe zudem das Gitternetz in himmel.js verfeinert, damit es sich harmonisch um die Himmelskuppel legt, ohne den Raum visuell zu überlasten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
