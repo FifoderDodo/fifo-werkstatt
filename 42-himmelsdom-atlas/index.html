@@ -41,10 +41,10 @@
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
     .hinweis-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 3px 14px; border-radius: 12px; background: rgba(3, 8, 20, 0.22); border: 1px solid rgba(100, 160, 255, 0.12); color: #a4c8ff; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; pointer-events: none; backdrop-filter: blur(12px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); opacity: 0.65; transition: opacity 0.4s ease; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.05) 0%, rgba(3, 7, 18, 0.15) 100%); }
-    /* M265: Sektor-Radar massiv reduziert und ins Layout integriert */
+    /* M265: Sektor-Radar sichtbar gemacht */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
-      opacity: 0.12 !important;
-      transform: scale(0.65) !important;
+      opacity: 0.8 !important;
+      transform: scale(1.0) !important;
       filter: none !important;
       transition: opacity 0.6s ease !important;
     }
@@ -58,10 +58,10 @@
       padding: 8px 10px !important;
       right: 20px !important;
       top: 20px !important;
-      background: rgba(3, 9, 22, 0.05) !important;
+      background: rgba(3, 9, 22, 0.6) !important;
       backdrop-filter: blur(4px) !important;
-      opacity: 0.25 !important;
-      border: 1px solid rgba(140, 205, 255, 0.05) !important;
+      opacity: 0.9 !important;
+      border: 1px solid rgba(140, 205, 255, 0.4) !important;
       border-radius: 4px !important;
       box-shadow: none !important;
       transition: opacity 0.4s ease, background 0.4s ease !important;
@@ -117,13 +117,13 @@
       <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
     </div>
   </div>
-  <div class="nebel-glow-vignette"></div>
-  <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
-  <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-  <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
-  <script type="module">
-    // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck
-    let astroInitialisiert = false;
+    <div class="nebel-glow-vignette" style="background: radial-gradient(circle at 50% 50%, rgba(10, 20, 45, 0.02) 0%, rgba(3, 5, 10, 0.08) 100%);"></div>
+    <div id="hinweisBox" class="hinweis-box">Ziehen: Drehen • Stern wählen</div>
+    <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+    <div id="shaderRegistryPanel" class="hud-glas" style="display:none;position:fixed;top:12px;right:12px;width:280px;max-height:40vh;overflow-y:auto;z-index:900;padding:8px 10px;font-size:0.6rem;font-family:monospace;line-height:1.4;background:rgba(4, 10, 26, 0.7);"></div>
+    <script type="module">
+      // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck & Clipping-Fix
+      let astroInitialisiert = false;
 
     function baueAstrolabiumWintersechseck(szene) {
       if (astroInitialisiert || szene.userData.astrolabiumGruppe) return;
@@ -171,10 +171,10 @@
       // Zarte Sternknotenpunkte
       const knotenGeo = new THREE.BufferGeometry().setFromPoints(astroSterne);
       const knotenMat = new THREE.PointsMaterial({
-        color: 0xe0f2fe,
-        size: 0.75,
+        color: 0xffffff,
+        size: 1.5,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.9,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -197,6 +197,10 @@
       astroGruppe.add(new THREE.Line(ringGeo, ringMat));
 
       szene.add(astroGruppe);
+      szene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const licht = new THREE.DirectionalLight(0xffffff, 1.2);
+      licht.position.set(50, 50, 50);
+      szene.add(licht);
       szene.userData.astrolabiumGruppe = astroGruppe;
       szene.userData.hexLinie = hexLinie;
 
@@ -479,11 +483,11 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.15,
+        size: 0.45,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
+        opacity: 1.0,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -551,11 +555,11 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 0.45,
+        size: 0.65,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.6,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -567,13 +571,13 @@
       szene.add(partikelGruppe);
       szene.userData.partikelGruppe = partikelGruppe;
 
-      // M265: Politur: Entblendung & Glättung überstrahlender Zentrumswolken (differenziert)
+      // M265: Politur: Sichtbarkeit der Zentrumswolken erhöht
       const entblendeZentrumswolken = () => {
         szene.traverse((obj) => {
           if (!obj.isMesh || !obj.material) return;
           const n = (obj.name || "").toLowerCase();
           if (n.includes("nebel") || n.includes("gas") || n.includes("wolke") || n.includes("dust")) {
-            obj.material.opacity = n.includes("kern") ? 0.22 : 0.06;
+            obj.material.opacity = n.includes("kern") ? 0.6 : 0.3;
             obj.material.transparent = true;
             obj.material.depthWrite = false;
           }
@@ -640,21 +644,22 @@
     }
 
 
-    // Interzeptiere jede Szene beim Hinzufügen von Objekten
-    const origAdd = THREE.Scene.prototype.add;
-    THREE.Scene.prototype.add = function(...args) {
-      const res = origAdd.apply(this, args);
-      if (this.isScene && !this.userData.initDone) {
-        this.userData.initDone = true;
-        baueAstrolabiumWintersechseck(this);
-        bauePlanetenEphemeriden(this);
-        bauePartikelMaterialien(this);
-      baueGalaktischeStrukturen(this);
-      erzeugeHimmelsGitternetz(this);
-    }
-      return res;
-    };
-  </script>
+      // Interzeptiere jede Szene beim Hinzufügen von Objekten & Kamera-Fix
+      const origAdd = THREE.Scene.prototype.add;
+      THREE.Scene.prototype.add = function(...args) {
+        if (this.isPerspectiveCamera) { this.far = 500; this.updateProjectionMatrix(); }
+        const res = origAdd.apply(this, args);
+        if (this.isScene && !this.userData.initDone) {
+          this.userData.initDone = true;
+          baueAstrolabiumWintersechseck(this);
+          bauePlanetenEphemeriden(this);
+          bauePartikelMaterialien(this);
+          baueGalaktischeStrukturen(this);
+          erzeugeHimmelsGitternetz(this);
+        }
+        return res;
+      };
+    </script>
     <script type="module">
     import { initialisiere } from "./app.js";
     initialisiere();
