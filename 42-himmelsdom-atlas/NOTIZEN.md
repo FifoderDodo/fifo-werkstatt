@@ -8872,3 +8872,12 @@ Ich habe einen Politur-Meilenstein in den Plan eingefügt, den Mikro-Glimmer-Sha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 952 (27.12.2026 14:49)
+Vorher verstanden: Der Fokus liegt auf der visuellen Entschlackung der Benutzeroberfläche (Politur), um die Überlagerung des Himmels zu minimieren, gefolgt von der Implementierung der mikro-animierten Sternenstaub-Partikel (M264). Ein Risiko ist, dass zu geringe Opazität die Bedienbarkeit erschwert oder die Partikel-Shader die Performance auf schwächeren Systemen drücken.
+
+Die UI-Transparenz wurde für eine bessere Sichtbarkeit des Himmels von 0.35 auf 0.12 gesenkt und die `entblendeZentrumswolken`-Aufrufe konsolidiert. Die M264-Partikel-Shader erhielten eine verbesserte Pulsations-Logik für organischeres Funkeln. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
