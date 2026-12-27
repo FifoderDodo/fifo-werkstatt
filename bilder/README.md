@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Neon-Himmelsdom
+2026-12-27
+
+![Neon-Himmelsdom](20261227-181016.svg)
+
 ### Sternbild über dem Park
 2026-12-27
 
