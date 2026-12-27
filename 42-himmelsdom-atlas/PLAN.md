@@ -93,9 +93,9 @@
 - [x] M259: Astrolabium-Expansion & Wintersechseck-Integration als zentrales 3D-Leitelement.
 - [x] M260: HUD-Entschlackung (Rechtsseitige Transparenz-Kur zur Freistellung des Nachthimmels).
 - [x] Politur: Entlastung der Benutzeroberfläche durch schlankeren Katalog-Container (clamp 120-175px) & transparentere HUD-Glaselemente.
-- [ ] M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
+- [x] M261: Radikale `app.js`-Entkopplung (Composition-Layer) & Stabilisierung der `RenderPipeline`.
 - [ ] M262: Ambienter Sound-Layer (Tiefenraum-Resonanz) & interaktives Audio-Feedback bei Stern-Berührung.
 - [ ] M263: Globaler Ephemeriden-Sync für exakte Planeten-Positionen (Mars, Jupiter, Saturn).
 
 ## Nächstes Mal
-M260 abgeschlossen: HUD-Transparenz optimiert (Sichtfeld rechts befreit) und Astrolabium-Animationen verfeinert. Start der Architektur-Konsolidierung in Version 290.
+M261 abgeschlossen: `app.js` vollständig als schlanker Composition-Layer entkoppelt, RenderPipeline stabilisiert und mit aktiven interstellar leuchtenden Lichtpfaden (`aktualisiereLichtPfad`) visuell im 3D-Raum inszeniert.
