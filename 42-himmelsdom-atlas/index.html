@@ -421,23 +421,21 @@
 
     function erzeugePartikelTextur(typ = "glimmer") {
       const c = document.createElement("canvas");
-      c.width = 64; c.height = 64;
+      c.width = 128; c.height = 128;
       const ctx = c.getContext("2d");
-      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
       if (typ === "kern") {
-        // Schärferer Kern gegen Klumpenbildung
-        grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-        grad.addColorStop(0.04, "rgba(210, 245, 255, 0.98)");
-        grad.addColorStop(0.12, "rgba(100, 160, 255, 0.25)");
-        grad.addColorStop(0.65, "rgba(0, 0, 0, 0)");
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
+        grad.addColorStop(0.2, "rgba(200, 230, 255, 0.6)");
+        grad.addColorStop(0.5, "rgba(100, 150, 255, 0.1)");
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       } else {
-        grad.addColorStop(0, "rgba(255, 252, 245, 0.9)");
-        grad.addColorStop(0.10, "rgba(220, 180, 255, 0.45)");
-        grad.addColorStop(0.35, "rgba(80, 130, 255, 0.08)");
+        grad.addColorStop(0, "rgba(255, 250, 240, 0.5)");
+        grad.addColorStop(0.4, "rgba(100, 180, 255, 0.1)");
         grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       }
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 64, 64);
+      ctx.fillRect(0, 0, 128, 128);
       return new THREE.CanvasTexture(c);
     }
 
@@ -474,39 +472,41 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(groessenMikro, 1));
 
         const matMikro = new THREE.PointsMaterial({
-        size: 0.85,
+        size: 1.2,
         map: erzeugePartikelTextur("kern"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.95,
-        alphaTest: 0.1,
+        opacity: 0.85,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
-        sizeAttenuation: true
+        sizeAttenuation: true,
+        alphaTest: 0.01
       });
 
-      // M264: Organisches, spektrales Funkeln (Micro-Glimmer mit differenzierter Frequenz pro Partikel)
+      // M264/M267: Fix: Shader-Kompilierung für feine Sternenpunkte stabilisiert
       matMikro.onBeforeCompile = (shader) => {
         shader.uniforms.uZeit = { value: 0 };
-        shader.vertexShader = `
-          uniform float uZeit;
-          attribute float size;
-          varying float vSzin;
-          float hash(float n) { return fract(sin(n) * 43758.5453123); }
-        \n` + shader.vertexShader;
+        shader.vertexShader = shader.vertexShader.replace(
+          `#include <common>`,
+          `#include <common>
+           uniform float uZeit;
+           attribute float size;
+           varying float vPuls;
+           float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`
+        );
         shader.vertexShader = shader.vertexShader.replace(
           `gl_PointSize = size;`,
-          `
-          float h = hash(position.x * 12.9898 + position.y * 78.233);
-          float puls = pow(0.5 + 0.5 * sin(uZeit * (1.5 + h * 1.0) + h * 6.28), 8.0);
-          gl_PointSize = size * (1.2 + 2.0 * puls);
-          vSzin = 0.5 + 0.5 * puls;
-          `
+          `gl_PointSize = size * (1.0 + 0.5 * sin(uZeit * 2.0 + hash(position.xy) * 6.28));
+           vPuls = 0.5 + 0.5 * sin(uZeit * 2.0 + hash(position.xy) * 6.28);`
         );
-        shader.fragmentShader = `varying float vSzin;\n` + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace(
+          `void main() {`,
+          `varying float vPuls;
+           void main() {`
+        );
         shader.fragmentShader = shader.fragmentShader.replace(
           `gl_FragColor = vec4( outgoingLight, diffuseColor.a );`,
-          `gl_FragColor = vec4( outgoingLight, diffuseColor.a * vSzin );`
+          `gl_FragColor = vec4( outgoingLight, diffuseColor.a * (0.8 + 0.2 * vPuls) );`
         );
         matMikro.userData.shader = shader;
       };
@@ -566,12 +566,9 @@
       // M265: Politur: Sichtbarkeit der Zentrumswolken erhöht
       const entblendeZentrumswolken = () => {
         szene.traverse((obj) => {
-          if (!obj.isMesh || !obj.material) return;
-          const n = (obj.name || "").toLowerCase();
-          if (n.includes("nebel") || n.includes("gas") || n.includes("wolke") || n.includes("dust")) {
-            obj.material.opacity = n.includes("kern") ? 0.6 : 0.3;
-            obj.material.transparent = true;
-            obj.material.depthWrite = false;
+          if (obj.isMesh && obj.material && obj.name.includes("nebel")) {
+             obj.material.opacity = 0.2;
+             obj.material.transparent = true;
           }
         });
       };
