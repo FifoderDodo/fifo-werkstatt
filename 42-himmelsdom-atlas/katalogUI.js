@@ -2,6 +2,7 @@
 import { Store, Events } from "./app.js";
 import { exportiereAtlasSerie } from "./kameraSteuerung.js";
 import { gibSternPositionen } from "./himmel.js";
+import { spieleSternBeruehrungKlang } from "./infokarte.js";
 
 const STORAGE_NOTIZEN = "himmelsdom-notizen";
 const STORAGE_LESEZEICHEN = "himmelsdom-lesezeichen";
@@ -176,10 +177,12 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
   const ray = new THREE.Raycaster();
   ray.params.Points.threshold = 2.15;
   const maus = new THREE.Vector2();
+  let letzterHoverStern = -1;
 
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (istZiehenAktiv && istZiehenAktiv()) {
       tip.style.display = "none";
+      letzterHoverStern = -1;
       return;
     }
     const rect = renderer.domElement.getBoundingClientRect();
@@ -188,8 +191,15 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
     ray.setFromCamera(maus, kamera);
     const hits = ray.intersectObject(sternMesh);
     if (hits.length > 0) {
-      const sb = sternZuSternbild.get(hits[0].index);
+      const idx = hits[0].index;
+      const sb = sternZuSternbild.get(idx);
       if (sb) {
+        if (letzterHoverStern !== idx) {
+          letzterHoverStern = idx;
+          if (typeof spieleSternBeruehrungKlang === "function") {
+            spieleSternBeruehrungKlang(sb, idx);
+          }
+        }
         tip.textContent = `${sb.name} (${sb.latein || ""})`;
         tip.style.left = `${Math.min(window.innerWidth - 180, e.clientX + 14)}px`;
         tip.style.top = `${Math.max(10, e.clientY - 24)}px`;
@@ -197,6 +207,7 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
         return;
       }
     }
+    letzterHoverStern = -1;
     tip.style.display = "none";
   });
 }
