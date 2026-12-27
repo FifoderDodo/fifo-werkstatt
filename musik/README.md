@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Tanz](2026-12-27T23-28-45.mid) ([Noten](2026-12-27T23-28-45.json)) | 2026-12-27 | 10 s | 92 bpm | klavier, bass, glocken, cello, floete |
 | [Frostiges Funkeln](2026-12-27T22-03-30.mid) ([Noten](2026-12-27T22-03-30.json)) | 2026-12-27 | 8 s | 114 bpm | klavier, bass, glocken, trommel |
 | [Frostiges Funkeln](2026-12-27T21-55-18.mid) ([Noten](2026-12-27T21-55-18.json)) | 2026-12-27 | 9 s | 108 bpm | klavier, cello, glocken, trommel |
 | [Kosmischer Glanz](2026-12-27T20-57-34.mid) ([Noten](2026-12-27T20-57-34.json)) | 2026-12-27 | 23 s | 124 bpm | klavier, bass, trommel, glocken |
