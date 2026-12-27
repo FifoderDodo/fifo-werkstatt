@@ -8836,3 +8836,12 @@ Neue Partikel-Materialien für funkelnden Sternenstaub und interstellare Filamen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 948 (27.12.2026 13:40)
+Vorher verstanden: Dieser Schritt entkoppelt die `app.js` radikal in eine Composition-Schicht und verfeinert die Partikel-Materialien für den Sternenstaub durch Größenvarianz und individuelle Shimmer-Animationen, um einen lebendigeren "Glimmer"-Effekt zu erzielen. Ein Risiko ist die Destabilisierung der Initialisierungsfolge, was durch den Einsatz des `SceneController`s abgefangen wird.
+
+Ich habe die `app.js` auf eine schlanke Composition-Logik reduziert und die Partikel-Systeme in der `index.html` durch variable Skalierung und ein individuelles Glitzern-Shader-Hooking optisch aufgewertet. In der `PLAN.md` wurde die Politur dokumentiert und eine Dublette bei den Meilensteinen entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
