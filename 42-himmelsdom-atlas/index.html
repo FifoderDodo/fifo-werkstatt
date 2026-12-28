@@ -8,12 +8,12 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #02050e; height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; }
-    .hud-glas { background: rgba(5, 12, 24, 0.55); border: 1px solid rgba(100, 160, 255, 0.25); border-radius: 8px; backdrop-filter: blur(16px); color: #e0e8ff; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-    .hud-glas:hover { background: rgba(8, 18, 38, 0.7); border-color: rgba(140, 200, 255, 0.4); }
-    .hud-knopf { background: rgba(100, 155, 235, 0.08); color: #b8d2ff; border: 1px solid rgba(130, 185, 255, 0.14); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.66rem; font-weight: 400; transition: all 0.25s ease; }
+    .hud-glas { background: rgba(2, 6, 14, 0.65); border: 1px solid rgba(80, 130, 200, 0.2); border-radius: 10px; backdrop-filter: blur(20px); color: #c0d0ff; transition: all 0.5s ease; }
+    .hud-glas:hover { background: rgba(5, 12, 28, 0.8); border-color: rgba(100, 160, 240, 0.35); }
+    .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 164px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.64rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.65; pointer-events: auto; background: rgba(2, 4, 10, 0.25); backdrop-filter: blur(8px); border-radius: 4px; border: 1px solid rgba(100, 150, 255, 0.08); }
+    #katalogContainer { position: absolute; top: 20px; left: 20px; width: 220px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 10px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px; opacity: 0.85; pointer-events: auto; background: rgba(2, 4, 10, 0.4); backdrop-filter: blur(8px); border-radius: 6px; border: 1px solid rgba(100, 150, 255, 0.2); }
     #katalogContainer:hover { opacity: 0.94; background: radial-gradient(circle at top left, rgba(12, 26, 60, 0.46), rgba(3, 8, 22, 0.26)); border-color: rgba(145, 205, 255, 0.26); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -576,7 +576,7 @@
       // Initialisierungs-Hook für die Himmelsbühne
       const { szene, kamera, renderer, los } = buehne(0x02050e);
       
-      kamera.position.set(0, 5, 80);
+      kamera.position.set(0, 10, 120);
       steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
       baueAstrolabiumWintersechseck(szene);
