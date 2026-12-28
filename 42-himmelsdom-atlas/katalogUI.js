@@ -180,7 +180,7 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
   let letzterHoverStern = -1;
 
   renderer.domElement.addEventListener("pointermove", (e) => {
-    if (istZiehenAktiv && istZiehenAktiv()) {
+    if ((istZiehenAktiv && istZiehenAktiv()) || !kamera || !sternMesh || !sternMesh.geometry) {
       tip.style.display = "none";
       letzterHoverStern = -1;
       return;
@@ -188,10 +188,12 @@ export function initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZu
     const rect = renderer.domElement.getBoundingClientRect();
     maus.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     maus.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    
     ray.setFromCamera(maus, kamera);
     const hits = ray.intersectObject(sternMesh);
-    if (hits.length > 0) {
+    if (hits && hits.length > 0) {
       const idx = hits[0].index;
+      if (idx === undefined || !sternZuSternbild) return;
       const sb = sternZuSternbild.get(idx);
       if (sb) {
         if (letzterHoverStern !== idx) {
