@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenlicht-Echo](2026-12-28T20-38-15.mid) ([Noten](2026-12-28T20-38-15.json)) | 2026-12-28 | 53 s | 72 bpm | klavier, bass, glocken, cello |
 | [Sternenflug-Fantasie](2026-12-28T19-03-41.mid) ([Noten](2026-12-28T19-03-41.json)) | 2026-12-28 | 17 s | 116 bpm | klavier, bass, glocken, cello |
 | [Raupen-Regen-Tanz](2026-12-28T18-46-53.mid) ([Noten](2026-12-28T18-46-53.json)) | 2026-12-28 | 42 s | 92 bpm | klavier, bass, glocken, cello |
 | [Nachtglanz-Serenade](2026-12-28T16-07-44.mid) ([Noten](2026-12-28T16-07-44.json)) | 2026-12-28 | 28 s | 104 bpm | synth_lead, harfe, marimba, cello, trommel |
