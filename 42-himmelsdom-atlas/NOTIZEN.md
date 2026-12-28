@@ -9702,3 +9702,12 @@ Implementierung der `aktiviereSpektralFarben` Logik in `atmosphaere.js` mit eine
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem kleinen Bedienpanel oben links, der Rest des Bildschirms ist schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Das Bild ist fast vollständig leer und schwarz, was für einen Himmelsatlas inakzeptabel ist. Sterne oder Himmelskörper sind nicht zu sehen. Der Informationsgehalt ist minimal, das Interface wirkt verloren in der Leere, und es gibt keinen visuellen Mehrwert. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js.)
 ```
+
+## Teil 1039 (28.12.2026 21:31)
+Vorher verstanden: Ich implementiere M269, indem ich den Sternen im Sternenfeld spektrale Farbwerte (OBAFGKM) zuweise und eine Szintillations-Animation in den Vertex-Shader integriere. Dabei achte ich darauf, dass die Funkel-Frequenz und Intensität nun korrekt an den Spektraltyp gekoppelt sind, statt auf Zufallswerten zu basieren.
+
+In `atmosphaere.js` wurde die Logik für `aSpektral` erweitert und im Shader die `vSpektral`-Variable für die Farbinterpolation und Modifikation der Funkel-Parameter genutzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein minimalistisches, dunkles UI-Panel mit dem Titel Atlas, das über einer fast vollständig leeren, schwarzen Szene schwebt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Die 3D-Szene ist bis auf das UI-Panel nahezu komplett leer und dunkel, was den eigentlichen Zweck der Darstellung verfehlt. Es gibt keine Sterne, keine Partikel oder kosmische Objekte zu sehen. Das UI-Panel wirkt isoliert und unfertig in einem leeren Raum, was den Gesamteindruck stark beeinträchtigt Behebe genau das.
+```
