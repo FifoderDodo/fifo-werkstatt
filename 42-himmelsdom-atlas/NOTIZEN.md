@@ -9692,3 +9692,13 @@ Implementierung der spektralen Differenzierung und Szintillation direkt im `onBe
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles UI-Panel mit dem Titel ATLAS und dem Status 'Kosmischer Staub aktiv' vor einem fast vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer, da das eigentliche 3D-Objekt oder der Sternenhimmel fehlt; der Großteil des Bildes ist ungenutzter schwarzer Raum; das UI-Element ist sehr klein und bietet keinen visuellen Mehrwert für eine 3D-Szene. Behebe genau das.
 ```
+
+## Teil 1038 (28.12.2026 21:24)
+Vorher verstanden: Ich implementiere in `atmosphaere.js` die spektrale Differenzierung der Sternfarben (OBAFGKM), indem ich den Stern-Shader um eine Farbtabelle basierend auf der Temperatur ergänze und eine subtile zeitabhängige Rauschfunktion für das Funkeln hinzufüge. Dabei muss ich darauf achten, dass die Shader-Uniforms nicht die Performance belasten, da zu komplexe Berechnungen pro Sternpunkt die FPS einbrechen
+
+Implementierung der `aktiviereSpektralFarben` Logik in `atmosphaere.js` mit einer spektralen Farbtabelle und einfacher Zeit-Szintillation; Anpassung der `kamera.position` in `index.html` für eine bessere räumliche Übersicht. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem kleinen Bedienpanel oben links, der Rest des Bildschirms ist schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Das Bild ist fast vollständig leer und schwarz, was für einen Himmelsatlas inakzeptabel ist. Sterne oder Himmelskörper sind nicht zu sehen. Der Informationsgehalt ist minimal, das Interface wirkt verloren in der Leere, und es gibt keinen visuellen Mehrwert. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js.)
+```
