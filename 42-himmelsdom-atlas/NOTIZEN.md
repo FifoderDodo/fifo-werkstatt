@@ -9391,3 +9391,13 @@ Sicherheitsprüfungen für Quaternion- und Positions-Kopiervorgänge in `katalog
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.mitte) return;\n    this.'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'beendeTouch(e) {\n    this.mitte.copy(this._startMitte);\n    this.stoppeSternenRe').)
 ```
+
+## Teil 1006 (28.12.2026 10:09)
+Vorher verstanden: In diesem Schritt refaktorieren wir die Kamera-Rotationsberechnung in `kameraSteuerung.js` auf stabile Quaternion-Transformationen, um Singularitäten und Matrix-Korruptionen bei der Orbit-Steuerung zu verhindern. Dabei kann bei ungültigen Kamera-Eingaben ein Vektor-Nullpunkt auftreten, was wir durch eine strikte Finitions-Prüfung in `pruefeKameraKonsistenz` abfangen.
+
+Quaternionen-basierte Kamera-Orbit-Funktion `dreheKamera` integriert und Trägheits-Steuerung geglättet. 4 neue Meilensteine für Version 305 in PLAN.md ergänzt und M268 gestartet.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZuSternbild, istZi').)
+```
