@@ -4,7 +4,8 @@ export function erzeugeHimmelsGitternetz(szene) {
   g.name = "HimmelsdomGitter";
   g.visible = false;
   const r = 93.0;
-  // Polausrichtung dynamisch an Ekliptik anpassen (ca. 23.44° = 0.409 rad)
+  // M267: Polausrichtung dynamisch an Ekliptik anpassen (ca. 23.44° = 0.409 rad)
+  // Ausrichtung auf ekliptikale Pole für korrekten astronomischen Bezug
   g.rotation.x = -0.409;
   
   const mat = new THREE.LineBasicMaterial({ 
