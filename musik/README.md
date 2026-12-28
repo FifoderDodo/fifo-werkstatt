@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Orion-Zwinkern](2026-12-28T20-44-42.mid) ([Noten](2026-12-28T20-44-42.json)) | 2026-12-28 | 30 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Sternenlicht-Echo](2026-12-28T20-38-15.mid) ([Noten](2026-12-28T20-38-15.json)) | 2026-12-28 | 53 s | 72 bpm | klavier, bass, glocken, cello |
 | [Sternenflug-Fantasie](2026-12-28T19-03-41.mid) ([Noten](2026-12-28T19-03-41.json)) | 2026-12-28 | 17 s | 116 bpm | klavier, bass, glocken, cello |
 | [Raupen-Regen-Tanz](2026-12-28T18-46-53.mid) ([Noten](2026-12-28T18-46-53.json)) | 2026-12-28 | 42 s | 92 bpm | klavier, bass, glocken, cello |
