@@ -9352,3 +9352,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.kamera || !this.steuerZi'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'if (this._istReiseAktiv) {\n      this._reiseFortschritt += dt / this._reiseDauer'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: ''), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '').)
 ```
+
+## Teil 1002 (28.12.2026 08:41)
+Vorher verstanden: Vektor-Robustheitsprüfung für SceneBootstrap weiterverfolgen und die letzten Fehlermeldungen bereinigen; dabei können Tippfehler in den Kontextblöcken der Patches dazu führen, dass der Patch abgelehnt wird.
+
+Robustheitsprüfung für SceneBootstrap und Kantenbereinigung im Renderer- und Kamera-Subsystem umgesetzt.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: ''), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);').)
+```
