@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 995 von etwa 9999
+Stand: in Arbeit, Teil 996 von etwa 9999
 
 ## Ausprobieren
 
@@ -15,7 +15,7 @@ Stand: in Arbeit, Teil 995 von etwa 9999
 ```
 Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'highlightSternbilderIn3D'
 Deine Reparatur ließ sich nicht anwenden.
-Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeHimmelsGitternetz } from "./gitter.js";\nimport { highlightSternb').)
+Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
