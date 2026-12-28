@@ -128,16 +128,16 @@
       const { szene, kamera, renderer, los } = setup;
       
       // Kamera weiter weg für Übersicht, auf Ursprung zentriert
-      kamera.position.set(500, 300, 500); 
+      kamera.position.set(150, 100, 150); 
       kamera.lookAt(0, 0, 0);
       
       // Kosmos-Struktur hinzufügen und initialisieren
       initialisiereKosmos(szene);
 
-      // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit der Geometrie
-      szene.add(new THREE.AmbientLight(0xffffff, 1.2));
-      const hauptLicht = new THREE.DirectionalLight(0xffffff, 3.0);
-      hauptLicht.position.set(100, 200, 100);
+      // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit
+      szene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 1.5);
+      hauptLicht.position.set(50, 100, 50);
       szene.add(hauptLicht);
 
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
