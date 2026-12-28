@@ -9637,3 +9637,12 @@ Implementierung der `SPEKTRAL_PROFILE` in `kameraSteuerung.js` entfernt, da dies
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Element mit dem Titel ATLAS zeigt den Status 'Kosmischer Staub aktiv' sowie Zeit- und Werkzeugsteuerungen auf einem fast vollständig schwarzen Hin). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Hintergrund ist extrem leer und dunkel, es sind keinerlei Sterne, Teilchen oder visuelle 3D-Inhalte erkennbar. Das Interface wirkt durch die totale Leere im Bildraum deplatziert und verloren. Es liegt keine visuelle Gestaltung der eigentlichen Szene vor, nur ein einzelnes UI-Modul ohne Kontext. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1032 (28.12.2026 18:36)
+Vorher verstanden: Ich implementiere M269, indem ich das Spektral-Profil der Sterne in `atmosphaere.js` durch eine `aSpektral`-Attribute-Logik in `aktiviereSternFunkeln` und entsprechende Shader-Uniforms ergänze, um OBAFGKM-Farben und Funkel-Szintillation realisierbar zu machen. Dabei achte ich darauf, die Kamera- und Lichtparameter in `index.html` stabil zu lassen, um das vom Prüfer kritisierte "Leere"-Problem endg
+
+`atmosphaere.js` wurde um `spektralFarbeAusKlasse` erweitert und die `aktiviereSternFunkeln`-Funktion registriert nun das `aSpektral`-Attribut, um die spektrale Differenzierung im Shader zu aktivieren. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer Funktionsleiste oben links in einem ansonsten leeren, schwarzen 3D-Raum.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Raum ist fast vollständig leer und damit inhaltlich unzureichend; Sterne oder kosmische Teilchen sind nicht sichtbar; das UI wirkt verloren in der großen schwarzen Leere. Behebe genau das.
+```
