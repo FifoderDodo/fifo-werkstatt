@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1002 von etwa 9999
+Stand: in Arbeit, Teil 1003 von etwa 9999
 
 ## Ausprobieren
 
@@ -14,7 +14,7 @@ Stand: in Arbeit, Teil 1002 von etwa 9999
 
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
-Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: ''), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: gitter.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeHimmelsGitternetz(szene) {\n  const gitter = new THREE.Gri').)
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
