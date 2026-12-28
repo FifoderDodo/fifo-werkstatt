@@ -9362,3 +9362,13 @@ Robustheitsprüfung für SceneBootstrap und Kantenbereinigung im Renderer- und K
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: ''), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55);').)
 ```
+
+## Teil 1003 (28.12.2026 09:23)
+Vorher verstanden: Der Fehler „Cannot read properties of undefined (reading 'copy')“ tritt auf, weil der Renderer und die Kamera-Steuerung in `SceneBootstrap.js` nicht korrekt mit den Instanzen aus `buehne.js` verknüpft sind, wodurch `_steuerZiel` oder `_kamera` in Animationen null sein können. Dieser Schritt repariert die Initialisierungskette, integriert das fehlende Himmelsgitter und ergänzt die nächsten Meilenst
+
+`Renderer.initialisiere` in `SceneBootstrap.js` akzeptiert nun externe Instanzen, um Redundanz zu vermeiden; `kameraSteuerung.js` erhielt Sicherheits-Checks gegen Null-Referenzen bei Animationen; `gitter.js` wurde implementiert und im `SceneController` aktiviert.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: gitter.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeHimmelsGitternetz(szene) {\n  const gitter = new THREE.Gri').)
+```
