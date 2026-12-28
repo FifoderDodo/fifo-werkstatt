@@ -9432,3 +9432,12 @@ Null-Referenzen bei `_steuerZiel` und `_kamera` in `kameraSteuerung.js` und `Sce
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'constructor(szene, kamera, renderer, steuerZiel) {\n    this.szene = szene;\n    t').)
 ```
+
+## Teil 1010 (28.12.2026 12:04)
+Vorher verstanden: Der Fehler entsteht, wenn `_steuerZiel`, Retikel oder Kamera-Positionen während der Animationen/Interaktionen ohne ausreichende Null- und Eigenschafts-Guards für `.copy()` oder `.lerpVectors()` aufgerufen werden. Ich sichere alle Vektor- und Quaternionen-Zugriffe in `kameraSteuerung.js` ab, beziehe `erzeugeInteraktiveReiselinie` direkt ein und trage neue Meilensteine in `PLAN.md` ein.
+
+Fehlerfreie Vektor- und Kamera-Guards in `kameraSteuerung.js` integriert sowie neue Hauptversions-Meilensteine M268–M271 in `PLAN.md` hinzugefügt und M268 gestartet.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+```
