@@ -9646,3 +9646,12 @@ Vorher verstanden: Ich implementiere M269, indem ich das Spektral-Profil der Ste
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer Funktionsleiste oben links in einem ansonsten leeren, schwarzen 3D-Raum.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Raum ist fast vollständig leer und damit inhaltlich unzureichend; Sterne oder kosmische Teilchen sind nicht sichtbar; das UI wirkt verloren in der großen schwarzen Leere. Behebe genau das.
 ```
+
+## Teil 1033 (28.12.2026 18:52)
+Vorher verstanden: Ich implementiere den spektralen Farbumschlag für Sterne, indem ich jedem Stern einen Spektraltyp-Index zuweise, der im Fragment-Shader in OBAFGKM-Farben übersetzt wird. Dabei muss ich sicherstellen, dass die Vertex-Attribute korrekt initialisiert werden, ohne die Performance des Rendering-Loops zu beeinträchtigen.
+
+`atmosphaere.js` um die Spektral-Attribut-Zuweisung in `aktiviereSternFunkeln` erweitert und die `spektralFarbeAusKlasse`-Logik im Shader aktiviert. Zusätzlich wurde das `aSpektral`-Attribut für jeden Stern beim Initialisieren des Funkelns mit Zufallswerten (0-6) belegt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
