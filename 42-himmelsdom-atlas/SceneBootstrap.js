@@ -2,7 +2,7 @@
 import { buehne, steuerung } from "./buehne.js";
 import { konfiguriereBloomUniforms, konfiguriereSternLOD, justiereClusterHalo } from "./atmosphaere.js";
 
-import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, erzeugeSternenstaub, erzeugeDeepSpaceNebel, erzeugeDeepSkyObjekte, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereHimmelHighlight, erzeugeKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeStaubFilamente, erzeugeZodiakalLicht } from "./himmel.js";
+import { erzeugeSternenfeld, setzeSternMeshRef, gibSternPositionen, gibSternMesh, erzeugeSternenstaub, erzeugeDeepSpaceNebel, erzeugeDeepSkyObjekte, aktualisiereHimmel, initialisiereSektorHighlights, erzeugePulsarLeuchtfeuer, aktualisierePulsarSignale, erzeugeIAUGrenzen, aktualisiereHimmelHighlight, erzeugeKometen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeStaubFilamente, erzeugeZodiakalLicht } from "./himmel.js";
 import { aktiviereSternFunkeln, verfeinereClusterLeuchten, aktiviereSpektralFarben, aktualisiereAtmosphaere, initialisiereAtmosphaereUniforms, erzeugeAtmosphaerenHorizont, konfiguriereTemporalStabilitaet } from "./atmosphaere.js";
 import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
@@ -111,19 +111,25 @@ export class SimulationController {
 }
 
 export class SceneBootstrap {
-  constructor(szene, kamera, renderer) {
+  constructor(szene, kamera, renderer, steuerZiel) {
     this.szene = szene;
-    // M267: Bootstrap übernimmt jetzt die Renderer-Zentralisierung
     if (!Renderer.gl) {
       Renderer.initialisiere({ szene, kamera, renderer });
     }
+    Renderer.steuerZiel = steuerZiel || Renderer.steuerZiel;
+    this.simController = new SimulationController();
+    this.simController.init();
     this.controller = new SceneController(szene);
   }
   initialisieren() {
+    if (!Renderer.steuerZiel) {
+        Renderer.steuerZiel = new THREE.Vector3(0, 0, 0);
+    }
     this.controller.initialisiere();
   }
   update(t, sec) {
-    this.controller.update(0.016, { himmelWinkel: sec * 0.05 });
+    const simData = this.simController.update(0.016);
+    this.controller.update(0.016, simData);
   }
 }
 
