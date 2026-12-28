@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(100, 155, 235, 0.08); color: #b8d2ff; border: 1px solid rgba(130, 185, 255, 0.14); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.66rem; font-weight: 400; transition: all 0.25s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 20px; left: 20px; width: 140px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 8px; font-size: 0.68rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.75; pointer-events: auto; background: rgba(2, 4, 10, 0.4); backdrop-filter: blur(4px); border-radius: 6px; border: 1px solid rgba(130, 190, 255, 0.1); }
+    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 140px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.64rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.65; pointer-events: auto; background: rgba(2, 4, 10, 0.25); backdrop-filter: blur(8px); border-radius: 4px; border: 1px solid rgba(100, 150, 255, 0.08); }
     #katalogContainer:hover { opacity: 0.94; background: radial-gradient(circle at top left, rgba(12, 26, 60, 0.46), rgba(3, 8, 22, 0.26)); border-color: rgba(145, 205, 255, 0.26); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -39,7 +39,7 @@
     .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
-    .hinweis-box { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 2px 8px; background: transparent; color: rgba(180, 220, 255, 0.55); font-size: 0.68rem; letter-spacing: 0.18em; pointer-events: none; border: none; text-transform: uppercase; text-shadow: 0 0 6px rgba(100, 150, 255, 0.8); }
+    .hinweis-box { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 2px 8px; background: transparent; color: rgba(100, 140, 190, 0.4); font-size: 0.58rem; letter-spacing: 0.22em; pointer-events: none; border: none; text-transform: uppercase; }
     .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 50% 50%, rgba(2, 5, 12, 0) 40%, rgba(1, 2, 6, 0.8) 100%); }
     /* M265: Sektor-Radar sichtbar gemacht */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
@@ -560,8 +560,8 @@
         if (matMikro.userData.shader) {
           matMikro.userData.shader.uniforms.uZeit.value = sec;
         }
-        matFilament.opacity = 0.42 + 0.12 * Math.cos(sec * 1.1);
-        partikelGruppe.rotation.y = sec * 0.003;
+        matFilament.opacity = 0.52 + 0.22 * Math.sin(sec * 0.8);
+        partikelGruppe.rotation.y = sec * 0.0015;
         requestAnimationFrame(loopPartikel);
       }
       loopPartikel(0);
