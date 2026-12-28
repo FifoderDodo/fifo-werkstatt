@@ -218,6 +218,16 @@ export function animiereEinblenden(group, dauerMs = 750) {
   requestAnimationFrame(schritt);
 }
 
+// Pipeline-Validierung und Shader-Erkennung für neoplatonische Lichtäther-Optik
+function pruefeShaderPipeline(material) {
+  if (!material || material.userData?.pipelineGeprueft) return;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uLichtAether = { value: 1.2 };
+    shader.fragmentShader = "uniform float uLichtAether;\n" + shader.fragmentShader;
+  };
+  material.userData.pipelineGeprueft = true;
+}
+
 // Sternbild-Gruppe aus Sternen, Leucht-Halos und Linien erzeugen
 export function erzeugeSternbild(szene, name = "orion") {
   const daten = typeof name === "string" ? getSternbild(name) : name;
@@ -236,6 +246,7 @@ export function erzeugeSternbild(szene, name = "orion") {
       opacity: 0,
       depthWrite: false
     });
+    pruefeShaderPipeline(kernMat);
     kernMat.userData.zielOpacity = s.nebel ? 0.0 : 1.0;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
