@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Frostige Sternenkarte V3
+2026-12-28
+
+![Frostige Sternenkarte V3](20261228-124800.svg)
+
 ### Serie Himmelsdom: Frostige Sternenkarte Variante 2
 2026-12-28
 
