@@ -123,11 +123,19 @@
       import { UIOverlay } from "./katalogUI.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const setup = buehne(0x000205); // Tiefschwarz mit leichtem Blau-Stich
+      const setup = buehne(0x050a1a); // Tiefes Blau statt Schwarz für besseren Kontrast
       const { szene, kamera, renderer, los } = setup;
-      kamera.position.set(0, 0, 200); 
+      
+      // Kamera weit weg positionieren, um den gesamten Himmelsdom zu erfassen
+      kamera.position.set(350, 450, 650); 
       kamera.lookAt(0, 0, 0);
       
+      // Globale Beleuchtung hinzufügen, damit Materialien nicht schwarz bleiben
+      szene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 2);
+      hauptLicht.position.set(500, 500, 500);
+      szene.add(hauptLicht);
+
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
       setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
       
