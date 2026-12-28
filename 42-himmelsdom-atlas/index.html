@@ -584,11 +584,6 @@
       bauePartikelMaterialien(szene);
       baueGalaktischeStrukturen(szene);
       erzeugeHimmelsGitternetz(szene);
-      const startGitter = szene.getObjectByName("HimmelsdomGitter");
-      if (startGitter) {
-        startGitter.visible = true;
-        document.getElementById('atlasGridToggle')?.classList.add('aktiv');
-      }
       
       // Gitternetz-Toggle Logik
       document.getElementById('atlasGridToggle').addEventListener('click', () => {
