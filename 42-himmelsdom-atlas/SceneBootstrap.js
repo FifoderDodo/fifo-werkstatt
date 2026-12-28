@@ -2,7 +2,18 @@ import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef } from "./him
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereHimmelsKompass } from "./himmelsKompass.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
-import { pruefeKameraKonsistenz } from "./kameraSteuerung.js";
+import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
+
+// M268: Zentrales State- & Event-System für Modul-Synchronisation
+export const Events = { FOKUS_WECHSEL: "fokus:w", LESEZEICHEN_AENDERUNG: "lese:a", BESUCHT_AENDERUNG: "besuch:a" };
+class GlobalStore {
+  constructor() { this._s = new Map(); this._l = new Map(); }
+  get(k) { return this._s.get(k); }
+  set(k, v) { this._s.set(k, v); this.emit(k, v); }
+  subscribe(e, f) { if (!this._l.has(e)) this._l.set(e, []); this._l.get(e).push(f); }
+  emit(e, d) { (this._l.get(e) || []).forEach(f => f(d)); }
+}
+export const Store = new GlobalStore();
 
 /**
  * SceneBootstrap kapselt die Initialisierung und den Render-Loop-Sync.
@@ -61,6 +72,7 @@ export class SceneBootstrap {
     aktualisiereHimmel(dt);
     aktualisiereAtmosphaere(this.kamera, dt);
     aktualisiereHimmelsKompass(this.kamera);
+    aktualisiereKameraSteuerung(dt); // M268 Kamera-Glaettung
     
     // Kamera-Sicherung
     if (t % 100 === 0) pruefeKameraKonsistenz();
