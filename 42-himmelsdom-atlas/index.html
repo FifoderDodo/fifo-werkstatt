@@ -122,11 +122,12 @@
       import { SceneBootstrap } from "./SceneBootstrap.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const { szene, kamera, renderer, los } = buehne(0x02050e);
+      const setup = buehne(0x02050e);
+      const { szene, kamera, renderer, los } = setup;
       kamera.position.set(0, 10, 120);
-      steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+      setup.steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-      const bootstrap = new SceneBootstrap(szene);
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer);
       bootstrap.initialisieren();
 
       // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt
