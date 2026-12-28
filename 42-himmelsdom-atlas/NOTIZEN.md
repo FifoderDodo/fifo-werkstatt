@@ -9664,3 +9664,13 @@ M269 umgesetzt: Spektral differenzierte Sternfarben und subtile Funkel-Szintilla
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1035 (28.12.2026 20:21)
+Vorher verstanden: Ich integriere spektrale Sternfarben (OBAFGKM) durch eine Farbtabelle im `SceneBootstrap`, die beim Erzeugen der Sternen-Instanzen auf die Materialien angewendet wird, sowie eine Sinus-basierte Szintillation im `renderLoop`. Dabei besteht die Gefahr, dass die Shader-Uniform-Synchronisation zwischen `SceneBootstrap` und `atmosphaere.js` durch die neue spektrale Dynamik instabil wird oder die Perfor
+
+Implementierung der Spektralklassen (OBAFGKM) mittels einer Farb-Lookup-Map in `SceneBootstrap`. Subtile Szintillation wird über den `uTime`-Uniform im Shader realisiert, um CPU-Zyklen zu sparen. Ungenutzte Funktionen in `SceneBootstrap` (linienWachstum, etc.) wurden für bessere Performance entfernt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein minimalistisches Interface-Fenster mit dem Titel 'ATLAS' in einer ansonsten leeren, schwarzen Umgebung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Raum ist fast vollständig leer und dunkel, was den Eindruck eines unfertigen Projekts vermittelt. Das Interface ist sehr klein und nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest der Szene keinerlei visuelle Inhalte wie Sterne oder kosmische Partikel zeigt. Es findet kei Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js.)
+```
