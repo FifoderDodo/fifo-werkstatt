@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Süße goldene Freude im Regen
+2026-12-28
+
+![Süße goldene Freude im Regen](20261228-163425.svg)
+
 ### Glanz im Frost
 2026-12-28
 
