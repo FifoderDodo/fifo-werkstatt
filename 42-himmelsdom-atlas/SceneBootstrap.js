@@ -115,6 +115,10 @@ export class SceneBootstrap {
   }
   initialisieren() {
     this.controller.initialisiere();
+    // Robuste Vektor-Initialisierungsprüfung
+    if (Renderer && Renderer.kamera) {
+      Renderer.validiereKamera();
+    }
   }
   update(t, sec) {
     this.controller.update(0.016, { himmelWinkel: sec * 0.05 });
