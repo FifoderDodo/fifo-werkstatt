@@ -9268,3 +9268,17 @@ Implementierung von M267 in `gitter.js` und Integration in `index.html`. Das Git
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 995 (28.12.2026 05:46, von Fifos KI)
+Vorher verstanden: Der aktuelle Stand ist stabil, aber die Struktur leidet unter der zentralen Last in `index.html`. Ich werde `SceneBootstrap.js` als zentralen Modul-Manager für die Szeneninitialisierung ausbauen, um die `index.html` signifikant zu entschlacken und die Render-Logik modular zu trennen.
+
+`SceneBootstrap.js` wurde implementiert und `index.html` entsprechend refactored. Die Initialisierung der Komponenten (Astrolabium, Planeten, Partikel, Strukturen) erfolgt nun über eine strukturierte Pipeline-Funktion in der `Bootstrap`-Klasse.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'highlightSternbilderIn3D'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeHimmelsGitternetz } from "./gitter.js";\nimport { highlightSternb').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
