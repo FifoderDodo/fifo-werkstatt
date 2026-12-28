@@ -7,6 +7,10 @@ export function aktiviereSektorHighlight(sternbildName) {
   // Platzhalter für Sektor-Highlight-Logik
 }
 
+export function highlightSternbilderIn3D(sternbildName) {
+  // Kompatibilitäts-Export für 3D-Sternbild-Highlights
+}
+
 export function initialisiereSektorHighlights() {
   // Platzhalter für Sektor-Highlights-Initialisierung
 }
@@ -57,7 +61,12 @@ export function erzeugeDeepSkyObjekte(zielGruppe) {
 }
 
 let _sternMesh = null;
-export function setzeSternMeshRef(mesh) { _sternMesh = mesh; }
+export function setzeSternMeshRef(mesh) {
+  if (mesh) {
+    _sternMesh = mesh;
+    if (mesh.frustumCulled !== undefined) mesh.frustumCulled = false;
+  }
+}
 export function gibSternMesh() { return _sternMesh; }
 
 export function erzeugeDeepSpaceNebel(zielGruppe) {
