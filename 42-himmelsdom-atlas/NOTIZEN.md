@@ -9776,3 +9776,12 @@ Habe die Shader-Konstanten um spektrale Gewichtungen ergänzt und im `FUNKEL_FRA
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer dunklen Benutzeroberfläche und einem weitgehend leeren, schwarzen Himmelsbereich.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu 95% schwarz und leer, was einen Mangel an Inhalt darstellt. Die Menübox in der oberen linken Ecke ist sehr klein und nimmt kaum Raum ein, wirkt jedoch isoliert. Es gibt keine sichtbaren Sterne, Teilchen oder astronomischen Daten im Hauptbereich, was die Funktion der App infrage Behebe genau das.
 ```
+
+## Teil 1047 (29.12.2026 00:01, von Fifos KI)
+Vorher verstanden: Ich implementiere M269, indem ich das `atmosphaere.js` Modul um eine `aktualisiereSpektralFarben` Funktion erweitere, die Stern-Materials basierend auf ihrer Klassifizierung (O-M) einfärbt, und die Kamera-Distanz in der `index.html` anpasse, um den Sternhimmel besser einzufangen. Dabei könnte das `THREE` Material-Caching zu unerwarteten Farbverläufen führen, wenn ich nicht explizit neue Materialin
+
+Implementierung von M269: Neue `aktiviereSpektralFarben` Logik hinzugefügt, die Sternen je nach Klassifizierung (blau bis rot) spektrale Farben zuweist. Kamera-Startposition leicht angepasst, damit der Sternhimmel sofort präsent ist. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Benutzeroberflächen-Overlay namens Atlas mit einem dunklen Hintergrund und einem kleinen Einstellungsfenster.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig schwarz und leer, wodurch die eigentliche 3D-Szene nicht erkennbar ist. Die UI-Elemente nehmen zwar keinen zu großen Platz ein, aber der Kontrast zur völlig leeren Umgebung lässt die Darstellung absolut unfertig wirken. Es fehlt jegliche visuelle Information über  Behebe genau das.
+```
