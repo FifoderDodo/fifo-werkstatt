@@ -602,14 +602,11 @@
 
       // Initialisierungs-Hook für die Himmelsbühne
       const { szene, kamera, renderer, los } = buehne(0x02050e);
-      
       kamera.position.set(0, 10, 120);
       steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-      baueAstrolabiumWintersechseck(szene);
-      bauePlanetenEphemeriden(szene);
-      bauePartikelMaterialien(szene);
-      baueGalaktischeStrukturen(szene);
+      const bootstrap = new SceneBootstrap(szene);
+      bootstrap.initialisieren();
       erzeugeHimmelsGitternetz(szene);
       
       // M267: Auto-Sichtbarkeit für Gitternetz nach 3s
