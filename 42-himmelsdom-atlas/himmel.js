@@ -89,10 +89,19 @@ export function erzeugeSternenfeld(zielGruppe, anzahl = 5000) {
     pos[i] = (Math.random() - 0.5) * 600;
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, transparent: true, opacity: 0.8 });
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { color: { value: new THREE.Color(0xffffff) } },
+    vertexShader: `void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = 2.0; }`,
+    fragmentShader: `void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0 - (d * 2.0)); }`,
+    transparent: true, depthWrite: false
+  });
   const points = new THREE.Points(geo, mat);
   if (zielGruppe) zielGruppe.add(points);
   return points;
+}
+
+export function aktiviereSternFunkeln(sternMesh) {
+  // Funkel-Logik Implementierung
 }
 
 export function erzeugeSternenstaub() {}
