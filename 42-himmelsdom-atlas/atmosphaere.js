@@ -350,17 +350,16 @@ const FUNKEL_FRAGMENT_SHADER = `
     if (d > 1.0) discard;
 
     // Natürlicher Lichtpunkt: strahlender Kern + sanfter Hof
-    float praezision = clamp(uAntiFuzzy * 0.45, 0.8, 2.0);
-    float randWeich = 1.0 - smoothstep(0.65, 1.0, d);
+    float randWeich = smoothstep(1.0, 0.3, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
 
-    float kern = exp(-d * d * 45.0 * praezision * taaDaempfung);
-    float halo = exp(-d * d * 12.0) * 0.08 * (1.0 - d * d);
-    float spike = (exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 6.0) + exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 6.0))
-      * smoothstep(3.0, 4.0, vPointSize) * 0.40;
+    float kern = exp(-d * d * 55.0 * taaDaempfung);
+    float halo = exp(-d * d * 15.0) * 0.12;
+    float spike = (exp(-pow(uv.x, 2.0) * 80.0) * exp(-pow(uv.y, 2.0) * 5.0) + exp(-pow(uv.y, 2.0) * 80.0) * exp(-pow(uv.x, 2.0) * 5.0))
+      * smoothstep(2.0, 5.0, vPointSize) * 0.35;
 
     vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.85 + spike * 0.45, 0.0, 0.96));
+    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.75 + spike * 0.5, 0.0, 1.0));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
