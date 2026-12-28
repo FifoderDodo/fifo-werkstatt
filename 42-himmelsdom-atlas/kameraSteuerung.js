@@ -447,11 +447,33 @@ function spieleSternbildKlang(sternbild, istTour = false) {
   });
 }
 
+export function dreheKamera(deltaYaw, deltaPitch) {
+  if (!_kamera || !_steuerZiel) return;
+  const zielVector = _steuerZiel.position || _steuerZiel;
+  const pos = _kamera.position.clone().sub(zielVector);
+  if (pos.lengthSq() < 0.0001) pos.set(0, 0, 1);
+
+  const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), deltaYaw);
+  pos.applyQuaternion(qYaw);
+
+  const right = new THREE.Vector3(1, 0, 0).applyQuaternion(_kamera.quaternion).normalize();
+  if (right.lengthSq() > 0.5) {
+    const qPitch = new THREE.Quaternion().setFromAxisAngle(right, deltaPitch);
+    pos.applyQuaternion(qPitch);
+  }
+
+  _kamera.position.copy(zielVector).add(pos);
+  _kamera.lookAt(zielVector);
+  _kamera.updateMatrixWorld();
+}
+
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
-  if (Number.isNaN(_kamera.position.x) || Number.isNaN(_kamera.position.y) || Number.isNaN(_kamera.position.z)) {
+  if (!Number.isFinite(_kamera.position.x) || !Number.isFinite(_kamera.position.y) || !Number.isFinite(_kamera.position.z)) {
     _kamera.position.set(0, 32, fernDistanz);
-    if (_steuerZiel) _steuerZiel.set(0, 0, 0);
+  }
+  if (_steuerZiel && (!Number.isFinite(_steuerZiel.x) || !Number.isFinite(_steuerZiel.y) || !Number.isFinite(_steuerZiel.z))) {
+    _steuerZiel.set(0, 0, 0);
   }
 }
 
@@ -608,13 +630,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
         _velocity.y = (dy / (dt * 1000)) * 0.15;
         
         const empfindlichkeit = 0.0035;
-        _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - dx * empfindlichkeit;
-        _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - dy * empfindlichkeit));
-        
-        _kamera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), -dx * empfindlichkeit);
-        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(_kamera.quaternion);
-        _kamera.position.applyAxisAngle(right, -dy * empfindlichkeit);
-        _kamera.lookAt(_steuerZiel);
+        dreheKamera(-dx * empfindlichkeit, -dy * empfindlichkeit);
         
         _letzterZeiger = { x: e.clientX, y: e.clientY };
       }
@@ -724,16 +740,10 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     }
   }
 
-  // Inertia: Single-Finger-Drag Nachlauf
+  // Inertia: Single-Finger-Drag Nachlauf über Quaternionen
   if (_velocity.lengthSq() > 0.0001 && _aktivePunkte.size === 0 && !_kameraAnim) {
     const empfindlichkeit = 0.004;
-    _steuerZiel.rotationY = (_steuerZiel.rotationY || 0) - _velocity.x * empfindlichkeit * dt * 60;
-    _steuerZiel.rotationX = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, (_steuerZiel.rotationX || 0) - _velocity.y * empfindlichkeit * dt * 60));
-    
-    _kamera.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), -_velocity.x * empfindlichkeit * dt * 60);
-    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(_kamera.quaternion);
-    _kamera.position.applyAxisAngle(right, -_velocity.y * empfindlichkeit * dt * 60);
-    _kamera.lookAt(_steuerZiel);
+    dreheKamera(-_velocity.x * empfindlichkeit * dt * 60, -_velocity.y * empfindlichkeit * dt * 60);
     
     // Dämpfung
     _velocity.multiplyScalar(Math.pow(TRÄGHEIT_DÄMPFUNG, dt * 60));
