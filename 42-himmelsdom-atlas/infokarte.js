@@ -1,4 +1,4 @@
-import { Store, Events } from "./app.js";
+import { Store, Events } from "./SceneBootstrap.js";
 import { gibNotiz, setzeNotiz } from "./katalogUI.js";
 import { gibSpektralDaten } from "./himmel.js";
 
