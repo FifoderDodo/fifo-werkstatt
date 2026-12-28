@@ -118,17 +118,18 @@ export class SimulationController {
 export class SceneBootstrap {
   constructor(szene, kamera, renderer, steuerZiel) {
     this.szene = szene;
+    const ziel = (steuerZiel && steuerZiel instanceof THREE.Vector3) ? steuerZiel : new THREE.Vector3(0, 0, 0);
     if (!Renderer.gl) {
-      Renderer.initialisiere({ szene, kamera, renderer, steuerZiel });
-    } else if (steuerZiel) {
-      Renderer.steuerZiel = steuerZiel;
+      Renderer.initialisiere({ szene, kamera, renderer, steuerZiel: ziel });
+    } else {
+      Renderer.steuerZiel = ziel;
     }
     this.simController = new SimulationController();
     this.simController.init();
     this.controller = new SceneController(szene);
   }
   initialisieren() {
-    if (!Renderer.steuerZiel) {
+    if (!(Renderer.steuerZiel instanceof THREE.Vector3)) {
       Renderer.steuerZiel = new THREE.Vector3(0, 0, 0);
     }
     this.controller.initialisiere();
