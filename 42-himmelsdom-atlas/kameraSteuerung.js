@@ -484,11 +484,18 @@ export function pruefeKameraKonsistenz() {
   }
   if (!_steuerZiel) {
     _steuerZiel = new THREE.Vector3(0, 0, 0);
-  } else if (_steuerZiel.set && (!Number.isFinite(_steuerZiel.x) || !Number.isFinite(_steuerZiel.y) || !Number.isFinite(_steuerZiel.z))) {
-    _steuerZiel.set(0, 0, 0);
-  } else if (_steuerZiel.position?.set && (!Number.isFinite(_steuerZiel.position.x) || !Number.isFinite(_steuerZiel.position.y) || !Number.isFinite(_steuerZiel.position.z))) {
-    _steuerZiel.position.set(0, 0, 0);
   }
+  const targetPos = getZielVector(_steuerZiel);
+  if (!Number.isFinite(targetPos.x) || !Number.isFinite(targetPos.y) || !Number.isFinite(targetPos.z)) {
+    if (typeof _steuerZiel.set === 'function') _steuerZiel.set(0, 0, 0);
+    else if (_steuerZiel.position?.set) _steuerZiel.position.set(0, 0, 0);
+  }
+}
+
+function sichereZielPos(pos) {
+  if (!_steuerZiel || !pos) return;
+  if (typeof _steuerZiel.copy === 'function') _steuerZiel.copy(pos);
+  else if (_steuerZiel.position?.copy) _steuerZiel.position.copy(pos);
 }
 
 export function waehleSternbild(sternbild, istTour = false) {
@@ -743,7 +750,7 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
     const fortschritt = Math.min((jetzt - _kameraAnim.startZeit) / _kameraAnim.dauer, 1);
     const eased = easeInOutCubic(fortschritt);
     const zPos = new THREE.Vector3().lerpVectors(_kameraAnim.startZiel, _kameraAnim.endeZiel, eased);
-    if (_steuerZiel && typeof _steuerZiel.copy === 'function') _steuerZiel.copy(zPos);
+    sichereZielPos(zPos);
     _kamera.position.lerpVectors(_kameraAnim.startKamera, _kameraAnim.endeKamera, eased);
     _kamera.lookAt(getZielVector(_steuerZiel));
     if (fortschritt >= 1) {
@@ -777,21 +784,17 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   }
   _aktuellePanOffset.x += (_zielPanOffset.x - _aktuellePanOffset.x) * Math.min(1, dt * 8.0);
   _aktuellePanOffset.y += (_zielPanOffset.y - _aktuellePanOffset.y) * Math.min(1, dt * 8.0);
-  if (Math.abs(_aktuellePanOffset.x) > 0.001 || Math.abs(_aktuellePanOffset.y) > 0.001) {
+  if (Math.abs(_aktuellePanOffset.x) > 0.0001 || Math.abs(_aktuellePanOffset.y) > 0.0001) {
     const quer = new THREE.Vector3(-1, 0, 0).applyQuaternion(_kamera.quaternion);
     const hoch = new THREE.Vector3(0, 1, 0).applyQuaternion(_kamera.quaternion);
-    const zielVec = getZielVector(_steuerZiel);
+    const zielVec = getZielVector(_steuerZiel).clone();
     zielVec.addScaledVector(quer, _aktuellePanOffset.x * dt);
     zielVec.addScaledVector(hoch, _aktuellePanOffset.y * dt);
-    if (_steuerZiel && typeof _steuerZiel.copy === 'function') {
-      _steuerZiel.copy(zielVec);
-    } else if (_steuerZiel?.position?.copy) {
-      _steuerZiel.position.copy(zielVec);
-    }
+    sichereZielPos(zielVec);
     _kamera.position.addScaledVector(quer, _aktuellePanOffset.x * dt);
     _kamera.position.addScaledVector(hoch, _aktuellePanOffset.y * dt);
-    _zielPanOffset.x *= 0.85; _zielPanOffset.y *= 0.85;
-    _aktuellePanOffset.x *= 0.85; _aktuellePanOffset.y *= 0.85;
+    _zielPanOffset.x *= 0.82; _zielPanOffset.y *= 0.82;
+    _aktuellePanOffset.x *= 0.82; _aktuellePanOffset.y *= 0.82;
   }
 
   // Retikel-, Aura- & Tiefen-Animation
