@@ -139,7 +139,7 @@ function erzeugeSternenhimmel(szene) {
         map: erzeugePunktTextur(false),
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.45,
         blending: THREE.AdditiveBlending,
         depthWrite: false
     });
