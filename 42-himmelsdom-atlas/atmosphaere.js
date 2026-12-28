@@ -5,18 +5,18 @@ import { Store, Events } from "./SceneBootstrap.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 155.0, // Erhöht für nadelscharfe Brillanz
+    KERN_EXPONENT: 155.0,
     BLOOM_SCHWELLE: 0.88,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.95, // Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz
+    LOD_MIN_OPAZITAET: 0.95,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
     BASIS_GROESSE: 44.0, 
     MIN_PUNKTGROESSE: 1.2, 
-    MAX_PUNKTGROESSE: 3.8, // Mehr Varianz in der Größen-Hierarchie
+    MAX_PUNKTGROESSE: 3.8,
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.28,
     TEMPO_BASE: 1.1,
@@ -45,7 +45,7 @@ export const SHADER_KONSTANTEN = {
     HALO_WEICHHEIT: 0.22, 
     KERN_KONTRAST: 4.80, 
     BASIS_BLOOM_SCHWELLE: 0.98,
-    BASIS_LEUCHT_STAERKE: 0.07, // Zentrum beruhigt
+    BASIS_LEUCHT_STAERKE: 0.07,
     ZEIT_FAKTOR: 0.35,
     POS_FAKTOR: 0.08,
     ATEM_FAKTOR: 0.05,
@@ -62,22 +62,14 @@ export const SHADER_KONSTANTEN = {
     PUNKTGROESSE_MAX: 1.6,
     DOM_TIEFE_GROESSE_FAKTOR: 0.75
   },
-  // M195: Atmosphärische Extinktion & Rayleigh-Streuung
   ATMOSPHAERE: {
-    // Extinktion: Magnituden-Verlust pro Luftmasse (mag/airmass)
-    EXTINKTIONSKOEFFIZIENT: 0.25,      // typisch ~0.2-0.3 mag/airmass im Visuellen
-    // Rayleigh-Streuung: Wellenlängenabhängigkeit ~ λ^-4
-    // Relativer Blau-Verlust vs Rot bei Horizont (Zentrum=1.0, Horizont~0.3)
-    RAYLEIGH_BLAU_VERLUST: 0.65,       // Blau-Kanal wird stärker gestreut
-    RAYLEIGH_GRUEN_VERLUST: 0.35,      // Grün moderat
-    RAYLEIGH_ROT_VERLUST: 0.10,        // Rot am wenigsten
-    // Horizont-Höhe in Weltkoordinaten (Y=0), Sternkuppel Radius ~100
+    EXTINKTIONSKOEFFIZIENT: 0.25,
+    RAYLEIGH_BLAU_VERLUST: 0.65,
+    RAYLEIGH_GRUEN_VERLUST: 0.35,
+    RAYLEIGH_ROT_VERLUST: 0.10,
     HORIZONT_HOEHE: 0.0,
-    // Minimale Transmission am Horizont (verhindert komplettes Verschwinden)
     MIN_TRANSMISSION: 0.08,
-    // Zenit-Transmission (über Kopf ~keine Extinktion)
     ZENIT_TRANSMISSION: 0.98,
-    // Aktivierungsschalter (1.0 = an, 0.0 = aus)
     AKTIV: 1.0
   },
   GASWOLKEN: {
@@ -149,15 +141,12 @@ const M253_STAUB_FRAGMENT = `
   uniform float uStaubDichte, uZeit;
   void main() {
     vec3 d = normalize(vWorldPos);
-    // Mehrschichtiges Rauschen für organische Filamente (Frequenzen erhöht für M253)
     float n1 = sin(d.x * 16.0 + d.y * 22.0 + uZeit * 0.04);
     float n2 = sin(d.z * 19.0 - d.x * 14.0 + uZeit * 0.06);
     float n3 = sin(d.y * 28.0 + d.z * 11.0 - uZeit * 0.05);
     float noise = pow(0.5 + 0.5 * sin(n1 + n2 * 1.5 + n3 * 0.7), 7.5);
-    // Konzentration am galaktischen Äquator
     float band = exp(-d.y * d.y * 14.0);
     float filament = noise * band * uStaubDichte;
-    // Rötlich-braune Staubfarbe für bessere Sichtbarkeit vor dem Sternenfeld
     vec3 farbe = vec3(0.08, 0.06, 0.04) * (1.3 + noise * 1.2);
     gl_FragColor = vec4(farbe, filament);
   }
@@ -168,10 +157,8 @@ const M253_ZODIAKAL_FRAGMENT = `
   uniform float uZodiakalStaerke, uZeit;
   void main() {
     vec3 d = normalize(vWorldPos);
-    // Ekliptik-Ebene (ca. 23.4° Neigung)
     float ekliptik = d.y * 0.917 - d.z * 0.398;
     float band = exp(-ekliptik * ekliptik * 24.0);
-    // Lichtkegel zur Sonne hin (Intensiviert für Tiefeneffekt)
     vec3 sonnenDir = normalize(vec3(0.65, -0.12, -0.74));
     float kegel = pow(max(0.0, dot(d, sonnenDir)), 2.2);
     float horizFade = smoothstep(-0.4, 0.1, d.y + 0.2);
@@ -208,7 +195,6 @@ export function erzeugeAtmosphaerenHorizont(szene) {
   _horizontMesh = new THREE.Mesh(geo, mat);
   szene.add(_horizontMesh);
 
-    // M253: Zodiakallicht und Staubfilamente sicher integrieren
   _zodiakalStaubGruppe = new THREE.Group();
   const kuppelGeo = new THREE.SphereGeometry(105, 32, 24);
   const staubMat = new THREE.ShaderMaterial({
@@ -244,8 +230,6 @@ let _vorigeKameraPos = null;
 let _vorigeKameraQuat = null;
 let _geglaetteteBewegung = 0.0;
 
-// Vertex-Shader als Konstante (wiederverwendbar, besser cachebar)
-// M195: vAltitude (Höhenwinkel in Grad) für atmosphärische Extinktion berechnet
 const FUNKEL_VERTEX_SHADER = `
   uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
   uniform float uHorizontHoehe;
@@ -253,7 +237,7 @@ const FUNKEL_VERTEX_SHADER = `
   attribute vec3 color;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
-  varying float vAltitude;  // M195: Höhenwinkel über Horizont in Grad (-90..+90)
+  varying float vAltitude;
 
   void main() {
     vFarbe = color;
@@ -262,36 +246,33 @@ const FUNKEL_VERTEX_SHADER = `
     vBewegungsStabil = bewegung;
 
     float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
-    float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * ${SHADER_KONSTANTEN.FUNKEL.MIKRO_FAKTOR.toFixed(1)}) + aPhase * ${SHADER_KONSTANTEN.FUNKEL.PHASE_MIKRO_FAKTOR.toFixed(1)});
-    float mikroGedaempft = mikro * ${SHADER_KONSTANTEN.FUNKEL.MIKRO_DAempfung.toFixed(2)};
-    vFunkeln = mix(${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(2)} + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(2)} * (${SHADER_KONSTANTEN.FUNKEL.FUNKEL_WELLE_GEWICHT.toFixed(1)} * welle + ${SHADER_KONSTANTEN.FUNKEL.FUNKEL_MIKRO_GEWICHT.toFixed(1)} * mikroGedaempft), 0.94, bewegung * ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_DAempfung.toFixed(2)});
+    float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
+    float mikroGedaempft = mikro * 0.82;
+    vFunkeln = mix(0.7 + 0.3 * (0.7 * welle + 0.3 * mikroGedaempft), 0.94, bewegung * 0.72);
     vIntensitaet = aIntensitaet;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float dist = length(mvPosition.xyz);
-    float nahSkala = smoothstep(${SHADER_KONSTANTEN.FUNKEL.NAH_SKALA_START.toFixed(1)}, uLodNah, dist);
-    float fernFaktor = smoothstep(${SHADER_KONSTANTEN.FUNKEL.FERN_FAKTOR_START.toFixed(1)}, uLodFern, dist);
+    float nahSkala = smoothstep(4.0, uLodNah, dist);
+    float fernFaktor = smoothstep(70.0, uLodFern, dist);
 
     vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float zentrumDist = length(zentrumMV.xyz);
     vec3 vomZentrum = normalize(mvPosition.xyz - zentrumMV.xyz);
     vec3 zurKamera = normalize(-zentrumMV.xyz);
     float seite = dot(vomZentrum, zurKamera);
-    float aussen = smoothstep(${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_ENDE.toFixed(1)}, zentrumDist);
-    float domTiefe = mix(1.0, smoothstep(${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_START.toFixed(2)}, ${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_ENDE.toFixed(2)}, seite), aussen);
-    float hemiFaktor = mix(${SHADER_KONSTANTEN.FUNKEL.HEMI_FAKTOR_MIN.toFixed(2)}, 1.0, domTiefe);
-    // LOD-Opazität: Korrektur für garantierte Brillanz ohne Vergrauung
+    float aussen = smoothstep(85.0, 115.0, zentrumDist);
+    float domTiefe = mix(1.0, smoothstep(-0.30, 0.45, seite), aussen);
+    float hemiFaktor = mix(0.45, 1.0, domTiefe);
     float lodFading = mix(1.0, uLodMinOpazitaet, fernFaktor);
-    vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
+    vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung);
 
     float sternSkala = pow(clamp(aGroesse * 0.72, 0.4, 2.8), 1.35);
-    float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + dist * 0.032);
-    float sterngroesse = basisGroesse * sternSkala * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
+    float basisGroesse = 44.0 / (1.0 + dist * 0.032);
+    float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.08, nahSkala) * (1.0 + 0.28 * aIntensitaet) * mix(0.78, 1.0, domTiefe);
+    gl_PointSize = clamp(sterngroesse, 1.2, 3.8);
     vPointSize = gl_PointSize;
 
-    // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
-    // position ist in Weltkoordinaten (da modelMatrix = Identity für Sterne auf Kugel)
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
     float hoeheUeberHorizont = weltPos.y - uHorizontHoehe;
     float radiusLen = length(weltPos);
@@ -302,8 +283,7 @@ const FUNKEL_VERTEX_SHADER = `
   }
 `;
 
-  // M269: Spektral differenzierte Farben und Anti-Fuzzy-Politur
-  const FUNKEL_FRAGMENT_SHADER = `
+const FUNKEL_FRAGMENT_SHADER = `
   uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke, uAntiFuzzy;
   uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
   uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
@@ -338,19 +318,16 @@ const FUNKEL_VERTEX_SHADER = `
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
     float d = length(uv) * 2.0;
-    // Anti-Fuzzy Filter für randscharfe Sterne
     if (d > 0.98) discard;
 
-    float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
+    float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
     float kern = exp(-d * d * (45.0 + uAntiFuzzy * 5.0) * taaDaempfung);
     float halo = exp(-d * d * 12.0) * 0.15;
     
-    // Subtile Beugungs-Spikes für Hauptsterne
     float spike = (exp(-pow(uv.x, 2.0) * 120.0) * exp(-pow(uv.y, 2.0) * 8.0) + exp(-pow(uv.y, 2.0) * 120.0) * exp(-pow(uv.x, 2.0) * 8.0))
       * smoothstep(2.0, 3.8, vPointSize) * 0.5;
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    // Szintillations-Farbverschiebung: vFunkeln moduliert spektrale Sättigung
     vec3 leuchten = mix(baseCol * (0.8 + vFunkeln * 0.4), vec3(1.0), kern * 0.6 + spike * 0.5);
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
@@ -368,13 +345,13 @@ const CLUSTER_VERTEX_SHADER = `
 
   void main() {
     vFarbe = aFarbe;
-    float atmen = ${SHADER_KONSTANTEN.CLUSTER.ATEM_BASE.toFixed(1)} + ${SHADER_KONSTANTEN.CLUSTER.ATEM_FAKTOR.toFixed(1)} * sin(uZeit * ${SHADER_KONSTANTEN.CLUSTER.ZEIT_FAKTOR.toFixed(2)} + position.x * ${SHADER_KONSTANTEN.CLUSTER.POS_FAKTOR.toFixed(2)} + position.z * ${SHADER_KONSTANTEN.CLUSTER.POS_FAKTOR.toFixed(2)});
+    float atmen = 0.7 + 0.05 * sin(uZeit * 0.35 + position.x * 0.08 + position.z * 0.08);
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float dist = length(mvPosition.xyz);
-    float clusterLod = 1.0 - ${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_FAKTOR.toFixed(2)} * smoothstep(${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_START.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.CLUSTER_LOD_ENDE.toFixed(1)}, dist);
-    float domTiefe = smoothstep(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_START.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_ENDE.toFixed(1)}, mvPosition.z);
-    vStaerke = aStaerke * atmen * clusterLod * mix(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_MIN.toFixed(2)}, 1.0, domTiefe);
-    gl_PointSize = clamp(${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_BASE.toFixed(1)} / max(${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MIN_Z.toFixed(1)}, -mvPosition.z), ${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MIN.toFixed(1)}, ${SHADER_KONSTANTEN.CLUSTER.PUNKTGROESSE_MAX.toFixed(1)}) * mix(${SHADER_KONSTANTEN.CLUSTER.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
+    float clusterLod = 1.0 - 0.85 * smoothstep(80.0, 200.0, dist);
+    float domTiefe = smoothstep(-150.0, -60.0, mvPosition.z);
+    vStaerke = aStaerke * atmen * clusterLod * mix(0.15, 1.0, domTiefe);
+    gl_PointSize = clamp(160.0 / max(20.0, -mvPosition.z), 0.65, 1.6) * mix(0.75, 1.0, domTiefe);
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
@@ -388,7 +365,6 @@ const CLUSTER_FRAGMENT_SHADER = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv) * 2.0;
     if (dist > 1.0) discard;
-    // M232: Strafferes Gauß-Halo (höherer Basis-Faktor), stärkerer Kern-Kontrast
     float gauss = exp(-dist * dist * (48.0 * uHaloWeichheit)) * (1.0 - dist) * 0.12;
     float kern = exp(-dist * dist * (32.0 + uKernKontrast * 4.0));
     vec3 farbe = mix(vFarbe, vec3(1.0), kern * 0.85) * (gauss * 0.15 + kern * 0.95) * vStaerke * uLeuchtStaerke;
@@ -396,9 +372,6 @@ const CLUSTER_FRAGMENT_SHADER = `
   }
 `;
 
-/**
- * Rüstet das Sternen-Points-Mesh mit Radial-Funkel-Shader und Hemisphären-Tiefendämpfung aus.
- */
 export function aktiviereSternFunkeln(sternMesh) {
   if (!sternMesh || !sternMesh.geometry) return;
   const posAttr = sternMesh.geometry.getAttribute("position");
@@ -458,15 +431,11 @@ export function aktiviereSternFunkeln(sternMesh) {
     getPipe().registriereShader("SternFunkeln", funkelMaterial, { typ: "Points", modul: "atmosphaere" });
   }
 
-  // Atmosphaeren-Horizontring und Staub-Layer direkt in die uebergeordnete Szene einbinden
   if (sternMesh.parent && !_horizontMesh) {
     erzeugeAtmosphaerenHorizont(sternMesh.parent);
   }
 }
 
-/**
- * Erzeugt sanftes additives Galaxien-Leuchten mit tiefenstaffulierter Himmelskuppel-Ausrichtung.
- */
 export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, sternPositionen) {
   if (!zielGruppe || !sternMesh || !sternbilder || !sternPositionen) return null;
   const intensitaetAttr = sternMesh.geometry.getAttribute("aIntensitaet");
@@ -477,7 +446,7 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
   for (let i = 0; i < anzahlSterne; i++) sternClusterFaktor[i] = intensitaetAttr ? intensitaetAttr.array[i] : 0.45;
   const clusterPos = [], clusterFarben = [], clusterStaerke = [];
   const galaxieBasis = new THREE.Color(0x3060a0);
-    sternbilder.forEach((sb) => {
+  sternbilder.forEach((sb) => {
     const zentrum = new THREE.Vector3();
     const gesehen = new Set();
     if (sb.indices) {
@@ -569,7 +538,6 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
   safeUpdate("uZeit", zeit);
 
-  // Horizontring nachreichen falls beim Setup noch kein Parent vorhanden war
   if (!_horizontMesh && kamera?.parent) {
     erzeugeAtmosphaerenHorizont(kamera.parent);
   }
