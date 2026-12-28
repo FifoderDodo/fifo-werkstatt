@@ -9205,3 +9205,12 @@ In `himmel.js` die Funktion `erzeugeHimmelsGitternetz` angepasst, um die Rotatio
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 988 (28.12.2026 03:48, von Fifos KI)
+Vorher verstanden: Ich implementiere das sphärische Himmelsdom-Gitternetz als eigenständige, zuschaltbare Komponente mit dynamischer Polausrichtung. Dabei achte ich besonders darauf, dass die Geometrie korrekt ausgerichtet ist und keine störenden Interferenzen im Render-Loop verursacht, falls sie deaktiviert wird.
+
+Gitternetz in `himmel.js` finalisiert und in der `index.html` via UI-Toggle (SVG-Badge-Logik) sauber integriert; Meilenstein M267 erfolgreich umgesetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
