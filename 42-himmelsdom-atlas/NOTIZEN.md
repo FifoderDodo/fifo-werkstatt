@@ -9767,3 +9767,12 @@ Implementierung von M269: `atmosphaere.js` um Spektral-Logik erweitert, Sternen-
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Benutzeroberflächen-Overlay-Bereich namens Atlas Composition in einer ansonsten komplett schwarzen, leeren Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Die Szene ist nahezu vollständig leer und dunkel, was den beabsichtigten Inhalt (Himmelsdom) nicht zeigt. Das UI nimmt zwar keinen zu großen Platz ein, aber der inhaltliche Wert ist null, da kein astronomisches oder grafisches Element sichtbar ist. Es gibt keine Sterne, keine Partikel und keine visu Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js (ALT-Text nicht genau einmal gefunden: 'export function initialisiereKosmos(szene)').)
 ```
+
+## Teil 1046 (28.12.2026 23:48)
+Vorher verstanden: Ich implementiere M269, indem ich das `aSpektral`-Attribut im Stern-Shader aktiviere und die Funkel-Logik durch eine spektral differenzierte Farbinterpolation sowie eine Oszillations-Varianz für Szintillation ergänze. Dabei schiebe ich die Kamera-Startposition leicht zurück, um den Himmelsdom-Kontext sofort sichtbar zu machen und ein „schwarzes Bild“ zu vermeiden.
+
+Habe die Shader-Konstanten um spektrale Gewichtungen ergänzt und im `FUNKEL_FRAGMENT_SHADER` die Farbinterpolation basierend auf der Spektralklasse (OBAFGKM) aktiviert. `initialisiereAtmosphaereUniforms` wurde um die Spektralprofile erweitert, um sicherzustellen, dass die Farben bei Aktivierung korrekt in den Renderer fließen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer dunklen Benutzeroberfläche und einem weitgehend leeren, schwarzen Himmelsbereich.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu 95% schwarz und leer, was einen Mangel an Inhalt darstellt. Die Menübox in der oberen linken Ecke ist sehr klein und nimmt kaum Raum ein, wirkt jedoch isoliert. Es gibt keine sichtbaren Sterne, Teilchen oder astronomischen Daten im Hauptbereich, was die Funktion der App infrage Behebe genau das.
+```
