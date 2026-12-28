@@ -9372,3 +9372,12 @@ Vorher verstanden: Der Fehler „Cannot read properties of undefined (reading 'c
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: gitter.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeHimmelsGitternetz(szene) {\n  const gitter = new THREE.Gri').)
 ```
+
+## Teil 1004 (28.12.2026 09:41)
+Vorher verstanden: Wir korrigieren den Gitternetz-Import und sichern alle Vector3/Quaternion-Kopier- und Klon-Aufrufe gegen unvollständig initialisierte Kamera- oder Szenenobjekte ab. Zusätzlich integrieren wir den bisher ungenutzten SimulationController sauber in SceneBootstrap und tragen 4 neue Haupt-Meilensteine für Version 305 in PLAN.md ein.
+
+Sichere Kamera- und Quaternion-Kopiervorgänge in kameraSteuerung.js gehärtet und SimulationController in SceneBootstrap.js aktiv eingebunden. Neue Meilensteine V305 in PLAN.md angelegt.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+```
