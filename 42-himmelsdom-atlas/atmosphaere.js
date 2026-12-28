@@ -297,8 +297,8 @@ const FUNKEL_VERTEX_SHADER = `
   }
 `;
 
-// M269: Spektral differenzierte Farben und Anti-Fuzzy-Politur
-const FUNKEL_FRAGMENT_SHADER = `
+  // M269: Spektral differenzierte Farben und Anti-Fuzzy-Politur
+  const FUNKEL_FRAGMENT_SHADER = `
   uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke, uAntiFuzzy;
   uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
   uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
@@ -307,13 +307,13 @@ const FUNKEL_FRAGMENT_SHADER = `
   varying float vAltitude;
 
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
-    vec3(0.55, 0.75, 1.00),  // O: Blau-Weiß (heiß)
-    vec3(0.70, 0.85, 1.00),  // B: Hellblau
-    vec3(0.95, 0.98, 1.00),  // A: Weiß (Sirius-Typ)
-    vec3(1.00, 0.98, 0.88),  // F: Gelb-Weiß
-    vec3(1.00, 0.92, 0.70),  // G: Gelb (Sonne)
-    vec3(1.00, 0.75, 0.45),  // K: Orange
-    vec3(1.00, 0.55, 0.35)   // M: Rot (kühl)
+    vec3(0.50, 0.70, 1.00),  // O: Blau
+    vec3(0.65, 0.80, 1.00),  // B: Hellblau
+    vec3(0.90, 0.95, 1.00),  // A: Weiß
+    vec3(1.00, 0.95, 0.85),  // F: Gelb-Weiß
+    vec3(1.00, 0.90, 0.60),  // G: Gelb
+    vec3(1.00, 0.70, 0.40),  // K: Orange
+    vec3(1.00, 0.50, 0.30)   // M: Rot
   );
 
   vec3 spektralFarbeAusKlasse(float klasse) {
@@ -355,7 +355,7 @@ const FUNKEL_FRAGMENT_SHADER = `
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
     float alpha = (kern * 1.5 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(alpha, 0.0, 1.0));
+    gl_FragColor = vec4(leuchten, clamp(alpha * 1.2, 0.0, 1.0));
   }
 `;
 
