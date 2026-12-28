@@ -127,15 +127,17 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera weit weg und auf die Mitte gerichtet für maximale Übersicht
-      kamera.position.set(800, 600, 1100); 
+      // Kamera auf galaktische Übersicht justiert
+      kamera.position.set(800, 600, 1000); 
       kamera.lookAt(0, 0, 0);
       
-      // Kräftige Beleuchtung und galaktische Füllung
+      // Kosmos-Struktur hinzufügen
       initialisiereKosmos(szene);
-      szene.add(new THREE.AmbientLight(0xffffff, 1.8));
-      const hauptLicht = new THREE.DirectionalLight(0xccddee, 2.5);
-      hauptLicht.position.set(500, 500, 500);
+
+      // Licht-Setup für bessere Sichtbarkeit bei dunklem Hintergrund
+      szene.add(new THREE.AmbientLight(0x404860, 2.0));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 1.5);
+      hauptLicht.position.set(200, 500, 300);
       szene.add(hauptLicht);
 
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
