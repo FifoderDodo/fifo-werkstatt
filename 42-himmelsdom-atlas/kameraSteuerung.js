@@ -323,7 +323,7 @@ function erzeugeFokusKoronas(sternbild) {
         depthWrite: false
       });
       const sp = new THREE.Sprite(mat);
-      sp.position.copy(pos);
+      if (sp?.position && pos) sp.position.copy(pos);
       sp.scale.set(basisSkala, basisSkala, 1);
       sp.renderOrder = 6;
       sp.userData = { basisOpacity: 0.92, basisSkala, phase: idx * 0.73 };
@@ -343,8 +343,10 @@ export function zeigeFokusRetikel(sternbild, radius) {
   _fokusKoronaGruppe = erzeugeFokusKoronas(sternbild);
   const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
   const zentrumWelt = berechneSternbildZentrum(sternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-  _fokusRetikel.position.copy(zentrumWelt);
-  if (_kamera && _kamera.quaternion && _fokusRetikel.quaternion) {
+  if (_fokusRetikel?.position && zentrumWelt) {
+    _fokusRetikel.position.copy(zentrumWelt);
+  }
+  if (_fokusRetikel?.quaternion && _kamera?.quaternion) {
     _fokusRetikel.quaternion.copy(_kamera.quaternion);
   }
   _szene.add(_fokusRetikel);
@@ -741,8 +743,8 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   // Gesten (Zoom & Pan)
   _aktuelleZoomFaktor += (_zielZoomFaktor - _aktuelleZoomFaktor) * Math.min(1, dt * 10.0);
   if (Math.abs(_aktuelleZoomFaktor - 1.0) > 0.001) {
-    const distanz = _kamera.position.distanceTo(_steuerZiel);
-    if (!Number.isNaN(distanz) && distanz > 0.001) {
+    const distanz = (_kamera?.position && _steuerZiel) ? _kamera.position.distanceTo(_steuerZiel) : NaN;
+    if (!Number.isNaN(distanz) && distanz > 0.001 && _kamera?.position && _steuerZiel) {
       const zielDist = Math.max(14.0, Math.min(220.0, distanz * _aktuelleZoomFaktor));
       const richtung = _kamera.position.clone().sub(_steuerZiel).normalize();
       _kamera.position.copy(_steuerZiel).addScaledVector(richtung, zielDist);
@@ -771,47 +773,49 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
         const eased = easeInOutCubic(f);
         const mats = ud?.alleMaterialien || [ud?.aussenRing?.material].filter(Boolean);
         mats.forEach(m => {
+          if (!m) return;
           const basis = m.userData?.basisOpacity ?? 0.85;
           m.opacity = eased * basis;
         });
         if (f >= 1) _retikelEinblendStart = 0;
       }
       _retikelWinkel += dt * 0.4;
-      if (_linienGruppe) {
+      if (_linienGruppe && _fokusRetikel.position) {
         const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), _linienGruppe.rotation.y);
         _fokusRetikel.position.lerp(zentrumWelt, 0.12);
       }
-      if (_fokusRetikel && _kamera) {
+      if (_fokusRetikel?.quaternion && _kamera?.quaternion) {
         _fokusRetikel.quaternion.copy(_kamera.quaternion);
       }
       if (ud?.aussenRing) ud.aussenRing.rotation.z = _retikelWinkel * 0.45;
       if (ud?.marken) ud.marken.rotation.z = _retikelWinkel * 0.45;
     const puls = 1 + Math.sin(jetzt * 2.2) * 0.03;
-    ud.aussenRing.scale.setScalar(puls);
-    ud.marken.scale.setScalar(puls * 1.01);
+    if (ud?.aussenRing?.scale) ud.aussenRing.scale.setScalar(puls);
+    if (ud?.marken?.scale) ud.marken.scale.setScalar(puls * 1.01);
 
-    if (ud.auraSprite) {
+    if (ud?.auraSprite?.scale) {
       const auraPuls = 1 + Math.sin(jetzt * 1.8) * 0.06;
       const rBasis = (ud.basisRadius || 5) * 2.4 * auraPuls;
       ud.auraSprite.scale.set(rBasis, rBasis, 1);
-      if (_retikelEinblendStart === 0) {
+      if (_retikelEinblendStart === 0 && ud.auraSprite.material) {
         ud.auraSprite.material.opacity = (ud.auraSprite.material.userData?.basisOpacity ?? 0.14) * (0.86 + 0.14 * Math.sin(jetzt * 2.1));
       }
     }
-    if (ud.auraBoegen) {
+    if (ud?.auraBoegen) {
       ud.auraBoegen.rotation.z = _retikelWinkel * 0.75;
-      ud.auraBoegen.scale.setScalar(1 + Math.sin(jetzt * 2.4) * 0.025);
+      if (ud.auraBoegen.scale) ud.auraBoegen.scale.setScalar(1 + Math.sin(jetzt * 2.4) * 0.025);
     }
     if (_fokusKoronaGruppe) {
       const einblend = _retikelEinblendStart > 0
         ? easeInOutCubic(Math.min(1, (jetzt - _retikelEinblendStart) / RETIKEL_EINBLEND_DAUER))
         : 1;
       _fokusKoronaGruppe.children.forEach(sp => {
-        const { basisOpacity, basisSkala, phase } = sp.userData;
+        if (!sp) return;
+        const { basisOpacity = 0.92, basisSkala = 2.0, phase = 0 } = sp.userData || {};
         const funkeln = 0.88 + 0.12 * Math.sin(jetzt * 2.1 + phase);
         const s = basisSkala * (0.95 + 0.06 * Math.sin(jetzt * 1.7 + phase));
-        sp.scale.set(s, s, 1);
-        sp.material.opacity = einblend * basisOpacity * funkeln;
+        if (sp.scale) sp.scale.set(s, s, 1);
+        if (sp.material) sp.material.opacity = einblend * basisOpacity * funkeln;
       });
     }
   }
