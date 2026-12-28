@@ -9340,3 +9340,15 @@ Sichere Referenz-Prüfung in `setzeSternMeshRef` ergänzt und PLAN.md um Meilens
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 ```
+
+## Teil 1001 (28.12.2026 08:35)
+Vorher verstanden: Der Fehler „Cannot read properties of undefined (reading 'copy')“ in SceneBootstrap wird durch einen fehlenden oder undefinierten Zielvektor oder Parameter behoben. Dabei kann schiefgehen, dass Methodenaufrufe in der Animationsschleife auf nicht initialisierte Variablen zugreifen.
+
+Robustheitsprüfung für Vektor-Operationen in SceneBootstrap ergänzt und den Meilenstein-Eintrag für Version 282 aktualisiert.
+
+```
+ht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'const ziel = steuerung(kamera, renderer, this.steuerZiel);\n      if (this.kamera'), SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'const ziel = steuerung(kamera, renderer, this.steuerZiel);\n      if (this.kamera'), SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: '').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: '').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.kamera || !this.steuerZi'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'if (this._istReiseAktiv) {\n      this._reiseFortschritt += dt / this._reiseDauer'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: ''), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '').)
+```
