@@ -9178,3 +9178,12 @@ In `index.html` wurden `html, body` auf `#02050e` angeglichen, `canvas` per `pos
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 985 (28.12.2026 02:51, von Fifos KI)
+Vorher verstanden: Der aktuelle Schritt implementiert ein sphärisches Gitternetz (M267), um die räumliche Orientierung im Himmelsdom zu verbessern, wobei darauf geachtet wird, dass die Netzlinien die Sternenfelder nicht überdecken oder Z-Fighting erzeugen. Dabei kann die Transparenz oder die Tiefenstaffelung falsch gewählt sein, was das Gitternetz zu dominant oder unsichtbar machen könnte.
+
+Implementierung von `erzeugeHimmelsGitternetz` in `himmel.js` (vorher `himmel.js` angepasst). Das Gitternetz verwendet `LineSegments` für optimierte Performance und ist über die `atlasGridToggle`-Logik in `index.html` steuerbar. Ein neuer Meilenstein für die visuelle Politur wurde dem Plan hinzugefügt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden als sehr feine, teils pixelige Punkte dargestellt, die in ihrer Gleichförmigkeit etwas unnatürlich wirken. Das UI-Panel oben links wirkt etwas deplatziert und technisch, verdeckt jedoch nicht den zentralen Bereich. Die grafischen Ringe wirken sehr steril und minimalistisch. Der sch Behebe genau das.
+```
