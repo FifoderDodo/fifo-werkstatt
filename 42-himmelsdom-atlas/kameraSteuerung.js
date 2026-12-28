@@ -119,11 +119,15 @@ function berechneFokusDaten(sternbild, basisZentrum) {
 
 export function starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55) {
   if (!_kamera || !_steuerZiel || !kameraEnde || !weltZentrum) return;
+  const startZielPos = _steuerZiel.position ? _steuerZiel.position.clone() : (_steuerZiel.clone ? _steuerZiel.clone() : new THREE.Vector3());
+  const endeKameraPos = kameraEnde.clone ? kameraEnde.clone() : new THREE.Vector3(kameraEnde.x || 0, kameraEnde.y || 0, kameraEnde.z || 0);
+  const endeZielPos = weltZentrum.clone ? weltZentrum.clone() : new THREE.Vector3(weltZentrum.x || 0, weltZentrum.y || 0, weltZentrum.z || 0);
+  
   _kameraAnim = {
     startKamera: _kamera.position.clone(),
-    startZiel: (_steuerZiel.clone ? _steuerZiel.clone() : new THREE.Vector3().copy(_steuerZiel)),
-    endeKamera: kameraEnde.clone ? kameraEnde.clone() : new THREE.Vector3().copy(kameraEnde),
-    endeZiel: weltZentrum.clone ? weltZentrum.clone() : new THREE.Vector3().copy(weltZentrum),
+    startZiel: startZielPos,
+    endeKamera: endeKameraPos,
+    endeZiel: endeZielPos,
     dauer,
     startZeit: performance.now() / 1000
   };
@@ -340,7 +344,9 @@ export function zeigeFokusRetikel(sternbild, radius) {
   const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
   const zentrumWelt = berechneSternbildZentrum(sternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
   _fokusRetikel.position.copy(zentrumWelt);
-  if (_kamera) _fokusRetikel.quaternion.copy(_kamera.quaternion);
+  if (_kamera && _kamera.quaternion && _fokusRetikel.quaternion) {
+    _fokusRetikel.quaternion.copy(_kamera.quaternion);
+  }
   _szene.add(_fokusRetikel);
   _retikelSternbild = sternbild;
   _retikelWinkel = 0;
