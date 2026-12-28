@@ -381,16 +381,19 @@ export function aktiviereSternFunkeln(sternMesh) {
   const phasen = new Float32Array(anzahl);
   const tempi = new Float32Array(anzahl);
   const intensitaeten = new Float32Array(anzahl);
+  const spektral = new Float32Array(anzahl);
 
   for (let i = 0; i < anzahl; i++) {
     phasen[i] = Math.random() * Math.PI * 2;
     tempi[i] = SHADER_KONSTANTEN.FUNKEL.TEMPO_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.TEMPO_VAR;
     intensitaeten[i] = SHADER_KONSTANTEN.FUNKEL.INTENSITAET_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.INTENSITAET_VAR;
+    spektral[i] = Math.floor(Math.random() * 7);
   }
 
   sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
   sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
   sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
+  sternMesh.geometry.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
   if (!sternMesh.geometry.getAttribute("aGroesse")) {
     const groessen = new Float32Array(anzahl).fill(2.4);
     sternMesh.geometry.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
