@@ -9232,3 +9232,12 @@ Implementierung von `erzeugeHimmelsGitternetz` mit korrekter Ausrichtung und opt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 991 (28.12.2026 04:41, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M267: ein sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung, um die astronomische Orientierung zu verbessern. Dabei muss sichergestellt werden, dass das Gitter bei Kamerabewegungen stabil bleibt und die Performance nicht durch zu viele Segmente leidet.
+
+Implementierung von `erzeugeHimmelsGitternetz` mit polaren Breiten- und Längenkreisen in `himmel.js`, inklusive einer korrekten Normalisierung der Vektoren, damit die Ringe perfekt auf der Kuppel liegen. Die Sichtbarkeit kann über die neue `atlasGridToggle`-Funktion im HUD gesteuert werden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
