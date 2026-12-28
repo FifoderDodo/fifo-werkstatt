@@ -9460,3 +9460,16 @@ Robustere Kamera-Guards und Ziel-Vektor-Glättung implementiert. Neue Meilenstei
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein dunkler, fast komplett schwarzer Bildschirm mit einem kleinen UI-Kasten in der oberen linken Ecke, der Informationen zu einer Simulation namens 'Himmelsdom-). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist bis auf das winzige UI-Element im Eck völlig leer und schwarz; es sind keine Sterne, Teilchen oder Himmelskörper zu sehen. Die visuelle Darstellung der eigentlichen Szene fehlt komplett. Das UI ist zwar sauber, aber die Anwendung selbst ist inhaltsleer, was die Hauptfunktion des ' Behebe genau das.
 ```
+
+## Teil 1013 (28.12.2026 13:05)
+Vorher verstanden: Der "Himmelsdom-Atlas" zeigt aktuell einen schwarzen Bildschirm, da die SceneBootstrap-Logik zwar in der index.html aufgerufen, aber das Modul noch nicht definiert war, wodurch keine Sterne gerendert wurden. Dieser Schritt erstellt den zentralen Bootstrap-Controller, setzt die Kamera für einen besseren Überblick zurück und aktiviert das Sternenfeld sowie das Gitternetz.
+
+Ich habe die Datei `SceneBootstrap.js` erstellt, um die Szenen-Initialisierung zu kapseln, und die Start-Kamera-Position in `index.html` für eine bessere Übersicht angepasst. Zudem wurden neue Meilensteine in die `PLAN.md` eingetragen.
+
+```
+Uncaught SyntaxError: The requested module './SceneBootstrap.js' does not provide an export named 'Events'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'import { gibSternPositionen } from "./himmel.js";\nexport class UIOverlay {').)
+```
