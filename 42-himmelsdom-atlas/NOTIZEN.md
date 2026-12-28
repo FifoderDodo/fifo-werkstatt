@@ -9528,3 +9528,12 @@ Politur-Meilenstein hinzugefügt. In atmosphaere.js wurden die Punktgrößen-Gre
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1020 (28.12.2026 15:01)
+Vorher verstanden: In diesem Schritt implementiere ich die spektrale Differenzierung der Sternfarben (OBAFGKM) im Shader und führe eine Politur durch, um die Sichtbarkeit der Sterne und des Gitternetzes zu garantieren, da diese im aktuellen Stand (laut Foto) nicht gerendert werden. Mögliche Fehlerquellen sind zu aggressive LOD-Ausblendungen oder Schwellenwerte im Shader, die die Fragmente verworfen haben.
+
+Die spektralen Farben wurden im Fragment-Shader farblich verstärkt und die LOD-Berechnung in `atmosphaere.js` stabilisiert, damit Sterne auch bei größerer Distanz brillant bleiben. Unnötige Berechnungen im `vLodOpazitaet`-Pfad wurden gestrafft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
