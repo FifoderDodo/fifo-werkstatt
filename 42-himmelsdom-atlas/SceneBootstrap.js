@@ -33,6 +33,7 @@ export class SceneBootstrap {
   initialisieren() {
     // 1. Shader & Atmosphäre
     initialisiereAtmosphaereUniforms(this.pipeline);
+    aktiviereSpektralFarben(true);
 
     // 2. Primäre Himmelskörper & Nebel
     const sterne = erzeugeSternenfeld(this.szene, 12000);
