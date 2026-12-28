@@ -64,7 +64,9 @@ let _sternMesh = null;
 export function setzeSternMeshRef(mesh) {
   if (mesh) {
     _sternMesh = mesh;
-    if (mesh.frustumCulled !== undefined) mesh.frustumCulled = false;
+    if (_sternMesh && typeof _sternMesh === 'object' && _sternMesh.frustumCulled !== undefined) {
+      _sternMesh.frustumCulled = false;
+    }
   }
 }
 export function gibSternMesh() { return _sternMesh; }
@@ -80,7 +82,18 @@ export function erzeugeZodiakalLicht(zielGruppe) {
 
 export function erzeugeStaubFilamente() {}
 
-export function erzeugeSternenfeld() {}
+export function erzeugeSternenfeld(zielGruppe, anzahl = 5000) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(anzahl * 3);
+  for (let i = 0; i < anzahl * 3; i++) {
+    pos[i] = (Math.random() - 0.5) * 600;
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, transparent: true, opacity: 0.8 });
+  const points = new THREE.Points(geo, mat);
+  if (zielGruppe) zielGruppe.add(points);
+  return points;
+}
 
 export function erzeugeSternenstaub() {}
 
