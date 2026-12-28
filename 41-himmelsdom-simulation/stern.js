@@ -125,19 +125,19 @@ export function erzeugeSterne(anzahl) {
 
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
-  const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
-  }));
-  const milch2 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-    size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
-  }));
-  milch1.frustumCulled = false;
-  milch2.frustumCulled = false;
-  gruppe.add(milch1);
-  gruppe.add(milch2);
+    const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
+      size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
+    }));
+    const milch2 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
+      size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
+    }));
+    milch1.frustumCulled = false;
+    milch2.frustumCulled = false;
+    gruppe.add(milch1);
+    gruppe.add(milch2);
 
-  return gruppe;
-}
+    return gruppe;
+  }
 
 // Erzeugt Sternbilder als verbundene Linien auf der sichtbaren Hemisphäre
 export function erzeugeSternbilder() {
