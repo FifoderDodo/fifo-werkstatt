@@ -9555,3 +9555,12 @@ Gitternetz-Sichtbarkeit in `gitter.js` auf `true` gesetzt und `uLodMinOpazitaet`
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1023 (28.12.2026 16:21)
+Vorher verstanden: Der aktuelle Meilenstein erfordert die Stabilisierung des Gitternetzes durch eine automatisierte Sichtbarkeitslogik (kurzzeitig sichtbar nach Initialisierung) und die Korrektur der LOD-Transparenz, um Brillanz zu gewährleisten. Dabei kann es zu Konflikten mit der Shader-Registry oder unerwünschtem Fading kommen, falls die Transparenzwerte nicht synchron mit den neuen Helligkeits-Einstellungen harm
+
+Gitter-Sichtbarkeit in `gitter.js` über `setTimeout` für einen 3-sekündigen „Orientierungs-Ping“ nach dem Start implementiert. In `atmosphaere.js` die LOD-Min-Opazitaet in `SHADER_KONSTANTEN` und `initialisiereAtmosphaereUniforms` feiner abgestimmt, um ferne Sterne brillanter zu halten. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein minimalistisches Interface-Panel mit der Aufschrift ATLAS und dem Status Kosmischer Staub aktiv, vor einem nahezu vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Der Hauptmangel ist die extreme Leere und Dunkelheit; der Großteil der 3D-Szene ist nicht sichtbar. Es sind keine Sterne oder Teilchen erkennbar. Die Komposition ist unausgewogen, da das UI-Element in der oberen linken Ecke isoliert ist, ohne Bezug zum restlichen schwarzen Raum. Behebe genau das.
+```
