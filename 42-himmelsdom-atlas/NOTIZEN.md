@@ -9683,3 +9683,12 @@ Vorher verstanden: Ich refactore die Sternfarben in `kosmos.js`, indem ich die L
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles Bedienungsfenster namens ATLAS in der oberen linken Ecke auf einem fast komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer und schwarz. Das Interface wirkt isoliert und verloren in der riesigen dunklen Fläche. Es gibt keine Sterne, Teilchen oder visuelle astronomische Elemente zu sehen, wodurch der Kernzweck einer 3D-Szene für Himmelsbeobachtungen verfehlt wird. Die Platzierung i Behebe genau das.
 ```
+
+## Teil 1037 (28.12.2026 21:18)
+Vorher verstanden: Ich ergänze den Stern-Shader in `atmosphaere.js` um spektrale Farbvarianz basierend auf dem blauen/roten Anteil und eine sanfte Sinus-Szintillation, um die Sterne lebendiger wirken zu lassen. Dabei muss ich darauf achten, dass die Shader-Varianz nicht zu extrem ausfällt, damit die Sternenfelder nicht unruhig flackern.
+
+Implementierung der spektralen Differenzierung und Szintillation direkt im `onBeforeCompile`-Hook der Sternen-Shader-Pipeline, basierend auf dem `color`-Attribut und einem `uZeit`-Uniform. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles UI-Panel mit dem Titel ATLAS und dem Status 'Kosmischer Staub aktiv' vor einem fast vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer, da das eigentliche 3D-Objekt oder der Sternenhimmel fehlt; der Großteil des Bildes ist ungenutzter schwarzer Raum; das UI-Element ist sehr klein und bietet keinen visuellen Mehrwert für eine 3D-Szene. Behebe genau das.
+```
