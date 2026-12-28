@@ -394,8 +394,10 @@ export function aktiviereSternFunkeln(sternMesh) {
   sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
   sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
   sternMesh.geometry.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
+  
   if (!sternMesh.geometry.getAttribute("aGroesse")) {
-    const groessen = new Float32Array(anzahl).fill(2.4);
+    const groessen = new Float32Array(anzahl);
+    for(let i=0; i<anzahl; i++) groessen[i] = 1.5 + Math.random() * 2.0;
     sternMesh.geometry.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
   }
 
