@@ -123,9 +123,10 @@
       import { UIOverlay } from "./katalogUI.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const setup = buehne(0x02050e);
+      const setup = buehne(0x000205); // Tiefschwarz mit leichtem Blau-Stich
       const { szene, kamera, renderer, los } = setup;
-      kamera.position.set(0, 40, 280); // M268: Größerer Abstand für galaktische Übersicht
+      kamera.position.set(0, 0, 200); 
+      kamera.lookAt(0, 0, 0);
       
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
       setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
