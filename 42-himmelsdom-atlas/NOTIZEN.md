@@ -9196,3 +9196,12 @@ Implementierung von erzeugeHimmelsGitternetz in himmel.js erweitert durch Länge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 987 (28.12.2026 03:43, von Fifos KI)
+Vorher verstanden: Ich implementiere M267, indem ich das Himmelsdom-Gitternetz um eine dynamische Polausrichtung erweitere, um die astronomische Präzision zu erhöhen. Dabei muss ich sicherstellen, dass die Matrix-Transformationen für die Polachse korrekt auf die Gitternetz-Gruppe angewendet werden, ohne das restliche Rendering zu stören.
+
+In `himmel.js` die Funktion `erzeugeHimmelsGitternetz` angepasst, um die Rotation der Gruppe basierend auf der Erdachsenschiefe (`0.409` Radiant) explizit zu setzen und in `PLAN.md` den Meilenstein M267 als abgeschlossen markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
