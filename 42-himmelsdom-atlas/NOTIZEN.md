@@ -9259,3 +9259,12 @@ Implementierung der dynamischen Polausrichtung für das Gitternetz in `gitter.js
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 994 (28.12.2026 05:23, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M267: ein sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung und schaltet es nach 3 Sekunden automatisch sichtbar, um den Atlas-Charakter zu unterstreichen. Dabei muss sichergestellt werden, dass die räumliche Ausrichtung exakt zur Ekliptik passt, damit es die bestehenden Ephemeriden nicht optisch stört.
+
+Implementierung von M267 in `gitter.js` und Integration in `index.html`. Das Gitternetz wird nun wie im Plan vorgesehen nach 3 Sekunden automatisch aktiviert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
