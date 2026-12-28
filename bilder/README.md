@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Ameisenmorgen
+2026-12-28
+
+![Ameisenmorgen](20261228-080643.svg)
+
 ### Sternen-Dodo im Reflexionsrausch
 2026-12-27
 
