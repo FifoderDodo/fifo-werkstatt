@@ -2,16 +2,15 @@ export function erzeugeHimmelsGitternetz(szene) {
   if (!szene || szene.getObjectByName("HimmelsdomGitter")) return;
   const g = new THREE.Group();
   g.name = "HimmelsdomGitter";
-  g.visible = false;
+  g.visible = true; // M268: Standardmäßig sichtbar für sofortige Orientierung
   const r = 93.0;
-  // M267: Polausrichtung dynamisch an Ekliptik anpassen (ca. 23.44° = 0.409 rad)
-  // Ausrichtung auf ekliptikale Pole für korrekten astronomischen Bezug
+  // M267: Polausrichtung dynamisch an Ekliptik anpassen
   g.rotation.x = -0.409;
   
   const mat = new THREE.LineBasicMaterial({ 
-    color: 0x6090ff, 
+    color: 0x70a0ff, 
     transparent: true, 
-    opacity: 0.12, 
+    opacity: 0.22, // Sichtbarkeit erhöht für garantierte Stabilisierung
     depthWrite: false, 
     blending: THREE.AdditiveBlending 
   });
