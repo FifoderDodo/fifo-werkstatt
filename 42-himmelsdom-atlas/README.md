@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 979 von etwa 9999
+Stand: in Arbeit, Teil 980 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 979 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte Lichtpunkte dargestellt, die nicht wie natürliche Himmelskörper wirken. Der schwarze Balken am unteren Rand wirkt störend und unfertig. Die Menüelemente sind funktional, nehmen jedoch Platz ein, ohne ästhetisch in das Weltraum-Design integriert zu wirken. Das Behebe genau das.
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das UI im linken oberen Bereich nimmt viel Raum ein und wirkt überladen. Die Farbwahl des Interfaces ist sehr dunkel, wodurch der Kontrast zur Darstellung schwach ist. Der untere Bereich des Bildes enthält einen abgeschnittenen, schwarzen Balken, der das visuelle Erlebnis stört. Die Sternendarstellu Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
