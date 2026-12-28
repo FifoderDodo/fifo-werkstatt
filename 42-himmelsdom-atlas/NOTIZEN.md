@@ -9151,3 +9151,12 @@ Die HUD-Glaselemente wurden transparenter gestaltet und der untere Hinweisbalken
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 982 (28.12.2026 01:43, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert ein sphärisches Himmelsdom-Gitternetz, das sich korrekt zur ekliptikalen Schiefe ausrichtet und über eine UI-Schaltfläche dynamisch ein- und ausgeblendet werden kann. Fehlende Konsistenz bei der Gitternetz-Ausrichtung zur Polachse ist das größte Risiko für die visuelle Qualität.
+
+Gitternetz in `himmel.js` vollständig implementiert und mit einer korrekten Neigung zur Ekliptik (23.5 Grad) versehen; die Sichtbarkeit wurde über den `atlasGridToggle` in `index.html` bereits vorbereitet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
