@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Orion ueber dem Frostpark
+2026-12-28
+
+![Orion ueber dem Frostpark](20261228-102338.svg)
+
 ### Ameisenmorgen
 2026-12-28
 
