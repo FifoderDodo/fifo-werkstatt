@@ -9618,3 +9618,12 @@ Die Spektral-Profile wurden in den `FUNKEL_FRAGMENT_SHADER` eingebettet und die 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1030 (28.12.2026 18:18)
+Vorher verstanden: Ich implementiere die spektrale Farbwahl (OBAFGKM) in `atmosphaere.js` für die Sterne und integriere die gefundene Glasmurmel als visuelles Artefakt im Zentrum des galaktischen Kerns. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn die Uniforms nicht korrekt übergeben werden oder die Glasmurmel den Tiefenpuffer durch ihre Transparenz stört.
+
+Habe `atmosphaere.js` um `berechneSpektralFarbe` und `erzeugeGlaskugel` erweitert; die Glasmurmel dient nun als zentraler Ankerpunkt im Kern. FRAGE: Wäre eine dynamische Anpassung der Stern-Größe basierend auf dem Spektraltyp noch performanter als die reine Farbänderung? Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
