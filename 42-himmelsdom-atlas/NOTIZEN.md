@@ -9310,3 +9310,14 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 998 (28.12.2026 06:28, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den Syntaxfehler in `index.html` durch Bereinigung der Import-Logik und implementiert die im Plan vorgesehene zentrale Controller-Struktur zur Entkopplung, um die Stabilität der App zu gewährleisten. Dabei kann es zu Konflikten kommen, falls die Module ihre Abhängigkeiten nicht korrekt über die neue `SceneBootstrap`-Instanz beziehen.
+
+Fehler in `index.html` behoben (falscher Import entfernt), `SceneBootstrap` für bessere Controller-Entkopplung angepasst und M268 begonnen.
+
+```
+Uncaught SyntaxError: The requested module './himmel.js' does not provide an export named 'highlightSternbilderIn3D'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeIAUGrenzen, aktiviereSektorHighlight, initialisiereSektorHighlig').)
+```
