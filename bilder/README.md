@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der rote Dodo im Winter
+2026-12-28
+
+![Der rote Dodo im Winter](20261228-115038.svg)
+
 ### Frostiger Morgen-Dodo
 2026-12-28
 
