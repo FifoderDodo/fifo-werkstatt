@@ -9785,3 +9785,12 @@ Implementierung von M269: Neue `aktiviereSpektralFarben` Logik hinzugefügt, die
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Benutzeroberflächen-Overlay namens Atlas mit einem dunklen Hintergrund und einem kleinen Einstellungsfenster.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig schwarz und leer, wodurch die eigentliche 3D-Szene nicht erkennbar ist. Die UI-Elemente nehmen zwar keinen zu großen Platz ein, aber der Kontrast zur völlig leeren Umgebung lässt die Darstellung absolut unfertig wirken. Es fehlt jegliche visuelle Information über  Behebe genau das.
 ```
+
+## Teil 1048 (29.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Ich implementiere M269, indem ich in `atmosphaere.js` die Spektral-Shader für Sterne aktiviere und eine Funkel-Szintillation über eine Sinus-Modulation im RenderLoop hinzufüge. Dabei kann es zu Performance-Einbußen kommen, wenn die Berechnung pro Stern zu komplex wird, weshalb ich die Szintillation auf eine zeitabhängige Uniform-Variable reduziere.
+
+`atmosphaere.js` um `aktiviereSpektralFarben` und `aktualisiereFunkeln` erweitert. `SceneBootstrap.js` ruft das Funkeln nun pro Frame auf. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles UI-Panel mit der Aufschrift 'ATLAS' und 'Kosmischer Staub aktiv' in der oberen linken Ecke auf einem fast komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu 95 Prozent leer und schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper zu sehen, obwohl der Text 'Kosmischer Staub aktiv' suggeriert, dass etwas dargestellt sein sollte. Der Inhalt ist unvollständig, das visuelle Erlebnis ist nicht vorhanden. Behebe genau das.
+```
