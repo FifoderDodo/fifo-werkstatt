@@ -118,12 +118,12 @@ function berechneFokusDaten(sternbild, basisZentrum) {
 }
 
 export function starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55) {
-  if (!_kamera || !_steuerZiel) return;
+  if (!_kamera || !_steuerZiel || !kameraEnde || !weltZentrum) return;
   _kameraAnim = {
     startKamera: _kamera.position.clone(),
-    startZiel: _steuerZiel.clone(),
-    endeKamera: kameraEnde,
-    endeZiel: weltZentrum,
+    startZiel: (_steuerZiel.clone ? _steuerZiel.clone() : new THREE.Vector3().copy(_steuerZiel)),
+    endeKamera: kameraEnde.clone ? kameraEnde.clone() : new THREE.Vector3().copy(kameraEnde),
+    endeZiel: weltZentrum.clone ? weltZentrum.clone() : new THREE.Vector3().copy(weltZentrum),
     dauer,
     startZeit: performance.now() / 1000
   };
