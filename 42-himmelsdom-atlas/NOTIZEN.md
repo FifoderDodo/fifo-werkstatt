@@ -9730,3 +9730,12 @@ Ich habe die `SPEKTRAL_FARBEN` direkt in den Shader integriert und die Attribut-
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles Dashboard-Interface mit der Aufschrift 'ATLAS' und 'Kosmischer Staub aktiv' in der oberen linken Ecke auf einem ansonsten leeren, schwarzen Hintergr). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer, da das eigentliche 3D-Modell oder der 'kosmische Staub' nicht sichtbar ist. Die Szene wirkt wie ein unfertiger Prototyp, da der Großteil des Sichtfeldes keine optischen Informationen enthält. Es fehlen jegliche Details, die eine visuelle Erfahrung rechtferti Behebe genau das.
 ```
+
+## Teil 1042 (28.12.2026 22:34)
+Vorher verstanden: Dieser Schritt implementiert spektral differenzierte Sternfarben (OBAFGKM), indem das `aIntensitaet`-Attribut der Sterne um ein `aSpektralKlasse`-Attribut ergänzt wird, das im Shader die Farbverschiebung von Blau zu Rot steuert. Es kann schiefgehen, wenn das Shader-Mapping der Farbtemperatur zu abrupt wirkt oder die Funkel-Szintillation das Rauschen der Sternenpunkte überlagert.
+
+Implementierung der spektralen Färbung in `atmosphaere.js` durch ein neues Attribut `aSpektralKlasse`, welches die Sternfarben auf die OBAFGKM-Klassifizierung abbildet und die Szintillation im `aktiviereSternFunkeln`-Shader verfeinert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein User-Interface-Element mit der Bezeichnung 'ATLAS' in einer ansonsten leeren, schwarzen 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Der Bildschirm ist fast vollständig leer und schwarz, was nicht dem Zweck einer 3D-Szene entspricht. Es gibt keine sichtbaren Sterne oder Teilchen. Die Komposition ist unausgewogen, da sich das gesamte Interface isoliert in der oberen linken Ecke befindet. Das Interface selbst wirkt sehr rudimentär  Behebe genau das.
+```
