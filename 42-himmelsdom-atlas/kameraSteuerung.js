@@ -76,6 +76,16 @@ function holeAudioContext() {
   return _audioCtx;
 }
 
+function getZielVector(target) {
+  if (!target) return new THREE.Vector3(0, 0, 0);
+  if (target instanceof THREE.Vector3) return target;
+  if (target.position instanceof THREE.Vector3) return target.position;
+  if (typeof target.x === "number" && typeof target.y === "number" && typeof target.z === "number") {
+    return new THREE.Vector3(target.x, target.y, target.z);
+  }
+  return new THREE.Vector3(0, 0, 0);
+}
+
 export function berechneSternbildZentrum(sternbild) {
   const zentrum = new THREE.Vector3();
   let anzahl = 0;
@@ -119,7 +129,7 @@ function berechneFokusDaten(sternbild, basisZentrum) {
 
 export function starteKameraAnimation(weltZentrum, kameraEnde, dauer = 1.55) {
   if (!_kamera || !_steuerZiel || !kameraEnde || !weltZentrum) return;
-  const startZielPos = _steuerZiel.position ? _steuerZiel.position.clone() : (_steuerZiel.clone ? _steuerZiel.clone() : new THREE.Vector3());
+  const startZielPos = getZielVector(_steuerZiel).clone();
   const endeKameraPos = kameraEnde.clone ? kameraEnde.clone() : new THREE.Vector3(kameraEnde.x || 0, kameraEnde.y || 0, kameraEnde.z || 0);
   const endeZielPos = weltZentrum.clone ? weltZentrum.clone() : new THREE.Vector3(weltZentrum.x || 0, weltZentrum.y || 0, weltZentrum.z || 0);
   
@@ -449,7 +459,7 @@ function spieleSternbildKlang(sternbild, istTour = false) {
 
 export function dreheKamera(deltaYaw, deltaPitch) {
   if (!_kamera || !_steuerZiel) return;
-  const zielVector = _steuerZiel.position || _steuerZiel;
+  const zielVector = getZielVector(_steuerZiel);
   const pos = _kamera.position.clone().sub(zielVector);
   if (pos.lengthSq() < 0.0001) pos.set(0, 0, 1);
 
@@ -476,6 +486,8 @@ export function pruefeKameraKonsistenz() {
     _steuerZiel = new THREE.Vector3(0, 0, 0);
   } else if (_steuerZiel.set && (!Number.isFinite(_steuerZiel.x) || !Number.isFinite(_steuerZiel.y) || !Number.isFinite(_steuerZiel.z))) {
     _steuerZiel.set(0, 0, 0);
+  } else if (_steuerZiel.position?.set && (!Number.isFinite(_steuerZiel.position.x) || !Number.isFinite(_steuerZiel.position.y) || !Number.isFinite(_steuerZiel.position.z))) {
+    _steuerZiel.position.set(0, 0, 0);
   }
 }
 
@@ -562,22 +574,16 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _kamera = kamera;
   _szene = szene;
   _renderer = renderer;
-  _steuerZiel = steuerZiel;
+  _steuerZiel = steuerZiel || new THREE.Vector3(0, 0, 0);
   _sternPositionen = sternPositionen;
   _linienGruppe = linienGruppe;
   _linienProSternbild = linienProSternbild;
   _sternMesh = sternMesh;
   _sternZuSternbild = sternZuSternbild;
 
-  if (!_steuerZiel) {
-    _steuerZiel = new THREE.Vector3(0, 0, 0);
-  } else if (_steuerZiel.set) {
-    _steuerZiel.set(0, 0, 0);
-  }
-
   if (_kamera) {
     _kamera.position.set(0, 32, fernDistanz);
-    _kamera.lookAt(_steuerZiel.position || _steuerZiel);
+    _kamera.lookAt(_steuerZiel);
     window.__himmelsKamera = _kamera;
   }
 
@@ -736,9 +742,10 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (_kameraAnim) {
     const fortschritt = Math.min((jetzt - _kameraAnim.startZeit) / _kameraAnim.dauer, 1);
     const eased = easeInOutCubic(fortschritt);
-    _steuerZiel.lerpVectors(_kameraAnim.startZiel, _kameraAnim.endeZiel, eased);
+    const zPos = new THREE.Vector3().lerpVectors(_kameraAnim.startZiel, _kameraAnim.endeZiel, eased);
+    if (_steuerZiel && typeof _steuerZiel.copy === 'function') _steuerZiel.copy(zPos);
     _kamera.position.lerpVectors(_kameraAnim.startKamera, _kameraAnim.endeKamera, eased);
-    _kamera.lookAt(_steuerZiel);
+    _kamera.lookAt(getZielVector(_steuerZiel));
     if (fortschritt >= 1) {
       _kameraAnim = null;
       _velocity.set(0, 0); 
@@ -758,11 +765,12 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   // Gesten (Zoom & Pan)
   _aktuelleZoomFaktor += (_zielZoomFaktor - _aktuelleZoomFaktor) * Math.min(1, dt * 10.0);
   if (Math.abs(_aktuelleZoomFaktor - 1.0) > 0.001) {
-    const distanz = (_kamera?.position && _steuerZiel) ? _kamera.position.distanceTo(_steuerZiel) : NaN;
-    if (!Number.isNaN(distanz) && distanz > 0.001 && _kamera?.position && _steuerZiel) {
+    const zielVec = getZielVector(_steuerZiel);
+    const distanz = (_kamera?.position && zielVec) ? _kamera.position.distanceTo(zielVec) : NaN;
+    if (!Number.isNaN(distanz) && distanz > 0.001 && _kamera?.position) {
       const zielDist = Math.max(14.0, Math.min(220.0, distanz * _aktuelleZoomFaktor));
-      const richtung = _kamera.position.clone().sub(_steuerZiel).normalize();
-      _kamera.position.copy(_steuerZiel).addScaledVector(richtung, zielDist);
+      const richtung = _kamera.position.clone().sub(zielVec).normalize();
+      _kamera.position.copy(zielVec).addScaledVector(richtung, zielDist);
     }
     _zielZoomFaktor = 1.0;
     _aktuelleZoomFaktor = 1.0;
@@ -772,8 +780,14 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (Math.abs(_aktuellePanOffset.x) > 0.001 || Math.abs(_aktuellePanOffset.y) > 0.001) {
     const quer = new THREE.Vector3(-1, 0, 0).applyQuaternion(_kamera.quaternion);
     const hoch = new THREE.Vector3(0, 1, 0).applyQuaternion(_kamera.quaternion);
-    _steuerZiel.addScaledVector(quer, _aktuellePanOffset.x * dt);
-    _steuerZiel.addScaledVector(hoch, _aktuellePanOffset.y * dt);
+    const zielVec = getZielVector(_steuerZiel);
+    zielVec.addScaledVector(quer, _aktuellePanOffset.x * dt);
+    zielVec.addScaledVector(hoch, _aktuellePanOffset.y * dt);
+    if (_steuerZiel && typeof _steuerZiel.copy === 'function') {
+      _steuerZiel.copy(zielVec);
+    } else if (_steuerZiel?.position?.copy) {
+      _steuerZiel.position.copy(zielVec);
+    }
     _kamera.position.addScaledVector(quer, _aktuellePanOffset.x * dt);
     _kamera.position.addScaledVector(hoch, _aktuellePanOffset.y * dt);
     _zielPanOffset.x *= 0.85; _zielPanOffset.y *= 0.85;
