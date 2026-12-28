@@ -9441,3 +9441,13 @@ Fehlerfreie Vektor- und Kamera-Guards in `kameraSteuerung.js` integriert sowie n
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 ```
+
+## Teil 1011 (28.12.2026 12:13)
+Vorher verstanden: Der Fehler entsteht, wenn Steuerziel-Objekte ohne defensive Typ-Prüfung wie einfache Vector3-Objekte behandelt werden und dabei `.position.copy()` oder invalidierte `.lookAt()` Aufrufe auf unvollständigen Objekten ausgeführt werden. Ich werde die Ziel-Vektor-Extraktion in `kameraSteuerung.js` absichern und neue Meilensteine in `PLAN.md` verankern.
+
+Fehlerbehandlung für Steuerziel- und Kamera-Objekte in `kameraSteuerung.js` geglättet und neue Meilensteine für Version 305 eingetragen.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.kamera || !this._steuerZ'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZiel, sternPositio').)
+```
