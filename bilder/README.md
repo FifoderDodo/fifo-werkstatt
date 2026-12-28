@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glanz im Frost
+2026-12-28
+
+![Glanz im Frost](20261228-141504.svg)
+
 ### Glanz im Frost - Ein Dodo im Winterkleid
 2026-12-28
 
