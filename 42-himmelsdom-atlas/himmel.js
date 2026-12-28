@@ -82,19 +82,32 @@ export function erzeugeHimmelsGitternetz(szene) {
   gitterGruppe.visible = false;
   
   const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending });
   
-  // Längen- und Breitengrade
+  // Breitenkreise (Parallel zur Ekliptik)
+  for (let i = -5; i <= 5; i++) {
+    const lat = (i / 6) * Math.PI / 2;
+    const r = radius * Math.cos(lat);
+    const y = radius * Math.sin(lat);
+    const pts = [];
+    for (let j = 0; j <= 64; j++) {
+      const a = (j / 64) * Math.PI * 2;
+      pts.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)));
+    }
+    gitterGruppe.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), material));
+  }
+
+  // Längenkreise (Meridiane)
   for (let i = 0; i < 12; i++) {
-    const theta = (i / 12) * Math.PI;
-    const geo = new THREE.BufferGeometry().setFromPoints(Array.from({length: 64}, (_, j) => {
-        const phi = (j / 63) * Math.PI * 2;
-        return new THREE.Vector3(radius * Math.sin(theta) * Math.cos(phi), radius * Math.cos(theta), radius * Math.sin(theta) * Math.sin(phi));
-    }));
-    gitterGruppe.add(new THREE.LineLoop(geo, material));
+    const a = (i / 12) * Math.PI * 2;
+    const pts = [];
+    for (let j = 0; j <= 64; j++) {
+      const lat = (j / 64) * Math.PI;
+      pts.push(new THREE.Vector3(radius * Math.sin(lat) * Math.cos(a), radius * Math.cos(lat), radius * Math.sin(lat) * Math.sin(a)));
+    }
+    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
   }
   
-  // Schiefstellung zur Ekliptik (23.5°)
   gitterGruppe.rotation.x = -23.5 * Math.PI / 180;
   szene.add(gitterGruppe);
 }
