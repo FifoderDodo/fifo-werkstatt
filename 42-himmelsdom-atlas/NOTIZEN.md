@@ -9564,3 +9564,12 @@ Gitter-Sichtbarkeit in `gitter.js` über `setTimeout` für einen 3-sekündigen �
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein minimalistisches Interface-Panel mit der Aufschrift ATLAS und dem Status Kosmischer Staub aktiv, vor einem nahezu vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Der Hauptmangel ist die extreme Leere und Dunkelheit; der Großteil der 3D-Szene ist nicht sichtbar. Es sind keine Sterne oder Teilchen erkennbar. Die Komposition ist unausgewogen, da das UI-Element in der oberen linken Ecke isoliert ist, ohne Bezug zum restlichen schwarzen Raum. Behebe genau das.
 ```
+
+## Teil 1024 (28.12.2026 16:48)
+Vorher verstanden: Der aktuelle Stand ist zu dunkel und leer, daher werde ich die Kamera-Position korrigieren und die Shader-Konstanten für die Helligkeit anpassen, um die Sichtbarkeit der Sterne und des Gitter-Netzes sicherzustellen. Dabei muss ich darauf achten, dass die additive Transparenz nicht durch zu helle Hintergrundwerte die Brillanz der Sterne überlagert.
+
+Ich habe die Kamera-Startposition in der `index.html` näher an den Nullpunkt gerückt und die Gitternetz-Opazität sowie die Basis-Leuchtstärke in `atmosphaere.js` angepasst, um sicherzustellen, dass sowohl das Gitter als auch die Sterne bei der Initialisierung sofort präsent sind. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element für eine Astronomie-Anwendung namens Atlas mit einer aktivierten Einstellung 'Kosmischer Staub' vor einem fast komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu 95 Prozent leer und schwarz, was den Eindruck von Leere vermittelt. Es sind keine Sterne, Teilchen oder astronomischen Details sichtbar, die den 'Kosmischen Staub' rechtfertigen würden. Die visuelle Komposition ist extrem unausgewogen, da sich das gesamte Interface nur in einer Behebe genau das.
+```
