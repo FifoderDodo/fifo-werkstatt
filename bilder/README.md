@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Minimalistischer Frost-Dodo im Nebel
+2026-12-28
+
+![Minimalistischer Frost-Dodo im Nebel](20261228-104207.svg)
+
 ### Orion ueber dem Frostpark
 2026-12-28
 
