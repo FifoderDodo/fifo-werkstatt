@@ -8,8 +8,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #010308; height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; width: 100%; height: 100%; }
-    .hud-glas { background: rgba(2, 6, 12, 0.35); border: 1px solid rgba(100, 150, 220, 0.15); border-radius: 8px; backdrop-filter: blur(12px); color: #c0d0ff; transition: all 0.4s ease; }
-    .hud-glas:hover { background: rgba(4, 10, 20, 0.4); border-color: rgba(120, 180, 255, 0.15); }
+    .hud-glas { background: rgba(5, 12, 24, 0.55); border: 1px solid rgba(100, 160, 255, 0.25); border-radius: 8px; backdrop-filter: blur(16px); color: #e0e8ff; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hud-glas:hover { background: rgba(8, 18, 38, 0.7); border-color: rgba(140, 200, 255, 0.4); }
     .hud-knopf { background: rgba(100, 155, 235, 0.08); color: #b8d2ff; border: 1px solid rgba(130, 185, 255, 0.14); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.66rem; font-weight: 400; transition: all 0.25s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
@@ -39,8 +39,8 @@
     .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
-    .hinweis-box { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 2px 8px; background: transparent; color: rgba(100, 140, 190, 0.4); font-size: 0.58rem; letter-spacing: 0.22em; pointer-events: none; border: none; text-transform: uppercase; }
-    .nebel-glow-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 50% 50%, rgba(2, 5, 12, 0) 40%, rgba(1, 2, 6, 0.8) 100%); }
+    .hinweis-box { position: fixed; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 800; padding: 2px 8px; background: transparent; color: rgba(100, 140, 190, 0.2); font-size: 0.5rem; letter-spacing: 0.2em; pointer-events: none; border: none; text-transform: uppercase; }
+    .nebel-glow-vignette { display: none; }
     /* M265: Sektor-Radar sichtbar gemacht */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
       opacity: 0.8 !important;
@@ -193,7 +193,7 @@
       const ringMat = new THREE.LineBasicMaterial({
         color: 0x4fc3f7,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.08,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -420,30 +420,33 @@
       const partikelGruppe = new THREE.Group();
       partikelGruppe.name = "KosmischePartikelMaterialien";
 
-      // 1. Mikro-Sternenstaub mit höherer Dichte und präziser Brillanz
-      const anzahlMikro = 8500;
+      // 1. Mikro-Sternenstaub mit gestufter Größe und erhöhter Brillanz
+      const anzahlMikro = 12000;
       const posMikro = new Float32Array(anzahlMikro * 3);
       const farbenMikro = new Float32Array(anzahlMikro * 3);
+      const sizes = new Float32Array(anzahlMikro);
 
-      const farbPalette = [new THREE.Color(0xafcfff), new THREE.Color(0xfff5e0), new THREE.Color(0xe0eaff)];
+      const farbPalette = [new THREE.Color(0xddeeff), new THREE.Color(0xffffff), new THREE.Color(0xffeebb)];
 
       for (let i = 0; i < anzahlMikro; i++) {
         const u = Math.random() * Math.PI * 2;
         const v = Math.acos(2 * Math.random() - 1);
-        const r = 65.0 + Math.random() * 115.0;
+        const r = 50.0 + Math.random() * 130.0;
         posMikro[i * 3]     = r * Math.sin(v) * Math.cos(u);
         posMikro[i * 3 + 1] = r * Math.sin(v) * Math.sin(u);
         posMikro[i * 3 + 2] = r * Math.cos(v);
         const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
         farbenMikro[i * 3] = farbe.r; farbenMikro[i * 3 + 1] = farbe.g; farbenMikro[i * 3 + 2] = farbe.b;
+        sizes[i] = 0.3 + Math.random() * 0.7;
       }
 
       const geoMikro = new THREE.BufferGeometry();
       geoMikro.setAttribute("position", new THREE.BufferAttribute(posMikro, 3));
       geoMikro.setAttribute("color", new THREE.BufferAttribute(farbenMikro, 3));
+      geoMikro.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.55,
+        size: 0.6,
         vertexColors: true,
         transparent: true,
         opacity: 0.9,
@@ -454,39 +457,19 @@
 
       matMikro.onBeforeCompile = (shader) => {
         shader.uniforms.uZeit = { value: 0 };
-        shader.vertexShader = shader.vertexShader.replace(
-          `#include <common>`,
-          `#include <common>
-           uniform float uZeit;
-           varying float vPuls;
-           varying float vHelligkeit;`
-        );
-        shader.vertexShader = shader.vertexShader.replace(
-          `#include <begin_vertex>`,
-          `#include <begin_vertex>
-           float sternFaktor = fract(sin(dot(position.xy + position.z, vec2(12.9898, 78.233))) * 43758.5453);
-           vPuls = 0.5 + 0.5 * sin(uZeit * 2.0 + position.z);
-           vHelligkeit = mix(0.25, 1.0, pow(sternFaktor, 1.4));`
-        );
-        shader.vertexShader = shader.vertexShader.replace(
-          `#include <project_vertex>`,
-          `#include <project_vertex>
-           float sternGroesse = fract(sin(dot(position.yz, vec2(39.346, 11.135))) * 43758.5453);
-           gl_PointSize *= mix(0.45, 2.0, pow(sternGroesse, 2.6));`
-        );
         shader.fragmentShader = shader.fragmentShader.replace(
           `void main() {`,
-          `varying float vPuls;
-           varying float vHelligkeit;
-           void main() {
+          `void main() {
              float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+             float core = 1.0 - smoothstep(0.1, 0.3, d);
+             float glow = exp(-d * 3.0) * 0.6;
              if (d > 1.0) discard;`
         );
         shader.fragmentShader = shader.fragmentShader.replace(
           `#include <color_fragment>`,
           `#include <color_fragment>
-           float alpha = exp(-d * d * 5.5) * vHelligkeit * (0.72 + 0.28 * vPuls);
-           diffuseColor.a *= alpha;`
+           diffuseColor.rgb += glow * 0.5;
+           diffuseColor.a = (core + glow) * 0.8;`
         );
         matMikro.userData.shader = shader;
       };
@@ -527,11 +510,11 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 0.7,
+        size: 0.3,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.6,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -589,9 +572,9 @@
 
 
       // Initialisierungs-Hook für die Himmelsbühne
-      const { szene, kamera, renderer, los } = buehne(0x010206);
+      const { szene, kamera, renderer, los } = buehne(0x02050e);
       
-      kamera.position.set(0, 15, 120);
+      kamera.position.set(0, 5, 80);
       steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
       baueAstrolabiumWintersechseck(szene);
