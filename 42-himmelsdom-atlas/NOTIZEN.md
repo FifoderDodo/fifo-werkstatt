@@ -9537,3 +9537,12 @@ Die spektralen Farben wurden im Fragment-Shader farblich verstärkt und die LOD-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1021 (28.12.2026 15:48)
+Vorher verstanden: In diesem Schritt wird das sphärische Gitternetz durch einen spezialisierten Shader stabilisiert, der am Horizont sanft ausblendet, um visuelle Unruhe zu vermeiden. Gleichzeitig korrigiere ich die LOD-Transparenz-Berechnung der Sterne, damit diese beim Zoomen nicht grau wirken, sondern ihre Brillanz behalten.
+
+Das Gitternetz in `gitter.js` wurde auf ein `ShaderMaterial` umgestellt, das Tiefentests ignoriert (`depthWrite: false`). In `atmosphaere.js` wurde die LOD-Berechnung geglättet und der Mindest-Opazitäts-Wert für ferne Sterne angehoben. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
