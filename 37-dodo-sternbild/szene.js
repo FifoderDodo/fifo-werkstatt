@@ -1,4 +1,4 @@
-// Sternbild-Klasse und Weltraum-Szene für das Dodo-Sternbild
+// Sternbild-Klasse und Weltraum-Szene für das Dodo-Sternbild (steht im Winter neben Orion am Himmel)
 
 let dodoSternbild = null;
 let hintergrundSterne = null;
