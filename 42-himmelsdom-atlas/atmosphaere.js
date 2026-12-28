@@ -14,10 +14,10 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 12.0, // Reduziert für schärfere Punktabbildung
-    MIN_PUNKTGROESSE: 0.08, 
-    MAX_PUNKTGROESSE: 0.65, // Korrektur: Klumpenbildung drastisch reduziert
-    INTENSITAET_BASE: 0.65,
+    BASIS_GROESSE: 24.0, 
+    MIN_PUNKTGROESSE: 0.25, 
+    MAX_PUNKTGROESSE: 1.2, 
+    INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
