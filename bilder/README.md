@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Frostige Sternenkarte Variante 2
+2026-12-28
+
+![Serie Himmelsdom: Frostige Sternenkarte Variante 2](20261228-124143.svg)
+
 ### Der rote Dodo im Winter
 2026-12-28
 
