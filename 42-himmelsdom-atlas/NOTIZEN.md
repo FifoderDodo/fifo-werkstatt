@@ -9250,3 +9250,12 @@ Gitternetz-Logik aus `himmel.js` nach `gitter.js` verschoben und die Struktur f�
 ```
 Die Szene l채uft und ist gut zu erkennen.
 ```
+
+## Teil 993 (28.12.2026 05:18, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert das Gitternetz als Meilenstein M267, indem ich eine `gitter.js` basierte sph채rische Projektion mit dynamischer Polausrichtung (Neigung der Ekliptik) vervollst채ndige. Dabei besteht das Risiko, dass die Linien bei falscher Skalierung oder falscher `depthWrite`-Einstellung mit den Sternbildern kollidieren oder flackern.
+
+Implementierung der dynamischen Polausrichtung f체r das Gitternetz in `gitter.js`, Anpassung des Gitternetzes auf einen Radius von 93.0 und Sicherstellung, dass es korrekt auf die Ekliptik geneigt ist, um die astronomische Konsistenz zu wahren.
+
+```
+Die Szene l채uft und ist gut zu erkennen.
+```
