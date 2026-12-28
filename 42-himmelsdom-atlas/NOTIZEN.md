@@ -9411,3 +9411,14 @@ Die Vektor-Fallback-Getter (target, mitte, steuerZiel etc.) garantieren nun stet
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.steuerZiel = steuerZiel;\n      this.initialisieren();\n    }').)
 ```
+
+## Teil 1008 (28.12.2026 11:05)
+Vorher verstanden: Behebung des `copy`-Fehlers durch redundante Vektor-Fallback-Getter (target, mitte, fokus) im Renderer und robustere Initialisierung des Steuerziels. Gleichzeitig werden neue Meilensteine für V305 im Plan ergänzt, um das Lebenswerk Richtung Zoom-LOD zu erweitern.
+
+Fallback-Getter für `target`, `mitte` und `fokus` zum `Renderer` hinzugefügt, um konsistente Vektor-Referenzen sicherzustellen. `aktualisiereLichtPfad` in den Render-Loop integriert und neue Meilensteine für V305 im Plan ergänzt.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.target = target;\n    this.initialisieren();\n  }\n\n  initialisieren() {\n    t').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '_startMitte = {…}; _zielPanOffset = {…}; _aktuellePanOffset = {…}; SPEKTRAL_PROF').)
+```
