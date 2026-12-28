@@ -9,7 +9,7 @@ export const SHADER_KONSTANTEN = {
     BLOOM_SCHWELLE: 0.88,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.92, // Angehoben für garantierte Brillanz ferner Sterne
+    LOD_MIN_OPAZITAET: 0.95, // Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
