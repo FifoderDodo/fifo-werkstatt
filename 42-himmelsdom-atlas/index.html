@@ -128,12 +128,9 @@
       kamera.position.set(0, 10, 120);
       
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
-      setup.steuerZiel = target;
-      kamera.target = target;
-      kamera.steuerZiel = target;
-      kamera.mitte = target;
-
-      const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
+      setup.steuerZiel = target || new THREE.Vector3(0, 0, 0);
+      
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel || new THREE.Vector3(0, 0, 0));
       bootstrap.initialisieren();
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
