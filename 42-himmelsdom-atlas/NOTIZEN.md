@@ -9241,3 +9241,12 @@ Implementierung von `erzeugeHimmelsGitternetz` mit polaren Breiten- und Längenk
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 992 (28.12.2026 04:57, von Fifos KI)
+Vorher verstanden: Ich implementiere das Gitternetz als neues Modul `gitter.js`, um `himmel.js` zu entlasten, und binde es sauber in die `index.html` ein, wobei ich sicherstelle, dass es korrekt im Szenengraph zentriert ist. Dabei achte ich darauf, dass die Polausrichtung konsistent bleibt und keine Rendering-Konflikte (depthWrite) entstehen.
+
+Gitternetz-Logik aus `himmel.js` nach `gitter.js` verschoben und die Struktur für den kommenden Meilenstein M267 bereinigt. `index.html` importiert nun das neue Modul. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
