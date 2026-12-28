@@ -6,14 +6,14 @@
   <title>Himmelsdom-Atlas</title>
     <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { background: #010308; height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
-    canvas { display: block; width: 100%; height: 100%; }
+    html, body { background: #02050e; height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; }
     .hud-glas { background: rgba(5, 12, 24, 0.55); border: 1px solid rgba(100, 160, 255, 0.25); border-radius: 8px; backdrop-filter: blur(16px); color: #e0e8ff; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .hud-glas:hover { background: rgba(8, 18, 38, 0.7); border-color: rgba(140, 200, 255, 0.4); }
     .hud-knopf { background: rgba(100, 155, 235, 0.08); color: #b8d2ff; border: 1px solid rgba(130, 185, 255, 0.14); border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 0.66rem; font-weight: 400; transition: all 0.25s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 140px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.64rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.65; pointer-events: auto; background: rgba(2, 4, 10, 0.25); backdrop-filter: blur(8px); border-radius: 4px; border: 1px solid rgba(100, 150, 255, 0.08); }
+    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 164px; max-height: 50vh; overflow-y: auto; scrollbar-width: none; z-index: 900; padding: 6px; font-size: 0.64rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.65; pointer-events: auto; background: rgba(2, 4, 10, 0.25); backdrop-filter: blur(8px); border-radius: 4px; border: 1px solid rgba(100, 150, 255, 0.08); }
     #katalogContainer:hover { opacity: 0.94; background: radial-gradient(circle at top left, rgba(12, 26, 60, 0.46), rgba(3, 8, 22, 0.26)); border-color: rgba(145, 205, 255, 0.26); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(6, 14, 34, 0.42); border: 1px solid rgba(130, 185, 255, 0.22); border-radius: 4px; color: #fff; padding: 4px 7px; font-size: 0.72rem; }
@@ -174,10 +174,10 @@
       const knotenGeo = new THREE.BufferGeometry().setFromPoints(astroSterne);
       const knotenMat = new THREE.PointsMaterial({
         color: 0xffffff,
-        size: 1.15,
+        size: 0.55,
         map: erzeugePartikelTextur("kern"),
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.75,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -308,7 +308,7 @@
       marsGruppe.add(marsAura);
       
       planetenGruppe.add(erzeugeOrbittrasse(marsDist, 0xff7043));
-      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.08;
+      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.24;
 
       const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff8a65");
       marsLabel.position.set(0, 0.85, 0);
@@ -337,6 +337,7 @@
       jupLabel.position.set(0, 1.10, 0);
       jupGruppe.add(jupLabel);
       planetenGruppe.add(erzeugeOrbittrasse(jupDist, 0xffd54f));
+      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.24;
       planetenGruppe.add(jupGruppe);
 
       // 3. SATURN (Volumetrisch)
@@ -355,6 +356,7 @@
       satGruppe.add(satAura);
       satGruppe.add(satLabel);
       planetenGruppe.add(erzeugeOrbittrasse(satDist, 0xffe082));
+      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.24;
       planetenGruppe.add(satGruppe);
 
       szene.add(planetenGruppe);
@@ -431,13 +433,13 @@
       for (let i = 0; i < anzahlMikro; i++) {
         const u = Math.random() * Math.PI * 2;
         const v = Math.acos(2 * Math.random() - 1);
-        const r = 50.0 + Math.random() * 130.0;
+        const r = 105.0 + Math.random() * 80.0;
         posMikro[i * 3]     = r * Math.sin(v) * Math.cos(u);
         posMikro[i * 3 + 1] = r * Math.sin(v) * Math.sin(u);
         posMikro[i * 3 + 2] = r * Math.cos(v);
         const farbe = farbPalette[Math.floor(Math.random() * farbPalette.length)];
         farbenMikro[i * 3] = farbe.r; farbenMikro[i * 3 + 1] = farbe.g; farbenMikro[i * 3 + 2] = farbe.b;
-        sizes[i] = 0.3 + Math.random() * 0.7;
+        sizes[i] = 0.25 + Math.random() * 0.45;
       }
 
       const geoMikro = new THREE.BufferGeometry();
@@ -446,10 +448,10 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.6,
+        size: 0.55,
         vertexColors: true,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.98,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -461,15 +463,15 @@
           `void main() {`,
           `void main() {
              float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
-             float core = 1.0 - smoothstep(0.1, 0.3, d);
-             float glow = exp(-d * 3.0) * 0.6;
+             float core = 1.0 - smoothstep(0.05, 0.28, d);
+             float glow = exp(-d * 6.0) * 0.25;
              if (d > 1.0) discard;`
         );
         shader.fragmentShader = shader.fragmentShader.replace(
           `#include <color_fragment>`,
           `#include <color_fragment>
-           diffuseColor.rgb += glow * 0.5;
-           diffuseColor.a = (core + glow) * 0.8;`
+           diffuseColor.rgb += glow * 0.35;
+           diffuseColor.a = (core + glow) * 0.85;`
         );
         matMikro.userData.shader = shader;
       };
@@ -510,11 +512,11 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 0.3,
+        size: 0.6,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.6,
+        opacity: 0.85,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
