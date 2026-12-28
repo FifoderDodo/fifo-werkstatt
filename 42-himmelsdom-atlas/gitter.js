@@ -1,5 +1,5 @@
 export function erzeugeHimmelsGitternetz(szene) {
-  if (szene.getObjectByName("HimmelsdomGitter")) return;
+  if (!szene || szene.getObjectByName("HimmelsdomGitter")) return;
   const g = new THREE.Group();
   g.name = "HimmelsdomGitter";
   g.visible = false;
