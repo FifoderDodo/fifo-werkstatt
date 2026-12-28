@@ -1140,3 +1140,7 @@
 ## Version 282 – 28.12.2026
 - Meilenstein: M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
 - Sternpunktgrößen und Halo-Intensität verfeinert für gestochen scharfe, natürliche Lichtpunkte; neue Meilensteine für Version 306 in PLAN.md definiert.
+
+## Version 283 – 28.12.2026
+- Meilenstein: Politur: Sichtbare Stabilisierung des Gitternetzes und Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz.
+- Das Himmelsdom-Gitternetz in `gitter.js` wurde mit einer sauberen sphärischen Linien-Geometrie und stabilisierter Pol-Ausrichtung versehen, und die LOD-Transparenzen in `atmosphaere.js` wurden für garantierte Brillanz kalibriert.
