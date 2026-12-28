@@ -2,7 +2,7 @@
 export let _startMitte = { x: 0, y: 0 };
 export const _zielPanOffset = { x: 0, y: 0 };
 export const _aktuellePanOffset = { x: 0, y: 0 };
-import { easeInOutCubic, starteLinienWachstum } from "./katalogDaten.js";
+import { easeInOutCubic, starteLinienWachstum, erzeugeInteraktiveReiselinie } from "./katalogDaten.js";
 import { highlightSternbilderIn3D } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 import { Store, Events } from "./SceneBootstrap.js";
