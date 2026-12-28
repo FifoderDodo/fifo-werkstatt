@@ -104,5 +104,8 @@
 - [x] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
 - [x] M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
 
-## Nächstes Mal
-M267 abgeschlossen: Sphärisches Gitternetz für astronomische Tiefe integriert und nach 3 Sekunden initial sichtbar geschaltet.
+## Meilensteine Version 306 (Nächste Hauptversion)
+- [x] M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
+- [ ] M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
+- [ ] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
+- [ ] M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
