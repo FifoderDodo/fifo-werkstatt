@@ -559,8 +559,8 @@ export function aktiviereSpektralFarben(aktiv = true) {
 }
 
 export function justiereClusterHalo(opt = {}) {
-  safeUpdate("uHaloWeichheit", opt.weichheit ?? 0.85);
-  safeUpdate("uKernKontrast", opt.kernKontrast ?? 2.2);
+  safeUpdate("uHaloWeichheit", opt.weichheit ?? 0.35);
+  safeUpdate("uKernKontrast", opt.kernKontrast ?? 2.6);
 }
 
 export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
