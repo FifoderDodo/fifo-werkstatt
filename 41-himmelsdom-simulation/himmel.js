@@ -13,10 +13,10 @@ export function initHimmel() {
   szene.background = new THREE.Color(0x000000);
   szene.add(new THREE.AmbientLight(0x404040, 2));
 
-  // Kamera im Zentrum des Himmelsdoms (Radius 400), leicht nach oben gerichtet
+  // Kamera leicht versetzt, damit der Himmelsdom sichtbar wird
   kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
-  kamera.position.set(0, 0, 0);
-  kamera.lookAt(0, 0, -1);
+  kamera.position.set(0, 0, 10);
+  kamera.lookAt(0, 0, 0);
 
   // Renderer füllt ganzes Fenster, wächst mit
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -40,11 +40,10 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Zarter Horizont-Glanz
-  const horGeom = new THREE.SphereGeometry(390, 64, 32, 0, Math.PI * 2, 0, 0.4);
-  const horMat = new THREE.MeshBasicMaterial({ color: 0x010205, side: THREE.BackSide, transparent: true, opacity: 0.6 });
+  // Zarter atmosphärischer Glow am Horizont
+  const horGeom = new THREE.SphereGeometry(395, 64, 32, 0, Math.PI * 2, 0, 0.3);
+  const horMat = new THREE.MeshBasicMaterial({ color: 0x050a15, side: THREE.BackSide, transparent: true, opacity: 0.4, depthWrite: false });
   const horizont = new THREE.Mesh(horGeom, horMat);
-  horizont.rotation.x = Math.PI / 2;
   himmelGruppe.add(horizont);
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
