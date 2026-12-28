@@ -9582,3 +9582,12 @@ Das Himmelsdom-Gitternetz in `gitter.js` wurde mit einer sauberen sphärischen L
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1026 (28.12.2026 17:08)
+Vorher verstanden: Ich implementiere M269, indem ich spektrale Farbzuweisungen für Sterne basierend auf dem OBAFGKM-Klassifizierungssystem im Fragment-Shader von `atmosphaere.js` aktiviere und eine subtile Sinus-Szintillation für das Funkeln hinzufüge; dabei ist sicherzustellen, dass die `uSpektralAktiv`-Uniform korrekt durch die Pipeline fließt, ohne die bestehende Brillanz zu beeinträchtigen.
+
+Ich habe das `FUNKEL_FRAGMENT_SHADER` in `atmosphaere.js` um die spektrale Farbtabelle und die entsprechende Mapping-Funktion ergänzt sowie die Funkel-Berechnung um eine spektrale Komponente erweitert. Zudem habe ich die Uniform-Registry aktualisiert, um die spektralen Profile im Rendering-Loop zu unterstützen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'Atlas' mit Statusmeldung 'Kosmischer Staub aktiv' in der oberen linken Ecke einer nahezu komplett leeren, dunkelblauen 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Das Hauptproblem ist der extreme Leerraum; die eigentliche 3D-Szene ist praktisch nicht existent oder unsichtbar. Die grafische Darstellung besteht fast nur aus einem kleinen Bedienfeld, während die restliche Fläche leer ist. Es fehlt jegliche visuelle Repräsentation von Sternen oder kosmischem Stau Behebe genau das.
+```
