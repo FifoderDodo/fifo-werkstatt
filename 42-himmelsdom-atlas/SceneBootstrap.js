@@ -123,7 +123,7 @@ export class SceneBootstrap {
   }
   initialisieren() {
     if (!Renderer.steuerZiel) {
-        Renderer.steuerZiel = new THREE.Vector3(0, 0, 0);
+      Renderer.steuerZiel = new THREE.Vector3(0, 0, 0);
     }
     this.controller.initialisiere();
   }
