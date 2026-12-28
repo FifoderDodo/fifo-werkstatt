@@ -9509,3 +9509,13 @@ Verwaiste Update-Aufrufe wurden in die Hauptschleife integriert, tote Uniforms i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1018 (28.12.2026 14:31)
+Vorher verstanden: Ich implementiere eine langsame, majestätische Rotation des gesamten Himmelsdoms (Sterne und Staubfilamente), um die statische Wirkung des Kosmos aufzuheben. Zusätzlich integriere ich die bisher verwaisten Update-Aufrufe für das Radar, die Sternen-Labels und die Konturen in den Haupt-Renderloop, um das System zum Leben zu erwecken und die Kritik des Lehrers an ungenutztem Code umzusetzen.
+
+`atmosphaere.js` steuert nun die Rotation des Sternenfelds und der Staubebenen; `index.html` ruft nun alle relevanten Komponenten-Updates (Radar, Labels, Konturen) im Frame-Zyklus auf. Meilenstein für die Politur im Plan ergänzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Steuerungsmenü in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund ohne sichtbare Sterne oder astronomische Obj). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsfenster nahezu vollständig schwarz; es sind keine Sterne, Planeten oder astronomische Daten sichtbar, die das Thema 'Himmelsdom' rechtfertigen würden. Das Menü ist sehr klein und nimmt weniger als ein Drittel des Bildschirms ein, ist aber inhaltlich v Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'initialisieren() {\n    // Basis-Setup\n  }').)
+```
