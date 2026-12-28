@@ -758,26 +758,28 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   }
 
   // Retikel-, Aura- & Tiefen-Animation
-  if (_fokusRetikel && _retikelSternbild) {
-    const ud = _fokusRetikel.userData;
-    if (_retikelEinblendStart > 0) {
-      const f = Math.min(1, (jetzt - _retikelEinblendStart) / RETIKEL_EINBLEND_DAUER);
-      const eased = easeInOutCubic(f);
-      const mats = ud.alleMaterialien || [ud.aussenRing.material, ...ud.marken.children.map(m => m.material)];
-      mats.forEach(m => {
-        const basis = m.userData?.basisOpacity ?? 0.85;
-        m.opacity = eased * basis;
-      });
-      if (f >= 1) _retikelEinblendStart = 0;
-    }
-    _retikelWinkel += dt * 0.4;
-    if (_linienGruppe) {
-      const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), _linienGruppe.rotation.y);
-      _fokusRetikel.position.lerp(zentrumWelt, 0.12);
-    }
-    _fokusRetikel.quaternion.copy(_kamera.quaternion);
-    ud.aussenRing.rotation.z = _retikelWinkel * 0.45;
-    ud.marken.rotation.z = _retikelWinkel * 0.45;
+    if (_fokusRetikel && _retikelSternbild && _kamera) {
+      const ud = _fokusRetikel.userData;
+      if (_retikelEinblendStart > 0) {
+        const f = Math.min(1, (jetzt - _retikelEinblendStart) / RETIKEL_EINBLEND_DAUER);
+        const eased = easeInOutCubic(f);
+        const mats = ud?.alleMaterialien || [ud?.aussenRing?.material].filter(Boolean);
+        mats.forEach(m => {
+          const basis = m.userData?.basisOpacity ?? 0.85;
+          m.opacity = eased * basis;
+        });
+        if (f >= 1) _retikelEinblendStart = 0;
+      }
+      _retikelWinkel += dt * 0.4;
+      if (_linienGruppe) {
+        const zentrumWelt = berechneSternbildZentrum(_retikelSternbild).applyAxisAngle(new THREE.Vector3(0, 1, 0), _linienGruppe.rotation.y);
+        _fokusRetikel.position.lerp(zentrumWelt, 0.12);
+      }
+      if (_fokusRetikel && _kamera) {
+        _fokusRetikel.quaternion.copy(_kamera.quaternion);
+      }
+      if (ud?.aussenRing) ud.aussenRing.rotation.z = _retikelWinkel * 0.45;
+      if (ud?.marken) ud.marken.rotation.z = _retikelWinkel * 0.45;
     const puls = 1 + Math.sin(jetzt * 2.2) * 0.03;
     ud.aussenRing.scale.setScalar(puls);
     ud.marken.scale.setScalar(puls * 1.01);
