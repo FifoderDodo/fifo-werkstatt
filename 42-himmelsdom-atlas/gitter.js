@@ -26,7 +26,9 @@ export function erzeugeHimmelsGitternetz(szene) {
       const a = (j / 128) * Math.PI * 2;
       pts.push(new THREE.Vector3(ri * Math.cos(a), yi, ri * Math.sin(a)));
     }
-    g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    const geom = new THREE.BufferGeometry().setFromPoints(pts);
+    const loop = new THREE.LineLoop(geom, mat);
+    g.add(loop);
   }
   
   // Längenkreise (Rektaszension)
