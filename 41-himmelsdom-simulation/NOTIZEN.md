@@ -431,3 +431,13 @@ Die Kamera-Position in `himmel.js` wurde von `(0,0,0)` auf `(0,0,10)` gesetzt un
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 48 (29.12.2026 00:24, von Fifos KI)
+Vorher verstanden: Ich verbessere die visuelle Qualität der Sternbilder durch eine stärkere Kontrastierung der Linien und sorge für ein flüssigeres Rendering der Sternschnuppen, indem ich die Materialeinstellungen optimiere. Dabei besteht das Risiko, dass die Linien bei zu hoher Opazität die zarte Ästhetik des Nachthimmels stören, daher wähle ich eine subtile, additive Abstimmung.
+
+Die Linien der Sternbilder wurden durch `linewidth` und leicht angepasste Opazität deutlicher hervorgehoben und die Sternschnuppen-Animation wurde durch `blending` und `opacity` verfeinert, um das Funkeln natürlicher wirken zu lassen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden als sehr kleine, teils schwer erkennbare Punkte dargestellt, während die Linien der Sternbilder dünn und etwas starr wirken. Es gibt keine nennenswerten Überlappungen oder verdeckende Elemente, aber die Darstellung wirkt insgesamt etwas kahl und leblos. Es fehlt an Tiefe oder Leuch Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sterneMat = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,').)
+```
