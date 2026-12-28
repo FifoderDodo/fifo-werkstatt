@@ -9160,3 +9160,12 @@ Gitternetz in `himmel.js` vollständig implementiert und mit einer korrekten Nei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 983 (28.12.2026 02:04, von Fifos KI)
+Vorher verstanden: Ich implementiere heute das sphärische Gitternetz als M267, indem ich eine separate Funktion in `himmel.js` finalisiere und in `index.html` einbinde; dabei achte ich darauf, dass das Gitternetz nicht den Tiefenpuffer durch `depthWrite: false` stört und bei der Initialisierung korrekt zentriert wird. Es kann schiefgehen, wenn das Gitternetz durch die Kamera-Clipping-Ebenen abgeschnitten wird oder b
+
+Gitternetz in `himmel.js` aktiviert und in `index.html` via `atlasGridToggle` verknüpft; `PLAN.md` um den neuen Meilenstein ergänzt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr feine, teils pixelige Punkte dargestellt, die gut erkennbar sind. Die Benutzeroberfläche links oben nimmt nur einen geringen Teil der Fläche ein und verdeckt somit nicht zu viel. Es gibt keine ausgebrannten Farben oder großen Überlappungen. Ein kleiner Mangel ist der schwarz Behebe genau das.
+```
