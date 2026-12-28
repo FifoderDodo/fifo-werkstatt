@@ -9133,3 +9133,12 @@ Die fehlerhafte marsHalo-Referenz in index.html wurde entfernt, satAura an satGr
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte Lichtpunkte dargestellt, die nicht wie natürliche Himmelskörper wirken. Der schwarze Balken am unteren Rand wirkt störend und unfertig. Die Menüelemente sind funktional, nehmen jedoch Platz ein, ohne ästhetisch in das Weltraum-Design integriert zu wirken. Das Behebe genau das.
 ```
+
+## Teil 980 (28.12.2026 01:01, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt die überdimensionierten Sternpunkte, entfernt den dunklen Balken an der unteren Hinweis-Box und integriert das linke HUD-Menü ästhetisch transparenter in das Weltraum-Design; dabei darf keine bestehende Funktion oder ID verloren gehen.
+
+Die Sternpunkte in `index.html` wurden über ein weiches Airy-Disk-Shaderprofil und kleinere Punktgrößen geschärft, die Planetenproportionen und der galaktische Kern verfeinert, der dunkle Hintergrund/Rahmen von `.hinweis-box` entfernt sowie `#katalogContainer` samt Badges dezenter ins Nachthimmel-Design integriert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das UI im linken oberen Bereich nimmt viel Raum ein und wirkt überladen. Die Farbwahl des Interfaces ist sehr dunkel, wodurch der Kontrast zur Darstellung schwach ist. Der untere Bereich des Bildes enthält einen abgeschnittenen, schwarzen Balken, der das visuelle Erlebnis stört. Die Sternendarstellu Behebe genau das.
+```
