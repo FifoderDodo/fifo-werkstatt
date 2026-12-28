@@ -9331,3 +9331,12 @@ Meilensteine für Version 283 in PLAN.md ergänzt und die Integration von Himmel
 Uncaught TypeError: Cannot set properties of undefined (setting 'frustumCulled')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function setzeSternMeshRef(mesh) {\n  sternMeshRef = mesh;\n  sternMeshRef.frustum').)
 ```
+
+## Teil 1000 (28.12.2026 08:22)
+Vorher verstanden: Behebung des Fehlers mit `frustumCulled` in `himmel.js` durch einen sicheren Existenz-Check vor dem Setzen der Eigenschaft, sowie Ausbau der neuen Meilensteine in PLAN.md für Version 282.
+
+Sichere Referenz-Prüfung in `setzeSternMeshRef` ergänzt und PLAN.md um Meilensteine 282 erweitert.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+```
