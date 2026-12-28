@@ -9214,3 +9214,12 @@ Gitternetz in `himmel.js` finalisiert und in der `index.html` via UI-Toggle (SVG
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 989 (28.12.2026 04:09, von Fifos KI)
+Vorher verstanden: Ich implementiere M267, indem ich die Sichtbarkeitslogik des Gitternetzes in der `index.html` anpasse, damit es nach dem Laden der Szene mit einer leichten Verzögerung automatisch sichtbar wird, um die visuelle Hierarchie zu stärken. Es könnte zu einem kurzen Flackern kommen, wenn das Gitternetz nicht korrekt in die globale Szene eingebunden wird oder die `setTimeout`-Logik mit dem `loop` kollidie
+
+Das Himmelsdom-Gitternetz wird nun per `setTimeout` nach 3 Sekunden automatisch eingeblendet, um den Start der Szene nicht zu überladen. Zudem habe ich die Einbindung in der `index.html` durch eine explizite Initialisierung nach dem Aufbau der anderen Strukturen geklärt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
