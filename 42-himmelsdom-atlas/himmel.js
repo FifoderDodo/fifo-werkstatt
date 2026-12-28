@@ -111,6 +111,7 @@ export function erzeugeHimmelsGitternetz(szene) {
   g.rotation.x = -0.409; 
   szene.add(g);
   
-  // Sichtbarkeit verzögert nach Aufbau zur Vermeidung von Rendering-Burst
-  setTimeout(() => { g.visible = false; }, 100);
+  // Startzustand ist unsichtbar, wird durch externen Timer oder Toggle gesteuert
+  g.visible = false;
+  szene.add(g);
 }
