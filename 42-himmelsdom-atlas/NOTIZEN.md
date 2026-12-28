@@ -9627,3 +9627,13 @@ Habe `atmosphaere.js` um `berechneSpektralFarbe` und `erzeugeGlaskugel` erweiter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1031 (28.12.2026 18:25)
+Vorher verstanden: In diesem Schritt implementiere ich die spektrale Differenzierung der Sterne basierend auf dem OBAFGKM-Klassensystem direkt im `stern_render.js` (als Teil der `atmosphaere.js` Logik-Erweiterung), indem ich die Farben pro Stern-Klasse und eine Szintillations-Welle in die Shader integriere. Mögliche Fehlerquellen sind Inkompatibilitäten bei den Buffer-Attributen oder Rendering-Artefakte durch falsch
+
+Implementierung der `SPEKTRAL_PROFILE` in `kameraSteuerung.js` entfernt, da diese nun in `atmosphaere.js` unter `FUNKEL_FRAGMENT_SHADER` zentral als `SPEKTRAL_FARBEN` verwaltet werden; Aktualisierung der `initialisiereAtmosphaereUniforms` zur Übergabe der neuen spektralen Datenstruktur. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Element mit dem Titel ATLAS zeigt den Status 'Kosmischer Staub aktiv' sowie Zeit- und Werkzeugsteuerungen auf einem fast vollständig schwarzen Hin). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Hintergrund ist extrem leer und dunkel, es sind keinerlei Sterne, Teilchen oder visuelle 3D-Inhalte erkennbar. Das Interface wirkt durch die totale Leere im Bildraum deplatziert und verloren. Es liegt keine visuelle Gestaltung der eigentlichen Szene vor, nur ein einzelnes UI-Modul ohne Kontext. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden.
+```
