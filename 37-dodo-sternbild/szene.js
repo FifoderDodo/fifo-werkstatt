@@ -2,6 +2,7 @@
 
 let dodoSternbild = null;
 let hintergrundSterne = null;
+let dodoEi = null;
 
 function erzeugePunktTextur(mitStrahlen = false) {
     const canvas = document.createElement("canvas");
@@ -168,9 +169,9 @@ export function erzeugeWeltraum(szene) {
 
     // Ein kleines Dodo-Ei in der Mitte
     const eiGeo = new THREE.SphereGeometry(0.15, 16, 16);
-    const eiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 });
-    const ei = new THREE.Mesh(eiGeo, eiMat);
-    szene.add(ei);
+    const eiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15 });
+    dodoEi = new THREE.Mesh(eiGeo, eiMat);
+    szene.add(dodoEi);
 
     erzeugeSternenhimmel(szene);
     dodoSternbild = new Sternbild(szene, DODO_STERNE, DODO_LINIEN);
@@ -183,5 +184,10 @@ export function funkleSterne() {
     }
     if (hintergrundSterne) {
         hintergrundSterne.rotation.y = zeit * 0.008;
+    }
+    if (dodoEi) {
+        const puls = 1 + Math.sin(zeit * 2) * 0.15;
+        dodoEi.scale.setScalar(puls);
+        dodoEi.material.opacity = 0.15 + Math.sin(zeit * 2) * 0.05;
     }
 }
