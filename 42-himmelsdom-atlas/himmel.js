@@ -77,37 +77,22 @@ export function erzeugeSternenstaub() {}
 
 export function erzeugeHimmelsGitternetz(szene) {
   if (szene.getObjectByName("HimmelsdomGitter")) return;
-  const gitterGruppe = new THREE.Group();
-  gitterGruppe.name = "HimmelsdomGitter";
-  gitterGruppe.visible = false;
-  
-  const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending });
-  
-  // Breitenkreise (Parallel zur Ekliptik)
-  for (let i = -5; i <= 5; i++) {
-    const lat = (i / 6) * Math.PI / 2;
-    const r = radius * Math.cos(lat);
-    const y = radius * Math.sin(lat);
+  const g = new THREE.Group();
+  g.name = "HimmelsdomGitter";
+  g.visible = false;
+  const r = 94.0;
+  const mat = new THREE.LineBasicMaterial({ color: 0x5080ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
+  for (let i = -4; i <= 4; i++) {
+    const lat = (i / 5) * Math.PI / 2;
+    const ri = r * Math.cos(lat);
+    const yi = r * Math.sin(lat);
     const pts = [];
-    for (let j = 0; j <= 64; j++) {
-      const a = (j / 64) * Math.PI * 2;
-      pts.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)));
+    for (let j = 0; j <= 96; j++) {
+      const a = (j / 96) * Math.PI * 2;
+      pts.push(new THREE.Vector3(ri * Math.cos(a), yi, ri * Math.sin(a)));
     }
-    gitterGruppe.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), material));
+    g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat));
   }
-
-  // Längenkreise (Meridiane)
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const pts = [];
-    for (let j = 0; j <= 64; j++) {
-      const lat = (j / 64) * Math.PI;
-      pts.push(new THREE.Vector3(radius * Math.sin(lat) * Math.cos(a), radius * Math.cos(lat), radius * Math.sin(lat) * Math.sin(a)));
-    }
-    gitterGruppe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material));
-  }
-  
-  gitterGruppe.rotation.x = -23.5 * Math.PI / 180;
-  szene.add(gitterGruppe);
+  g.rotation.x = -0.41015;
+  szene.add(g);
 }
