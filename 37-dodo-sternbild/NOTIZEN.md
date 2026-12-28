@@ -292,3 +292,12 @@ Die Opazität der Hintergrundsterne wurde von 0.85 auf 0.45 gesenkt, um die Tief
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 33 (28.12.2026 05:41, von Fifos KI)
+Vorher verstanden: Ich werde das Dodo-Sternbild visuell aufwerten, indem ich dem "Dodo-Ei" in der Mitte ein sanftes Pulsieren (Skalierung) hinzufüge, um es lebendiger wirken zu lassen, während die Szene ansonsten bereits stabil ist. Dabei muss ich darauf achten, die Skalierung des Ei-Meshes innerhalb der `funkleSterne()`-Funktion korrekt zu referenzieren, ohne die Performance zu beeinträchtigen.
+
+Dem Dodo-Ei in `erzeugeWeltraum` eine Referenz zugewiesen und in `funkleSterne` ein sanftes Pulsieren implementiert. Projekt ist nun vollständig und visuell abgerundet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
