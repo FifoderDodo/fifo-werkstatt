@@ -9519,3 +9519,12 @@ Vorher verstanden: Ich implementiere eine langsame, majestätische Rotation des 
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Steuerungsmenü in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund ohne sichtbare Sterne oder astronomische Obj). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsfenster nahezu vollständig schwarz; es sind keine Sterne, Planeten oder astronomische Daten sichtbar, die das Thema 'Himmelsdom' rechtfertigen würden. Das Menü ist sehr klein und nimmt weniger als ein Drittel des Bildschirms ein, ist aber inhaltlich v Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'initialisieren() {\n    // Basis-Setup\n  }').)
 ```
+
+## Teil 1019 (28.12.2026 14:51)
+Vorher verstanden: Ich füge den Politur-Meilenstein in den Plan ein und verbessere die Sichtbarkeit der Sterne im Shader, indem ich die Mindestgröße erhöhe und die spektrale Farbsättigung im Fragment-Shader verstärke. Dies verhindert den Effekt eines „leeren Bildschirms“ auf hochauflösenden Displays und sorgt für kräftigere Farben.
+
+Politur-Meilenstein hinzugefügt. In atmosphaere.js wurden die Punktgrößen-Grenzwerte der Sterne angehoben und der Shader für eine lebendigere Farbdarstellung optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
