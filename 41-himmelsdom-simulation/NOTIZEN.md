@@ -404,3 +404,12 @@ Habe die Stern-Darstellung von einfachen Punkten auf `PointsMaterial` mit `sizeA
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'renderer'
 ```
+
+## Teil 45 (28.12.2026 03:24, von Fifos KI)
+Vorher verstanden: Ich verbessere die visuelle Qualität der Sterne durch die Verwendung von `THREE.PointsMaterial` mit `sizeAttenuation: true` und einer weicheren Darstellung, um das "Ausfransen" zu verhindern, und passe die `renderOrder` an, damit der Horizont die Sterne nicht stört. Dabei könnte es zu Z-Fighting kommen, wenn die Sternkugel und der Horizont sich zu nahe kommen oder die Tiefe falsch berechnet wird.
+
+Habe die Sterne auf `sizeAttenuation: true` umgestellt, um sie in der Tiefe realistischer wirken zu lassen, und die Render-Reihenfolge explizit auf die `himmelGruppe` festgelegt, um Störungen durch die Atmosphäre zu vermeiden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
