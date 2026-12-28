@@ -1,7 +1,7 @@
-import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef } from "./himmel.js";
+import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, aktiviereSternFunkeln, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub } from "./himmel.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereHimmelsKompass } from "./himmelsKompass.js";
-import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
+import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 
 // M268: Zentrales State- & Event-System für Modul-Synchronisation
@@ -34,10 +34,16 @@ export class SceneBootstrap {
     // 1. Shader & Atmosphäre
     initialisiereAtmosphaereUniforms(this.pipeline);
 
-    // 2. Primäre Himmelskörper
-    const sterne = erzeugeSternenfeld(this.szene, 15000);
+    // 2. Primäre Himmelskörper & Nebel
+    const sterne = erzeugeSternenfeld(this.szene, 12000);
     sterne.name = "HauptSternenfeld";
     setzeSternMeshRef(sterne);
+    aktiviereSternFunkeln(sterne);
+    aktiviereSpektralFarben(true);
+    erzeugeDoppelsternsysteme(this.szene);
+    erzeugeDeepSpaceNebel(this.szene);
+    erzeugeZodiakalLicht(this.szene);
+    erzeugeSternenstaub();
 
     // 3. Orientierungssysteme
     const gitter = erzeugeHimmelsGitternetz(this.szene);
@@ -70,6 +76,7 @@ export class SceneBootstrap {
 
     // Module aktualisieren
     aktualisiereHimmel(dt);
+    aktualisiereDoppelsternsysteme(dt);
     aktualisiereAtmosphaere(this.kamera, dt);
     aktualisiereHimmelsKompass(this.kamera);
     aktualisiereKameraSteuerung(dt); // M268 Kamera-Glaettung
