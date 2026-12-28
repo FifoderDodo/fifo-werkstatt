@@ -5,18 +5,18 @@ import { Store, Events } from "./SceneBootstrap.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 135.0, // Schärfere Kerne gegen Klumpen-Effekt
-    BLOOM_SCHWELLE: 0.99,
+    KERN_EXPONENT: 120.0, // Schärfere Kerne gegen Klumpen-Effekt
+    BLOOM_SCHWELLE: 0.85,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.82,
+    LOD_MIN_OPAZITAET: 0.85,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 24.0, 
-    MIN_PUNKTGROESSE: 0.25, 
-    MAX_PUNKTGROESSE: 1.2, 
+    BASIS_GROESSE: 32.0, 
+    MIN_PUNKTGROESSE: 0.9, 
+    MAX_PUNKTGROESSE: 2.5, 
     INTENSITAET_BASE: 0.85,
     INTENSITAET_VAR: 0.24,
     TEMPO_BASE: 1.1,
@@ -126,7 +126,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uRayleighGruenVerlust: a.RAYLEIGH_GRUEN_VERLUST, uRayleighRotVerlust: a.RAYLEIGH_ROT_VERLUST,
     uHorizontHoehe: a.HORIZONT_HOEHE, uMinTransmission: a.MIN_TRANSMISSION,
     uZenitTransmission: a.ZENIT_TRANSMISSION, uAtmosphaereAktiv: a.AKTIV,
-    uLeuchtStaerke: c.BASIS_LEUCHT_STAERKE * 0.45, uHaloWeichheit: c.HALO_WEICHHEIT * 0.8,
+    uLeuchtStaerke: c.BASIS_LEUCHT_STAERKE * 0.8, uHaloWeichheit: c.HALO_WEICHHEIT * 0.9,
     uKernKontrast: c.KERN_KONTRAST,
     uGasDichte: gw.DICHTE, uGasStreuung: gw.STREUUNG, uGasTiefe: gw.TIEFE,
     uGasRayleigh: gw.RAYLEIGH, uGasMie: gw.MIE, uGasAbsorption: gw.ABSORPTION, uGasAnimSpeed: gw.ANIM_SPEED
@@ -358,12 +358,12 @@ const FUNKEL_FRAGMENT_SHADER = `
     float spike = (exp(-pow(uv.x, 2.0) * 80.0) * exp(-pow(uv.y, 2.0) * 5.0) + exp(-pow(uv.y, 2.0) * 80.0) * exp(-pow(uv.x, 2.0) * 5.0))
       * smoothstep(2.0, 5.0, vPointSize) * 0.35;
 
-    vec3 spektral = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektral, vec3(1.0), clamp(kern * 0.75 + spike * 0.5, 0.0, 1.0));
+    vec3 spektralBase = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
+    vec3 leuchten = mix(spektralBase * 1.2, vec3(1.0), clamp(kern * 0.82 + spike * 0.6, 0.0, 1.0));
 
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 1.25 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float staerke = (kern * 1.45 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
   }
 `;
