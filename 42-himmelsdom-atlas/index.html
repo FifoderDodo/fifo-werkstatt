@@ -585,6 +585,12 @@
       baueGalaktischeStrukturen(szene);
       erzeugeHimmelsGitternetz(szene);
       
+      // Auto-Sichtbarkeit für Gitternetz nach 3s
+      setTimeout(() => {
+        const g = szene.getObjectByName("HimmelsdomGitter");
+        if (g) g.visible = true;
+      }, 3000);
+
       // Gitternetz-Toggle Logik
       document.getElementById('atlasGridToggle').addEventListener('click', () => {
         const gitter = szene.getObjectByName("HimmelsdomGitter");
