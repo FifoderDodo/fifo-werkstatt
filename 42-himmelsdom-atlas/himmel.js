@@ -82,18 +82,19 @@ export function erzeugeHimmelsGitternetz(szene) {
   gitterGruppe.visible = false;
   
   const radius = 94.0;
-  const material = new THREE.LineBasicMaterial({ color: 0x60a0ff, transparent: true, opacity: 0.08, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.LineBasicMaterial({ color: 0x4080ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
   
-  // Sphärisches Netz
-  for (let i = 0; i < 16; i++) {
-    const theta = (i / 16) * Math.PI * 2;
-    const geo = new THREE.BufferGeometry().setFromPoints(Array.from({length: 33}, (_, j) => {
-        const phi = (j / 32) * Math.PI;
-        return new THREE.Vector3(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
+  // Längen- und Breitengrade
+  for (let i = 0; i < 12; i++) {
+    const theta = (i / 12) * Math.PI;
+    const geo = new THREE.BufferGeometry().setFromPoints(Array.from({length: 64}, (_, j) => {
+        const phi = (j / 63) * Math.PI * 2;
+        return new THREE.Vector3(radius * Math.sin(theta) * Math.cos(phi), radius * Math.cos(theta), radius * Math.sin(theta) * Math.sin(phi));
     }));
-    gitterGruppe.add(new THREE.Line(geo, material));
+    gitterGruppe.add(new THREE.LineLoop(geo, material));
   }
   
-  gitterGruppe.rotation.x = 23.5 * Math.PI / 180;
+  // Schiefstellung zur Ekliptik (23.5°)
+  gitterGruppe.rotation.x = -23.5 * Math.PI / 180;
   szene.add(gitterGruppe);
 }
