@@ -395,3 +395,12 @@ Kamera-Position korrigiert, `holeSternTextur` durch einfache Punkt-Materialien e
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Die Sterne werden als farbige, teils sehr grobe und unnatürliche Punkte dargestellt, die teilweise wie Rauschen wirken. Es fehlt an Tiefe und Brillanz. Die Linien der Sternbilder wirken sehr dünn und unterbrechen den ästhetischen Fluss des Himmels. Der untere Bereich des Bildes enthält Artefakte und Behebe genau das.
 ```
+
+## Teil 44 (28.12.2026 02:46, von Fifos KI)
+Vorher verstanden: Ich verbessere die visuelle Qualität der Sterne durch die Verwendung von `THREE.PointsMaterial` mit `sizeAttenuation: true` und einer weicheren Textur/Punkt-Darstellung, um das Rauschen zu eliminieren und die Tiefe zu erhöhen. Dabei muss ich darauf achten, die `renderOrder` korrekt zu setzen, damit Sternbilder und Sternschnuppen nicht durch das additive Blending der Sterne überlagert oder ausgesta
+
+Habe die Stern-Darstellung von einfachen Punkten auf `PointsMaterial` mit `sizeAttenuation: true` umgestellt und die Transparenz optimiert, um eine natürlichere Tiefenwirkung ohne Rauschen zu erzielen. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'renderer'
+```
