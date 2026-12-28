@@ -120,11 +120,41 @@
     <script type="module">
       import { buehne, steuerung } from "./buehne.js";
       import { erzeugeHimmelsGitternetz } from "./gitter.js";
+      import { SceneBootstrap } from "./SceneBootstrap.js";
 
-      // M259: Garantierter Hook in THREE.Scene für das Astrolabium & Wintersechseck & Clipping-Fix
-      let astroInitialisiert = false;
+      // Initialisierungs-Hook für die Himmelsbühne
+      const { szene, kamera, renderer, los } = buehne(0x02050e);
+      kamera.position.set(0, 10, 120);
+      steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-      function baueAstrolabiumWintersechseck(szene) {
+      const bootstrap = new SceneBootstrap(szene);
+      bootstrap.initialisieren();
+      erzeugeHimmelsGitternetz(szene);
+
+      // M267: Auto-Sichtbarkeit für Gitternetz nach 3s
+      setTimeout(() => {
+        const g = szene.getObjectByName("HimmelsdomGitter");
+        if (g) {
+           g.visible = true;
+           const badge = document.getElementById("atlasStatus");
+           if(badge) badge.innerText = "Himmelsdom-Gitter aktiv";
+        }
+      }, 3000);
+
+      // Gitternetz-Toggle Logik
+      document.getElementById('atlasGridToggle').addEventListener('click', () => {
+        const gitter = szene.getObjectByName("HimmelsdomGitter");
+        if (gitter) {
+           gitter.visible = !gitter.visible;
+           document.getElementById('atlasGridToggle').classList.toggle('aktiv');
+        }
+      });
+
+      los((t) => {
+        const sec = t * 0.001;
+        bootstrap.update(t, sec);
+      });
+    </script>
       if (astroInitialisiert || szene.userData.astrolabiumGruppe) return;
       astroInitialisiert = true;
 
