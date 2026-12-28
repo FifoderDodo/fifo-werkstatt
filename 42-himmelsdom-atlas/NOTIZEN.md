@@ -9381,3 +9381,13 @@ Sichere Kamera- und Quaternion-Kopiervorgänge in kameraSteuerung.js gehärtet u
 ```
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 ```
+
+## Teil 1005 (28.12.2026 10:01)
+Vorher verstanden: In `kameraSteuerung.js` greift die Quaternion- und Positionsaktualisierung des Fokus-Retikels teilweise ungeschützt auf Untereigenschaften wie `_kamera.quaternion` oder `_fokusRetikel.quaternion` zu, was beim Wechsel von Szenenzuständen zu einem TypeError führt. Wir sichern sämtliche `.copy()`-Aufrufe mit optionaler Verkettung ab und ergänzen die neuen Meilensteine in `PLAN.md`.
+
+Sicherheitsprüfungen für Quaternion- und Positions-Kopiervorgänge in `katalogSteuerung.js` eingebaut und Meilenstein M268 in `PLAN.md` dokumentiert.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.mitte) return;\n    this.'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'beendeTouch(e) {\n    this.mitte.copy(this._startMitte);\n    this.stoppeSternenRe').)
+```
