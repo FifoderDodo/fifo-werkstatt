@@ -200,8 +200,8 @@
       astroGruppe.add(new THREE.Line(ringGeo, ringMat));
 
       szene.add(astroGruppe);
-      szene.add(new THREE.AmbientLight(0xffffff, 0.8));
-      const licht = new THREE.DirectionalLight(0xffffff, 1.2);
+      szene.add(new THREE.AmbientLight(0xffffff, 1.4));
+      const licht = new THREE.DirectionalLight(0xffffff, 2.0);
       licht.position.set(50, 50, 50);
       szene.add(licht);
       szene.userData.astrolabiumGruppe = astroGruppe;
@@ -308,7 +308,7 @@
       marsGruppe.add(marsAura);
       
       planetenGruppe.add(erzeugeOrbittrasse(marsDist, 0xff7043));
-      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.15;
+      planetenGruppe.children[planetenGruppe.children.length-1].material.opacity = 0.08;
 
       const marsLabel = erzeugePlanetenLabel("♂ Mars 74°", "#ff8a65");
       marsLabel.position.set(0, 0.85, 0);
@@ -420,7 +420,7 @@
       const partikelGruppe = new THREE.Group();
       partikelGruppe.name = "KosmischePartikelMaterialien";
 
-      // 1. Mikro-Sternenstaub mit höherer Dichte und variabler Brillanz
+      // 1. Mikro-Sternenstaub mit höherer Dichte und präziser Brillanz
       const anzahlMikro = 8500;
       const posMikro = new Float32Array(anzahlMikro * 3);
       const farbenMikro = new Float32Array(anzahlMikro * 3);
@@ -442,11 +442,11 @@
       geoMikro.setAttribute("position", new THREE.BufferAttribute(posMikro, 3));
       geoMikro.setAttribute("color", new THREE.BufferAttribute(farbenMikro, 3));
 
-        const matMikro = new THREE.PointsMaterial({
-        size: 0.65,
+      const matMikro = new THREE.PointsMaterial({
+        size: 0.55,
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.9,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -527,11 +527,11 @@
       geoFilament.setAttribute("color", new THREE.BufferAttribute(farbenFilament, 3));
 
       const matFilament = new THREE.PointsMaterial({
-        size: 0.45,
+        size: 0.7,
         map: erzeugePartikelTextur("glimmer"),
         vertexColors: true,
         transparent: true,
-        opacity: 0.6,
+        opacity: 0.8,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -591,8 +591,8 @@
       // Initialisierungs-Hook für die Himmelsbühne
       const { szene, kamera, renderer, los } = buehne(0x010206);
       
-      kamera.position.set(0, 10, 80);
-      steuerung(kamera, renderer);
+      kamera.position.set(0, 15, 120);
+      steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
       baueAstrolabiumWintersechseck(szene);
       bauePlanetenEphemeriden(szene);
