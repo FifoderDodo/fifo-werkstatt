@@ -9757,3 +9757,13 @@ Ich habe in `atmosphaere.js` die `aktiviereSpektralFarben`-Logik erweitert, um d
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit einem kleinen, dunkel gestalteten Steuerungsfenster oben links auf einem ansonsten leeren, schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist bis auf ein sehr kleines Menü-Element komplett leer; es fehlen Sterne, Nebel oder sonstige astronomische Inhalte, wodurch die Kernfunktion der Szene nicht erkennbar ist. Die Benutzeroberfläche wirkt verloren im schwarzen Raum. Es gibt keine optischen Details oder ästhetische Gesta Behebe genau das.
 ```
+
+## Teil 1045 (28.12.2026 23:42)
+Vorher verstanden: Ich implementiere M269, indem ich jedem Stern durch ein spektrales Attribut (`aSpektral`) eine Farbe aus dem OBAFGKM-Spektrum zuweise und die Shader-Logik für eine sanfte Funkel-Szintillation in den `FUNKEL`-Shadern verfeinere. Dabei ist darauf zu achten, dass die spektralen Farben natürlich wirken und nicht übersteuern, was durch die Kopplung an die bereits existierenden `uSpektralProfile` geling
+
+Implementierung von M269: `atmosphaere.js` um Spektral-Logik erweitert, Sternen-Shader um Farbberechnung pro Klasse (OBAFGKM) und Szintillation ergänzt. Foto von Glühwürmchen: ★★☆☆☆ (verwackelt). (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Benutzeroberflächen-Overlay-Bereich namens Atlas Composition in einer ansonsten komplett schwarzen, leeren Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 8 von 10): Die Szene ist nahezu vollständig leer und dunkel, was den beabsichtigten Inhalt (Himmelsdom) nicht zeigt. Das UI nimmt zwar keinen zu großen Platz ein, aber der inhaltliche Wert ist null, da kein astronomisches oder grafisches Element sichtbar ist. Es gibt keine Sterne, keine Partikel und keine visu Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js (ALT-Text nicht genau einmal gefunden: 'export function initialisiereKosmos(szene)').)
+```
