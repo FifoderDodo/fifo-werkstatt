@@ -128,6 +128,7 @@ class SceneController {
     this.himmelRotation.name = "HimmelRotation";
     this.galaktischerKern = new THREE.Group();
     this.kernZeit = 0;
+    this._tempVektor = new THREE.Vector3();
   }
   initialisiere() {
     this.szene.add(this.himmelRotation);
