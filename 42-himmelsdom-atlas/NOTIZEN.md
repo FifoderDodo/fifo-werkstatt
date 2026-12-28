@@ -9655,3 +9655,12 @@ Vorher verstanden: Ich implementiere den spektralen Farbumschlag für Sterne, in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1034 (28.12.2026 20:08)
+Vorher verstanden: M269 implementiert spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation im Shader, wobei die 3D-Sternpunkte exakt nach ihrer Spektralklasse eingefärbt und dynamisch moduliert werden. Dabei kann es zu Shader-Kompatibilitätsproblemen oder fehlerhaften Attribut-Zuordnungen kommen, wenn die Buffer-Attribute nicht exakt übereinstimmen.
+
+M269 umgesetzt: Spektral differenzierte Sternfarben und subtile Funkel-Szintillation in den Shader integriert und in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
