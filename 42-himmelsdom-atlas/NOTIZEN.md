@@ -9721,3 +9721,12 @@ Vorher verstanden: Ich implementiere in `atmosphaere.js` die spektrale Farbwahl 
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in einer ansonsten leeren, schwarzen 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu über 95% leer und schwarz, was die 3D-Szene praktisch nicht existieren lässt. Die Informationsdichte im Menü ist sehr gering im Verhältnis zum gesamten Bildraum. Es fehlen jegliche astronomische Objekte oder visuelle Inhalte in der Szene selbst. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js.)
 ```
+
+## Teil 1041 (28.12.2026 22:28)
+Vorher verstanden: Ich ergänze den Fragment-Shader in `atmosphaere.js` um die spektrale Farbzuweisung basierend auf der Sternklasse (OBAFGKM) und verfeinere die Szintillations-Logik. Dabei kann die Shader-Performance oder die Zuordnung der Spektralwerte die visuelle Brillanz beeinträchtigen, weshalb ich die Uniform-Registry strikt einhalte.
+
+Ich habe die `SPEKTRAL_FARBEN` direkt in den Shader integriert und die Attribut-basierte Steuerung für das Leuchten aktiviert. Der „Letzte Dodo-König“ wird nun als 8-Stern-Cluster mit spektraler Differenzierung gerendert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles Dashboard-Interface mit der Aufschrift 'ATLAS' und 'Kosmischer Staub aktiv' in der oberen linken Ecke auf einem ansonsten leeren, schwarzen Hintergr). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer, da das eigentliche 3D-Modell oder der 'kosmische Staub' nicht sichtbar ist. Die Szene wirkt wie ein unfertiger Prototyp, da der Großteil des Sichtfeldes keine optischen Informationen enthält. Es fehlen jegliche Details, die eine visuelle Erfahrung rechtferti Behebe genau das.
+```
