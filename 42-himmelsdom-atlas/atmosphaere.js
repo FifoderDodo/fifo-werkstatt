@@ -99,6 +99,13 @@ export function getPipe() {
   return _renderPipeline || window.APP_PIPELINE;
 }
 
+function safeUpdate(key, val) {
+  const p = getPipe();
+  if (p && typeof p.updateUniform === 'function') {
+    p.updateUniform(key, val);
+  }
+}
+
 export function initialisiereAtmosphaereUniforms(pipeline) {
   if (pipeline) setPipe(pipeline);
   const pipe = pipeline || getPipe();
@@ -528,62 +535,49 @@ export function verfeinereClusterLeuchten(zielGruppe, sternMesh, sternbilder, st
 }
 
 export function konfiguriereBloomUniforms(opt = {}) {
-  const bloomSchwelle = opt.bloomSchwelle !== undefined ? opt.bloomSchwelle : 0.92;
-  const leuchtStaerke = opt.leuchtStaerke !== undefined ? opt.leuchtStaerke : 0.45;
-  const pipe = getPipe();
-  if (pipe && typeof pipe.updateUniform === 'function') {
-    pipe.updateUniform("uBloomSchwelle", bloomSchwelle);
-    pipe.updateUniform("uLeuchtStaerke", leuchtStaerke);
-  }
+  safeUpdate("uBloomSchwelle", opt.bloomSchwelle ?? 0.92);
+  safeUpdate("uLeuchtStaerke", opt.leuchtStaerke ?? 0.45);
 }
 
-// Gaswolken-spezifische Uniforms für Streuung und Tiefe
 export function konfiguriereGaswolkenUniforms(opt = {}) {
-  const pipe = getPipe();
-  if (!pipe || typeof pipe.updateUniform !== 'function') return;
-  pipe.updateUniform("uGasDichte", opt.dichte !== undefined ? opt.dichte : 0.35);
-  pipe.updateUniform("uGasStreuung", opt.streuung !== undefined ? opt.streuung : 0.6);
-  pipe.updateUniform("uGasTiefe", opt.tiefe !== undefined ? opt.tiefe : 1.2);
-  pipe.updateUniform("uGasRayleigh", opt.rayleigh !== undefined ? opt.rayleigh : 0.7);
-  pipe.updateUniform("uGasMie", opt.mie !== undefined ? opt.mie : 0.15);
-  pipe.updateUniform("uGasAbsorption", opt.absorption !== undefined ? opt.absorption : 0.12);
-  pipe.updateUniform("uGasAnimSpeed", opt.animSpeed !== undefined ? opt.animSpeed : 0.08);
+  safeUpdate("uGasDichte", opt.dichte ?? 0.35);
+  safeUpdate("uGasStreuung", opt.streuung ?? 0.6);
+  safeUpdate("uGasTiefe", opt.tiefe ?? 1.2);
+  safeUpdate("uGasRayleigh", opt.rayleigh ?? 0.7);
+  safeUpdate("uGasMie", opt.mie ?? 0.15);
+  safeUpdate("uGasAbsorption", opt.absorption ?? 0.12);
+  safeUpdate("uGasAnimSpeed", opt.animSpeed ?? 0.08);
 }
 
 export function konfiguriereSternLOD(opt = {}) {
-  getPipe()?.updateUniform("uLodNah", opt.nahDistanz ?? 14.0);
-  getPipe()?.updateUniform("uLodFern", opt.fernDistanz ?? 320.0);
-  getPipe()?.updateUniform("uLodMinOpazitaet", opt.minOpazitaet ?? 0.72);
+  safeUpdate("uLodNah", opt.nahDistanz ?? 14.0);
+  safeUpdate("uLodFern", opt.fernDistanz ?? 320.0);
+  safeUpdate("uLodMinOpazitaet", opt.minOpazitaet ?? 0.72);
 }
 
 export function aktiviereSpektralFarben(aktiv = true) {
-  getPipe()?.updateUniform("uSpektralAktiv", aktiv ? 1.0 : 0.0);
+  safeUpdate("uSpektralAktiv", aktiv ? 1.0 : 0.0);
 }
 
 export function justiereClusterHalo(opt = {}) {
-  const w = opt.weichheit ?? 0.85;
-  const k = opt.kernKontrast ?? 2.2;
-  getPipe()?.updateUniform("uHaloWeichheit", w);
-  getPipe()?.updateUniform("uKernKontrast", k);
+  safeUpdate("uHaloWeichheit", opt.weichheit ?? 0.85);
+  safeUpdate("uKernKontrast", opt.kernKontrast ?? 2.2);
 }
 
 export function justiereSternbildLichtstreuung(sternbildName, opt = {}) {
   if (!sternbildName) return;
-  const { weichheit = SHADER_KONSTANTEN.CLUSTER.HALO_WEICHHEIT, kernKontrast = SHADER_KONSTANTEN.CLUSTER.KERN_KONTRAST, bloomFaktor = 1.0 } = opt;
-  justiereClusterHalo({ weichheit, kernKontrast });
-  getPipe()?.updateUniform("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * bloomFaktor);
+  justiereClusterHalo(opt);
+  safeUpdate("uLeuchtStaerke", SHADER_KONSTANTEN.CLUSTER.BASIS_LEUCHT_STAERKE * (opt.bloomFaktor ?? 1.0));
 }
 
 export function konfiguriereTemporalStabilitaet(opt = {}) {
-  const aktiv = opt.aktiv !== undefined ? opt.aktiv : true;
-  const staerke = opt.staerke !== undefined ? opt.staerke : 0.85;
-  getPipe()?.updateUniform("uTaaAktiv", aktiv ? 1.0 : 0.0);
-  getPipe()?.updateUniform("uTaaStaerke", Math.max(0.0, Math.min(1.0, staerke)));
+  safeUpdate("uTaaAktiv", (opt.aktiv ?? true) ? 1.0 : 0.0);
+  safeUpdate("uTaaStaerke", Math.max(0.0, Math.min(1.0, opt.staerke ?? 0.85)));
 }
 
 export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
-  getPipe()?.updateUniform("uZeit", zeit);
+  safeUpdate("uZeit", zeit);
 
   // Horizontring nachreichen falls beim Setup noch kein Parent vorhanden war
   if (!_horizontMesh && kamera?.parent) {
@@ -608,5 +602,5 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   } else {
     _geglaetteteBewegung *= 0.9;
   }
-  getPipe()?.updateUniform("uBewegungsFaktor", _geglaetteteBewegung);
+  safeUpdate("uBewegungsFaktor", _geglaetteteBewegung);
 }
