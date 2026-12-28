@@ -104,11 +104,11 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 0.85,
+    size: 1.2,
     map: holeLeuchtTextur(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.7,
     sizeAttenuation: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
