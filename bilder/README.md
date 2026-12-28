@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotwurm im Regen
+2026-12-28
+
+![Rotwurm im Regen](20261228-210230.svg)
+
 ### Süße goldene Freude im Regen
 2026-12-28
 
