@@ -413,3 +413,12 @@ Habe die Sterne auf `sizeAttenuation: true` umgestellt, um sie in der Tiefe real
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 46 (28.12.2026 04:04, von Fifos KI)
+Vorher verstanden: Ich verbessere die Darstellung der Sternbilder durch Erhöhung der Linien-Opazität und die visuelle Qualität der Sterne durch Anpassung der Punktgrößen-Varianz, um das "Verwaschene" zu beheben. Es besteht das Risiko, dass die Linien bei zu hoher Opazität zu dominant wirken oder die Sterne bei Anpassung der Punktgröße im Rendering flackern.
+
+Erhöhung der Linien-Opazität in `stern.js` für bessere Sichtbarkeit und Anpassung der Material-Einstellungen der Sterne für klarere Lichtpunkte. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Simulationselemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig schwarz, es sind keinerlei Sterne, Teilchen oder Benutzeroberflächen erkennbar. Die Szene scheint nicht geladen zu sein oder ist fehlerhaft dargestellt. Behebe genau das.
+```
