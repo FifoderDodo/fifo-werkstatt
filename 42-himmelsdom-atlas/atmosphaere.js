@@ -9,7 +9,7 @@ export const SHADER_KONSTANTEN = {
     BLOOM_SCHWELLE: 0.85,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.85,
+    LOD_MIN_OPAZITAET: 0.78, // Leicht gesenkt für weicheres Fading ferner Sterne
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
@@ -275,10 +275,11 @@ const FUNKEL_VERTEX_SHADER = `
     float aussen = smoothstep(${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_START.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.ZENTRUM_DIST_AUSSEN_ENDE.toFixed(1)}, zentrumDist);
     float domTiefe = mix(1.0, smoothstep(${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_START.toFixed(2)}, ${SHADER_KONSTANTEN.FUNKEL.SEITE_GLATT_ENDE.toFixed(2)}, seite), aussen);
     float hemiFaktor = mix(${SHADER_KONSTANTEN.FUNKEL.HEMI_FAKTOR_MIN.toFixed(2)}, 1.0, domTiefe);
-    // LOD-Opazität: eine mix-Kette statt drei, fernFaktor dominiert
-    vLodOpazitaet = mix(hemiFaktor, uLodMinOpazitaet * hemiFaktor, fernFaktor) * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
+    // LOD-Opazität: Korrektur für garantierte Brillanz ohne Vergrauung
+    float lodFading = mix(1.0, uLodMinOpazitaet, fernFaktor);
+    vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.BEWEGUNGS_OPACITY_FAKTOR.toFixed(2)}, bewegung);
 
-    float sternSkala = pow(clamp(aGroesse * 0.68, 0.35, 2.5), 1.45);
+    float sternSkala = pow(clamp(aGroesse * 0.72, 0.4, 2.8), 1.35);
     float basisGroesse = ${SHADER_KONSTANTEN.FUNKEL.BASIS_GROESSE.toFixed(1)} / (1.0 + dist * 0.032);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, ${SHADER_KONSTANTEN.FUNKEL.GROESSE_NAH_FAKTOR.toFixed(2)}, nahSkala) * (1.0 + ${SHADER_KONSTANTEN.FUNKEL.GROESSE_INTENSITAET_FAKTOR.toFixed(2)} * aIntensitaet) * mix(${SHADER_KONSTANTEN.FUNKEL.DOM_TIEFE_GROESSE_FAKTOR.toFixed(2)}, 1.0, domTiefe);
     gl_PointSize = clamp(sterngroesse, ${SHADER_KONSTANTEN.FUNKEL.MIN_PUNKTGROESSE.toFixed(1)}, ${SHADER_KONSTANTEN.FUNKEL.MAX_PUNKTGROESSE.toFixed(1)});
