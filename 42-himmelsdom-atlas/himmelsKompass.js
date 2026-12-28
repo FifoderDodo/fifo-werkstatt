@@ -619,7 +619,7 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
 }
 
 export function aktualisiereSektorRadar(kamera, w = 0) {
-  if (!_radarCtx) return;
+  if (!_radarCtx || !kamera) return;
   _radarLetzterWinkel = w;
   const ctx = _radarCtx, cx = 44, cy = 44, rMax = 37;
   ctx.clearRect(0, 0, 88, 88);
