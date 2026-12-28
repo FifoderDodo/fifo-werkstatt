@@ -110,4 +110,7 @@ export function erzeugeHimmelsGitternetz(szene) {
   // Dynamische Polausrichtung (ca. 23.44° = 0.409 rad)
   g.rotation.x = -0.409; 
   szene.add(g);
+  
+  // Sichtbarkeit verzögert nach Aufbau zur Vermeidung von Rendering-Burst
+  setTimeout(() => { g.visible = false; }, 100);
 }
