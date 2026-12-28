@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Glanz im Frost
+2026-12-28
+
+![Glanz im Frost](20261228-140325.svg)
+
 ### Frostige Sternenkarte V3
 2026-12-28
 
