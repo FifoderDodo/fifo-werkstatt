@@ -9,6 +9,8 @@ import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+import { erzeugeHimmelsGitternetz } from "./gitter.js";
+import { konfiguriereGaswolkenUniforms } from "./atmosphaere.js";
 
 export const Events = {
   FOKUS_WECHSEL: "fokus:wechsel",
@@ -60,14 +62,14 @@ export class RenderPipeline {
 }
 
 export const Renderer = {
-  szene: null, kamera: null, gl: null, los: null, pipeline: null, drosselFaktor: 1.0,
-  initialisiere() {
-    const setup = buehne(0x030714);
+  szene: null, kamera: null, gl: null, los: null, pipeline: null, drosselFaktor: 1.0, steuerZiel: null,
+  initialisiere(setupExtern = null) {
+    const setup = setupExtern || buehne(0x030714);
     this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer; this.los = setup.los;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
     window.APP_PIPELINE = this.pipeline;
-    this.resetKamera();
-    this.steuerZiel = steuerung(this.kamera, this.gl);
+    this.steuerZiel = setup.steuerZiel || steuerung(this.kamera, this.gl);
+    this.validiereKamera();
     this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
   },
   validiereKamera() {
@@ -109,16 +111,16 @@ export class SimulationController {
 }
 
 export class SceneBootstrap {
-  constructor(szene) {
+  constructor(szene, kamera, renderer) {
     this.szene = szene;
+    // M267: Bootstrap übernimmt jetzt die Renderer-Zentralisierung
+    if (!Renderer.gl) {
+      Renderer.initialisiere({ szene, kamera, renderer });
+    }
     this.controller = new SceneController(szene);
   }
   initialisieren() {
     this.controller.initialisiere();
-    // Robuste Vektor-Initialisierungsprüfung
-    if (Renderer && Renderer.kamera) {
-      Renderer.validiereKamera();
-    }
   }
   update(t, sec) {
     this.controller.update(0.016, { himmelWinkel: sec * 0.05 });
@@ -178,6 +180,7 @@ class SceneController {
 
     initialisiereHimmelsKompass();
     erzeugeHimmelsRinge(this.himmelRotation);
+    erzeugeHimmelsGitternetz(this.himmelRotation);
     initialisiereSektorRadar(STERNBILDER, sternPositionen);
     initialisiereSternenLabels(this.himmelRotation);
 
