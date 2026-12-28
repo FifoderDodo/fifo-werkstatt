@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Orions Griff in den Himmelsdom
 2026-12-28
 
-![Orions Griff in den Himmelsdom](20261228-210740.svg)
+![Orions Griff in den Himmelsdom](20261228-211210.svg)
 
 ### Rotwurm im Regen
 2026-12-28
