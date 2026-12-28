@@ -1136,3 +1136,7 @@
 ## Version 281 – 28.12.2026
 - Meilenstein: M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
 - Implementierung von M267 in `gitter.js` und Integration in `index.html`. Das Gitternetz wird nun wie im Plan vorgesehen nach 3 Sekunden automatisch aktiviert. Den Fehler gleich repariert.
+
+## Version 282 – 28.12.2026
+- Meilenstein: M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
+- Sternpunktgrößen und Halo-Intensität verfeinert für gestochen scharfe, natürliche Lichtpunkte; neue Meilensteine für Version 306 in PLAN.md definiert.
