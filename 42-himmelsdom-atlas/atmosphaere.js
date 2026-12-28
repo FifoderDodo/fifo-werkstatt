@@ -14,11 +14,11 @@ export const SHADER_KONSTANTEN = {
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 32.0, 
-    MIN_PUNKTGROESSE: 0.9, 
-    MAX_PUNKTGROESSE: 2.5, 
-    INTENSITAET_BASE: 0.85,
-    INTENSITAET_VAR: 0.24,
+    BASIS_GROESSE: 42.0, 
+    MIN_PUNKTGROESSE: 1.1, 
+    MAX_PUNKTGROESSE: 3.2, 
+    INTENSITAET_BASE: 0.92,
+    INTENSITAET_VAR: 0.28,
     TEMPO_BASE: 1.1,
     TEMPO_VAR: 1.8,
     FUNKEL_WELLE_GEWICHT: 0.7,
@@ -286,38 +286,33 @@ const FUNKEL_VERTEX_SHADER = `
 
     // M195: Höhenwinkel berechnen (Weltkoordinaten, Y=Höhe)
     // position ist in Weltkoordinaten (da modelMatrix = Identity für Sterne auf Kugel)
-    // Horizont bei Y = uHorizontHoehe, Zenit bei Y = +Radius
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
     float hoeheUeberHorizont = weltPos.y - uHorizontHoehe;
-    float radius = length(weltPos);
-    // sin(Altitude) = Höhe / Radius
-    float sinAlt = clamp(hoeheUeberHorizont / max(0.001, radius), -1.0, 1.0);
-    vAltitude = degrees(asin(sinAlt));  // -90° (Nadir) bis +90° (Zenit)
+    float radiusLen = length(weltPos);
+    float sinAlt = clamp(hoeheUeberHorizont / max(0.001, radiusLen), -1.0, 1.0);
+    vAltitude = degrees(asin(sinAlt));
 
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
-  // Fragment-Shader: Schärfere Kerne, reduzierte Halos, sauberere Additiv-Mischung
-// M195: Atmosphärische Extinktion (Dimmen) & Rayleigh-Streuung (rötliche Färbung am Horizont)
+// M269: Spektral differenzierte Farben und Anti-Fuzzy-Politur
 const FUNKEL_FRAGMENT_SHADER = `
-  uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke;
-  // M195: Atmosphäre-Uniforms
+  uniform float uBloomSchwelle, uKernExponent, uSpektralAktiv, uTaaStaerke, uAntiFuzzy;
   uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
-  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv, uAntiFuzzy;
+  uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
   varying vec3 vFarbe;
   varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
-  varying float vAltitude;  // M195: Höhenwinkel in Grad
+  varying float vAltitude;
 
-  // Spektral-Farben als Const-Array (schneller als if-Kette)
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
-    vec3(0.60, 0.78, 1.00),  // O
-    vec3(0.75, 0.88, 1.00),  // B
-    vec3(0.98, 0.99, 1.00),  // A
-    vec3(1.00, 0.98, 0.90),  // F
-    vec3(1.00, 0.94, 0.75),  // G
-    vec3(1.00, 0.78, 0.50),  // K
-    vec3(1.00, 0.60, 0.45)   // M
+    vec3(0.55, 0.75, 1.00),  // O: Blau-Weiß (heiß)
+    vec3(0.70, 0.85, 1.00),  // B: Hellblau
+    vec3(0.95, 0.98, 1.00),  // A: Weiß (Sirius-Typ)
+    vec3(1.00, 0.98, 0.88),  // F: Gelb-Weiß
+    vec3(1.00, 0.92, 0.70),  // G: Gelb (Sonne)
+    vec3(1.00, 0.75, 0.45),  // K: Orange
+    vec3(1.00, 0.55, 0.35)   // M: Rot (kühl)
   );
 
   vec3 spektralFarbeAusKlasse(float klasse) {
@@ -325,46 +320,41 @@ const FUNKEL_FRAGMENT_SHADER = `
     return SPEKTRAL_FARBEN[idx];
   }
 
-  // M195: Extinktion & Rayleigh für gegebenen Höhenwinkel (Grad)
   vec3 wendeAtmosphaereAn(vec3 farbe, float altitudeDeg) {
     if (uAtmosphaereAktiv < 0.5) return farbe;
-
-    float altDeg = max(0.0, altitudeDeg);
-    float sinAlt = sin(radians(max(1.0, altDeg)));
-    float airmass = 1.0 / (sinAlt + 0.025 * exp(-0.05 * altDeg));
-
-    float rawTrans = exp(-uExtinktionsKoef * airmass * 0.25);
+    float altDeg = max(-2.0, altitudeDeg);
+    float sinAlt = sin(radians(max(0.5, altDeg + 2.0)));
+    float airmass = 1.0 / (sinAlt + 0.01);
+    float rawTrans = exp(-uExtinktionsKoef * airmass * 0.15);
     float transmission = mix(uMinTransmission, uZenitTransmission, clamp(rawTrans, 0.0, 1.0));
-
-    float blauTrans  = transmission * (1.0 - uRayleighBlauVerlust  * (1.0 - transmission));
-    float gruenTrans = transmission * (1.0 - uRayleighGruenVerlust * (1.0 - transmission));
-    float rotTrans   = transmission * (1.0 - uRayleighRotVerlust   * (1.0 - transmission));
-
-    vec3 transVec = clamp(vec3(rotTrans, gruenTrans, blauTrans), 0.05, 1.0);
-    return farbe * transVec;
+    vec3 transVec = vec3(
+      transmission * (1.0 - uRayleighRotVerlust * (1.0 - transmission)),
+      transmission * (1.0 - uRayleighGruenVerlust * (1.0 - transmission)),
+      transmission * (1.0 - uRayleighBlauVerlust * (1.0 - transmission))
+    );
+    return farbe * clamp(transVec, 0.1, 1.0);
   }
 
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
     float d = length(uv) * 2.0;
-    if (d > 1.0) discard;
+    // Anti-Fuzzy Filter für randscharfe Sterne
+    if (d > 0.98) discard;
 
-    // Natürlicher Lichtpunkt: strahlender Kern + sanfter Hof
-    float randWeich = smoothstep(1.0, 0.3, d);
     float taaDaempfung = mix(1.0, 1.0 - ${SHADER_KONSTANTEN.FUNKEL.TAA_KERN_DAempfung.toFixed(2)} * uTaaStaerke, vBewegungsStabil);
+    float kern = exp(-d * d * (45.0 + uAntiFuzzy * 5.0) * taaDaempfung);
+    float halo = exp(-d * d * 12.0) * 0.15;
+    
+    // Subtile Beugungs-Spikes für Hauptsterne
+    float spike = (exp(-pow(uv.x, 2.0) * 120.0) * exp(-pow(uv.y, 2.0) * 8.0) + exp(-pow(uv.y, 2.0) * 120.0) * exp(-pow(uv.x, 2.0) * 8.0))
+      * smoothstep(2.2, 4.0, vPointSize) * 0.4;
 
-    float kern = exp(-d * d * 55.0 * taaDaempfung);
-    float halo = exp(-d * d * 15.0) * 0.12;
-    float spike = (exp(-pow(uv.x, 2.0) * 80.0) * exp(-pow(uv.y, 2.0) * 5.0) + exp(-pow(uv.y, 2.0) * 80.0) * exp(-pow(uv.x, 2.0) * 5.0))
-      * smoothstep(2.0, 5.0, vPointSize) * 0.35;
-
-    vec3 spektralBase = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(spektralBase * 1.2, vec3(1.0), clamp(kern * 0.82 + spike * 0.6, 0.0, 1.0));
-
+    vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
+    vec3 leuchten = mix(baseCol * 1.3, vec3(1.0), clamp(kern * 0.8 + spike * 0.5, 0.0, 1.0));
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float staerke = (kern * 1.45 + halo + spike) * randWeich * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(staerke, 0.0, 1.0));
+    float alpha = (kern * 1.5 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(alpha, 0.0, 1.0));
   }
 `;
 
