@@ -9674,3 +9674,12 @@ Implementierung der Spektralklassen (OBAFGKM) mittels einer Farb-Lookup-Map in `
 Auf dem Bild ist kaum etwas zu erkennen (Ein minimalistisches Interface-Fenster mit dem Titel 'ATLAS' in einer ansonsten leeren, schwarzen Umgebung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Raum ist fast vollständig leer und dunkel, was den Eindruck eines unfertigen Projekts vermittelt. Das Interface ist sehr klein und nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest der Szene keinerlei visuelle Inhalte wie Sterne oder kosmische Partikel zeigt. Es findet kei Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kosmos.js.)
 ```
+
+## Teil 1036 (28.12.2026 20:27)
+Vorher verstanden: Ich refactore die Sternfarben in `kosmos.js`, indem ich die Look-up-Tabelle durch eine dynamische HSL-Berechnung basierend auf der Temperatur (OBAFGKM-Klassifizierung) ersetze und die Szintillation über einen Zeit-Uniform in den Shader einbaue. Dabei muss ich darauf achten, dass die `PointsMaterial`-Instanz durch einen `ShaderMaterial` ersetzt wird, um die dynamischen Werte pro Vertex verarbeiten 
+
+`kosmos.js` wurde auf `ShaderMaterial` umgestellt, um pro Stern individuelle Farb- und Funkel-Logik zu ermöglichen. Die Temperatur wird nun beim Initialisieren jedem Vertex als `aTemp` Attribut zugewiesen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles Bedienungsfenster namens ATLAS in der oberen linken Ecke auf einem fast komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildinhalt ist fast vollständig leer und schwarz. Das Interface wirkt isoliert und verloren in der riesigen dunklen Fläche. Es gibt keine Sterne, Teilchen oder visuelle astronomische Elemente zu sehen, wodurch der Kernzweck einer 3D-Szene für Himmelsbeobachtungen verfehlt wird. Die Platzierung i Behebe genau das.
+```
