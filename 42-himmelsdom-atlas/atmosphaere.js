@@ -312,18 +312,12 @@ const FUNKEL_VERTEX_SHADER = `
   varying float vAltitude;
 
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
-    vec3(0.50, 0.70, 1.00),  // O: Blau
-    vec3(0.65, 0.80, 1.00),  // B: Hellblau
-    vec3(0.90, 0.95, 1.00),  // A: Weiß
-    vec3(1.00, 0.95, 0.85),  // F: Gelb-Weiß
-    vec3(1.00, 0.90, 0.60),  // G: Gelb
-    vec3(1.00, 0.70, 0.40),  // K: Orange
-    vec3(1.00, 0.50, 0.30)   // M: Rot
+    vec3(0.50, 0.70, 1.00), vec3(0.65, 0.80, 1.00), vec3(0.90, 0.95, 1.00),
+    vec3(1.00, 0.95, 0.85), vec3(1.00, 0.90, 0.60), vec3(1.00, 0.70, 0.40), vec3(1.00, 0.50, 0.30)
   );
 
   vec3 spektralFarbeAusKlasse(float klasse) {
-    int idx = int(clamp(klasse, 0.0, 6.0));
-    return SPEKTRAL_FARBEN[idx];
+    return SPEKTRAL_FARBEN[int(clamp(klasse, 0.0, 6.0))];
   }
 
   vec3 wendeAtmosphaereAn(vec3 farbe, float altitudeDeg) {
@@ -356,11 +350,11 @@ const FUNKEL_VERTEX_SHADER = `
       * smoothstep(2.0, 3.8, vPointSize) * 0.5;
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    // Subtile Szintillation: Basisfarbe moduliert durch vFunkeln für organisches Glitzern
-    vec3 leuchten = mix(baseCol * (0.9 + vFunkeln * 0.3), vec3(1.0), clamp(kern * 0.7 + spike * 0.6, 0.0, 1.0));
+    // Szintillations-Farbverschiebung: vFunkeln moduliert spektrale Sättigung
+    vec3 leuchten = mix(baseCol * (0.8 + vFunkeln * 0.4), vec3(1.0), kern * 0.6 + spike * 0.5);
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float alpha = (kern * 1.4 + halo * 0.8 + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    float alpha = (kern * 1.6 + halo * 0.6 + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
     gl_FragColor = vec4(leuchten, clamp(alpha * 1.3, 0.0, 1.0));
   }
 `;
