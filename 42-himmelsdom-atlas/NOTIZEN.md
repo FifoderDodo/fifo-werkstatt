@@ -9169,3 +9169,12 @@ Gitternetz in `himmel.js` aktiviert und in `index.html` via `atlasGridToggle` ve
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr feine, teils pixelige Punkte dargestellt, die gut erkennbar sind. Die Benutzeroberfläche links oben nimmt nur einen geringen Teil der Fläche ein und verdeckt somit nicht zu viel. Es gibt keine ausgebrannten Farben oder großen Überlappungen. Ein kleiner Mangel ist der schwarz Behebe genau das.
 ```
+
+## Teil 984 (28.12.2026 02:08, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den schwarzen Balken am unteren Bildrand durch eine feste Vollbild-Canvas-Positionierung samt passender Hintergrundfarbe und verhindert das Abschneiden des Kontrast-Knopfes im Katalog-HUD. Dabei darf keine bestehende 3D-Logik verändert werden und die Szene muss bei jeder Fenstergröße ohne Konsole-Fehler weiterlaufen.
+
+In `index.html` wurden `html, body` auf `#02050e` angeglichen, `canvas` per `position: fixed; inset: 0; width: 100% !important; height: 100% !important;` dauerhaft auf das volle Fenster gespannt und `#katalogContainer` von `140px` auf `164px` verbreitert, sodass der `👁`-Knopf vollständig sichtbar bleibt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
