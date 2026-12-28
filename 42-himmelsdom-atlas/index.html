@@ -445,10 +445,10 @@
       geoMikro.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
 
       const matMikro = new THREE.PointsMaterial({
-        size: 0.95,
+        size: 0.35,
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.95,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true
@@ -461,9 +461,9 @@
           `uniform float uZeit;
            void main() {
              float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
-             float flicker = 0.9 + 0.1 * sin(uZeit * 3.0);
-             float star = (1.0 - smoothstep(0.0, 1.0, d)) * flicker;
-             if (d > 0.8) discard;`
+             float flicker = 0.8 + 0.2 * sin(uZeit * 4.0);
+             float star = exp(-4.0 * d * d) * flicker;
+             if (d > 0.6) discard;`
         );
         shader.fragmentShader = shader.fragmentShader.replace(
           `#include <color_fragment>`,
@@ -582,10 +582,14 @@
       baueGalaktischeStrukturen(szene);
       erzeugeHimmelsGitternetz(szene);
       
-      // Auto-Sichtbarkeit für Gitternetz nach 3s
+      // M267: Auto-Sichtbarkeit für Gitternetz nach 3s
       setTimeout(() => {
         const g = szene.getObjectByName("HimmelsdomGitter");
-        if (g) g.visible = true;
+        if (g) {
+           g.visible = true;
+           const badge = document.getElementById("atlasStatus");
+           if(badge) badge.innerText = "Himmelsdom-Gitter aktiv";
+        }
       }, 3000);
 
       // Gitternetz-Toggle Logik
