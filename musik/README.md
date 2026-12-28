@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Raupen-Regen-Tanz](2026-12-28T18-46-53.mid) ([Noten](2026-12-28T18-46-53.json)) | 2026-12-28 | 42 s | 92 bpm | klavier, bass, glocken, cello |
 | [Nachtglanz-Serenade](2026-12-28T16-07-44.mid) ([Noten](2026-12-28T16-07-44.json)) | 2026-12-28 | 28 s | 104 bpm | synth_lead, harfe, marimba, cello, trommel |
 | [Dodo-Dom-Dub](2026-12-28T15-25-02.mid) ([Noten](2026-12-28T15-25-02.json)) | 2026-12-28 | 35 s | 82 bpm | trommel, bass, orgel, harfe, glocken |
 | [Astral-Reigen am Himmelsdom](2026-12-28T15-09-03.mid) ([Noten](2026-12-28T15-09-03.json)) | 2026-12-28 | 17 s | 110 bpm | glocken, klavier, marimba, bass |
