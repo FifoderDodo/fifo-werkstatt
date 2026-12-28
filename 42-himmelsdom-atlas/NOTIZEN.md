@@ -9491,3 +9491,12 @@ Runde Punktpartikel mit weichem Airy-Profil für das Sternenfeld sichergestellt,
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne sind als unnatürlich große, grobe weiße Punkte dargestellt, die eher wie Artefakte als wie Lichtpunkte wirken. Die UI-Elemente am linken Rand sind zwar kompakt, aber das gesamte Design wirkt sehr statisch und technisch unterkühlt. Es gibt keine nennenswerten Überlappungen oder abgeschnitt Behebe genau das.
 ```
+
+## Teil 1016 (28.12.2026 13:49)
+Vorher verstanden: Der Fehler bemängelt, dass Sterne als unnatürlich große, grobe weiße Punkte dargestellt werden, die wie Artefakte wirken, und die Szene zu statisch/unterkühlt ist. Wir passen in atmosphaere.js und SceneBootstrap.js die Sternpunkt-Skalierung, Halo-Transparenzen und Bloom-/Kernwerte an und tragen die neuen Meilensteine in PLAN.md ein.
+
+Sternpunktgrößen und Halo-Intensität verfeinert für gestochen scharfe, natürliche Lichtpunkte; neue Meilensteine für Version 306 in PLAN.md definiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
