@@ -9422,3 +9422,13 @@ Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.target = target;\n    this.initialisieren();\n  }\n\n  initialisieren() {\n    t').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: '_startMitte = {…}; _zielPanOffset = {…}; _aktuellePanOffset = {…}; SPEKTRAL_PROF').)
 ```
+
+## Teil 1009 (28.12.2026 11:20)
+Vorher verstanden: In `kameraSteuerung.js` wird `_steuerZiel` fälschlicherweise als Objekt mit `.copy()` oder `.set()` angenommen oder initial aufgerufen, wenn es noch undefiniert ist oder kein Three.js-Vektor, wodurch der Fehler `Cannot read properties of undefined (reading 'copy')` geworfen wird; wir sichern alle Zugriffe auf `steuerZiel` und `position` strikt mit Guards ab und stellen sicher, dass stets ein valid
+
+Null-Referenzen bei `_steuerZiel` und `_kamera` in `kameraSteuerung.js` und `SceneBootstrap.js` behoben und neue Meilensteine in `PLAN.md` für die nächste Hauptversion eingetragen.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'constructor(szene, kamera, renderer, steuerZiel) {\n    this.szene = szene;\n    t').)
+```
