@@ -9600,3 +9600,12 @@ Habe `atmosphaere.js` angepasst, um die spektralen Sternfarben (OBAFGKM) basiere
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1028 (28.12.2026 17:28)
+Vorher verstanden: Ich implementiere M269: Spektral differenzierte Sternfarben (OBAFGKM) und eine subtile Funkel-Szintillation in `atmosphaere.js`, indem ich die Shader-Logik verfeinere und die Parameter für die spektrale Gewichtung korrekt in die Uniforms einbinde. Dabei kann es zu leichten Instabilitäten der Sternhelligkeit kommen, wenn die `uSpektralAktiv`-Uniform nicht korrekt mit der Distanzdämpfung interagiert
+
+Habe die Shader-Logik für spektrale Farben in `atmosphaere.js` präzisiert, die Shader-Konstanten für die Szintillation feinjustiert und die Uniform-Übergabe an den Pipeline-Store robuster gestaltet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
