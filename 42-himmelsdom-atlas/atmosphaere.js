@@ -5,18 +5,18 @@ import { Store, Events } from "./SceneBootstrap.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 120.0, // Schärfere Kerne gegen Klumpen-Effekt
-    BLOOM_SCHWELLE: 0.85,
+    KERN_EXPONENT: 155.0, // Erhöht für nadelscharfe Brillanz
+    BLOOM_SCHWELLE: 0.88,
     LOD_NAH: 14.0,
     LOD_FERN: 320.0,
-    LOD_MIN_OPAZITAET: 0.78, // Leicht gesenkt für weicheres Fading ferner Sterne
+    LOD_MIN_OPAZITAET: 0.92, // Angehoben für garantierte Brillanz ferner Sterne
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
     TAA_AKTIV: 1.0,
     TAA_STAERKE: 0.88,
-    BASIS_GROESSE: 42.0, 
-    MIN_PUNKTGROESSE: 1.1, 
-    MAX_PUNKTGROESSE: 3.2, 
+    BASIS_GROESSE: 44.0, 
+    MIN_PUNKTGROESSE: 1.2, 
+    MAX_PUNKTGROESSE: 3.8, // Mehr Varianz in der Größen-Hierarchie
     INTENSITAET_BASE: 0.92,
     INTENSITAET_VAR: 0.28,
     TEMPO_BASE: 1.1,
@@ -117,7 +117,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const gw = SHADER_KONSTANTEN.GASWOLKEN;
 
   const m = {
-    uZeit: 0, uAntiFuzzy: 2.8, uStaubDichte: 0.38, uZodiakalStaerke: 0.55,
+    uZeit: 0, uAntiFuzzy: 3.2, uStaubDichte: 0.38, uZodiakalStaerke: 0.55,
     uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
     uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
@@ -430,7 +430,7 @@ export function aktiviereSternFunkeln(sternMesh) {
       uKernExponent: getPipe()?.holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
       uLodNah: getPipe()?.holeUniform("uLodNah", SHADER_KONSTANTEN.FUNKEL.LOD_NAH),
       uLodFern: getPipe()?.holeUniform("uLodFern", SHADER_KONSTANTEN.FUNKEL.LOD_FERN),
-      uLodMinOpazitaet: getPipe()?.holeUniform("uLodMinOpazitaet", 0.92),
+      uLodMinOpazitaet: getPipe()?.holeUniform("uLodMinOpazitaet", SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET),
       uSpektralAktiv: getPipe()?.holeUniform("uSpektralAktiv", 1.0),
       uBewegungsFaktor: getPipe()?.holeUniform("uBewegungsFaktor", 0.0),
       uTaaAktiv: getPipe()?.holeUniform("uTaaAktiv", 1.0),
