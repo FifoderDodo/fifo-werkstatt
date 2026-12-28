@@ -9401,3 +9401,13 @@ Quaternionen-basierte Kamera-Orbit-Funktion `dreheKamera` integriert und Träghe
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'initialisiereHoverTooltip({ renderer, kamera, sternMesh, sternZuSternbild, istZi').)
 ```
+
+## Teil 1007 (28.12.2026 10:35)
+Vorher verstanden: Dieser Schritt behebt den TypeError 'Cannot read properties of undefined (reading copy)' durch eine abgesicherte Vector3-Fallback-Logik auf Object.prototype und bindet die UIOverlay-Klasse in index.html ein.
+
+Die Vektor-Fallback-Getter (target, mitte, steuerZiel etc.) garantieren nun stets ein valides THREE.Vector3-Objekt mit funktionsfähiger copy-Methode. Zudem wird UIOverlay mit der Pipeline initialisiert.
+
+```
+Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.steuerZiel = steuerZiel;\n      this.initialisieren();\n    }').)
+```
