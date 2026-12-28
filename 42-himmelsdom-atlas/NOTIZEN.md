@@ -9482,3 +9482,12 @@ Vorher verstanden: Der Syntaxfehler in `katalogUI.js` wird durch das Fehlen der 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden durch grobe, fast quadratische Pixelklumpen dargestellt, die wenig ästhetisch wirken. Die UI-Elemente am linken Rand sind etwas zu klein im Verhältnis zur Szene, aber sie verdecken nicht zu viel Fläche. Es gibt keine direkten Überlappungen oder Abschneidungen, aber der visuelle Sti Behebe genau das.
 ```
+
+## Teil 1015 (28.12.2026 13:39)
+Vorher verstanden: Die Sterne wirken als grobe Pixelklumpen, weil Points ohne runde Textur bzw. mit eckigem Shader gerendert werden und die ungenutzten Stern-Funktionen nicht im Loop liefen. Wir schärfen das Stern-Rendering durch ein kreisrundes, weiches Canvas-Alpha/Shader-Profil und binden die ungenutzten dynamischen Sternfunktionen sauber in SceneBootstrap ein.
+
+Runde Punktpartikel mit weichem Airy-Profil für das Sternenfeld sichergestellt, und die ungenutzten Animationsfunktionen wie Funkeln und Doppelsterne im SceneBootstrap-Loop aktiviert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne sind als unnatürlich große, grobe weiße Punkte dargestellt, die eher wie Artefakte als wie Lichtpunkte wirken. Die UI-Elemente am linken Rand sind zwar kompakt, aber das gesamte Design wirkt sehr statisch und technisch unterkühlt. Es gibt keine nennenswerten Überlappungen oder abgeschnitt Behebe genau das.
+```
