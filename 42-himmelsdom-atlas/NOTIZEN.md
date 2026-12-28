@@ -9546,3 +9546,12 @@ Das Gitternetz in `gitter.js` wurde auf ein `ShaderMaterial` umgestellt, das Tie
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1022 (28.12.2026 15:58)
+Vorher verstanden: In diesem Schritt aktiviere ich das Himmelsgitternetz standardmäßig und kalibriere die LOD-Opazität der Sterne nach oben, um das Vergrauen ferner Sterne zu verhindern und maximale Brillanz zu garantieren.
+
+Gitternetz-Sichtbarkeit in `gitter.js` auf `true` gesetzt und `uLodMinOpazitaet` in `atmosphaere.js` auf 0.92 angehoben; außerdem Stern-Kern-Schärfe für nadelscharfe Darstellung optimiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
