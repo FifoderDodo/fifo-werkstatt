@@ -105,7 +105,8 @@ export function erzeugeHimmelsGitternetz(szene) {
       const lat = (j / 64) * Math.PI - Math.PI / 2;
       pts.push(new THREE.Vector3(r * Math.cos(lat) * Math.cos(lon), r * Math.sin(lat), r * Math.cos(lat) * Math.sin(lon)));
     }
-    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    g.add(new THREE.Line(geo, mat));
   }
   
   // Dynamische Polausrichtung (ca. 23.44° = 0.409 rad)
