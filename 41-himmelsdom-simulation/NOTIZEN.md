@@ -422,3 +422,12 @@ Erhöhung der Linien-Opazität in `stern.js` für bessere Sichtbarkeit und Anpas
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild ohne erkennbare Simulationselemente.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 8 von 10): Das Bild ist vollständig schwarz, es sind keinerlei Sterne, Teilchen oder Benutzeroberflächen erkennbar. Die Szene scheint nicht geladen zu sein oder ist fehlerhaft dargestellt. Behebe genau das.
 ```
+
+## Teil 47 (28.12.2026 19:59)
+Vorher verstanden: Dieser Schritt korrigiert die Sichtbarkeit der 3D-Szene, indem die Kamera-Position leicht von (0,0,0) nach (0,0,10) verschoben wird, damit der Betrachter nicht "im" Zentrum des Himmelsdoms mit Radius 400 feststeckt. Zudem wird die Kamera auf den Ursprung ausgerichtet, damit die Sterne im Sichtfeld liegen und nicht hinter der Kameraebene verschwinden.
+
+Die Kamera-Position in `himmel.js` wurde von `(0,0,0)` auf `(0,0,10)` gesetzt und `kamera.lookAt(0,0,0)` ergänzt, um das "schwarze Bild" zu beheben, da die Kamera zuvor innerhalb des Kugelradius lag oder falsch ausgerichtet war. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
