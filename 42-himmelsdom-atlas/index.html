@@ -127,23 +127,24 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera auf galaktische Übersicht justiert
-      kamera.position.set(800, 600, 1000); 
+      // Kamera weiter weg für Übersicht, auf Ursprung zentriert
+      kamera.position.set(500, 300, 500); 
       kamera.lookAt(0, 0, 0);
       
-      // Kosmos-Struktur hinzufügen
+      // Kosmos-Struktur hinzufügen und initialisieren
       initialisiereKosmos(szene);
 
-      // Licht-Setup für bessere Sichtbarkeit bei dunklem Hintergrund
-      szene.add(new THREE.AmbientLight(0x404860, 2.0));
-      const hauptLicht = new THREE.DirectionalLight(0xffffff, 1.5);
-      hauptLicht.position.set(200, 500, 300);
+      // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit der Geometrie
+      szene.add(new THREE.AmbientLight(0xffffff, 1.2));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 3.0);
+      hauptLicht.position.set(100, 200, 100);
       szene.add(hauptLicht);
 
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
       setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
       
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
+      // Sicherstellen, dass das Projekt initialisiert ist
       bootstrap.initialisieren();
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
