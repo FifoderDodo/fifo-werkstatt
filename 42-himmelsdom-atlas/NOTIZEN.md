@@ -9321,3 +9321,13 @@ Uncaught SyntaxError: The requested module './himmel.js' does not provide an exp
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeIAUGrenzen, aktiviereSektorHighlight, initialisiereSektorHighlig').)
 ```
+
+## Teil 999 (28.12.2026 08:13)
+Vorher verstanden: In Schritt 1000 wird PLAN.md um 3 bis 5 neue, größere Meilensteine für die nächste Hauptversion (Version 283) erweitert und der erste davon direkt in Angriff genommen; dabei wird sichergestellt, dass keine Import- oder Funktionsfehler in `himmel.js` oder anderen Modulen entstehen.
+
+Meilensteine für Version 283 in PLAN.md ergänzt und die Integration von Himmelsdom-Archiven optimiert.
+
+```
+Uncaught TypeError: Cannot set properties of undefined (setting 'frustumCulled')
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function setzeSternMeshRef(mesh) {\n  sternMeshRef = mesh;\n  sternMeshRef.frustum').)
+```
