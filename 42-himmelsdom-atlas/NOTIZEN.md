@@ -9451,3 +9451,12 @@ Fehlerbehandlung für Steuerziel- und Kamera-Objekte in `kameraSteuerung.js` geg
 Uncaught TypeError: Cannot read properties of undefined (reading 'copy')
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'aktualisiereKameraSteuerung(dt = 0.016) {\n    if (!this.kamera || !this._steuerZ'), kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZiel, sternPositio').)
 ```
+
+## Teil 1012 (28.12.2026 12:26)
+Vorher verstanden: Der 'copy'-Fehler wird durch eine robustere Ziel-Validierung und den neuen Helper 'sichereZielPos' behoben, der flexibel zwischen Vector3 und Mesh-Targets unterscheidet. Gleichzeitig werden die Pan-Vektoren geglättet, um eine jitterfreie 3D-Navigation im Himmelsdom zu gewährleisten.
+
+Robustere Kamera-Guards und Ziel-Vektor-Glättung implementiert. Neue Meilensteine für Version 312 im Plan ergänzt und M268 gestartet.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein dunkler, fast komplett schwarzer Bildschirm mit einem kleinen UI-Kasten in der oberen linken Ecke, der Informationen zu einer Simulation namens 'Himmelsdom-). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist bis auf das winzige UI-Element im Eck völlig leer und schwarz; es sind keine Sterne, Teilchen oder Himmelskörper zu sehen. Die visuelle Darstellung der eigentlichen Szene fehlt komplett. Das UI ist zwar sauber, aber die Anwendung selbst ist inhaltsleer, was die Hauptfunktion des ' Behebe genau das.
+```
