@@ -9473,3 +9473,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: katalogUI.js (ALT-Text nicht genau einmal gefunden: 'import { gibSternPositionen } from "./himmel.js";\nexport class UIOverlay {').)
 ```
+
+## Teil 1014 (28.12.2026 13:12)
+Vorher verstanden: Der Syntaxfehler in `katalogUI.js` wird durch das Fehlen der Exporte `Store` und `Events` in `SceneBootstrap.js` verursacht. Ich integriere ein minimalistisches State-System und die Kamera-Aktualisierung in den Bootstrap-Loop, um die Lauffähigkeit wiederherzustellen und die Kamera-Optimierung (M268) zu beginnen.
+
+`Store` und `Events` in `SceneBootstrap.js` definiert und exportiert; `aktualisiereKameraSteuerung` in den Render-Loop aufgenommen; neue Meilensteine in `PLAN.md` für Version 300 hinzugefügt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden durch grobe, fast quadratische Pixelklumpen dargestellt, die wenig ästhetisch wirken. Die UI-Elemente am linken Rand sind etwas zu klein im Verhältnis zur Szene, aber sie verdecken nicht zu viel Fläche. Es gibt keine direkten Überlappungen oder Abschneidungen, aber der visuelle Sti Behebe genau das.
+```
