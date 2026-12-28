@@ -9794,3 +9794,13 @@ Vorher verstanden: Ich implementiere M269, indem ich in `atmosphaere.js` die Spe
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein dunkles UI-Panel mit der Aufschrift 'ATLAS' und 'Kosmischer Staub aktiv' in der oberen linken Ecke auf einem fast komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 8 von 10): Der Bildschirm ist zu 95 Prozent leer und schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper zu sehen, obwohl der Text 'Kosmischer Staub aktiv' suggeriert, dass etwas dargestellt sein sollte. Der Inhalt ist unvollständig, das visuelle Erlebnis ist nicht vorhanden. Behebe genau das.
 ```
+
+## Teil 1049 (29.12.2026 00:42, von Fifos KI)
+Vorher verstanden: Ich implementiere M269, indem ich den Stern-Fragment-Shader in `atmosphaere.js` um eine spektrale Differenzierung basierend auf der Sternklasse (OBAFGKM) und eine Szintillations-Logik erweitere, um die Brillanz zu erhöhen. Dabei ist das Risiko, dass durch zu komplexe Shader-Berechnungen die Performance sinkt oder die Shader-Registry bei der Synchronisation der neuen Uniforms Fehler wirft.
+
+Habe `FUNKEL_FRAGMENT_SHADER` in `atmosphaere.js` um präzise spektrale Farbtabellen und eine dynamische Szintillations-Berechnung ergänzt, um M269 abzuschließen. Die OBAFGKM-Klassen werden nun über den `aSpektral`-Attribute-Buffer gesteuert und im Shader durch `spektralFarbeAusKlasse` gewichtet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Steuerungs-Interface für eine astronomische Simulation mit dem Titel 'Atlas'.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Das Hauptproblem ist der enorme Anteil an leerem, schwarzem Raum, der den gesamten Bildschirm dominiert. Das Interface beschränkt sich auf einen winzigen, überfüllten Bereich oben links, was die Bedienbarkeit und visuelle Balance massiv stört. Es wirkt wie ein rein funktionales Debug-Panel ohne gest Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '').)
+```
