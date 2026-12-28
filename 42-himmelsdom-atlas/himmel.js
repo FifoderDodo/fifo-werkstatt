@@ -93,7 +93,8 @@ export function erzeugeHimmelsGitternetz(szene) {
       const a = (j / 96) * Math.PI * 2;
       pts.push(new THREE.Vector3(ri * Math.cos(a), yi, ri * Math.sin(a)));
     }
-    g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    g.add(new THREE.LineLoop(geo, mat));
   }
   
   // Längenkreise (Rektaszension)
@@ -109,9 +110,5 @@ export function erzeugeHimmelsGitternetz(szene) {
   
   // Dynamische Polausrichtung (ca. 23.44° = 0.409 rad)
   g.rotation.x = -0.409; 
-  szene.add(g);
-  
-  // Startzustand ist unsichtbar, wird durch externen Timer oder Toggle gesteuert
-  g.visible = false;
   szene.add(g);
 }
