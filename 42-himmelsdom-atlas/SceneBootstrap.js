@@ -108,7 +108,20 @@ export class SimulationController {
   }
 }
 
-export class SceneController {
+export class SceneBootstrap {
+  constructor(szene) {
+    this.szene = szene;
+    this.controller = new SceneController(szene);
+  }
+  initialisieren() {
+    this.controller.initialisiere();
+  }
+  update(t, sec) {
+    this.controller.update(0.016, { himmelWinkel: sec * 0.05 });
+  }
+}
+
+class SceneController {
   constructor(szene) {
     this.szene = szene;
     this.himmelRotation = new THREE.Group();
