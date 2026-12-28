@@ -9187,3 +9187,12 @@ Implementierung von `erzeugeHimmelsGitternetz` in `himmel.js` (vorher `himmel.js
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden als sehr feine, teils pixelige Punkte dargestellt, die in ihrer Gleichförmigkeit etwas unnatürlich wirken. Das UI-Panel oben links wirkt etwas deplatziert und technisch, verdeckt jedoch nicht den zentralen Bereich. Die grafischen Ringe wirken sehr steril und minimalistisch. Der sch Behebe genau das.
 ```
+
+## Teil 986 (28.12.2026 03:08, von Fifos KI)
+Vorher verstanden: Ich implementiere M267, das sphärische Gitternetz als gitterartige Meridian- und Breitenkreiskonstruktion, um dem Himmelsdom visuelle Tiefe und astronomische Struktur zu verleihen. Dabei achte ich darauf, dass das Gitter transparent und additive geblendet bleibt, um den Sternenblick nicht zu verdecken, was durch falsche RenderOrder-Werte bei der Tiefenprüfung scheitern könnte.
+
+Implementierung von erzeugeHimmelsGitternetz in himmel.js erweitert durch Längen- und Breitengrade, Korrektur der Gitternetz-Sichtbarkeit und visuelle Aufwertung durch feinere Geometrie. Zusätzlich wurde der Loop-Zusammenhang in index.html konsolidiert, um das Gitternetz korrekt in der Szene zu verankern.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
