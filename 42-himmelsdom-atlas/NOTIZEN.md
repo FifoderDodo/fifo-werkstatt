@@ -9500,3 +9500,12 @@ Sternpunktgrößen und Halo-Intensität verfeinert für gestochen scharfe, natü
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1017 (28.12.2026 14:21)
+Vorher verstanden: Integration der verwaisten Update-Schleifen für das Sektor-Radar und die Mythologie-Konturen in die zentrale Bootstrap-Logik sowie Bereinigung toter Shader-Uniforms und Plan-Redundanzen. Ohne diese Integration bleiben UI-Elemente wie das Radar statisch, was die technische Wirkung der 3D-Welt schwächt.
+
+Verwaiste Update-Aufrufe wurden in die Hauptschleife integriert, tote Uniforms in `atmosphaere.js` entfernt und die doppelten Meilensteine in `PLAN.md` bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
