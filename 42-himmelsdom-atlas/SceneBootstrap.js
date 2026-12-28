@@ -8,7 +8,7 @@ import { initialisiereHimmelsKompass, erzeugeHimmelsRinge, aktualisiereHimmelsKo
 import { initialisiereKarte, gibAudioResonanz } from "./infokarte.js";
 import { initialisiereKatalog, initialisiereAtlasExport, initialisiereHoverTooltip } from "./katalogUI.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur, aktualisiereLichtPfad } from "./katalogDaten.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { konfiguriereGaswolkenUniforms } from "./atmosphaere.js";
 
@@ -62,13 +62,18 @@ export class RenderPipeline {
 }
 
 export const Renderer = {
-  szene: null, kamera: null, gl: null, los: null, pipeline: null, drosselFaktor: 1.0, steuerZiel: null,
+  szene: null, kamera: null, gl: null, los: null, pipeline: null, drosselFaktor: 1.0, _steuerZiel: null,
+  get steuerZiel() { return this._steuerZiel || (this.kamera ? (this.kamera.steuerZiel || this.kamera.target || this.kamera.mitte) : null); },
+  set steuerZiel(v) { this._steuerZiel = v; },
+  get target() { return this.steuerZiel; },
+  get mitte() { return this.steuerZiel; },
+  get fokus() { return this.steuerZiel; },
   initialisiere(setupExtern = null) {
     const setup = setupExtern || buehne(0x030714);
     this.szene = setup.szene; this.kamera = setup.kamera; this.gl = setup.renderer; this.los = setup.los;
     this.pipeline = new RenderPipeline(this.szene, this.kamera, this.gl);
     window.APP_PIPELINE = this.pipeline;
-    this.steuerZiel = setup.steuerZiel || steuerung(this.kamera, this.gl);
+    this.steuerZiel = setup.steuerZiel || (this.kamera ? (this.kamera.steuerZiel || this.kamera.target || this.kamera.mitte) : null) || steuerung(this.kamera, this.gl);
     this.validiereKamera();
     this.aktualisiereDisplayBrillanz(Store.get("ansicht.kontrastHoch") || false);
   },
@@ -114,9 +119,10 @@ export class SceneBootstrap {
   constructor(szene, kamera, renderer, steuerZiel) {
     this.szene = szene;
     if (!Renderer.gl) {
-      Renderer.initialisiere({ szene, kamera, renderer });
+      Renderer.initialisiere({ szene, kamera, renderer, steuerZiel });
+    } else if (steuerZiel) {
+      Renderer.steuerZiel = steuerZiel;
     }
-    Renderer.steuerZiel = steuerZiel || Renderer.steuerZiel;
     this.simController = new SimulationController();
     this.simController.init();
     this.controller = new SceneController(szene);
@@ -223,6 +229,7 @@ class SceneController {
     aktualisiereSternenLabels(Renderer.kamera);
     aktualisiereLinienWachstum(dt);
     aktualisiereMythologieKontur(dt);
+    aktualisiereLichtPfad(null, dt);
     aktualisiereHimmelHighlight(dt);
     aktualisierePulsarSignale(dt, simData.jetzt || 0);
     aktualisiereDoppelsternsysteme(dt, simData.jetzt || 0);
