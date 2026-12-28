@@ -9609,3 +9609,12 @@ Habe die Shader-Logik für spektrale Farben in `atmosphaere.js` präzisiert, die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1029 (28.12.2026 17:38)
+Vorher verstanden: Dieser Schritt implementiert M269, indem die spektrale Farbtabelle (OBAFGKM) in den Fragment-Shader für Sterne integriert und die Szintillation durch eine frequenzmodulierte Funkel-Welle verfeinert wird. Dabei muss darauf geachtet werden, dass die Shader-Uniforms korrekt synchronisiert bleiben und kein Performance-Einbruch durch zu komplexe Berechnungen im Fragment-Shader entsteht.
+
+Die Spektral-Profile wurden in den `FUNKEL_FRAGMENT_SHADER` eingebettet und die Funkel-Logik so angepasst, dass sie die Sternklasse (Spektraltyp) organisch in die Farbbrillanz einfließen lässt, während der Anti-Fuzzy-Filter für stabilere Sternränder sorgt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
