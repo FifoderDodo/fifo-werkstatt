@@ -127,7 +127,7 @@
       kamera.position.set(0, 10, 120);
       setup.steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-      const bootstrap = new SceneBootstrap(szene, kamera, renderer);
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
       bootstrap.initialisieren();
 
       // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt
