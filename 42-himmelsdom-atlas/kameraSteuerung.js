@@ -472,7 +472,9 @@ export function pruefeKameraKonsistenz() {
   if (!Number.isFinite(_kamera.position.x) || !Number.isFinite(_kamera.position.y) || !Number.isFinite(_kamera.position.z)) {
     _kamera.position.set(0, 32, fernDistanz);
   }
-  if (_steuerZiel && (!Number.isFinite(_steuerZiel.x) || !Number.isFinite(_steuerZiel.y) || !Number.isFinite(_steuerZiel.z))) {
+  if (!_steuerZiel) {
+    _steuerZiel = new THREE.Vector3(0, 0, 0);
+  } else if (_steuerZiel.set && (!Number.isFinite(_steuerZiel.x) || !Number.isFinite(_steuerZiel.y) || !Number.isFinite(_steuerZiel.z))) {
     _steuerZiel.set(0, 0, 0);
   }
 }
@@ -567,13 +569,16 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _sternMesh = sternMesh;
   _sternZuSternbild = sternZuSternbild;
 
+  if (!_steuerZiel) {
+    _steuerZiel = new THREE.Vector3(0, 0, 0);
+  } else if (_steuerZiel.set) {
+    _steuerZiel.set(0, 0, 0);
+  }
+
   if (_kamera) {
     _kamera.position.set(0, 32, fernDistanz);
-    _kamera.lookAt(0, 0, 0);
+    _kamera.lookAt(_steuerZiel.position || _steuerZiel);
     window.__himmelsKamera = _kamera;
-  }
-  if (_steuerZiel) {
-    _steuerZiel.set(0, 0, 0);
   }
 
   // Tour-Katalog (gefiltert auf Highlights für die Rundreise)
