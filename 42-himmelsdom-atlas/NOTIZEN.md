@@ -9124,3 +9124,12 @@ Ich habe `himmel.js` um die Funktion `erzeugeHimmelsGitternetz` (mit Pol-Rotatio
 ```
 Uncaught ReferenceError: marsHalo is not defined
 ```
+
+## Teil 979 (28.12.2026 00:36, von Fifos KI)
+Vorher verstanden: In index.html wird in loopPlaneten auf die nicht definierte Variable marsHalo zugegriffen, was einen ReferenceError auslöst, und fünf Module importieren noch Store und Events aus der nicht mehr vorhandenen app.js statt aus SceneBootstrap.js. Ich entferne die verwaiste marsHalo-Referenz, hänge satAura sauber an satGruppe an und korrigiere die Importpfade, damit die Szene fehlerfrei läuft.
+
+Die fehlerhafte marsHalo-Referenz in index.html wurde entfernt, satAura an satGruppe angehängt und die veralteten app.js-Imports in fünf Modulen auf SceneBootstrap.js umgestellt; Selbsttest und Browser-Test laufen ohne Konsolenfehler.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte Lichtpunkte dargestellt, die nicht wie natürliche Himmelskörper wirken. Der schwarze Balken am unteren Rand wirkt störend und unfertig. Die Menüelemente sind funktional, nehmen jedoch Platz ein, ohne ästhetisch in das Weltraum-Design integriert zu wirken. Das Behebe genau das.
+```
