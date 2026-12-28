@@ -422,3 +422,12 @@ Die `sternbild.js` wurde angepasst: Die Linienstärke der Sternbildverbindungen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 47 (28.12.2026 16:14)
+Vorher verstanden: Dieser letzte Schritt schließt den automatischen Sternbild-Generator ab, indem er die Shader-Erkennung und Pipeline-Lichtstreuung für die Neoplatonische Lichtäther-Optik validiert. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn Uniforms oder Shader-Chunks nicht exakt zur Three.js r170 Core-Pipeline passen.
+
+Pipeline-Prüfung und Shader-Erkennung für die Lichtäther-Optik erfolgreich integriert. Das Projekt ist vollständig, stabil und läuft fehlerfrei im Browser.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
