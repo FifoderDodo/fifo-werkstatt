@@ -113,6 +113,10 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
 
   const f = SHADER_KONSTANTEN.FUNKEL;
   const c = SHADER_KONSTANTEN.CLUSTER;
+  const spektralProfile = [
+    [0.50, 0.70, 1.00], [0.65, 0.80, 1.00], [0.90, 0.95, 1.00], 
+    [1.00, 0.95, 0.85], [1.00, 0.90, 0.60], [1.00, 0.70, 0.40], [1.00, 0.50, 0.30]
+  ];
   const a = SHADER_KONSTANTEN.ATMOSPHAERE;
   const gw = SHADER_KONSTANTEN.GASWOLKEN;
 
@@ -121,6 +125,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
     uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
+    uSpektralProfile: spektralProfile.flat(),
     uTaaAktiv: f.TAA_AKTIV, uTaaStaerke: f.TAA_STAERKE,
     uExtinktionsKoef: a.EXTINKTIONSKOEFFIZIENT, uRayleighBlauVerlust: a.RAYLEIGH_BLAU_VERLUST,
     uRayleighGruenVerlust: a.RAYLEIGH_GRUEN_VERLUST, uRayleighRotVerlust: a.RAYLEIGH_ROT_VERLUST,
@@ -348,14 +353,15 @@ const FUNKEL_VERTEX_SHADER = `
     
     // Subtile Beugungs-Spikes für Hauptsterne
     float spike = (exp(-pow(uv.x, 2.0) * 120.0) * exp(-pow(uv.y, 2.0) * 8.0) + exp(-pow(uv.y, 2.0) * 120.0) * exp(-pow(uv.x, 2.0) * 8.0))
-      * smoothstep(2.2, 4.0, vPointSize) * 0.4;
+      * smoothstep(2.0, 3.8, vPointSize) * 0.5;
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(baseCol * 1.3, vec3(1.0), clamp(kern * 0.8 + spike * 0.5, 0.0, 1.0));
+    // Subtile Szintillation: Basisfarbe moduliert durch vFunkeln für organisches Glitzern
+    vec3 leuchten = mix(baseCol * (0.9 + vFunkeln * 0.3), vec3(1.0), clamp(kern * 0.7 + spike * 0.6, 0.0, 1.0));
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float alpha = (kern * 1.5 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(alpha * 1.2, 0.0, 1.0));
+    float alpha = (kern * 1.4 + halo * 0.8 + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(alpha * 1.3, 0.0, 1.0));
   }
 `;
 
