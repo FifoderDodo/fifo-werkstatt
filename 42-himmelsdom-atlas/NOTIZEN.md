@@ -10088,3 +10088,12 @@ M277 umgesetzt: Gravitations- und Gezeiten-Dichtefilamente zwischen Plejaden, Hy
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1081 (29.12.2026 12:07)
+Vorher verstanden: Der Schritt implementiert eine geschwindigkeitsabhängige Spektralverschiebung (Doppler-Effekt), die bei schnellen Kamerabewegungen die Sternfarben subtil ins Blaue oder Rote verschiebt. Schiefgehen kann eine zu starke Verfärbung, die die natürlichen Spektralklassen überdeckt, oder Performance-Einbußen durch die zusätzliche Vektor-Arithmetik pro Frame.
+
+Kamera-Vektortracking im RenderLoop integriert, um die Bewegungsenergie in einen spektralen Doppler-Faktor für die Shader umzurechnen. Das Audit-Panel zeigt nun die aktuelle Doppler-Verschiebung und die Spektral-Kompensation in Echtzeit an. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
