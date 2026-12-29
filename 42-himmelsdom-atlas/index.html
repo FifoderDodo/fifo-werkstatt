@@ -128,24 +128,21 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position angepasst, um das Sternenfeld aus einer größeren Distanz zu erfassen
-      kamera.position.set(200, 200, 400); 
+      // Kamera-Position für bessere Übersicht der 3D-Struktur
+      kamera.position.set(100, 100, 100); 
       kamera.lookAt(0, 0, 0);
 
-      // Licht-Setup: Grundhelligkeit erhöht und Punktlichtquelle für generelle Sichtbarkeit der 3D-Objekte hinzugefügt
-      const ambient = new THREE.AmbientLight(0xffffff, 2.5);
+      // Basis-Licht für allgemeine Objektsichtbarkeit
+      const ambient = new THREE.AmbientLight(0xffffff, 1.2);
       szene.add(ambient);
-      const hemi = new THREE.HemisphereLight(0xffffff, 0x000033, 2.0);
-      szene.add(hemi);
-
-      const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
-      setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
       
-      const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       bootstrap.initialisieren(szene);
       
-      // M283: Sofortige Stern-Sichtbarkeit erzwingen
-      import("./himmel.js").then(h => h.erzeugeSternenfeld(szene, 18000));
+      // M283: Direkte Initialisierung des Sternenfeldes für garantierte Sichtbarkeit
+      import("./himmel.js").then(h => {
+        h.erzeugeSternenfeld(szene, 12000);
+      });
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
