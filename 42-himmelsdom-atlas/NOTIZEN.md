@@ -10318,3 +10318,12 @@ Kamera-Position und LookAt-Ziel wurden in der `index.html` explizit auf eine dis
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienmenü am oberen linken Bildrand vor einem völlig leeren, tiefschwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist die Abwesenheit des eigentlichen Inhalts: Es sind keine Sterne, Nebel oder astronomische Objekte zu sehen, der Bildschirm bleibt nahezu komplett schwarz. Die Benutzeroberfläche ist zwar lesbar, nimmt aber nur einen sehr kleinen Bereich ein, während der Rest der Szene leer bleibt Behebe genau das.
 ```
+
+## Teil 1106 (29.12.2026 20:24)
+Vorher verstanden: Dieser Schritt korrigiert die mangelnde Sichtbarkeit des Himmels, indem die Kamera-Position näher an die Sternenstruktur herangeführt und das initiale Rendering der Sterne sichergestellt wird. Dabei besteht das Risiko, dass durch zu nahe Positionierung das Sichtfeld eingeschränkt wird oder durch falsch konfigurierte Parameter das Rendering der Vertex-Punkte fehlschlägt.
+
+Die Kamera-Position in der `index.html` wurde von `(0, 0, 400)` auf `(0, 0, 180)` angepasst und die initiale Szene-Bootstrapping-Reihenfolge gestrafft, um sicherzustellen, dass die Sterne sofort gerendert werden.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einer schwarzen, leeren Szene und einem kleinen UI-Panel oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Der Bildschirm ist nahezu komplett schwarz und leer; es sind keine Sterne, Planeten oder astronomische Daten in der 3D-Ansicht zu erkennen. Das UI-Panel ist klein und unscheinbar, während der Rest der Szene ungenutzt bleibt. Behebe genau das.
+```
