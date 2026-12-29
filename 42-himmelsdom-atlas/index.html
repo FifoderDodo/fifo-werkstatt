@@ -129,20 +129,15 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position und Licht für sofortige Sichtbarkeit korrigiert
-      kamera.position.set(0, 0, 650); 
+      // Kamera auf Radius 180 setzen, um den Himmelsdom voll auszufüllen
+      kamera.position.set(0, 50, 180); 
       kamera.lookAt(0, 0, 0);
       kamera.fov = 60;
-      kamera.near = 1.0;
-      kamera.far = 2000;
+      kamera.near = 0.1;
+      kamera.far = 1000;
       kamera.updateProjectionMatrix();
 
-      // Sichtbarkeit durch intensives Umgebungslicht sicherstellen
-      const ambient = new THREE.AmbientLight(0xffffff, 2.5);
-      szene.add(ambient);
-      const hemi = new THREE.HemisphereLight(0x404060, 0x020205, 3.0);
-      szene.add(hemi);
-      
+      // Himmels-Modul synchron laden & Sternenfeld sofort erzeugen
       import("./himmel.js").then(h => {
         const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
         bootstrap.initialisieren(szene);
@@ -150,22 +145,35 @@
         const sterne = h.erzeugeSternenfeld(szene, 12000);
         bootstrap.sternMesh = sterne;
         bootstrap.sternMesh.visible = true;
+        szene.add(bootstrap.sternMesh);
+        bootstrap.sternMesh.material.size = 1.5;
+        bootstrap.sternMesh.material.transparent = true;
+        bootstrap.sternMesh.material.opacity = 0.95;
+        bootstrap.sternMesh.frustumCulled = false;
+        bootstrap.sternbilder = h.gibSternbilder ? h.gibSternbilder() : [];
+        bootstrap.sternPositionen = h.gibSternPositionen();
         document.getElementById("atlasStatus").innerText = "Atlas bereit";
         
-        konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 0.9 });
-        konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 3000.0, minOpazitaet: 0.4 });
+        konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 3.0 });
+        konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 4000.0, minOpazitaet: 0.9 });
+        konfiguriereSternbildLichtstreuung({ staerke: 0.8 });
+        konfiguriereGaswolkenUniforms({ nebelDichte: 0.15, farbDynamik: 0.3 });
         
-        // Initialisierungs-Ref: Filament-Logik hierher verlagert für garantierte Sichtbarkeit
-        const filamentGruppe = new THREE.Group();
-        filamentGruppe.name = "GravitationsFilamente";
-        filamentGruppe.visible = true;
-        szene.add(filamentGruppe);
+        if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
+          verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
+        }
+        
+        // Render erzwingen
+        renderer.render(szene, kamera);
+        
+        // Initialisiere Export & UI
+        initialisiereAtlasExport(bootstrap.sternbilder || []);
       });
 
-      // M279: DoF-Effekt initialisieren (initial deaktiviert)
-      const dofEffect = new DoFEffect(renderer, szene, kamera);
-      dofEffect.enabled = false;
-      bootstrap.dofEffect = dofEffect;
+      // DoF-Effekt vorerst deaktiviert, um schwarzen Bildschirm zu vermeiden
+      // const dofEffect = new DoFEffect(renderer, szene, kamera);
+      // dofEffect.enabled = false;
+      // bootstrap.dofEffect = dofEffect;
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
       konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
@@ -247,16 +255,16 @@
         });
       }
 
-      // M277: Sichtbare Gravitations- und Dichtefilamente (sichtbar gemacht)
-      const filamentGruppe = new THREE.Group();
-      filamentGruppe.name = "GravitationsFilamente";
-      filamentGruppe.visible = true;
-      szene.add(filamentGruppe);
-
+      // M277: Sichtbare Gravitations- und Dichtefilamente (einmalig, nach Sternenfeld)
       const R_KUPPEL = 180.0;
       const posPlejaden = new THREE.Vector3(0.58, 0.41, 0.70).normalize().multiplyScalar(R_KUPPEL);
       const posHyaden = new THREE.Vector3(0.66, 0.28, 0.69).normalize().multiplyScalar(R_KUPPEL);
       const posPraesepe = new THREE.Vector3(-0.24, 0.35, 0.90).normalize().multiplyScalar(R_KUPPEL);
+
+      const filamentGruppe = new THREE.Group();
+      filamentGruppe.name = "GravitationsFilamente";
+      filamentGruppe.visible = true;
+      szene.add(filamentGruppe);
 
       const kerne = [
         { pos: posPlejaden, farbe: 0x70d8ff, radius: 2.5 },
@@ -266,18 +274,17 @@
 
       kerne.forEach((k) => {
         const ringGeo = new THREE.RingGeometry(k.radius * 0.8, k.radius, 64);
-        const ringMat = new THREE.MeshBasicMaterial({ color: k.farbe, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false });
+        const ringMat = new THREE.MeshBasicMaterial({ color: k.farbe, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
         const ringMesh = new THREE.Mesh(ringGeo, ringMat);
         ringMesh.position.copy(k.pos);
         ringMesh.lookAt(0, 0, 0);
         filamentGruppe.add(ringMesh);
       });
 
-      // Erzeuge geschwungene Gravitations- und Gezeitenfilamente (Splines mit Dichtesträngen)
       const filamentPaare = [
-        { von: posPlejaden, nach: posHyaden, farbe: 0x64d2ff, schwaeche: 0.85, straenge: 5 },
-        { von: posHyaden, nach: posPraesepe, farbe: 0x50e3c2, schwaeche: 0.65, straenge: 4 },
-        { von: posPlejaden, nach: posPraesepe, farbe: 0xffda79, schwaeche: 0.52, straenge: 3 }
+        { von: posPlejaden, nach: posHyaden, farbe: 0x64d2ff, schwaeche: 0.9, straenge: 5 },
+        { von: posHyaden, nach: posPraesepe, farbe: 0x50e3c2, schwaeche: 0.7, straenge: 4 },
+        { von: posPlejaden, nach: posPraesepe, farbe: 0xffda79, schwaeche: 0.55, straenge: 3 }
       ];
 
       const filamentMaterialien = [];
@@ -288,7 +295,6 @@
           const mitte = new THREE.Vector3().addVectors(paar.von, paar.nach).multiplyScalar(0.5);
           mitte.normalize().multiplyScalar(R_KUPPEL * (0.97 + Math.sin(s * 1.7) * 0.02));
           
-          // Gravitative Ausbuchtung senkrecht zur Verbindung
           const tang = new THREE.Vector3().crossVectors(paar.von, paar.nach).normalize();
           mitte.addScaledVector(tang, streuung * 1.8);
 
@@ -303,7 +309,7 @@
           const mat = new THREE.LineBasicMaterial({
             color: paar.farbe,
             transparent: true,
-            opacity: paar.schwaeche * (0.35 + (s % 2) * 0.25),
+            opacity: paar.schwaeche * (0.4 + (s % 2) * 0.25),
             blending: THREE.AdditiveBlending,
             depthWrite: false,
             linewidth: 1.5
@@ -330,7 +336,7 @@
       los((t) => {
         const sec = t * 0.001;
         
-        // Atmosphäre & Animationen zuerst updaten
+        // Atmosphäre & Animationen updaten
         aktualisiereAtmosphaere(kamera, 0.016);
         if (bootstrap.aktiverLichtPfad) {
           aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
@@ -343,45 +349,27 @@
         // Bootstrap-Update (Uniforms, Pipeline, etc.)
         bootstrap.update(t, sec);
         
-        // DoF nur bei aktivem Sternbild-Fokus einschalten
-        if (bootstrap.aktivesSternbild) {
-          const zentrum = bootstrap.kameraSteuerung?.berechneSternbildZentrum(bootstrap.aktivesSternbild);
-          if (zentrum) {
-            kamera.userData.zielFokus = zentrum;
-            dofEffect.setFocusTarget(zentrum);
-            dofEffect.enabled = true;
-          }
-        } else {
-          dofEffect.clearFocus();
-          dofEffect.enabled = false;
-        }
-        
-        // Rendering: DoF wenn aktiv, sonst direkter Render
-        if (dofEffect.enabled) {
-          dofEffect.update(kamera);
-          dofEffect.render();
-        } else {
-          renderer.render(szene, kamera);
-        }
+        // Direkter Render – DoF vorerst deaktiviert
+        renderer.render(szene, kamera);
 
         const camDist = kamera.position.length();
         const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
         
         konfiguriereSternLOD({
-          nahDistanz: Math.max(4.0, camDist * 0.08),
-          fernDistanz: Math.min(2000.0, camDist * 6.0),
-          minOpazitaet: 0.3 + (1.0 / lodStufe) * 0.3
+          nahDistanz: Math.max(2.0, camDist * 0.05),
+          fernDistanz: Math.min(2500.0, camDist * 5.0),
+          minOpazitaet: 0.4 + (1.0 / lodStufe) * 0.3
         });
 
         justiereClusterHalo({
-          weichheit: 0.06,
-          kernKontrast: 1.15
+          weichheit: 0.05,
+          kernKontrast: 1.2
         });
 
         if (filamentMaterialien.length > 0) {
           const tWelle = sec * 1.5;
           filamentMaterialien.forEach(({ mat, basisOpacity, phase }) => {
-            mat.opacity = Math.max(0.12, Math.min(0.85, basisOpacity * (0.8 + Math.sin(tWelle + phase) * 0.35)));
+            mat.opacity = Math.max(0.15, Math.min(0.9, basisOpacity * (0.85 + Math.sin(tWelle + phase) * 0.3)));
           });
         }
       });
