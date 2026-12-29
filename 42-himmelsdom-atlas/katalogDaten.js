@@ -145,7 +145,7 @@ export function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
     const quadrant = (Math.floor((((phi % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 2)) % 4) + 1;
     sb.sektorName = `${band} ${quadrant}`;
     const normal = new THREE.Vector3(Math.cos(phi) * rXZ, y, Math.sin(phi) * rXZ).normalize();
-    const schaleRadius = 58 + (i % 5) * 2.0;
+    const schaleRadius = 87.5 + (i % 5) * 1.0;
     const zentrum = normal.clone().multiplyScalar(schaleRadius);
 
     const ref = Math.abs(normal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
@@ -173,10 +173,12 @@ export function gruppiereSternbilderLokal(sternbilder, positionen, mesh) {
     const sterne = [...ummap.values()];
     sterne.forEach((idx, sIdx) => {
       const winkel = (sIdx / Math.max(1, sterne.length)) * Math.PI * 2 + (i % 5) * 0.4;
-      const radius = 2.8 + ((sIdx * 17 + i * 7) % 10) * 0.55;
+      const radius = 3.8 + ((sIdx * 17 + i * 7) % 10) * 0.65;
       const p = zentrum.clone()
         .addScaledVector(tangent, Math.cos(winkel) * radius)
-        .addScaledVector(bitangent, Math.sin(winkel) * radius);
+        .addScaledVector(bitangent, Math.sin(winkel) * radius)
+        .normalize()
+        .multiplyScalar(schaleRadius);
       positionen[idx].copy(p);
       posAttr.setXYZ(idx, p.x, p.y, p.z);
       if (colAttr) colAttr.setXYZ(idx, sbFarbe.r, sbFarbe.g, sbFarbe.b);
@@ -435,15 +437,29 @@ export function aktualisiereMythologieKontur(dt = 0.016) {
 export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienProSternbild) {
   const allePunkte = [], alleFarben = [], alleEnden = [];
   const markerPos = [], markerFarben = [];
+  const BOGEN_SEG = 6;
+  const tmpA = new THREE.Vector3();
+  const tmpB = new THREE.Vector3();
+
   sternbilder.forEach((sb) => {
     if (!sb.indices || !positionen) return;
-    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.28);
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.35);
     const grad = new Map();
     for (const [a, b] of sb.indices) {
       if (positionen[a] && positionen[b]) {
-        allePunkte.push(positionen[a].x, positionen[a].y, positionen[a].z, positionen[b].x, positionen[b].y, positionen[b].z);
-        alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b, farbeBase.r, farbeBase.g, farbeBase.b);
-        alleEnden.push(-1.0, 1.0);
+        const pA = positionen[a];
+        const pB = positionen[b];
+        const rA = pA.length();
+        const rB = pB.length();
+        for (let s = 0; s < BOGEN_SEG; s++) {
+          const t0 = s / BOGEN_SEG;
+          const t1 = (s + 1) / BOGEN_SEG;
+          tmpA.copy(pA).lerp(pB, t0).normalize().multiplyScalar(rA + (rB - rA) * t0);
+          tmpB.copy(pA).lerp(pB, t1).normalize().multiplyScalar(rA + (rB - rA) * t1);
+          allePunkte.push(tmpA.x, tmpA.y, tmpA.z, tmpB.x, tmpB.y, tmpB.z);
+          alleFarben.push(farbeBase.r, farbeBase.g, farbeBase.b, farbeBase.r, farbeBase.g, farbeBase.b);
+          alleEnden.push(-1.0 + 2.0 * t0, -1.0 + 2.0 * t1);
+        }
         grad.set(a, (grad.get(a) || 0) + 1);
         grad.set(b, (grad.get(b) || 0) + 1);
       }
@@ -460,7 +476,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
-  geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(e => (Math.random() * 0.2 + 0.8)), 1));
+  geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(() => 0.85 + Math.random() * 0.15), 1));
 
   const mat = new THREE.ShaderMaterial({
     uniforms: { uOp: { value: 0.95 } },
@@ -474,7 +490,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         vEnde = aEnde;
         vTiefenFade = aTiefenFade;
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-        vTiefe = smoothstep(120.0, 40.0, length(mvPos.xyz));
+        float dist = length(mvPos.xyz);
+        vTiefe = mix(0.08, 1.0, smoothstep(295.0, 105.0, dist));
         gl_Position = projectionMatrix * mvPos;
       }`,
       fragmentShader: `
@@ -482,12 +499,14 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float alpha = uOp * vTiefe * vTiefenFade * (1.0 - smoothstep(0.8, 1.0, abs(vEnde)));
-        gl_FragColor = vec4(vC * 1.2, alpha * 0.65);
+        float kantenFade = 1.0 - smoothstep(0.82, 1.0, abs(vEnde));
+        float alpha = uOp * vTiefe * vTiefenFade * kantenFade;
+        gl_FragColor = vec4(vC * 1.25, alpha * 0.78);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
   const group = new THREE.Group();
+  group.name = "SternbildLinienGruppe";
   group.add(new THREE.LineSegments(geo, mat));
   const pipe = getPipe();
   pipe?.registriereShader?.("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
@@ -505,9 +524,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vC = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           float dist = length(mvPos.xyz);
-          float distFade = 1.0 - smoothstep(32.0, 108.0, dist);
-          vTiefe = mix(0.55, 1.0, distFade);
-          gl_PointSize = clamp(420.0 / max(25.0, dist), 4.5, 11.0);
+          vTiefe = mix(0.28, 1.0, smoothstep(295.0, 105.0, dist));
+          gl_PointSize = clamp(820.0 / max(45.0, dist), 4.0, 11.0);
           gl_Position = projectionMatrix * mvPos;
         }`,
       fragmentShader: `
@@ -531,5 +549,6 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
     group.add(new THREE.Points(mGeo, mMat));
     pipe?.registriereShader?.("HauptsternMarker", mMat, { typ: "Points", modul: "katalogDaten" });
   }
+  if (szene) szene.add(group);
   return group;
 }
