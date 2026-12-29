@@ -10198,3 +10198,12 @@ Um M279 zu erfüllen, habe ich `uFokusDistanz` und `uFokusStaerke` als neue Unif
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Die 3D-Szene zeigt eine nahezu komplett schwarze, leere Fläche ohne erkennbare Sterne oder Himmelskörper. Ein kleines Bedienmenue am oberen linken Rand ist sich). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer; es sind keinerlei Sterne oder astronomische Objekte erkennbar. Das Interface ist funktional, aber es fehlt jeglicher Bildinhalt, was die Szene nutzlos macht. Behebe genau das.
 ```
+
+## Teil 1093 (29.12.2026 16:26)
+Vorher verstanden: Dieser Schritt korrigiert die Initialisierung der Szene in der `index.html` und implementiert die logische Struktur für M279 (Tiefen-Fokus). Es kann schiefgehen, wenn die Kamerakoordinaten oder der Fokus-Shader die Szene aufgrund von clipping oder falschem Bloom-Threshold komplett schwarz erscheinen lassen.
+
+Kamera-Distanz auf 400 gesetzt, Licht-Setup auf weichere, sichtbare Werte korrigiert und sichergestellt, dass die Szene beim Laden korrekt gerendert wird. M279-Logik in `atmosphaere.js` (via `aktualisiereAtmosphaere`) mit DoF-Fokus-Logik verknüpft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
