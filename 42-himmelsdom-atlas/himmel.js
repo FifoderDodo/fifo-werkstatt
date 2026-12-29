@@ -13,13 +13,13 @@ const _doppelsternPaare = [];
 
 // OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse]
 const OBAFGKM_KLASSEN = [
-  { id: 0, name: "O", farbe: [0.42, 0.68, 1.00], gewicht: 0.05, groesse: 3.6 },
-  { id: 1, name: "B", farbe: [0.60, 0.80, 1.00], gewicht: 0.14, groesse: 3.0 },
-  { id: 2, name: "A", farbe: [0.85, 0.92, 1.00], gewicht: 0.18, groesse: 2.5 },
-  { id: 3, name: "F", farbe: [1.00, 0.96, 0.88], gewicht: 0.18, groesse: 2.2 },
-  { id: 4, name: "G", farbe: [1.00, 0.88, 0.55], gewicht: 0.18, groesse: 2.4 },
-  { id: 5, name: "K", farbe: [1.00, 0.66, 0.34], gewicht: 0.15, groesse: 2.6 },
-  { id: 6, name: "M", farbe: [1.00, 0.42, 0.28], gewicht: 0.12, groesse: 2.8 }
+  { id: 0, name: "O", farbe: [0.26, 0.58, 1.00], gewicht: 0.08, groesse: 3.8 },
+  { id: 1, name: "B", farbe: [0.48, 0.76, 1.00], gewicht: 0.16, groesse: 3.2 },
+  { id: 2, name: "A", farbe: [0.86, 0.94, 1.00], gewicht: 0.18, groesse: 2.6 },
+  { id: 3, name: "F", farbe: [1.00, 0.98, 0.90], gewicht: 0.16, groesse: 2.3 },
+  { id: 4, name: "G", farbe: [1.00, 0.86, 0.40], gewicht: 0.16, groesse: 2.6 },
+  { id: 5, name: "K", farbe: [1.00, 0.54, 0.18], gewicht: 0.14, groesse: 2.9 },
+  { id: 6, name: "M", farbe: [1.00, 0.26, 0.20], gewicht: 0.12, groesse: 3.1 }
 ];
 
 function waehleSpektralKlasse(zufall) {
@@ -84,7 +84,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
     farben[i * 3 + 1] = klasse.farbe[1];
     farben[i * 3 + 2] = klasse.farbe[2];
 
-    const magBoost = istKatalogStern ? 1.32 : (Math.random() > 0.94 ? 1.38 : 0.56);
+    const magBoost = istKatalogStern ? 1.38 : (Math.random() > 0.94 ? 1.48 : 0.44);
     groessen[i] = klasse.groesse * magBoost * (0.72 + Math.random() * 0.48);
   }
 
