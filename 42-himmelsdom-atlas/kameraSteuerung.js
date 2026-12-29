@@ -755,21 +755,12 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
 
-  // M279: Adaptive Schärfentiefe-Animation (Tiefen-Fokus)
+  // M279: Adaptive Schärfentiefe-Logik delegiert an atmosphaere.js (aktualisiereAtmosphaere)
+  // Hier nur Sicherstellung der Fokus-Zentrums-Daten im GlobalStore
   const fokussiertesSB = Store.get("fokus.sternbild");
-  const istFokussiert = !!fokussiertesSB;
-  const p = (window.APP_PIPELINE || (_szene?.userData?.pipeline)); 
-  if (p) {
-    const uStaerke = p.getUniform("uUnschaerfeStaerke");
-    if (uStaerke) {
-      const ziel = istFokussiert ? 1.0 : 0.0;
-      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 1.85);
-    }
-    if (istFokussiert && _kamera) {
-      const zentrum = berechneSternbildZentrum(fokussiertesSB);
-      const camDist = _kamera.position.distanceTo(zentrum);
-      p.updateUniform("uFokusDistanz", camDist);
-    }
+  if (fokussiertesSB) {
+    const zentrum = berechneSternbildZentrum(fokussiertesSB);
+    Store.set("fokus.zentrum", zentrum);
   }
   const jetzt = performance.now() / 1000;
 
