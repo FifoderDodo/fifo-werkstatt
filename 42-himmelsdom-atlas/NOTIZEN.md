@@ -9953,3 +9953,12 @@ Vorher verstanden: Ich implementiere M271 durch ein sphärisches Gitter-Geflecht
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1066 (29.12.2026 06:11, von Fifos KI)
+Vorher verstanden: Ich ergänze das Orientierungs-Geflecht im Himmelsdom durch eine vertikale Zenit-Nadir-Achse und einen Horizontring, um die räumliche Referenz zu festigen. Dabei muss ich darauf achten, dass die Geometrie skaliert bleibt und nicht mit den Sternen kollidiert, was zu Z-Fighting oder visuellen Artefakten führen könnte.
+
+`gitter.js` wurde um eine `Line`-Geometrie für den Horizont-Ring und markante vertikale Zenit-Nadir-Verbindungen erweitert, um die räumliche Orientierung innerhalb der 3D-Simulation zu festigen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
