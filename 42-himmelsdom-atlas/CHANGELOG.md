@@ -1164,3 +1164,7 @@
 ## Version 288 – 29.12.2026
 - Meilenstein: Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
 - Meilenstein-Liste in PLAN.md aktualisiert und einen Politur-Eintrag für saubere Code-Struktur und Modul-Hygiene eingefügt.
+
+## Version 289 – 29.12.2026
+- Meilenstein: M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
+- Meilenstein M273 in PLAN.md abgehakt und die historische Mythologie-Integration im interaktiven Sternen-Archiv (infokarte.js) für lebendige Legenden am Nachthimmel ausgebaut.
