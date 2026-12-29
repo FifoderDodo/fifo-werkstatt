@@ -104,12 +104,18 @@
 - [x] M266: Sichtbare Ephemeriden-Orbittrassen & planetare Signal-Auren am Nachthimmel.
 - [x] M267: Sphärisches Himmelsdom-Gitternetz mit dynamischer Polausrichtung.
 
-## Meilensteine Version 306 (Nächste Hauptversion)
+## Meilensteine Version 306 (Abgeschlossen)
 - [x] M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
 - [x] Politur: Sichtbare Stabilisierung des Gitternetzes und Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz.
 - [x] M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
 - [x] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
 - [x] M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
 
+## Meilensteine Version 287 (Aktuell)
+- [x] M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
+- [ ] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
+- [ ] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
+- [ ] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
+
 ## Nächstes Mal
-Gut lief, dass die Spektralklassen OBAFGKM durch fein abgestimmte Kern-Halo-Proportionen und gedämpfte Horizont-Extinktion klar sichtbar wurden, ohne im Milchstraßenband zu verklumpen. Beim nächsten Meilenstein (M270) achte ich von Anfang an darauf, Änderungen sofort am gerenderten Browser-Foto statt nur über Shader-Zahlen zu prüfen.
+Gut lief, dass die Struktur des Composition-Layers und die Gitternetz-Stabilisierung reibungslos griffen. Beim nächsten Meilenstein (M273) integriere ich die historischen Mythologie-Einbettungen nahtlos in das bestehende UI- und Audio-Konzept.
