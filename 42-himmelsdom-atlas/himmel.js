@@ -1,109 +1,276 @@
-export function erzeugeIAUGrenzen(zielGruppe) {
-  if (!zielGruppe) return;
-  // Platzhalter für zukünftige Himmelsgrenzen-Logik
+// himmel.js – Prozedurales Sternenfeld (OBAFGKM), Doppelsterne, Deep-Sky-Nebel und Zodiakallicht
+
+import { getPipe } from "./atmosphaere.js";
+
+const _sternPositionen = [];
+const _spektralDaten = [];
+let _sternMeshRef = null;
+let _doppelsterneGruppe = null;
+let _nebelGruppe = null;
+let _staubGruppe = null;
+let _zodiakalGruppe = null;
+const _doppelsternPaare = [];
+
+// OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse]
+const OBAFGKM_KLASSEN = [
+  { id: 0, name: "O", farbe: [0.42, 0.68, 1.00], gewicht: 0.05, groesse: 3.6 },
+  { id: 1, name: "B", farbe: [0.60, 0.80, 1.00], gewicht: 0.14, groesse: 3.0 },
+  { id: 2, name: "A", farbe: [0.85, 0.92, 1.00], gewicht: 0.18, groesse: 2.5 },
+  { id: 3, name: "F", farbe: [1.00, 0.96, 0.88], gewicht: 0.18, groesse: 2.2 },
+  { id: 4, name: "G", farbe: [1.00, 0.88, 0.55], gewicht: 0.18, groesse: 2.4 },
+  { id: 5, name: "K", farbe: [1.00, 0.66, 0.34], gewicht: 0.15, groesse: 2.6 },
+  { id: 6, name: "M", farbe: [1.00, 0.42, 0.28], gewicht: 0.12, groesse: 2.8 }
+];
+
+function waehleSpektralKlasse(zufall) {
+  let summe = 0;
+  for (let i = 0; i < OBAFGKM_KLASSEN.length; i++) {
+    summe += OBAFGKM_KLASSEN[i].gewicht;
+    if (zufall <= summe) return OBAFGKM_KLASSEN[i];
+  }
+  return OBAFGKM_KLASSEN[4];
 }
 
-export function aktiviereSektorHighlight(sternbildName) {
-  // Platzhalter für Sektor-Highlight-Logik
+export function erzeugeSternenfeld(szene, anzahl = 12000) {
+  const geo = new THREE.BufferGeometry();
+  const positionen = new Float32Array(anzahl * 3);
+  const farben = new Float32Array(anzahl * 3);
+  const groessen = new Float32Array(anzahl);
+  const spektral = new Float32Array(anzahl);
+
+  _sternPositionen.length = 0;
+  _spektralDaten.length = 0;
+
+  for (let i = 0; i < anzahl; i++) {
+    // Erste 600 Sterne bilden die Sternbild-Anker auf der Himmelskugel (r = 90)
+    const istKatalogStern = i < 600;
+    const istMilchstrasse = !istKatalogStern && i < anzahl * 0.45;
+
+    let x, y, z;
+    if (istMilchstrasse) {
+      // Milchstraßen-Band leicht geneigt um die Ekliptik
+      const lon = Math.random() * Math.PI * 2;
+      const bandBreite = (Math.random() - 0.5) * 0.36 + (Math.random() - 0.5) * 0.18;
+      const r = 89.0 + (Math.random() - 0.5) * 10.0;
+      const bx = r * Math.cos(bandBreite) * Math.cos(lon);
+      const by = r * Math.sin(bandBreite);
+      const bz = r * Math.cos(bandBreite) * Math.sin(lon);
+      // Neigung um 38 Grad
+      const neig = 0.66;
+      x = bx;
+      y = by * Math.cos(neig) - bz * Math.sin(neig);
+      z = by * Math.sin(neig) + bz * Math.cos(neig);
+    } else {
+      const u = Math.random();
+      const v = Math.random();
+      const theta = 2 * Math.PI * u;
+      const phi = Math.acos(2 * v - 1);
+      const r = istKatalogStern ? 90.0 : 86.0 + Math.random() * 24.0;
+      x = r * Math.sin(phi) * Math.cos(theta);
+      y = r * Math.cos(phi);
+      z = r * Math.sin(phi) * Math.sin(theta);
+    }
+
+    positionen[i * 3] = x;
+    positionen[i * 3 + 1] = y;
+    positionen[i * 3 + 2] = z;
+    _sternPositionen.push(new THREE.Vector3(x, y, z));
+
+    const klasse = waehleSpektralKlasse(Math.random());
+    spektral[i] = klasse.id;
+    _spektralDaten.push(klasse.id);
+
+    farben[i * 3] = klasse.farbe[0];
+    farben[i * 3 + 1] = klasse.farbe[1];
+    farben[i * 3 + 2] = klasse.farbe[2];
+
+    const magBoost = istKatalogStern ? 1.32 : (Math.random() > 0.94 ? 1.38 : 0.56);
+    groessen[i] = klasse.groesse * magBoost * (0.72 + Math.random() * 0.48);
+  }
+
+  geo.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+  geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+  geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
+
+  const mat = new THREE.PointsMaterial({
+    size: 1.8,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95
+  });
+
+  const mesh = new THREE.Points(geo, mat);
+  mesh.name = "HauptSternenfeld";
+  mesh.frustumCulled = false;
+  if (szene) szene.add(mesh);
+  _sternMeshRef = mesh;
+  return mesh;
 }
 
-export function highlightSternbilderIn3D(sternbildName) {
-  // Kompatibilitäts-Export für 3D-Sternbild-Highlights
-}
-
-export function initialisiereSektorHighlights() {
-  // Platzhalter für Sektor-Highlights-Initialisierung
-}
-
-export function aktualisiereHimmelHighlight(dt) {
-  // Platzhalter für Highlight-Animation
-}
-
-export function deaktiviereSektorHighlights() {
-  // Platzhalter für Sektor-Highlight-Deaktivierung
+export function setzeSternMeshRef(mesh) {
+  _sternMeshRef = mesh;
 }
 
 export function gibSternPositionen() {
-  return [];
+  return _sternPositionen;
 }
 
 export function gibSpektralDaten() {
-  return [];
+  return _spektralDaten;
 }
 
-export function aktualisiereDoppelsternsysteme(dt) {
-  // Platzhalter für Doppelstern-Logik
+export function erzeugeDoppelsternsysteme(szene) {
+  if (!szene || _doppelsterneGruppe) return _doppelsterneGruppe;
+  _doppelsterneGruppe = new THREE.Group();
+  _doppelsterneGruppe.name = "Doppelsternsysteme";
+
+  const systeme = [
+    { pos: [42, 38, -68], farbeA: 0xffcc66, farbeB: 0x66aaff, radius: 1.8, tempo: 0.9 },
+    { pos: [-55, 24, -64], farbeA: 0x99ccff, farbeB: 0xffffff, radius: 1.5, tempo: 1.2 },
+    { pos: [18, -30, -82], farbeA: 0xff8844, farbeB: 0xffddaa, radius: 2.0, tempo: 0.7 },
+    { pos: [-32, 58, 56], farbeA: 0x88bbff, farbeB: 0xffaa66, radius: 1.6, tempo: 1.0 }
+  ];
+
+  const sGeo = new THREE.SphereGeometry(0.45, 10, 10);
+  systeme.forEach((sys, idx) => {
+    const grp = new THREE.Group();
+    grp.position.set(...sys.pos);
+    const sA = new THREE.Mesh(sGeo, new THREE.MeshBasicMaterial({ color: sys.farbeA }));
+    const sB = new THREE.Mesh(sGeo, new THREE.MeshBasicMaterial({ color: sys.farbeB }));
+    sB.scale.setScalar(0.7);
+    grp.add(sA, sB);
+    _doppelsterneGruppe.add(grp);
+    _doppelsternPaare.push({ sA, sB, radius: sys.radius, tempo: sys.tempo, phase: idx * 1.4 });
+  });
+
+  szene.add(_doppelsterneGruppe);
+  return _doppelsterneGruppe;
 }
 
-export function erzeugeDoppelsternsysteme(zielGruppe) {
-  // Platzhalter für Doppelstern-Objekte
-}
-
-export function aktualisierePulsarSignale(dt) {
-  // Platzhalter für Pulsar-Logik
-}
-
-export function erzeugePulsarLeuchtfeuer(zielGruppe) {
-  // Platzhalter für Pulsar-Leuchtfeuer
-}
-
-export function erzeugeKometen(zielGruppe) {
-  // Platzhalter für Kometen-Logik
-}
-
-export function aktualisiereHimmel(dt) {
-  // Platzhalter für Himmels-Update-Logik
-}
-
-export function erzeugeDeepSkyObjekte(zielGruppe) {
-  if (!zielGruppe) return;
-  // Deep-Sky-Logik Implementierung folgt...
-}
-
-let _sternMesh = null;
-export function setzeSternMeshRef(mesh) {
-  if (mesh) {
-    _sternMesh = mesh;
-    if (_sternMesh && typeof _sternMesh === 'object' && _sternMesh.frustumCulled !== undefined) {
-      _sternMesh.frustumCulled = false;
-    }
+export function aktualisiereDoppelsternsysteme(dt = 0.016) {
+  for (let i = 0; i < _doppelsternPaare.length; i++) {
+    const p = _doppelsternPaare[i];
+    p.phase += dt * p.tempo;
+    p.sA.position.set(Math.cos(p.phase) * p.radius * 0.4, 0, Math.sin(p.phase) * p.radius * 0.4);
+    p.sB.position.set(-Math.cos(p.phase) * p.radius * 0.6, Math.sin(p.phase) * 0.25, -Math.sin(p.phase) * p.radius * 0.6);
   }
 }
-export function gibSternMesh() { return _sternMesh; }
 
-export function erzeugeDeepSpaceNebel(zielGruppe) {
-  if (!zielGruppe) return;
-}
+export function erzeugeDeepSpaceNebel(szene) {
+  if (!szene || _nebelGruppe) return _nebelGruppe;
+  _nebelGruppe = new THREE.Group();
+  _nebelGruppe.name = "DeepSpaceNebel";
 
-export function erzeugeZodiakalLicht(zielGruppe) {
-  if (!zielGruppe) return;
-  // Zodiakal-Licht Implementierung
-}
-
-export function erzeugeStaubFilamente() {}
-
-export function erzeugeSternenfeld(zielGruppe, anzahl = 5000) {
+  const anzahl = 900;
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(anzahl * 3);
-  for (let i = 0; i < anzahl * 3; i++) {
-    pos[i] = (Math.random() - 0.5) * 600;
+  const col = new Float32Array(anzahl * 3);
+  const nebelPalette = [
+    new THREE.Color(0x3a6ea5), // O-III Türkis-Blau
+    new THREE.Color(0x9b4d7c), // H-Alpha Rosé
+    new THREE.Color(0x52489c)  // Reflexionsnebel Violett
+  ];
+
+  for (let i = 0; i < anzahl; i++) {
+    const lon = Math.random() * Math.PI * 2;
+    const breite = (Math.random() - 0.5) * 0.32;
+    const r = 92.0 + (Math.random() - 0.5) * 8.0;
+    const bx = r * Math.cos(breite) * Math.cos(lon);
+    const by = r * Math.sin(breite);
+    const bz = r * Math.cos(breite) * Math.sin(lon);
+    const neig = 0.66;
+    pos[i * 3] = bx;
+    pos[i * 3 + 1] = by * Math.cos(neig) - bz * Math.sin(neig);
+    pos[i * 3 + 2] = by * Math.sin(neig) + bz * Math.cos(neig);
+
+    const c = nebelPalette[i % nebelPalette.length];
+    col[i * 3] = c.r;
+    col[i * 3 + 1] = c.g;
+    col[i * 3 + 2] = c.b;
   }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { color: { value: new THREE.Color(0xffffff) } },
-    vertexShader: `void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = 2.0; }`,
-    fragmentShader: `void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0 - (d * 2.0)); }`,
-    transparent: true, depthWrite: false
+    vertexShader: `
+      attribute vec3 color;
+      varying vec3 vCol;
+      void main() {
+        vCol = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = clamp(240.0 / max(20.0, -mv.z), 2.5, 9.0);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vCol;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+        if (d > 1.0) discard;
+        float a = exp(-d * d * 4.5) * 0.13;
+        gl_FragColor = vec4(vCol, a);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
-  const points = new THREE.Points(geo, mat);
-  if (zielGruppe) zielGruppe.add(points);
-  return points;
+  _nebelGruppe.add(new THREE.Points(geo, mat));
+  szene.add(_nebelGruppe);
+  return _nebelGruppe;
 }
 
-export function aktiviereSternFunkeln(sternMesh) {
-  // Funkel-Logik Implementierung
+export function erzeugeZodiakalLicht(szene) {
+  if (!szene || _zodiakalGruppe) return _zodiakalGruppe;
+  _zodiakalGruppe = new THREE.Group();
+  _zodiakalGruppe.name = "ZodiakalLicht";
+  szene.add(_zodiakalGruppe);
+  return _zodiakalGruppe;
 }
 
-export function erzeugeSternenstaub() {}
+export function erzeugeSternenstaub(szene) {
+  if (_staubGruppe) return _staubGruppe;
+  _staubGruppe = new THREE.Group();
+  _staubGruppe.name = "Sternenstaub";
+  if (szene) szene.add(_staubGruppe);
+  return _staubGruppe;
+}
 
-// Gitternetz-Funktionen wurden nach gitter.js verschoben.
+export function aktualisiereHimmel(dt = 0.016) {
+  if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
+  if (_sternMeshRef) _sternMeshRef.rotation.y += dt * 0.0008;
+}
+
+export function aktiviereSektorHighlight(sektorName) {
+  const pipe = getPipe();
+  if (pipe && typeof pipe.updateUniform === "function") {
+    pipe.updateUniform("uBloomSchwelle", 0.96);
+  }
+}
+
+export function deaktiviereSektorHighlights() {
+  const pipe = getPipe();
+  if (pipe && typeof pipe.updateUniform === "function") {
+    pipe.updateUniform("uBloomSchwelle", 0.88);
+  }
+}
+
+export function highlightSternbilderIn3D(sternbilder = []) {
+  if (!_sternMeshRef || !_sternMeshRef.geometry) return;
+  const groesseAttr = _sternMeshRef.geometry.getAttribute("aGroesse");
+  if (!groesseAttr) return;
+  const hervorgehoben = new Set();
+  sternbilder.forEach(sb => {
+    (sb?.indices || []).forEach(([a, b]) => {
+      hervorgehoben.add(a);
+      hervorgehoben.add(b);
+    });
+  });
+  for (let i = 0; i < Math.min(600, groesseAttr.count); i++) {
+    const klassenId = _spektralDaten[i] ?? 4;
+    const basis = (OBAFGKM_KLASSEN[klassenId]?.groesse || 2.4) * 1.35;
+    groesseAttr.array[i] = hervorgehoben.has(i) ? basis * 1.45 : basis;
+  }
+  groesseAttr.needsUpdate = true;
+}
