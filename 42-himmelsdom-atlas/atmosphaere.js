@@ -262,11 +262,12 @@ const FUNKEL_VERTEX_SHADER = `
     float nahSkala = smoothstep(4.0, uLodNah, dist);
     float fernFaktor = smoothstep(70.0, uLodFern, dist);
     
-    // M279: Adaptive Bokeh-Berechnung mit Distanz-Kompression
+    // M279: Adaptive Bokeh-Berechnung mit progressiver Distanz-Kompression
     float distDiff = abs(dist - uFokusDistanz);
-    float bokehRange = uFokusBereich * mix(1.2, 0.35, uUnschaerfeStaerke);
-    float bokeh = smoothstep(1.5, bokehRange, distDiff) * uUnschaerfeStaerke;
-    vBokeh = bokeh;
+    float bokehThreshold = 1.2; 
+    float bokehRange = mix(uFokusBereich * 1.5, uFokusBereich * 0.45, uUnschaerfeStaerke);
+    float bokeh = smoothstep(bokehThreshold, bokehRange, distDiff) * uUnschaerfeStaerke;
+    vBokeh = clamp(bokeh, 0.0, 1.0);
 
     vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float zentrumDist = length(zentrumMV.xyz);
@@ -283,8 +284,9 @@ const FUNKEL_VERTEX_SHADER = `
     float basisGroesse = 52.0 / (1.0 + dist * 0.018);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // M279: Erheblich gesteigerte Punkt-Radius-Skalierung für sichtbares Bokeh
-    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 4.2), 0.8, 38.0);
+    // M279: Feinere Punkt-Radius-Skalierung für präzise Sternenpunkte
+    float bokehScale = mix(1.0, 8.0, vBokeh);
+    gl_PointSize = clamp(sterngroesse * bokehScale, 0.4, 24.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -336,27 +338,31 @@ const FUNKEL_FRAGMENT_SHADER = `
     float r = length(uv) * 2.0;
     if (r > 0.99) discard;
 
-    float taaDamp = mix(1.0, 1.0 - 0.18 * uTaaStaerke, vBewegungsStabil);
+    float taaDamp = mix(1.0, 1.0 - 0.22 * uTaaStaerke, vBewegungsStabil);
     
-    // M279: Kern-Halo-Struktur; Bokeh bleibt durch erhaltenen Kern brillanter
-    float eKern = mix(uKernExponent * (1.0 + uAntiFuzzy * 0.08), 24.0, vBokeh);
-    float eHalo = mix(14.0, 4.5, vBokeh);
+    // M279: Dynamische Kern-Halo-Verschiebung für organische Unschärfe
+    // Ein hoher Bokeh-Wert flacht den Exponenten ab, was die Punkt-Energie auf die Fläche verteilt.
+    float eKern = mix(uKernExponent, 8.5, vBokeh);
+    float eHalo = mix(16.0, 2.2, vBokeh);
     
     float kern = exp(-r * r * eKern * taaDamp);
-    float halo = exp(-r * r * eHalo) * mix(0.12, 0.38, vBokeh);
+    float halo = exp(-r * r * eHalo) * mix(0.15, 0.75, vBokeh);
     
-    // Beugungs-Spikes nur bei scharfen, hellen Sternen
-    float spike = (exp(-pow(uv.x, 2.0) * 380.0) * exp(-pow(uv.y, 2.0) * 22.0) + exp(-pow(uv.y, 2.0) * 380.0) * exp(-pow(uv.x, 2.0) * 22.0))
-      * smoothstep(6.2, 7.4, vPointSize) * (0.18 + 0.14 * vFunkeln) * (1.0 - vBokeh);
+    // Beugungs-Spikes verschwinden bei Unschärfe vollständig
+    float spike = (exp(-pow(uv.x, 2.0) * 420.0) * exp(-pow(uv.y, 2.0) * 25.0) + exp(-pow(uv.y, 2.0) * 420.0) * exp(-pow(uv.x, 2.0) * 25.0))
+      * smoothstep(5.5, 7.5, vPointSize) * (0.2 + 0.15 * vFunkeln) * pow(1.0 - vBokeh, 2.0);
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 kernCol = mix(baseCol, vec3(1.0), 0.42);
-    vec3 leuchten = mix(baseCol * (0.9 + 0.2 * vFunkeln), kernCol, clamp(kern * 1.1, 0.0, 1.0));
+    vec3 kernCol = mix(baseCol, vec3(1.0, 0.98, 0.95), 0.35);
+    
+    // Energieerhaltung: Anpassung für feinere Punkt-Kerne
+    float energieErhaltung = mix(1.0, 0.35, vBokeh);
+    vec3 leuchten = mix(baseCol * (0.85 + 0.2 * vFunkeln), kernCol, clamp(kern * 1.2, 0.0, 1.0)) * energieErhaltung;
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    // Alpha-Blender: Bokeh wirkt transparenter und weicher
-    float alpha = (kern * 1.25 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(alpha * mix(1.0, 0.65, vBokeh), 0.0, 1.0));
+    // Alpha-Blender: Reduzierte Halo-Stärke für schärfere Punkte
+    float alpha = (kern * 1.2 + halo * 0.4 + spike * 0.6) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(alpha * mix(0.9, 0.3, vBokeh), 0.0, 1.0));
   }
 `;
 
@@ -572,19 +578,27 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
   safeUpdate("uZeit", zeit);
 
-  // M279: Interaktiver Tiefen-Fokus (DoF) basierend auf Sternbild-Fokus
+  // M279: Interaktiver Tiefen-Fokus (DoF) gekoppelt an Fokus-Zustand und Bewegung
   const fokussiertesSB = Store.get("fokus.sternbild");
   const p = getPipe();
+  
   if (p) {
     const uStaerke = p.holeUniform("uUnschaerfeStaerke");
     if (uStaerke) {
-      const ziel = fokussiertesSB ? 1.0 : 0.0;
-      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 3.5);
+      // Schärfentiefe schwingt bei Bewegung leicht mit (Bewegungs-Bokeh)
+      const bewegungsBasis = _geglaetteteBewegung * 0.55;
+      const ziel = fokussiertesSB ? 1.0 : bewegungsBasis;
+      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 2.8);
     }
-    if (fokussiertesSB && kamera) {
-      const zentrum = Store.get("fokus.zentrum") || new THREE.Vector3(0,0,0);
+    
+    if (kamera) {
+      const zentrum = fokussiertesSB ? (Store.get("fokus.zentrum") || new THREE.Vector3(0,0,0)) : new THREE.Vector3(0,0,0);
       const camDist = kamera.position.distanceTo(zentrum);
-      safeUpdate("uFokusDistanz", camDist);
+      // Sanftes Nachführen der Fokusdistanz
+      const uDist = p.holeUniform("uFokusDistanz");
+      if (uDist) {
+        uDist.value += (camDist - uDist.value) * Math.min(1.0, dt * 4.0);
+      }
     }
   }
 
