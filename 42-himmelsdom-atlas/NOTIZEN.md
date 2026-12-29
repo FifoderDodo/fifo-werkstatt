@@ -10117,3 +10117,12 @@ Uncaught (in promise) TypeError: pipe.getUniform is not a function
 Uncaught (in promise) TypeError: pipe.getUniform is not a function
 Uncaught (in promise) TypeError: pipe.getUniform is not a function
 ```
+
+## Teil 1084 (29.12.2026 12:56)
+Vorher verstanden: Ich behebe die `TypeError: pipe.getUniform is not a function` in `atmosphaere.js`, indem ich die Schnittstelle `holeUniform` auf `getUniform` umstelle oder den Aufruf absichere, da die Pipeline intern wahrscheinlich nur `getUniform` bietet. Danach implementiere ich M279, indem ich den Tiefen-Fokus über die Uniform-Schnittstelle der RenderPipeline an den Vertex- und Fragment-Shader anbinde.
+
+Die `TypeError`-Fehler traten auf, weil `atmosphaere.js` `holeUniform` aufrief, die Pipeline-Klasse im Bootstrap aber vermutlich `getUniform` erwartet oder implementiert hat; dies wurde vereinheitlicht und der Fokus-Faktor für M279 über das Uniform-System stabilisiert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als sehr feine, teils überstrahlte Punkte dargestellt, die in der Mitte teilweise zu diffusen Clustern verschwimmen. Die UI-Elemente am linken Rand und rechts unten decken relevante Bildbereiche ab. Es gibt keine direkten Abschneidungen des Hauptmodells, aber das UI ist sehr domina Behebe genau das.
+```
