@@ -10043,3 +10043,12 @@ Ein PerformanceManager wurde hinzugefügt, der Draw-Calls und Geometriedaten üb
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1076 (29.12.2026 10:10)
+Vorher verstanden: Wir implementieren das sichtbare Performance-Audit für die Batch-Geometrien direkt im Live-RenderLoop mit einem dedizierten HUD-Monitor für Draw-Calls, Geometrie-Puffer und Frame-Budget. Das Audit misst die WebGL-Renderer-Metriken in Echtzeit und validiert die Batch-Zusammenfassung der Sternbilder und Sternpunkte.
+
+Live-Performance-Audit für Batch-Geometrien im RenderLoop implementiert und mit dynamischem HUD-Monitor sichtbar gemacht; PLAN.md aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
