@@ -478,7 +478,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
   geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(() => 0.85 + Math.random() * 0.15), 1));
 
-  const mat = new THREE.ShaderMaterial({
+    const mat = new THREE.ShaderMaterial({
     uniforms: { uOp: { value: 0.95 } },
     vertexShader: `
       attribute float aEnde;
@@ -491,7 +491,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         vTiefenFade = aTiefenFade;
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPos.xyz);
-        vTiefe = mix(0.08, 1.0, smoothstep(295.0, 105.0, dist));
+        // M270: Weicherer Tiefenverlauf für bessere sphärische Integration
+        vTiefe = smoothstep(120.0, 5.0, abs(dist - 90.0)) * 0.8 + 0.2;
         gl_Position = projectionMatrix * mvPos;
       }`,
       fragmentShader: `
@@ -499,9 +500,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.82, 1.0, abs(vEnde));
+        float kantenFade = 1.0 - smoothstep(0.75, 1.0, abs(vEnde));
+        // Anwendung des weichen Tiefenverlaufs auf Alpha
         float alpha = uOp * vTiefe * vTiefenFade * kantenFade;
-        gl_FragColor = vec4(vC * 1.25, alpha * 0.78);
+        gl_FragColor = vec4(vC * 1.25, alpha * 0.85);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
