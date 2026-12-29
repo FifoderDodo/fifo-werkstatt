@@ -303,19 +303,22 @@ export function erzeugeSternbild(szene, name = "orion") {
 export function zeigeTooltip(stern = null, position = null) {
   if (!tooltipEl) {
     tooltipEl = document.createElement("div");
-    tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:6px;background:rgba(4,6,20,0.8);backdrop-filter:blur(8px);border:1px solid rgba(100,130,200,0.3);box-shadow:0 4px 12px rgba(0,0,0,0.6);color:#e0edff;font-family:system-ui,sans-serif;font-size:12px;white-space:nowrap;display:none";
+    tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:6px;background:rgba(4,6,20,0.8);backdrop-filter:blur(8px);border:1px solid rgba(100,130,200,0.3);box-shadow:0 4px 12px rgba(0,0,0,0.6);color:#e0edff;font-family:system-ui,sans-serif;font-size:12px;white-space:nowrap;opacity:0;transition:opacity 0.2s ease-out";
     document.body.appendChild(tooltipEl);
   }
 
   if (!stern || !position) {
-    tooltipEl.style.display = "none";
+    tooltipEl.style.opacity = "0";
     return;
   }
 
   const info = stern.userData;
   const magText = typeof info.mag === "number" ? ` <span style="opacity:0.7;font-size:11px;">(mag ${info.mag.toFixed(1)})</span>` : "";
-  tooltipEl.innerHTML = `${info.name}${magText}`;
-  tooltipEl.style.display = "block";
+  const idText = info.id ? ` <span style="opacity:0.4;font-family:monospace;">#${info.id}</span>` : "";
+  tooltipEl.innerHTML = `${info.name}${magText}${idText}`;
+  tooltipEl.style.left = (position.x + 12) + "px";
+  tooltipEl.style.top = (position.y + 12) + "px";
+  tooltipEl.style.opacity = "1";
 
   const x = Math.max(12, Math.min(window.innerWidth - tooltipEl.offsetWidth - 12, position.x + 14));
   const y = Math.max(12, Math.min(window.innerHeight - tooltipEl.offsetHeight - 12, position.y - 38));
