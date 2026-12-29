@@ -113,7 +113,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const gw = SHADER_KONSTANTEN.GASWOLKEN;
 
   const m = {
-    uZeit: 0, uAntiFuzzy: 3.2, uStaubDichte: 0.38, uZodiakalStaerke: 0.55,
+    uZeit: 0, uAntiFuzzy: 3.2, uStaubDichte: 0.32, uZodiakalStaerke: 0.16,
     uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
     uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
@@ -248,7 +248,7 @@ const FUNKEL_VERTEX_SHADER = `
     float welle = 0.5 + 0.5 * sin(uZeit * aTempo + aPhase);
     float mikro = 0.5 + 0.5 * sin(uZeit * (aTempo * 2.3) + aPhase * 1.7);
     float mikroGedaempft = mikro * 0.82;
-    vFunkeln = mix(0.7 + 0.3 * (0.7 * welle + 0.3 * mikroGedaempft), 0.94, bewegung * 0.72);
+    vFunkeln = mix(0.76 + 0.24 * (0.7 * welle + 0.3 * mikroGedaempft), 0.94, bewegung * 0.72);
     vIntensitaet = aIntensitaet;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
@@ -267,10 +267,10 @@ const FUNKEL_VERTEX_SHADER = `
     float lodFading = mix(1.0, uLodMinOpazitaet, fernFaktor);
     vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung);
 
-    float sternSkala = pow(clamp(aGroesse * 0.72, 0.4, 2.8), 1.35);
-    float basisGroesse = 44.0 / (1.0 + dist * 0.032);
-    float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.08, nahSkala) * (1.0 + 0.28 * aIntensitaet) * mix(0.78, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, 1.2, 3.8);
+    float sternSkala = pow(clamp(aGroesse * 0.78, 0.45, 3.2), 1.25);
+    float basisGroesse = 64.0 / (1.0 + dist * 0.020);
+    float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.08, nahSkala) * (1.0 + 0.28 * aIntensitaet) * mix(0.82, 1.0, domTiefe);
+    gl_PointSize = clamp(sterngroesse, 1.5, 6.2);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -292,8 +292,8 @@ const FUNKEL_FRAGMENT_SHADER = `
   varying float vAltitude;
 
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
-    vec3(0.50, 0.70, 1.00), vec3(0.65, 0.80, 1.00), vec3(0.90, 0.95, 1.00),
-    vec3(1.00, 0.95, 0.85), vec3(1.00, 0.90, 0.60), vec3(1.00, 0.70, 0.40), vec3(1.00, 0.50, 0.30)
+    vec3(0.42, 0.68, 1.00), vec3(0.60, 0.80, 1.00), vec3(0.86, 0.93, 1.00),
+    vec3(1.00, 0.96, 0.86), vec3(1.00, 0.88, 0.52), vec3(1.00, 0.65, 0.32), vec3(1.00, 0.42, 0.25)
   );
 
   vec3 spektralFarbeAusKlasse(float klasse) {
@@ -321,18 +321,18 @@ const FUNKEL_FRAGMENT_SHADER = `
     if (d > 0.98) discard;
 
     float taaDaempfung = mix(1.0, 1.0 - 0.25 * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * (45.0 + uAntiFuzzy * 5.0) * taaDaempfung);
-    float halo = exp(-d * d * 12.0) * 0.15;
+    float kern = exp(-d * d * (52.0 + uAntiFuzzy * 5.0) * taaDaempfung);
+    float halo = exp(-d * d * 14.0) * 0.14;
     
-    float spike = (exp(-pow(uv.x, 2.0) * 120.0) * exp(-pow(uv.y, 2.0) * 8.0) + exp(-pow(uv.y, 2.0) * 120.0) * exp(-pow(uv.x, 2.0) * 8.0))
-      * smoothstep(2.0, 3.8, vPointSize) * 0.5;
+    float spike = (exp(-pow(uv.x, 2.0) * 140.0) * exp(-pow(uv.y, 2.0) * 10.0) + exp(-pow(uv.y, 2.0) * 140.0) * exp(-pow(uv.x, 2.0) * 10.0))
+      * smoothstep(2.2, 4.2, vPointSize) * 0.48;
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 leuchten = mix(baseCol * (0.8 + vFunkeln * 0.4), vec3(1.0), kern * 0.6 + spike * 0.5);
+    vec3 leuchten = mix(baseCol * (0.85 + vFunkeln * 0.40), vec3(1.0), kern * 0.35 + spike * 0.32);
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float alpha = (kern * 1.6 + halo * 0.6 + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(alpha * 1.3, 0.0, 1.0));
+    float alpha = (kern * 1.45 + halo * 0.5 + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(alpha * 1.15, 0.0, 1.0));
   }
 `;
 
@@ -381,19 +381,20 @@ export function aktiviereSternFunkeln(sternMesh) {
   const phasen = new Float32Array(anzahl);
   const tempi = new Float32Array(anzahl);
   const intensitaeten = new Float32Array(anzahl);
-  const spektral = new Float32Array(anzahl);
+  const hatSpektral = !!sternMesh.geometry.getAttribute("aSpektral");
+  const spektral = hatSpektral ? null : new Float32Array(anzahl);
 
   for (let i = 0; i < anzahl; i++) {
     phasen[i] = Math.random() * Math.PI * 2;
     tempi[i] = SHADER_KONSTANTEN.FUNKEL.TEMPO_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.TEMPO_VAR;
     intensitaeten[i] = SHADER_KONSTANTEN.FUNKEL.INTENSITAET_BASE + Math.random() * SHADER_KONSTANTEN.FUNKEL.INTENSITAET_VAR;
-    spektral[i] = Math.floor(Math.random() * 7);
+    if (spektral) spektral[i] = Math.floor(Math.random() * 7);
   }
 
   sternMesh.geometry.setAttribute("aPhase", new THREE.BufferAttribute(phasen, 1));
   sternMesh.geometry.setAttribute("aTempo", new THREE.BufferAttribute(tempi, 1));
   sternMesh.geometry.setAttribute("aIntensitaet", new THREE.BufferAttribute(intensitaeten, 1));
-  sternMesh.geometry.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
+  if (spektral) sternMesh.geometry.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
   
   if (!sternMesh.geometry.getAttribute("aGroesse")) {
     const groessen = new Float32Array(anzahl);
