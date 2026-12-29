@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1084 von etwa 9999
+Stand: in Arbeit, Teil 1085 von etwa 9999
 
 ## Ausprobieren
 
@@ -13,7 +13,7 @@ Stand: in Arbeit, Teil 1084 von etwa 9999
 ## Letzter Test (Fehler, Code 1)
 
 ```
-Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als sehr feine, teils überstrahlte Punkte dargestellt, die in der Mitte teilweise zu diffusen Clustern verschwimmen. Die UI-Elemente am linken Rand und rechts unten decken relevante Bildbereiche ab. Es gibt keine direkten Abschneidungen des Hauptmodells, aber das UI ist sehr domina Behebe genau das.
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise als zu große, unscharfe Lichtklumpen statt als feine Lichtpunkte. Die Menüs und UI-Elemente nehmen zwar Platz ein, verdecken aber keine kritischen Hauptbereiche des 3D-Modells. Die Lesbarkeit der kleinen Beschriftungen ist aufgrund der Transparenz und der Hin Behebe genau das.
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
