@@ -24,6 +24,7 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   if (!kamera.userData.dofStatus) kamera.userData.dofStatus = { fokusDistanz: 150, schaerfeBereich: 80, aktiv: true };
   if (kamera.userData.zielFokus) {
     const dist = kamera.position.distanceTo(kamera.userData.zielFokus);
-    kamera.userData.dofStatus.fokusDistanz += (dist - kamera.userData.dofStatus.fokusDistanz) * 0.05;
+    // Sanfte Interpolation für den Tiefen-Fokus
+    kamera.userData.dofStatus.fokusDistanz += (dist - kamera.userData.dofStatus.fokusDistanz) * (1.0 - Math.exp(-dt * 3.0));
   }
 }
