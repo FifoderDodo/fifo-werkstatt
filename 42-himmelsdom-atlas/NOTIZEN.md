@@ -10052,3 +10052,12 @@ Live-Performance-Audit für Batch-Geometrien im RenderLoop implementiert und mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1077 (29.12.2026 10:38)
+Vorher verstanden: Wir führen eine dynamische LOD-Skalierung und RenderLoop-Batch-Optimierung für die Sternencluster bei Zoom-Interaktionen im Live-RenderLoop ein. Dadurch werden VRAM-Effizienz und Rendering-Leistung je nach Kamera-Distanz dynamisch angepasst, ohne die visuelle Brillanz der Sternpunkte zu beeinträchtigen.
+
+Dynamische LOD-Skalierung für Sternencluster im RenderLoop basierend auf der Kameradistanz integriert sowie Batch-Audit-Panel aktualisiert; PLAN.md um Hauptversion 310 erweitert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
