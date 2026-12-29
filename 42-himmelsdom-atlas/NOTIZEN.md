@@ -10070,3 +10070,12 @@ Vorher verstanden: Alle 88 Meilensteine sind abgeschlossen; ich trage 4 neue Mei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1079 (29.12.2026 11:18)
+Vorher verstanden: Ich schließe M276 ab und füge einen Politur-Schritt ein, um das HUD-Layout (Audit- & Registry-Panel) zu konsolidieren, Inline-Styles zu entfernen und die Start-Initialisierung zu bereinigen. Schiefgehen könnte eine falsche HUD-Überlappung bei kleinen Viewports oder das Brechen des Shader-Registry-Updates.
+
+M276 abgehakt und Politur-Meilenstein für HUD-Refactoring ergänzt; in `index.html` CSS in den `<style>`-Block ausgelagert, Audit-Panel-Design veredelt und Redundanzen in der Start-Sequenz entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
