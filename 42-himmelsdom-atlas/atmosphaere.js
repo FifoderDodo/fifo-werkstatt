@@ -1,8 +1,14 @@
 export function initialisiereAtmosphaereUniforms(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereBloomUniforms(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereGaswolkenUniforms(params) { /* Platzhalter für Shader-Registry */ }
-export function konfiguriereSternLOD(params) { /* Platzhalter für Shader-Registry */ }
-export function justiereClusterHalo(params) { /* Platzhalter für Shader-Registry */ }
+export function konfiguriereSternLOD(params) { 
+  if (params && typeof params.nahDistanz === 'number') {
+    window._sternLODState = params;
+  }
+}
+export function justiereClusterHalo(params) { 
+  window._clusterHaloState = params;
+}
 export function konfiguriereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
 export function justiereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
 export function konfiguriereTemporalStabilitaet(params) { /* Platzhalter für Shader-Registry */ }
@@ -15,6 +21,9 @@ export function getPipe() {
 }
 
 export function aktualisiereAtmosphaere(kamera, dt) {
-  // M279: Adaptive Schärfentiefe für fokussierte Sternbilder (Kern-Logik aktiv)
-  if (!kamera.userData.dofStatus) kamera.userData.dofStatus = { phase: 0, aktiv: true };
+  if (!kamera.userData.dofStatus) kamera.userData.dofStatus = { fokusDistanz: 150, schaerfeBereich: 80, aktiv: true };
+  if (kamera.userData.zielFokus) {
+    const dist = kamera.position.distanceTo(kamera.userData.zielFokus);
+    kamera.userData.dofStatus.fokusDistanz += (dist - kamera.userData.dofStatus.fokusDistanz) * 0.05;
+  }
 }
