@@ -9845,3 +9845,12 @@ Habe die Fragment-Shader für `SternbildLinien` in `katalogDaten.js` um einen di
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1054 (29.12.2026 02:32, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich die Konstellationslinien im `katalogDaten.js` Shader-Code durch eine distanz- und tiefenabhängige Opazität verfeinere, um die sphärische räumliche Tiefe besser zu betonen. Dabei könnte es passieren, dass die Linien bei zu starker Dämpfung im Hintergrund verschwinden, daher achte ich auf eine ausgewogene `pow`-Funktion für den Tiefenverlauf.
+
+Habe die Shader-Logik für `SternbildLinien` in `katalogDaten.js` so angepasst, dass die `tiefeAlpha`-Berechnung nun einen exponentiellen Verlauf nutzt, um die räumliche Tiefe des Himmelsdoms visuell korrekt abzubilden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
