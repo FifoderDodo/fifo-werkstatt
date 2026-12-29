@@ -300,7 +300,7 @@ export function erzeugeSternbild(szene, name = "orion") {
 }
 
 // Tooltip für gehoverte Sterne anzeigen oder ausblenden
-export function zeigeTooltip(stern, position) {
+export function zeigeTooltip(stern = null, position = null) {
   if (!tooltipEl) {
     tooltipEl = document.createElement("div");
     tooltipEl.style.cssText = "position:fixed;z-index:30;pointer-events:none;padding:6px 11px;border-radius:6px;background:rgba(4,6,20,0.8);backdrop-filter:blur(8px);border:1px solid rgba(100,130,200,0.3);box-shadow:0 4px 12px rgba(0,0,0,0.6);color:#e0edff;font-family:system-ui,sans-serif;font-size:12px;white-space:nowrap;display:none";
