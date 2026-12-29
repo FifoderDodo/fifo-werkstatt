@@ -4,7 +4,7 @@ Eine dreidimensionale Simulation des Nachthimmels mit langsam rotierenden Sternb
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 56 von etwa 55
+Stand: in Arbeit, Teil 57 von etwa 66
 
 ## Ausprobieren
 
