@@ -126,10 +126,10 @@ export function erzeugeSterne(anzahl) {
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
     const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-      size: 3.2, map: textur, vertexColors: true, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending, depthWrite: false,
+      size: 16.0, map: textur, vertexColors: true, transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false,
     }));
     const milch2 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-      size: 1.4, map: textur, vertexColors: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false,
+      size: 4.2, map: textur, vertexColors: true, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false,
     }));
     milch1.frustumCulled = false;
     milch2.frustumCulled = false;
@@ -220,7 +220,7 @@ export function erzeugeSternbilder() {
     sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: sb.farbe, transparent: true, opacity: sb.prominent ? 0.16 : 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, transparent: true, opacity: sb.prominent ? 0.24 : 0.16, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
