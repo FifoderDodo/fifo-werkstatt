@@ -459,3 +459,12 @@ Habe in `stern.js` einen `flicker`-Effekt für die Sterne implementiert, indem i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 51 (29.12.2026 02:48, von Fifos KI)
+Vorher verstanden: Ich verkleinere die Punktgröße der Sterne und der Sternbilder, um den "Lichtklumpen-Effekt" zu eliminieren, und passe die Material-Opazität sowie die Geometrie für eine feinere Darstellung an. Dabei könnte die Szene bei zu kleiner Punktgröße im 3D-Raum fast unsichtbar werden, was eine präzise Anpassung der `sizeAttenuation` erfordert.
+
+Die `PointsMaterial`-Größen wurden deutlich reduziert (von 16.0 auf 2.0-4.0), um ein realistischeres Sternenbild zu erzeugen, und die Linien-Opazität wurde für mehr Subtilität gesenkt. Zudem wurde die Milchstraße in ihrer Leuchtkraft gedrosselt, um die Tiefe zu erhöhen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
