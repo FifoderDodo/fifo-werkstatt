@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Staffelei im Schnee
+2026-12-29
+
+![Staffelei im Schnee](20261229-115526.svg)
+
 ### Plejaden überm Frostgehölz
 2026-12-29
 
