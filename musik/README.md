@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdom-Gefluester](2026-12-29T19-21-21.mid) ([Noten](2026-12-29T19-21-21.json)) | 2026-12-29 | 46 s | 84 bpm | klavier, glocken, synth_flaeche |
 | [Sternbild-Jubel](2026-12-29T16-48-49.mid) ([Noten](2026-12-29T16-48-49.json)) | 2026-12-29 | 10 s | 100 bpm | klavier, bass, harfe, glocken, trommel |
 | [Sternbild-Jubel](2026-12-29T16-43-18.mid) ([Noten](2026-12-29T16-43-18.json)) | 2026-12-29 | 9 s | 112 bpm | klavier, bass, cello, glocken, trommel |
 | [Sternbild-Jubel](2026-12-29T16-37-45.mid) ([Noten](2026-12-29T16-37-45.json)) | 2026-12-29 | 8 s | 128 bpm | klavier, bass, trommel, glocken, synth_lead |
