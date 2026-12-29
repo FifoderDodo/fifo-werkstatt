@@ -10381,3 +10381,12 @@ DoFEffect in SceneBootstrap initialisiert, in den Render-Loop integriert und üb
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem kleinen UI-Element oben links, das anzeigt, dass die Szene lädt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild ist komplett leer und schwarz, es gibt keine Sterne oder Teilchen zu sehen. Die Szene befindet sich noch im Ladezustand, wodurch der eigentliche Inhalt fehlt. Es handelt sich hierbei um einen funktionslosen Zustand ohne erkennbare grafische Gestaltung. Behebe genau das.
 ```
+
+## Teil 1113 (29.12.2026 23:00)
+Vorher verstanden: Der schwarze Bildschirm entsteht durch zwei konkurrierende `los()`-Renderloops – der zweite am Ende der Datei überschreibt den ersten, in dem die Sterneninitialisierung passiert. Zudem ist die Kamera auf 450 Einheiten Entfernung zu weit für die Sternengröße.
+
+Entferne den doppelten Renderloop, vereine die Update-Logik im ersten Loop, ziehe die Kamera auf 180 Einheiten heran und stelle sicher, dass `renderMitDof` korrekt aufgerufen wird.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen, ausgegrauten Kontrollmenü in der oberen linken Ecke, das 'Sternenwelt lädt...' anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm zeigt keine 3D-Szene oder Sternenhimmel, sondern ist fast vollständig leer und dunkel. Das UI ist minimiert und inaktiv, das Bild befindet sich im Ladezustand. Es ist keine künstlerische Gestaltung erkennbar. Behebe genau das.
+```
