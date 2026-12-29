@@ -128,24 +128,25 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position für bessere Übersicht der 3D-Struktur
-      kamera.position.set(0, 0, 400); 
+      // Kamera-Position für unmittelbare Sichtbarkeit der Sternenwelt
+      kamera.position.set(50, 50, 150); 
       kamera.lookAt(0, 0, 0);
 
       // Basis-Licht für allgemeine Objektsichtbarkeit
-      const ambient = new THREE.AmbientLight(0xffffff, 1.2);
+      const ambient = new THREE.AmbientLight(0xffffff, 4.0);
       szene.add(ambient);
+      const hemi = new THREE.HemisphereLight(0x4060ff, 0x02050e, 2.0);
+      szene.add(hemi);
       
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       bootstrap.initialisieren(szene);
       
       import("./himmel.js").then(h => {
-        h.erzeugeSternenfeld(szene, 18000);
-        bootstrap.sternMesh = h.gibSternMeshRef(); 
+        const sterne = h.erzeugeSternenfeld(szene, 18000);
+        bootstrap.sternMesh = sterne;
         if (bootstrap.sternMesh) {
             bootstrap.sternMesh.visible = true;
-            bootstrap.sternMesh.matrixAutoUpdate = false;
-            bootstrap.sternMesh.updateMatrix();
+            bootstrap.sternMesh.frustumCulled = false;
         }
       });
       
@@ -228,9 +229,10 @@
         });
       }
 
-      // M277: Sichtbare Gravitations- und Dichtefilamente (kräftiger eingestellt)
+      // M277: Sichtbare Gravitations- und Dichtefilamente (sichtbar gemacht)
       const filamentGruppe = new THREE.Group();
       filamentGruppe.name = "GravitationsFilamente";
+      filamentGruppe.visible = true;
       szene.add(filamentGruppe);
 
       const R_KUPPEL = 180.0;
