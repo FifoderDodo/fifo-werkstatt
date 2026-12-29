@@ -8,13 +8,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; background: #000; }
-    .hud-glas { background: rgba(2, 6, 12, 0.6); border: 1px solid rgba(80, 120, 180, 0.2); border-radius: 4px; backdrop-filter: blur(8px); color: #d0e0ff; transition: all 0.3s ease; }
-    .hud-glas:hover { background: rgba(5, 15, 30, 0.75); border-color: rgba(100, 160, 240, 0.4); }
+    .hud-glas { background: rgba(2, 6, 12, 0.35); border: 1px solid rgba(100, 150, 200, 0.12); border-radius: 4px; backdrop-filter: blur(12px); color: #c0d0e0; transition: all 0.4s ease; }
+    .hud-glas:hover { background: rgba(5, 15, 30, 0.5); border-color: rgba(100, 160, 240, 0.25); }
     .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 14px; left: 14px; width: clamp(100px, 10vw, 120px); max-height: 40vh; z-index: 900; padding: 6px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.35; pointer-events: auto; transition: all 0.5s; }
-    #katalogContainer:hover { opacity: 0.92; background: rgba(2, 6, 12, 0.5); border-color: rgba(100, 150, 200, 0.3); }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: clamp(80px, 8vw, 100px); max-height: 40vh; z-index: 900; padding: 4px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.15; pointer-events: auto; transition: all 0.5s; }
+    #katalogContainer:hover { opacity: 0.75; background: rgba(2, 6, 12, 0.2); border-color: rgba(100, 150, 200, 0.1); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(8, 20, 45, 0.6); border: 1px solid rgba(130, 185, 255, 0.35); border-radius: 4px; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -54,15 +54,15 @@
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
-      max-width: 160px !important;
-      font-size: 0.70rem !important;
-      padding: 6px 8px !important;
-      right: 15px !important;
-      top: 120px !important;
-      background: rgba(2, 6, 15, 0.4) !important;
-      backdrop-filter: blur(8px) !important;
-      opacity: 0.8 !important;
-      border: 1px solid rgba(140, 205, 255, 0.4) !important;
+      max-width: 140px !important;
+      font-size: 0.65rem !important;
+      padding: 4px 6px !important;
+      right: 10px !important;
+      top: 80px !important;
+      background: rgba(2, 6, 15, 0.2) !important;
+      backdrop-filter: blur(4px) !important;
+      opacity: 0.6 !important;
+      border: 1px solid rgba(140, 205, 255, 0.1) !important;
       border-radius: 4px !important;
       box-shadow: none !important;
       transition: opacity 0.4s ease, background 0.4s ease !important;
@@ -78,10 +78,10 @@
       line-height: 1.35; border: 1px solid rgba(80, 227, 194, 0.35); box-shadow: 0 0 14px rgba(80, 227, 194, 0.15);
     }
     #batchPerfPanel {
-      position: fixed; bottom: 14px; right: 14px; z-index: 900; padding: 6px 10px; 
-      font-family: inherit; font-size: 0.54rem; line-height: 1.3; width: 160px; 
-      color: #8ab4f8; border: 1px solid rgba(100, 150, 220, 0.15); background: rgba(2, 6, 15, 0.3);
-      backdrop-filter: blur(4px); border-radius: 4px; pointer-events: none; opacity: 0.6;
+      position: fixed; bottom: 10px; right: 10px; z-index: 900; padding: 4px 8px; 
+      font-family: inherit; font-size: 0.48rem; line-height: 1.2; width: 130px; 
+      color: #7090b8; border: 1px solid rgba(100, 150, 220, 0.1); background: rgba(2, 6, 15, 0.2);
+      backdrop-filter: blur(2px); border-radius: 3px; pointer-events: none; opacity: 0.4;
     }
     .audit-titel { display: flex; justify-content: space-between; margin-bottom: 3px; color: #50e3c2; font-weight: 500; font-family: monospace; }
     .audit-bar-bg { display: none; }
