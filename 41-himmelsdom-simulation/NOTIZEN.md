@@ -496,3 +496,12 @@ Habe die Sternendichte durch eine zusätzliche Hintergrund-Ebene erhöht und den
 Uncaught SyntaxError: Unexpected token 'export'
 Uncaught TypeError: window.buehne is not a function
 ```
+
+## Teil 55 (29.12.2026 05:55, von Fifos KI)
+Vorher verstanden: Ich werde die optische Tiefe des Horizont-Glows durch eine stärkere Leuchtkraft-Abstufung und eine optimierte Geometrie verbessern sowie die Licht-Intensität der Sterne leicht anpassen, damit das Bild weniger flach wirkt. Dabei besteht das Risiko, dass der Shader bei zu hoher Transparenz oder falscher Blending-Einstellung flimmert oder die Sterne im Hintergrund durch den Glow überstrahlt werden.
+
+Den Horizont-Glow-Bereich in himmel.js verfeinert, indem die radiale Abstufung der Farben gestärkt wurde, um einen sanfteren Übergang ins tiefe Schwarz zu erzielen und so mehr Tiefe zu erzeugen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
