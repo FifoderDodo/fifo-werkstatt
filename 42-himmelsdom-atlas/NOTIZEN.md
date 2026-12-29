@@ -10282,3 +10282,12 @@ Bloom-Schwellenwert für feinere Sternpunkte erhöht und HUD-Platzierung durch R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1102 (29.12.2026 19:12)
+Vorher verstanden: Dieser Schritt implementiert ein echtes Post-Processing für den Tiefen-Fokus (DoF), indem wir eine Schärfentiefe-Logik in die `atmosphaere.js` einbauen, die den Fokuspunkt auf den aktiven Sternbild-Knoten legt. Dabei könnte das `depthWrite`-Management der Sterne oder der Kamera-Abstand zur unsauberen Unschärfe-Abgrenzung führen.
+
+Implementierung einer DoF-Logik in `atmosphaere.js`, die mittels `kamera.userData.dofStatus` die Schärfeebene steuert, und Aktualisierung der `index.html` zur Aktivierung dieser Berechnung im Haupt-Loop. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
