@@ -45,7 +45,7 @@ export function erzeugeHimmelsGitternetz(szene) {
   const orientMat = new THREE.LineBasicMaterial({ 
     color: 0xffaa44, 
     transparent: true, 
-    opacity: 0.55, 
+    opacity: 0.65, 
     depthWrite: false, 
     blending: THREE.AdditiveBlending 
   });
