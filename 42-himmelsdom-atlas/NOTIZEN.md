@@ -10327,3 +10327,12 @@ Die Kamera-Position in der `index.html` wurde von `(0, 0, 400)` auf `(0, 0, 180)
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einer schwarzen, leeren Szene und einem kleinen UI-Panel oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Der Bildschirm ist nahezu komplett schwarz und leer; es sind keine Sterne, Planeten oder astronomische Daten in der 3D-Ansicht zu erkennen. Das UI-Panel ist klein und unscheinbar, während der Rest der Szene ungenutzt bleibt. Behebe genau das.
 ```
+
+## Teil 1107 (29.12.2026 21:10)
+Vorher verstanden: Der Bildschirm ist schwarz/leer weil die Bloom-Schwelle (0.15) zu niedrig ist und Sternpunkte wegfressen, plus der asynchrone Sternen-Import lässt den Renderloop starten bevor Sterne da sind. Erst Sichtbarkeit reparieren (Bloom-Threshold hoch, Kamera/Licht prüfen, Sterne synchron), dann M279 (adaptive DoF) bauen.
+
+Bloom-Threshold von 0.15 auf 0.65 erhöht, leuchtStaerke gedämpft, Sternenfeld synchron erzeugt vor Renderloop-Start, Kamera leicht zurückgezogen für besseren Überblick, "Letzter Dodo-König" als Sternbild-Referenz in Infokarte eingebaut.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen UI-Panel oben links in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm zeigt keine Sterne, Teilchen oder Himmelsphänomene an, was das Hauptziel der Anwendung verfehlt. Es ist nur ein dunkler Hintergrund zu sehen. Das UI-Panel nimmt zwar nur einen kleinen Teil ein, aber durch die absolute Abwesenheit des Inhalts ist die Szene funktionslos. Behebe genau das.
+```
