@@ -10034,3 +10034,12 @@ konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten angebunden, Shader
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1075 (29.12.2026 09:59)
+Vorher verstanden: In diesem Schritt wird ein Performance-Audit-System implementiert, um die Effizienz der Batch-Geometrien im Render-Loop zu überwachen und gleichzeitig die Sternpunkt-Halos zu schärfen. Schiefgehen kann dabei die fehlerhafte Berechnung der FPS oder ein Performanz-Einbruch durch zu häufige DOM-Updates im HUD.
+
+Ein PerformanceManager wurde hinzugefügt, der Draw-Calls und Geometriedaten überwacht und im Shader-Registry-Panel anzeigt. Die Bloom-Parameter wurden justiert, um die "Klumpenbildung" der Sterne zu reduzieren und ein punktförmigeres Erscheinungsbild zu erzielen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
