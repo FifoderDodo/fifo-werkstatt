@@ -1156,3 +1156,7 @@
 ## Version 286 – 29.12.2026
 - Meilenstein: M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
 - M271 im Plan abgehakt und im Rückblick festgehalten, dass visuelle Elemente konsequent am gerenderten Bild verifiziert werden. Den Fehler gleich repariert.
+
+## Version 287 – 29.12.2026
+- Meilenstein: M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
+- Meilensteine in PLAN.md aktualisiert und die neue Hauptversion für den Himmelsdom-Atlas definiert.
