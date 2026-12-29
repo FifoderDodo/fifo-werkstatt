@@ -1144,3 +1144,7 @@
 ## Version 283 – 28.12.2026
 - Meilenstein: Politur: Sichtbare Stabilisierung des Gitternetzes und Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz.
 - Das Himmelsdom-Gitternetz in `gitter.js` wurde mit einer sauberen sphärischen Linien-Geometrie und stabilisierter Pol-Ausrichtung versehen, und die LOD-Transparenzen in `atmosphaere.js` wurden für garantierte Brillanz kalibriert.
+
+## Version 284 – 29.12.2026
+- Meilenstein: M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
+- Die OBAFGKM-Spektralpalette, das Kern-Halo-Spikes-Profil und die Szintillations-Amplitude in `atmosphaere.js` sowie die Spektralverteilung und Helligkeitsstufen in `himmel.js` geschärft, sodass blaue O/B-, weiße A/F-, goldene G-, bernsteinfarbene K- und rubinrote M-Sterne im Browser klar sichtbar funkeln, und M269 in `PLAN.md` samt Rückblick unter „## Nächstes Mal“ abgehakt. Den Fehler gleich repariert.
