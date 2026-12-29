@@ -9917,3 +9917,12 @@ Habe in `katalogDaten.js` das Material der `SternbildLinien` um eine präzisere 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1062 (29.12.2026 04:52, von Fifos KI)
+Vorher verstanden: Ich implementiere den weichen Tiefenverlauf für die Konstellationslinien im `katalogDaten.js` innerhalb des `SternbildLinien`-Shaders neu, um die sphärische Tiefe durch eine präzisere Distanz-Fading-Funktion zu ersetzen. Dabei ist Vorsicht geboten, den `smoothstep`-Bereich korrekt an den Himmelsdom-Radius anzupassen, damit die Linien nicht abrupt am Rand verschwinden.
+
+Habe den Shader-Code in `katalogDaten.js` aktualisiert: Der `fragmentShader` für `SternbildLinien` nutzt nun eine optimierte `alpha`-Berechnung basierend auf `vTiefe`, welche die räumliche Distanz zum Zentrum (90 Einheiten) sauber ausblendet. Der `vertexShader` wurde entsprechend bereinigt, um den Tiefenfaktor konsistent zu berechnen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
