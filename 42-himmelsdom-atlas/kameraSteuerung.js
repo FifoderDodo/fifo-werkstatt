@@ -500,6 +500,18 @@ function sichereZielPos(pos) {
 
 export function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) return;
+  
+  // M279: Fokusdistanz-Berechnung für adaptiven Tiefen-Fokus
+  const zentrum = berechneSternbildZentrum(sternbild);
+  const camDist = _kamera ? _kamera.position.distanceTo(zentrum) : 180;
+  import("./atmosphaere.js").then(m => {
+    const p = m.getPipe();
+    if (p) {
+      p.updateUniform("uFokusDistanz", camDist);
+      // Fokus langsam einblenden (über RenderLoop in index.html gesteuert)
+    }
+  });
+
   const altesSternbild = Store.get("fokus.sternbild");
   Store.set("fokus.sternbild", sternbild);
   highlightSternbilderIn3D([sternbild]);
@@ -520,7 +532,7 @@ export function waehleSternbild(sternbild, istTour = false) {
   // M257: Animierter Lichtpfad zwischen altem und neuen Sternbild-Zentrum
   if (altesSternbild && altesSternbild.name !== sternbild.name && _szene) {
     const startPos = berechneSternbildZentrum(altesSternbild);
-    const zielPos = berechneSternbildZentrum(sternbild);
+    const zielPos = zentrum;
     const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
     startPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     zielPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
@@ -530,7 +542,6 @@ export function waehleSternbild(sternbild, istTour = false) {
   }
 
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
-  const zentrum = berechneSternbildZentrum(sternbild);
   const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zentrum);
   const dist = _kamera ? _kamera.position.distanceTo(kameraEnde) : 50;
   const dauer = Math.max(1.35, Math.min(2.8, dist / 35.0));
@@ -744,6 +755,17 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
   const jetzt = performance.now() / 1000;
+
+  // M279: Sanfte Steuerung der Unschärfe-Stärke
+  const istFokussiert = !!Store.get("fokus.sternbild");
+  import("./atmosphaere.js").then(m => {
+    const pipe = m.getPipe();
+    if (pipe) {
+      const aktuell = pipe.getUniform("uUnschaerfeStaerke")?.value || 0;
+      const ziel = istFokussiert ? 0.95 : 0.0;
+      pipe.updateUniform("uUnschaerfeStaerke", aktuell + (ziel - aktuell) * Math.min(1.0, dt * 2.8));
+    }
+  });
 
   // Kamera-Transition mit Drift-Kompensation
   if (_kameraAnim) {
