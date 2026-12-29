@@ -1181,3 +1181,7 @@
 - Meilenstein: M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
 - Meilenstein: Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
 - M276 abgehakt und Politur-Meilenstein für HUD-Refactoring ergänzt; in `index.html` CSS in den `<style>`-Block ausgelagert, Audit-Panel-Design veredelt und Redundanzen in der Start-Sequenz entfernt.
+
+## Version 293 – 29.12.2026
+- Meilenstein: M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
+- M277 umgesetzt: Gravitations- und Gezeiten-Dichtefilamente zwischen Plejaden, Hyaden und Praesepe modelliert, mit sanft pulsierendem Filament-Shader/Glanz im RenderLoop und HUD-Anzeige. Den Fehler gleich repariert.
