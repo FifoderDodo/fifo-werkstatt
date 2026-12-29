@@ -750,8 +750,7 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
 
-  // M279: Adaptive Schärfentiefe-Logik delegiert an atmosphaere.js (aktualisiereAtmosphaere)
-  // Hier nur Sicherstellung der Fokus-Zentrums-Daten im GlobalStore
+  // M279: Fokus-Zentrum für DoF-Shader im GlobalStore aktualisieren
   const fokussiertesSB = Store.get("fokus.sternbild");
   if (fokussiertesSB) {
     const zentrum = berechneSternbildZentrum(fokussiertesSB);
