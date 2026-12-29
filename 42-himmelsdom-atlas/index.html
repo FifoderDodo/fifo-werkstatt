@@ -332,6 +332,10 @@
 
         // M279: Zyklisches Update der atmosphärischen Effekte (DoF, Funkeln)
         aktualisiereAtmosphaere(kamera, 0.016);
+        if (bootstrap.aktivesSternbild) {
+          const zentrum = bootstrap.kameraSteuerung?.berechneSternbildZentrum(bootstrap.aktivesSternbild);
+          if (zentrum) kamera.userData.zielFokus = zentrum;
+        }
 
         const camDist = kamera.position.length();
         const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
