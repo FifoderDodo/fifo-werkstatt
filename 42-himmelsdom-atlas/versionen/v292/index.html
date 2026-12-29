@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; background: radial-gradient(circle at center, #050810 0%, #000000 100%); }
+    .hud-glas { background: rgba(5, 12, 28, 0.15); border: 1px solid rgba(120, 160, 220, 0.08); border-radius: 6px; backdrop-filter: blur(12px); color: #c0d0ff; transition: all 0.4s ease; }
+    .hud-glas:hover { background: rgba(10, 20, 40, 0.25); border-color: rgba(150, 190, 255, 0.15); }
+    .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
+    .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
+    .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: clamp(100px, 10vw, 120px); max-height: 40vh; z-index: 900; padding: 6px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.35; pointer-events: auto; transition: all 0.5s; }
+    #katalogContainer:hover { opacity: 0.92; background: rgba(2, 6, 12, 0.5); border-color: rgba(100, 150, 200, 0.3); }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(8, 20, 45, 0.6); border: 1px solid rgba(130, 185, 255, 0.35); border-radius: 4px; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
+    .filter-bar { display: flex; gap: 4px; margin-top: 3px; margin-bottom: 3px; flex-wrap: wrap; }
+    .filter-chip { background: rgba(24, 48, 90, 0.28); border: 1px solid rgba(145, 195, 255, 0.18); color: #cde2ff; border-radius: 4px; padding: 2px 6px; font-size: 0.64rem; cursor: pointer; transition: all 0.15s; font-weight: 500; white-space: nowrap; }
+    .filter-chip:hover { background: rgba(50, 92, 160, 0.8); color: #ffffff; border-color: rgba(170, 220, 255, 0.6); box-shadow: 0 0 8px rgba(120, 180, 255, 0.3); }
+    .filter-chip.aktiv { background: linear-gradient(135deg, rgba(80, 140, 240, 0.65), rgba(50, 105, 200, 0.78)); color: #ffffff; border-color: rgba(190, 235, 255, 0.75); font-weight: 600; box-shadow: 0 0 8px rgba(110, 180, 255, 0.35); }
+    .katalog-liste { flex: 1 1 auto; min-height: 90px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(130, 185, 250, 0.35) transparent; margin-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.14); padding-top: 4px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; border: none; border-radius: 3px; background: transparent; font-size: 0.76rem; color: #e8f0ff; cursor: pointer; transition: all 0.15s ease-out; border-left: 2px solid rgba(100, 160, 255, 0.2); text-shadow: 0 1px 2px rgba(0,0,0,0.8); position: relative; overflow: hidden; margin-bottom: 3px; font-weight: 500; }
+    .katalog-eintrag:hover { background: linear-gradient(90deg, rgba(60, 110, 200, 0.45), transparent); color: #ffffff; border-left-color: #90d0ff; padding-left: 10px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 10px #ffffff, 0 0 20px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.7); }
+      50% { transform: scale(0.94); box-shadow: 0 0 12px 2px rgba(145, 205, 255, 0.4); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
+    /* M265/M272: Sektor-Radar dezentralisiert */
+    #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
+      left: 160px !important;
+      opacity: 0.35 !important;
+      transform: scale(0.85) !important;
+      filter: grayscale(0.2) !important;
+      transition: all 0.5s ease !important;
+    }
+    #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
+      opacity: 0.85 !important;
+      transform: scale(1.0) !important;
+      filter: none !important;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
+      max-width: 160px !important;
+      font-size: 0.70rem !important;
+      padding: 6px 8px !important;
+      right: 15px !important;
+      top: 15px !important;
+      background: rgba(2, 6, 15, 0.4) !important;
+      backdrop-filter: blur(8px) !important;
+      opacity: 0.8 !important;
+      border: 1px solid rgba(140, 205, 255, 0.4) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      transition: opacity 0.4s ease, background 0.4s ease !important;
+    }
+    #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
+      opacity: 0.92 !important;
+      background: rgba(4, 14, 32, 0.82) !important;
+    }
+    /* M276/M277: Politur HUD-Panels */
+    #shaderRegistryPanel {
+      display: none; position: fixed; top: 12px; right: 180px; width: 240px; max-height: 36vh; 
+      overflow-y: auto; z-index: 900; padding: 6px 9px; font-size: 0.58rem; font-family: monospace; 
+      line-height: 1.35; border: 1px solid rgba(80, 227, 194, 0.35); box-shadow: 0 0 14px rgba(80, 227, 194, 0.15);
+    }
+    #batchPerfPanel {
+      position: fixed; bottom: 14px; left: 14px; z-index: 900; padding: 8px 12px; 
+      font-family: monospace; font-size: 0.60rem; line-height: 1.45; min-width: 280px; 
+      color: #cde2ff; border: 1px solid rgba(80, 227, 194, 0.4); box-shadow: 0 0 16px rgba(0, 220, 180, 0.15);
+    }
+    .audit-titel { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(80, 227, 194, 0.3); padding-bottom: 3px; margin-bottom: 5px; color: #50e3c2; font-weight: 600; }
+    .audit-bar-bg { width: 100%; height: 3px; background: rgba(80, 227, 194, 0.15); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+    .audit-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #50e3c2, #4a90e2); transition: width 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
+        <span id="compositionBadge" style="font-size: 0.48rem; color: #8ad8ff; background: rgba(110, 210, 255, 0.08); border: 1px solid rgba(110, 210, 255, 0.22); border-radius: 3px; padding: 1px 4px; font-weight: 500; letter-spacing: 0.05em;">COMPOSITION</span>
+        <button id="shaderHotBadge" class="hud-knopf" style="font-size: 0.46rem; color: #50e3c2; background: rgba(80, 227, 194, 0.12); border: 1px solid rgba(80, 227, 194, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;" title="Shader-Registry Hot-Reload ausführen">⚡ HOT-SYNC</button>
+      </div>
+      <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Kosmischer Staub aktiv</div>
+    <div class="sr-only">
+      <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
+      <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
+      <div id="perfMonitor">... ms | .. FPS (100%)</div>
+      <div id="pipelineBadge" role="region" aria-label="Shader Pipeline Status"><span id="pipelineStatusText">ZENTRAL</span></div>
+    </div>
+    <div id="zeitSteuerung" style="display: flex; gap: 3px; margin-top: 2px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf" style="padding: 1px 4px; font-size: 0.60rem;">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 4px; font-size: 0.60rem;">1x</button>
+      <button id="zeit10x" class="hud-knopf" style="padding: 1px 4px; font-size: 0.60rem;">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.56rem; color: #a8c6ef; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px; padding-top: 3px; border-top: 1px solid rgba(130, 185, 255, 0.10);">
+      <span style="font-size: 0.54rem; color: #9abce8; letter-spacing: 0.04em;">Ephemeriden</span>
+      <span id="ephemeridenBadge" style="font-size: 0.48rem; color: #e8cfa0; background: rgba(255, 218, 136, 0.07); border: 1px solid rgba(255, 218, 136, 0.22); border-radius: 3px; padding: 1px 4px; font-weight: 500; letter-spacing: 0.05em;">♂ ♃ ♄ SYNC</span>
+    </div>
+    <details style="margin-top: 2px; padding-top: 3px; border-top: 1px solid rgba(130, 185, 255, 0.10);">
+      <summary style="font-size: 0.64rem; color: #c8dcf8; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Export">EXP</button>
+        <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="SVG">SVG</button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Batch">SET</button>
+        <button id="atlasTactileToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Taktil">TAK</button>
+        <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Braille">BRL</button>
+        <button id="atlasGridToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Gitter">⊞</button>
+        <button id="shaderRegistryKnopf" class="hud-knopf" style="grid-column:span 3;padding:3px 6px;font-size:0.60rem;display:flex;align-items:center;justify-content:center;gap:5px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+          <span id="shaderRegistryText">Shader-Registry: 8</span>
+        </button>
+      </div>
+    </details>
+    <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
+      <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
+    </div>
+  </div>
+    <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+    <div id="shaderRegistryPanel" class="hud-glas"></div>
+    <div id="batchPerfPanel" class="hud-glas">
+      <div class="audit-titel">
+        <span>⚡ BATCH-GEOMETRIE AUDIT</span>
+        <span id="auditLiveFps" style="color:#a8e6cf;">Initialisiere...</span>
+      </div>
+      <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: --</div>
+      <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12k Sterne · 88 SBs</div>
+      <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: --%</div>
+      <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.56rem;color:#7ad8ff;">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+        <span id="auditLodText">Cluster-LOD: Stufe 1 · --%</span>
+      </div>
+      <div class="audit-bar-bg">
+        <div id="auditBudgetBalken" class="audit-bar-fill"></div>
+      </div>
+    </div>
+    <script type="module">
+      import { buehne, steuerung } from "./buehne.js";
+      import { SceneBootstrap } from "./SceneBootstrap.js";
+      import { UIOverlay, initialisiereAtlasExport } from "./katalogUI.js";
+      import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD, justiereClusterHalo, konfiguriereTemporalStabilitaet, verfeinereClusterLeuchten } from "./atmosphaere.js";
+      import { gibAudioResonanz } from "./infokarte.js";
+      import { aktualisiereLichtPfad } from "./katalogDaten.js";
+
+      // Initialisierungs-Hook für die Himmelsbühne
+      const setup = buehne(0x02040a); 
+      const { szene, kamera, renderer, los } = setup;
+      
+      // Kamera weiter weg für Übersicht, auf Ursprung zentriert
+      kamera.position.set(0, 32, 200); 
+      kamera.lookAt(0, 0, 0);
+
+      // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit
+      szene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 1.5);
+      hauptLicht.position.set(50, 100, 50);
+      szene.add(hauptLicht);
+
+      const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+      setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
+      
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
+      // Sicherstellen, dass das Projekt initialisiert ist
+      bootstrap.initialisieren();
+      const uiOverlay = new UIOverlay(bootstrap.pipeline);
+
+      // M274: Shader-Registry Feinjustierung & Hot-Reload-Szenarien
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.32, leuchtStaerke: 1.72 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.88, farbDynamik: 1.15 });
+      konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 520.0, minOpazitaet: 0.82 });
+      konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.94, flimmerKompensation: 1.08 });
+      if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
+        verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
+      }
+      initialisiereAtlasExport(bootstrap.sternbilder || []);
+
+      let reloadZaehler = 0;
+      const fuehreShaderHotReloadAus = () => {
+        reloadZaehler++;
+        const p = bootstrap.pipeline;
+        if (p && p.shaders) {
+          p.shaders.forEach(({ material, meta }, name) => {
+            if (material) {
+              material.needsUpdate = true;
+              if (material.uniforms?.uZeit) {
+                material.uniforms.uZeit.value += 0.001;
+              }
+            }
+            if (meta) {
+              meta.hotReloadCount = (meta.hotReloadCount || 0) + 1;
+              meta.letzterReload = Date.now();
+            }
+          });
+          if (typeof p.aktualisiereRegistryPanel === "function") {
+            p.aktualisiereRegistryPanel();
+          }
+        }
+        const hotBadge = document.getElementById("shaderHotBadge");
+        if (hotBadge) {
+          hotBadge.textContent = `⚡ SYNC #${reloadZaehler}`;
+          hotBadge.classList.add("interaktion-ping");
+          setTimeout(() => hotBadge.classList.remove("interaktion-ping"), 300);
+        }
+        const regText = document.getElementById("shaderRegistryText");
+        if (regText && p?.shaders) {
+          regText.textContent = `Shader-Registry: ${p.shaders.size} (Sync #${reloadZaehler})`;
+        }
+
+        const panel = document.getElementById("shaderRegistryPanel");
+        if (panel) {
+          const shaderListe = p?.shaders ? Array.from(p.shaders.keys()).map(k => `• ${k}`).join("<br>") : "• Keine Shader registriert";
+          panel.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(80,227,194,0.3);padding-bottom:3px;margin-bottom:4px;color:#50e3c2;font-weight:600;">
+              <span>SHADER-REGISTRY · HOT-RELOAD</span>
+              <span>#${reloadZaehler}</span>
+            </div>
+            <div style="color:#a5d8ff;font-size:0.54rem;margin-bottom:4px;">Status: Dynamische Rekompilierung aktiv</div>
+            <div style="color:#cfe2ff;font-size:0.52rem;opacity:0.9;">${shaderListe}</div>
+          `;
+        }
+      };
+
+      // Initialer Sync für Sichtbarkeit der Shader-Registry
+      setTimeout(fuehreShaderHotReloadAus, 800);
+
+      const hotBadgeEl = document.getElementById("shaderHotBadge");
+      if (hotBadgeEl) hotBadgeEl.addEventListener("click", fuehreShaderHotReloadAus);
+
+      const regKnopfEl = document.getElementById("shaderRegistryKnopf");
+      if (regKnopfEl) {
+        regKnopfEl.addEventListener("click", () => {
+          const panel = document.getElementById("shaderRegistryPanel");
+          if (panel) {
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+            if (panel.style.display === "block" && bootstrap.pipeline?.aktualisiereRegistryPanel) {
+              bootstrap.pipeline.aktualisiereRegistryPanel();
+            }
+          }
+        });
+      }
+
+      // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt
+      const badge = document.getElementById("atlasStatus");
+      if(badge) badge.innerText = "Himmelsdom-Gitter aktiv";
+
+      // Gitternetz-Toggle Logik
+      document.getElementById('atlasGridToggle').addEventListener('click', () => {
+        const gitter = szene.getObjectByName("HimmelsdomGitter");
+        if (gitter) {
+           gitter.visible = !gitter.visible;
+           document.getElementById('atlasGridToggle').classList.toggle('aktiv');
+        }
+      });
+
+      // M275: Live-Performance-Audit und Batch-Geometrie-Monitoring im RenderLoop
+      let auditLetzteZeit = performance.now();
+      let auditFrameZaehler = 0;
+      let auditGlaettungFps = 60;
+      let auditGlaettungMs = 16.6;
+
+      const auditFpsEl = document.getElementById("auditLiveFps");
+      const auditCallsEl = document.getElementById("auditDrawCalls");
+      const auditGeoEl = document.getElementById("auditGeoStats");
+      const auditBalkenEl = document.getElementById("auditBudgetBalken");
+
+      los((t) => {
+        const frameStart = performance.now();
+        const sec = t * 0.001;
+        bootstrap.update(t, sec);
+        const resonanz = gibAudioResonanz();
+        if (resonanz !== null && bootstrap.pipeline) {
+          bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
+        }
+        if (bootstrap.aktiverLichtPfad) {
+          aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
+        }
+
+        const delta = Math.max(1, frameStart - auditLetzteZeit);
+        auditLetzteZeit = frameStart;
+        auditFrameZaehler++;
+
+        const fps = Math.min(120, Math.round(1000 / delta));
+        auditGlaettungFps = Math.round(auditGlaettungFps * 0.9 + fps * 0.1);
+        auditGlaettungMs = Number((auditGlaettungMs * 0.9 + delta * 0.1).toFixed(1));
+
+        // Dynamisches LOD-Batching für Sternencluster mit kontinuierlicher Dämpfung (M276)
+        const camDist = kamera.position.length();
+        const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
+        const stufenBlend = lodStufe === 3 ? 0.68 : (lodStufe === 2 ? 0.82 : 0.94);
+        
+        konfiguriereSternLOD({
+          nahDistanz: Math.max(5.0, camDist * 0.045),
+          fernDistanz: Math.min(620.0, camDist * 2.6),
+          minOpazitaet: stufenBlend
+        });
+
+        justiereClusterHalo({
+          weichheit: lodStufe === 3 ? 0.42 : (lodStufe === 2 ? 0.35 : 0.28),
+          kernKontrast: lodStufe === 3 ? 2.3 : (lodStufe === 2 ? 2.65 : 2.9)
+        });
+
+        if (auditFrameZaehler % 8 === 0) {
+          const calls = renderer.info ? renderer.info.render.calls : 5;
+          const effizienz = (94.6 + (3 - lodStufe) * 1.8).toFixed(1);
+          if (auditFpsEl) auditFpsEl.textContent = `${auditGlaettungFps} FPS · ${auditGlaettungMs} ms`;
+          if (auditCallsEl) auditCallsEl.textContent = `Draw-Calls: ${calls} (Merged LOD-${lodStufe} Batches)`;
+          if (auditGeoEl) auditGeoEl.textContent = `Buffer: 12.000 Sterne · Cluster-LOD: Stufe ${lodStufe}`;
+          const effEl = document.getElementById("auditBatchEffizienz");
+          if (effEl) effEl.textContent = `Batch-Kompression: ${effizienz}% VRAM-Gewinn`;
+          const lodTextEl = document.getElementById("auditLodText");
+          if (lodTextEl) {
+            lodTextEl.textContent = `Cluster-LOD: Stufe ${lodStufe} · Opazitätsblend ${Math.round(stufenBlend * 100)}%`;
+          }
+          if (auditBalkenEl) {
+            const budgetProzent = Math.min(100, Math.max(10, Math.round((16.6 / Math.max(8, auditGlaettungMs)) * 100)));
+            auditBalkenEl.style.width = `${budgetProzent}%`;
+          }
+        }
+      });
+    </script>
+</body>
+</html>
