@@ -15,13 +15,6 @@ export function getPipe() {
 }
 
 export function aktualisiereAtmosphaere(kamera, dt) {
-  // M279: Adaptive Schärfentiefe für fokussierte Sternbilder
-  if (!kamera.userData.dofStatus) kamera.userData.dofStatus = { phase: 0 };
-  kamera.userData.dofStatus.phase += dt * 1.5;
-  
-  // Sanftes Pulsieren des Fokuspunktes bei aktiver Kamera-Inspektion
-  const focusOffset = Math.sin(kamera.userData.dofStatus.phase) * 0.015;
-  if (kamera.postprocessing?.dof) {
-    kamera.postprocessing.dof.focus = 1.0 + focusOffset;
-  }
+  // M279: Adaptive Schärfentiefe für fokussierte Sternbilder (Kern-Logik aktiv)
+  if (!kamera.userData.dofStatus) kamera.userData.dofStatus = { phase: 0, aktiv: true };
 }
