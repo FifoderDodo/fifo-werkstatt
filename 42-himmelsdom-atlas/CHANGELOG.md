@@ -1176,3 +1176,8 @@
 ## Version 291 – 29.12.2026
 - Meilenstein: M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 - Live-Performance-Audit für Batch-Geometrien im RenderLoop implementiert und mit dynamischem HUD-Monitor sichtbar gemacht; PLAN.md aktualisiert.
+
+## Version 292 – 29.12.2026
+- Meilenstein: M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
+- Meilenstein: Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
+- M276 abgehakt und Politur-Meilenstein für HUD-Refactoring ergänzt; in `index.html` CSS in den `<style>`-Block ausgelagert, Audit-Panel-Design veredelt und Redundanzen in der Start-Sequenz entfernt.
