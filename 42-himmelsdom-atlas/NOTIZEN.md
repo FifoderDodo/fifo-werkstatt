@@ -9890,3 +9890,12 @@ M270 implementiert durch eine Vertex-Farben-Interpolation innerhalb der `erzeuge
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1059 (29.12.2026 03:55, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich die `SternbildLinien` in `katalogDaten.js` mit einem `THREE.BufferAttribute` für `aTiefenFade` erweitere und im Vertex-Shader den Alpha-Kanal basierend auf der sphärischen Distanz zum Kamerazentrum weich berechne. Dabei muss ich darauf achten, dass die Shader-Konsistenz erhalten bleibt und keine Ruckler durch zu starke Kontrastunterschiede entstehen.
+
+Implementierung von `aTiefenFade` in `erzeugeSternbildLinien`. Shader in `katalogDaten.js` angepasst, um den `vTiefe`-Wert für den Alpha-Fade der Linien zu nutzen, statt nur auf die globale Distanz zu setzen. M270 erfüllt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
