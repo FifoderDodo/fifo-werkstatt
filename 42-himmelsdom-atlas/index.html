@@ -129,15 +129,12 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera auf Radius 180 setzen, um den Himmelsdom voll auszufüllen
-      kamera.position.set(0, 50, 180); 
+      // Kamera weiter weg für den vollen 3D-Dom-Überblick
+      kamera.position.set(0, 0, 450); 
       kamera.lookAt(0, 0, 0);
-      kamera.fov = 60;
-      kamera.near = 0.1;
-      kamera.far = 1000;
-      kamera.updateProjectionMatrix();
+      szene.add(new THREE.AmbientLight(0xffffff, 1.0));
 
-      // Himmels-Modul synchron laden & Sternenfeld sofort erzeugen
+      // Himmels-Modul laden & Rendering erst nach Initialisierung starten
       import("./himmel.js").then(h => {
         const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
         bootstrap.initialisieren(szene);
@@ -146,48 +143,44 @@
         bootstrap.sternMesh = sterne;
         bootstrap.sternMesh.visible = true;
         szene.add(bootstrap.sternMesh);
-        bootstrap.sternMesh.material.size = 1.5;
+        bootstrap.sternMesh.material.size = 2.0;
         bootstrap.sternMesh.material.transparent = true;
-        bootstrap.sternMesh.material.opacity = 0.95;
+        bootstrap.sternMesh.material.opacity = 0.98;
         bootstrap.sternMesh.frustumCulled = false;
         bootstrap.sternbilder = h.gibSternbilder ? h.gibSternbilder() : [];
         bootstrap.sternPositionen = h.gibSternPositionen();
         document.getElementById("atlasStatus").innerText = "Atlas bereit";
+        document.getElementById("katalogContainer").style.opacity = "1";
         
-        konfiguriereBloomUniforms({ bloomSchwelle: 0.2, leuchtStaerke: 3.0 });
-        konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 4000.0, minOpazitaet: 0.9 });
-        konfiguriereSternbildLichtstreuung({ staerke: 0.8 });
-        konfiguriereGaswolkenUniforms({ nebelDichte: 0.15, farbDynamik: 0.3 });
+        konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 2.2 });
+        konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 4000.0, minOpazitaet: 0.45 });
+        konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
+        konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.2 });
         
         if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
           verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
         }
         
-        // Render erzwingen
-        renderer.render(szene, kamera);
-        
-        // Initialisiere Export & UI
         initialisiereAtlasExport(bootstrap.sternbilder || []);
+
+        // Erst jetzt den Render-Loop starten
+        los((t) => {
+          const sec = t * 0.001;
+          aktualisiereAtmosphaere(kamera, 0.016);
+          if (bootstrap.aktiverLichtPfad) aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
+          const resonanz = gibAudioResonanz();
+          if (resonanz !== null && bootstrap.pipeline) bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
+          bootstrap.update(t, sec);
+          renderer.render(szene, kamera);
+        });
       });
 
-      // DoF-Effekt vorerst deaktiviert, um schwarzen Bildschirm zu vermeiden
-      // const dofEffect = new DoFEffect(renderer, szene, kamera);
-      // dofEffect.enabled = false;
-      // bootstrap.dofEffect = dofEffect;
-      
-      const uiOverlay = new UIOverlay(bootstrap.pipeline);
-      konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
-      konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.20 });
-      konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 2400.0, minOpazitaet: 0.15 });
+      // UI-Overlay initialisieren
+      const uiOverlay = new UIOverlay(null);
+      konfiguriereSternbildLichtstreuung({ staerke: 0.4 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.06, farbDynamik: 0.15 });
+      konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 2400.0, minOpazitaet: 0.4 });
       konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.95, flimmerKompensation: 0.85 });
-      // Cluster-Leuchten verfeinern sobald Sternenfeld da ist
-      const checkSternMesh = setInterval(() => {
-        if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
-          verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
-          clearInterval(checkSternMesh);
-        }
-      }, 100);
-      initialisiereAtlasExport(bootstrap.sternbilder || []);
 
       let reloadZaehler = 0;
       const fuehreShaderHotReloadAus = () => {
@@ -352,13 +345,11 @@
         // Direkter Render – DoF vorerst deaktiviert
         renderer.render(szene, kamera);
 
-        const camDist = kamera.position.length();
-        const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
-        
+        // Kamera steht im Zentrum (Distanz ~0), LOD fix für Kuppel-Radius 180
         konfiguriereSternLOD({
-          nahDistanz: Math.max(2.0, camDist * 0.05),
-          fernDistanz: Math.min(2500.0, camDist * 5.0),
-          minOpazitaet: 0.4 + (1.0 / lodStufe) * 0.3
+          nahDistanz: 2.0,
+          fernDistanz: 200.0,
+          minOpazitaet: 0.5
         });
 
         justiereClusterHalo({
