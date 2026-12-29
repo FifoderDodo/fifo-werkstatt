@@ -297,33 +297,52 @@
 
       // M279: Automatischer Tiefen-Fokus nach 3 Sekunden auf ersten prominenten Sternhaufen
       const versucheTiefenFokus = async () => {
-        // Warte auf Bootstrap und Sternbilder
+        // Warte auf Bootstrap, Sternbilder und Sternpositionen
         let versuche = 0;
-        while ((!window.__bootstrap?.sternbilder?.length || !window.__bootstrap.pipeline) && versuche < 50) {
+        while ((!window.__bootstrap?.sternbilder?.length || !window.__bootstrap?.sternPositionen?.length || !window.__bootstrap.pipeline) && versuche < 80) {
           await new Promise(r => setTimeout(r, 100));
           versuche++;
         }
-        if (!window.__bootstrap?.sternbilder?.length) return;
+        if (!window.__bootstrap?.sternbilder?.length || !window.__bootstrap?.sternPositionen?.length) {
+          console.warn('Tiefen-Fokus: Keine Sternbilder oder Positionen verfügbar');
+          return;
+        }
 
-        const sb = window.__bootstrap.sternbilder.find(s => s.name && (s.name.includes('Plejaden') || s.name.includes('Orion') || s.name.includes('Großer Wagen')));
-        const ziel = sb || window.__bootstrap.sternbilder[0];
+        // Bevorzugte Sternbilder für den initialen Fokus
+        const bevorzugt = ['Plejaden', 'Orion', 'Großer Wagen', 'Hyaden', 'Praesepe', 'Kassiopeia'];
+        let ziel = null;
+        for (const name of bevorzugt) {
+          ziel = window.__bootstrap.sternbilder.find(s => s.name && s.name.includes(name));
+          if (ziel) break;
+        }
+        if (!ziel) ziel = window.__bootstrap.sternbilder[0];
         if (!ziel) return;
 
         try {
           const { berechneFokusDaten } = await import('./kameraSteuerung.js');
           if (berechneFokusDaten) {
             const { zentrum, radius } = berechneFokusDaten(ziel, new THREE.Vector3());
-            // setzeTiefenFokus kommt aus himmel.js (global über Bootstrap oder Import)
-            if (typeof setzeTiefenFokus === 'function') {
-              setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
-            } else if (window.__bootstrap?.setzeTiefenFokus) {
-              window.__bootstrap.setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
+            
+            // setzeTiefenFokus aus himmel.js importieren
+            const { setzeTiefenFokus: setzeTF } = await import('./himmel.js');
+            if (setzeTF) {
+              setzeTF(zentrum, radius * 1.3, 1.0);
             }
+            
             const badge = document.getElementById("atlasStatus");
-            if (badge) badge.innerText = `Tiefen-Fokus aktiv: ${ziel.name} (Radius: ${radius.toFixed(1)})`;
-            // Visueller Ping auf Toggle-Button
+            if (badge) badge.innerText = `🔭 Tiefen-Fokus: ${ziel.name} (Radius ${radius.toFixed(1)}) — Hintergrund weichgezeichnet`;
+            
+            // Visueller Ping auf Grid-Toggle
             const gridToggle = document.getElementById('atlasGridToggle');
             if (gridToggle) gridToggle.classList.add('interaktion-ping');
+            
+            // Kamera sanft zum Fokus bewegen
+            if (window.__bootstrap?.kamera && window.__bootstrap?.steuerZiel) {
+              const richtung = zentrum.clone().normalize();
+              const kameraZiel = richtung.multiplyScalar(120);
+              window.__bootstrap.kamera.position.lerp(kameraZiel, 0.02);
+              window.__bootstrap.steuerZiel.lerp(richtung.multiplyScalar(10), 0.02);
+            }
           }
         } catch (e) {
           console.warn('Tiefen-Fokus Fehler:', e);
