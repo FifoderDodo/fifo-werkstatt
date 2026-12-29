@@ -108,7 +108,7 @@
 - [x] M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
 - [x] Politur: Sichtbare Stabilisierung des Gitternetzes und Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz.
 - [x] M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
-- [ ] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
+- [x] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
 - [ ] M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
 
 ## Nächstes Mal
