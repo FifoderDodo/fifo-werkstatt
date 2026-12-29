@@ -9935,3 +9935,12 @@ Habe die Shader-Logik in `katalogDaten.js` für `SternbildLinien` aktualisiert: 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1064 (29.12.2026 05:34, von Fifos KI)
+Vorher verstanden: Ich implementiere M271 durch Hinzufügen einer präzisen Horizont- und Zenit-Referenz (einen sphärischen Ring auf Höhe y=0 und eine vertikale Achse) in das Gitternetz, um die räumliche Orientierung im Himmelsdom zu verankern. Dabei muss ich darauf achten, dass diese Referenz-Elemente dezent genug sind, um nicht mit den Sternbild-Konturen zu kollidieren.
+
+Habe `erzeugeHimmelsGitternetz` in `gitter.js` um Zenit- und Horizont-Referenzlinien erweitert, die als subtile, sphärische Markierungen die Orientierung erleichtern. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
