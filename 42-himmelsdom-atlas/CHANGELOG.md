@@ -1172,3 +1172,7 @@
 ## Version 290 – 29.12.2026
 - Meilenstein: M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
 - konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten angebunden, Shader-Registry Panel als transparentes Live-Diagnosefenster integriert und automatischen Hot-Reload-Sync aktiviert. Den Fehler gleich repariert.
+
+## Version 291 – 29.12.2026
+- Meilenstein: M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
+- Live-Performance-Audit für Batch-Geometrien im RenderLoop implementiert und mit dynamischem HUD-Monitor sichtbar gemacht; PLAN.md aktualisiert.
