@@ -9836,3 +9836,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1053 (29.12.2026 02:27, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich in `katalogDaten.js` eine Shader-basierte Logik für die Sternbildlinien-Fade-Effekte einführe, die auf der Distanz zur Kamera basiert. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn die Uniforms nicht korrekt über die Pipeline gebunden sind.
+
+Habe die Fragment-Shader für `SternbildLinien` in `katalogDaten.js` um einen distanzabhängigen Alpha-Verlauf (Tiefenfading) ergänzt, um den "weichen Tiefenverlauf" gemäß M270 zu erreichen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
