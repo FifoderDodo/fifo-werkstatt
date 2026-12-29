@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrische Sternennacht
+2026-12-29
+
+![Geometrische Sternennacht](20261229-145707.svg)
+
 ### Wintersternbild über dem Park
 2026-12-29
 
