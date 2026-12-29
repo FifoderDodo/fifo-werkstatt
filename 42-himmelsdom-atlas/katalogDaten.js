@@ -491,13 +491,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying float vTiefe, vEnde;
       void main() {
         float endeDist = abs(vEnde);
-        float luecke = smoothstep(1.0, 0.86, endeDist);
-        // M270: Sphärischer weicher Tiefenverlauf basierend auf Distanz zum Zentrum
-        float tiefeAlpha = smoothstep(0.2, 1.0, vTiefe);
-        float distFade = 1.0 - smoothstep(60.0, 140.0, length(vC));
-        float verjuengung = mix(0.45, 1.0, luecke);
-        vec3 farbe = mix(vC, vec3(0.95, 0.98, 1.0), 0.25 * tiefeAlpha);
-        gl_FragColor = vec4(farbe, uOp * tiefeAlpha * verjuengung * distFade);
+        float luecke = smoothstep(1.0, 0.88, endeDist);
+        float tiefeAlpha = smoothstep(0.15, 0.95, vTiefe);
+        float distFade = 1.0 - smoothstep(55.0, 130.0, length(vC));
+        float fade = mix(0.35, 1.0, luecke);
+        vec3 farbe = mix(vC, vec3(0.92, 0.96, 1.0), 0.3 * tiefeAlpha);
+        gl_FragColor = vec4(farbe, uOp * tiefeAlpha * fade * distFade * 0.9);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
