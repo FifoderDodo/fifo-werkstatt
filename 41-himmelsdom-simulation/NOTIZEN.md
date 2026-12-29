@@ -514,3 +514,12 @@ Projekttitel: Kosmischer Jubel – Version: 4 – mehr geometrische Vielfalt in 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 57 (29.12.2026 23:42, von Fifos KI)
+Vorher verstanden: Die Sternbild-Linien fehlen komplett (obwohl im Plan als erledigt gehakt), Plejaden und Fuhrmann sind nicht im Code, und der Horizont-Glow hat eine harte Kante oben statt weichem Ausblenden – das sind die sichtbarsten Mängel laut Kritik und Bildnote.
+
+Sternbild-Linien (Lines) für Orion, Plejaden, Fuhrmann hinzugefügt, fehlende Sternbilder in stern.js ergänzt, Horizont-Geometrie nach oben erweitert und Vertex-Farben mit sanfterem Exponenten (1.5) und höherem Alpha für weicheren Übergang zum Himmel berechnet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
