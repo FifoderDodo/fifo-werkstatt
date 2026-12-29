@@ -477,3 +477,12 @@ Die Sternbild-Linien wurden durch `LineSegments` mit `AdditiveBlending` und eine
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 53 (29.12.2026 04:47, von Fifos KI)
+Vorher verstanden: Ich verbessere die visuelle Qualität des Himmels, indem ich die Sternpartikel mit kleineren Größen und variabler Opazität natürlicher gestalte und das Horizontleuchten durch eine feinere Segmentierung organisch abrunde. Dabei könnte durch die additive Mischung eine Überbelichtung entstehen, weshalb ich die Transparenzwerte sorgfältig ausbalanciere.
+
+Die Stern-Größen in `erzeugeSterne` wurden reduziert, um das Verklumpen zu verhindern, und die Horizont-Glow-Geometrie wurde verfeinert, um einen weicheren, weniger künstlichen Übergang zu erzeugen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
