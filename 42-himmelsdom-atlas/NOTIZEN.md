@@ -10025,3 +10025,12 @@ Shader-Registry um dynamische Hot-Reload- und Rekompilierungslogik erweitert, si
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1074 (29.12.2026 09:42)
+Vorher verstanden: Der Meilenstein M274 war auf dem Foto nicht verifizierbar und zwei Funktionen wurden nie aufgerufen; wir binden konfiguriereTemporalStabilitaet sowie verfeinereClusterLeuchten aktiv ein und machen die Shader-Registry samt dynamischem Hot-Reload-Inspektor direkt auf dem Bildschirm sichtbar.
+
+konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten angebunden, Shader-Registry Panel als transparentes Live-Diagnosefenster integriert und automatischen Hot-Reload-Sync aktiviert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
