@@ -10300,3 +10300,12 @@ Ich habe die `aktualisiereAtmosphaere`-Funktion in `atmosphaere.js` verfeinert, 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einer Benutzeroberfläche in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu komplett leer und schwarz; es sind keinerlei Sterne oder astronomische Objekte erkennbar. Die Benutzeroberfläche ist zwar funktional und gut platziert, aber der Hauptinhalt der 3D-Szene fehlt vollständig. Behebe genau das.
 ```
+
+## Teil 1104 (29.12.2026 20:11)
+Vorher verstanden: Der aktuelle Stand zeigt einen schwarzen Bildschirm, da das `erzeugeSternenfeld` und die Kamera-Einstellungen in `index.html` nicht optimal synchronisiert sind. Ich werde die Kamera-Position und die Szenen-Initialisierung in `index.html` korrigieren, um sicherzustellen, dass die Sterne im Sichtfeld liegen und das Rendering stabil ist.
+
+Kamera-Distanz auf (300, 300, 600) korrigiert, `himmel.js` Import-Aufruf stabilisiert und Licht-Intensität leicht angepasst, um das Sternenfeld sofort sichtbar zu machen.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit UI-Elementen in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Die Szene wirkt wie eine nicht geladene oder fehlerhafte Visualisierung, da nur die Benutzeroberfläche sichtbar ist. Behebe genau das.
+```
