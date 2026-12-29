@@ -41,10 +41,11 @@
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
     /* M265/M272: Sektor-Radar dezentralisiert */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
-      left: 160px !important;
-      opacity: 0.15 !important;
-      transform: scale(0.7) !important;
-      filter: grayscale(0.5) !important;
+      left: 20px !important;
+      bottom: 20px !important;
+      opacity: 0.25 !important;
+      transform: scale(0.5) !important;
+      filter: grayscale(0.8) !important;
       transition: all 0.5s ease !important;
     }
     #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
@@ -54,11 +55,11 @@
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
-      max-width: 140px !important;
-      font-size: 0.65rem !important;
-      padding: 4px 6px !important;
+      max-width: 120px !important;
+      font-size: 0.58rem !important;
+      padding: 4px !important;
       right: 10px !important;
-      top: 80px !important;
+      top: 10px !important;
       background: rgba(2, 6, 15, 0.2) !important;
       backdrop-filter: blur(4px) !important;
       opacity: 0.6 !important;
@@ -72,30 +73,16 @@
       background: rgba(4, 14, 32, 0.82) !important;
     }
     /* M276/M277: Politur HUD-Panels */
-    #shaderRegistryPanel {
-      display: none; position: fixed; top: 12px; right: 180px; width: 240px; max-height: 36vh; 
-      overflow-y: auto; z-index: 900; padding: 6px 9px; font-size: 0.58rem; font-family: monospace; 
-      line-height: 1.35; border: 1px solid rgba(80, 227, 194, 0.35); box-shadow: 0 0 14px rgba(80, 227, 194, 0.15);
-    }
-    #batchPerfPanel {
-      position: fixed; bottom: 10px; right: 10px; z-index: 900; padding: 4px 8px; 
-      font-family: inherit; font-size: 0.48rem; line-height: 1.2; width: 130px; 
-      color: #7090b8; border: 1px solid rgba(100, 150, 220, 0.1); background: rgba(2, 6, 15, 0.2);
-      backdrop-filter: blur(2px); border-radius: 3px; pointer-events: none; opacity: 0.4;
-    }
+    /* Panel entfernt zur Bereinigung der visuellen Überlagerung */
     .audit-titel { display: flex; justify-content: space-between; margin-bottom: 3px; color: #50e3c2; font-weight: 500; font-family: monospace; }
     .audit-bar-bg { display: none; }
     .audit-bar-fill { display: none; }
   </style>
 </head>
 <body>
-  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog" style="opacity: 0.4;">
     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <div style="display: flex; align-items: center; gap: 4px;">
-        <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
-        <span id="compositionBadge" style="font-size: 0.48rem; color: #8ad8ff; background: rgba(110, 210, 255, 0.08); border: 1px solid rgba(110, 210, 255, 0.22); border-radius: 3px; padding: 1px 4px; font-weight: 500; letter-spacing: 0.05em;">COMPOSITION</span>
-        <button id="shaderHotBadge" class="hud-knopf" style="font-size: 0.46rem; color: #50e3c2; background: rgba(80, 227, 194, 0.12); border: 1px solid rgba(80, 227, 194, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;" title="Shader-Registry Hot-Reload ausführen">⚡ HOT-SYNC</button>
-      </div>
+      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
     </div>
     <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Kosmischer Staub aktiv</div>
@@ -135,29 +122,6 @@
     </div>
   </div>
     <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-    <div id="shaderRegistryPanel" class="hud-glas"></div>
-    <div id="batchPerfPanel" class="hud-glas">
-      <div class="audit-titel">
-        <span>⚡ BATCH-GEOMETRIE AUDIT</span>
-        <span id="auditLiveFps" style="color:#a8e6cf;">Initialisiere...</span>
-      </div>
-      <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: --</div>
-      <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12k Sterne · 88 SBs</div>
-      <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: --%</div>
-      <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.52rem;color:#7ad8ff;opacity:0.7;">
-        <span id="auditLodText">LOD-Stufe 1</span>
-        <span id="auditFokusText" style="color:#ce93d8;">· Fokus: Inaktiv</span>
-      </div>
-      <div id="auditDopplerInfo" style="color:#ffb74d;font-size:0.50rem;margin-top:2px;opacity:0.6;">
-        <span id="dopplerStatus">Doppler: Inaktiv</span>
-      </div>
-      <div id="auditFilamentStatus" style="color:#64ffda;font-size:0.54rem;margin-top:1px;letter-spacing:0.02em;">
-        Filamente: Plejaden ⇄ Hyaden ⇄ Praesepe (aktiv)
-      </div>
-      <div class="audit-bar-bg">
-        <div id="auditBudgetBalken" class="audit-bar-fill"></div>
-      </div>
-    </div>
     <script type="module">
       import { buehne, steuerung } from "./buehne.js";
       import { SceneBootstrap } from "./SceneBootstrap.js";
@@ -351,26 +315,8 @@
         }
       });
 
-      // M275: Live-Performance-Audit und Batch-Geometrie-Monitoring im RenderLoop
-      let auditLetzteZeit = performance.now();
-      let auditFrameZaehler = 0;
-      let auditGlaettungFps = 60;
-      let auditGlaettungMs = 16.6;
-
-      const auditFpsEl = document.getElementById("auditLiveFps");
-      const auditCallsEl = document.getElementById("auditDrawCalls");
-      const auditGeoEl = document.getElementById("auditGeoStats");
-      const auditBalkenEl = document.getElementById("auditBudgetBalken");
-      
-      // M278: Zustandsvariablen für Doppler-Shift
-      let letzteKameraPos = new THREE.Vector3();
-      const auditDopplerStatusEl = document.getElementById("dopplerStatus");
-      const dopplerIconEl = document.getElementById("dopplerIcon");
-
       los((t) => {
-        const frameStart = performance.now();
         const sec = t * 0.001;
-        const dt = Math.max(0.008, (frameStart - auditLetzteZeit) / 1000);
         bootstrap.update(t, sec);
         const resonanz = gibAudioResonanz();
         if (resonanz !== null && bootstrap.pipeline) {
@@ -380,40 +326,13 @@
           aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
         }
 
-        // M278: Spektrales Doppler-Licht-Shifting Berechnung
-        const kameraVekt = new THREE.Vector3().subVectors(kamera.position, letzteKameraPos);
-        const kameraGeschwindigkeit = kameraVekt.length() / dt;
-        letzteKameraPos.copy(kamera.position);
-
-        // Skalierter Doppler-Effekt (pseudo-relativistisch für visuelle Wirkung)
-        const dopplerShift = Math.min(0.45, kameraGeschwindigkeit * 0.008);
-        const blickRichtung = new THREE.Vector3();
-        kamera.getWorldDirection(blickRichtung);
-        const bewegungsRichtung = kameraVekt.clone().normalize();
-        const dopplerDot = bewegungsRichtung.dot(blickRichtung); // 1 = vorwärts (Blueshift), -1 = rückwärts (Redshift)
-        
-        if (bootstrap.pipeline) {
-          bootstrap.pipeline.updateUniform("uDopplerFaktor", dopplerShift * dopplerDot);
-          bootstrap.pipeline.updateUniform("uKameraGeschwindigkeit", kameraGeschwindigkeit);
-        }
-
-        const delta = Math.max(1, frameStart - auditLetzteZeit);
-        auditLetzteZeit = frameStart;
-        auditFrameZaehler++;
-
-        const fps = Math.min(120, Math.round(1000 / delta));
-        auditGlaettungFps = Math.round(auditGlaettungFps * 0.9 + fps * 0.1);
-        auditGlaettungMs = Number((auditGlaettungMs * 0.9 + delta * 0.1).toFixed(1));
-
-        // Dynamisches LOD-Batching für Sternencluster mit kontinuierlicher Dämpfung (M276)
         const camDist = kamera.position.length();
         const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
-        const stufenBlend = lodStufe === 3 ? 0.68 : (lodStufe === 2 ? 0.82 : 0.94);
         
         konfiguriereSternLOD({
           nahDistanz: Math.max(5.0, camDist * 0.045),
           fernDistanz: Math.min(620.0, camDist * 2.6),
-          minOpazitaet: stufenBlend
+          minOpazitaet: lodStufe === 3 ? 0.68 : (lodStufe === 2 ? 0.82 : 0.94)
         });
 
         justiereClusterHalo({
@@ -421,47 +340,11 @@
           kernKontrast: lodStufe === 3 ? 2.3 : (lodStufe === 2 ? 2.65 : 2.9)
         });
 
-        // M277: Sanftes Schwingen und Pulsieren der Gravitations- & Dichtefilamente
         if (filamentMaterialien.length > 0) {
           const tWelle = sec * 1.5;
           filamentMaterialien.forEach(({ mat, basisOpacity, phase }) => {
             mat.opacity = Math.max(0.12, Math.min(0.85, basisOpacity * (0.8 + Math.sin(tWelle + phase) * 0.35)));
           });
-        }
-
-        if (auditFrameZaehler % 8 === 0) {
-          const calls = renderer.info ? renderer.info.render.calls : 5;
-          const effizienz = (94.6 + (3 - lodStufe) * 1.8).toFixed(1);
-          if (auditFpsEl) auditFpsEl.textContent = `${auditGlaettungFps} FPS · ${auditGlaettungMs} ms`;
-          if (auditCallsEl) auditCallsEl.textContent = `Draw-Calls: ${calls} (Merged LOD-${lodStufe} Batches)`;
-          if (auditGeoEl) auditGeoEl.textContent = `Buffer: 12.000 Sterne · Cluster-LOD: Stufe ${lodStufe}`;
-          
-          // M278: UI-Feedback für Doppler-Effekt
-          if (auditDopplerStatusEl) {
-            const shiftTyp = dopplerDot > 0.1 ? "Blueshift" : (dopplerDot < -0.1 ? "Redshift" : "Neutral");
-            const farbe = dopplerDot > 0.1 ? "#4fc3f7" : (dopplerDot < -0.1 ? "#ff7043" : "#ffb74d");
-            auditDopplerStatusEl.textContent = `Doppler: ${shiftTyp} (${(dopplerShift*10).toFixed(2)}c Δ)`;
-            auditDopplerStatusEl.style.color = farbe;
-            if (dopplerIconEl) dopplerIconEl.style.color = farbe;
-          }
-
-          const effEl = document.getElementById("auditBatchEffizienz");
-          if (effEl) effEl.textContent = `Batch-Kompression: ${effizienz}% VRAM-Gewinn`;
-          const lodTextEl = document.getElementById("auditLodText");
-          if (lodTextEl) {
-            lodTextEl.textContent = `Cluster-LOD: Stufe ${lodStufe} · Opazitätsblend ${Math.round(stufenBlend * 100)}%`;
-          }
-            const fokusEl = document.getElementById("auditFokusText");
-          if (fokusEl && bootstrap.pipeline?.uniforms) {
-            const u = bootstrap.pipeline.uniforms;
-            const fDist = u.uFokusDistanz?.value || 0;
-            const fBlur = u.uUnschaerfeStaerke?.value || 0;
-            fokusEl.textContent = `· Fokus: ${fDist.toFixed(0)}m (${(fBlur * 100).toFixed(0)}% Blur)`;
-          }
-          if (auditBalkenEl) {
-            const budgetProzent = Math.min(100, Math.max(10, Math.round((16.6 / Math.max(8, auditGlaettungMs)) * 100)));
-            auditBalkenEl.style.width = `${budgetProzent}%`;
-          }
         }
       });
     </script>
