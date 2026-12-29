@@ -40,19 +40,20 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Zarter atmosphärischer Glow am unteren Horizont, tiefere Farben für mehr Kontrast
-  const horGeom = new THREE.SphereGeometry(390, 64, 64, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48);
+  // Zarter atmosphärischer Glow am unteren Horizont – weicher Übergang zum dunklen Himmel
+  const horGeom = new THREE.SphereGeometry(390, 64, 64, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45);
   const horPos = horGeom.attributes.position;
   const horColors = new Float32Array(horPos.count * 3);
   for (let i = 0; i < horPos.count; i++) {
     const y = horPos.getY(i);
-    const t = Math.pow(Math.max(0, (y + 390) / 60), 2.0);
-    horColors[i * 3] = 0.02 * t;
-    horColors[i * 3 + 1] = 0.06 * t;
-    horColors[i * 3 + 2] = 0.15 * t;
+    // y geht von -390 (unten) bis ca. -320 (oben) – sanfteres Ausblenden mit Exponent 1.5
+    const t = Math.pow(Math.max(0, (y + 390) / 80), 1.5);
+    horColors[i * 3] = 0.03 * t;
+    horColors[i * 3 + 1] = 0.08 * t;
+    horColors[i * 3 + 2] = 0.18 * t;
   }
   horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
-  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
+  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false });
   const horizont = new THREE.Mesh(horGeom, horMat);
   szene.add(horizont);
 
