@@ -2,14 +2,14 @@ export function erzeugeHimmelsGitternetz(szene) {
   if (!szene || szene.getObjectByName("HimmelsdomGitter")) return;
   const g = new THREE.Group();
   g.name = "HimmelsdomGitter";
-  g.visible = true;
+  g.visible = false;
   const r = 93.0;
   g.rotation.x = -0.409;
   
   const mat = new THREE.LineBasicMaterial({ 
     color: 0x70a0ff, 
     transparent: true, 
-    opacity: 0.22, 
+    opacity: 0.13, 
     depthWrite: false, 
     blending: THREE.AdditiveBlending 
   });
@@ -45,7 +45,7 @@ export function erzeugeHimmelsGitternetz(szene) {
   const orientMat = new THREE.LineBasicMaterial({ 
     color: 0xffaa44, 
     transparent: true, 
-    opacity: 0.65, 
+    opacity: 0.42, 
     depthWrite: false, 
     blending: THREE.AdditiveBlending 
   });
