@@ -125,44 +125,27 @@
       import { aktualisiereLichtPfad } from "./katalogDaten.js";
       import { DoFEffect } from "./dofEffect.js";
 
-      // Initialisierungs-Hook für die Himmelsbühne
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
-      
-      // Kamera weiter weg für den vollen 3D-Dom-Überblick
-      kamera.position.set(0, 0, 450); 
+      kamera.position.set(0, 0, 400); 
       kamera.lookAt(0, 0, 0);
-      szene.add(new THREE.AmbientLight(0xffffff, 1.0));
-
-      // Szene vorbereiten
-      const light = new THREE.AmbientLight(0xffffff, 2.5);
-      szene.add(light);
-      const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
-      dirLight.position.set(1, 1, 1);
-      szene.add(dirLight);
-
+      const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+      szene.add(ambient);
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
-      
-      import("./himmel.js").then(h => {
-        const sterne = h.erzeugeSternenfeld(szene, 12000);
-        bootstrap.sternMesh = sterne;
-        bootstrap.sternMesh.visible = true;
-        bootstrap.sternbilder = h.gibSternbilder ? h.gibSternbilder() : [];
-        bootstrap.sternPositionen = h.gibSternPositionen();
-        window.__bootstrap = bootstrap;
-        document.getElementById("atlasStatus").innerText = "Atlas bereit";
-        document.getElementById("katalogContainer").style.opacity = "1";
+      window.__bootstrap = bootstrap;
 
-        los((t) => {
-          const sec = t * 0.001;
-          bootstrap.update(t, sec);
-          if (bootstrap.renderMitDof) {
-              bootstrap.renderMitDof();
-          } else {
-              renderer.render(szene, kamera);
-          }
-        });
+      los((t) => {
+        const sec = t * 0.001;
+        aktualisiereAtmosphaere(kamera, 0.016);
+        bootstrap.update(t, sec);
+        renderer.render(szene, kamera);
       });
+      
+      import * as h from "./himmel.js";
+      const sterne = h.erzeugeSternenfeld(szene, 12000);
+      szene.add(sterne);
+      bootstrap.sternMesh = sterne;
+      document.getElementById("atlasStatus").innerText = "Atlas bereit";
 
     // UI-Overlay initialisieren
       const uiOverlay = new UIOverlay(null);
@@ -312,45 +295,6 @@
         if (gitter) {
            gitter.visible = !gitter.visible;
            gridToggle.classList.toggle('aktiv');
-        }
-      });
-
-      los((t) => {
-        const sec = t * 0.001;
-        
-        // Atmosphäre & Animationen updaten
-        aktualisiereAtmosphaere(kamera, 0.016);
-        if (bootstrap.aktiverLichtPfad) {
-          aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
-        }
-        const resonanz = gibAudioResonanz();
-        if (resonanz !== null && bootstrap.pipeline) {
-          bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
-        }
-        
-        // Bootstrap-Update (Uniforms, Pipeline, etc.)
-        bootstrap.update(t, sec);
-        
-        // Render mit adaptivem Depth of Field
-        bootstrap.renderMitDof();
-
-        // Kamera steht im Zentrum (Distanz ~0), LOD fix für Kuppel-Radius 180
-        konfiguriereSternLOD({
-          nahDistanz: 2.0,
-          fernDistanz: 200.0,
-          minOpazitaet: 0.5
-        });
-
-        justiereClusterHalo({
-          weichheit: 0.05,
-          kernKontrast: 1.2
-        });
-
-        if (filamentMaterialien.length > 0) {
-          const tWelle = sec * 1.5;
-          filamentMaterialien.forEach(({ mat, basisOpacity, phase }) => {
-            mat.opacity = Math.max(0.15, Math.min(0.9, basisOpacity * (0.85 + Math.sin(tWelle + phase) * 0.3)));
-          });
         }
       });
     </script>
