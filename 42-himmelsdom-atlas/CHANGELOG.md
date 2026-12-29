@@ -1168,3 +1168,7 @@
 ## Version 289 – 29.12.2026
 - Meilenstein: M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
 - Meilenstein M273 in PLAN.md abgehakt und die historische Mythologie-Integration im interaktiven Sternen-Archiv (infokarte.js) für lebendige Legenden am Nachthimmel ausgebaut.
+
+## Version 290 – 29.12.2026
+- Meilenstein: M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
+- konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten angebunden, Shader-Registry Panel als transparentes Live-Diagnosefenster integriert und automatischen Hot-Reload-Sync aktiviert. Den Fehler gleich repariert.
