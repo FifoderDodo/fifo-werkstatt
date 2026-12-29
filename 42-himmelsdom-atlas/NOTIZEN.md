@@ -10126,3 +10126,12 @@ Die `TypeError`-Fehler traten auf, weil `atmosphaere.js` `holeUniform` aufrief, 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als sehr feine, teils überstrahlte Punkte dargestellt, die in der Mitte teilweise zu diffusen Clustern verschwimmen. Die UI-Elemente am linken Rand und rechts unten decken relevante Bildbereiche ab. Es gibt keine direkten Abschneidungen des Hauptmodells, aber das UI ist sehr domina Behebe genau das.
 ```
+
+## Teil 1085 (29.12.2026 13:59)
+Vorher verstanden: Implementierung eines interaktiven Tiefen-Fokus (Depth of Field), der den Hintergrund weichzeichnet, sobald ein Sternbild ausgewählt wird. Dabei werden potenzielle TypeErrors in `atmosphaere.js` durch stabilere Uniform-Abfragen abgefangen und die Fokus-Parameter sanft interpoliert.
+
+`uUnschaerfeStaerke` und `uFokusDistanz` werden nun dynamisch in `kameraSteuerung.js` gesteuert, um beim Fokussieren eines Sternbildes einen Bokeh-Effekt zu erzeugen. In `atmosphaere.js` wurden Sicherheitsabfragen für die Shader-Registry hinzugefügt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise als zu große, unscharfe Lichtklumpen statt als feine Lichtpunkte. Die Menüs und UI-Elemente nehmen zwar Platz ein, verdecken aber keine kritischen Hauptbereiche des 3D-Modells. Die Lesbarkeit der kleinen Beschriftungen ist aufgrund der Transparenz und der Hin Behebe genau das.
+```
