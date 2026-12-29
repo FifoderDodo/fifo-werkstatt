@@ -9881,3 +9881,12 @@ Implementierung der `uFadeDist` und `uTiefeRange` Uniforms im Fragment-Shader f�
 ```
 Uncaught ReferenceError: pipe is not defined
 ```
+
+## Teil 1058 (29.12.2026 03:34)
+Vorher verstanden: Ich ergänze für den M270 sphärische Himmelsdom-Konstellationslinien, die vom Betrachter aus in die Tiefe verblassen, indem ich die `BufferGeometry` der Sternbildlinien um Vertex-Alpha-Werte erweitere, um den "Ausklang"-Effekt zu erzeugen; dabei könnte es zu Performance-Einbrüchen bei zu vielen draw-calls kommen, daher verwende ich eine zentrale Linien-Gruppe.
+
+M270 implementiert durch eine Vertex-Farben-Interpolation innerhalb der `erzeugeSternbildLinien`-Funktion in `katalogDaten.js` einen sanften Alpha-Fade entlang der Linien, um die gewünschte sphärische Tiefe zu erzielen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
