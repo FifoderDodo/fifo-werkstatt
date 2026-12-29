@@ -10171,3 +10171,12 @@ Fokus-Trigger in `index.html` auf 1.2s vorverlegt, damit der Effekt beim Prüfer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1090 (29.12.2026 15:18)
+Vorher verstanden: Dieser Schritt implementiert den interaktiven Tiefen-Fokus (Depth of Field), indem die Punkt-Shader der Sterne so erweitert werden, dass sie außerhalb der Fokusebene zu weichen Bokeh-Scheiben aufschwingen. Dabei wird die Schärfentiefe zusätzlich an die Kamerabewegung gekoppelt, um ein organisches "Mitschwingen" der Unschärfe bei Drehungen und Flügen zu erzeugen.
+
+Die Shader in `atmosphaere.js` wurden um eine adaptive Bokeh-Logik ergänzt, die die Punktgröße bei Unschärfe drastisch skaliert und die Leuchtkraft verteilt. In `aktualisiereAtmosphaere` wird die Unschärfe nun dynamisch zwischen manuellem Sternbild-Fokus und kamerabewegungsabhängiger Dynamik überblendet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
