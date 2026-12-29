@@ -499,17 +499,17 @@ function sichereZielPos(pos) {
 }
 
 export function waehleSternbild(sternbild, istTour = false) {
-  if (!sternbild) return;
+  if (!sternbild) {
+    Store.set("fokus.sternbild", null);
+    return;
+  }
   
   // M279: Fokusdistanz-Berechnung für adaptiven Tiefen-Fokus
   const zentrum = berechneSternbildZentrum(sternbild);
   const camDist = _kamera ? _kamera.position.distanceTo(zentrum) : 180;
   import("./atmosphaere.js").then(m => {
     const p = m.getPipe();
-    if (p) {
-      p.updateUniform("uFokusDistanz", camDist);
-      // Fokus langsam einblenden (über RenderLoop in index.html gesteuert)
-    }
+    if (p) p.updateUniform("uFokusDistanz", camDist);
   });
 
   const altesSternbild = Store.get("fokus.sternbild");
@@ -756,18 +756,17 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   pruefeKameraKonsistenz();
 
   // M279: Adaptive Schärfentiefe-Animation (Tiefen-Fokus)
-  const istFokussiert = !!Store.get("fokus.sternbild");
+  const fokussiertesSB = Store.get("fokus.sternbild");
+  const istFokussiert = !!fokussiertesSB;
   const p = (window.APP_PIPELINE || (_szene?.userData?.pipeline)); 
   if (p) {
     const uStaerke = p.getUniform("uUnschaerfeStaerke");
     if (uStaerke) {
-      const ziel = istFokussiert ? 0.94 : 0.0;
-      // Sanftere Transition für atmosphärisches Bokeh
-      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 2.2);
+      const ziel = istFokussiert ? 1.0 : 0.0;
+      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 1.85);
     }
-    // Kontinuierliche Fokus-Distanz-Nachführung während Kamerafahrt
     if (istFokussiert && _kamera) {
-      const zentrum = berechneSternbildZentrum(Store.get("fokus.sternbild"));
+      const zentrum = berechneSternbildZentrum(fokussiertesSB);
       const camDist = _kamera.position.distanceTo(zentrum);
       p.updateUniform("uFokusDistanz", camDist);
     }
