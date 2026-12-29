@@ -10079,3 +10079,12 @@ M276 abgehakt und Politur-Meilenstein für HUD-Refactoring ergänzt; in `index.h
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1080 (29.12.2026 11:35)
+Vorher verstanden: Wir fügen sichtbare Gravitations- und Dichtefilamente (Gezeitenbrücken und Gasfäden) zwischen den Sternhaufen-Kernen Plejaden, Hyaden und Praesepe ein; dabei darf die Szenen-Performance nicht einbrechen und bestehende Shader dürfen nicht gestört werden.
+
+M277 umgesetzt: Gravitations- und Gezeiten-Dichtefilamente zwischen Plejaden, Hyaden und Praesepe modelliert, mit sanft pulsierendem Filament-Shader/Glanz im RenderLoop und HUD-Anzeige. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
