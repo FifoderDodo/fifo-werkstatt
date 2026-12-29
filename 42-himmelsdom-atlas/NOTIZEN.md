@@ -10399,3 +10399,12 @@ Kamera von z=400 auf z=100 gerückt (innerhalb der Himmelsdom-Radius 180), `boot
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen UI-Element in der oberen linken Ecke, das 'Sternenwelt lädt...' anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu vollständig leer und schwarz; das beabsichtigte Bild (der Sternenhimmel) wird nicht geladen oder angezeigt; das UI-Element ist sehr klein und bietet keinen inhaltlichen Mehrwert; ein störender schwarzer Balken ist am unteren Rand sichtbar. Behebe genau das.
 ```
+
+## Teil 1115 (29.12.2026 23:10, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt die fehlerhaften Modul-Importe auf nicht existierende Dateien (`dofEffect.js` und `himmelsKompass.js`), korrigiert die Kamerapositionierung vor dem Aufruf von `steuerung()` und bindet `bootstrap.initialisieren()` sowie `bootstrap.update()` in die Render-Schleife ein, damit der Sternenhimmel wieder sichtbar wird; schiefgehen kann dabei, dass ungenutzte Exporte oder fehlende In
+
+Fehlende Importe (`dofEffect.js` in `index.html`, `himmelsKompass.js` in `SceneBootstrap.js`) sowie die ungenutzten Funktionen `aktiviereSektorHighlight` und `deaktiviereSektorHighlights` in `himmel.js` entfernt, Kamera vor `steuerung()` auf `(0, 18, 145)` gesetzt und `bootstrap.initialisieren()`/`bootstrap.update()` im Render-Loop aktiviert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
