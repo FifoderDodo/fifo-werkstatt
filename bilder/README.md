@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenpark
+2026-12-29
+
+![Sternenpark](20261229-135025.svg)
+
 ### Kometen-Kitsch im Park
 2026-12-29
 
