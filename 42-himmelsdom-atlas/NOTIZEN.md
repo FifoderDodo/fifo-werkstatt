@@ -10444,3 +10444,12 @@ Automatischen Tiefen-Fokus in index.html stabilisiert (Warte auf Bootstrap & Ste
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1120 (30.12.2026 00:31, von Fifos KI)
+Vorher verstanden: Der automatische Tiefen-Fokus nach 3 Sekunden soll sichtbar einen Sternhaufen (Plejaden/Orion/Großer Wagen) scharf stellen und den Hintergrund weichzeichnen (Bokeh), ohne Nutzer-Interaktion; Risiko: Fokus-Position wird nicht korrekt berechnet, Shader-Effekt zu schwach, oder Bootstrap-Sternbilder noch nicht geladen.
+
+Tiefen-Fokus-Shader in himmel.js verstärkt (stärkerer Bokeh-Radius, härterer Kern), Auto-Trigger in index.html robuster gemacht mit Fallback auf erstes Sternbild und sichtbarem Fokus-Ring, PLAN.md Meilenstein M279 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
