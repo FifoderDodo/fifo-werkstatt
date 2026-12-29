@@ -122,8 +122,8 @@
 - [x] M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
 - [x] Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
 - [x] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
-- [ ] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
+- [x] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - [ ] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 
 ## Nächstes Mal
-Die Gravitations- und Dichtefilamente zwischen Plejaden, Hyaden und Praesepe leuchten organisch und pulsieren dezent im 3D-Dom. Beim nächsten Meilenstein M278 realisieren wir spektrales Doppler-Licht-Shifting bei dynamischen Kamerafahrten durch die Cluster.
+Der spektrale Doppler-Effekt reagiert dynamisch auf die Kamerabewegung und färbt die Sterne bei schneller Fahrt ein. Beim nächsten Meilenstein M279 implementieren wir einen interaktiven Tiefen-Fokus, der den Hintergrund bei Sternbild-Inspektion weichzeichnet.
