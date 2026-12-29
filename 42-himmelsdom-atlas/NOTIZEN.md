@@ -9863,3 +9863,12 @@ Implementierung des weichen Tiefenverlaufs für Verbindungslinien in `katalogDat
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1056 (29.12.2026 03:16)
+Vorher verstanden: Dieser Schritt implementiert in `katalogDaten.js` innerhalb des `SternbildLinien`-Shaders eine distanzbasierte, sphärische Fading-Logik und verstärkt die Tiefenwirkung durch eine harmonische Opazitäts-Verjüngung. Dabei kann es passieren, dass Linien bei ungünstiger Kameraperspektive flackern oder durch die Additive-Blending-Logik zu dominant werden, was durch das `depthTest`-Flag und eine optimier
+
+Implementierung der `M270`-Logik im `SternbildLinien`-FragmentShader, die über den `vTiefe`-Varying einen weichen, sphärischen Übergang schafft und die Gesamtharmonie durch ein distanzabhängiges Dist-Fade-Modul stabilisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
