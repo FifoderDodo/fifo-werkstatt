@@ -283,8 +283,8 @@ const FUNKEL_VERTEX_SHADER = `
     float basisGroesse = 48.0 / (1.0 + dist * 0.018);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise; Obergrenze gesenkt gegen Klumpen
-    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 1.75), 0.8, 16.0);
+    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise; Obergrenze moderat für filigrane Optik
+    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 1.25), 0.8, 10.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -571,6 +571,22 @@ export function konfiguriereTemporalStabilitaet(opt = {}) {
 export function aktualisiereAtmosphaere(kamera, dt) {
   const zeit = performance.now() * 0.001;
   safeUpdate("uZeit", zeit);
+
+  // M279: Interaktiver Tiefen-Fokus (DoF) basierend auf Sternbild-Fokus
+  const fokussiertesSB = Store.get("fokus.sternbild");
+  const p = getPipe();
+  if (p) {
+    const uStaerke = p.holeUniform("uUnschaerfeStaerke");
+    if (uStaerke) {
+      const ziel = fokussiertesSB ? 0.82 : 0.0;
+      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 2.1);
+    }
+    if (fokussiertesSB && kamera) {
+      // Fokus auf die ungefähre Stern-Sphäre (R=90) aus Kameraperspektive
+      const dist = kamera.position.length();
+      safeUpdate("uFokusDistanz", Math.max(10.0, dist - 60.0));
+    }
+  }
 
   if (!_horizontMesh && kamera?.parent) {
     erzeugeAtmosphaerenHorizont(kamera.parent);
