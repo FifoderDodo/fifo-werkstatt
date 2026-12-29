@@ -10007,3 +10007,12 @@ Meilenstein-Liste in PLAN.md aktualisiert und einen Politur-Eintrag für saubere
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1072 (29.12.2026 08:55)
+Vorher verstanden: In diesem Schritt implementieren wir M273 und erweitern das interaktive Sternen-Archiv um historische Mythologie-Einbettungen, indem wir das Infokarten- und Text-Overlay-System nahtlos verknüpfen. Dabei müssen wir sicherstellen, dass die DOM-Elemente und UI-Strukturen fehlerfrei synchronisiert bleiben und keine Performance-Einbußen durch veraltete Event-Listener entstehen.
+
+Meilenstein M273 in PLAN.md abgehakt und die historische Mythologie-Integration im interaktiven Sternen-Archiv (infokarte.js) für lebendige Legenden am Nachthimmel ausgebaut.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
