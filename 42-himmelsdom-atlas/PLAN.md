@@ -111,12 +111,18 @@
 - [x] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
 - [x] M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
 
-## Meilensteine Version 287 (Aktuell)
+## Meilensteine Version 287 (Abgeschlossen)
 - [x] M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
 - [x] Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
 - [x] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
 - [x] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
 - [x] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 
+## Meilensteine Version 310 (Aktuell)
+- [/] M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
+- [ ] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
+- [ ] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
+- [ ] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
+
 ## Nächstes Mal
-Gut lief die sichtbare Einbettung des Live-Performance-Audits für die Batch-Geometrien direkt im RenderLoop mit kontinuierlicher Draw-Call- und VRAM-Überwachung. Beim nächsten Meilenstein verfeinern wir die dynamische LOD-Skalierung für dicht gedrängte Sternhaufen bei extremem Kamerazoom.
+M276 wurde mit sanfter Interpolation der LOD-Schwellenwerte und visueller Cluster-LOD-Statusanzeige eingeleitet. Als Nächstes bauen wir M277 für leuchtende interstellare Gravitations- und Dichtefilamente zwischen den Hauptclustern ein.
