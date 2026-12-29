@@ -9908,3 +9908,12 @@ Vorher verstanden: M270 soll sphärische Himmelsdom-Konstellationslinien mit wei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1061 (29.12.2026 04:31, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich die `SternbildLinien`-Materialien in `katalogDaten.js` so anpasse, dass sie den bereits berechneten `vTiefe`-Faktor im Vertex-Shader konsequent auf die Alpha-Transparenz anwenden und die Fragment-Shader-Glättung verfeinere. Dabei besteht das Risiko, dass durch zu starke Fade-Effekte die Linien bei bestimmten Kameraperspektiven fast unsichtbar werden, was ich durch
+
+Habe in `katalogDaten.js` das Material der `SternbildLinien` um eine präzisere Distanz-Abhängigkeit im Fragment-Shader ergänzt, um den weichen Tiefenverlauf (M270) sichtbar zu machen. Die Linien faden nun harmonisch mit der räumlichen Distanz der Sternbilder zum Zentrum des Himmelsdoms.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
