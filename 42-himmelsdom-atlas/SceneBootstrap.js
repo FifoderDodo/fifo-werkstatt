@@ -1,6 +1,5 @@
 import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub } from "./himmel.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
-import { erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben, aktiviereSternFunkeln } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
@@ -98,10 +97,6 @@ export class SceneBootstrap {
 
     // 4. Orientierungssysteme & Interaktion
     erzeugeHimmelsGitternetz(this.szene);
-    initialisiereHimmelsKompass();
-    erzeugeHimmelsRinge(this.szene);
-    initialisiereSektorRadar(STERNBILDER, sternPositionen);
-    initialisiereSternenLabels(this.szene);
 
     initialisiereKameraSteuerung({
       kamera: this.kamera,
@@ -145,9 +140,6 @@ export class SceneBootstrap {
     aktualisiereLinienWachstum(dt);
     aktualisiereMythologieKontur(dt);
     aktualisiereAtmosphaere(this.kamera, dt);
-    aktualisiereHimmelsKompass(this.kamera);
-    aktualisiereSektorRadar(this.kamera, 0);
-    aktualisiereSternenLabels(this.kamera);
     aktualisiereKameraSteuerung(dt); // M268 Kamera-Glaettung
     
     // Kamera-Sicherung
