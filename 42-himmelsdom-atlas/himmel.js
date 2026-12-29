@@ -93,13 +93,31 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
 
-  const mat = new THREE.PointsMaterial({
-    size: 1.1,
-    sizeAttenuation: true,
-    vertexColors: true,
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uZeit: { value: 1.0 } },
+    vertexShader: `
+      attribute float aGroesse;
+      attribute vec3 color;
+      varying vec3 vCol;
+      void main() {
+        vCol = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = aGroesse * (300.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vCol;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float a = smoothstep(0.5, 0.0, d);
+        gl_FragColor = vec4(vCol, a * 0.9);
+      }
+    `,
     transparent: true,
-    opacity: 0.88,
-    alphaTest: 0.2
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
 
   const mesh = new THREE.Points(geo, mat);
