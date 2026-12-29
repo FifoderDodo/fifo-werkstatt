@@ -10153,3 +10153,12 @@ Fokus-Shader in atmosphaere.js geschärft (höherer Kern-Exponent) und Punktgrö
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Partikel wirken teilweise wie unschöne, grobe Klumpen statt filigraner Punkte. Die Benutzeroberfläche am linken Rand nimmt zwar keinen massiven Platz ein, wirkt jedoch durch die dunkle Einbettung und die Platzierung der Textlabels teilweise etwas überladen. Es gibt keine direkten Über Behebe genau das.
 ```
+
+## Teil 1088 (29.12.2026 14:38)
+Vorher verstanden: Implementierung eines interaktiven Tiefen-Fokus-Effekts (Depth of Field), der den Hintergrund weichzeichnet, wenn ein Sternbild ausgewählt ist. Herausforderung ist die Balance zwischen Immersion (Bokeh) und visueller Klarheit (Vermeidung von Klumpenbildung).
+
+Tiefen-Fokus-Logik in `atmosphaere.js` integriert, die auf den globalen Store reagiert; Shader-Parameter für Bokeh verfeinert, um Überstrahlen/Klumpen zu verhindern. `PLAN.md` aktualisiert und Redundanzen bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
