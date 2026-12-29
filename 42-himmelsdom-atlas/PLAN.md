@@ -119,7 +119,8 @@
 - [x] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 
 ## Meilensteine Version 310 (Aktuell)
-- [/] M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
+- [x] M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
+- [x] Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
 - [ ] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
 - [ ] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - [ ] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
