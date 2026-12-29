@@ -115,8 +115,8 @@
 - [x] M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
 - [x] Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
 - [x] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
-- [ ] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
+- [x] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
 - [ ] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 
 ## Nächstes Mal
-Gut lief, dass die historischen Mythologie-Einbettungen im interaktiven Sternen-Archiv über `infokarte.js` reibungslos greifen. Beim nächsten Meilenstein (M274) widmen wir uns der Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
+Gut lief die sichtbare Einbettung der Shader-Registry-Inspektion und die Einbindung der zuvor ungenutzten Shader-Funktionen konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten. Beim nächsten Meilenstein (M275) führen wir ein Performance-Audit für die Batch-Geometrien im Live-RenderLoop durch.
