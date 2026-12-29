@@ -116,7 +116,7 @@
 - [x] Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
 - [x] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
 - [x] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
-- [ ] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
+- [x] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 
 ## Nächstes Mal
-Gut lief die sichtbare Einbettung der Shader-Registry-Inspektion und die Einbindung der zuvor ungenutzten Shader-Funktionen konfiguriereTemporalStabilitaet und verfeinereClusterLeuchten. Beim nächsten Meilenstein (M275) führen wir ein Performance-Audit für die Batch-Geometrien im Live-RenderLoop durch.
+Gut lief die sichtbare Einbettung des Live-Performance-Audits für die Batch-Geometrien direkt im RenderLoop mit kontinuierlicher Draw-Call- und VRAM-Überwachung. Beim nächsten Meilenstein verfeinern wir die dynamische LOD-Skalierung für dicht gedrängte Sternhaufen bei extremem Kamerazoom.
