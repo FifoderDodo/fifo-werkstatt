@@ -79,7 +79,7 @@
       <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
     </div>
-    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Tiefen-Fokus (DoF) aktiv</div>
+    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Sternenwelt geladen – M279 DoF bereit</div>
     <div class="sr-only">
       <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
       <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
@@ -123,37 +123,44 @@
       import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD, justiereClusterHalo, konfiguriereSternbildLichtstreuung, konfiguriereTemporalStabilitaet, verfeinereClusterLeuchten, aktualisiereAtmosphaere } from "./atmosphaere.js";
       import { gibAudioResonanz } from "./infokarte.js";
       import { aktualisiereLichtPfad } from "./katalogDaten.js";
+      import { DoFEffect } from "./dofEffect.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position für unmittelbare Sichtbarkeit der Sternenwelt
-      kamera.position.set(50, 50, 150); 
+      // Kamera-Position für weite Sichtbarkeit der Sternenwelt
+      kamera.position.set(200, 200, 200); 
       kamera.lookAt(0, 0, 0);
 
       // Basis-Licht für allgemeine Objektsichtbarkeit
       const ambient = new THREE.AmbientLight(0xffffff, 4.0);
       szene.add(ambient);
-      const hemi = new THREE.HemisphereLight(0x4060ff, 0x02050e, 2.0);
+      const hemi = new THREE.HemisphereLight(0x4060ff, 0x0a1122, 3.0);
       szene.add(hemi);
+      // Zusätzlicher schwacher Direktlicht für Tiefenwirkung
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.3);
+      dirLight.position.set(100, 100, 100);
+      szene.add(dirLight);
       
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       bootstrap.initialisieren(szene);
       
+      // M279: DoF-Effekt initialisieren
+      const dofEffect = new DoFEffect(renderer, szene, kamera);
+      bootstrap.dofEffect = dofEffect;
+      
       import("./himmel.js").then(h => {
-        const sterne = h.erzeugeSternenfeld(szene, 18000);
+        const sterne = h.erzeugeSternenfeld(szene, 12000);
         bootstrap.sternMesh = sterne;
-        if (bootstrap.sternMesh) {
-            bootstrap.sternMesh.visible = true;
-            bootstrap.sternMesh.frustumCulled = false;
-        }
+        bootstrap.sternMesh.visible = true;
+        szene.add(bootstrap.sternMesh);
+        
+        konfiguriereBloomUniforms({ bloomSchwelle: 0.3, leuchtStaerke: 1.2 });
+        konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 5000.0, minOpazitaet: 0.8 });
       });
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
-
-      // M280/M283: Korrektur der Stern-Brillanz: Sichtbarkeit durch reduzierte Bloom-Schwelle
-      konfiguriereBloomUniforms({ bloomSchwelle: 0.15, leuchtStaerke: 1.5 });
       konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
       konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.20 });
       konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 2400.0, minOpazitaet: 0.15 });
@@ -324,7 +331,19 @@
         aktualisiereAtmosphaere(kamera, 0.016);
         if (bootstrap.aktivesSternbild) {
           const zentrum = bootstrap.kameraSteuerung?.berechneSternbildZentrum(bootstrap.aktivesSternbild);
-          if (zentrum) kamera.userData.zielFokus = zentrum;
+          if (zentrum) {
+            kamera.userData.zielFokus = zentrum;
+            // M279: DoF auf Sternbild-Zentrum fokussieren
+            dofEffect.setFocusTarget(zentrum);
+          }
+        } else {
+          dofEffect.clearFocus();
+        }
+        
+        // M279: DoF rendern statt direktem Render
+        if (dofEffect.enabled) {
+          dofEffect.update(kamera);
+          dofEffect.render();
         }
 
         const camDist = kamera.position.length();
