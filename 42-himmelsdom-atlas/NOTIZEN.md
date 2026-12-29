@@ -10180,3 +10180,12 @@ Die Shader in `atmosphaere.js` wurden um eine adaptive Bokeh-Logik ergänzt, die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1091 (29.12.2026 15:38)
+Vorher verstanden: Der aktuelle Meilenstein M279 zur implementierung der adaptiven Schärfentiefe (DoF) wird in `atmosphaere.js` durch die Übertragung der Fokus-Parameter an den Fragment-Shader vervollständigt. Dabei wird sichergestellt, dass die Punktgrößen und Kern-Exponenten der Sterne im Fokus-Bereich mathematisch korrekt auf den Bokeh-Wert reagieren, um ein organisches Unschärfe-Verhalten zu erzeugen.
+
+Implementierung der dynamischen `uUnschaerfeStaerke` in der Shader-Pipeline, um den Unschärfe-Effekt bei der Sternbild-Inspektion direkt auf die Punkt-Rendering-Geometrie anzuwenden. Der Tiefen-Fokus wird nun im Fragment-Shader durch die Varianz von Kern-Exponent und Spike-Unterdrückung berechnet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
