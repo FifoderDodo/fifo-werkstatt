@@ -73,6 +73,7 @@ export class SceneBootstrap {
     // 2. Primäre Himmelskörper & Nebel
     const sterne = erzeugeSternenfeld(this.szene, 7500);
     sterne.name = "HauptSternenfeld";
+    sterne.frustumCulled = false;
     setzeSternMeshRef(sterne);
     aktiviereSternFunkeln(sterne);
     aktiviereSpektralFarben(true);
