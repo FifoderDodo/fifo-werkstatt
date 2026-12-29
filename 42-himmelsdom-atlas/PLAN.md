@@ -114,9 +114,9 @@
 ## Meilensteine Version 287 (Aktuell)
 - [x] M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
 - [x] Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
-- [ ] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
+- [x] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
 - [ ] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
 - [ ] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
 
 ## Nächstes Mal
-Gut lief, dass die Struktur des Composition-Layers und die Gitternetz-Stabilisierung reibungslos griffen. Beim nächsten Meilenstein (M273) integriere ich die historischen Mythologie-Einbettungen nahtlos in das bestehende UI- und Audio-Konzept.
+Gut lief, dass die historischen Mythologie-Einbettungen im interaktiven Sternen-Archiv über `infokarte.js` reibungslos greifen. Beim nächsten Meilenstein (M274) widmen wir uns der Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
