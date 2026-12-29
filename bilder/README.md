@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Die flüchtigen Flügel der Jungfer im Sternenlicht
+2026-12-29
+
+![Serie Himmelsdom: Die flüchtigen Flügel der Jungfer im Sternenlicht](20261229-093320.svg)
+
 ### Sternenwache im Frost
 2026-12-29
 
