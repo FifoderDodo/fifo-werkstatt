@@ -492,11 +492,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       void main() {
         float endeDist = abs(vEnde);
         float luecke = smoothstep(1.0, 0.86, endeDist);
-        // M270: Weicher Tiefenverlauf durch exponentielle Distanz-Dämpfung
-        float tiefeAlpha = pow(vTiefe, 2.5);
-        float verjuengung = mix(0.84, 1.0, 1.0 - endeDist * endeDist) * mix(0.68, 1.0, luecke);
-        vec3 farbe = mix(vC, vec3(0.95, 0.99, 1.0), 0.42 * vTiefe);
-        gl_FragColor = vec4(farbe, uOp * tiefeAlpha * verjuengung);
+        // M270: Sphärischer weicher Tiefenverlauf
+        float tiefeAlpha = pow(vTiefe, 3.2);
+        float randDämpfung = 1.0 - smoothstep(0.7, 1.0, vTiefe);
+        float verjuengung = mix(0.75, 1.0, 1.0 - endeDist * endeDist) * mix(0.55, 1.0, luecke);
+        vec3 farbe = mix(vC, vec3(0.92, 0.96, 1.0), 0.35 * vTiefe);
+        gl_FragColor = vec4(farbe, uOp * tiefeAlpha * verjuengung * (1.0 - randDämpfung * 0.3));
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
