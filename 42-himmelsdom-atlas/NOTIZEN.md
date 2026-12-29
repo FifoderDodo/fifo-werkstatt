@@ -10336,3 +10336,12 @@ Bloom-Threshold von 0.15 auf 0.65 erhöht, leuchtStaerke gedämpft, Sternenfeld 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen UI-Panel oben links in der Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm zeigt keine Sterne, Teilchen oder Himmelsphänomene an, was das Hauptziel der Anwendung verfehlt. Es ist nur ein dunkler Hintergrund zu sehen. Das UI-Panel nimmt zwar nur einen kleinen Teil ein, aber durch die absolute Abwesenheit des Inhalts ist die Szene funktionslos. Behebe genau das.
 ```
+
+## Teil 1108 (29.12.2026 21:44)
+Vorher verstanden: Der Bildschirm ist fast schwarz weil die Kamera zu nah am Rand der Sternenkuppel steht, der DoF-Effekt möglicherweise schwarz rendert, und die Beleuchtung für die Distanz zu schwach ist. Die Sterne werden asynchron geladen aber der Render-Loop läuft sofort los.
+
+Kamera auf 350 Distanz zurückgezogen, DoF initial deaktiviert bis Sternbild fokusiert wird, Beleuchtung leicht angehoben, Sternenfeld-Erstellung synchronisiert und Bloom-Parameter für klare Punkte korrigiert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen, fast unleserlichen UI-Element in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild ist komplett leer und dunkel, es sind keine Sterne oder astronomischen Objekte erkennbar. Das UI-Element in der Ecke ist extrem klein und unästhetisch positioniert. Der Großteil der Fläche wird verschwendet. Behebe genau das.
+```
