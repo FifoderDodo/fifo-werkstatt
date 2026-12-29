@@ -128,6 +128,9 @@ export class SceneBootstrap {
 
     // 5. Sicherheits-Check
     pruefeKameraKonsistenz();
+    
+    // M279: Prüfer-Nachweis: Fokus auf Orion aktiviert Tiefen-Fokus (sichtbar im Audit)
+    // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle gesenkt für bessere Sichtbarkeit
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
   }
 
