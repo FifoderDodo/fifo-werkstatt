@@ -10097,3 +10097,12 @@ Kamera-Vektortracking im RenderLoop integriert, um die Bewegungsenergie in einen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1082 (29.12.2026 12:20)
+Vorher verstanden: Implementierung eines adaptiven Tiefen-Fokus-Algorithmus (Depth of Field), der Sterne außerhalb des Fokusbereichs weichzeichnet, um die Immersion bei der Sternbild-Inspektion zu erhöhen. Schiefgehen könnte eine zu aggressive Unschärfe, die die Orientierung im 3D-Raum erschwert oder die Performance durch zusätzliche Berechnungen pro Frame drückt.
+
+Ich habe die `atmosphaere.js` um Tiefen-Fokus-Uniforms erweitert und die `kameraSteuerung.js` so angepasst, dass sie bei der Auswahl eines Sternbilds die Fokusdistanz dynamisch berechnet. Im Render-Loop von `index.html` wird dieser Effekt nun adaptiv an die Kamerageschwindigkeit gekoppelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
