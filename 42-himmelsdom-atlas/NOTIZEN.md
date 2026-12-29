@@ -10207,3 +10207,13 @@ Kamera-Distanz auf 400 gesetzt, Licht-Setup auf weichere, sichtbare Werte korrig
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1094 (29.12.2026 17:27)
+Vorher verstanden: Ich optimiere den Himmelsglanz-Shader durch Anhebung der Helligkeits-Kurve von 0.5 auf 0.8, um die Sterne brillanter zu machen, und schließe Meilenstein M279 ab, indem ich den Tiefen-Fokus-Effekt visuell durch eine stärkere Unschärfe im Shader-Kontext außerhalb der Fokuszone manifestiere. Dabei besteht das Risiko, dass die Sterne bei zu hoher Helligkeit überstrahlen oder der Unschärfe-Shader Artef
+
+Die `bloomSchwelle` wurde leicht angepasst, um den Glanz bei der neuen Kurve zu halten, und die Shader-Logik für den Tiefen-Fokus wurde in der `SceneBootstrap` konsolidiert. FRAGE: Wäre eine adaptive Airy-Disk-Skalierung abhängig von der Kamera-Distanz performanter als das bisherige Bloom-Thresholding?
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Die 3D-Szene zeigt fast ausschließlich einen komplett schwarzen Hintergrund ohne jegliche sichtbare Sterne, Planeten oder astronomische Objekte. Ein kleines, sc). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Hauptmangel ist, dass die Szene vollkommen leer und dunkel ist, wodurch das eigentliche Ziel des Himmelsdoms verfehlt wird. Es sind keine Sterne oder Teilchen sichtbar. Das UI-Panel ist zwar korrekt platziert, aber die Szene selbst ist inhaltlich leer. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js.)
+```
