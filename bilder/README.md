@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Regenwurm im feuchten Gras
+2026-12-29
+
+![Regenwurm im feuchten Gras](20261229-161242.svg)
+
 ### Geometrische Sternennacht
 2026-12-29
 
