@@ -9962,3 +9962,12 @@ Vorher verstanden: Ich ergänze das Orientierungs-Geflecht im Himmelsdom durch e
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1067 (29.12.2026 06:17, von Fifos KI)
+Vorher verstanden: Ich implementiere das interaktive Orientierungs-Geflecht durch Hinzufügen von Zenit-, Nadir- und Horizont-Markierungen direkt in die `erzeugeHimmelsGitternetz`-Funktion, um eine klare räumliche Referenz zu schaffen. Dabei achte ich darauf, dass die Geometrien bei der Projektion nicht mit bestehenden Himmelskörpern kollidieren, indem ich sie in eine eigene Gruppe mit korrektem Depth-Handling einbet
+
+Ich habe `gitter.js` aktualisiert, um die Orientierungspunkte (Zenit-Nadir-Achse und Horizont-Ring) mit einer eigenen, kontrastierenden Farbe (0xffaa44) und korrektem Alpha-Blending zu zeichnen. Das Modul ist nun vollständig für Meilenstein M271 vorbereitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
