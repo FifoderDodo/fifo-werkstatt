@@ -132,7 +132,9 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uGasRayleigh: gw.RAYLEIGH, uGasMie: gw.MIE, uGasAbsorption: gw.ABSORPTION, uGasAnimSpeed: gw.ANIM_SPEED
   };
 
-  Object.entries(m).forEach(([k, v]) => pipe.holeUniform(k, v));
+  Object.entries(m).forEach(([k, v]) => {
+    if (typeof pipe.updateUniform === 'function') pipe.updateUniform(k, v);
+  });
 }
 
 let _clusterLeuchten = null;
@@ -418,30 +420,31 @@ export function aktiviereSternFunkeln(sternMesh) {
     sternMesh.geometry.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
   }
 
+  const pipe = getPipe();
   const funkelMaterial = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: getPipe()?.holeUniform("uZeit", 0),
-      uBloomSchwelle: getPipe()?.holeUniform("uBloomSchwelle", 0.55),
-      uKernExponent: getPipe()?.holeUniform("uKernExponent", SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8),
-      uLodNah: getPipe()?.holeUniform("uLodNah", SHADER_KONSTANTEN.FUNKEL.LOD_NAH),
-      uLodFern: getPipe()?.holeUniform("uLodFern", SHADER_KONSTANTEN.FUNKEL.LOD_FERN),
-      uLodMinOpazitaet: getPipe()?.holeUniform("uLodMinOpazitaet", SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET),
-      uSpektralAktiv: getPipe()?.holeUniform("uSpektralAktiv", 1.0),
-      uBewegungsFaktor: getPipe()?.holeUniform("uBewegungsFaktor", 0.0),
-      uTaaAktiv: getPipe()?.holeUniform("uTaaAktiv", 1.0),
-      uTaaStaerke: getPipe()?.holeUniform("uTaaStaerke", 0.88),
-      uExtinktionsKoef: getPipe()?.holeUniform("uExtinktionsKoef", 0.25),
-      uRayleighBlauVerlust: getPipe()?.holeUniform("uRayleighBlauVerlust", 0.65),
-      uRayleighGruenVerlust: getPipe()?.holeUniform("uRayleighGruenVerlust", 0.35),
-      uRayleighRotVerlust: getPipe()?.holeUniform("uRayleighRotVerlust", 0.10),
-      uHorizontHoehe: getPipe()?.holeUniform("uHorizontHoehe", 0),
-      uMinTransmission: getPipe()?.holeUniform("uMinTransmission", 0.08),
-      uZenitTransmission: getPipe()?.holeUniform("uZenitTransmission", 0.98),
-      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
-      uAntiFuzzy: getPipe()?.holeUniform("uAntiFuzzy", 2.8),
-      uFokusDistanz: getPipe()?.holeUniform("uFokusDistanz", 180.0),
-      uUnschaerfeStaerke: getPipe()?.holeUniform("uUnschaerfeStaerke", 0.0),
-      uFokusBereich: getPipe()?.holeUniform("uFokusBereich", 45.0)
+      uZeit: pipe?.getUniform("uZeit") || { value: 0 },
+      uBloomSchwelle: pipe?.getUniform("uBloomSchwelle") || { value: 0.55 },
+      uKernExponent: pipe?.getUniform("uKernExponent") || { value: SHADER_KONSTANTEN.FUNKEL.KERN_EXPONENT * 0.8 },
+      uLodNah: pipe?.getUniform("uLodNah") || { value: SHADER_KONSTANTEN.FUNKEL.LOD_NAH },
+      uLodFern: pipe?.getUniform("uLodFern") || { value: SHADER_KONSTANTEN.FUNKEL.LOD_FERN },
+      uLodMinOpazitaet: pipe?.getUniform("uLodMinOpazitaet") || { value: SHADER_KONSTANTEN.FUNKEL.LOD_MIN_OPAZITAET },
+      uSpektralAktiv: pipe?.getUniform("uSpektralAktiv") || { value: 1.0 },
+      uBewegungsFaktor: pipe?.getUniform("uBewegungsFaktor") || { value: 0.0 },
+      uTaaAktiv: pipe?.getUniform("uTaaAktiv") || { value: 1.0 },
+      uTaaStaerke: pipe?.getUniform("uTaaStaerke") || { value: 0.88 },
+      uExtinktionsKoef: pipe?.getUniform("uExtinktionsKoef") || { value: 0.25 },
+      uRayleighBlauVerlust: pipe?.getUniform("uRayleighBlauVerlust") || { value: 0.65 },
+      uRayleighGruenVerlust: pipe?.getUniform("uRayleighGruenVerlust") || { value: 0.35 },
+      uRayleighRotVerlust: pipe?.getUniform("uRayleighRotVerlust") || { value: 0.10 },
+      uHorizontHoehe: pipe?.getUniform("uHorizontHoehe") || { value: 0 },
+      uMinTransmission: pipe?.getUniform("uMinTransmission") || { value: 0.08 },
+      uZenitTransmission: pipe?.getUniform("uZenitTransmission") || { value: 0.98 },
+      uAtmosphaereAktiv: pipe?.getUniform("uAtmosphaereAktiv") || { value: 1.0 },
+      uAntiFuzzy: pipe?.getUniform("uAntiFuzzy") || { value: 2.8 },
+      uFokusDistanz: pipe?.getUniform("uFokusDistanz") || { value: 180.0 },
+      uUnschaerfeStaerke: pipe?.getUniform("uUnschaerfeStaerke") || { value: 0.0 },
+      uFokusBereich: pipe?.getUniform("uFokusBereich") || { value: 45.0 }
     },
     vertexShader: FUNKEL_VERTEX_SHADER,
     fragmentShader: FUNKEL_FRAGMENT_SHADER,
