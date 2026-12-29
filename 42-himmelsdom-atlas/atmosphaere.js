@@ -43,9 +43,9 @@ export const SHADER_KONSTANTEN = {
     MAX_UNSCHAERFE: 0.85
   },
   CLUSTER: {
-    LEUCHT_STAERKE: 0.06,
-    HALO_WEICHHEIT: 0.22, 
-    KERN_KONTRAST: 4.80, 
+    LEUCHT_STAERKE: 0.035,
+    HALO_WEICHHEIT: 0.38, 
+    KERN_KONTRAST: 3.20, 
     BASIS_BLOOM_SCHWELLE: 0.98,
     BASIS_LEUCHT_STAERKE: 0.07,
     ZEIT_FAKTOR: 0.35,
@@ -117,7 +117,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const m = {
     uZeit: 0, uAntiFuzzy: 3.2, uStaubDichte: 0.32, uZodiakalStaerke: 0.16,
     uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
-    uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: 0.55,
+    uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
     uSpektralProfile: spektralProfile.flat(),
     uTaaAktiv: f.TAA_AKTIV, uTaaStaerke: f.TAA_STAERKE,
@@ -174,13 +174,14 @@ const M253_ZODIAKAL_FRAGMENT = `
 
 export function erzeugeAtmosphaerenHorizont(szene) {
   if (!szene || _horizontMesh) return _horizontMesh;
+  const p = getPipe();
   const geo = new THREE.RingGeometry(94, 102, 64);
   geo.rotateX(-Math.PI / 2);
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: getPipe()?.holeUniform("uZeit", 0),
-      uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
-      uRayleighBlauVerlust: getPipe()?.holeUniform("uRayleighBlauVerlust", 0.65)
+      uZeit: p ? p.holeUniform("uZeit", 0) : { value: 0 },
+      uAtmosphaereAktiv: p ? p.holeUniform("uAtmosphaereAktiv", 1.0) : { value: 1.0 },
+      uRayleighBlauVerlust: p ? p.holeUniform("uRayleighBlauVerlust", 0.65) : { value: 0.65 }
     },
     vertexShader: `varying vec3 vWorldPos; void main() { vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `
