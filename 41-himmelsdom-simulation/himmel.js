@@ -13,9 +13,9 @@ export function initHimmel() {
   szene.background = new THREE.Color(0x02040a);
   szene.add(new THREE.AmbientLight(0x404040, 2));
 
-  // Kamera leicht versetzt, damit der Himmelsdom sichtbar wird
+  // Kamera weiter weg für besseren Überblick
   kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
-  kamera.position.set(0, 0, 10);
+  kamera.position.set(0, 0, 50);
   kamera.lookAt(0, 0, 0);
 
   // Renderer füllt ganzes Fenster, wächst mit
