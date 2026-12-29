@@ -5,10 +5,10 @@ import { Store, Events } from "./SceneBootstrap.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 210.0,
-    BLOOM_SCHWELLE: 0.72,
-    LOD_NAH: 12.0,
-    LOD_FERN: 320.0,
+    KERN_EXPONENT: 240.0,
+    BLOOM_SCHWELLE: 0.85,
+    LOD_NAH: 16.0,
+    LOD_FERN: 480.0,
     LOD_MIN_OPAZITAET: 0.95,
     SPEKTRAL_AKTIV: 1.0,
     BEWEGUNGS_FAKTOR: 0.0,
@@ -53,8 +53,8 @@ export const SHADER_KONSTANTEN = {
     ATEM_FAKTOR: 0.05,
     ATEM_BASE: 0.7,
     CLUSTER_LOD_FAKTOR: 0.85,
-    CLUSTER_LOD_START: 80.0,
-    CLUSTER_LOD_ENDE: 200.0,
+    CLUSTER_LOD_START: 120.0,
+    CLUSTER_LOD_ENDE: 400.0,
     DOM_TIEFE_START: -150.0,
     DOM_TIEFE_ENDE: -60.0,
     DOM_TIEFE_MIN: 0.15,
@@ -283,8 +283,8 @@ const FUNKEL_VERTEX_SHADER = `
     float basisGroesse = 48.0 / (1.0 + dist * 0.018);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise ohne Klumpenbildung
-    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 2.85), 1.2, 22.0);
+    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise; Obergrenze gesenkt gegen Klumpen
+    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 1.75), 0.8, 16.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -338,13 +338,12 @@ const FUNKEL_FRAGMENT_SHADER = `
 
     float taaDamp = mix(1.0, 1.0 - 0.18 * uTaaStaerke, vBewegungsStabil);
     
-    // M279: Kern-Halo-Struktur mit steilem Abfall für Schärfe
-    // Ein hoher Exponent erzwingt einen nadelscharfen Kern im Fokus.
-    float eKern = mix(uKernExponent * (1.2 + uAntiFuzzy * 0.1), 12.0, vBokeh);
-    float eHalo = mix(18.0, 6.0, vBokeh);
+    // M279: Kern-Halo-Struktur; Bokeh bleibt durch erhaltenen Kern brillanter
+    float eKern = mix(uKernExponent * (1.0 + uAntiFuzzy * 0.08), 24.0, vBokeh);
+    float eHalo = mix(14.0, 4.5, vBokeh);
     
     float kern = exp(-r * r * eKern * taaDamp);
-    float halo = exp(-r * r * eHalo) * mix(0.18, 0.45, vBokeh);
+    float halo = exp(-r * r * eHalo) * mix(0.12, 0.38, vBokeh);
     
     // Beugungs-Spikes nur bei scharfen, hellen Sternen
     float spike = (exp(-pow(uv.x, 2.0) * 380.0) * exp(-pow(uv.y, 2.0) * 22.0) + exp(-pow(uv.y, 2.0) * 380.0) * exp(-pow(uv.x, 2.0) * 22.0))
