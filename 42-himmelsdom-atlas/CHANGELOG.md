@@ -1152,3 +1152,7 @@
 ## Version 285 – 29.12.2026
 - Meilenstein: M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
 - Habe die Shader-Logik in `katalogDaten.js` für `SternbildLinien` aktualisiert: Der `vertexShader` berechnet `vTiefe` nun präziser auf Basis der Abweichung vom idealen Kuppelradius (90.0) und der `fragmentShader` nutzt diese für ein weicheres, atmosphärischeres Fading, das die Tiefe des Himmelsdoms betont.
+
+## Version 286 – 29.12.2026
+- Meilenstein: M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
+- M271 im Plan abgehakt und im Rückblick festgehalten, dass visuelle Elemente konsequent am gerenderten Bild verifiziert werden. Den Fehler gleich repariert.
