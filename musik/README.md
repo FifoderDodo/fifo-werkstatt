@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kassiopeia-Glimmen](2026-12-29T21-24-57.mid) ([Noten](2026-12-29T21-24-57.json)) | 2026-12-29 | 15 s | 66 bpm | klavier, bass, glocken, synth_flaeche |
 | [Frost-Orion-Traum](2026-12-29T21-03-53.mid) ([Noten](2026-12-29T21-03-53.json)) | 2026-12-29 | 15 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Sternenwiege](2026-12-29T20-56-56.mid) ([Noten](2026-12-29T20-56-56.json)) | 2026-12-29 | 25 s | 76 bpm | klavier, bass, cello, glocken, synth_flaeche |
 | [Aether-Echo](2026-12-29T19-34-56.mid) ([Noten](2026-12-29T19-34-56.json)) | 2026-12-29 | 42 s | 92 bpm | klavier, bass, glocken |
