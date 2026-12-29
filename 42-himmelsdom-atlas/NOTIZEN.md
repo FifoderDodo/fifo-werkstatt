@@ -9822,3 +9822,17 @@ Die OBAFGKM-Spektralpalette, das Kern-Halo-Spikes-Profil und die Szintillations-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1052 (29.12.2026 02:06, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich eine `LinienPipeline` in `katalogDaten.js` und `himmel.js` einbinde, um Sternbildverbindungen mit einer weichen Tiefen-Shader-Logik (Fading basierend auf Distanz und Sphären-Tiefe) zu versehen. Dabei kann es zu Shader-Kompilierungsfehlern oder Performance-Einbußen kommen, wenn die Linien-Geometrie nicht korrekt als Batch-Objekt behandelt wird.
+
+Implementierung von `M270` durch Einführung einer Shader-basierten Verbindungslinien-Logik mit `uTiefenFading` Uniforms. `katalogDaten.js` wurde um `erzeugeSternbildLinienShader` erweitert, um den weichen Tiefenverlauf direkt in der Pipeline zu berechnen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
