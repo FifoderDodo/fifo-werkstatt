@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kaefer-Moos](2026-12-29T15-32-42.mid) ([Noten](2026-12-29T15-32-42.json)) | 2026-12-29 | 9 s | 104 bpm | klavier, bass, floete, glocken, trommel |
 | [Sonnentau-Sprint](2026-12-29T09-04-00.mid) ([Noten](2026-12-29T09-04-00.json)) | 2026-12-29 | 33 s | 116 bpm | bass, klavier, glocken, floete, trommel |
 | [Sternenstaub-Walzer](2026-12-29T03-23-16.mid) ([Noten](2026-12-29T03-23-16.json)) | 2026-12-29 | 31 s | 92 bpm | klavier, bass, glocken, cello |
 | [Atlas-Glanz](2026-12-28T23-54-55.mid) ([Noten](2026-12-28T23-54-55.json)) | 2026-12-28 | 36 s | 108 bpm | klavier, glocken, bass, harfe |
