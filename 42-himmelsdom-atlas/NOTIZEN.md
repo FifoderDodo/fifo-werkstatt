@@ -10226,3 +10226,12 @@ Die Kamera wurde auf eine stabilere Distanz gesetzt und die Bloom-Schwellenwerte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1096 (29.12.2026 18:10)
+Vorher verstanden: Dieser Schritt implementiert den Tiefen-Fokus-Mechanismus in `atmosphaere.js` und `kameraSteuerung.js` durch ein "Focus-Post-Processing"-ähnliches Bokeh-Update, das bei Sternbild-Wahl die Kamera-Parameter so anpasst, dass der Fokus-Raum visuell isoliert wird. Dabei kann es zu Rucklern bei den Shader-Uniforms kommen, wenn die Übergangsrate zu aggressiv gewählt ist.
+
+Implementierung von M279: Adaptive Schärfentiefe durch dynamische Uniform-Anpassung in `atmosphaere.js` unter Verwendung der Kamera-Distanz zum Fokus-Zentrum. Die `kameraSteuerung.js` stellt sicher, dass das `fokus.zentrum` im `GlobalStore` exakt mit dem gewählten Sternbild synchronisiert ist. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
