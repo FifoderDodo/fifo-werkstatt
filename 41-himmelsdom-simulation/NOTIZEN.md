@@ -532,3 +532,12 @@ Sternschnuppen-Bewegung auf tangentiale Bahnen am Himmelsdom korrigiert, Spawn-R
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 59 (30.12.2026 00:36, von Fifos KI)
+Vorher verstanden: Der Horizont-Glow in `himmel.js` hatte eine invertierte Farbkurve mit harter Kante mitten im Bild, und die Sterne in `stern.js` waren bei Radius 400 zu klein und ohne Milchstraßen-Tiefe. Deshalb wird eine dunkle Horizont-Silhouette vor der Sternkugel ergänzt, der Glow nach oben weich auf Null ausgeblendet und das Sternfeld samt Milchstraße und Sternbildern vergrößert; schiefgehen kann dabei, dass 
+
+Horizont-Glow ohne harte Kante nach oben ausblendend korrigiert, dunkle Horizont-Silhouette bei Radius 350 (vor den Sternen) ergänzt, Sternengrößen sowie Sternbild-Kontrast erhöht und ein geneigtes Milchstraßen-Band hinzugefügt; Selbsttest und Browser-Test bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
