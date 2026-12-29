@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenstaub-Walzer](2026-12-29T03-23-16.mid) ([Noten](2026-12-29T03-23-16.json)) | 2026-12-29 | 31 s | 92 bpm | klavier, bass, glocken, cello |
 | [Atlas-Glanz](2026-12-28T23-54-55.mid) ([Noten](2026-12-28T23-54-55.json)) | 2026-12-28 | 36 s | 108 bpm | klavier, glocken, bass, harfe |
 | [Himmelsdom-Glimmern](2026-12-28T21-44-31.mid) ([Noten](2026-12-28T21-44-31.json)) | 2026-12-28 | 23 s | 84 bpm | klavier, bass, geige, glocken |
 | [Orion-Zwinkern](2026-12-28T20-44-42.mid) ([Noten](2026-12-28T20-44-42.json)) | 2026-12-28 | 30 s | 128 bpm | klavier, bass, glocken, trommel |
