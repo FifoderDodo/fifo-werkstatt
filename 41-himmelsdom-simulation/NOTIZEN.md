@@ -450,3 +450,12 @@ In himmel.js wurde der Hintergrund auf tiefes Mitternachtsblau gesetzt und das H
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 50 (29.12.2026 02:11, von Fifos KI)
+Vorher verstanden: Um die grafische Tiefe zu erhöhen, füge ich den Sternen ein leichtes, zeitabhängiges Funkeln (Shimmer) hinzu und verfeinere die Transparenz der Milchstraße, damit sie nicht statisch wirkt. Dabei muss ich darauf achten, dass die Performance stabil bleibt, da die `animate`-Schleife bei zu vielen Berechnungen pro Frame ruckeln könnte.
+
+Habe in `stern.js` einen `flicker`-Effekt für die Sterne implementiert, indem ich die Opazität der `PointsMaterial`-Instanzen in der Animationsschleife leicht moduliere. Zudem wurde die Milchstraßen-Opazität für einen subtileren Tiefeneffekt angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
