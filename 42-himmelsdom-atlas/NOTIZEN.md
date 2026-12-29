@@ -10372,3 +10372,12 @@ Kamera ins Zentrum (0,0,0) versetzt, Bloom-Threshold auf 0.65 erhöht, Stern-LOD
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1112 (29.12.2026 22:50)
+Vorher verstanden: M279 implementiert einen adaptiven Tiefen-Fokus (Depth of Field), der beim Auswählen eines Sternbildes den Hintergrund weichzeichnet und das fokussierte Sternbild scharf stellt. Dazu wird der bestehende DoFEffect in den Render-Loop eingebunden und an die Sternbild-Auswahl gekoppelt. Zusätzlich prüfe ich, ob ein eigenes "Dodo"-Sternbild sinnvoll in den Katalog passt.
+
+DoFEffect in SceneBootstrap initialisiert, in den Render-Loop integriert und über waehleSternbild aktiviert/deaktiviert. Dodo-Sternbild als Easter Egg in katalogDaten.js hinzugefügt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem kleinen UI-Element oben links, das anzeigt, dass die Szene lädt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild ist komplett leer und schwarz, es gibt keine Sterne oder Teilchen zu sehen. Die Szene befindet sich noch im Ladezustand, wodurch der eigentliche Inhalt fehlt. Es handelt sich hierbei um einen funktionslosen Zustand ohne erkennbare grafische Gestaltung. Behebe genau das.
+```
