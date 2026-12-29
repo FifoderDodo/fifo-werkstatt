@@ -133,21 +133,23 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera für Übersicht auf den Fokuspunkt zentriert und näher am Zentrum
-      kamera.position.set(40, 40, 80); 
+      // Kamera für Übersicht auf den Fokuspunkt zentriert und weiter im Raum
+      kamera.position.set(80, 80, 160); 
       kamera.lookAt(0, 0, 0);
 
-      // Licht-Setup: Deutlich hellere Grundausleuchtung für Sichtbarkeit
-      const ambient = new THREE.AmbientLight(0xffffff, 2.0);
+      // Licht-Setup: Deutlich hellere Grundausleuchtung für Sichtbarkeit der 3D-Strukturen
+      const ambient = new THREE.AmbientLight(0xffffff, 1.2);
       szene.add(ambient);
-      szene.add(new THREE.DirectionalLight(0xffffff, 1.5));
+      const light = new THREE.DirectionalLight(0xffffff, 1.5);
+      light.position.set(1, 1, 1);
+      szene.add(light);
 
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
       setup.steuerZiel = target instanceof THREE.Vector3 ? target : new THREE.Vector3(0, 0, 0);
       
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, setup.steuerZiel);
-      // Sicherstellen, dass das Projekt initialisiert ist
-      bootstrap.initialisieren();
+      bootstrap.initialisieren(szene);
+      
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
       // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle erhöht, um Überstrahlen zu verhindern
@@ -237,12 +239,12 @@
         });
       }
 
-      // M277: Sichtbare Gravitations- und Dichtefilamente (gedämpft)
+      // M277: Sichtbare Gravitations- und Dichtefilamente (kräftiger eingestellt)
       const filamentGruppe = new THREE.Group();
       filamentGruppe.name = "GravitationsFilamente";
       szene.add(filamentGruppe);
 
-      const R_KUPPEL = 90.0;
+      const R_KUPPEL = 180.0;
       const posPlejaden = new THREE.Vector3(0.58, 0.41, 0.70).normalize().multiplyScalar(R_KUPPEL);
       const posHyaden = new THREE.Vector3(0.66, 0.28, 0.69).normalize().multiplyScalar(R_KUPPEL);
       const posPraesepe = new THREE.Vector3(-0.24, 0.35, 0.90).normalize().multiplyScalar(R_KUPPEL);
