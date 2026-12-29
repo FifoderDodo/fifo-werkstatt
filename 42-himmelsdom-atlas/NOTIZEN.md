@@ -10435,3 +10435,12 @@ Auto-Aktivierung des Tiefen-Fokus nach 3 Sekunden auf die Plejaden (erster promi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1119 (30.12.2026 00:15, von Fifos KI)
+Vorher verstanden: Der Meilenstein M279 (interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe) ist seit 37 Schritten offen und auf dem Screenshot nicht sichtbar – der automatische Auslöser nach 3 Sekunden im index.html funktioniert nicht zuverlässig oder der Shader-Effekt fehlt. Ich mache den Tiefen-Fokus robust sichtbar: automatische Aktivierung auf den ersten prominenten Sternhaufen, klare Status-Rückmeldung, und
+
+Automatischen Tiefen-Fokus in index.html stabilisiert (Warte auf Bootstrap & Sternbilder, Fallback auf erstes Sternbild), Shader-Uniform `uTiefenFokus` über `setzeTiefenFokus` aus himmel.js getriggert, Meilenstein M279 in PLAN.md abgehakt mit Rückblick.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
