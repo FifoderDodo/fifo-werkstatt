@@ -9804,3 +9804,12 @@ Habe `FUNKEL_FRAGMENT_SHADER` in `atmosphaere.js` um präzise spektrale Farbtabe
 Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Steuerungs-Interface für eine astronomische Simulation mit dem Titel 'Atlas'.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 8 von 10): Das Hauptproblem ist der enorme Anteil an leerem, schwarzem Raum, der den gesamten Bildschirm dominiert. Das Interface beschränkt sich auf einen winzigen, überfüllten Bereich oben links, was die Bedienbarkeit und visuelle Balance massiv stört. Es wirkt wie ein rein funktionales Debug-Panel ohne gest Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: index.html (ALT-Text nicht genau einmal gefunden: '').)
 ```
+
+## Teil 1050 (29.12.2026 00:48, von Fifos KI)
+Vorher verstanden: Das fehlende Modul `himmel.js` wird wiederhergestellt und mit `SceneBootstrap.js` sowie einer vollständigen `RenderPipeline` verdrahtet, damit der Himmelsdom überhaupt rendert und M269 (OBAFGKM-Spektralfarben mit subtiler Funkel-Szintillation) sichtbar wird; dabei muss ich auf exakte Modul-Exporte und überlappungsfreies HUD achten.
+
+`himmel.js` mit OBAFGKM-Spektralverteilung, Doppelsternen und weichem Gauß-Nebel-Shader erstellt, `SceneBootstrap.js` um `holeUniform`/`updateUniform`/`registriereShader` sowie Katalog-, Linien- und Kamera-Anbindung ergänzt, `atmosphaere.js` für kräftigere Spektralfarben geschärft, `Sektor-Radar` neben das Katalog-HUD gerückt und M269 in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
