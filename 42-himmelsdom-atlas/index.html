@@ -79,7 +79,7 @@
       <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
     </div>
-    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Sternenwelt geladen – M279 DoF bereit</div>
+    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Sternenwelt lädt… Kamera justiert</div>
     <div class="sr-only">
       <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
       <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
@@ -129,26 +129,22 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position für weite Sichtbarkeit der Sternenwelt
-      kamera.position.set(200, 200, 200); 
+      // Kamera-Position: weiter zurück für kompletten Kuppel-Blick
+      kamera.position.set(0, 50, 450); 
       kamera.lookAt(0, 0, 0);
+      kamera.fov = 50;
+      kamera.updateProjectionMatrix();
 
-      // Basis-Licht für allgemeine Objektsichtbarkeit
-      const ambient = new THREE.AmbientLight(0xffffff, 4.0);
+      // Basis-Licht für Sternen-Sichtbarkeit (ausgewogener)
+      const ambient = new THREE.AmbientLight(0xffffff, 2.5);
       szene.add(ambient);
-      const hemi = new THREE.HemisphereLight(0x4060ff, 0x0a1122, 3.0);
+      const hemi = new THREE.HemisphereLight(0x4060ff, 0x02050e, 3.0);
       szene.add(hemi);
-      // Zusätzlicher schwacher Direktlicht für Tiefenwirkung
-      const dirLight = new THREE.DirectionalLight(0xffffff, 0.3);
-      dirLight.position.set(100, 100, 100);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+      dirLight.position.set(100, 200, 100);
       szene.add(dirLight);
       
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
-      bootstrap.initialisieren(szene);
-      
-      // M279: DoF-Effekt initialisieren
-      const dofEffect = new DoFEffect(renderer, szene, kamera);
-      bootstrap.dofEffect = dofEffect;
       
       import("./himmel.js").then(h => {
         const sterne = h.erzeugeSternenfeld(szene, 12000);
@@ -156,18 +152,30 @@
         bootstrap.sternMesh.visible = true;
         szene.add(bootstrap.sternMesh);
         
-        konfiguriereBloomUniforms({ bloomSchwelle: 0.3, leuchtStaerke: 1.2 });
-        konfiguriereSternLOD({ nahDistanz: 1.0, fernDistanz: 5000.0, minOpazitaet: 0.8 });
+        bootstrap.initialisieren(szene);
+        document.getElementById("atlasStatus").innerText = "Atlas bereit";
+        
+        konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 0.9 });
+        konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 3000.0, minOpazitaet: 0.4 });
       });
+
+      // M279: DoF-Effekt initialisieren (initial deaktiviert)
+      const dofEffect = new DoFEffect(renderer, szene, kamera);
+      dofEffect.enabled = false;
+      bootstrap.dofEffect = dofEffect;
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
       konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
       konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.20 });
       konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 2400.0, minOpazitaet: 0.15 });
       konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.95, flimmerKompensation: 0.85 });
-      if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
-        verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
-      }
+      // Cluster-Leuchten verfeinern sobald Sternenfeld da ist
+      const checkSternMesh = setInterval(() => {
+        if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
+          verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
+          clearInterval(checkSternMesh);
+        }
+      }, 100);
       initialisiereAtlasExport(bootstrap.sternbilder || []);
 
       let reloadZaehler = 0;
@@ -327,23 +335,28 @@
           aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
         }
 
-        // M279: Zyklisches Update der atmosphärischen Effekte (DoF, Funkeln)
+        // M279: Zyklisches Update der atmosphärischen Effekte (Funkeln, etc.)
         aktualisiereAtmosphaere(kamera, 0.016);
+        
+        // DoF nur bei aktivem Sternbild-Fokus einschalten
         if (bootstrap.aktivesSternbild) {
           const zentrum = bootstrap.kameraSteuerung?.berechneSternbildZentrum(bootstrap.aktivesSternbild);
           if (zentrum) {
             kamera.userData.zielFokus = zentrum;
-            // M279: DoF auf Sternbild-Zentrum fokussieren
             dofEffect.setFocusTarget(zentrum);
+            dofEffect.enabled = true;
           }
         } else {
           dofEffect.clearFocus();
+          dofEffect.enabled = false;
         }
         
-        // M279: DoF rendern statt direktem Render
+        // Rendering: DoF wenn aktiv, sonst direkter Render
         if (dofEffect.enabled) {
           dofEffect.update(kamera);
           dofEffect.render();
+        } else {
+          renderer.render(szene, kamera);
         }
 
         const camDist = kamera.position.length();
