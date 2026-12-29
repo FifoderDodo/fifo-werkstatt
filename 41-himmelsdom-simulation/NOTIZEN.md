@@ -523,3 +523,12 @@ Sternbild-Linien (Lines) für Orion, Plejaden, Fuhrmann hinzugefügt, fehlende S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 58 (30.12.2026 00:10, von Fifos KI)
+Vorher verstanden: Die Szene läuft, aber die Sternschnuppen fliegen nicht tangential am Himmelsdom entlang sondern in zufällige 3D-Richtungen, verlassen die Kuppel sofort und erreichen nicht die geplanten 5 gleichzeitig sichtbaren Stücke. Zudem liegt toter Code (leitsternRef) vor.
+
+Sternschnuppen-Bewegung auf tangentiale Bahnen am Himmelsdom korrigiert, Spawn-Rate und Lebensdauer für ~5 gleichzeitige Spuren angepasst, ungenutzte Variable entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
