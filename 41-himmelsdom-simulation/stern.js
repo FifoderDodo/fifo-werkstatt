@@ -46,9 +46,9 @@ export function erzeugeSterne(anzahl) {
     points.frustumCulled = false;
     return points;
   };
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.6), 2.5, 0.7));
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.3), 4.0, 0.8));
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.1), 6.0, 0.9));
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.6), 0.8, 0.5));
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.3), 1.5, 0.6));
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.1), 2.2, 0.7));
   return gruppe;
 }
 
