@@ -3,7 +3,7 @@ export let _startMitte = { x: 0, y: 0 };
 export const _zielPanOffset = { x: 0, y: 0 };
 export const _aktuellePanOffset = { x: 0, y: 0 };
 import { easeInOutCubic, starteLinienWachstum, erzeugeInteraktiveReiselinie } from "./katalogDaten.js";
-import { highlightSternbilderIn3D } from "./himmel.js";
+import { highlightSternbilderIn3D, setzeTiefenFokus } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 import { Store, Events } from "./SceneBootstrap.js";
 
@@ -501,12 +501,11 @@ function sichereZielPos(pos) {
 export function waehleSternbild(sternbild, istTour = false) {
   if (!sternbild) {
     Store.set("fokus.sternbild", null);
+    setzeTiefenFokus(null, 20.0, 0.0);
     return;
   }
-  
-  // M279: Tiefen-Fokus wird über zentralen Store und Pipeline in atmosphaere.js gesteuert
-  highlightSternbilderIn3D([sternbild]);
 
+  const zentrum = berechneSternbildZentrum(sternbild);
   const altesSternbild = Store.get("fokus.sternbild");
   Store.set("fokus.sternbild", sternbild);
   highlightSternbilderIn3D([sternbild]);
@@ -527,7 +526,7 @@ export function waehleSternbild(sternbild, istTour = false) {
   // M257: Animierter Lichtpfad zwischen altem und neuen Sternbild-Zentrum
   if (altesSternbild && altesSternbild.name !== sternbild.name && _szene) {
     const startPos = berechneSternbildZentrum(altesSternbild);
-    const zielPos = zentrum;
+    const zielPos = zentrum.clone();
     const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
     startPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     zielPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
@@ -538,6 +537,8 @@ export function waehleSternbild(sternbild, istTour = false) {
 
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
   const { weltZentrum, kameraEnde, rahmenRadius } = berechneFokusDaten(sternbild, zentrum);
+  setzeTiefenFokus(zentrum, Math.max(10.0, rahmenRadius * 1.35), 1.0);
+  if (_kamera) _kamera.userData.zielFokus = weltZentrum.clone();
   const dist = _kamera ? _kamera.position.distanceTo(kameraEnde) : 50;
   const dauer = Math.max(1.35, Math.min(2.8, dist / 35.0));
   starteKameraAnimation(weltZentrum, kameraEnde, dauer);
