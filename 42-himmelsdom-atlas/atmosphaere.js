@@ -5,9 +5,9 @@ import { Store, Events } from "./SceneBootstrap.js";
 
 export const SHADER_KONSTANTEN = {
   FUNKEL: {
-    KERN_EXPONENT: 155.0,
-    BLOOM_SCHWELLE: 0.88,
-    LOD_NAH: 14.0,
+    KERN_EXPONENT: 210.0,
+    BLOOM_SCHWELLE: 0.72,
+    LOD_NAH: 12.0,
     LOD_FERN: 320.0,
     LOD_MIN_OPAZITAET: 0.95,
     SPEKTRAL_AKTIV: 1.0,
@@ -115,7 +115,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
   const m = {
     uZeit: 0, uAntiFuzzy: 3.2, uStaubDichte: 0.32, uZodiakalStaerke: 0.16,
     uBloomSchwelle: f.BLOOM_SCHWELLE, uKernExponent: f.KERN_EXPONENT,
-    uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: f.LOD_MIN_OPAZITAET,
+    uLodNah: f.LOD_NAH, uLodFern: f.LOD_FERN, uLodMinOpazitaet: 0.55,
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
     uSpektralProfile: spektralProfile.flat(),
     uTaaAktiv: f.TAA_AKTIV, uTaaStaerke: f.TAA_STAERKE,
