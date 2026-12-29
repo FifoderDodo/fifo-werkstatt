@@ -1,8 +1,8 @@
 // Stern-Logik: Sterne, Sternbilder, Sternschnuppen
 let sternschnuppen = [];
 let sternTextur = null;
-let leitsternRef = null;
 const STERN_RADIUS = 400;
+const STERN_SCHNUPPEN_MAX = 5;
 
 function holeSternTextur() {
   if (sternTextur) return sternTextur;
@@ -94,16 +94,23 @@ export function erzeugeSternbilder() {
 }
 
 export function erzeugeSternschnuppe(sichtbar = false) {
-  const startPos = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize().multiplyScalar(STERN_RADIUS);
-  const richtung = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize();
-  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), richtung.clone().multiplyScalar(-20)]);
-  const linie = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }));
+  const startPos = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize().multiplyScalar(STERN_RADIUS * 0.98);
+  const radial = startPos.clone().normalize();
+  const tangential = new THREE.Vector3(-radial.z, 0, radial.x).normalize();
+  if (tangential.lengthSq() < 0.1) tangential.set(0, 1, 0).cross(radial).normalize();
+  const winkel = (Math.random() - 0.5) * 0.6;
+  const richtung = tangential.clone().applyAxisAngle(radial, winkel);
+  const laenge = 15 + Math.random() * 25;
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), richtung.clone().multiplyScalar(-laenge)]);
+  const linie = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
   linie.position.copy(startPos);
-  return { mesh: linie, v: richtung.multiplyScalar(2), life: 1.0, zerfall: 0.01 };
+  const geschw = 0.8 + Math.random() * 0.6;
+  return { mesh: linie, v: richtung.multiplyScalar(geschw), life: 1.0, maxLife: 1.0 };
 }
 
 export function updateSternschnuppen(delta, gruppe) {
-  if (Math.random() < 0.02) {
+  const dt = delta * 0.001;
+  if (sternschnuppen.length < STERN_SCHNUPPEN_MAX && Math.random() < 0.015 * dt * 60) {
     const s = erzeugeSternschnuppe();
     gruppe.add(s.mesh);
     sternschnuppen.push(s);
@@ -111,7 +118,9 @@ export function updateSternschnuppen(delta, gruppe) {
   for (let i = sternschnuppen.length - 1; i >= 0; i--) {
     const s = sternschnuppen[i];
     s.mesh.position.add(s.v.clone().multiplyScalar(delta));
-    s.life -= 0.01;
-    if (s.life <= 0) { gruppe.remove(s.mesh); sternschnuppen.splice(i, 1); }
+    s.life -= dt * 0.6;
+    const fade = Math.max(0, s.life / s.maxLife);
+    s.mesh.material.opacity = 0.9 * fade * fade;
+    if (s.life <= 0) { gruppe.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); sternschnuppen.splice(i, 1); }
   }
 }
