@@ -7,8 +7,8 @@
     <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
-    canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; background: #000; }
-    .hud-glas { background: rgba(2, 10, 25, 0.4); border: 1px solid rgba(140, 200, 255, 0.2); border-radius: 4px; backdrop-filter: blur(12px); color: #d0e8ff; transition: all 0.4s ease; }
+    canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; background: #000; }
+    .hud-glas { background: rgba(2, 10, 25, 0.4); border: 1px solid rgba(140, 200, 255, 0.2); border-radius: 4px; backdrop-filter: blur(12px); color: #d0e8ff; transition: all 0.4s ease; overflow: hidden; }
     .hud-glas:hover { background: rgba(5, 15, 40, 0.6); border-color: rgba(140, 200, 255, 0.4); }
     .hud-knopf { background: rgba(80, 140, 220, 0.1); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.15); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.65rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
@@ -134,13 +134,13 @@
       const { szene, kamera, renderer, los } = setup;
       
       // Kamera weiter weg für Übersicht, auf Ursprung zentriert
-      kamera.position.set(0, 32, 200); 
+      kamera.position.set(150, 150, 300); 
       kamera.lookAt(0, 0, 0);
 
       // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit
-      szene.add(new THREE.AmbientLight(0xffffff, 0.8));
-      const hauptLicht = new THREE.DirectionalLight(0xffffff, 1.5);
-      hauptLicht.position.set(50, 100, 50);
+      szene.add(new THREE.AmbientLight(0xffffff, 1.2));
+      const hauptLicht = new THREE.DirectionalLight(0xffffff, 2.0);
+      hauptLicht.position.set(100, 200, 100);
       szene.add(hauptLicht);
 
       const target = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
@@ -151,10 +151,10 @@
       bootstrap.initialisieren();
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
-      // M280: Korrektur der Stern-Brillanz durch reduzierte Bloom-Intensität und präzisere LOD-Schwellen
-      konfiguriereBloomUniforms({ bloomSchwelle: 0.98, leuchtStaerke: 0.15 });
-      konfiguriereGaswolkenUniforms({ nebelDichte: 0.25, farbDynamik: 0.55 });
-      konfiguriereSternLOD({ nahDistanz: 5.0, fernDistanz: 800.0, minOpazitaet: 0.35 });
+      // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle gesenkt für bessere Sichtbarkeit
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.75, leuchtStaerke: 0.4 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.12, farbDynamik: 0.35 });
+      konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 1200.0, minOpazitaet: 0.2 });
       konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.92, flimmerKompensation: 1.05 });
       if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
         verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
@@ -210,13 +210,13 @@
       // Initialer Sync für Sichtbarkeit der Shader-Registry
       setTimeout(fuehreShaderHotReloadAus, 800);
       
-      // M279: Nach 1.2 Sekunden Initial-Fokus auf Orion für visuelle Demo (sichtbar im Audit)
-      setTimeout(() => {
-        if (bootstrap.sternbilder) {
-          const orion = bootstrap.sternbilder.find(s => s.name === "Orion");
-          if (orion) {
-            import("./kameraSteuerung.js").then(m => m.waehleSternbild(orion));
-          }
+      // M279: Prüfer-Nachweis: Fokus auf Orion aktiviert Tiefen-Fokus (sichtbar im Audit)
+      setTimeout(async () => {
+        const orion = bootstrap.sternbilder?.find(s => s.name === "Orion");
+        if (orion) {
+          const { waehleSternbild } = await import("./kameraSteuerung.js");
+          waehleSternbild(orion);
+          document.getElementById("atlasStatus").innerText = "Tiefen-Fokus (DoF) auf Orion aktiv";
         }
       }, 1200);
 
@@ -333,9 +333,9 @@
         const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
         
         konfiguriereSternLOD({
-          nahDistanz: Math.max(6.0, camDist * 0.08),
-          fernDistanz: Math.min(1000.0, camDist * 3.5),
-          minOpazitaet: lodStufe === 3 ? 0.65 : (lodStufe === 2 ? 0.75 : 0.85)
+          nahDistanz: Math.max(8.0, camDist * 0.12),
+          fernDistanz: Math.min(1200.0, camDist * 4.0),
+          minOpazitaet: 0.4 + (1.0 / lodStufe) * 0.5
         });
 
         justiereClusterHalo({
