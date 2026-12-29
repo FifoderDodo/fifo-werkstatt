@@ -50,8 +50,8 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
     if (istMilchstrasse) {
       // Milchstraßen-Band leicht geneigt um die Ekliptik
       const lon = Math.random() * Math.PI * 2;
-      const bandBreite = (Math.random() - 0.5) * 0.36 + (Math.random() - 0.5) * 0.18;
-      const r = 89.0 + (Math.random() - 0.5) * 10.0;
+      const bandBreite = (Math.random() - 0.5) * 0.8;
+      const r = 95.0 + (Math.random() - 0.5) * 20.0;
       const bx = r * Math.cos(bandBreite) * Math.cos(lon);
       const by = r * Math.sin(bandBreite);
       const bz = r * Math.cos(bandBreite) * Math.sin(lon);
@@ -65,7 +65,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       const v = Math.random();
       const theta = 2 * Math.PI * u;
       const phi = Math.acos(2 * v - 1);
-      const r = istKatalogStern ? 90.0 : 86.0 + Math.random() * 24.0;
+      const r = istKatalogStern ? 90.0 : 70.0 + Math.random() * 60.0;
       x = r * Math.sin(phi) * Math.cos(theta);
       y = r * Math.cos(phi);
       z = r * Math.sin(phi) * Math.sin(theta);
