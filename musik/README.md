@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternbild-Jubel](2026-12-29T16-43-18.mid) ([Noten](2026-12-29T16-43-18.json)) | 2026-12-29 | 9 s | 112 bpm | klavier, bass, cello, glocken, trommel |
 | [Sternbild-Jubel](2026-12-29T16-37-45.mid) ([Noten](2026-12-29T16-37-45.json)) | 2026-12-29 | 8 s | 128 bpm | klavier, bass, trommel, glocken, synth_lead |
 | [Kaefer-Moos](2026-12-29T15-32-42.mid) ([Noten](2026-12-29T15-32-42.json)) | 2026-12-29 | 9 s | 104 bpm | klavier, bass, floete, glocken, trommel |
 | [Sonnentau-Sprint](2026-12-29T09-04-00.mid) ([Noten](2026-12-29T09-04-00.json)) | 2026-12-29 | 33 s | 116 bpm | bass, klavier, glocken, floete, trommel |
