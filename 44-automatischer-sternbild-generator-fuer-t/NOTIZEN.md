@@ -440,3 +440,12 @@ Tooltip‑Element wird erzeugt und in zeigeTooltip eingebaut, vorher fehlte es v
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 49 (29.12.2026 16:28)
+Vorher verstanden: Ich möchte den Tooltip in `sternbild.js` sanfter einblenden, indem ich die CSS-Transitions nutze, und gleichzeitig die Stern-ID aus den userData auslesen, um eine präzisere Identifikation zu ermöglichen. Dabei könnte es schiefgehen, dass das Tooltip-Element durch CSS-Transitions beim schnellen Bewegen der Maus flackert oder die `opacity`-Änderungen nicht korrekt vom DOM übernommen werden.
+
+Habe die `zeigeTooltip`-Funktion in `sternbild.js` um CSS-Transitions für eine sanfte Einblendung erweitert und die ID-Ausgabe in das Tooltip-Format aufgenommen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
