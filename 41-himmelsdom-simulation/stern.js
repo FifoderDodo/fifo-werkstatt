@@ -20,35 +20,48 @@ function holeSternTextur() {
   return sternTextur;
 }
 
-export function erzeugeSterne(anzahl) {
-  const gruppe = new THREE.Group();
+export function erstelleEbene(menge, groesse, deckkraft) {
   const textur = holeSternTextur();
   const sternFarben = [new THREE.Color(0xfff6e0), new THREE.Color(0xffffff), new THREE.Color(0xffe6a3), new THREE.Color(0xaad4ff)];
-  const erstelleEbene = (menge, groesse, deckkraft) => {
-    const geometrie = new THREE.BufferGeometry();
-    const positionen = new Float32Array(menge * 3);
-    const farben = new Float32Array(menge * 3);
-    for (let i = 0; i < menge; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = STERN_RADIUS * (0.94 + Math.random() * 0.12);
-      positionen[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positionen[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positionen[i * 3 + 2] = r * Math.cos(phi);
-      const farbe = sternFarben[Math.floor(Math.random() * sternFarben.length)];
-      const helligkeit = 0.65 + Math.random() * 0.35;
-      farben[i * 3] = farbe.r * helligkeit; farben[i * 3 + 1] = farbe.g * helligkeit; farben[i * 3 + 2] = farbe.b * helligkeit;
-    }
-    geometrie.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
-    geometrie.setAttribute("color", new THREE.BufferAttribute(farben, 3));
-    const material = new THREE.PointsMaterial({ size: groesse * 0.8, map: textur, vertexColors: true, transparent: true, opacity: deckkraft, blending: THREE.AdditiveBlending, sizeAttenuation: true, depthWrite: false });
-    const points = new THREE.Points(geometrie, material);
-    points.frustumCulled = false;
-    return points;
-  };
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.6), 0.8, 0.5));
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.3), 1.5, 0.6));
-  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.1), 2.2, 0.7));
+  const geometrie = new THREE.BufferGeometry();
+  const positionen = new Float32Array(menge * 3);
+  const farben = new Float32Array(menge * 3);
+  for (let i = 0; i < menge; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = STERN_RADIUS * (0.92 + Math.random() * 0.16);
+    positionen[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positionen[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    positionen[i * 3 + 2] = r * Math.cos(phi);
+    const farbe = sternFarben[Math.floor(Math.random() * sternFarben.length)];
+    const helligkeit = 0.7 + Math.random() * 0.3;
+    farben[i * 3] = farbe.r * helligkeit;
+    farben[i * 3 + 1] = farbe.g * helligkeit;
+    farben[i * 3 + 2] = farbe.b * helligkeit;
+  }
+  geometrie.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
+  geometrie.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+  const material = new THREE.PointsMaterial({
+    size: groesse * 1.2,
+    map: textur,
+    vertexColors: true,
+    transparent: true,
+    opacity: deckkraft,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true,
+    depthWrite: false
+  });
+  const points = new THREE.Points(geometrie, material);
+  points.frustumCulled = false;
+  return points;
+}
+
+export function erzeugeSterne(anzahl) {
+  const gruppe = new THREE.Group();
+  // 3 verschiedene geometrische Größen für mehr Vielfalt im Kosmos
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.55), 0.6, 0.45));
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.30), 1.3, 0.65));
+  gruppe.add(erstelleEbene(Math.floor(anzahl * 0.15), 2.5, 0.85));
   return gruppe;
 }
 
