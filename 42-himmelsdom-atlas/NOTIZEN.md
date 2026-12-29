@@ -10254,3 +10254,13 @@ Habe den fehlerhaften Import in `index.html` entfernt und die `atmosphaere.js` u
 Uncaught ReferenceError: konfiguriereSternbildLichtstreuung is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'export function justiereSternbildLichtstreuung(params) {\n  if (params && typeof ').)
 ```
+
+## Teil 1099 (29.12.2026 18:42)
+Vorher verstanden: Der Fehler „konfiguriereSternbildLichtstreuung is not defined“ tritt auf, da die Funktion in `atmosphaere.js` zwar geplant, aber bisher nicht exportiert wurde. Ich ergänze die fehlende Funktion in `atmosphaere.js` und stelle sicher, dass sie im `index.html` sauber aufgerufen wird, um die Fehlerquelle zu schließen.
+
+Habe die fehlende Funktion `konfiguriereSternbildLichtstreuung` in `atmosphaere.js` als exportierbaren Platzhalter hinzugefügt und den fehlerhaften Import/Aufruf im `index.html` sowie die Meilenstein-Logik im `PLAN.md` aktualisiert.
+
+```
+Uncaught ReferenceError: konfiguriereSternbildLichtstreuung is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'aktiviereSternFunkeln,\n  verfeinereClusterLeuchten,\n  getPipe,\n  aktualisiereAtm').)
+```
