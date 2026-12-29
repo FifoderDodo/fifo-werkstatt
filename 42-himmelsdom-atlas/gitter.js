@@ -42,16 +42,21 @@ export function erzeugeHimmelsGitternetz(szene) {
   }
 
   // M271: Horizont-Ring und Zenit-Nadir-Achse
-  const horizMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.4, depthWrite: false });
+  const orientMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
+  
+  // Horizont-Ring
   const horizPts = [];
-  for(let i=0; i<=64; i++) {
-    const a = (i/64) * Math.PI * 2;
+  for(let i=0; i<=128; i++) {
+    const a = (i/128) * Math.PI * 2;
     horizPts.push(new THREE.Vector3(r * Math.cos(a), 0, r * Math.sin(a)));
   }
-  g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(horizPts), horizMat));
+  const hGeom = new THREE.BufferGeometry().setFromPoints(horizPts);
+  g.add(new THREE.LineLoop(hGeom, orientMat));
   
+  // Zenit-Nadir Achse
   const axisPts = [new THREE.Vector3(0, -r, 0), new THREE.Vector3(0, r, 0)];
-  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(axisPts), horizMat));
+  const aGeom = new THREE.BufferGeometry().setFromPoints(axisPts);
+  g.add(new THREE.Line(aGeom, orientMat));
   
   szene.add(g);
 }
