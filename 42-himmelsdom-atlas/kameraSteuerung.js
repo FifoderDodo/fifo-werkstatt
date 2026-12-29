@@ -504,13 +504,8 @@ export function waehleSternbild(sternbild, istTour = false) {
     return;
   }
   
-  // M279: Fokusdistanz-Berechnung für adaptiven Tiefen-Fokus
-  const zentrum = berechneSternbildZentrum(sternbild);
-  const camDist = _kamera ? _kamera.position.distanceTo(zentrum) : 180;
-  import("./atmosphaere.js").then(m => {
-    const p = m.getPipe();
-    if (p) p.updateUniform("uFokusDistanz", camDist);
-  });
+  // M279: Tiefen-Fokus wird über zentralen Store und Pipeline in atmosphaere.js gesteuert
+  highlightSternbilderIn3D([sternbild]);
 
   const altesSternbild = Store.get("fokus.sternbild");
   Store.set("fokus.sternbild", sternbild);
