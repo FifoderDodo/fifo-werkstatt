@@ -303,27 +303,18 @@ export function zeigeMythologieKontur(sb, positionen, szene) {
   });
   const R = Math.max(4.2, maxRadius * 1.38);
 
-  // Zart nach hinten versetzter Mittelpunkt für die Hintergrund-Silhouette
   const zentrumHintergrund = zentrum.clone().addScaledVector(normal, -1.6);
 
   const segmente = [];
   if (sb.name === "Orion") {
-    // Kopf & Krone
     segmente.push([[0.0, 1.18], [0.14, 1.05]], [[0.14, 1.05], [0.0, 0.94]], [[0.0, 0.94], [-0.14, 1.05]], [[-0.14, 1.05], [0.0, 1.18]]);
-    // Schultern & Hals
     segmente.push([[0.0, 0.94], [0.0, 0.74]], [[-0.55, 0.74], [0.55, 0.74]]);
-    // Oberkörper & Gürtel
     segmente.push([[-0.55, 0.74], [-0.22, 0.12]], [[0.55, 0.74], [0.22, 0.12]], [[-0.22, 0.12], [0.22, 0.12]]);
-    // Dreigestirn-Gürtel
     segmente.push([[-0.14, 0.12], [0.0, 0.10]], [[0.0, 0.10], [0.14, 0.08]]);
-    // Schwert
     segmente.push([[0.0, 0.10], [-0.06, -0.32]]);
-    // Beine & Füße
     segmente.push([[-0.22, 0.12], [-0.48, -0.85]], [[0.22, 0.12], [0.48, -0.85]]);
     segmente.push([[-0.48, -0.85], [-0.65, -0.96]], [[0.48, -0.85], [0.65, -0.96]]);
-    // Schildbogen & Arm
     segmente.push([[-0.55, 0.74], [-0.92, 0.35]], [[-0.85, 0.92], [-0.98, 0.55]], [[-0.98, 0.55], [-0.98, 0.10]], [[-0.98, 0.10], [-0.85, -0.28]]);
-    // Keule / Erhobener Arm
     segmente.push([[0.55, 0.74], [0.78, 1.02]], [[0.78, 1.02], [0.85, 1.25]], [[0.85, 1.25], [0.70, 1.15]]);
   } else if (sb.name === "Großer Wagen" || sb.name === "Kleiner Bär") {
     segmente.push([[-0.9, 0.1], [-0.5, 0.55]], [[-0.5, 0.55], [0.2, 0.55]], [[0.2, 0.55], [0.7, 0.2]], [[0.7, 0.2], [1.15, 0.38]]);
