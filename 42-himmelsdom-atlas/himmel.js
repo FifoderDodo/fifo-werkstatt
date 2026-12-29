@@ -94,10 +94,12 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
 
   const mat = new THREE.PointsMaterial({
-    size: 1.8,
+    size: 1.1,
+    sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.95
+    opacity: 0.88,
+    alphaTest: 0.2
   });
 
   const mesh = new THREE.Points(geo, mat);
@@ -199,7 +201,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         vCol = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(240.0 / max(20.0, -mv.z), 2.5, 9.0);
+        gl_PointSize = clamp(180.0 / max(25.0, -mv.z), 1.2, 4.5);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -208,7 +210,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float a = exp(-d * d * 4.5) * 0.13;
+        float a = exp(-d * d * 8.0) * 0.22;
         gl_FragColor = vec4(vCol, a);
       }
     `,
