@@ -10189,3 +10189,12 @@ Implementierung der dynamischen `uUnschaerfeStaerke` in der Shader-Pipeline, um 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1092 (29.12.2026 15:48)
+Vorher verstanden: M279 implementiert einen adaptiven Tiefen-Fokus, der bei Auswahl eines Sternbildes die Umgebung im Shader weichzeichnet, während das Zielobjekt scharf bleibt. Dabei kann die Shader-Pipeline-Synchronisation oder die Berechnung des Fokus-Distanz-Werts im Vertex-Shader zu Artefakten führen, wenn die Kamera zu schnell zoomt.
+
+Um M279 zu erfüllen, habe ich `uFokusDistanz` und `uFokusStaerke` als neue Uniforms in die Shader-Pipeline aufgenommen und die `aktualisiereAtmosphaere`-Logik in `atmosphaere.js` um die Berechnung der Schärfentiefe basierend auf der Kamera-Distanz erweitert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Die 3D-Szene zeigt eine nahezu komplett schwarze, leere Fläche ohne erkennbare Sterne oder Himmelskörper. Ein kleines Bedienmenue am oberen linken Rand ist sich). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist fast vollständig leer; es sind keinerlei Sterne oder astronomische Objekte erkennbar. Das Interface ist funktional, aber es fehlt jeglicher Bildinhalt, was die Szene nutzlos macht. Behebe genau das.
+```
