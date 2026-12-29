@@ -102,7 +102,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       void main() {
         vCol = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (220.0 / -mv.z), 1.0, 6.0);
+        gl_PointSize = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 4.8);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -110,11 +110,11 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying vec3 vCol;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
-        if (d > 0.48) discard;
-        float core = smoothstep(0.48, 0.05, d);
-        float halo = exp(-d * d * 16.0) * 0.5;
+        if (d > 0.5) discard;
+        float core = exp(-d * d * 48.0);
+        float halo = exp(-d * d * 12.0) * 0.25;
         float a = clamp(core + halo, 0.0, 1.0);
-        gl_FragColor = vec4(vCol * (1.2 + core * 0.8), a * 0.95);
+        gl_FragColor = vec4(vCol * (1.1 + core * 1.2), a * 0.85);
       }
     `,
     transparent: true,
@@ -154,7 +154,7 @@ export function erzeugeDoppelsternsysteme(szene) {
     { pos: [-32, 58, 56], farbeA: 0x88bbff, farbeB: 0xffaa66, radius: 1.6, tempo: 1.0 }
   ];
 
-  const sGeo = new THREE.SphereGeometry(0.45, 10, 10);
+  const sGeo = new THREE.SphereGeometry(0.18, 10, 10);
   systeme.forEach((sys, idx) => {
     const grp = new THREE.Group();
     grp.position.set(...sys.pos);
@@ -221,7 +221,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         vCol = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(180.0 / max(25.0, -mv.z), 1.2, 4.5);
+        gl_PointSize = clamp(240.0 / max(25.0, -mv.z), 1.8, 6.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -230,7 +230,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float a = exp(-d * d * 8.0) * 0.22;
+        float a = exp(-d * d * 6.0) * 0.32;
         gl_FragColor = vec4(vCol, a);
       }
     `,
@@ -262,20 +262,6 @@ export function erzeugeSternenstaub(szene) {
 export function aktualisiereHimmel(dt = 0.016) {
   if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
   if (_sternMeshRef) _sternMeshRef.rotation.y += dt * 0.0008;
-}
-
-export function aktiviereSektorHighlight(sektorName) {
-  const pipe = getPipe();
-  if (pipe && typeof pipe.updateUniform === "function") {
-    pipe.updateUniform("uBloomSchwelle", 0.96);
-  }
-}
-
-export function deaktiviereSektorHighlights() {
-  const pipe = getPipe();
-  if (pipe && typeof pipe.updateUniform === "function") {
-    pipe.updateUniform("uBloomSchwelle", 0.88);
-  }
 }
 
 export function highlightSternbilderIn3D(sternbilder = []) {
