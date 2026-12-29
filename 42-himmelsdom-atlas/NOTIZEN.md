@@ -9813,3 +9813,12 @@ Vorher verstanden: Das fehlende Modul `himmel.js` wird wiederhergestellt und mit
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1051 (29.12.2026 01:24, von Fifos KI)
+Vorher verstanden: Für M269 sollen die OBAFGKM-Spektralfarben und die subtile Funkel-Szintillation der Sterne auf dem Himmelsdom deutlich sichtbar werden, da sie zuvor durch zu enge Kern-Exponenten, schwache Halos und starke Horizont-Extinktion nahezu weiß-gelblich untergingen; dabei darf das Milchstraßenband nicht in helle Klumpen verschmelzen.
+
+Die OBAFGKM-Spektralpalette, das Kern-Halo-Spikes-Profil und die Szintillations-Amplitude in `atmosphaere.js` sowie die Spektralverteilung und Helligkeitsstufen in `himmel.js` geschärft, sodass blaue O/B-, weiße A/F-, goldene G-, bernsteinfarbene K- und rubinrote M-Sterne im Browser klar sichtbar funkeln, und M269 in `PLAN.md` samt Rückblick unter „## Nächstes Mal“ abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
