@@ -113,6 +113,7 @@
 
 ## Meilensteine Version 287 (Aktuell)
 - [x] M272: Vollständige Modul-Kapselung & Code-Hygiene im Composition-Layer.
+- [x] Politur: Code-Struktur-Bereinigung und Modul-Hygiene zur Vorbereitung der Mythologie-Einbettungen.
 - [ ] M273: Erweiterung des interaktiven Sternen-Archivs um historische Mythologie-Einbettungen.
 - [ ] M274: Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien.
 - [ ] M275: Performance-Audit und Optimierung der Batch-Geometrien im Live-RenderLoop.
