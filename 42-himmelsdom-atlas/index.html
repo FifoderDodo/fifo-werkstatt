@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(80, 140, 220, 0.1); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.15); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.65rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.2); border-color: rgba(160, 220, 255, 0.4); color: #fff; }
-    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 140px; max-height: 40vh; z-index: 900; padding: 5px; font-size: 0.65rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.25; pointer-events: auto; transition: all 0.5s ease; border-left: 1px solid rgba(140, 200, 255, 0.1); }
-    #katalogContainer:hover { opacity: 0.88; background: rgba(1, 4, 10, 0.35); }
+    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 160px; max-height: 40vh; z-index: 900; padding: 8px; font-size: 0.7rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.6; pointer-events: auto; transition: all 0.3s ease; border-left: 2px solid rgba(140, 200, 255, 0.3); background: rgba(0, 5, 15, 0.6); }
+    #katalogContainer:hover { opacity: 0.95; background: rgba(2, 10, 25, 0.8); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(2, 10, 25, 0.4); border: 1px solid rgba(140, 200, 255, 0.2); border-radius: 2px; color: #fff; padding: 4px 8px; font-size: 0.65rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.6); outline: none; }
@@ -151,11 +151,11 @@
       bootstrap.initialisieren();
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
-      // M274: Shader-Registry Feinjustierung - Höherer Threshold für nadelscharfe Sterne (keine Klumpen)
-      konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 0.95 });
-      konfiguriereGaswolkenUniforms({ nebelDichte: 0.72, farbDynamik: 1.05 });
-      konfiguriereSternLOD({ nahDistanz: 12.0, fernDistanz: 650.0, minOpazitaet: 0.65 });
-      konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.96, flimmerKompensation: 1.12 });
+      // M274/M310: Shader-Registry Feinjustierung - Angepasste Schwellen für nadelscharfe Sterne
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.95, leuchtStaerke: 0.35 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.35, farbDynamik: 0.75 });
+      konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 500.0, minOpazitaet: 0.45 });
+      konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.92, flimmerKompensation: 1.05 });
       if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
         verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
       }
@@ -210,7 +210,7 @@
       // Initialer Sync für Sichtbarkeit der Shader-Registry
       setTimeout(fuehreShaderHotReloadAus, 800);
       
-      // M279: Nach 3.5 Sekunden Initial-Fokus auf Orion für visuelle Demo
+      // M279: Nach 1.2 Sekunden Initial-Fokus auf Orion für visuelle Demo (sichtbar im Audit)
       setTimeout(() => {
         if (bootstrap.sternbilder) {
           const orion = bootstrap.sternbilder.find(s => s.name === "Orion");
@@ -218,7 +218,7 @@
             import("./kameraSteuerung.js").then(m => m.waehleSternbild(orion));
           }
         }
-      }, 3500);
+      }, 1200);
 
       const hotBadgeEl = document.getElementById("shaderHotBadge");
       if (hotBadgeEl) hotBadgeEl.addEventListener("click", fuehreShaderHotReloadAus);
