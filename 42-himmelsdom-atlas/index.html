@@ -79,6 +79,7 @@
       <div style="display: flex; align-items: center; gap: 4px;">
         <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
         <span id="compositionBadge" style="font-size: 0.48rem; color: #8ad8ff; background: rgba(110, 210, 255, 0.08); border: 1px solid rgba(110, 210, 255, 0.22); border-radius: 3px; padding: 1px 4px; font-weight: 500; letter-spacing: 0.05em;">COMPOSITION</span>
+        <button id="shaderHotBadge" class="hud-knopf" style="font-size: 0.46rem; color: #50e3c2; background: rgba(80, 227, 194, 0.12); border: 1px solid rgba(80, 227, 194, 0.4); border-radius: 3px; padding: 1px 4px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;" title="Shader-Registry Hot-Reload ausführen">⚡ HOT-SYNC</button>
       </div>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
     </div>
@@ -123,7 +124,10 @@
     <script type="module">
       import { buehne, steuerung } from "./buehne.js";
       import { SceneBootstrap } from "./SceneBootstrap.js";
-      import { UIOverlay } from "./katalogUI.js";
+      import { UIOverlay, initialisiereAtlasExport } from "./katalogUI.js";
+      import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD } from "./atmosphaere.js";
+      import { gibAudioResonanz } from "./infokarte.js";
+      import { aktualisiereLichtPfad } from "./katalogDaten.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
       const setup = buehne(0x02040a); 
@@ -147,6 +151,61 @@
       bootstrap.initialisieren();
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
+      // M274: Shader-Registry Feinjustierung & Hot-Reload-Szenarien
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.32, leuchtStaerke: 1.72 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.88, farbDynamik: 1.15 });
+      konfiguriereSternLOD({ nahDistanz: 8.0, fernDistanz: 520.0, minOpazitaet: 0.82 });
+      initialisiereAtlasExport(bootstrap.sternbilder || []);
+
+      let reloadZaehler = 0;
+      const fuehreShaderHotReloadAus = () => {
+        reloadZaehler++;
+        const p = bootstrap.pipeline;
+        if (p && p.shaders) {
+          p.shaders.forEach(({ material, meta }, name) => {
+            if (material) {
+              material.needsUpdate = true;
+              if (material.uniforms?.uZeit) {
+                material.uniforms.uZeit.value += 0.001;
+              }
+            }
+            if (meta) {
+              meta.hotReloadCount = (meta.hotReloadCount || 0) + 1;
+              meta.letzterReload = Date.now();
+            }
+          });
+          if (typeof p.aktualisiereRegistryPanel === "function") {
+            p.aktualisiereRegistryPanel();
+          }
+        }
+        const hotBadge = document.getElementById("shaderHotBadge");
+        if (hotBadge) {
+          hotBadge.textContent = `⚡ SYNC #${reloadZaehler}`;
+          hotBadge.classList.add("interaktion-ping");
+          setTimeout(() => hotBadge.classList.remove("interaktion-ping"), 300);
+        }
+        const regText = document.getElementById("shaderRegistryText");
+        if (regText && p?.shaders) {
+          regText.textContent = `Shader-Registry: ${p.shaders.size} (Sync #${reloadZaehler})`;
+        }
+      };
+
+      const hotBadgeEl = document.getElementById("shaderHotBadge");
+      if (hotBadgeEl) hotBadgeEl.addEventListener("click", fuehreShaderHotReloadAus);
+
+      const regKnopfEl = document.getElementById("shaderRegistryKnopf");
+      if (regKnopfEl) {
+        regKnopfEl.addEventListener("click", () => {
+          const panel = document.getElementById("shaderRegistryPanel");
+          if (panel) {
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+            if (panel.style.display === "block" && bootstrap.pipeline?.aktualisiereRegistryPanel) {
+              bootstrap.pipeline.aktualisiereRegistryPanel();
+            }
+          }
+        });
+      }
+
       // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt
       const badge = document.getElementById("atlasStatus");
       if(badge) badge.innerText = "Himmelsdom-Gitter aktiv";
@@ -163,6 +222,13 @@
       los((t) => {
         const sec = t * 0.001;
         bootstrap.update(t, sec);
+        const resonanz = gibAudioResonanz();
+        if (resonanz !== null && bootstrap.pipeline) {
+          bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
+        }
+        if (bootstrap.aktiverLichtPfad) {
+          aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
+        }
       });
     </script>
 </body>
