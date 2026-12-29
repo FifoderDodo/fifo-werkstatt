@@ -441,3 +441,12 @@ Die Linien der Sternbilder wurden durch `linewidth` und leicht angepasste Opazit
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 8 von 10): Die Sterne werden als sehr kleine, teils schwer erkennbare Punkte dargestellt, während die Linien der Sternbilder dünn und etwas starr wirken. Es gibt keine nennenswerten Überlappungen oder verdeckende Elemente, aber die Darstellung wirkt insgesamt etwas kahl und leblos. Es fehlt an Tiefe oder Leuch Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: stern.js (ALT-Text nicht genau einmal gefunden: 'const sterneMat = new THREE.PointsMaterial({\n    color: 0xffffff,\n    size: 0.5,').)
 ```
+
+## Teil 49 (29.12.2026 01:08, von Fifos KI)
+Vorher verstanden: Dieser Schritt korrigiert das falsch platzierte Horizont-Nachtleuchten am unteren Bildrand mit einem weichen Farbverlauf ohne harte Kante und macht das Milchstraßen-Band sowie die Sternbild-Linien für mehr kosmische Tiefe besser sichtbar. Dabei könnte eine zu hohe Deckkraft den Nachthimmel überstrahlen oder eine harte Geometrie-Kante die Sternbilder zerschneiden, was im Browser-Test direkt geprüft
+
+In himmel.js wurde der Hintergrund auf tiefes Mitternachtsblau gesetzt und das Horizont-Nachtleuchten als weicher Vertex-Color-Verlauf am unteren Rand korrigiert; in stern.js wurden Milchstraße und Sternbild-Linien behutsam verstärkt und der Punkt in PLAN.md ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
