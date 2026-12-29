@@ -40,16 +40,15 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Zarter atmosphärischer Glow am unteren Horizont (weicher Verlauf ohne harte Kante)
-  const horGeom = new THREE.SphereGeometry(395, 64, 24, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48);
+  // Zarter atmosphärischer Glow am unteren Horizont, feiner abgestuft
+  const horGeom = new THREE.SphereGeometry(395, 64, 64, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45);
   const horPos = horGeom.attributes.position;
   const horColors = new Float32Array(horPos.count * 3);
   for (let i = 0; i < horPos.count; i++) {
-    const t = Math.max(0, Math.min(1, (-horPos.getY(i) - 25) / 300));
-    const glow = t * t;
-    horColors[i * 3] = 0.02 * glow;
-    horColors[i * 3 + 1] = 0.07 * glow;
-    horColors[i * 3 + 2] = 0.18 * glow;
+    const t = Math.pow(Math.max(0, (horPos.getY(i) + 380) / 50), 1.5);
+    horColors[i * 3] = 0.01 * t;
+    horColors[i * 3 + 1] = 0.03 * t;
+    horColors[i * 3 + 2] = 0.08 * t;
   }
   horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
   const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
