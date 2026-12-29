@@ -11,6 +11,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Orion mit charakteristischen Sternfarben (Beteigeuze, Rigel) und den Sternhaufen der Plejaden prominent sichtbar ergänzen
 - [x] Sternbild Fuhrmann mit Capella nahe dem Zenit für den mitteleuropäischen Winterhimmel ergänzen
 - [x] Horizont-Nachtleuchten am unteren Rand korrigieren und Milchstraße sowie Sternbild-Kontrast für mehr Tiefe verfeinern
+- [x] Sternbild-Linien (Orion, Plejaden, Fuhrmann) und fehlende Sternbilder ergänzen, Horizont-Glow weicher ausblenden
 
 ## Bauplan
 index.html: main() -> startet App, lädt Module, ruft initHimmel(), ruft animate()
