@@ -10273,3 +10273,12 @@ Vorher verstanden: Dieser Schritt behebt den `ReferenceError` durch das Hinzufü
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise als zu große, unscharfe Lichtflecken statt als präzise Punkte. Die Benutzeroberfläche am linken Rand wirkt leicht deplatziert und nimmt unnötig Raum ein. Es gibt keine gravierenden technischen Fehler wie Überlappungen oder abgeschnittene Inhalte, jedoch wirkt Behebe genau das.
 ```
+
+## Teil 1101 (29.12.2026 19:02)
+Vorher verstanden: Dieser Schritt korrigiert die Bildqualität des Sternenfelds durch präzisere Bloom-Parameter und optimiert das UI-Layout, um die Immersion des 3D-Himmelsdoms wiederherzustellen. Dabei könnte bei zu aggressiven Werten die Stern-Brillanz verloren gehen, weshalb ein sanftes Verhältnis zwischen Threshold und Opazität gewahrt bleibt.
+
+Bloom-Schwellenwert für feinere Sternpunkte erhöht und HUD-Platzierung durch Reduktion der Breite des Katalog-Containers entschlackt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
