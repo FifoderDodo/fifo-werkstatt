@@ -295,23 +295,41 @@
         }
       });
 
-      // M279: Automatischer Tiefen-Fokus nach 3 Sekunden auf Plejaden (erster prominenter Cluster)
-      setTimeout(() => {
-        if (typeof setzeTiefenFokus === 'function' && window.__bootstrap?.sternbilder?.length) {
-          const sb = window.__bootstrap.sternbilder.find(s => s.name && (s.name.includes('Plejaden') || s.name.includes('Orion') || s.name.includes('Großer Wagen')));
-          const ziel = sb || window.__bootstrap.sternbilder[0];
-          if (ziel) {
-            import('./kameraSteuerung.js').then(m => {
-              if (m.berechneFokusDaten) {
-                const { zentrum, radius } = m.berechneFokusDaten(ziel, new THREE.Vector3());
-                setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
-                const badge = document.getElementById("atlasStatus");
-                if (badge) badge.innerText = `Tiefen-Fokus aktiv: ${ziel.name}`;
-              }
-            });
-          }
+      // M279: Automatischer Tiefen-Fokus nach 3 Sekunden auf ersten prominenten Sternhaufen
+      const versucheTiefenFokus = async () => {
+        // Warte auf Bootstrap und Sternbilder
+        let versuche = 0;
+        while ((!window.__bootstrap?.sternbilder?.length || !window.__bootstrap.pipeline) && versuche < 50) {
+          await new Promise(r => setTimeout(r, 100));
+          versuche++;
         }
-      }, 3000);
+        if (!window.__bootstrap?.sternbilder?.length) return;
+
+        const sb = window.__bootstrap.sternbilder.find(s => s.name && (s.name.includes('Plejaden') || s.name.includes('Orion') || s.name.includes('Großer Wagen')));
+        const ziel = sb || window.__bootstrap.sternbilder[0];
+        if (!ziel) return;
+
+        try {
+          const { berechneFokusDaten } = await import('./kameraSteuerung.js');
+          if (berechneFokusDaten) {
+            const { zentrum, radius } = berechneFokusDaten(ziel, new THREE.Vector3());
+            // setzeTiefenFokus kommt aus himmel.js (global über Bootstrap oder Import)
+            if (typeof setzeTiefenFokus === 'function') {
+              setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
+            } else if (window.__bootstrap?.setzeTiefenFokus) {
+              window.__bootstrap.setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
+            }
+            const badge = document.getElementById("atlasStatus");
+            if (badge) badge.innerText = `Tiefen-Fokus aktiv: ${ziel.name} (Radius: ${radius.toFixed(1)})`;
+            // Visueller Ping auf Toggle-Button
+            const gridToggle = document.getElementById('atlasGridToggle');
+            if (gridToggle) gridToggle.classList.add('interaktion-ping');
+          }
+        } catch (e) {
+          console.warn('Tiefen-Fokus Fehler:', e);
+        }
+      };
+      setTimeout(versucheTiefenFokus, 3000);
     </script>
 </body>
 </html>
