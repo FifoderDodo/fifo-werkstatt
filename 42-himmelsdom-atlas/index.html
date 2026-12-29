@@ -7,9 +7,9 @@
     <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
-    canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; background: radial-gradient(circle at center, #050810 0%, #000000 100%); }
-    .hud-glas { background: rgba(5, 12, 28, 0.15); border: 1px solid rgba(120, 160, 220, 0.08); border-radius: 6px; backdrop-filter: blur(12px); color: #c0d0ff; transition: all 0.4s ease; }
-    .hud-glas:hover { background: rgba(10, 20, 40, 0.25); border-color: rgba(150, 190, 255, 0.15); }
+    canvas { display: block; position: fixed; inset: 0; width: 100% !important; height: 100% !important; background: #000; }
+    .hud-glas { background: rgba(2, 6, 12, 0.6); border: 1px solid rgba(80, 120, 180, 0.2); border-radius: 4px; backdrop-filter: blur(8px); color: #d0e0ff; transition: all 0.3s ease; }
+    .hud-glas:hover { background: rgba(5, 15, 30, 0.75); border-color: rgba(100, 160, 240, 0.4); }
     .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
@@ -58,7 +58,7 @@
       font-size: 0.70rem !important;
       padding: 6px 8px !important;
       right: 15px !important;
-      top: 15px !important;
+      top: 120px !important;
       background: rgba(2, 6, 15, 0.4) !important;
       backdrop-filter: blur(8px) !important;
       opacity: 0.8 !important;
@@ -144,11 +144,13 @@
       <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: --</div>
       <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12k Sterne · 88 SBs</div>
       <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: --%</div>
-      <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.56rem;color:#7ad8ff;">
-        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
-        <span id="auditLodText">Cluster-LOD: Stufe 1 · --%</span>
+      <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.52rem;color:#7ad8ff;opacity:0.7;">
+        <span id="auditLodText">LOD-Stufe 1</span>
       </div>
-      <div id="auditFilamentStatus" style="color:#64ffda;font-size:0.54rem;margin-top:3px;letter-spacing:0.03em;">
+      <div id="auditDopplerInfo" style="color:#ffb74d;font-size:0.50rem;margin-top:2px;opacity:0.6;">
+        <span id="dopplerStatus">Doppler: Inaktiv</span>
+      </div>
+      <div id="auditFilamentStatus" style="color:#64ffda;font-size:0.54rem;margin-top:1px;letter-spacing:0.02em;">
         Filamente: Plejaden ⇄ Hyaden ⇄ Praesepe (aktiv)
       </div>
       <div class="audit-bar-bg">
@@ -265,58 +267,24 @@
       filamentGruppe.name = "GravitationsFilamente";
       szene.add(filamentGruppe);
 
-      // Kugelradius für den Sternenhimmel
       const R_KUPPEL = 90.0;
-      // Astronomische Richtungen der drei markanten Haufenkerne
       const posPlejaden = new THREE.Vector3(0.58, 0.41, 0.70).normalize().multiplyScalar(R_KUPPEL);
       const posHyaden = new THREE.Vector3(0.66, 0.28, 0.69).normalize().multiplyScalar(R_KUPPEL);
       const posPraesepe = new THREE.Vector3(-0.24, 0.35, 0.90).normalize().multiplyScalar(R_KUPPEL);
 
       const kerne = [
-        { name: "Plejaden (M45)", pos: posPlejaden, farbe: 0x70d8ff, radius: 4.8 },
-        { name: "Hyaden (Mel 25)", pos: posHyaden, farbe: 0xffd166, radius: 5.5 },
-        { name: "Praesepe (M44)", pos: posPraesepe, farbe: 0x50e3c2, radius: 4.2 }
+        { pos: posPlejaden, farbe: 0x70d8ff, radius: 3.5 },
+        { pos: posHyaden, farbe: 0xffd166, radius: 4.2 },
+        { pos: posPraesepe, farbe: 0x50e3c2, radius: 3.0 }
       ];
 
-      // Dichtekerne mit zart leuchtenden Ringen und Kernzentren ausstatten
       kerne.forEach((k) => {
-        const ringGeo = new THREE.RingGeometry(k.radius * 0.4, k.radius, 32);
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: k.farbe,
-          transparent: true,
-          opacity: 0.38,
-          side: THREE.DoubleSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
+        const ringGeo = new THREE.RingGeometry(k.radius * 0.6, k.radius, 64);
+        const ringMat = new THREE.MeshBasicMaterial({ color: k.farbe, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false });
         const ringMesh = new THREE.Mesh(ringGeo, ringMat);
         ringMesh.position.copy(k.pos);
         ringMesh.lookAt(0, 0, 0);
         filamentGruppe.add(ringMesh);
-
-        // Subtile Dichtepartikeln im Haufenkern
-        const kernPartikelGeo = new THREE.BufferGeometry();
-        const pArr = [];
-        for (let i = 0; i < 36; i++) {
-          const off = new THREE.Vector3(
-            (Math.random() - 0.5) * k.radius * 0.9,
-            (Math.random() - 0.5) * k.radius * 0.9,
-            (Math.random() - 0.5) * k.radius * 0.9
-          );
-          pArr.push(k.pos.x + off.x, k.pos.y + off.y, k.pos.z + off.z);
-        }
-        kernPartikelGeo.setAttribute("position", new THREE.Float32BufferAttribute(pArr, 3));
-          const kernPartikelMat = new THREE.PointsMaterial({
-            color: k.farbe,
-            size: 0.45,
-            sizeAttenuation: true,
-            transparent: true,
-            opacity: 0.8,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-            alphaTest: 0.5
-          });
-        filamentGruppe.add(new THREE.Points(kernPartikelGeo, kernPartikelMat));
       });
 
       // Erzeuge geschwungene Gravitations- und Gezeitenfilamente (Splines mit Dichtesträngen)
@@ -382,10 +350,16 @@
       const auditCallsEl = document.getElementById("auditDrawCalls");
       const auditGeoEl = document.getElementById("auditGeoStats");
       const auditBalkenEl = document.getElementById("auditBudgetBalken");
+      
+      // M278: Zustandsvariablen für Doppler-Shift
+      let letzteKameraPos = new THREE.Vector3();
+      const auditDopplerStatusEl = document.getElementById("dopplerStatus");
+      const dopplerIconEl = document.getElementById("dopplerIcon");
 
       los((t) => {
         const frameStart = performance.now();
         const sec = t * 0.001;
+        const dt = Math.max(0.008, (frameStart - auditLetzteZeit) / 1000);
         bootstrap.update(t, sec);
         const resonanz = gibAudioResonanz();
         if (resonanz !== null && bootstrap.pipeline) {
@@ -393,6 +367,23 @@
         }
         if (bootstrap.aktiverLichtPfad) {
           aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
+        }
+
+        // M278: Spektrales Doppler-Licht-Shifting Berechnung
+        const kameraVekt = new THREE.Vector3().subVectors(kamera.position, letzteKameraPos);
+        const kameraGeschwindigkeit = kameraVekt.length() / dt;
+        letzteKameraPos.copy(kamera.position);
+
+        // Skalierter Doppler-Effekt (pseudo-relativistisch für visuelle Wirkung)
+        const dopplerShift = Math.min(0.45, kameraGeschwindigkeit * 0.008);
+        const blickRichtung = new THREE.Vector3();
+        kamera.getWorldDirection(blickRichtung);
+        const bewegungsRichtung = kameraVekt.clone().normalize();
+        const dopplerDot = bewegungsRichtung.dot(blickRichtung); // 1 = vorwärts (Blueshift), -1 = rückwärts (Redshift)
+        
+        if (bootstrap.pipeline) {
+          bootstrap.pipeline.updateUniform("uDopplerFaktor", dopplerShift * dopplerDot);
+          bootstrap.pipeline.updateUniform("uKameraGeschwindigkeit", kameraGeschwindigkeit);
         }
 
         const delta = Math.max(1, frameStart - auditLetzteZeit);
@@ -433,6 +424,16 @@
           if (auditFpsEl) auditFpsEl.textContent = `${auditGlaettungFps} FPS · ${auditGlaettungMs} ms`;
           if (auditCallsEl) auditCallsEl.textContent = `Draw-Calls: ${calls} (Merged LOD-${lodStufe} Batches)`;
           if (auditGeoEl) auditGeoEl.textContent = `Buffer: 12.000 Sterne · Cluster-LOD: Stufe ${lodStufe}`;
+          
+          // M278: UI-Feedback für Doppler-Effekt
+          if (auditDopplerStatusEl) {
+            const shiftTyp = dopplerDot > 0.1 ? "Blueshift" : (dopplerDot < -0.1 ? "Redshift" : "Neutral");
+            const farbe = dopplerDot > 0.1 ? "#4fc3f7" : (dopplerDot < -0.1 ? "#ff7043" : "#ffb74d");
+            auditDopplerStatusEl.textContent = `Doppler: ${shiftTyp} (${(dopplerShift*10).toFixed(2)}c Δ)`;
+            auditDopplerStatusEl.style.color = farbe;
+            if (dopplerIconEl) dopplerIconEl.style.color = farbe;
+          }
+
           const effEl = document.getElementById("auditBatchEffizienz");
           if (effEl) effEl.textContent = `Batch-Kompression: ${effizienz}% VRAM-Gewinn`;
           const lodTextEl = document.getElementById("auditLodText");
