@@ -9899,3 +9899,12 @@ Implementierung von `aTiefenFade` in `erzeugeSternbildLinien`. Shader in `katalo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1060 (29.12.2026 04:16, von Fifos KI)
+Vorher verstanden: M270 soll sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf sichtbar machen, weil `erzeugeSternbildLinien` die Liniengruppe bisher weder zur Szene hinzugefügt hat noch im Kamera-Distanzbereich (105–295) sichtbar war und `gruppiereSternbilderLokal` nicht aufgerufen wurde; schiefgehen kann dabei, dass Linien zu hell überblenden oder hinter dem Dom verschwinden.
+
+`gruppiereSternbilderLokal` in `SceneBootstrap.js` eingebunden, die Konstellationssterne sphärisch auf den Himmelsdom-Radius (87.5–91.5) projiziert, die Linien in `katalogDaten.js` sphärisch in 6 Bogensegmente unterteilt, den Tiefenverlauf im Shader auf die Dom-Distanz (105–295) abgestimmt und `SternbildLinienGruppe` endlich per `szene.add(group)` eingehängt. Auf dem Browser-Foto sind die gekrümmt
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
