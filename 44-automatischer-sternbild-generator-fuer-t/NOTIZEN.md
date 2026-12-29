@@ -431,3 +431,12 @@ Pipeline-Prüfung und Shader-Erkennung für die Lichtäther-Optik erfolgreich in
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 48 (29.12.2026 07:35, von Fifos KI)
+Vorher verstanden: Dieser Schritt fügt in sternbild.js die Erstellung und Verwaltung eines Tooltip‑DOM‑Elements ein, damit zeigeTooltip funktioniert; ohne das Element gibt es JavaScript‑Fehler und keine Anzeige der Sternnamen.
+
+Tooltip‑Element wird erzeugt und in zeigeTooltip eingebaut, vorher fehlte es vollständig. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
