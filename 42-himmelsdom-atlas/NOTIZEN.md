@@ -10345,3 +10345,12 @@ Kamera auf 350 Distanz zurückgezogen, DoF initial deaktiviert bis Sternbild fok
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen, fast unleserlichen UI-Element in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptbild ist komplett leer und dunkel, es sind keine Sterne oder astronomischen Objekte erkennbar. Das UI-Element in der Ecke ist extrem klein und unästhetisch positioniert. Der Großteil der Fläche wird verschwendet. Behebe genau das.
 ```
+
+## Teil 1109 (29.12.2026 21:52)
+Vorher verstanden: Erst den schwarzen Bildschirm reparieren (Kamera-Position, Licht, Render-Loop), damit Sterne wieder sichtbar sind wie beim 9/10-Stand, dann den Kern von M279 (DoF bei Sternbild-Fokus) sichtbar fertigstellen.
+
+Kamera weiter zurückgezogen (z=650), FOV auf 60 erhöht, Lichtstärken angepasst, Render-Reihenfolge korrigiert (bootstrap.update vor DoF-Check), Sternenfeld-Erstellung synchronisiert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element oben links, das anzeigt, dass Daten geladen werden.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu vollständig schwarz und zeigt keinerlei 3D-Inhalte, Sterne oder Teilchen an. Das UI-Element zeigt lediglich einen Ladezustand an, der den Inhalt nicht wiedergibt. Die Szene ist funktional nicht erkennbar oder vorhanden. Behebe genau das.
+```
