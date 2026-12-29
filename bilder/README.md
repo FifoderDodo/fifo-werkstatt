@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenwache im Frost
 2026-12-29
 
-![Sternenwache im Frost](20261229-082907.svg)
+![Sternenwache im Frost](20261229-083630.svg)
 
 ### Orions Griff in den Himmelsdom
 2026-12-28
