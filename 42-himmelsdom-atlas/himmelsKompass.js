@@ -567,10 +567,10 @@ export function initialisiereSektorRadar(sternbilder = [], sternPositionen = [])
   const box = document.createElement("div");
   box.id = "sektor-radar-hud";
   box.className = "hud-glas";
-  box.style.cssText = "position:fixed;top:20px;left:clamp(168px, calc(15vw + 30px), 252px);z-index:900;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;background:rgba(4,10,26,0.70);border:1px solid rgba(145,205,255,0.20);border-radius:10px;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,0.3);pointer-events:auto;user-select:none;";
+  box.style.cssText = "position:fixed;top:14px;left:198px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;background:rgba(4,10,26,0.55);border:1px solid rgba(145,205,255,0.18);border-radius:8px;backdrop-filter:blur(8px);box-shadow:0 4px 12px rgba(0,0,0,0.3);pointer-events:auto;user-select:none;";
   _radarCanvas = document.createElement("canvas");
-  _radarCanvas.width = _radarCanvas.height = 88;
-  _radarCanvas.style.cssText = "position:static;inset:auto;width:88px;height:88px;cursor:pointer;display:block;";
+  _radarCanvas.width = _radarCanvas.height = 68;
+  _radarCanvas.style.cssText = "position:static;inset:auto;width:68px;height:68px;cursor:pointer;display:block;";
   _radarInfoEl = document.createElement("div");
   _radarInfoEl.style.cssText = "font-size:0.62rem;font-weight:500;color:#d6e9ff;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.02em;opacity:0.88;";
   _radarInfoEl.textContent = "Sektor-Radar";
