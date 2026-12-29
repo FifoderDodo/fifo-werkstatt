@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Kosmischer Jubel
+2026-12-29
+
+![Kosmischer Jubel](20261229-175053.svg)
+
 ### Serie Himmelsdom: M279 kosmisches Leuchten
 2026-12-29
 
