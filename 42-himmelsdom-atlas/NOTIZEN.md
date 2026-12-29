@@ -10135,3 +10135,12 @@ Vorher verstanden: Implementierung eines interaktiven Tiefen-Fokus (Depth of Fie
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise als zu große, unscharfe Lichtklumpen statt als feine Lichtpunkte. Die Menüs und UI-Elemente nehmen zwar Platz ein, verdecken aber keine kritischen Hauptbereiche des 3D-Modells. Die Lesbarkeit der kleinen Beschriftungen ist aufgrund der Transparenz und der Hin Behebe genau das.
 ```
+
+## Teil 1086 (29.12.2026 14:07)
+Vorher verstanden: Ich implementiere eine Shader-gesteuerte Schärfentiefe-Logik, die Sternbilder im Fokus scharf stellt und Hintergrundsterne weichzeichnet, wobei ich durch höhere Exponenten das "Kern-Halo-Verhältnis" optimiere, um Lichtklumpen zu vermeiden. Ein Risiko ist, dass eine zu starke Unschärfe die Orientierung am Himmel erschwert oder die Performance bei vielen Bokeh-Partikeln einbricht.
+
+Ich habe die Shader in `atmosphaere.js` überarbeitet, um eine präzisere Punkt-Radius-Berechnung für den Fokus zu nutzen, und die Glättung der `uUnschaerfeStaerke` in `kameraSteuerung.js` verfeinert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel sind teils als etwas unnatürliche, ungleichmäßige Klumpen statt als feine Punkte dargestellt. Die UI-Elemente am linken Rand sind zwar vorhanden, wirken aber grafisch etwas aufdringlich gegenüber der eher ästhetischen Sternenkarte. Es gibt keine kritischen Überlappungen, aber Behebe genau das.
+```
