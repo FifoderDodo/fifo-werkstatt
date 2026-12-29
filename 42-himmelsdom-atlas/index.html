@@ -125,26 +125,24 @@
       import { aktualisiereLichtPfad } from "./katalogDaten.js";
       import { DoFEffect } from "./dofEffect.js";
 
-      const setup = buehne(0x02040a); 
-      const { szene, kamera, renderer, los } = setup;
-      kamera.position.set(0, 0, 400); 
+      const { szene, kamera, renderer, los } = buehne(0x000000);
+      steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+      kamera.position.set(0, 0, 500);
       kamera.lookAt(0, 0, 0);
-      const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+      
+      const ambient = new THREE.AmbientLight(0xffffff, 0.8);
       szene.add(ambient);
+      
+      import * as h from "./himmel.js";
+      h.erzeugeSternenfeld(szene, 12000);
+      
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       window.__bootstrap = bootstrap;
 
-      los((t) => {
-        const sec = t * 0.001;
-        aktualisiereAtmosphaere(kamera, 0.016);
-        bootstrap.update(t, sec);
+      los(() => {
         renderer.render(szene, kamera);
       });
       
-      import * as h from "./himmel.js";
-      const sterne = h.erzeugeSternenfeld(szene, 12000);
-      szene.add(sterne);
-      bootstrap.sternMesh = sterne;
       document.getElementById("atlasStatus").innerText = "Atlas bereit";
 
     // UI-Overlay initialisieren
