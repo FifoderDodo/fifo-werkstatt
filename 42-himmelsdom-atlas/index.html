@@ -154,6 +154,7 @@
 
       // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle erhöht, um Überstrahlen zu verhindern
       konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 0.8 });
+      konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
       konfiguriereGaswolkenUniforms({ nebelDichte: 0.12, farbDynamik: 0.35 });
       konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 1200.0, minOpazitaet: 0.2 });
       konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.92, flimmerKompensation: 1.05 });
