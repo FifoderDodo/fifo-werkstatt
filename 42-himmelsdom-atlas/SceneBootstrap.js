@@ -3,7 +3,7 @@ import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { erzeugeHimmelsRinge, aktualisiereHimmelsKompass, initialisiereHimmelsKompass, initialisiereSektorRadar, aktualisiereSektorRadar, initialisiereSternenLabels, aktualisiereSternenLabels } from "./himmelsKompass.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben, aktiviereSternFunkeln } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
-import { STERNBILDER, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
 import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
 
 // M268: Zentrales State- & Event-System für Modul-Synchronisation
@@ -80,6 +80,7 @@ export class SceneBootstrap {
 
     // 3. Sternbilder, Linien & Katalog
     const sternPositionen = gibSternPositionen();
+    gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sterne);
     const linienProSternbild = new Map();
     const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, this.szene, linienProSternbild);
     const sternZuSternbild = new Map();
