@@ -10408,3 +10408,12 @@ Fehlende Importe (`dofEffect.js` in `index.html`, `himmelsKompass.js` in `SceneB
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1116 (29.12.2026 23:26, von Fifos KI)
+Vorher verstanden: Ich implementiere M279 (Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe) indem ich den Sternen-Shader um DoF-Uniforms erweitere, die beim Fokussieren eines Sternbildes dessen Zentrum und Distanz als Schärfeebene setzen und Hintergrundsterne entsprechend weichzeichnen – sichtbar an größer werdenden, transparenteren Punkten im Unschärfebereich.
+
+Sternen-Shader in himmel.js um DoF-Uniforms (Fokusposition, Schärfentiefe, Stärke) erweitert; kameraSteuerung.js setzt diese beim Sternbild-Fokus basierend auf berechnetem Zentrum und Distanz; SceneBootstrap reicht Kamera-Near/Far an Pipeline weiter. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected reserved word
+```
