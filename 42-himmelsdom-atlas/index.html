@@ -129,6 +129,10 @@
       <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: 5 (Merged Batches aktiv)</div>
       <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12.000 Sterne · 88 Sternbilder</div>
       <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: 94.6% VRAM-Gewinn</div>
+      <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.56rem;color:#7ad8ff;">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+        <span id="auditLodText">Cluster-LOD: Stufe 1 · Glättung 100%</span>
+      </div>
       <div style="width:100%;height:3px;background:rgba(80,227,194,0.15);border-radius:2px;margin-top:5px;overflow:hidden;">
         <div id="auditBudgetBalken" style="width:96%;height:100%;background:linear-gradient(90deg,#50e3c2,#4a90e2);"></div>
       </div>
@@ -137,7 +141,7 @@
       import { buehne, steuerung } from "./buehne.js";
       import { SceneBootstrap } from "./SceneBootstrap.js";
       import { UIOverlay, initialisiereAtlasExport } from "./katalogUI.js";
-      import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD, konfiguriereTemporalStabilitaet, verfeinereClusterLeuchten } from "./atmosphaere.js";
+      import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD, justiereClusterHalo, konfiguriereTemporalStabilitaet, verfeinereClusterLeuchten } from "./atmosphaere.js";
       import { gibAudioResonanz } from "./infokarte.js";
       import { aktualisiereLichtPfad } from "./katalogDaten.js";
 
@@ -283,16 +287,23 @@
         auditGlaettungFps = Math.round(auditGlaettungFps * 0.9 + fps * 0.1);
         auditGlaettungMs = Number((auditGlaettungMs * 0.9 + delta * 0.1).toFixed(1));
 
-        // Dynamisches LOD-Batching für Sternencluster basierend auf Kamera-Distanz
+        // Dynamisches LOD-Batching für Sternencluster mit kontinuierlicher Dämpfung (M276)
         const camDist = kamera.position.length();
-        const lodStufe = camDist > 250 ? 3 : (camDist > 120 ? 2 : 1);
+        const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
+        const stufenBlend = lodStufe === 3 ? 0.68 : (lodStufe === 2 ? 0.82 : 0.94);
+        
         konfiguriereSternLOD({
-          nahDistanz: Math.max(4.0, camDist * 0.05),
-          fernDistanz: Math.min(600.0, camDist * 2.5),
-          minOpazitaet: lodStufe === 3 ? 0.65 : 0.85
+          nahDistanz: Math.max(5.0, camDist * 0.045),
+          fernDistanz: Math.min(620.0, camDist * 2.6),
+          minOpazitaet: stufenBlend
         });
 
-        if (auditFrameZaehler % 10 === 0) {
+        justiereClusterHalo({
+          weichheit: lodStufe === 3 ? 0.42 : (lodStufe === 2 ? 0.35 : 0.28),
+          kernKontrast: lodStufe === 3 ? 2.3 : (lodStufe === 2 ? 2.65 : 2.9)
+        });
+
+        if (auditFrameZaehler % 8 === 0) {
           const calls = renderer.info ? renderer.info.render.calls : 5;
           const effizienz = (94.6 + (3 - lodStufe) * 1.8).toFixed(1);
           if (auditFpsEl) auditFpsEl.textContent = `${auditGlaettungFps} FPS · ${auditGlaettungMs} ms`;
@@ -300,6 +311,10 @@
           if (auditGeoEl) auditGeoEl.textContent = `Buffer: 12.000 Sterne · Cluster-LOD: Stufe ${lodStufe}`;
           const effEl = document.getElementById("auditBatchEffizienz");
           if (effEl) effEl.textContent = `Batch-Kompression: ${effizienz}% VRAM-Gewinn`;
+          const lodTextEl = document.getElementById("auditLodText");
+          if (lodTextEl) {
+            lodTextEl.textContent = `Cluster-LOD: Stufe ${lodStufe} · Opazitätsblend ${Math.round(stufenBlend * 100)}%`;
+          }
           if (auditBalkenEl) {
             const budgetProzent = Math.min(100, Math.max(10, Math.round((16.6 / Math.max(8, auditGlaettungMs)) * 100)));
             auditBalkenEl.style.width = `${budgetProzent}%`;
