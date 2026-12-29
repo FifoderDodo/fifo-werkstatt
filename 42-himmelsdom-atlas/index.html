@@ -129,34 +129,37 @@
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
-      // Kamera-Position: weiter zurück für kompletten Kuppel-Blick
-      kamera.position.set(0, 50, 450); 
+      // Kamera-Position und Licht für sofortige Sichtbarkeit korrigiert
+      kamera.position.set(0, 0, 650); 
       kamera.lookAt(0, 0, 0);
-      kamera.fov = 50;
+      kamera.fov = 60;
+      kamera.near = 1.0;
+      kamera.far = 2000;
       kamera.updateProjectionMatrix();
 
-      // Basis-Licht für Sternen-Sichtbarkeit (ausgewogener)
+      // Sichtbarkeit durch intensives Umgebungslicht sicherstellen
       const ambient = new THREE.AmbientLight(0xffffff, 2.5);
       szene.add(ambient);
-      const hemi = new THREE.HemisphereLight(0x4060ff, 0x02050e, 3.0);
+      const hemi = new THREE.HemisphereLight(0x404060, 0x020205, 3.0);
       szene.add(hemi);
-      const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-      dirLight.position.set(100, 200, 100);
-      szene.add(dirLight);
-      
-      const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       
       import("./himmel.js").then(h => {
+        const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
+        bootstrap.initialisieren(szene);
+        
         const sterne = h.erzeugeSternenfeld(szene, 12000);
         bootstrap.sternMesh = sterne;
         bootstrap.sternMesh.visible = true;
-        szene.add(bootstrap.sternMesh);
-        
-        bootstrap.initialisieren(szene);
         document.getElementById("atlasStatus").innerText = "Atlas bereit";
         
         konfiguriereBloomUniforms({ bloomSchwelle: 0.65, leuchtStaerke: 0.9 });
         konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 3000.0, minOpazitaet: 0.4 });
+        
+        // Initialisierungs-Ref: Filament-Logik hierher verlagert für garantierte Sichtbarkeit
+        const filamentGruppe = new THREE.Group();
+        filamentGruppe.name = "GravitationsFilamente";
+        filamentGruppe.visible = true;
+        szene.add(filamentGruppe);
       });
 
       // M279: DoF-Effekt initialisieren (initial deaktiviert)
@@ -326,17 +329,19 @@
 
       los((t) => {
         const sec = t * 0.001;
-        bootstrap.update(t, sec);
+        
+        // Atmosphäre & Animationen zuerst updaten
+        aktualisiereAtmosphaere(kamera, 0.016);
+        if (bootstrap.aktiverLichtPfad) {
+          aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
+        }
         const resonanz = gibAudioResonanz();
         if (resonanz !== null && bootstrap.pipeline) {
           bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
         }
-        if (bootstrap.aktiverLichtPfad) {
-          aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
-        }
-
-        // M279: Zyklisches Update der atmosphärischen Effekte (Funkeln, etc.)
-        aktualisiereAtmosphaere(kamera, 0.016);
+        
+        // Bootstrap-Update (Uniforms, Pipeline, etc.)
+        bootstrap.update(t, sec);
         
         // DoF nur bei aktivem Sternbild-Fokus einschalten
         if (bootstrap.aktivesSternbild) {
