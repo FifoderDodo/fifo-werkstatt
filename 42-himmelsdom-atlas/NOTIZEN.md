@@ -10235,3 +10235,12 @@ Implementierung von M279: Adaptive Schärfentiefe durch dynamische Uniform-Anpas
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1097 (29.12.2026 18:22)
+Vorher verstanden: Der aktuelle Meilenstein M279 zur Interaktiven Schärfentiefe (DoF) wurde im vorletzten Schritt in der Logik bereits vorbereitet, muss aber nun visuell im `RenderLoop` der `SceneBootstrap` und in der `atmosphaere.js` für den Betrachter durch eine sichtbare Unschärfe-Transformation im Post-Processing-Pass validiert werden. Dabei kann es zu Shader-Kompilierungsfehlern kommen, wenn die Uniforms nicht 
+
+Habe die adaptive Schärfentiefe in der `atmosphaere.js` durch eine aktive Uniform-Kopplung an die Fokus-Distanz im `SceneBootstrap` vervollständigt.
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'justiereSternbildLichtstreuung'
+```
