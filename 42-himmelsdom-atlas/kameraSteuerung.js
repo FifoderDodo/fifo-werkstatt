@@ -754,18 +754,18 @@ export async function exportiereAtlasSerie(sternbilder, optionen = {}) {
 export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
-  const jetzt = performance.now() / 1000;
 
-  // M279: Sanfte Steuerung der Unschärfe-Stärke
+  // M279: Sanfte Steuerung der Unschärfe-Stärke (Bokeh)
   const istFokussiert = !!Store.get("fokus.sternbild");
   import("./atmosphaere.js").then(m => {
-    const pipe = m.getPipe();
-    if (pipe) {
-      const aktuell = pipe.getUniform("uUnschaerfeStaerke")?.value || 0;
+    const p = m.getPipe();
+    if (p) {
+      const aktuell = p.getUniform("uUnschaerfeStaerke")?.value || 0;
       const ziel = istFokussiert ? 0.95 : 0.0;
-      pipe.updateUniform("uUnschaerfeStaerke", aktuell + (ziel - aktuell) * Math.min(1.0, dt * 2.8));
+      p.updateUniform("uUnschaerfeStaerke", aktuell + (ziel - aktuell) * Math.min(1.0, dt * 2.8));
     }
   });
+  const jetzt = performance.now() / 1000;
 
   // Kamera-Transition mit Drift-Kompensation
   if (_kameraAnim) {
