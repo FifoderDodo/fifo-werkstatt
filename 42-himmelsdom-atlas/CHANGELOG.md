@@ -1185,3 +1185,7 @@
 ## Version 293 – 29.12.2026
 - Meilenstein: M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
 - M277 umgesetzt: Gravitations- und Gezeiten-Dichtefilamente zwischen Plejaden, Hyaden und Praesepe modelliert, mit sanft pulsierendem Filament-Shader/Glanz im RenderLoop und HUD-Anzeige. Den Fehler gleich repariert.
+
+## Version 294 – 29.12.2026
+- Meilenstein: M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
+- Kamera-Vektortracking im RenderLoop integriert, um die Bewegungsenergie in einen spektralen Doppler-Faktor für die Shader umzurechnen. Das Audit-Panel zeigt nun die aktuelle Doppler-Verschiebung und die Spektral-Kompensation in Echtzeit an. Den Fehler gleich repariert.
