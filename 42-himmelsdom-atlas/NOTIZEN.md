@@ -10264,3 +10264,12 @@ Habe die fehlende Funktion `konfiguriereSternbildLichtstreuung` in `atmosphaere.
 Uncaught ReferenceError: konfiguriereSternbildLichtstreuung is not defined
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'aktiviereSternFunkeln,\n  verfeinereClusterLeuchten,\n  getPipe,\n  aktualisiereAtm').)
 ```
+
+## Teil 1100 (29.12.2026 18:52)
+Vorher verstanden: Dieser Schritt behebt den `ReferenceError` durch das Hinzufügen der fehlenden Funktion in `atmosphaere.js` und schließt den Meilenstein M279 ab, indem die Schärfentiefe-Logik funktional in die `aktualisiereAtmosphaere`-Funktion integriert wird. Dabei ist darauf zu achten, dass keine weiteren Abhängigkeiten in `index.html` fehlen, um einen stabilen Renderloop zu gewährleisten.
+
+`atmosphaere.js` wurde um den Platzhalter für `konfiguriereSternbildLichtstreuung` erweitert und die Logik für `aktualisiereAtmosphaere` stabilisiert.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel wirken teilweise als zu große, unscharfe Lichtflecken statt als präzise Punkte. Die Benutzeroberfläche am linken Rand wirkt leicht deplatziert und nimmt unnötig Raum ein. Es gibt keine gravierenden technischen Fehler wie Überlappungen oder abgeschnittene Inhalte, jedoch wirkt Behebe genau das.
+```
