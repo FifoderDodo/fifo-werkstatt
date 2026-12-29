@@ -134,48 +134,37 @@
       kamera.lookAt(0, 0, 0);
       szene.add(new THREE.AmbientLight(0xffffff, 1.0));
 
-      // Himmels-Modul laden & Rendering erst nach Initialisierung starten
+      // Szene vorbereiten
+      const light = new THREE.AmbientLight(0xffffff, 2.5);
+      szene.add(light);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+      dirLight.position.set(1, 1, 1);
+      szene.add(dirLight);
+
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
+      
       import("./himmel.js").then(h => {
-        const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
-        bootstrap.initialisieren(szene);
-        
         const sterne = h.erzeugeSternenfeld(szene, 12000);
         bootstrap.sternMesh = sterne;
         bootstrap.sternMesh.visible = true;
-        szene.add(bootstrap.sternMesh);
-        bootstrap.sternMesh.material.size = 2.0;
-        bootstrap.sternMesh.material.transparent = true;
-        bootstrap.sternMesh.material.opacity = 0.98;
-        bootstrap.sternMesh.frustumCulled = false;
         bootstrap.sternbilder = h.gibSternbilder ? h.gibSternbilder() : [];
         bootstrap.sternPositionen = h.gibSternPositionen();
+        window.__bootstrap = bootstrap;
         document.getElementById("atlasStatus").innerText = "Atlas bereit";
         document.getElementById("katalogContainer").style.opacity = "1";
-        
-        konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 2.2 });
-        konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 4000.0, minOpazitaet: 0.45 });
-        konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
-        konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.2 });
-        
-        if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
-          verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
-        }
-        
-        initialisiereAtlasExport(bootstrap.sternbilder || []);
 
-        // Erst jetzt den Render-Loop starten
         los((t) => {
           const sec = t * 0.001;
-          aktualisiereAtmosphaere(kamera, 0.016);
-          if (bootstrap.aktiverLichtPfad) aktualisiereLichtPfad(bootstrap.aktiverLichtPfad, 0.016);
-          const resonanz = gibAudioResonanz();
-          if (resonanz !== null && bootstrap.pipeline) bootstrap.pipeline.updateUniform("uAudioResonanz", resonanz);
           bootstrap.update(t, sec);
-          renderer.render(szene, kamera);
+          if (bootstrap.renderMitDof) {
+              bootstrap.renderMitDof();
+          } else {
+              renderer.render(szene, kamera);
+          }
         });
       });
 
-      // UI-Overlay initialisieren
+    // UI-Overlay initialisieren
       const uiOverlay = new UIOverlay(null);
       konfiguriereSternbildLichtstreuung({ staerke: 0.4 });
       konfiguriereGaswolkenUniforms({ nebelDichte: 0.06, farbDynamik: 0.15 });
@@ -342,8 +331,8 @@
         // Bootstrap-Update (Uniforms, Pipeline, etc.)
         bootstrap.update(t, sec);
         
-        // Direkter Render – DoF vorerst deaktiviert
-        renderer.render(szene, kamera);
+        // Render mit adaptivem Depth of Field
+        bootstrap.renderMitDof();
 
         // Kamera steht im Zentrum (Distanz ~0), LOD fix für Kuppel-Radius 180
         konfiguriereSternLOD({
