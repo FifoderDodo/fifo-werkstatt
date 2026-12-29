@@ -262,9 +262,10 @@ const FUNKEL_VERTEX_SHADER = `
     float nahSkala = smoothstep(4.0, uLodNah, dist);
     float fernFaktor = smoothstep(70.0, uLodFern, dist);
     
-    // M279: Bokeh-Faktor basierend auf der Distanzdifferenz zum Fokus
+    // M279: Adaptive Bokeh-Berechnung mit Distanz-Kompression
     float distDiff = abs(dist - uFokusDistanz);
-    float bokeh = smoothstep(5.0, uFokusBereich, distDiff) * uUnschaerfeStaerke;
+    float bokehRange = uFokusBereich * mix(1.0, 0.45, uUnschaerfeStaerke);
+    float bokeh = smoothstep(2.0, bokehRange, distDiff) * uUnschaerfeStaerke;
     vBokeh = bokeh;
 
     vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
@@ -278,12 +279,12 @@ const FUNKEL_VERTEX_SHADER = `
     float lodFading = mix(1.0, uLodMinOpazitaet, fernFaktor);
     vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung) * (1.0 - bokeh * 0.4);
 
-    float sternSkala = pow(clamp(aGroesse * 0.76, 0.42, 3.3), 1.25);
-    float basisGroesse = 52.0 / (1.0 + dist * 0.019);
-    float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.08, nahSkala) * (0.90 + 0.30 * aIntensitaet) * mix(0.84, 1.0, domTiefe);
+    float sternSkala = pow(clamp(aGroesse * 0.72, 0.38, 3.1), 1.25);
+    float basisGroesse = 48.0 / (1.0 + dist * 0.018);
+    float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // Unschärfe vergrößert den Punkt (Pseudo-Bokeh)
-    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 3.5), 1.4, 24.0);
+    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise ohne Klumpenbildung
+    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 2.85), 1.2, 22.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -332,26 +333,31 @@ const FUNKEL_FRAGMENT_SHADER = `
 
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
-    float d = length(uv) * 2.0;
-    if (d > 0.98) discard;
+    float r = length(uv) * 2.0;
+    if (r > 0.99) discard;
 
-    float taaDaempfung = mix(1.0, 1.0 - 0.20 * uTaaStaerke, vBewegungsStabil);
-    // M279: Fokus-Schärfe im Fragment-Shader glätten
-    float kernBasis = mix(54.0 + uAntiFuzzy * 4.0, 8.0, vBokeh);
-    float kern = exp(-d * d * kernBasis * taaDaempfung);
-    float halo = exp(-d * d * mix(15.0, 4.0, vBokeh)) * 0.22;
+    float taaDamp = mix(1.0, 1.0 - 0.18 * uTaaStaerke, vBewegungsStabil);
     
-    float spike = (exp(-pow(uv.x, 2.0) * 340.0) * exp(-pow(uv.y, 2.0) * 18.0) + exp(-pow(uv.y, 2.0) * 340.0) * exp(-pow(uv.x, 2.0) * 18.0))
-      * smoothstep(6.6, 7.8, vPointSize) * (0.20 + 0.16 * vFunkeln);
+    // M279: Kern-Halo-Struktur mit steilem Abfall für Schärfe
+    // Ein hoher Exponent erzwingt einen nadelscharfen Kern im Fokus.
+    float eKern = mix(uKernExponent * (1.2 + uAntiFuzzy * 0.1), 12.0, vBokeh);
+    float eHalo = mix(18.0, 6.0, vBokeh);
+    
+    float kern = exp(-r * r * eKern * taaDamp);
+    float halo = exp(-r * r * eHalo) * mix(0.18, 0.45, vBokeh);
+    
+    // Beugungs-Spikes nur bei scharfen, hellen Sternen
+    float spike = (exp(-pow(uv.x, 2.0) * 380.0) * exp(-pow(uv.y, 2.0) * 22.0) + exp(-pow(uv.y, 2.0) * 380.0) * exp(-pow(uv.x, 2.0) * 22.0))
+      * smoothstep(6.2, 7.4, vPointSize) * (0.18 + 0.14 * vFunkeln) * (1.0 - vBokeh);
 
     vec3 baseCol = mix(vFarbe, spektralFarbeAusKlasse(vSpektral), uSpektralAktiv);
-    vec3 haloCol = baseCol * (1.00 + 0.28 * vFunkeln);
-    vec3 kernCol = mix(baseCol, vec3(1.0), 0.36);
-    vec3 leuchten = mix(haloCol, kernCol, clamp(kern * 0.85, 0.0, 1.0));
+    vec3 kernCol = mix(baseCol, vec3(1.0), 0.42);
+    vec3 leuchten = mix(baseCol * (0.9 + 0.2 * vFunkeln), kernCol, clamp(kern * 1.1, 0.0, 1.0));
     leuchten = wendeAtmosphaereAn(leuchten, vAltitude);
 
-    float alpha = (kern * 1.15 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
-    gl_FragColor = vec4(leuchten, clamp(alpha * 1.02, 0.0, 1.0));
+    // Alpha-Blender: Bokeh wirkt transparenter und weicher
+    float alpha = (kern * 1.25 + halo + spike) * vFunkeln * vIntensitaet * uBloomSchwelle * vLodOpazitaet;
+    gl_FragColor = vec4(leuchten, clamp(alpha * mix(1.0, 0.65, vBokeh), 0.0, 1.0));
   }
 `;
 
