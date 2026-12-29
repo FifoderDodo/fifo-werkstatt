@@ -8,6 +8,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Sterne als weiche, runde Lichtpunkte darstellen, Kamera im Himmelsdom zentrieren und Sternschnuppen tangential ziehen lassen
 - [x] Tiefen Horizont als ruhige Silhouette mit zartem Nachtleuchten am unteren Bildrand ergänzen
 - [x] Sternschnuppen-Schwarm (5 Stück gleichzeitig sichtbar) mit weichem Schweif und einen hellen Extra-Stern ergänzen
+- [x] Sternschnuppen tangential am Himmelsdom führen, Lebensdauer & Spawn-Rate für stabilen Schwarm kalibrieren, toten Code entfernen
 - [x] Orion mit charakteristischen Sternfarben (Beteigeuze, Rigel) und den Sternhaufen der Plejaden prominent sichtbar ergänzen
 - [x] Sternbild Fuhrmann mit Capella nahe dem Zenit für den mitteleuropäischen Winterhimmel ergänzen
 - [x] Horizont-Nachtleuchten am unteren Rand korrigieren und Milchstraße sowie Sternbild-Kontrast für mehr Tiefe verfeinern
