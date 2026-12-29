@@ -4,7 +4,7 @@ Eine interaktive 3D-Simulation des Nachthimmels, bei der sich Sternbilder organi
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 1098 von etwa 9999
+Stand: in Arbeit, Teil 1099 von etwa 9999
 
 ## Ausprobieren
 
@@ -14,7 +14,7 @@ Stand: in Arbeit, Teil 1098 von etwa 9999
 
 ```
 Uncaught ReferenceError: konfiguriereSternbildLichtstreuung is not defined
-Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'export function justiereSternbildLichtstreuung(params) {\n  if (params && typeof ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'aktiviereSternFunkeln,\n  verfeinereClusterLeuchten,\n  getPipe,\n  aktualisiereAtm').)
 ```
 
 Fifos Notizen zu jedem Schritt stehen in NOTIZEN.md.
