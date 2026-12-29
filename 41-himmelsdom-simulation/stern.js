@@ -69,7 +69,7 @@ export function erzeugeSterne(anzahl) {
     geometrie.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
     const material = new THREE.PointsMaterial({
-      size: groesse * 2.5,
+      size: groesse * 0.8,
       map: textur,
       vertexColors: true,
       transparent: true,
@@ -126,10 +126,10 @@ export function erzeugeSterne(anzahl) {
   milchGeo.setAttribute("position", new THREE.BufferAttribute(milchPos, 3));
   milchGeo.setAttribute("color", new THREE.BufferAttribute(milchFarben, 3));
     const milch1 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-      size: 16.0, map: textur, vertexColors: true, transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false,
+      size: 4.0, map: textur, vertexColors: true, transparent: true, opacity: 0.02, blending: THREE.AdditiveBlending, depthWrite: false,
     }));
     const milch2 = new THREE.Points(milchGeo, new THREE.PointsMaterial({
-      size: 4.2, map: textur, vertexColors: true, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false,
+      size: 1.5, map: textur, vertexColors: true, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false,
     }));
     milch1.frustumCulled = false;
     milch2.frustumCulled = false;
@@ -190,11 +190,11 @@ export function erzeugeSternbilder() {
     const geo = new THREE.BufferGeometry().setFromPoints(coords);
     const haloMat = new THREE.PointsMaterial({
       color: sb.punktFarben ? 0xffffff : sb.farbe,
-      size: sb.prominent ? 14.5 : 12.0,
+      size: sb.prominent ? 5.5 : 4.0,
       map: textur,
       vertexColors: Boolean(sb.punktFarben),
       transparent: true,
-      opacity: sb.prominent ? 0.34 : 0.2,
+      opacity: sb.prominent ? 0.5 : 0.3,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -211,8 +211,8 @@ export function erzeugeSternbilder() {
 
     sbgruppe.add(new THREE.Points(geo, haloMat));
     sbgruppe.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xffffff, size: sb.prominent ? 4.2 : 3.5, map: textur,
-      transparent: true, opacity: sb.prominent ? 0.85 : 0.6, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: 0xffffff, size: sb.prominent ? 2.0 : 1.5, map: textur,
+      transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
     })));
 
     // Hauchzarte, poetische Verbindungslinien
@@ -220,7 +220,7 @@ export function erzeugeSternbilder() {
     sb.linien.forEach(([a, b]) => linienPunkte.push(coords[a], coords[b]));
     const geoLinien = new THREE.BufferGeometry().setFromPoints(linienPunkte);
     const matLinien = new THREE.LineBasicMaterial({
-      color: sb.farbe, transparent: true, opacity: sb.prominent ? 0.24 : 0.16, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: sb.farbe, transparent: true, opacity: sb.prominent ? 0.15 : 0.08, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     sbgruppe.add(new THREE.LineSegments(geoLinien, matLinien));
 
@@ -238,18 +238,18 @@ export function erzeugeSternbilder() {
   const plejadenGeo = new THREE.BufferGeometry().setFromPoints(plejadenCoords);
   const plejadenGruppe = new THREE.Group();
   plejadenGruppe.add(new THREE.Points(plejadenGeo, new THREE.PointsMaterial({
-    color: 0x7ab8ff, size: 16.0, map: textur, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false,
+    color: 0x7ab8ff, size: 4.0, map: textur, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
   plejadenGruppe.add(new THREE.Points(plejadenGeo, new THREE.PointsMaterial({
-    color: 0xdaf0ff, size: 4.0, map: textur, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
+    color: 0xdaf0ff, size: 1.5, map: textur, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
   gruppe.add(plejadenGruppe);
 
   // Besonderer Extra-Stern (Leitstern) zwischen Großem Wagen und Kassiopeia
   const extraPos = [new THREE.Vector3(0.02, 0.34, -0.96).normalize().multiplyScalar(STERN_RADIUS * 0.98)];
   const extraGeo = new THREE.BufferGeometry().setFromPoints(extraPos);
-  const extraMat1 = new THREE.PointsMaterial({ color: 0xb8d8ff, size: 8.0, map: textur, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
-  const extraMat2 = new THREE.PointsMaterial({ color: 0xfffaf0, size: 3.6, map: textur, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false });
+  const extraMat1 = new THREE.PointsMaterial({ color: 0xb8d8ff, size: 3.0, map: textur, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false });
+  const extraMat2 = new THREE.PointsMaterial({ color: 0xfffaf0, size: 1.2, map: textur, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
   const leitstern = new THREE.Group();
   leitstern.add(new THREE.Points(extraGeo, extraMat1));
   leitstern.add(new THREE.Points(extraGeo, extraMat2));
