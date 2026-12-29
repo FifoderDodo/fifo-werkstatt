@@ -327,11 +327,16 @@ export function updateSternschnuppen(delta, gruppe) {
     sternschnuppen.push(s);
   }
 
-  // Pulsierender Leitstern-Effekt
+  // Pulsierender Leitstern-Effekt und leichtes Sternenfunkeln
   if (leitsternRef) {
     leitsternRef.userData.puls += delta * 0.002;
     leitsternRef.scale.setScalar(1 + Math.sin(leitsternRef.userData.puls) * 0.05);
   }
+  gruppe.children.forEach(child => {
+    if (child.isPoints && child.material.opacity < 0.2) {
+      child.material.opacity = 0.04 + Math.sin(Date.now() * 0.001 + child.id) * 0.01;
+    }
+  });
 
   for (let i = sternschnuppen.length - 1; i >= 0; i--) {
     const s = sternschnuppen[i];
