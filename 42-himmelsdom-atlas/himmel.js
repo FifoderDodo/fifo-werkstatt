@@ -10,6 +10,9 @@ let _nebelGruppe = null;
 let _staubGruppe = null;
 let _zodiakalGruppe = null;
 const _doppelsternPaare = [];
+const _zielFokusPos = new THREE.Vector3();
+let _zielFokusRadius = 20.0;
+let _zielFokusAktiv = 0.0;
 
 // OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse]
 const OBAFGKM_KLASSEN = [
@@ -94,27 +97,42 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uZeit: { value: 1.0 } },
+    uniforms: {
+      uZeit: { value: 1.0 },
+      uFokusPos: { value: new THREE.Vector3() },
+      uFokusRadius: { value: 20.0 },
+      uFokusAktiv: { value: 0.0 }
+    },
     vertexShader: `
       attribute float aGroesse;
       attribute vec3 color;
+      uniform vec3 uFokusPos;
+      uniform float uFokusRadius;
+      uniform float uFokusAktiv;
       varying vec3 vCol;
+      varying float vUnschaerfe;
       void main() {
         vCol = color;
+        float distZuFokus = distance(position, uFokusPos);
+        vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 3.2, distZuFokus) * uFokusAktiv;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 4.8);
+        float basisGroesse = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 4.8);
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 2.2);
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
       varying vec3 vCol;
+      varying float vUnschaerfe;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        float core = exp(-d * d * 48.0);
-        float halo = exp(-d * d * 12.0) * 0.25;
-        float a = clamp(core + halo, 0.0, 1.0);
-        gl_FragColor = vec4(vCol * (1.1 + core * 1.2), a * 0.85);
+        float kernSchaerfe = mix(48.0, 5.5, vUnschaerfe);
+        float core = exp(-d * d * kernSchaerfe);
+        float halo = exp(-d * d * mix(12.0, 3.2, vUnschaerfe)) * mix(0.25, 0.45, vUnschaerfe);
+        float a = clamp(core + halo, 0.0, 1.0) * mix(0.85, 0.24, vUnschaerfe);
+        vec3 col = vCol * mix(1.1 + core * 1.2, 0.85, vUnschaerfe);
+        gl_FragColor = vec4(col, a);
       }
     `,
     transparent: true,
@@ -259,9 +277,24 @@ export function erzeugeSternenstaub(szene) {
   return _staubGruppe;
 }
 
+export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
+  if (zentrum) _zielFokusPos.copy(zentrum);
+  _zielFokusRadius = radius;
+  _zielFokusAktiv = aktiv;
+}
+
 export function aktualisiereHimmel(dt = 0.016) {
   if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
-  if (_sternMeshRef) _sternMeshRef.rotation.y += dt * 0.0008;
+  if (_sternMeshRef) {
+    _sternMeshRef.rotation.y += dt * 0.0008;
+    const u = _sternMeshRef.material?.uniforms;
+    if (u && u.uFokusAktiv) {
+      const k = 1.0 - Math.exp(-dt * 4.5);
+      u.uFokusPos.value.lerp(_zielFokusPos, k);
+      u.uFokusRadius.value += (_zielFokusRadius - u.uFokusRadius.value) * k;
+      u.uFokusAktiv.value += (_zielFokusAktiv - u.uFokusAktiv.value) * k;
+    }
+  }
 }
 
 export function highlightSternbilderIn3D(sternbilder = []) {
