@@ -71,6 +71,20 @@
       opacity: 0.92 !important;
       background: rgba(4, 14, 32, 0.82) !important;
     }
+    /* M276/M277: Politur HUD-Panels */
+    #shaderRegistryPanel {
+      display: none; position: fixed; top: 12px; right: 180px; width: 240px; max-height: 36vh; 
+      overflow-y: auto; z-index: 900; padding: 6px 9px; font-size: 0.58rem; font-family: monospace; 
+      line-height: 1.35; border: 1px solid rgba(80, 227, 194, 0.35); box-shadow: 0 0 14px rgba(80, 227, 194, 0.15);
+    }
+    #batchPerfPanel {
+      position: fixed; bottom: 14px; left: 14px; z-index: 900; padding: 8px 12px; 
+      font-family: monospace; font-size: 0.60rem; line-height: 1.45; min-width: 280px; 
+      color: #cde2ff; border: 1px solid rgba(80, 227, 194, 0.4); box-shadow: 0 0 16px rgba(0, 220, 180, 0.15);
+    }
+    .audit-titel { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(80, 227, 194, 0.3); padding-bottom: 3px; margin-bottom: 5px; color: #50e3c2; font-weight: 600; }
+    .audit-bar-bg { width: 100%; height: 3px; background: rgba(80, 227, 194, 0.15); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+    .audit-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #50e3c2, #4a90e2); transition: width 0.3s ease; }
   </style>
 </head>
 <body>
@@ -87,7 +101,7 @@
     <div class="sr-only">
       <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
       <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
-      <div id="perfMonitor">16.0 ms | 60 FPS (100%)</div>
+      <div id="perfMonitor">... ms | .. FPS (100%)</div>
       <div id="pipelineBadge" role="region" aria-label="Shader Pipeline Status"><span id="pipelineStatusText">ZENTRAL</span></div>
     </div>
     <div id="zeitSteuerung" style="display: flex; gap: 3px; margin-top: 2px; align-items: center;">
@@ -119,22 +133,22 @@
       <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
     </div>
   </div>
-      <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-    <div id="shaderRegistryPanel" class="hud-glas" style="display:block;position:fixed;top:12px;right:180px;width:240px;max-height:36vh;overflow-y:auto;z-index:900;padding:6px 9px;font-size:0.58rem;font-family:monospace;line-height:1.35;background:rgba(4, 10, 24, 0.65);border:1px solid rgba(80, 227, 194, 0.35);box-shadow:0 0 14px rgba(80, 227, 194, 0.15);"></div>
-    <div id="batchPerfPanel" class="hud-glas" style="display:block;position:fixed;bottom:14px;left:14px;z-index:900;padding:8px 12px;font-family:monospace;font-size:0.60rem;background:rgba(4, 12, 28, 0.72);border:1px solid rgba(80, 227, 194, 0.4);border-radius:6px;box-shadow:0 0 16px rgba(0, 220, 180, 0.15);line-height:1.45;min-width:280px;color:#cde2ff;">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(80,227,194,0.3);padding-bottom:3px;margin-bottom:5px;color:#50e3c2;font-weight:600;">
+    <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+    <div id="shaderRegistryPanel" class="hud-glas"></div>
+    <div id="batchPerfPanel" class="hud-glas">
+      <div class="audit-titel">
         <span>⚡ BATCH-GEOMETRIE AUDIT</span>
-        <span id="auditLiveFps" style="color:#a8e6cf;">60 FPS · 16.2 ms</span>
+        <span id="auditLiveFps" style="color:#a8e6cf;">Initialisiere...</span>
       </div>
-      <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: 5 (Merged Batches aktiv)</div>
-      <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12.000 Sterne · 88 Sternbilder</div>
-      <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: 94.6% VRAM-Gewinn</div>
+      <div id="auditDrawCalls" style="color:#e0f0ff;">Draw-Calls: --</div>
+      <div id="auditGeoStats" style="color:#9ec5fe;">Buffer: 12k Sterne · 88 SBs</div>
+      <div id="auditBatchEffizienz" style="color:#50e3c2;font-weight:500;">Batch-Kompression: --%</div>
       <div id="auditLodPille" style="margin-top:4px;display:flex;align-items:center;gap:6px;font-size:0.56rem;color:#7ad8ff;">
         <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
-        <span id="auditLodText">Cluster-LOD: Stufe 1 · Glättung 100%</span>
+        <span id="auditLodText">Cluster-LOD: Stufe 1 · --%</span>
       </div>
-      <div style="width:100%;height:3px;background:rgba(80,227,194,0.15);border-radius:2px;margin-top:5px;overflow:hidden;">
-        <div id="auditBudgetBalken" style="width:96%;height:100%;background:linear-gradient(90deg,#50e3c2,#4a90e2);"></div>
+      <div class="audit-bar-bg">
+        <div id="auditBudgetBalken" class="audit-bar-fill"></div>
       </div>
     </div>
     <script type="module">
@@ -223,9 +237,8 @@
         }
       };
 
-      // Automatischer initialer Sync für garantierte Sichtbarkeit der Shader-Registry nach Laden
-      fuehreShaderHotReloadAus();
-      setTimeout(fuehreShaderHotReloadAus, 1200);
+      // Initialer Sync für Sichtbarkeit der Shader-Registry
+      setTimeout(fuehreShaderHotReloadAus, 800);
 
       const hotBadgeEl = document.getElementById("shaderHotBadge");
       if (hotBadgeEl) hotBadgeEl.addEventListener("click", fuehreShaderHotReloadAus);
