@@ -2,20 +2,18 @@ export function erzeugeHimmelsGitternetz(szene) {
   if (!szene || szene.getObjectByName("HimmelsdomGitter")) return;
   const g = new THREE.Group();
   g.name = "HimmelsdomGitter";
-  g.visible = true; // M268: Standardmäßig sichtbar für sofortige Orientierung
+  g.visible = true;
   const r = 93.0;
-  // M267: Polausrichtung dynamisch an Ekliptik anpassen
   g.rotation.x = -0.409;
   
   const mat = new THREE.LineBasicMaterial({ 
     color: 0x70a0ff, 
     transparent: true, 
-    opacity: 0.22, // Sichtbarkeit erhöht für garantierte Stabilisierung
+    opacity: 0.22, 
     depthWrite: false, 
     blending: THREE.AdditiveBlending 
   });
   
-  // Breitenkreise (Deklination)
   for (let i = -5; i <= 5; i++) {
     const lat = (i / 6) * (Math.PI / 2);
     const ri = r * Math.cos(lat);
@@ -26,11 +24,9 @@ export function erzeugeHimmelsGitternetz(szene) {
       pts.push(new THREE.Vector3(ri * Math.cos(a), yi, ri * Math.sin(a)));
     }
     const geom = new THREE.BufferGeometry().setFromPoints(pts);
-    const loop = new THREE.LineLoop(geom, mat);
-    g.add(loop);
+    g.add(new THREE.LineLoop(geom, mat));
   }
   
-  // Längenkreise (Rektaszension)
   for (let i = 0; i < 24; i++) {
     const lon = (i / 24) * Math.PI * 2;
     const pts = [];
