@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Wintersternbild über dem Park
+2026-12-29
+
+![Wintersternbild über dem Park](20261229-141554.svg)
+
 ### Sternenpark
 2026-12-29
 
