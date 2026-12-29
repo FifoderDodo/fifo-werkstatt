@@ -492,7 +492,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPos.xyz);
         // M270: Weicherer sphärischer Tiefenverlauf (Abstand zu R=90)
-        vTiefe = smoothstep(30.0, 0.0, abs(dist - 90.0));
+        vTiefe = smoothstep(60.0, 5.0, abs(dist - 90.0));
         gl_Position = projectionMatrix * mvPos;
       }`,
       fragmentShader: `
@@ -500,9 +500,9 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.75, 1.0, abs(vEnde));
-        float alpha = uOp * (0.2 + vTiefe * 0.8) * vTiefenFade * kantenFade;
-        gl_FragColor = vec4(vC * 1.25, alpha * 0.85);
+        float kantenFade = 1.0 - smoothstep(0.85, 1.0, abs(vEnde));
+        float alpha = uOp * (0.15 + vTiefe * 0.85) * vTiefenFade * kantenFade;
+        gl_FragColor = vec4(vC * 1.35, alpha * 0.75);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
