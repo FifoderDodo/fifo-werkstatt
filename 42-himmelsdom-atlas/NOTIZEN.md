@@ -9926,3 +9926,12 @@ Habe den Shader-Code in `katalogDaten.js` aktualisiert: Der `fragmentShader` fü
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1063 (29.12.2026 05:09, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich die Konstellationslinien im `katalogDaten.js` so anpasse, dass der Shader über eine sphärische Distanzberechnung (`smoothstep` relativ zum Kuppelradius) einen weichen Tiefenverlauf erzeugt, der die Linien zum Rand hin sanft ausblendet. Dabei besteht das Risiko, dass die Linien bei falschem `smoothstep`-Bereich komplett verschwinden oder bei zu hartem Übergang opti
+
+Habe die Shader-Logik in `katalogDaten.js` für `SternbildLinien` aktualisiert: Der `vertexShader` berechnet `vTiefe` nun präziser auf Basis der Abweichung vom idealen Kuppelradius (90.0) und der `fragmentShader` nutzt diese für ein weicheres, atmosphärischeres Fading, das die Tiefe des Himmelsdoms betont.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
