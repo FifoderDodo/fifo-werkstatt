@@ -107,6 +107,9 @@
 ## Meilensteine Version 306 (Nächste Hauptversion)
 - [x] M268: Natürliche Sternpunkt-Skalierung & dezente Halos (Anti-Artefakt-Filter, Beseitigung grober weißer Klumpen).
 - [x] Politur: Sichtbare Stabilisierung des Gitternetzes und Korrektur der Stern-LOD-Transparenzen für garantierte Brillanz.
-- [ ] M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
+- [x] M269: Spektral differenzierte Sternfarben (OBAFGKM) mit subtiler Funkel-Szintillation.
 - [ ] M270: Sphärische Himmelsdom-Konstellationslinien mit weichem Tiefenverlauf.
 - [ ] M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz.
+
+## Nächstes Mal
+Gut lief, dass die Spektralklassen OBAFGKM durch fein abgestimmte Kern-Halo-Proportionen und gedämpfte Horizont-Extinktion klar sichtbar wurden, ohne im Milchstraßenband zu verklumpen. Beim nächsten Meilenstein (M270) achte ich von Anfang an darauf, Änderungen sofort am gerenderten Browser-Foto statt nur über Shader-Zahlen zu prüfen.
