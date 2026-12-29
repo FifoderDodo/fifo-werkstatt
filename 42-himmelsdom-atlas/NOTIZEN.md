@@ -9872,3 +9872,12 @@ Implementierung der `M270`-Logik im `SternbildLinien`-FragmentShader, die über 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1057 (29.12.2026 03:28)
+Vorher verstanden: Dieser Schritt implementiert die M270-Logik durch einen spezialisierten Fragment-Shader für `SternbildLinien`, der über `vTiefe` und eine Distanz-Fade-Funktion einen weichen Übergang ermöglicht. Dabei muss darauf geachtet werden, dass die Shader-Pipeline in `SceneBootstrap.js` die neuen Uniforms korrekt registriert, ohne den bestehenden Render-Loop zu unterbrechen oder Artefakte in den Linienverbi
+
+Implementierung der `uFadeDist` und `uTiefeRange` Uniforms im Fragment-Shader für weiche Konstellationslinien. Hinzufügen der Shader-Registrierung in `SceneBootstrap.js` und Anpassung der Linien-Material-Konfiguration. (Versuch verworfen)
+
+```
+Uncaught ReferenceError: pipe is not defined
+```
