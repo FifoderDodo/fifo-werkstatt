@@ -284,9 +284,9 @@ const FUNKEL_VERTEX_SHADER = `
     float basisGroesse = 52.0 / (1.0 + dist * 0.018);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // M279: Feinere Punkt-Radius-Skalierung für präzise Sternenpunkte
-    float bokehScale = mix(1.0, 8.0, vBokeh);
-    gl_PointSize = clamp(sterngroesse * bokehScale, 0.4, 24.0);
+    // M279: Adaptive Punkt-Skalierung und Fokus-Kompensation
+    float bokehScale = 1.0 + vBokeh * 6.0;
+    gl_PointSize = clamp(sterngroesse * bokehScale, 0.4, 32.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -340,13 +340,12 @@ const FUNKEL_FRAGMENT_SHADER = `
 
     float taaDamp = mix(1.0, 1.0 - 0.22 * uTaaStaerke, vBewegungsStabil);
     
-    // M279: Dynamische Kern-Halo-Verschiebung für organische Unschärfe
-    // Ein hoher Bokeh-Wert flacht den Exponenten ab, was die Punkt-Energie auf die Fläche verteilt.
-    float eKern = mix(uKernExponent, 8.5, vBokeh);
-    float eHalo = mix(16.0, 2.2, vBokeh);
+    // M279: Dynamische Kern-Halo-Verschiebung
+    float eKern = mix(uKernExponent, 6.0, vBokeh);
+    float eHalo = mix(12.0, 2.0, vBokeh);
     
     float kern = exp(-r * r * eKern * taaDamp);
-    float halo = exp(-r * r * eHalo) * mix(0.15, 0.75, vBokeh);
+    float halo = exp(-r * r * eHalo) * mix(0.2, 0.8, vBokeh);
     
     // Beugungs-Spikes verschwinden bei Unschärfe vollständig
     float spike = (exp(-pow(uv.x, 2.0) * 420.0) * exp(-pow(uv.y, 2.0) * 25.0) + exp(-pow(uv.y, 2.0) * 420.0) * exp(-pow(uv.x, 2.0) * 25.0))
