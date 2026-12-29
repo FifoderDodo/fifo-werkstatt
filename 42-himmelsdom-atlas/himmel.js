@@ -111,30 +111,33 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       uniform float uFokusAktiv;
       varying vec3 vCol;
       varying float vUnschaerfe;
+      varying float vDistZuFokus;
       void main() {
         vCol = color;
-        float distZuFokus = distance(position, uFokusPos);
-        // Stärkere Trennung: innerer scharfer Kern, äußerer starker Blur
-        vUnschaerfe = smoothstep(uFokusRadius * 0.6, uFokusRadius * 4.0, distZuFokus) * uFokusAktiv;
+        vDistZuFokus = distance(position, uFokusPos);
+        // Schärfere Trennung: enger Kern (0.4), weitere Ausblendung (3.5x Radius)
+        vUnschaerfe = smoothstep(uFokusRadius * 0.4, uFokusRadius * 3.5, vDistZuFokus) * uFokusAktiv;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 4.8);
-        // Deutlich größere Punkte im Unschärfebereich für sichtbaren Bokeh-Effekt
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 3.5);
+        float basisGroesse = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 5.0);
+        // Stärkerer Bokeh: Punkte im Unschärfebereich werden deutlich größer
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 5.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
       varying vec3 vCol;
       varying float vUnschaerfe;
+      varying float vDistZuFokus;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        // Noch steilere Kernkurve für scharfe Sterne, weichere Halo für Hintergrund
-        float kernSchaerfe = mix(60.0, 4.0, vUnschaerfe);
+        // Sehr steiler Kern für fokussierte Sterne, weicher Abfall für Hintergrund
+        float kernSchaerfe = mix(80.0, 3.0, vUnschaerfe);
         float core = exp(-d * d * kernSchaerfe);
-        float halo = exp(-d * d * mix(16.0, 2.5, vUnschaerfe)) * mix(0.3, 0.55, vUnschaerfe);
-        float a = clamp(core + halo, 0.0, 1.0) * mix(0.95, 0.15, vUnschaerfe);
-        vec3 col = vCol * mix(1.2 + core * 1.4, 0.7, vUnschaerfe);
+        float halo = exp(-d * d * mix(20.0, 2.0, vUnschaerfe)) * mix(0.25, 0.6, vUnschaerfe);
+        float a = clamp(core + halo, 0.0, 1.0) * mix(1.0, 0.1, vUnschaerfe);
+        // Fokussierte Sterne heller, unschärfere dunkler und farblich gedämpft
+        vec3 col = vCol * mix(1.4 + core * 1.6, 0.5, vUnschaerfe);
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -280,10 +283,38 @@ export function erzeugeSternenstaub(szene) {
   return _staubGruppe;
 }
 
+let _fokusRingMesh = null;
+
 export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
   if (zentrum) _zielFokusPos.copy(zentrum);
   _zielFokusRadius = radius;
   _zielFokusAktiv = aktiv;
+  
+  // Sichtbarer Fokus-Ring an der Zielposition
+  if (aktiv > 0.5 && _sternMeshRef && _sternMeshRef.parent) {
+    if (!_fokusRingMesh) {
+      const ringGeo = new THREE.RingGeometry(radius * 0.9, radius * 1.05, 64);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x70d8ff,
+        transparent: true,
+        opacity: 0.18,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      _fokusRingMesh = new THREE.Mesh(ringGeo, ringMat);
+      _fokusRingMesh.name = "TiefenFokusRing";
+      _fokusRingMesh.renderOrder = 999;
+      _sternMeshRef.parent.add(_fokusRingMesh);
+    }
+    _fokusRingMesh.position.copy(_zielFokusPos);
+    _fokusRingMesh.lookAt(0, 0, 0);
+    _fokusRingMesh.scale.setScalar(radius / 20.0);
+    _fokusRingMesh.visible = true;
+    _fokusRingMesh.material.opacity = 0.18 * aktiv;
+  } else if (_fokusRingMesh) {
+    _fokusRingMesh.visible = false;
+  }
 }
 
 export function aktualisiereHimmel(dt = 0.016) {
@@ -292,10 +323,17 @@ export function aktualisiereHimmel(dt = 0.016) {
     _sternMeshRef.rotation.y += dt * 0.0008;
     const u = _sternMeshRef.material?.uniforms;
     if (u && u.uFokusAktiv) {
-      const k = 1.0 - Math.exp(-dt * 4.5);
+      const k = 1.0 - Math.exp(-dt * 5.0);
       u.uFokusPos.value.lerp(_zielFokusPos, k);
       u.uFokusRadius.value += (_zielFokusRadius - u.uFokusRadius.value) * k;
       u.uFokusAktiv.value += (_zielFokusAktiv - u.uFokusAktiv.value) * k;
+      
+      // Fokus-Ring mitpulsieren lassen
+      if (_fokusRingMesh && _fokusRingMesh.visible) {
+        const pulse = 1.0 + Math.sin(performance.now() * 0.0015) * 0.08;
+        _fokusRingMesh.scale.setScalar((_zielFokusRadius / 20.0) * pulse);
+        _fokusRingMesh.material.opacity = 0.18 * u.uFokusAktiv.value * (0.7 + 0.3 * Math.sin(performance.now() * 0.003));
+      }
     }
   }
 }
