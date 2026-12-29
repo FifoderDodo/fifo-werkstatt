@@ -114,10 +114,12 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       void main() {
         vCol = color;
         float distZuFokus = distance(position, uFokusPos);
-        vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 3.2, distZuFokus) * uFokusAktiv;
+        // Stärkere Trennung: innerer scharfer Kern, äußerer starker Blur
+        vUnschaerfe = smoothstep(uFokusRadius * 0.6, uFokusRadius * 4.0, distZuFokus) * uFokusAktiv;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         float basisGroesse = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 4.8);
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 2.2);
+        // Deutlich größere Punkte im Unschärfebereich für sichtbaren Bokeh-Effekt
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 3.5);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -127,11 +129,12 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        float kernSchaerfe = mix(48.0, 5.5, vUnschaerfe);
+        // Noch steilere Kernkurve für scharfe Sterne, weichere Halo für Hintergrund
+        float kernSchaerfe = mix(60.0, 4.0, vUnschaerfe);
         float core = exp(-d * d * kernSchaerfe);
-        float halo = exp(-d * d * mix(12.0, 3.2, vUnschaerfe)) * mix(0.25, 0.45, vUnschaerfe);
-        float a = clamp(core + halo, 0.0, 1.0) * mix(0.85, 0.24, vUnschaerfe);
-        vec3 col = vCol * mix(1.1 + core * 1.2, 0.85, vUnschaerfe);
+        float halo = exp(-d * d * mix(16.0, 2.5, vUnschaerfe)) * mix(0.3, 0.55, vUnschaerfe);
+        float a = clamp(core + halo, 0.0, 1.0) * mix(0.95, 0.15, vUnschaerfe);
+        vec3 col = vCol * mix(1.2 + core * 1.4, 0.7, vUnschaerfe);
         gl_FragColor = vec4(col, a);
       }
     `,
