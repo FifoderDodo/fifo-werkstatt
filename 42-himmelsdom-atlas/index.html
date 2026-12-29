@@ -8,12 +8,12 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; background: #000; }
-    .hud-glas { background: rgba(2, 10, 25, 0.4); border: 1px solid rgba(140, 200, 255, 0.2); border-radius: 4px; backdrop-filter: blur(12px); color: #d0e8ff; transition: all 0.4s ease; overflow: hidden; }
-    .hud-glas:hover { background: rgba(5, 15, 40, 0.6); border-color: rgba(140, 200, 255, 0.4); }
-    .hud-knopf { background: rgba(80, 140, 220, 0.1); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.15); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.65rem; font-weight: 400; transition: all 0.3s ease; }
+    .hud-glas { background: rgba(2, 5, 15, 0.25); border: 1px solid rgba(140, 200, 255, 0.1); border-radius: 4px; backdrop-filter: blur(8px); color: #d0e8ff; transition: all 0.4s ease; overflow: hidden; }
+    .hud-glas:hover { background: rgba(5, 10, 25, 0.4); border-color: rgba(140, 200, 255, 0.3); }
+    .hud-knopf { background: rgba(80, 140, 220, 0.05); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.60rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.2); border-color: rgba(160, 220, 255, 0.4); color: #fff; }
-    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 150px; max-height: 50vh; z-index: 500; padding: 8px; font-size: 0.65rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.85; pointer-events: auto; transition: all 0.4s ease; border-left: 2px solid rgba(140, 200, 255, 0.3); background: rgba(2, 10, 25, 0.6); backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 125px; max-height: 50vh; z-index: 500; padding: 6px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.75; pointer-events: auto; transition: all 0.4s ease; border-left: 1px solid rgba(140, 200, 255, 0.3); background: rgba(2, 5, 12, 0.5); backdrop-filter: blur(8px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
     #katalogContainer:hover { opacity: 1; background: rgba(4, 16, 38, 0.88); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 15, 35, 0.7); border: 1px solid rgba(140, 200, 255, 0.3); border-radius: 3px; color: #fff; padding: 6px 10px; font-size: 0.72rem; }
@@ -54,12 +54,12 @@
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
-      max-width: 140px !important;
-      font-size: 0.6rem !important;
-      padding: 6px !important;
-      right: 15px !important;
-      top: 15px !important;
-      background: rgba(0, 2, 8, 0.05) !important;
+      max-width: 120px !important;
+      font-size: 0.55rem !important;
+      padding: 4px !important;
+      right: 10px !important;
+      top: 10px !important;
+      background: rgba(0, 2, 8, 0.2) !important;
       backdrop-filter: blur(4px) !important;
       opacity: 0.1 !important;
       border: 1px solid rgba(140, 205, 255, 0.05) !important;
@@ -152,12 +152,12 @@
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
-      // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle erhöht, um Überstrahlen zu verhindern
-      konfiguriereBloomUniforms({ bloomSchwelle: 0.35, leuchtStaerke: 0.8 });
-      konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
-      konfiguriereGaswolkenUniforms({ nebelDichte: 0.12, farbDynamik: 0.35 });
-      konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 1200.0, minOpazitaet: 0.2 });
-      konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.92, flimmerKompensation: 1.05 });
+      // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle und LOD präzisiert, um Klumpen und Überstrahlen zu verhindern
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.82, leuchtStaerke: 0.35 });
+      konfiguriereSternbildLichtstreuung({ staerke: 0.25 });
+      konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.20 });
+      konfiguriereSternLOD({ nahDistanz: 0.8, fernDistanz: 1600.0, minOpazitaet: 0.25 });
+      konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.95, flimmerKompensation: 0.85 });
       if (bootstrap.sternMesh && bootstrap.sternbilder && bootstrap.sternPositionen) {
         verfeinereClusterLeuchten(szene, bootstrap.sternMesh, bootstrap.sternbilder, bootstrap.sternPositionen);
       }
