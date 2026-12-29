@@ -42,13 +42,13 @@
     /* M265/M272: Sektor-Radar dezentralisiert */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
       left: 160px !important;
-      opacity: 0.35 !important;
-      transform: scale(0.85) !important;
-      filter: grayscale(0.2) !important;
+      opacity: 0.15 !important;
+      transform: scale(0.7) !important;
+      filter: grayscale(0.5) !important;
       transition: all 0.5s ease !important;
     }
     #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
-      opacity: 0.85 !important;
+      opacity: 0.65 !important;
       transform: scale(1.0) !important;
       filter: none !important;
     }
@@ -451,10 +451,11 @@
           if (lodTextEl) {
             lodTextEl.textContent = `Cluster-LOD: Stufe ${lodStufe} · Opazitätsblend ${Math.round(stufenBlend * 100)}%`;
           }
-          const fokusEl = document.getElementById("auditFokusText");
-          if (fokusEl) {
-            const fDist = (bootstrap.pipeline && typeof bootstrap.pipeline.getUniform === 'function') ? (bootstrap.pipeline.getUniform("uFokusDistanz")?.value || 0) : 0;
-            const fBlur = (bootstrap.pipeline && typeof bootstrap.pipeline.getUniform === 'function') ? (bootstrap.pipeline.getUniform("uUnschaerfeStaerke")?.value || 0) : 0;
+            const fokusEl = document.getElementById("auditFokusText");
+          if (fokusEl && bootstrap.pipeline?.uniforms) {
+            const u = bootstrap.pipeline.uniforms;
+            const fDist = u.uFokusDistanz?.value || 0;
+            const fBlur = u.uUnschaerfeStaerke?.value || 0;
             fokusEl.textContent = `· Fokus: ${fDist.toFixed(0)}m (${(fBlur * 100).toFixed(0)}% Blur)`;
           }
           if (auditBalkenEl) {
