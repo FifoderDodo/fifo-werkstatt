@@ -39,8 +39,8 @@ export const SHADER_KONSTANTEN = {
     DOM_TIEFE_GROESSE_FAKTOR: 0.78,
     TAA_KERN_DAempfung: 0.25,
     MIKRO_DAempfung: 0.82,
-    FOKUS_BEREICH: 45.0,
-    MAX_UNSCHAERFE: 0.85
+    FOKUS_BEREICH: 22.0,
+    MAX_UNSCHAERFE: 1.0
   },
   CLUSTER: {
     LEUCHT_STAERKE: 0.035,
@@ -264,8 +264,8 @@ const FUNKEL_VERTEX_SHADER = `
     
     // M279: Adaptive Bokeh-Berechnung mit Distanz-Kompression
     float distDiff = abs(dist - uFokusDistanz);
-    float bokehRange = uFokusBereich * mix(1.0, 0.45, uUnschaerfeStaerke);
-    float bokeh = smoothstep(2.0, bokehRange, distDiff) * uUnschaerfeStaerke;
+    float bokehRange = uFokusBereich * mix(1.2, 0.35, uUnschaerfeStaerke);
+    float bokeh = smoothstep(1.5, bokehRange, distDiff) * uUnschaerfeStaerke;
     vBokeh = bokeh;
 
     vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
@@ -280,11 +280,11 @@ const FUNKEL_VERTEX_SHADER = `
     vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung) * (1.0 - bokeh * 0.4);
 
     float sternSkala = pow(clamp(aGroesse * 0.72, 0.38, 3.1), 1.25);
-    float basisGroesse = 48.0 / (1.0 + dist * 0.018);
+    float basisGroesse = 52.0 / (1.0 + dist * 0.018);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.05, nahSkala) * (0.92 + 0.25 * aIntensitaet) * mix(0.85, 1.0, domTiefe);
     
-    // M279: Präzise Punkt-Radius-Skalierung für Bokeh-Kreise; Obergrenze moderat für filigrane Optik
-    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 1.25), 0.8, 10.0);
+    // M279: Erheblich gesteigerte Punkt-Radius-Skalierung für sichtbares Bokeh
+    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 4.2), 0.8, 38.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -578,13 +578,13 @@ export function aktualisiereAtmosphaere(kamera, dt) {
   if (p) {
     const uStaerke = p.holeUniform("uUnschaerfeStaerke");
     if (uStaerke) {
-      const ziel = fokussiertesSB ? 0.82 : 0.0;
-      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 2.1);
+      const ziel = fokussiertesSB ? 1.0 : 0.0;
+      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 3.5);
     }
     if (fokussiertesSB && kamera) {
-      // Fokus auf die ungefähre Stern-Sphäre (R=90) aus Kameraperspektive
-      const dist = kamera.position.length();
-      safeUpdate("uFokusDistanz", Math.max(10.0, dist - 60.0));
+      const zentrum = Store.get("fokus.zentrum") || new THREE.Vector3(0,0,0);
+      const camDist = kamera.position.distanceTo(zentrum);
+      safeUpdate("uFokusDistanz", camDist);
     }
   }
 
