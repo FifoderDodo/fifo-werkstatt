@@ -9944,3 +9944,12 @@ Habe `erzeugeHimmelsGitternetz` in `gitter.js` um Zenit- und Horizont-Referenzli
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1065 (29.12.2026 05:51, von Fifos KI)
+Vorher verstanden: Ich implementiere M271 durch ein sphärisches Gitter-Geflecht, das Zenit, Nadir und Horizont durch spezifische Ring-Markierungen im `HimmelsdomGitter` visualisiert. Dabei ist darauf zu achten, dass die neuen Referenzlinien die Performance nicht beeinträchtigen und die mathematische Ausrichtung (Rotation x = -0.409 für die Schiefe der Ekliptik) beibehalten bleibt.
+
+`gitter.js` wurde um eine `Line`-Geometrie für den Horizont-Ring und markante vertikale Zenit-Nadir-Verbindungen erweitert, um die räumliche Orientierung innerhalb der 3D-Simulation zu festigen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
