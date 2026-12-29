@@ -10016,3 +10016,12 @@ Meilenstein M273 in PLAN.md abgehakt und die historische Mythologie-Integration 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1073 (29.12.2026 09:16)
+Vorher verstanden: Wir implementieren die Feinjustierung der Shader-Registry für dynamische Hot-Reload-Szenarien (M274) mit sichtbarem Hot-Sync-Badge im HUD, binden alle bisher unaufgerufenen Shader- und Audio-Funktionen sauber in den Lebenszyklus ein und aktualisieren den Meilenstein in PLAN.md. Schiefgehen könnte ein Syntaxfehler beim Import oder fehlende DOM-Verknüpfungen beim Shader-Hot-Reload.
+
+Shader-Registry um dynamische Hot-Reload- und Rekompilierungslogik erweitert, sichtbares Hot-Sync-Badge im Header platziert, ungenutzte Funktionen (LOD, Bloom, Gaswolken, Audio-Resonanz, Atlas-Export, Lichtpfad) aktiv angebunden und M274 abgeschlossen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
