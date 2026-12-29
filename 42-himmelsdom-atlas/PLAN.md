@@ -121,9 +121,9 @@
 ## Meilensteine Version 310 (Aktuell)
 - [x] M276: Sanfte dynamische Cluster-LOD-Übergänge mit stufenloser Helligkeits-Glättung und weichem Kern-Halo-Profil bei Distanzänderung.
 - [x] Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
-- [ ] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
+- [x] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
 - [ ] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - [ ] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 
 ## Nächstes Mal
-M276 wurde mit sanfter Interpolation der LOD-Schwellenwerte und visueller Cluster-LOD-Statusanzeige eingeleitet. Als Nächstes bauen wir M277 für leuchtende interstellare Gravitations- und Dichtefilamente zwischen den Hauptclustern ein.
+Die Gravitations- und Dichtefilamente zwischen Plejaden, Hyaden und Praesepe leuchten organisch und pulsieren dezent im 3D-Dom. Beim nächsten Meilenstein M278 realisieren wir spektrales Doppler-Licht-Shifting bei dynamischen Kamerafahrten durch die Cluster.
