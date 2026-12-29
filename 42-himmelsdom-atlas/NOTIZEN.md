@@ -10354,3 +10354,12 @@ Kamera weiter zurückgezogen (z=650), FOV auf 60 erhöht, Lichtstärken angepass
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element oben links, das anzeigt, dass Daten geladen werden.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu vollständig schwarz und zeigt keinerlei 3D-Inhalte, Sterne oder Teilchen an. Das UI-Element zeigt lediglich einen Ladezustand an, der den Inhalt nicht wiedergibt. Die Szene ist funktional nicht erkennbar oder vorhanden. Behebe genau das.
 ```
+
+## Teil 1110 (29.12.2026 22:00)
+Vorher verstanden: Der Bildschirm ist schwarz, weil die Kamera zu weit weg (z=650) steht, die Sterne bei Radius ~180 zu klein/schwach gerendert werden, und der Bootstrap/DoF-Code asynchron initialisiert wird, bevor Sterne existieren. Die Szene braucht nähere Kamera, hellere Sterne und synchrone Initialisierung.
+
+Kamera auf z=200 gebracht, DoF-Effekt entfernt, Sternenfeld synchron erzeugt, Atmosphäre-Configs für mehr Brillanz angepasst, doppelte Filament-Gruppe bereinigt.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, textbasierten Overlay-Menü oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und dunkel. Es sind keine astronomischen Objekte, Sterne oder Teilchen sichtbar. Das Bild zeigt lediglich die Benutzeroberfläche der Anwendung, die im Ladevorgang hängt oder nicht korrekt gerendert wird. Die visuelle Gestaltung des Inhalts fehlt komplett. Behebe genau das.
+```
