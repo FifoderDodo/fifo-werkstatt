@@ -38,7 +38,9 @@ export const SHADER_KONSTANTEN = {
     GROESSE_INTENSITAET_FAKTOR: 0.28,
     DOM_TIEFE_GROESSE_FAKTOR: 0.78,
     TAA_KERN_DAempfung: 0.25,
-    MIKRO_DAempfung: 0.82
+    MIKRO_DAempfung: 0.82,
+    FOKUS_BEREICH: 45.0,
+    MAX_UNSCHAERFE: 0.85
   },
   CLUSTER: {
     LEUCHT_STAERKE: 0.06,
@@ -119,6 +121,7 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
     uSpektralAktiv: f.SPEKTRAL_AKTIV, uBewegungsFaktor: f.BEWEGUNGS_FAKTOR,
     uSpektralProfile: spektralProfile.flat(),
     uTaaAktiv: f.TAA_AKTIV, uTaaStaerke: f.TAA_STAERKE,
+    uFokusDistanz: 180.0, uUnschaerfeStaerke: 0.0, uFokusBereich: f.FOKUS_BEREICH,
     uExtinktionsKoef: a.EXTINKTIONSKOEFFIZIENT, uRayleighBlauVerlust: a.RAYLEIGH_BLAU_VERLUST,
     uRayleighGruenVerlust: a.RAYLEIGH_GRUEN_VERLUST, uRayleighRotVerlust: a.RAYLEIGH_ROT_VERLUST,
     uHorizontHoehe: a.HORIZONT_HOEHE, uMinTransmission: a.MIN_TRANSMISSION,
@@ -232,11 +235,11 @@ let _geglaetteteBewegung = 0.0;
 
 const FUNKEL_VERTEX_SHADER = `
   uniform float uZeit, uLodNah, uLodFern, uLodMinOpazitaet, uBewegungsFaktor, uTaaAktiv;
-  uniform float uHorizontHoehe;
+  uniform float uHorizontHoehe, uFokusDistanz, uUnschaerfeStaerke, uFokusBereich;
   attribute float aPhase, aTempo, aIntensitaet, aSpektral, aGroesse;
   attribute vec3 color;
   varying vec3 vFarbe;
-  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil, vBokeh;
   varying float vAltitude;
 
   void main() {
@@ -255,6 +258,11 @@ const FUNKEL_VERTEX_SHADER = `
     float dist = length(mvPosition.xyz);
     float nahSkala = smoothstep(4.0, uLodNah, dist);
     float fernFaktor = smoothstep(70.0, uLodFern, dist);
+    
+    // M279: Bokeh-Faktor basierend auf der Distanzdifferenz zum Fokus
+    float distDiff = abs(dist - uFokusDistanz);
+    float bokeh = smoothstep(5.0, uFokusBereich, distDiff) * uUnschaerfeStaerke;
+    vBokeh = bokeh;
 
     vec4 zentrumMV = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float zentrumDist = length(zentrumMV.xyz);
@@ -265,12 +273,14 @@ const FUNKEL_VERTEX_SHADER = `
     float domTiefe = mix(1.0, smoothstep(-0.30, 0.45, seite), aussen);
     float hemiFaktor = mix(0.52, 1.0, domTiefe);
     float lodFading = mix(1.0, uLodMinOpazitaet, fernFaktor);
-    vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung);
+    vLodOpazitaet = lodFading * hemiFaktor * mix(1.0, 0.90, bewegung) * (1.0 - bokeh * 0.4);
 
     float sternSkala = pow(clamp(aGroesse * 0.76, 0.42, 3.3), 1.25);
     float basisGroesse = 52.0 / (1.0 + dist * 0.019);
     float sterngroesse = basisGroesse * sternSkala * mix(1.0, 1.08, nahSkala) * (0.90 + 0.30 * aIntensitaet) * mix(0.84, 1.0, domTiefe);
-    gl_PointSize = clamp(sterngroesse, 1.4, 7.8);
+    
+    // Unschärfe vergrößert den Punkt (Pseudo-Bokeh)
+    gl_PointSize = clamp(sterngroesse * (1.0 + bokeh * 3.5), 1.4, 24.0);
     vPointSize = gl_PointSize;
 
     vec3 weltPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -288,7 +298,7 @@ const FUNKEL_FRAGMENT_SHADER = `
   uniform float uExtinktionsKoef, uRayleighBlauVerlust, uRayleighGruenVerlust, uRayleighRotVerlust;
   uniform float uMinTransmission, uZenitTransmission, uAtmosphaereAktiv;
   varying vec3 vFarbe;
-  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil;
+  varying float vFunkeln, vIntensitaet, vLodOpazitaet, vSpektral, vPointSize, vBewegungsStabil, vBokeh;
   varying float vAltitude;
 
   const vec3 SPEKTRAL_FARBEN[7] = vec3[](
@@ -323,8 +333,10 @@ const FUNKEL_FRAGMENT_SHADER = `
     if (d > 0.98) discard;
 
     float taaDaempfung = mix(1.0, 1.0 - 0.20 * uTaaStaerke, vBewegungsStabil);
-    float kern = exp(-d * d * (54.0 + uAntiFuzzy * 4.0) * taaDaempfung);
-    float halo = exp(-d * d * 15.0) * 0.22;
+    // M279: Fokus-Schärfe im Fragment-Shader glätten
+    float kernBasis = mix(54.0 + uAntiFuzzy * 4.0, 8.0, vBokeh);
+    float kern = exp(-d * d * kernBasis * taaDaempfung);
+    float halo = exp(-d * d * mix(15.0, 4.0, vBokeh)) * 0.22;
     
     float spike = (exp(-pow(uv.x, 2.0) * 340.0) * exp(-pow(uv.y, 2.0) * 18.0) + exp(-pow(uv.y, 2.0) * 340.0) * exp(-pow(uv.x, 2.0) * 18.0))
       * smoothstep(6.6, 7.8, vPointSize) * (0.20 + 0.16 * vFunkeln);
@@ -426,7 +438,10 @@ export function aktiviereSternFunkeln(sternMesh) {
       uMinTransmission: getPipe()?.holeUniform("uMinTransmission", 0.08),
       uZenitTransmission: getPipe()?.holeUniform("uZenitTransmission", 0.98),
       uAtmosphaereAktiv: getPipe()?.holeUniform("uAtmosphaereAktiv", 1.0),
-      uAntiFuzzy: getPipe()?.holeUniform("uAntiFuzzy", 2.8)
+      uAntiFuzzy: getPipe()?.holeUniform("uAntiFuzzy", 2.8),
+      uFokusDistanz: getPipe()?.holeUniform("uFokusDistanz", 180.0),
+      uUnschaerfeStaerke: getPipe()?.holeUniform("uUnschaerfeStaerke", 0.0),
+      uFokusBereich: getPipe()?.holeUniform("uFokusBereich", 45.0)
     },
     vertexShader: FUNKEL_VERTEX_SHADER,
     fragmentShader: FUNKEL_FRAGMENT_SHADER,
