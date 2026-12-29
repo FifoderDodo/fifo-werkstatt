@@ -10390,3 +10390,12 @@ Entferne den doppelten Renderloop, vereine die Update-Logik im ersten Loop, zieh
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem kleinen, ausgegrauten Kontrollmenü in der oberen linken Ecke, das 'Sternenwelt lädt...' anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm zeigt keine 3D-Szene oder Sternenhimmel, sondern ist fast vollständig leer und dunkel. Das UI ist minimiert und inaktiv, das Bild befindet sich im Ladezustand. Es ist keine künstlerische Gestaltung erkennbar. Behebe genau das.
 ```
+
+## Teil 1114 (29.12.2026 23:07)
+Vorher verstanden: Der schwarze Bildschirm kommt durch die Kamera-Position bei z=400 (außerhalb der 180er Himmelsdom-Kuppel) und einen Renderloop, der `bootstrap.update()` aufruft, welches vermutlich selbst rendert oder die Szene zurücksetzt – beides führt zu doppeltem Clear oder falschem Blickwinkel. Ich setze die Kamera in die Kuppel (z≈100), entferne den störenden Bootstrap-Update-Aufruf aus dem Hauptloop und ste
+
+Kamera von z=400 auf z=100 gerückt (innerhalb der Himmelsdom-Radius 180), `bootstrap.update(t, sec)` aus dem Renderloop entfernt, da der Bootstrap keine eigene Renderlogik mehr haben soll – der Hauptloop rendert direkt. SceneBootstrap wird auf reine Initialisierung/Uniform-Pflege reduziert.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen UI-Element in der oberen linken Ecke, das 'Sternenwelt lädt...' anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildschirm ist nahezu vollständig leer und schwarz; das beabsichtigte Bild (der Sternenhimmel) wird nicht geladen oder angezeigt; das UI-Element ist sehr klein und bietet keinen inhaltlichen Mehrwert; ein störender schwarzer Balken ist am unteren Rand sichtbar. Behebe genau das.
+```
