@@ -755,16 +755,23 @@ export function aktualisiereKameraSteuerung(dt = 0.016) {
   if (!_kamera || !_steuerZiel) return;
   pruefeKameraKonsistenz();
 
-  // M279: Sanfte Steuerung der Unschärfe-Stärke (Bokeh)
+  // M279: Adaptive Schärfentiefe-Animation (Tiefen-Fokus)
   const istFokussiert = !!Store.get("fokus.sternbild");
-  import("./atmosphaere.js").then(m => {
-    const p = m.getPipe();
-    if (p) {
-      const aktuell = p.getUniform("uUnschaerfeStaerke")?.value || 0;
-      const ziel = istFokussiert ? 0.95 : 0.0;
-      p.updateUniform("uUnschaerfeStaerke", aktuell + (ziel - aktuell) * Math.min(1.0, dt * 2.8));
+  const p = (window.APP_PIPELINE || (_szene?.userData?.pipeline)); 
+  if (p) {
+    const uStaerke = p.getUniform("uUnschaerfeStaerke");
+    if (uStaerke) {
+      const ziel = istFokussiert ? 0.94 : 0.0;
+      // Sanftere Transition für atmosphärisches Bokeh
+      uStaerke.value += (ziel - uStaerke.value) * Math.min(1.0, dt * 2.2);
     }
-  });
+    // Kontinuierliche Fokus-Distanz-Nachführung während Kamerafahrt
+    if (istFokussiert && _kamera) {
+      const zentrum = berechneSternbildZentrum(Store.get("fokus.sternbild"));
+      const camDist = _kamera.position.distanceTo(zentrum);
+      p.updateUniform("uFokusDistanz", camDist);
+    }
+  }
   const jetzt = performance.now() / 1000;
 
   // Kamera-Transition mit Drift-Kompensation
