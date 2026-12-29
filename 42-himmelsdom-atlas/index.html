@@ -246,6 +246,16 @@
 
       // Initialer Sync für Sichtbarkeit der Shader-Registry
       setTimeout(fuehreShaderHotReloadAus, 800);
+      
+      // M279: Nach 3.5 Sekunden Initial-Fokus auf Orion für visuelle Demo
+      setTimeout(() => {
+        if (bootstrap.sternbilder) {
+          const orion = bootstrap.sternbilder.find(s => s.name === "Orion");
+          if (orion) {
+            import("./kameraSteuerung.js").then(m => m.waehleSternbild(orion));
+          }
+        }
+      }, 3500);
 
       const hotBadgeEl = document.getElementById("shaderHotBadge");
       if (hotBadgeEl) hotBadgeEl.addEventListener("click", fuehreShaderHotReloadAus);
