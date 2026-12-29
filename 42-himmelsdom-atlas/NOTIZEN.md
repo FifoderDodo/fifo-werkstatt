@@ -10309,3 +10309,12 @@ Kamera-Distanz auf (300, 300, 600) korrigiert, `himmel.js` Import-Aufruf stabili
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit UI-Elementen in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Die Szene wirkt wie eine nicht geladene oder fehlerhafte Visualisierung, da nur die Benutzeroberfläche sichtbar ist. Behebe genau das.
 ```
+
+## Teil 1105 (29.12.2026 20:18)
+Vorher verstanden: Der aktuelle Stand ist durch die Fehlplatzierung der Kamera und zu aggressive Shader-Parameter praktisch unsichtbar. Ich korrigiere die Kamera-Ausrichtung und die Bloom-Einstellungen in der Pipeline, um den Himmelsdom wieder brillant in den Fokus zu rücken.
+
+Kamera-Position und LookAt-Ziel wurden in der `index.html` explizit auf eine distanzierte, zentrierte Perspektive gesetzt und die Bloom-Parameter für bessere Sichtbarkeit angepasst.
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienmenü am oberen linken Bildrand vor einem völlig leeren, tiefschwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Hauptproblem ist die Abwesenheit des eigentlichen Inhalts: Es sind keine Sterne, Nebel oder astronomische Objekte zu sehen, der Bildschirm bleibt nahezu komplett schwarz. Die Benutzeroberfläche ist zwar lesbar, nimmt aber nur einen sehr kleinen Bereich ein, während der Rest der Szene leer bleibt Behebe genau das.
+```
