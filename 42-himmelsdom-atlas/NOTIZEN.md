@@ -10417,3 +10417,12 @@ Sternen-Shader in himmel.js um DoF-Uniforms (Fokusposition, Schärfentiefe, Stä
 ```
 Uncaught SyntaxError: Unexpected reserved word
 ```
+
+## Teil 1117 (29.12.2026 23:47, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt den ReferenceError (`zentrum is not defined`) in `waehleSternbild` in `kameraSteuerung.js` und ergänzt im Sternenfeld-Shader von `himmel.js` einen adaptiven Tiefen-Fokus (Schärfentiefe), der beim Fokussieren eines Sternbilds die umliegenden Hintergrundsterne weich in Bokeh-Scheiben zeichnet. Schiefgehen könnte eine falsche Koordinaten-Referenz zwischen Sternbild-Zentrum und P
+
+`waehleSternbild` berechnet nun `zentrum` sauber und übergibt Fokus-Position, Radius und Aktivierung an `setzeTiefenFokus` in `himmel.js`, sodass fokussierte Sternbilder gestochen scharf bleiben und Hintergrundsterne sanft weichgezeichnet werden; `M279` ist im Browser-Vergleich sichtbar und in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
