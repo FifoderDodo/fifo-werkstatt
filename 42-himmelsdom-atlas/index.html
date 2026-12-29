@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 25px; left: 25px; width: 230px; max-height: 75vh; z-index: 900; padding: 16px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 8px; opacity: 0.95; pointer-events: auto; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: 175px; max-height: 46vh; z-index: 900; padding: 10px; font-size: 0.80rem; display: flex; flex-direction: column; gap: 5px; opacity: 0.88; pointer-events: auto; box-shadow: 0 0 20px rgba(0,0,0,0.4); }
     #katalogContainer:hover { opacity: 1.0; background: radial-gradient(circle at top left, rgba(15, 35, 80, 0.6), rgba(5, 12, 35, 0.4)); border-color: rgba(160, 220, 255, 0.4); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(8, 20, 45, 0.6); border: 1px solid rgba(130, 185, 255, 0.35); border-radius: 4px; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
@@ -121,18 +121,14 @@
       import { buehne, steuerung } from "./buehne.js";
       import { SceneBootstrap } from "./SceneBootstrap.js";
       import { UIOverlay } from "./katalogUI.js";
-      import { initialisiereKosmos } from "./kosmos.js";
 
       // Initialisierungs-Hook für die Himmelsbühne
       const setup = buehne(0x02040a); 
       const { szene, kamera, renderer, los } = setup;
       
       // Kamera weiter weg für Übersicht, auf Ursprung zentriert
-      kamera.position.set(150, 100, 150); 
+      kamera.position.set(0, 32, 200); 
       kamera.lookAt(0, 0, 0);
-      
-      // Kosmos-Struktur hinzufügen und initialisieren
-      initialisiereKosmos(szene);
 
       // Licht-Setup: Globales Umgebungslicht für Sichtbarkeit
       szene.add(new THREE.AmbientLight(0xffffff, 0.8));
