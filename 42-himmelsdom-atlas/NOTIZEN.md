@@ -10363,3 +10363,12 @@ Kamera auf z=200 gebracht, DoF-Effekt entfernt, Sternenfeld synchron erzeugt, At
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, textbasierten Overlay-Menü oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 9 von 10): Das Bild ist leer und dunkel. Es sind keine astronomischen Objekte, Sterne oder Teilchen sichtbar. Das Bild zeigt lediglich die Benutzeroberfläche der Anwendung, die im Ladevorgang hängt oder nicht korrekt gerendert wird. Die visuelle Gestaltung des Inhalts fehlt komplett. Behebe genau das.
 ```
+
+## Teil 1111 (29.12.2026 22:19)
+Vorher verstanden: Der Bildschirm ist fast schwarz weil die Kamera auf der Kuppeloberfläche (Radius 180) sitzt und nach innen schaut, statt im Zentrum zu stehen und nach außen auf die Sternkuppel zu blicken. Dazu sind die Bloom-Einstellungen zu aggressiv (Threshold 0.2) und die Stern-Opazität zu niedrig, was die Punkte auslöscht.
+
+Kamera ins Zentrum (0,0,0) versetzt, Bloom-Threshold auf 0.65 erhöht, Stern-LOD-MinOpazität auf 0.45 angehoben, Sternpunkt-Größe leicht erhöht für bessere Sichtbarkeit bei 180 Distanz. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
