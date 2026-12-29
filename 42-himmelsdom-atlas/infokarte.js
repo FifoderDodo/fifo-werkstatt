@@ -247,7 +247,8 @@ function baueKapitelTexte(sb) {
   const mythos = MYTHOS_VIGNETTEN[sb.name] || sb.geschichte || "Ein uraltes Sternbild, dessen Legenden tief im Fundament des Himmelsdom-Atlas verwoben sind.";
   const astronomie = `Das System ${sb.name} (${sb.latein || "Siderisches Objekt"}) verknüpft ${sterne.size} Lichtanker durch ${linien} energetische Pfade. Es bildet eine gravitative Einheit innerhalb der galaktischen Sektoren des Atlas.`;
   const beobachtung = `Beobachte das Glühen der ${linien} Pfade. Die interaktive Sternpfad-Hervorhebung zeigt die organische Struktur, während der Zeit-Regler den Tanz des Bildes um den Himmelsnordpol offenbart.`;
-  return [mythos, astronomie, beobachtung];
+  const mythologieHistorie = `Historische Mythologie-Einbettung: In antiken Sternkatalogen verzeichnet als Lichtgestalt, deren siderische Verwurzelung durch ${sterne.size} Hauptanker und ${linien} mythologische Linien im Himmelsdom verewigt ist.`;
+  return [mythos, astronomie, beobachtung, mythologieHistorie];
 }
 
 function aktualisiereKapitelAnsicht(mitKlang = false) {
