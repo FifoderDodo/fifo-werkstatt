@@ -8,9 +8,9 @@ let letzteZeit = 0;
 
 // Initialisiert die komplette Himmelsdom-Szene
 export function initHimmel() {
-  // Szene mit tiefdunklem Nachthimmel
+  // Szene mit tiefdunklem Mitternachtshimmel
   szene = new THREE.Scene();
-  szene.background = new THREE.Color(0x000000);
+  szene.background = new THREE.Color(0x02040a);
   szene.add(new THREE.AmbientLight(0x404040, 2));
 
   // Kamera leicht versetzt, damit der Himmelsdom sichtbar wird
@@ -36,15 +36,25 @@ export function initHimmel() {
   const sterne = erzeugeSterne(6500);
   himmelGruppe.add(sterne);
 
-  // Sternbilder erzeugen - 4 bekannte Sternbilder
+  // Sternbilder erzeugen - bekannte Sternbilder, Plejaden und Leitstern
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Zarter atmosphärischer Glow am Horizont
-  const horGeom = new THREE.SphereGeometry(395, 64, 32, 0, Math.PI * 2, 0, 0.3);
-  const horMat = new THREE.MeshBasicMaterial({ color: 0x050a15, side: THREE.BackSide, transparent: true, opacity: 0.4, depthWrite: false });
+  // Zarter atmosphärischer Glow am unteren Horizont (weicher Verlauf ohne harte Kante)
+  const horGeom = new THREE.SphereGeometry(395, 64, 24, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48);
+  const horPos = horGeom.attributes.position;
+  const horColors = new Float32Array(horPos.count * 3);
+  for (let i = 0; i < horPos.count; i++) {
+    const t = Math.max(0, Math.min(1, (-horPos.getY(i) - 25) / 300));
+    const glow = t * t;
+    horColors[i * 3] = 0.02 * glow;
+    horColors[i * 3 + 1] = 0.07 * glow;
+    horColors[i * 3 + 2] = 0.18 * glow;
+  }
+  horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
+  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   const horizont = new THREE.Mesh(horGeom, horMat);
-  himmelGruppe.add(horizont);
+  szene.add(horizont);
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
 
