@@ -460,34 +460,30 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("position", new THREE.Float32BufferAttribute(allePunkte, 3));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(alleFarben, 3));
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
+  geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(e => (Math.random() * 0.2 + 0.8)), 1));
 
   const mat = new THREE.ShaderMaterial({
     uniforms: { uOp: { value: 0.95 } },
     vertexShader: `
       attribute float aEnde;
+      attribute float aTiefenFade;
       varying vec3 vC;
-      varying float vTiefe, vEnde;
+      varying float vTiefe, vEnde, vTiefenFade;
       void main() {
         vC = color;
         vEnde = aEnde;
+        vTiefenFade = aTiefenFade;
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-        float dist = length(mvPos.xyz);
-        float distFade = 1.0 - smoothstep(32.0, 108.0, dist);
-        vTiefe = mix(0.68, 1.0, distFade);
+        vTiefe = smoothstep(120.0, 40.0, length(mvPos.xyz));
         gl_Position = projectionMatrix * mvPos;
       }`,
       fragmentShader: `
       uniform float uOp;
       varying vec3 vC;
-      varying float vTiefe, vEnde;
+      varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float endeDist = abs(vEnde);
-        float luecke = smoothstep(1.0, 0.88, endeDist);
-        float tiefeAlpha = smoothstep(0.15, 0.95, vTiefe);
-        float distFade = 1.0 - smoothstep(55.0, 130.0, length(vC));
-        float fade = mix(0.35, 1.0, luecke);
-        vec3 farbe = mix(vC, vec3(0.92, 0.96, 1.0), 0.3 * tiefeAlpha);
-        gl_FragColor = vec4(farbe, uOp * tiefeAlpha * fade * distFade * 0.9);
+        float alpha = uOp * vTiefe * vTiefenFade * (1.0 - smoothstep(0.8, 1.0, abs(vEnde)));
+        gl_FragColor = vec4(vC * 1.2, alpha * 0.65);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
