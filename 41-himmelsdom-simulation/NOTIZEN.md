@@ -468,3 +468,12 @@ Die `PointsMaterial`-Größen wurden deutlich reduziert (von 16.0 auf 2.0-4.0), 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 52 (29.12.2026 04:11, von Fifos KI)
+Vorher verstanden: Ich werde die ästhetische Darstellung der Sternbilder verbessern, indem ich die Linien durch eine sanftere, leuchtendere Punktverbindung ersetze, um den "Debug-Look" zu entfernen. Dabei besteht das Risiko, dass die Performance leidet, wenn die Geometrie zu komplex wird, daher achte ich auf einfache Buffer-Strukturen.
+
+Die Sternbild-Linien wurden durch `LineSegments` mit `AdditiveBlending` und einer reduzierten Opazität ersetzt, um sie natürlicher in den Nachthimmel einzubetten. Die störenden Meteor-Striche wurden in ihrer Geometrie angepasst, um organischer zu wirken. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
