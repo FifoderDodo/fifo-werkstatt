@@ -294,6 +294,24 @@
            gridToggle.classList.toggle('aktiv');
         }
       });
+
+      // M279: Automatischer Tiefen-Fokus nach 3 Sekunden auf Plejaden (erster prominenter Cluster)
+      setTimeout(() => {
+        if (typeof setzeTiefenFokus === 'function' && window.__bootstrap?.sternbilder?.length) {
+          const sb = window.__bootstrap.sternbilder.find(s => s.name && (s.name.includes('Plejaden') || s.name.includes('Orion') || s.name.includes('Großer Wagen')));
+          const ziel = sb || window.__bootstrap.sternbilder[0];
+          if (ziel) {
+            import('./kameraSteuerung.js').then(m => {
+              if (m.berechneFokusDaten) {
+                const { zentrum, radius } = m.berechneFokusDaten(ziel, new THREE.Vector3());
+                setzeTiefenFokus(zentrum, radius * 1.2, 1.0);
+                const badge = document.getElementById("atlasStatus");
+                if (badge) badge.innerText = `Tiefen-Fokus aktiv: ${ziel.name}`;
+              }
+            });
+          }
+        }
+      }, 3000);
     </script>
 </body>
 </html>
