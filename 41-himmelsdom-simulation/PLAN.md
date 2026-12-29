@@ -10,6 +10,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Sternschnuppen-Schwarm (5 Stück gleichzeitig sichtbar) mit weichem Schweif und einen hellen Extra-Stern ergänzen
 - [x] Orion mit charakteristischen Sternfarben (Beteigeuze, Rigel) und den Sternhaufen der Plejaden prominent sichtbar ergänzen
 - [x] Sternbild Fuhrmann mit Capella nahe dem Zenit für den mitteleuropäischen Winterhimmel ergänzen
+- [x] Horizont-Nachtleuchten am unteren Rand korrigieren und Milchstraße sowie Sternbild-Kontrast für mehr Tiefe verfeinern
 
 ## Bauplan
 index.html: main() -> startet App, lädt Module, ruft initHimmel(), ruft animate()
