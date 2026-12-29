@@ -13,8 +13,8 @@
     .hud-knopf { background: rgba(60, 100, 180, 0.15); color: #a0c0ff; border: 1px solid rgba(100, 150, 220, 0.25); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.66rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(55, 115, 205, 0.45); border-color: rgba(175, 225, 255, 0.45); color: #ffffff; box-shadow: 0 0 8px rgba(100, 180, 255, 0.25); }
     .hud-knopf.aktiv { background: rgba(65, 135, 235, 0.32); border-color: rgba(160, 215, 255, 0.55); color: #ffffff; box-shadow: 0 0 8px rgba(90, 175, 255, 0.25); }
-    #katalogContainer { position: absolute; top: 14px; left: 14px; width: clamp(80px, 8vw, 100px); max-height: 40vh; z-index: 900; padding: 4px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 3px; opacity: 0.15; pointer-events: auto; transition: all 0.5s; }
-    #katalogContainer:hover { opacity: 0.75; background: rgba(2, 6, 12, 0.2); border-color: rgba(100, 150, 200, 0.1); }
+    #katalogContainer { position: absolute; top: 10px; left: 10px; width: clamp(70px, 6vw, 90px); max-height: 35vh; z-index: 900; padding: 3px; font-size: 0.52rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.45; pointer-events: auto; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); background: rgba(2, 6, 12, 0.15); }
+    #katalogContainer:hover { opacity: 0.82; background: rgba(2, 6, 12, 0.25); border-color: rgba(120, 180, 255, 0.2); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(8, 20, 45, 0.6); border: 1px solid rgba(130, 185, 255, 0.35); border-radius: 4px; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.85); box-shadow: 0 0 12px rgba(120, 190, 255, 0.45); }
@@ -39,34 +39,33 @@
     .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
     .fav-btn:hover { transform: scale(1.15); }
     .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
-    /* M265/M272: Sektor-Radar dezentralisiert */
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
-      left: 20px !important;
-      bottom: 20px !important;
-      opacity: 0.25 !important;
-      transform: scale(0.5) !important;
-      filter: grayscale(0.8) !important;
-      transition: all 0.5s ease !important;
+      left: 10px !important;
+      bottom: 10px !important;
+      opacity: 0.08 !important;
+      transform: scale(0.4) !important;
+      filter: grayscale(1) !important;
+      transition: all 0.6s ease !important;
     }
     #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
-      opacity: 0.65 !important;
-      transform: scale(1.0) !important;
+      opacity: 0.5 !important;
+      transform: scale(0.8) !important;
       filter: none !important;
     }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
     #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
-      max-width: 120px !important;
-      font-size: 0.58rem !important;
-      padding: 4px !important;
-      right: 10px !important;
-      top: 10px !important;
-      background: rgba(2, 6, 15, 0.2) !important;
-      backdrop-filter: blur(4px) !important;
-      opacity: 0.6 !important;
-      border: 1px solid rgba(140, 205, 255, 0.1) !important;
-      border-radius: 4px !important;
+      max-width: 100px !important;
+      font-size: 0.5rem !important;
+      padding: 2px !important;
+      right: 5px !important;
+      top: 5px !important;
+      background: rgba(2, 6, 15, 0.1) !important;
+      backdrop-filter: blur(2px) !important;
+      opacity: 0.4 !important;
+      border: 1px solid rgba(140, 205, 255, 0.05) !important;
+      border-radius: 2px !important;
       box-shadow: none !important;
-      transition: opacity 0.4s ease, background 0.4s ease !important;
+      transition: opacity 0.6s ease !important;
     }
     #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
       opacity: 0.92 !important;
@@ -85,7 +84,7 @@
       <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
     </div>
-    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Kosmischer Staub aktiv</div>
+    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 4px;">Tiefen-Fokus (DoF) aktiv</div>
     <div class="sr-only">
       <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
       <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
@@ -237,7 +236,7 @@
         });
       }
 
-      // M277: Sichtbare Gravitations- und Dichtefilamente zwischen Haufenkernen (Plejaden, Hyaden, Praesepe)
+      // M277: Sichtbare Gravitations- und Dichtefilamente (gedämpft)
       const filamentGruppe = new THREE.Group();
       filamentGruppe.name = "GravitationsFilamente";
       szene.add(filamentGruppe);
@@ -248,14 +247,14 @@
       const posPraesepe = new THREE.Vector3(-0.24, 0.35, 0.90).normalize().multiplyScalar(R_KUPPEL);
 
       const kerne = [
-        { pos: posPlejaden, farbe: 0x70d8ff, radius: 3.5 },
-        { pos: posHyaden, farbe: 0xffd166, radius: 4.2 },
-        { pos: posPraesepe, farbe: 0x50e3c2, radius: 3.0 }
+        { pos: posPlejaden, farbe: 0x70d8ff, radius: 2.5 },
+        { pos: posHyaden, farbe: 0xffd166, radius: 3.0 },
+        { pos: posPraesepe, farbe: 0x50e3c2, radius: 2.0 }
       ];
 
       kerne.forEach((k) => {
-        const ringGeo = new THREE.RingGeometry(k.radius * 0.6, k.radius, 64);
-        const ringMat = new THREE.MeshBasicMaterial({ color: k.farbe, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false });
+        const ringGeo = new THREE.RingGeometry(k.radius * 0.8, k.radius, 64);
+        const ringMat = new THREE.MeshBasicMaterial({ color: k.farbe, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false });
         const ringMesh = new THREE.Mesh(ringGeo, ringMat);
         ringMesh.position.copy(k.pos);
         ringMesh.lookAt(0, 0, 0);
@@ -302,16 +301,17 @@
         }
       });
 
-      // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt
+      // M267: Gitternetz-Initialisierung durch Bootstrap gekapselt (standardmäßig aus)
       const badge = document.getElementById("atlasStatus");
-      if(badge) badge.innerText = "Himmelsdom-Gitter aktiv";
+      if(badge) badge.innerText = "Himmelsdom-Gitter bereit";
 
       // Gitternetz-Toggle Logik
-      document.getElementById('atlasGridToggle').addEventListener('click', () => {
+      const gridToggle = document.getElementById('atlasGridToggle');
+      gridToggle.addEventListener('click', () => {
         const gitter = szene.getObjectByName("HimmelsdomGitter");
         if (gitter) {
            gitter.visible = !gitter.visible;
-           document.getElementById('atlasGridToggle').classList.toggle('aktiv');
+           gridToggle.classList.toggle('aktiv');
         }
       });
 
@@ -330,14 +330,14 @@
         const lodStufe = camDist > 240 ? 3 : (camDist > 110 ? 2 : 1);
         
         konfiguriereSternLOD({
-          nahDistanz: Math.max(5.0, camDist * 0.045),
-          fernDistanz: Math.min(620.0, camDist * 2.6),
-          minOpazitaet: lodStufe === 3 ? 0.68 : (lodStufe === 2 ? 0.82 : 0.94)
+          nahDistanz: Math.max(4.0, camDist * 0.05),
+          fernDistanz: Math.min(1200.0, camDist * 4.0),
+          minOpazitaet: lodStufe === 3 ? 0.82 : (lodStufe === 2 ? 0.92 : 0.98)
         });
 
         justiereClusterHalo({
-          weichheit: lodStufe === 3 ? 0.42 : (lodStufe === 2 ? 0.35 : 0.28),
-          kernKontrast: lodStufe === 3 ? 2.3 : (lodStufe === 2 ? 2.65 : 2.9)
+          weichheit: lodStufe === 3 ? 0.15 : (lodStufe === 2 ? 0.12 : 0.10),
+          kernKontrast: lodStufe === 3 ? 2.8 : (lodStufe === 2 ? 3.2 : 3.6)
         });
 
         if (filamentMaterialien.length > 0) {
