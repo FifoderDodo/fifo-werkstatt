@@ -41,22 +41,30 @@ export function erzeugeHimmelsGitternetz(szene) {
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
   }
 
-  // M271: Horizont-Ring und Zenit-Nadir-Achse
-  const orientMat = new THREE.LineBasicMaterial({ color: 0xffaa44, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
+  // M271: Interaktives Orientierungs-Geflecht mit Zenit-, Nadir- und Horizont-Referenz
+  const orientMat = new THREE.LineBasicMaterial({ 
+    color: 0xffaa44, 
+    transparent: true, 
+    opacity: 0.55, 
+    depthWrite: false, 
+    blending: THREE.AdditiveBlending 
+  });
   
-  // Horizont-Ring
   const horizPts = [];
   for(let i=0; i<=128; i++) {
     const a = (i/128) * Math.PI * 2;
     horizPts.push(new THREE.Vector3(r * Math.cos(a), 0, r * Math.sin(a)));
   }
   const hGeom = new THREE.BufferGeometry().setFromPoints(horizPts);
-  g.add(new THREE.LineLoop(hGeom, orientMat));
+  const horizRing = new THREE.LineLoop(hGeom, orientMat);
+  horizRing.name = "HorizontReferenz";
+  g.add(horizRing);
   
-  // Zenit-Nadir Achse
   const axisPts = [new THREE.Vector3(0, -r, 0), new THREE.Vector3(0, r, 0)];
   const aGeom = new THREE.BufferGeometry().setFromPoints(axisPts);
-  g.add(new THREE.Line(aGeom, orientMat));
+  const znAchse = new THREE.Line(aGeom, orientMat);
+  znAchse.name = "ZenitNadirAchse";
+  g.add(znAchse);
   
   szene.add(g);
 }
