@@ -129,7 +129,7 @@
       const { szene, kamera, renderer, los } = setup;
       
       // Kamera-Position für bessere Übersicht der 3D-Struktur
-      kamera.position.set(100, 100, 100); 
+      kamera.position.set(0, 0, 400); 
       kamera.lookAt(0, 0, 0);
 
       // Basis-Licht für allgemeine Objektsichtbarkeit
@@ -139,16 +139,21 @@
       const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
       bootstrap.initialisieren(szene);
       
-      // M283: Direkte Initialisierung des Sternenfeldes für garantierte Sichtbarkeit
       import("./himmel.js").then(h => {
-        h.erzeugeSternenfeld(szene, 12000);
+        h.erzeugeSternenfeld(szene, 18000);
+        bootstrap.sternMesh = h.gibSternMeshRef(); 
+        if (bootstrap.sternMesh) {
+            bootstrap.sternMesh.visible = true;
+            bootstrap.sternMesh.matrixAutoUpdate = false;
+            bootstrap.sternMesh.updateMatrix();
+        }
       });
       
       const uiOverlay = new UIOverlay(bootstrap.pipeline);
 
-      // M280/M283: Korrektur der Stern-Brillanz: Sichtbarkeit durch reduzierte Bloom-Schwelle und höhere Grund-Opazität
-      konfiguriereBloomUniforms({ bloomSchwelle: 0.45, leuchtStaerke: 0.65 });
-      konfiguriereSternbildLichtstreuung({ staerke: 0.25 });
+      // M280/M283: Korrektur der Stern-Brillanz: Sichtbarkeit durch reduzierte Bloom-Schwelle
+      konfiguriereBloomUniforms({ bloomSchwelle: 0.15, leuchtStaerke: 1.5 });
+      konfiguriereSternbildLichtstreuung({ staerke: 0.5 });
       konfiguriereGaswolkenUniforms({ nebelDichte: 0.08, farbDynamik: 0.20 });
       konfiguriereSternLOD({ nahDistanz: 2.0, fernDistanz: 2400.0, minOpazitaet: 0.15 });
       konfiguriereTemporalStabilitaet({ temporalDaempfung: 0.95, flimmerKompensation: 0.85 });
