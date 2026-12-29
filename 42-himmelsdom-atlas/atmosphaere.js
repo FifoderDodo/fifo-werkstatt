@@ -3,6 +3,7 @@ export function konfiguriereBloomUniforms(params) { /* Platzhalter für Shader-R
 export function konfiguriereGaswolkenUniforms(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereSternLOD(params) { /* Platzhalter für Shader-Registry */ }
 export function justiereClusterHalo(params) { /* Platzhalter für Shader-Registry */ }
+export function konfiguriereSternbildLichtstreuung(params) { /* Platzhalter für Shader-Registry */ }
 export function justiereSternbildLichtstreuung(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereTemporalStabilitaet(params) { /* Platzhalter für Shader-Registry */ }
 export function aktiviereSpektralFarben(params) { /* Platzhalter für Shader-Registry */ }
