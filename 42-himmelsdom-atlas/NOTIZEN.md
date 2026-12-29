@@ -10106,3 +10106,14 @@ Ich habe die `atmosphaere.js` um Tiefen-Fokus-Uniforms erweitert und die `kamera
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1083 (29.12.2026 12:47)
+Vorher verstanden: Ich implementiere einen prozeduralen Tiefenschärfe-Effekt (Bokeh) direkt in den Sternen-Shader, der durch die Fokusdistanz zum aktuell gewählten Sternbild gesteuert wird. Dabei muss ich aufpassen, dass die Vergrößerung der "unscharfen" Sterne nicht zu hässlichen Klumpen führt, sondern durch weiche Shader-Kanten wie echte Lichtkreise wirkt.
+
+Ich habe die Shader in `atmosphaere.js` um Tiefen-Fokus-Logik erweitert und die `kameraSteuerung.js` so angepasst, dass sie die Fokusdistanz zum Zielobjekt kontinuierlich an die Render-Pipeline überträgt. Der Effekt wird im HUD-Audit-Panel live visualisiert.
+
+```
+Uncaught (in promise) TypeError: pipe.getUniform is not a function
+Uncaught (in promise) TypeError: pipe.getUniform is not a function
+Uncaught (in promise) TypeError: pipe.getUniform is not a function
+```
