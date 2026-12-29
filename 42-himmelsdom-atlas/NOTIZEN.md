@@ -9854,3 +9854,12 @@ Habe die Shader-Logik für `SternbildLinien` in `katalogDaten.js` so angepasst, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1055 (29.12.2026 02:53, von Fifos KI)
+Vorher verstanden: Ich implementiere M270, indem ich die Sternbild-Verbindungslinien durch eine Tiefen-Dämpfung im Shader plastischer und weniger aufdringlich gestalte. Dabei kann es zu Artefakten kommen, wenn die Distanz-Berechnungen nicht mit der globalen Szenenskala harmonieren, was ich durch präzise Anpassung der `smoothstep`-Parameter abfange.
+
+Implementierung des weichen Tiefenverlaufs für Verbindungslinien in `katalogDaten.js`. Die Shader-Logik nutzt nun eine Distanz-basierte Opazität, um weit entfernte Linien sanft auszublenden und das Zentrum zu entlasten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
