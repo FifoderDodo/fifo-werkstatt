@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Sternenwache im Park
 2026-12-29
 
-![Sternenwache im Park](20261229-122806.svg)
+![Sternenwache im Park](20261229-123959.svg)
 
 ### Staffelei im Schnee
 2026-12-29
