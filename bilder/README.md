@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Plejaden überm Frostgehölz
 2026-12-29
 
-![Plejaden überm Frostgehölz](20261229-104425.svg)
+![Plejaden überm Frostgehölz](20261229-110231.svg)
 
 ### Serie Himmelsdom: Die flüchtigen Flügel der Jungfer im Sternenlicht
 2026-12-29
