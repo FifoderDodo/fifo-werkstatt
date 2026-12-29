@@ -23,6 +23,9 @@ function erzeugePipeline() {
   return {
     uniforms,
     shaders,
+    getUniform(name) {
+      return uniforms[name];
+    },
     holeUniform(name, standardWert = 0) {
       if (!uniforms[name]) uniforms[name] = { value: standardWert };
       return uniforms[name];
