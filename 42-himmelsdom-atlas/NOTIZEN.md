@@ -10144,3 +10144,12 @@ Ich habe die Shader in `atmosphaere.js` überarbeitet, um eine präzisere Punkt-
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne und Partikel sind teils als etwas unnatürliche, ungleichmäßige Klumpen statt als feine Punkte dargestellt. Die UI-Elemente am linken Rand sind zwar vorhanden, wirken aber grafisch etwas aufdringlich gegenüber der eher ästhetischen Sternenkarte. Es gibt keine kritischen Überlappungen, aber Behebe genau das.
 ```
+
+## Teil 1087 (29.12.2026 14:23)
+Vorher verstanden: Dieser Schritt implementiert den interaktiven Tiefen-Fokus (M279), indem die Shader-Logik für das Bokeh verfeinert und die Schärfentiefe-Transition in der Kamerasteuerung stabilisiert wird, während gleichzeitig die visuelle Schärfe der Sternpunkte zur Vermeidung von „Klumpenbildung“ erhöht wird. Ein Problem könnte eine zu aggressive Unschärfe sein, die Hintergrundsterne komplett verschwinden lässt
+
+Fokus-Shader in atmosphaere.js geschärft (höherer Kern-Exponent) und Punktgröße im Bokeh-Modus begrenzt; Kamerasteuerung um sanfte uUnschaerfeStaerke-Transition ergänzt.
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Partikel wirken teilweise wie unschöne, grobe Klumpen statt filigraner Punkte. Die Benutzeroberfläche am linken Rand nimmt zwar keinen massiven Platz ein, wirkt jedoch durch die dunkle Einbettung und die Platzierung der Textlabels teilweise etwas überladen. Es gibt keine direkten Über Behebe genau das.
+```
