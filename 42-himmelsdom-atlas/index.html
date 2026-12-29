@@ -8,13 +8,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; background: #000; }
-    .hud-glas { background: rgba(2, 5, 15, 0.25); border: 1px solid rgba(140, 200, 255, 0.1); border-radius: 4px; backdrop-filter: blur(8px); color: #d0e8ff; transition: all 0.4s ease; overflow: hidden; }
-    .hud-glas:hover { background: rgba(5, 10, 25, 0.4); border-color: rgba(140, 200, 255, 0.3); }
+    .hud-glas { background: rgba(2, 5, 15, 0.15); border: 1px solid rgba(140, 200, 255, 0.05); border-radius: 8px; backdrop-filter: blur(16px); color: #c0d8ff; transition: all 0.5s ease; overflow: hidden; }
+    .hud-glas:hover { background: rgba(5, 10, 25, 0.3); border-color: rgba(140, 200, 255, 0.2); }
     .hud-knopf { background: rgba(80, 140, 220, 0.05); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.60rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.2); border-color: rgba(160, 220, 255, 0.4); color: #fff; }
-    #katalogContainer { position: absolute; top: 15px; left: 15px; width: 120px; max-height: 45vh; z-index: 500; padding: 4px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 2px; opacity: 0.7; pointer-events: auto; transition: all 0.4s ease; border-left: 1px solid rgba(140, 200, 255, 0.2); background: rgba(2, 5, 12, 0.4); backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
-    #katalogContainer:hover { opacity: 1; background: rgba(4, 16, 38, 0.88); }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: 140px; max-height: 50vh; z-index: 500; padding: 8px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.25; pointer-events: auto; transition: opacity 0.8s ease, background 0.4s ease; border: 1px solid rgba(140, 200, 255, 0.08); border-radius: 6px; background: rgba(2, 5, 12, 0.2); backdrop-filter: blur(12px); }
+    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 12, 28, 0.8); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 15, 35, 0.7); border: 1px solid rgba(140, 200, 255, 0.3); border-radius: 3px; color: #fff; padding: 6px 10px; font-size: 0.72rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.8); outline: none; box-shadow: 0 0 8px rgba(140, 200, 255, 0.3); }
@@ -74,7 +74,7 @@
   </style>
 </head>
 <body>
-  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog" style="opacity: 0.4;">
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
@@ -123,24 +123,23 @@
       import { konfiguriereBloomUniforms, konfiguriereGaswolkenUniforms, konfiguriereSternLOD, justiereClusterHalo, konfiguriereSternbildLichtstreuung, konfiguriereTemporalStabilitaet, verfeinereClusterLeuchten, aktualisiereAtmosphaere } from "./atmosphaere.js";
       import { gibAudioResonanz } from "./infokarte.js";
       import { aktualisiereLichtPfad } from "./katalogDaten.js";
-      import { DoFEffect } from "./dofEffect.js";
 
-      const { szene, kamera, renderer, los } = buehne(0x000000);
-      steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
-      kamera.position.set(0, 0, 500);
+      const { szene, kamera, renderer, los } = buehne(0x02050e);
+      kamera.position.set(0, 18, 145);
       kamera.lookAt(0, 0, 0);
-      
+      const ziel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+
       const ambient = new THREE.AmbientLight(0xffffff, 0.8);
       szene.add(ambient);
-      
-      import * as h from "./himmel.js";
-      h.erzeugeSternenfeld(szene, 12000);
-      
-      const bootstrap = new SceneBootstrap(szene, kamera, renderer, new THREE.Vector3(0, 0, 0));
-      window.__bootstrap = bootstrap;
 
+      const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel);
+      window.__bootstrap = bootstrap;
+      bootstrap.initialisieren();
+
+      let frame = 0;
       los(() => {
-        renderer.render(szene, kamera);
+        frame++;
+        bootstrap.update(frame, performance.now() / 1000);
       });
       
       document.getElementById("atlasStatus").innerText = "Atlas bereit";
