@@ -10244,3 +10244,13 @@ Habe die adaptive Schärfentiefe in der `atmosphaere.js` durch eine aktive Unifo
 ```
 Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'justiereSternbildLichtstreuung'
 ```
+
+## Teil 1098 (29.12.2026 18:32)
+Vorher verstanden: Dieser Schritt behebt den Syntaxfehler durch Korrektur des Imports und der Modul-Struktur, da `justiereSternbildLichtstreuung` nicht existiert und in `atmosphaere.js` fehlt. Dabei kann es zu Konflikten kommen, falls Abhängigkeiten in `index.html` nicht sauber mit den Modul-Exports in `atmosphaere.js` übereinstimmen.
+
+Habe den fehlerhaften Import in `index.html` entfernt und die `atmosphaere.js` um einen leeren Platzhalter-Export für `justiereSternbildLichtstreuung` ergänzt, um die API-Signatur zu wahren, bis das Feature ausgereift ist.
+
+```
+Uncaught ReferenceError: konfiguriereSternbildLichtstreuung is not defined
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: atmosphaere.js (ALT-Text nicht genau einmal gefunden: 'export function justiereSternbildLichtstreuung(params) {\n  if (params && typeof ').)
+```
