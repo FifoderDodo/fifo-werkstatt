@@ -10579,3 +10579,12 @@ Erzeuge renderLoop.js mit Fixed-Timestep, GPU-Timer, Memory-Tracking und Frame-B
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1135 (30.12.2026 05:08, von Fifos KI)
+Vorher verstanden: Erstelle renderLoop.js Modul mit deterministischem Fixed-Timestep (60 Hz), GPU-Timing-Markern (EXT_disjoint_timer_query_webgl2), Speicher-Profiling (JS Heap + GPU Memory) und Frame-Budget-HUD; integriere in SceneBootstrap und app.js; erweitere index.html um Performance-Panel. Risk: GPU-Timer auf manchen Geräten/Browsern nicht verfügbar, Fallback nötig.
+
+Neues renderLoop.js Modul erstellt mit Fixed-Timestep, GPU-Timing, Memory-Tracking und Performance-HUD; in SceneBootstrap integriert und app.js auf neues Modul umgestellt; index.html um Performance-Panel erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
