@@ -96,31 +96,35 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
 
+  const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: { value: 1.0 },
-      uFokusPos: { value: new THREE.Vector3() },
-      uFokusRadius: { value: 20.0 },
-      uFokusAktiv: { value: 0.0 }
+      uZeit: pipe?.holeUniform("uZeit", 1.0) || { value: 1.0 },
+      uFokusPos: pipe?.holeUniform("uFokusPos", new THREE.Vector3()) || { value: new THREE.Vector3() },
+      uFokusRadius: pipe?.holeUniform("uFokusRadius", 20.0) || { value: 20.0 },
+      uFokusAktiv: pipe?.holeUniform("uFokusAktiv", 0.0) || { value: 0.0 }
     },
     vertexShader: `
       attribute float aGroesse;
       attribute vec3 color;
+      uniform float uZeit;
       uniform vec3 uFokusPos;
       uniform float uFokusRadius;
       uniform float uFokusAktiv;
       varying vec3 vCol;
       varying float vUnschaerfe;
       varying float vDistZuFokus;
+      varying float vFunkeln;
       void main() {
         vCol = color;
         vDistZuFokus = distance(position, uFokusPos);
         // Fokus-Kern (bis 0.85x Radius) bleibt gestochen scharf, danach weicher Übergang in Schärfentiefe
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, vDistZuFokus) * uFokusAktiv;
+        vFunkeln = 0.97 + 0.03 * sin(uZeit * 1.4 + dot(position, vec3(0.19, 0.37, 0.29)));
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (185.0 / max(25.0, -mv.z)), 1.8, 8.5);
+        float basisGroesse = clamp(aGroesse * (175.0 / max(25.0, -mv.z)), 1.9, 8.2);
         // Sanfte Bokeh-Vergrößerung im Unschärfebereich
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.4);
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.35);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -128,17 +132,18 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying vec3 vCol;
       varying float vUnschaerfe;
       varying float vDistZuFokus;
+      varying float vFunkeln;
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        // Weicher Randabfall verhindert harte Kreiskanten bei Bokeh-Punkten
-        float randWeich = 1.0 - smoothstep(0.22, 0.5, d);
-        float kernSchaerfe = mix(40.0, 9.5, vUnschaerfe);
+        // Steiler, weiß-heißer Sternkern mit zartem Spektral-Halo statt großer Farbpunkte
+        float randWeich = 1.0 - smoothstep(0.20, 0.5, d);
+        float kernSchaerfe = mix(48.0, 11.0, vUnschaerfe);
         float core = exp(-d * d * kernSchaerfe);
-        float halo = exp(-d * d * mix(12.0, 5.5, vUnschaerfe)) * mix(0.32, 0.35, vUnschaerfe);
+        float halo = exp(-d * d * mix(14.0, 5.5, vUnschaerfe)) * mix(0.22, 0.28, vUnschaerfe);
         float a = clamp((core + halo) * randWeich, 0.0, 1.0) * mix(1.0, 0.20, vUnschaerfe);
-        // Fokussierte Sterne brillant, unscharfe Hintergrundsterne sanft gedämpft
-        vec3 col = vCol * mix(1.5 + core * 1.4, 0.65, vUnschaerfe);
+        vec3 kernFarbe = mix(vCol, vec3(1.0, 0.99, 0.96), clamp(core * 0.85, 0.0, 1.0));
+        vec3 col = kernFarbe * mix(1.35 + core * 1.35, 0.65, vUnschaerfe) * vFunkeln;
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -146,6 +151,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
+  pipe?.registriereShader?.("HauptSternenfeld", mat, { typ: "Points", modul: "himmel" });
 
   const mesh = new THREE.Points(geo, mat);
   mesh.name = "HauptSternenfeld";
@@ -255,7 +261,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float a = exp(-d * d * 6.0) * 0.32;
+        float a = exp(-d * d * 4.5) * 0.14;
         gl_FragColor = vec4(vCol, a);
       }
     `,
@@ -264,6 +270,7 @@ export function erzeugeDeepSpaceNebel(szene) {
     blending: THREE.AdditiveBlending
   });
   _nebelGruppe.add(new THREE.Points(geo, mat));
+  getPipe()?.registriereShader?.("DeepSpaceNebel", mat, { typ: "Points", modul: "himmel" });
   szene.add(_nebelGruppe);
   return _nebelGruppe;
 }
