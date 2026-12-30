@@ -11003,3 +11003,13 @@ Erhöhe Sternpunkt-Helligkeit und -größe im Fragment-Shader drastisch, setze K
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein sehr dunkler bis schwarzer Bildschirm, der lediglich oben links ein kleines Infofenster zur Applikation 'ATLAS' zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett leer oder nicht gerendert, was die Funktion unbrauchbar macht. Es sind keinerlei astronomische Objekte erkennbar. Das Interface ist funktionsfähig, aber das Hauptziel der Anwendung ist nicht sichtbar. Behebe genau das.
 ```
+
+## Teil 1180 (30.12.2026 22:41)
+Vorher verstanden: Der Nachthimmel ist schwarz (nur UI sichtbar), weil die Kamera zu nah am Zentrum steht oder falsch schaut und der Sternen-Shader keine Grundhelligkeit liefert. Ich ziehe die Kamera auf ~120 Einheiten zurück, richte sie auf (0,0,0) aus und hebe die minimale Stern-Helligkeit im Fragment-Shader an, damit der Sternenhimmel sofort wieder erkennbar ist.
+
+Kamera-Position in SceneBootstrap auf z=120 gesetzt mit LookAt(0,0,0); Fragment-Shader in himmel.js bekommt einen Mindest-Alpha-Wert für Sternpunkte, damit sie nicht im Dunkeln verschwinden. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene (der Himmelsdom) ist nicht sichtbar; das Bild ist fast vollständig schwarz. Es gibt keinerlei visuelle Darstellung von Sternen oder astronomischen Inhalten. Das UI ist funktionsfähig, aber die Anwendung scheint die Szene nicht zu laden oder korrekt darzustellen. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'erzeugePipeline() {\n    this.pipeline = new RenderPipeline(this.scene, this.rend'), SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.renderer.setAnimationLoop((t) => {\n      this.update(t);\n      this.rendere').)
+```
