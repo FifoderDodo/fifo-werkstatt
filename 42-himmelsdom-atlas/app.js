@@ -1,36 +1,42 @@
-import { SceneBootstrap } from "./SceneBootstrap.js";
+import { buehne } from "./buehne.js";
+import { SceneBootstrap, Store } from "./SceneBootstrap.js";
+import { UIOverlay } from "./katalogUI.js";
+import { initialisiereKarte } from "./infokarte.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  document.body.appendChild(renderer.domElement);
-
+  const { szene, kamera, renderer } = buehne(0x01030a);
   const ziel = new THREE.Vector3(0, 0, 0);
-  camera.position.set(0, 5, 15);
-  camera.lookAt(ziel);
 
-  const bootstrap = new SceneBootstrap(scene, camera, renderer, ziel);
+  // Composition-Layer: Bootstrap, UI, Audio/Info & Store instanziieren
+  const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
 
-  const ambientLight = new THREE.AmbientLight(0x404040, 2);
-  scene.add(ambientLight);
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1);
-  dirLight.position.set(5, 10, 5);
-  scene.add(dirLight);
+  const uiOverlay = new UIOverlay(bootstrap.pipeline);
+  bootstrap.uiOverlay = uiOverlay;
+  initialisiereKarte();
 
-  function animate() {
-    requestAnimationFrame(animate);
-    bootstrap.update(performance.now(), 0.016);
-    renderer.render(scene, camera);
-  }
-  animate();
+  Store.set("app.composition", {
+    bootstrap: true,
+    ui: true,
+    audio: true,
+    loop: "fixed-60hz"
+  });
 
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  // Deterministischer Fixed-Timestep Render-Loop (60 Hz)
+  const FIXED_DT = 1 / 60;
+  let letzteZeit = performance.now();
+  let akkumulator = 0;
+
+  renderer.setAnimationLoop((jetzt) => {
+    const rahmenDt = Math.min((jetzt - letzteZeit) / 1000, 0.1);
+    letzteZeit = jetzt;
+    akkumulator += rahmenDt;
+
+    while (akkumulator >= FIXED_DT) {
+      bootstrap.update(jetzt, FIXED_DT);
+      akkumulator -= FIXED_DT;
+    }
+
+    renderer.render(szene, kamera);
   });
 });
