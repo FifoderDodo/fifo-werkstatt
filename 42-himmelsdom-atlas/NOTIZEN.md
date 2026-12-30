@@ -10825,3 +10825,12 @@ Ich habe im Fragment-Shader von `himmel.js` die Exponenten für das Glanz-Profil
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, funktionalen UI-Menü namens 'ATLAS' in der oberen linken Ecke. Es ist kein astronomischer Inhalt od). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der 'Himmelsdom') ist komplett leer bzw. schwarz. Es sind weder Sterne noch Partikel zu erkennen, was den Zweck der Szene vollständig verfehlt. Das UI nimmt nur einen sehr kleinen Teil des Bildschirms ein, sodass der Rest der Fläche ungenutzt bleibt. Es liegt kein 'Himmel' vor, nur  Behebe genau das.
 ```
+
+## Teil 1161 (30.12.2026 16:12)
+Vorher verstanden: M285 implementiert ein physikalisch inspiriertes Glanz-Profil für Sternpunkte, um Sichtbarkeitsprobleme (schwarzer Bildschirm) durch weichere Kern-Halo-Übergänge und erhöhte Brillanz-Werte zu beheben. Dabei werden die Expotentialkurven durch Potenzfunktionen ersetzt, was Aliasing bei hoher Schärfe verhindert und die spektrale Farbwirkung im Halo verstärkt.
+
+Glanz-Profil im Fragment-Shader auf Potenzfunktionen umgestellt (M285), Point-Size-Skalierung im Vertex-Shader für bessere Fernsichtbarkeit erhöht und additive Farbmischung für maximale Brillanz nachjustiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Steuerungs-Interface für eine astronomische Simulation auf einem komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine astronomischen Objekte, Sterne oder Teilchen sichtbar. Das Interface belegt zwar nur einen kleinen Teil des Bildschirms, aber die gesamte Szene ist funktional nicht präsent, da der Himmelsdom nicht geladen wurde oder komplett dunkel ist. Die  Behebe genau das.
+```
