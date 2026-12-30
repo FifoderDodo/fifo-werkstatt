@@ -10852,3 +10852,14 @@ Stern-Shader in `himmel.js` verfeinert (Kern-Profil geschärft, Farbmischung ver
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1164 (30.12.2026 17:24)
+Vorher verstanden: Das Glanz-Profil der Sterne wird im Shader physikalisch präzisiert, um durch steilere Gradienten im Kern und weichere Übergänge am Rand einen brillanteren, „fotografischen“ Effekt zu erzielen. Dies behebt die flache, geometrische Darstellung und lässt die Hauptsterne plastischer leuchten.
+
+Shader in `himmel.js` für M285 aktualisiert: Kernschärfe und Halo-Überblendung optimiert, Spikes verstärkt und Randabfall verfeinert. Meilenstein M285 in `PLAN.md` abgehakt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift ATLAS in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der gesamte visuelle Bereich der 3D-Szene ist komplett leer und schwarz; es sind keine Sterne oder Himmelskörper erkennbar. Der Bildinhalt beschränkt sich ausschließlich auf ein kleines Menüelement. Die eigentliche Funktionalität oder visuelle Darstellung der Sternenwelt fehlt vollständig. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SceneBootstrap {\n    constructor() {\n        this.store = new GlobalStore(').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap } from "./SceneBootstrap.js";\n\nconst perfState = {\n  las').)
+```
