@@ -10561,3 +10561,12 @@ Erzeuge neuen RenderLoop-Modul mit Fixed-Timestep, GPU-Timing (Timer Queries), M
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1133 (30.12.2026 04:31, von Fifos KI)
+Vorher verstanden: Ich implementiere M283 (Performance-Baseline & Frame-Budget) mit deterministischem Fixed-Timestep-Loop, GPU-Timing-Markern via EXT_disjoint_timer_query_webgl2, Speicher-Profiling und HUD-Anzeige für Frame-Budget (ms, FPS, GPU ms, Memory MB) – integriert in SceneBootstrap und app.js. Risiko: Timer-Queries sind asynchron und browser-abhängig, Memory-API nur in Chrome verfügbar, Fixed-Timestep muss s
+
+Erzeuge RenderLoop-Modul mit Fixed-Timestep, GPU-Timer-Queries, Memory-Profiling und Frame-Budget-Tracking; integre in SceneBootstrap, ersetze app.js-Loop, erweitere HUD um sichtbare Performance-Anzeige. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
