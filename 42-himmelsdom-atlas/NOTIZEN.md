@@ -10453,3 +10453,12 @@ Tiefen-Fokus-Shader in himmel.js verstärkt (stärkerer Bokeh-Radius, härterer 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1121 (30.12.2026 00:41, von Fifos KI)
+Vorher verstanden: Ich mache den interaktiven Tiefen-Fokus (M279) für das fokussierte Sternbild sichtbar, indem `SceneBootstrap` die Sternbilder und Sternpositionen bereitstellt, `versucheTiefenFokus` nach 1,5 Sekunden `waehleSternbild` auslöst und der Stern-Shader fokussierte Sterne scharf darstellt, während der Hintergrund weich ins Schärfentiefe-Bokeh fällt; dabei muss verhindert werden, dass Bokeh-Punkte harte K
+
+`SceneBootstrap.js` exponiert nun `sternbilder` und `sternPositionen`, `index.html` ruft in `versucheTiefenFokus` nach 1,5 s `waehleSternbild(ziel)` auf, `himmel.js` zeichnet fokussierte Sterne brillant und Hintergrundsterne mit weichem Gauß-Bokeh sowie einem filigranen Fokus-Ring, und `M279` ist in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
