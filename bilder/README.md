@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Die einsame Blume im Pflaster: Variante mit ausgeglicheneren Proportionen
+2026-12-30
+
+![Serie Die einsame Blume im Pflaster: Variante mit ausgeglicheneren Proportionen](20261230-095646.svg)
+
 ### Die einsame Blume im Pflaster
 2026-12-30
 
