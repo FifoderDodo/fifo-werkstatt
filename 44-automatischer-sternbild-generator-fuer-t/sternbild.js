@@ -2,9 +2,10 @@ import { getSternbild } from "./sterne.js";
 
 let leuchtTextur = null;
 let sternTextur = null;
+let linienTextur = null;
 let tooltipEl = null;
 
-// Weiche radiale Leucht-Textur für Hintergrundsterne und Nebelwolken
+// Weiche radiale Leucht-Textur für Spektral-Halos und Hintergrundsterne
 function holeLeuchtTextur() {
   if (leuchtTextur) return leuchtTextur;
   const groesse = 128;
@@ -15,9 +16,9 @@ function holeLeuchtTextur() {
   const mitte = groesse / 2;
   const grad = ctx.createRadialGradient(mitte, mitte, 0, mitte, mitte, mitte);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.06, "rgba(255, 255, 255, 0.72)");
-  grad.addColorStop(0.18, "rgba(205, 228, 255, 0.24)");
-  grad.addColorStop(0.45, "rgba(130, 175, 255, 0.05)");
+  grad.addColorStop(0.08, "rgba(255, 255, 255, 0.78)");
+  grad.addColorStop(0.24, "rgba(215, 232, 255, 0.28)");
+  grad.addColorStop(0.52, "rgba(140, 185, 255, 0.06)");
   grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, groesse, groesse);
@@ -26,7 +27,7 @@ function holeLeuchtTextur() {
   return leuchtTextur;
 }
 
-// Feine Stern-Textur mit punktförmigem Kern und zarten Lichtstrahlen für Hauptsterne
+// Feine Stern-Textur mit hellem Kern und zarten Beugungsspikes für Hauptsterne
 function holeSternTextur() {
   if (sternTextur) return sternTextur;
   const groesse = 256;
@@ -36,14 +37,12 @@ function holeSternTextur() {
   const ctx = canvas.getContext("2d");
   const m = groesse / 2;
 
-  // Scharfer, punktförmiger Kern mit exponentiellem Lichtabfall
-  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.92);
+  const grad = ctx.createRadialGradient(m, m, 0, m, m, m * 0.85);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.035, "rgba(245, 250, 255, 0.85)");
-  grad.addColorStop(0.09, "rgba(180, 212, 255, 0.34)");
-  grad.addColorStop(0.24, "rgba(120, 170, 255, 0.08)");
-  grad.addColorStop(0.55, "rgba(80, 130, 255, 0.015)");
-  grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+  grad.addColorStop(0.04, "rgba(255, 255, 255, 0.92)");
+  grad.addColorStop(0.11, "rgba(210, 230, 255, 0.34)");
+  grad.addColorStop(0.28, "rgba(130, 180, 255, 0.07)");
+  grad.addColorStop(0.65, "rgba(0, 0, 0, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, groesse, groesse);
 
@@ -52,19 +51,38 @@ function holeSternTextur() {
     ctx.save();
     ctx.translate(m, m);
     ctx.rotate(winkel);
-    const spike = ctx.createLinearGradient(-m * 0.85, 0, m * 0.85, 0);
+    const spike = ctx.createLinearGradient(-m * 0.92, 0, m * 0.92, 0);
     spike.addColorStop(0.0, "rgba(255,255,255,0)");
-    spike.addColorStop(0.42, "rgba(200,230,255,0.16)");
-    spike.addColorStop(0.5, "rgba(255,255,255,0.72)");
-    spike.addColorStop(0.58, "rgba(200,230,255,0.16)");
+    spike.addColorStop(0.32, "rgba(200,230,255,0.22)");
+    spike.addColorStop(0.5, "rgba(255,255,255,0.95)");
+    spike.addColorStop(0.68, "rgba(200,230,255,0.22)");
     spike.addColorStop(1.0, "rgba(255,255,255,0)");
     ctx.fillStyle = spike;
-    ctx.fillRect(-m * 0.85, -0.55, m * 1.7, 1.1);
+    ctx.fillRect(-m * 0.92, -0.9, m * 1.84, 1.8);
     ctx.restore();
   }
 
   sternTextur = new THREE.CanvasTexture(canvas);
   return sternTextur;
+}
+
+// Sanfte Verlaufstextur für Sternbild-Linien (läuft an den Stern-Enden weich aus)
+function holeLinienTextur() {
+  if (linienTextur) return linienTextur;
+  const canvas = document.createElement("canvas");
+  canvas.width = 4;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 128);
+  grad.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
+  grad.addColorStop(0.14, "rgba(255, 255, 255, 0.85)");
+  grad.addColorStop(0.5, "rgba(255, 255, 255, 1.0)");
+  grad.addColorStop(0.86, "rgba(255, 255, 255, 0.85)");
+  grad.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 4, 128);
+  linienTextur = new THREE.CanvasTexture(canvas);
+  return linienTextur;
 }
 
   // 3D-Hintergrund-Sternenfeld mit Tiefenstaffelung und zartem Kosmos-Schimmer
@@ -93,7 +111,7 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
     positionen[i * 3 + 2] = radius * Math.cos(phi);
 
     const c = farbPalette[i % farbPalette.length];
-    const helligkeit = 0.65 + Math.random() * 0.35;
+    const helligkeit = 0.45 + Math.random() * 0.55;
     farben[i * 3] = c.r * helligkeit;
     farben[i * 3 + 1] = c.g * helligkeit;
     farben[i * 3 + 2] = c.b * helligkeit;
@@ -104,11 +122,11 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
 
   const mat = new THREE.PointsMaterial({
-    size: 1.2,
+    size: 1.05,
     map: holeLeuchtTextur(),
     vertexColors: true,
     transparent: true,
-    opacity: 0.7,
+    opacity: 0.82,
     sizeAttenuation: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
@@ -124,7 +142,7 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
       map: nebelTex,
       color: nebelFarben[i % nebelFarben.length],
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -140,13 +158,14 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   return gruppe;
 }
 
-// Verbindungslinien zwischen den Hauptsternen als weiche 3D-Lichtbögen
+// Verbindungslinien zwischen den Hauptsternen als feine, an den Enden auslaufende Lichtlinien
 export function verbindeSterne(group, daten) {
   if (!daten.verbindungen || !daten.verbindungen.length) return;
   const linienGruppe = new THREE.Group();
   linienGruppe.name = "sternbild-linien";
   const hoch = new THREE.Vector3(0, 1, 0);
   const richtung = new THREE.Vector3();
+  const linienAlpha = holeLinienTextur();
 
   for (const [a, b] of daten.verbindungen) {
     const sA = daten.sterne[a];
@@ -160,34 +179,43 @@ export function verbindeSterne(group, daten) {
     const mitte = pA.clone().add(pB).multiplyScalar(0.5);
     richtung.subVectors(pB, pA).normalize();
 
-    const kernGeo = new THREE.CylinderGeometry(0.016, 0.016, laenge, 6, 1, false);
+    const maxMag = Math.max(sA.mag ?? 2, sB.mag ?? 2);
+    const istNebenlinie = maxMag > 2.6;
+    const radius = istNebenlinie ? 0.008 : 0.012;
+    const zielDeckkraft = istNebenlinie ? 0.28 : 0.44;
+
+    const kernGeo = new THREE.CylinderGeometry(radius, radius, laenge, 6, 1, true);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0xaaccff,
+      color: 0x99c2ff,
+      map: linienAlpha,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    kernMat.userData.zielOpacity = 0.48;
+    kernMat.userData.zielOpacity = zielDeckkraft;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
     kernLinie.position.copy(mitte);
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
     linienGruppe.add(kernLinie);
 
-    // Zarter äußerer Lichtschein um jede Verbindungslinie für räumliche Tiefe
-    const scheinGeo = new THREE.CylinderGeometry(0.055, 0.055, laenge, 6, 1, false);
-    const scheinMat = new THREE.MeshBasicMaterial({
-      color: 0x4477ee,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    scheinMat.userData.zielOpacity = 0.1;
-    const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
-    scheinLinie.position.copy(mitte);
-    scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
-    linienGruppe.add(scheinLinie);
+    // Zarter äußerer Lichtschein um Hauptlinien
+    if (!istNebenlinie) {
+      const scheinGeo = new THREE.CylinderGeometry(0.032, 0.032, laenge, 6, 1, true);
+      const scheinMat = new THREE.MeshBasicMaterial({
+        color: 0x4477ee,
+        map: linienAlpha,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      scheinMat.userData.zielOpacity = 0.1;
+      const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
+      scheinLinie.position.copy(mitte);
+      scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
+      linienGruppe.add(scheinLinie);
+    }
   }
 
   group.add(linienGruppe);
@@ -218,16 +246,6 @@ export function animiereEinblenden(group, dauerMs = 750) {
   requestAnimationFrame(schritt);
 }
 
-// Pipeline-Validierung und Shader-Erkennung für neoplatonische Lichtäther-Optik
-function pruefeShaderPipeline(material) {
-  if (!material || material.userData?.pipelineGeprueft) return;
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.uLichtAether = { value: 1.2 };
-    shader.fragmentShader = "uniform float uLichtAether;\n" + shader.fragmentShader;
-  };
-  material.userData.pipelineGeprueft = true;
-}
-
 // Sternbild-Gruppe aus Sternen, Leucht-Halos und Linien erzeugen
 export function erzeugeSternbild(szene, name = "orion") {
   const daten = typeof name === "string" ? getSternbild(name) : name;
@@ -237,8 +255,8 @@ export function erzeugeSternbild(szene, name = "orion") {
   const kernGeo = new THREE.SphereGeometry(1, 20, 20);
 
   daten.sterne.forEach((s) => {
-    const groesse = Math.max(0.028, 0.065 - s.mag * 0.008);
-    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.35);
+    const groesse = Math.max(0.022, 0.088 - s.mag * 0.014);
+    const kernFarbe = new THREE.Color(s.farbe).lerp(new THREE.Color(0xffffff), 0.25);
 
     const kernMat = new THREE.MeshBasicMaterial({
       color: kernFarbe,
@@ -246,7 +264,6 @@ export function erzeugeSternbild(szene, name = "orion") {
       opacity: 0,
       depthWrite: false
     });
-    pruefeShaderPipeline(kernMat);
     kernMat.userData.zielOpacity = s.nebel ? 0.0 : 1.0;
 
     const stern = new THREE.Mesh(kernGeo, kernMat);
@@ -255,7 +272,7 @@ export function erzeugeSternbild(szene, name = "orion") {
     stern.renderOrder = 2;
     stern.userData = { name: s.name, mag: s.mag, farbe: s.farbe, nebel: Boolean(s.nebel) };
 
-    // Weicher, atmosphärischer Spektral-Halo für natürliche Farbtiefe
+    // Spektral-Halo für echte Helligkeits- und Farbdifferenzierung
     const haloMat = new THREE.SpriteMaterial({
       map: holeLeuchtTextur(),
       color: s.farbe,
@@ -264,16 +281,16 @@ export function erzeugeSternbild(szene, name = "orion") {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    haloMat.userData.zielOpacity = s.nebel ? 0.38 : Math.max(0.28, 0.58 - s.mag * 0.06);
+    haloMat.userData.zielOpacity = s.nebel ? 0.36 : Math.max(0.16, 0.64 - s.mag * 0.10);
 
-    const haloWelt = s.nebel ? 2.4 : Math.max(0.42, 0.95 - s.mag * 0.08);
+    const haloWelt = s.nebel ? 2.1 : Math.max(0.20, 1.05 - s.mag * 0.18);
     const halo = new THREE.Sprite(haloMat);
     halo.scale.setScalar(haloWelt / groesse);
     halo.renderOrder = 1;
     stern.add(halo);
 
-    // Scharfer Sternenglanz mit feinen Spikes für helle Hauptsterne
-    if (!s.nebel && s.mag < 3.5) {
+    // Scharfer Sternenglanz mit feinen Beugungsspikes für helle Hauptsterne
+    if (!s.nebel && s.mag < 2.6) {
       const glanzMat = new THREE.SpriteMaterial({
         map: holeSternTextur(),
         color: kernFarbe,
@@ -282,8 +299,8 @@ export function erzeugeSternbild(szene, name = "orion") {
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      glanzMat.userData.zielOpacity = Math.max(0.35, 0.85 - s.mag * 0.14);
-      const glanzWelt = Math.max(0.55, 1.35 - s.mag * 0.16);
+      glanzMat.userData.zielOpacity = Math.max(0.32, 0.95 - s.mag * 0.22);
+      const glanzWelt = Math.max(0.45, 1.65 - s.mag * 0.32);
       const glanz = new THREE.Sprite(glanzMat);
       glanz.scale.setScalar(glanzWelt / groesse);
       glanz.renderOrder = 3;
@@ -314,10 +331,7 @@ export function zeigeTooltip(stern = null, position = null) {
 
   const info = stern.userData;
   const magText = typeof info.mag === "number" ? ` <span style="opacity:0.7;font-size:11px;">(mag ${info.mag.toFixed(1)})</span>` : "";
-  const idText = info.id ? ` <span style="opacity:0.4;font-family:monospace;">#${info.id}</span>` : "";
-  tooltipEl.innerHTML = `${info.name}${magText}${idText}`;
-  tooltipEl.style.left = (position.x + 12) + "px";
-  tooltipEl.style.top = (position.y + 12) + "px";
+  tooltipEl.innerHTML = `${info.name}${magText}`;
   tooltipEl.style.opacity = "1";
 
   const x = Math.max(12, Math.min(window.innerWidth - tooltipEl.offsetWidth - 12, position.x + 14));
