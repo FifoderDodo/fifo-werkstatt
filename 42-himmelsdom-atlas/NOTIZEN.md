@@ -10757,3 +10757,16 @@ Kamera-Position, Himmelsbeleuchtung und sichtbare Sternenpunkte mit Spektralfarb
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein minimales UI-Panel der Anwendung 'Atlas' in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptproblem ist das Fehlen jeglicher 3D-Inhalte; der Sternenhimmel ist nicht existent oder extrem unterbelichtet. Es gibt keine Sterne, keine Galaxien, nur eine schwarze Fläche. Das UI-Panel wirkt isoliert und verloren in der Dunkelheit. Aufgrund des totalen Fehlens des beabsichtigten Bildinhal Behebe genau das.
 ```
+
+## Teil 1154 (30.12.2026 13:50)
+Vorher verstanden: Ich behebe die fehlende Sichtbarkeit (schwarzer Bildschirm), indem ich die Kamera in `app.js` korrekt positioniere und den Fokus auf das Zentrum richte. In `himmel.js` implementiere ich das "Spektrale Glanz-Profil" (M285) durch einen Point-Shader mit einer Gauß-Kern/Exponentiellen-Halo-Mischung, um brillante, weich auslaufende Sternpunkte zu erzeugen.
+
+Kameraposition in `app.js` stabilisiert und `himmel.js` mit dem Glanz-Profil-Shader (M285) ausgestattet. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js, himmel.js, PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestoche').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestoche').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [ ] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Ov').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Ov').)
+Deine Reparatur ließ sich nicht anwenden.
+```
