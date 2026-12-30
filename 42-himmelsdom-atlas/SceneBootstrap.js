@@ -1,12 +1,20 @@
-import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub } from "./himmel.js";
+import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub, bindeHimmelView } from "./himmel.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
-import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
-import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung } from "./kameraSteuerung.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur, baueMythologieDaten, bindeSternbildView } from "./katalogDaten.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
 
-// M268: Zentrales State- & Event-System für Modul-Synchronisation
-export const Events = { FOKUS_WECHSEL: "fokus:w", LESEZEICHEN_AENDERUNG: "lese:a", BESUCHT_AENDERUNG: "besuch:a" };
+// M268/M282: Zentrales State- & Event-System für saubere Data/View-Trennung
+export const Events = {
+  FOKUS_WECHSEL: "fokus:wechsel",
+  LESEZEICHEN_AENDERUNG: "lese:a",
+  BESUCHT_AENDERUNG: "besuch:a",
+  NOTIZ_AENDERUNG: "notiz:a",
+  DATEN_BEREIT: "daten:bereit",
+  TOUR_START: "tour:start",
+  TOUR_STOPP: "tour:stopp"
+};
 class GlobalStore {
   constructor() { this._s = new Map(); this._l = new Map(); }
   get(k) { return this._s.get(k); }
@@ -183,6 +191,20 @@ export class SceneBootstrap {
     // 4. Orientierungssysteme & Interaktion
     erzeugeHimmelsGitternetz(this.szene);
 
+    // M282: Zentrale Data-Schicht im Store ablegen
+    this.store.set("daten.sternenfeld", {
+      anzahl: sternPositionen.length,
+      positionen: sternPositionen,
+      spektral: gibSpektralDaten(),
+      sternZuSternbild
+    });
+    this.store.set("daten.sternbilder", STERNBILDER);
+    this.store.set("daten.mythologie", baueMythologieDaten(STERNBILDER));
+
+    // M282: View-Schichten (Shader, Lines, Konturen) über Store/Events binden
+    bindeHimmelView(this.store, Events);
+    bindeSternbildView(this.store, Events, this.szene, linienProSternbild, sternPositionen, linienGruppe);
+
     initialisiereKameraSteuerung({
       kamera: this.kamera,
       szene: this.szene,
@@ -198,7 +220,7 @@ export class SceneBootstrap {
 
     const katContainer = document.getElementById("katalogContainer");
     if (katContainer) {
-      initialisiereKatalog(STERNBILDER, katContainer, (sb) => waehleSternbild(sb));
+      initialisiereKatalog(STERNBILDER, katContainer, (sb) => this.store.emit(Events.FOKUS_WECHSEL, { sternbild: sb }));
     }
     initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({
@@ -209,8 +231,9 @@ export class SceneBootstrap {
       istZiehenAktiv: () => false
     });
 
-    // 5. Sicherheits-Check
+    // 5. Sicherheits-Check & Daten-Bereit-Signal
     pruefeKameraKonsistenz();
+    this.store.emit(Events.DATEN_BEREIT, { sterne: sternPositionen.length, sternbilder: STERNBILDER.length });
     aktualisiereStatus("Sternen-Archiv bereit");
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
   }
