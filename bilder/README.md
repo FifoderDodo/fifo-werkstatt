@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Zarte Blume im harten Pflaster
+2026-12-30
+
+![Zarte Blume im harten Pflaster](20261230-122204.svg)
+
 ### Serie Himmelslicht: Sternen-Jubel Glanz
 2026-12-30
 
