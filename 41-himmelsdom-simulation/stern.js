@@ -9,13 +9,16 @@ function holeSternTextur() {
   const canvas = document.createElement("canvas");
   canvas.width = 128; canvas.height = 128;
   const ctx = canvas.getContext("2d");
+  // Sehr steiler, weiß-heißer Kern für brillante Lichtpunkte, schneller Abfall ohne Klumpen
   const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-  grad.addColorStop(0.06, "rgba(255, 255, 255, 0.92)");
-  grad.addColorStop(0.15, "rgba(235, 244, 255, 0.42)");
-  grad.addColorStop(0.32, "rgba(180, 210, 255, 0.10)");
-  grad.addColorStop(0.60, "rgba(130, 175, 255, 0.02)");
-  grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  grad.addColorStop(0.00, "rgba(255, 255, 255, 1.00)");
+  grad.addColorStop(0.04, "rgba(255, 255, 255, 0.98)");
+  grad.addColorStop(0.08, "rgba(255, 252, 245, 0.85)");
+  grad.addColorStop(0.14, "rgba(240, 248, 255, 0.55)");
+  grad.addColorStop(0.22, "rgba(200, 220, 255, 0.22)");
+  grad.addColorStop(0.35, "rgba(160, 190, 255, 0.06)");
+  grad.addColorStop(0.55, "rgba(120, 160, 255, 0.01)");
+  grad.addColorStop(1.00, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 128, 128);
   sternTextur = new THREE.CanvasTexture(canvas);
   return sternTextur;
@@ -126,7 +129,7 @@ export function erzeugeSternbilder() {
       const linienPunkte = [];
       sb.linien.forEach(([a, b]) => { linienPunkte.push(coords[a], coords[b]); });
       const linienGeo = new THREE.BufferGeometry().setFromPoints(linienPunkte);
-      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false });
+      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false });
       sbgruppe.add(new THREE.LineSegments(linienGeo, linienMat));
     }
     gruppe.add(sbgruppe);
