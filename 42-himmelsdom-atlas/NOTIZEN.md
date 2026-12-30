@@ -10711,3 +10711,12 @@ Spektrales Glanz-Profil mit gaußschem Kern und auslaufendem Halo in `himmel.js`
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke auf einem vollkommen schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptbildschirmbereich ist komplett schwarz und zeigt keine Sterne oder Himmelskörper an, obwohl dies das Hauptmerkmal sein sollte. Die visuelle Darstellung ist bis auf das kleine Interface-Menü völlig leer. Behebe genau das.
 ```
+
+## Teil 1149 (30.12.2026 12:32)
+Vorher verstanden: Ich erstelle ein spektrales Glanz-Profil für das Sternenfeld mit gaußschem Kern und weich auslaufendem Halo ohne dunkle Ränder. Dabei muss geachtet werden, dass die Sternpunkte auf allen Distanzen scharf und leuchtend bleiben und keine GLSL-Kompilierungsfehler auftreten.
+
+Das Sternenfeld-Shader-Material wurde um ein präzises Gauß-Profil (Core-Halo-Blend) mit Schwarzkörper-Farbtemperatur und Beugungs-Spikes erweitert, um Dunkelfelder zu verhindern. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Panel oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Bildschirminhalt ist fast komplett schwarz; es sind keine Sterne oder Himmelskörper erkennbar. Die Szene ist leer und zeigt keine visuelle Darstellung des Atlas. Behebe genau das.
+```
