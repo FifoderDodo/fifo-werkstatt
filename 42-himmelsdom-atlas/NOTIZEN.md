@@ -11068,3 +11068,12 @@ Vertex-Shader: PointSize-Basis von 0.44 auf 1.2 erhöht, Zoom-Faktor großzügig
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1187 (31.12.2026 00:19, von Fifos KI)
+Vorher verstanden: Ich implementiere M285 (Spektrales Glanz-Profil) durch eine deutliche Überarbeitung des Sternpunkt-Shaders in himmel.js: weicher Kern-Halo-Übergang per Gauß-Abfall, spektrale Farbtemperatur pro Sternklasse, keine Dunkelfelder im Zentrum – sichtbar nach 3 Sekunden ohne Interaktion. Risiko: Zu starke Helligkeit oder Artefakte bei Overdraw.
+
+Stern-Shader in himmel.js erhält einen neuen Fragment-Shader mit zweistufigem Glanz-Profil (Kern exp(-d²·60) + Halo exp(-d²·8)), spektralem Farb-Shift (OBAFGKM), sanfter Alpha-Kurve ohne Null-Durchgang und subtilen Beugungsspikes für helle Sterne; Vertex-Shader Punktgröße dynamisch nach Magnitude & Zoom. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, nebelhafte Klumpen anstatt als präzise Lichtpunkte dargestellt, was unnatürlich wirkt. Die Menüboxen sind stark transparent, wirken jedoch leicht überlagert und nehmen einen signifikanten Teil des Sichtfeldes ein. Es gibt keine unmittelbaren Abschneidungen,  Behebe genau das.
+```
