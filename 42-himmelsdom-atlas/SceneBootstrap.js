@@ -225,6 +225,12 @@ export class SceneBootstrap {
 
     // 5. Sicherheits-Check & Daten-Bereit-Signal
     pruefeKameraKonsistenz();
+
+    // Kamera explizit positionieren: außerhalb der Sternensphäre (Radius ~115), Blick zum Zentrum
+    this.kamera.position.set(0, 0, 150);
+    this.kamera.lookAt(this.ziel);
+    this.kamera.updateProjectionMatrix();
+
     this.store.emit(Events.DATEN_BEREIT, { sterne: sternPositionen.length, sternbilder: STERNBILDER.length });
     aktualisiereStatus("Sternen-Archiv bereit");
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
