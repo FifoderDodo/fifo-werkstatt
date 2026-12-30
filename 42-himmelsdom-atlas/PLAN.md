@@ -125,5 +125,11 @@
 - [x] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - [x] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 
+## Meilensteine Version 318 (Nächste Hauptversion)
+- [ ] M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
+- [ ] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
+- [ ] M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
+- [ ] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
+
 ## Nächstes Mal
-Der interaktive Tiefen-Fokus schwenkt die Kamera nun automatisch auf das Zielsternbild, hebt dessen Sterne mit Beugungs-Spikes und Fokus-Retikel hervor und zeichnet den Hintergrund mit sanftem Schärfentiefe-Bokeh weich. Beim nächsten Mal entkoppeln wir das Inline-Skript aus `index.html` sauber in einen zentralen Einstiegspunkt.
+`app.js` ist der saubere Einstieg: sie instanziiert `SceneBootstrap`, `UIOverlay`, `AudioManager`, `GlobalStore` und treibt den Render-Loop. `index.html` enthält nur noch Markup und `<script type="module" src="./app.js"></script>`. Damit ist der Composition-Layer etabliert und die Architektur-Schulden aus M245 abgebaut.
