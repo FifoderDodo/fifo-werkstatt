@@ -40,22 +40,25 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Ruhige, sanfte Horizont-Silhouette als ferner Höhenzug am unteren Bildrand (innerhalb der Sternkugel)
-  const erdeGeom = new THREE.SphereGeometry(340, 128, 24, 0, Math.PI * 2, Math.PI * 0.64, Math.PI * 0.36);
-  const erdePos = erdeGeom.attributes.position;
-  for (let i = 0; i < erdePos.count; i++) {
-    const x = erdePos.getX(i);
-    const y = erdePos.getY(i);
-    const z = erdePos.getZ(i);
-    if (y > -170) {
-      const winkel = Math.atan2(z, x);
-      const t = Math.max(0, 1 - Math.abs(y + 144) / 26);
-      const huegel = (Math.sin(winkel * 3 + 0.4) * 5.5 + Math.cos(winkel * 7 - 1.1) * 3.0 + Math.sin(winkel * 13) * 1.5) * t;
-      erdePos.setY(i, y + huegel);
+  // Tiefengestaffelte Horizont-Silhouette: ferner Bergrücken (dunstig-blau) vor nahem Höhenzug (dunkel)
+  const erzeugeHorizont = (radius, farbe, startTheta, staerke, phasenVersatz, schwelleY) => {
+    const geom = new THREE.SphereGeometry(radius, 192, 24, 0, Math.PI * 2, startTheta, Math.PI - startTheta);
+    const pos = geom.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+      if (y > schwelleY) {
+        const w = Math.atan2(z, x) + phasenVersatz;
+        const t = Math.max(0, 1 - Math.abs(y - (schwelleY + 26)) / 26);
+        const huegel = (Math.sin(w * 3 + 0.4) * 5.2 + Math.cos(w * 7 - 1.1) * 3.1 + Math.sin(w * 13 + 2.0) * 1.6 + Math.cos(w * 23) * 0.8) * staerke * t;
+        pos.setY(i, y + huegel);
+      }
     }
-  }
-  const erdeMat = new THREE.MeshBasicMaterial({ color: 0x020308, side: THREE.BackSide });
-  szene.add(new THREE.Mesh(erdeGeom, erdeMat));
+    szene.add(new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ color: farbe, side: THREE.BackSide })));
+  };
+  erzeugeHorizont(344, 0x091326, Math.PI * 0.625, 1.35, 0.9, -162);
+  erzeugeHorizont(336, 0x020308, Math.PI * 0.65, 1.0, 0.0, -172);
 
   // Zarter atmosphärischer Glow über dem Horizont – breiter, exponentiell weicher ausblendend
   const horGeom = new THREE.SphereGeometry(350, 96, 40, 0, Math.PI * 2, Math.PI * 0.28, Math.PI * 0.40);
