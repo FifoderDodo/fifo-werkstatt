@@ -8,19 +8,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const { szene, kamera, renderer } = buehne(0x020408);
   const ziel = new THREE.Vector3(0, 0, 0);
 
-  // Starte Bootstrap und Generierung
+  // Starte Bootstrap und Pipeline
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
+  bootstrap.erzeugePipeline();
   
-  // Erzeuge Sternenfeld direkt in die Szene
+  // Erzeuge Sternenfeld und setze Kamera
   erzeugeSternenfeld(szene, 18000);
-  
-  // Sichtbare Kamera-Ausrichtung: Etwas weiter weg für Überblick über den Dom
-  kamera.position.set(0, 80, 240);
+  kamera.position.set(0, 50, 150);
   kamera.lookAt(0, 0, 0);
 
-  const uiOverlay = new UIOverlay(bootstrap.pipeline);
-  bootstrap.uiOverlay = uiOverlay;
+  bootstrap.uiOverlay = new UIOverlay(bootstrap.pipeline);
   initialisiereKarte();
 
   // Deterministischer 60-Hz-Loop zur Synchronisation von Bootstrap und Performance
