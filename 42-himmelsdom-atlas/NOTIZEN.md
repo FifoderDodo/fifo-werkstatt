@@ -10653,3 +10653,13 @@ Das störende Performance-HUD ausgeblendet, die Kamera auf ein ausgewogenes Sich
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1143 (30.12.2026 10:31)
+Vorher verstanden: In diesem Schritt wird der Sternpunkt-Fragment-Shader überarbeitet, um ein spektrales Glanz-Profil mit gestochen scharfem Kern und sanft auslaufendem Halo ohne dunkle Randartefakte zu erzielen. Dabei kann bei ungenauer Alpha-Überblendung ein visueller Abbruch am Rand entstehen, was durch stufenloses Abklingen vermieden wird.
+
+Spektrales Glanz-Profil im Stern-Shader mit steiler Kern-Funktion und weichem Halo für kristallklare Sternpunkte ohne Dunkelfelder optimiert sowie PLAN.md aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Überschrift ATLAS auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptziel der Szene, den Sternenhimmel darzustellen, wurde komplett verfehlt, da dieser nicht sichtbar ist. Es ist lediglich ein Einstellungsmenü zu sehen, der Rest der Leinwand ist leer und dunkel. Da der Inhalt der Darstellung fehlt, wirkt die Szene wie ein technischer Fehler oder ein unfertig Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: "import { SceneBootstrap } from './SceneBootstrap.js';\n\nperfState = {…};\nuiPerf =").)
+```
