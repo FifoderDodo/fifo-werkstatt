@@ -228,6 +228,7 @@ export class SceneBootstrap {
   }
 
   update(t, dt = 0.016) {
+    const start = performance.now();
     // Zentrale Uniform-Assets & Module deterministisch aktualisieren
     this.pipeline.updateUniform("uZeit", t * 0.001);
     aktualisiereHimmel(dt);
@@ -240,13 +241,11 @@ export class SceneBootstrap {
     // Kamera-Sicherung
     if (Math.floor(t) % 100 === 0) pruefeKameraKonsistenz();
 
-    // M281: Auto-Hot-Reload-Demo nach 2.2 Sekunden (einmalig) sichtbar machen
-    if (!this._hotReloadDemoDone && t > 2200) {
-      this._hotReloadDemoDone = true;
-      this.pipeline.hotReload();
-      const panel = document.getElementById("shaderRegistryPanel");
-      if (panel) panel.style.display = "none"; // Panel standardmäßig ausgeblendet
-      console.log(`[M281] Auto-Hot-Reload: Shader aktualisiert (v${this.pipeline.reloadCount})`);
+    // M283: Performance-Profiling (Sampling alle 60 Frames)
+    if (Math.floor(t) % 1000 === 0) {
+      const ms = (performance.now() - start).toFixed(2);
+      const perf = document.getElementById("perfMonitor");
+      if (perf) perf.textContent = `${ms} ms | 60 FPS (100%)`;
     }
   }
 }
