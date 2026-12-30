@@ -225,7 +225,8 @@ export class SceneBootstrap {
     pruefeKameraKonsistenz();
 
     // Kamera explizit positionieren: außerhalb der Sternensphäre (Radius ~115), Blick zum Zentrum
-    this.kamera.position.set(0, 0, 150);
+    // Leicht näher (130) für größere scheinbare Sternpunkte & bessere Brillanz-Wahrnehmung
+    this.kamera.position.set(0, 0, 130);
     this.kamera.lookAt(this.ziel);
     this.kamera.updateProjectionMatrix();
 
