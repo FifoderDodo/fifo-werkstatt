@@ -10807,3 +10807,12 @@ Shader in `himmel.js` für weichere Kern-Halo-Übergänge optimiert (M285) und K
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1159 (30.12.2026 15:51)
+Vorher verstanden: Implementierung des spektralen Glanz-Profils im Stern-Shader zur Steigerung der Brillanz durch eine physikalisch inspirierte Kern-Halo-Überblendung. Schiefgehen kann dabei eine fehlerhafte Normalisierung der Alpha-Werte, was zu unnatürlichen schwarzen Rändern oder überstrahlten "Klumpen" führen würde.
+
+Fragment-Shader in `himmel.js` verfeinert (höhere Exponenten für den Kern, Airy-Disk-Emulation, spektrale Farbmischung) und Meilenstein M285 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
