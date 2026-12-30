@@ -21,16 +21,6 @@ let _audioAktiv = false;
 let _ambienteAktiv = false, _ambienteGain = null, _ambientePan = null, _ambienteQuellen = [];
 let _analyserNode = null, _frequenzDaten = null;
 
-export function gibAudioResonanz() {
-  if (!_audioAktiv || !_analyserNode) return null;
-  if (!_frequenzDaten) _frequenzDaten = new Uint8Array(_analyserNode.frequencyBinCount);
-  _analyserNode.getByteFrequencyData(_frequenzDaten);
-  let summe = 0;
-  const n = Math.min(16, _frequenzDaten.length);
-  for (let i = 0; i < n; i++) summe += _frequenzDaten[i];
-  return summe / (n * 255);
-}
-
 export function spieleSternBeruehrungKlang(sternbild, sternIndex = 0) {
   if (!_audioAktiv) return;
   try {
