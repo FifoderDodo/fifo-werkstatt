@@ -16,36 +16,121 @@ class GlobalStore {
 }
 export const Store = new GlobalStore();
 
-function erzeugePipeline() {
-  const uniforms = {};
-  const shaders = new Map();
-  return {
-    uniforms,
-    shaders,
-    getUniform(name) {
-      return uniforms[name];
-    },
-    holeUniform(name, standardWert = 0) {
-      if (!uniforms[name]) uniforms[name] = { value: standardWert };
-      return uniforms[name];
-    },
-    updateUniform(name, wert) {
-      if (!uniforms[name]) uniforms[name] = { value: wert };
-      else uniforms[name].value = wert;
-    },
-    registriereShader(name, material, meta = {}) {
-      shaders.set(name, { material, meta });
-      const badge = document.getElementById("shaderRegistryText");
-      if (badge) badge.textContent = `Shader-Registry: ${shaders.size}`;
-    },
-    aktualisiereRegistryPanel() {
-      const panel = document.getElementById("shaderRegistryPanel");
-      if (!panel) return;
-      panel.innerHTML = Array.from(shaders.entries())
-        .map(([n, info]) => `<div>✦ <b>${n}</b> (${info.meta?.modul || "core"})</div>`)
-        .join("");
+export class RenderPipeline {
+  constructor() {
+    this.uniforms = {};
+    this.shaders = new Map();
+    this._materialToName = new WeakMap();
+    this.reloadCount = 0;
+  }
+
+  getUniform(name) {
+    return this.uniforms[name];
+  }
+
+  holeUniform(name, standardWert = 0) {
+    if (!this.uniforms[name]) this.uniforms[name] = { value: standardWert };
+    return this.uniforms[name];
+  }
+
+  updateUniform(name, wert) {
+    const u = this.uniforms[name];
+    if (!u) {
+      this.uniforms[name] = { value: wert };
+      return;
     }
-  };
+    if (u.value && typeof u.value.copy === "function" && wert && typeof wert === "object") {
+      u.value.copy(wert);
+    } else {
+      u.value = wert;
+    }
+  }
+
+  registriereShader(name, material, meta = {}) {
+    if (!name || !material) return null;
+    const alterName = this._materialToName.get(material);
+    if (alterName && alterName !== name) {
+      this.shaders.delete(alterName);
+    }
+    this._materialToName.set(material, name);
+
+    if (material.uniforms) {
+      for (const key of Object.keys(material.uniforms)) {
+        if (this.uniforms[key]) {
+          material.uniforms[key] = this.uniforms[key];
+        } else {
+          this.uniforms[key] = material.uniforms[key];
+        }
+      }
+    }
+
+    const bisher = this.shaders.get(name);
+    const eintrag = {
+      name,
+      material,
+      meta: { ...(bisher?.meta || {}), ...meta },
+      version: bisher ? bisher.version : 1,
+      lastReload: bisher?.lastReload || 0
+    };
+    this.shaders.set(name, eintrag);
+    this._aktualisiereBadges();
+    return eintrag;
+  }
+
+  hotReload(zielName = null) {
+    let anzahl = 0;
+    const jetzt = performance.now();
+    this.shaders.forEach((eintrag, key) => {
+      if (zielName && key !== zielName) return;
+      if (eintrag.material) {
+        eintrag.material.needsUpdate = true;
+        eintrag.version += 1;
+        eintrag.lastReload = jetzt;
+        anzahl += 1;
+      }
+    });
+    this.reloadCount += 1;
+    this._aktualisiereBadges(true);
+    this.aktualisiereRegistryPanel();
+    Store.emit("pipeline:hotreload", { anzahl, reloadCount: this.reloadCount, zielName });
+    return anzahl;
+  }
+
+  _aktualisiereBadges(istReload = false) {
+    const n = this.shaders.size;
+    const badge = document.getElementById("shaderRegistryText");
+    if (badge) badge.textContent = `Shader-Registry: ${n}`;
+    const hotBadge = document.getElementById("shaderHotBadge");
+    if (hotBadge) {
+      hotBadge.textContent = istReload
+        ? `⚡ Pipeline: ${n} · v${this.reloadCount}`
+        : `⚡ Pipeline: ${n}`;
+    }
+  }
+
+  aktualisiereRegistryPanel() {
+    const panel = document.getElementById("shaderRegistryPanel");
+    if (!panel) return;
+    const uniformNamen = Object.keys(this.uniforms).join(", ") || "—";
+    const zeilen = Array.from(this.shaders.entries())
+      .map(([n, info]) => {
+        const uCount = info.material?.uniforms ? Object.keys(info.material.uniforms).length : 0;
+        return `<div style="display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px solid rgba(140,200,255,0.08);">
+          <span>✦ <b>${n}</b> <span style="opacity:0.65;">(${info.meta?.modul || "core"})</span></span>
+          <span style="color:#50e3c2;">v${info.version} · ${uCount}U</span>
+        </div>`;
+      })
+      .join("");
+    panel.innerHTML = `
+      <div class="audit-titel"><span>RenderPipeline (${this.shaders.size})</span><span>v${this.reloadCount}</span></div>
+      <div style="font-size:0.50rem;color:#9abce8;margin-bottom:4px;">Uniforms: ${uniformNamen}</div>
+      ${zeilen || "<div>Keine Shader registriert</div>"}
+    `;
+  }
+}
+
+function erzeugePipeline() {
+  return new RenderPipeline();
 }
 
 /**
@@ -132,7 +217,8 @@ export class SceneBootstrap {
   }
 
   update(t, dt = 0.016) {
-    // Module deterministisch mit Fixed-Timestep aktualisieren
+    // Zentrale Uniform-Assets & Module deterministisch aktualisieren
+    this.pipeline.updateUniform("uZeit", t * 0.001);
     aktualisiereHimmel(dt);
     aktualisiereDoppelsternsysteme(dt);
     aktualisiereLinienWachstum(dt);
