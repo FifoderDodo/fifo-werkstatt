@@ -1209,3 +1209,7 @@
 ## Version 299 – 30.12.2026
 - Meilenstein: M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - In `SceneBootstrap.js`, `himmel.js`, `katalogDaten.js`, `kameraSteuerung.js`, `infokarte.js` und `app.js` wurde die Data/View-Trennung über `Store` (`daten.sternenfeld`, `daten.sternbilder`, `daten.mythologie`) und vereinheitlichtes `Events.FOKUS_WECHSEL` umgesetzt sowie `[id*="info"]` in `index.html` entfernt, sodass fokussierte Sternbilder (beim Start Orion, im Klicktest Dodo-Silhouette) samt 3D
+
+## Version 300 – 30.12.2026
+- Meilenstein: Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
+- Sternpunkt- und Hauptstern-Shader in `himmel.js` und `katalogDaten.js` gestrafft und gegen Überstrahlung geschärft, HUD-Glas-Transparenz und Katalog-Listen-Höhe (`clamp(120px, 28vh, 175px)`) in `index.html` angepasst, doppeltes `shaderHotBadge` in `index.html`/`SceneBootstrap.js`/`katalogUI.js` entfernt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
