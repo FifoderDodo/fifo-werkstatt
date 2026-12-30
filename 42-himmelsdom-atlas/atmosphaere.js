@@ -10,8 +10,6 @@ export function initialisiereAtmosphaereUniforms(pipeline) {
 }
 
 export function justiereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
-export function aktiviereSpektralFarben(params) { /* Platzhalter für Shader-Registry */ }
-export function aktiviereSternFunkeln(params) { /* Platzhalter für Shader-Registry */ }
 
 export function getPipe() {
   return _renderPipeline || (typeof window !== "undefined" ? window.APP_PIPELINE : null) || null;
