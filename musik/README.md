@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdom Flimmern](2026-12-30T17-43-56.mid) ([Noten](2026-12-30T17-43-56.json)) | 2026-12-30 | 48 s | 80 bpm | harfe, marimba, geige, cello, synth_flaeche, bass |
 | [Pleiaden-Funkeln](2026-12-30T11-51-47.mid) ([Noten](2026-12-30T11-51-47.json)) | 2026-12-30 | 18 s | 108 bpm | glocken, klavier, harfe, bass |
 | [Kassiopeia-Glimmen](2026-12-29T21-24-57.mid) ([Noten](2026-12-29T21-24-57.json)) | 2026-12-29 | 15 s | 66 bpm | klavier, bass, glocken, synth_flaeche |
 | [Frost-Orion-Traum](2026-12-29T21-03-53.mid) ([Noten](2026-12-29T21-03-53.json)) | 2026-12-29 | 15 s | 128 bpm | klavier, bass, glocken, trommel |
