@@ -57,20 +57,20 @@ export function initHimmel() {
   const erdeMat = new THREE.MeshBasicMaterial({ color: 0x020308, side: THREE.BackSide });
   szene.add(new THREE.Mesh(erdeGeom, erdeMat));
 
-  // Zarter atmosphärischer Glow über dem Horizont – blendet nahtlos in den Nachthimmel aus
-  const horGeom = new THREE.SphereGeometry(348, 96, 32, 0, Math.PI * 2, Math.PI * 0.30, Math.PI * 0.36);
+  // Zarter atmosphärischer Glow über dem Horizont – breiter, exponentiell weicher ausblendend
+  const horGeom = new THREE.SphereGeometry(350, 96, 40, 0, Math.PI * 2, Math.PI * 0.28, Math.PI * 0.40);
   const horPos = horGeom.attributes.position;
   const horColors = new Float32Array(horPos.count * 3);
   for (let i = 0; i < horPos.count; i++) {
-    const h = horPos.getY(i) / 348; // von +0.588 (oben) bis -0.482 (Horizont)
-    const abstand = Math.max(0, (h + 0.482) / 0.72);
-    const t = Math.pow(Math.max(0, 1 - abstand), 2.8);
-    horColors[i * 3] = 0.03 * t;
-    horColors[i * 3 + 1] = 0.08 * t;
-    horColors[i * 3 + 2] = 0.20 * t;
+    const h = horPos.getY(i) / 350; // von ca. +0.62 (oben) bis -0.44 (Horizont)
+    const abstand = Math.max(0, (h + 0.44) / 0.78);
+    const t = Math.pow(Math.max(0, 1 - abstand), 3.5);
+    horColors[i * 3] = 0.025 * t;
+    horColors[i * 3 + 1] = 0.07 * t;
+    horColors[i * 3 + 2] = 0.18 * t;
   }
   horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
-  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.70, blending: THREE.AdditiveBlending, depthWrite: false });
+  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false });
   szene.add(new THREE.Mesh(horGeom, horMat));
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
