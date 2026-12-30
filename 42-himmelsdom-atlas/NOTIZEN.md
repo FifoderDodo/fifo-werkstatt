@@ -10958,3 +10958,12 @@ Im Sternenfeld-Shader (erzeugeSternenfeld) das Glanz-Profil auf ein spektral dif
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten für das Programm 'ATLAS' in der linken oberen Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein sehr kleines UI-Element komplett schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper zu sehen, was bei einem 'Himmelsdom-Atlas' einen Totalausfall des Inhalts darstellt. Das UI-Element nimmt nur einen winzigen Teil des Bildschirms ein, verdeckt aber durch die Le Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'function aktualisierePerfHud(jetzt)').)
 ```
+
+## Teil 1175 (30.12.2026 20:51)
+Vorher verstanden: Die Kamera steht aktuell bei (0, 50, 150) und zeigt auf den Ursprung, doch der Sternenhimmel bleibt schwarz – wahrscheinlich sind die Sterne weiter verteilt oder der Shader rendert sie zu klein; ich ziehe die Kamera weiter zurück auf ~300 Einheiten und richte sie strikt auf (0,0,0) aus, damit das gesamte Sternenfeld ins Blickfeld fällt und Tiefe sichtbar wird. Risiko: Zu große Distanz lässt Sterne
+
+Kameraposition in app.js von (0, 50, 150) auf (0, 0, 300) gesetzt und lookAt beibehalten; Sternenfeld bleibt bei 18000 Sternen, damit der Kosmos „atmet“ und Tiefe erkennbar wird. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine Benutzeroberfläche eines Programms namens 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der 3D-Szene ist vollständig abwesend oder wird nicht gerendert; das Bild besteht fast ausschließlich aus leerem, schwarzem Raum; es sind keinerlei Sterne, Himmelskörper oder visuelle Elemente außerhalb des kleinen UI-Kastens erkennbar. Behebe genau das.
+```
