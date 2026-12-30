@@ -223,6 +223,7 @@ export function erzeugeInteraktiveReiselinie(start, ziel, szene) {
   const animiereReise = () => {
     const fort = (performance.now() - startZeit) / 2200;
     if (fort < 1.0 && pfad.material.uniforms.uOp) {
+      aktualisiereLichtPfad(pfad, 0.016);
       pfad.material.uniforms.uOp.value = Math.max(0, 1.0 - fort);
       requestAnimationFrame(animiereReise);
     } else {
