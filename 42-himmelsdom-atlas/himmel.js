@@ -115,12 +115,12 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       void main() {
         vCol = color;
         vDistZuFokus = distance(position, uFokusPos);
-        // Schärfere Trennung: enger Kern (0.4), weitere Ausblendung (3.5x Radius)
-        vUnschaerfe = smoothstep(uFokusRadius * 0.4, uFokusRadius * 3.5, vDistZuFokus) * uFokusAktiv;
+        // Fokus-Kern (bis 0.85x Radius) bleibt gestochen scharf, danach weicher Übergang in Schärfentiefe
+        vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, vDistZuFokus) * uFokusAktiv;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (150.0 / max(25.0, -mv.z)), 1.2, 5.0);
-        // Stärkerer Bokeh: Punkte im Unschärfebereich werden deutlich größer
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 5.0);
+        float basisGroesse = clamp(aGroesse * (165.0 / max(25.0, -mv.z)), 1.5, 6.0);
+        // Sanfte Bokeh-Vergrößerung im Unschärfebereich
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.4);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -131,13 +131,14 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
-        // Sehr steiler Kern für fokussierte Sterne, weicher Abfall für Hintergrund
-        float kernSchaerfe = mix(80.0, 3.0, vUnschaerfe);
+        // Weicher Randabfall verhindert harte Kreiskanten bei Bokeh-Punkten
+        float randWeich = 1.0 - smoothstep(0.22, 0.5, d);
+        float kernSchaerfe = mix(40.0, 9.5, vUnschaerfe);
         float core = exp(-d * d * kernSchaerfe);
-        float halo = exp(-d * d * mix(20.0, 2.0, vUnschaerfe)) * mix(0.25, 0.6, vUnschaerfe);
-        float a = clamp(core + halo, 0.0, 1.0) * mix(1.0, 0.1, vUnschaerfe);
-        // Fokussierte Sterne heller, unschärfere dunkler und farblich gedämpft
-        vec3 col = vCol * mix(1.4 + core * 1.6, 0.5, vUnschaerfe);
+        float halo = exp(-d * d * mix(12.0, 5.5, vUnschaerfe)) * mix(0.32, 0.35, vUnschaerfe);
+        float a = clamp((core + halo) * randWeich, 0.0, 1.0) * mix(1.0, 0.20, vUnschaerfe);
+        // Fokussierte Sterne brillant, unscharfe Hintergrundsterne sanft gedämpft
+        vec3 col = vCol * mix(1.5 + core * 1.4, 0.65, vUnschaerfe);
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -293,11 +294,11 @@ export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
   // Sichtbarer Fokus-Ring an der Zielposition
   if (aktiv > 0.5 && _sternMeshRef && _sternMeshRef.parent) {
     if (!_fokusRingMesh) {
-      const ringGeo = new THREE.RingGeometry(radius * 0.9, radius * 1.05, 64);
+      const ringGeo = new THREE.RingGeometry(radius * 0.985, radius * 1.005, 64);
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0x70d8ff,
         transparent: true,
-        opacity: 0.18,
+        opacity: 0.09,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide
@@ -311,7 +312,7 @@ export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
     _fokusRingMesh.lookAt(0, 0, 0);
     _fokusRingMesh.scale.setScalar(radius / 20.0);
     _fokusRingMesh.visible = true;
-    _fokusRingMesh.material.opacity = 0.18 * aktiv;
+    _fokusRingMesh.material.opacity = 0.09 * aktiv;
   } else if (_fokusRingMesh) {
     _fokusRingMesh.visible = false;
   }
