@@ -1,6 +1,5 @@
 import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, gibMagnituden, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub, bindeHimmelView } from "./himmel.js";
 import { initialisiereKarte } from "./infokarte.js";
-import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur, baueMythologieDaten, bindeSternbildView } from "./katalogDaten.js";
@@ -179,7 +178,6 @@ export class SceneBootstrap {
     });
 
     // 4. Orientierungssysteme & Interaktion
-    erzeugeHimmelsGitternetz(this.szene);
 
     // M282: Zentrale Data-Schicht im Store ablegen
     this.store.set("daten.sternenfeld", {
