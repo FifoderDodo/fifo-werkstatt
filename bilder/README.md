@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelsdom-Atlas: Geometrischer Sternenstaub
 2026-12-30
 
-![Serie Himmelsdom-Atlas: Geometrischer Sternenstaub](20261230-175859.svg)
+![Serie Himmelsdom-Atlas: Geometrischer Sternenstaub](20261230-180452.svg)
 
 ### Sternbild-Dodo im Frost
 2026-12-30
