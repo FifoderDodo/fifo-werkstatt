@@ -136,10 +136,10 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit,
-      uFokusPos,
-      uFokusRadius,
-      uFokusAktiv
+      uZeit: { value: 1.0 },
+      uFokusPos: { value: new THREE.Vector3() },
+      uFokusRadius: { value: 20.0 },
+      uFokusAktiv: { value: 0.0 }
     },
     vertexShader: `
       attribute float aGroesse;
