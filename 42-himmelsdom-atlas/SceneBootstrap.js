@@ -195,6 +195,9 @@ export class SceneBootstrap {
     bindeHimmelView(this.store, Events);
     bindeSternbildView(this.store, Events, this.szene, linienProSternbild, sternPositionen, linienGruppe);
 
+    this.kamera.position.set(0, 5, 20);
+    this.kamera.lookAt(0, 0, 0);
+
     initialisiereKameraSteuerung({
       kamera: this.kamera,
       szene: this.szene,
@@ -227,6 +230,11 @@ export class SceneBootstrap {
     this.store.emit(Events.DATEN_BEREIT, { sterne: sternPositionen.length, sternbilder: STERNBILDER.length });
     aktualisiereStatus("Sternen-Archiv bereit");
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
+  }
+
+  renderLoop(t) {
+    this.update(t);
+    this.renderer.render(this.szene, this.kamera);
   }
 
   update(t, dt = 0.016) {
