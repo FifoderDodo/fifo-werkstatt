@@ -182,9 +182,10 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
 
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         float camDist = max(1.0, length(mv.xyz));
-        float zoomFaktor = clamp(600.0 / camDist, 0.5, 6.0);
-        float basisGroesse = clamp(aGroesse * zoomFaktor, 3.0, 48.0);
-        gl_PointSize = basisGroesse * puls * (1.15 + vUnschaerfe * 1.3);
+        float zoomFaktor = clamp(195.0 / camDist, 0.55, 2.3);
+        float maxPunkt = mix(15.0, 30.0, aIstHaupt);
+        float basisGroesse = clamp(aGroesse * 0.44 * zoomFaktor, 2.0, maxPunkt);
+        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.9);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -223,33 +224,31 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         float d = length(uv);
         if (d > 0.5) discard;
 
-        float edge = 1.0 - smoothstep(0.42, 0.50, d);
-        
-        // M285: Spektrales Glanz-Profil – weicher Kern, sichtbarer Halo, keine Dunkelfelder
+        float edge = 1.0 - smoothstep(0.40, 0.50, d);
+
+        // M285: Spektrales Glanz-Profil – gestochen scharfer Kern, weicher spektraler Halo, keine Dunkelfelder
         float u = vUnschaerfe;
         float dist = d * 2.0; // 0.0 – 1.0 am Punkt-Rand
-        // Breiterer, hellerer Kern (Airy-nah), Halo & Glow großzügiger – keine Dunkelfelder
-        float core = exp(-dist * mix(8.0, 4.0, u)) * 7.0;
-        float halo = exp(-dist * mix(3.5, 2.5, u)) * 2.5;
-        float glow = exp(-dist * 1.2) * 0.6;
+        float core = exp(-dist * dist * mix(32.0, 10.0, u)) * 1.55;
+        float halo = exp(-dist * mix(4.2, 2.6, u)) * mix(0.48, 0.88, vIstHaupt);
+        float glow = exp(-dist * 2.0) * 0.16;
 
-        // Beugungs-Spikes für helle Hauptsterne
-        float sX = exp(-abs(uv.y) * 48.0) * exp(-abs(uv.x) * 12.0);
-        float sY = exp(-abs(uv.x) * 48.0) * exp(-abs(uv.y) * 12.0);
-        float spikes = (sX + sY) * vSpikes * 0.85 * (1.0 - u);
+        // Zarte 4-fach Beugungs-Spikes für helle Hauptsterne
+        float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 8.5);
+        float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 8.5);
+        float spikes = (sX + sY) * vSpikes * 0.95 * (1.0 - u);
 
-        // Alpha: additiv, kein Abfall zu 0 im Übergang – durch Basis-Glow immer sichtbar
-        float alpha = clamp((core + halo + glow + spikes) * edge + 0.02, 0.0, 1.0);
-        alpha *= mix(1.0, 0.7, u); // Fokus-Blur dämpft nur noch leicht
+        float alpha = clamp((core + halo + glow + spikes) * edge, 0.0, 1.0);
+        alpha *= mix(1.0, 0.55, u);
 
         vec3 bbColor = blackbodyToRGB(vTemp);
-        vec3 specWhite = mix(vec3(1.0, 1.0, 1.0), vec3(0.95, 0.98, 1.0), vSpektral / 6.0);
-        
-        // Weiche Überblendung: Kern weiß-heiß, Halo spektral, Glow grundhell – lückenlos
-        vec3 baseCol = mix(vCol * 0.65 + bbColor * 0.35, specWhite, clamp(core * 0.3, 0.0, 1.0));
-        vec3 finalCol = baseCol * (halo + glow + 0.25) + (specWhite * core * 1.6) + (specWhite * spikes * 0.95);
-        finalCol *= vFunkeln * (1.2 + vIstHaupt * 0.6);
-        
+        vec3 spektralFarbe = mix(vCol, bbColor, 0.25);
+        vec3 kernFarbe = mix(spektralFarbe, vec3(1.0), 0.86);
+
+        // Weiche Kern-Halo-Überblendung: weiß-heißer Kern geht nahtlos in spektralen Halo über
+        vec3 finalCol = kernFarbe * core + spektralFarbe * (halo + glow) + mix(spektralFarbe, vec3(1.0), 0.45) * spikes;
+        finalCol *= vFunkeln * (0.90 + vIstHaupt * 0.35) * edge;
+
         gl_FragColor = vec4(finalCol, alpha);
       }
     `,
