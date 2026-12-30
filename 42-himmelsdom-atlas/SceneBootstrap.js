@@ -3,7 +3,7 @@ import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben, aktiviereSternFunkeln } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
-import { initialisiereKatalog, initialisiereHoverTooltip, UIOverlay, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
+import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
 
 // M268: Zentrales State- & Event-System für Modul-Synchronisation
 export const Events = { FOKUS_WECHSEL: "fokus:w", LESEZEICHEN_AENDERUNG: "lese:a", BESUCHT_AENDERUNG: "besuch:a" };
@@ -53,11 +53,12 @@ function erzeugePipeline() {
  * Dies entkoppelt die App-Logik vom Three.js Boilerplate.
  */
 export class SceneBootstrap {
-  constructor(szene, kamera, renderer, ziel) {
+  constructor(szene, kamera, renderer, ziel, store = Store) {
     this.szene = szene;
     this.kamera = kamera;
     this.renderer = renderer;
     this.ziel = ziel;
+    this.store = store;
     this.pipeline = erzeugePipeline();
     window.APP_PIPELINE = this.pipeline;
     this.uiOverlay = null;
@@ -115,7 +116,6 @@ export class SceneBootstrap {
     if (katContainer) {
       initialisiereKatalog(STERNBILDER, katContainer, (sb) => waehleSternbild(sb));
     }
-    this.uiOverlay = new UIOverlay(this.pipeline);
     initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({
       renderer: this.renderer,
@@ -128,24 +128,19 @@ export class SceneBootstrap {
     // 5. Sicherheits-Check
     pruefeKameraKonsistenz();
     aktualisiereStatus("Sternen-Archiv bereit");
-    
-    // M279: Prüfer-Nachweis: Fokus auf Orion aktiviert Tiefen-Fokus (sichtbar im Audit)
-    // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle gesenkt für bessere Sichtbarkeit
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
   }
 
-  update(t, sec) {
-    const dt = 0.016; // Annahme 60 FPS
-
-    // Module aktualisieren
+  update(t, dt = 0.016) {
+    // Module deterministisch mit Fixed-Timestep aktualisieren
     aktualisiereHimmel(dt);
     aktualisiereDoppelsternsysteme(dt);
     aktualisiereLinienWachstum(dt);
     aktualisiereMythologieKontur(dt);
     aktualisiereAtmosphaere(this.kamera, dt);
-    aktualisiereKameraSteuerung(dt); // M268 Kamera-Glaettung
-    
+    aktualisiereKameraSteuerung(dt);
+
     // Kamera-Sicherung
-    if (t % 100 === 0) pruefeKameraKonsistenz();
+    if (Math.floor(t) % 100 === 0) pruefeKameraKonsistenz();
   }
 }
