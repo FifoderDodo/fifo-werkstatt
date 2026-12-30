@@ -10834,3 +10834,12 @@ Glanz-Profil im Fragment-Shader auf Potenzfunktionen umgestellt (M285), Point-Si
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Steuerungs-Interface für eine astronomische Simulation auf einem komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine astronomischen Objekte, Sterne oder Teilchen sichtbar. Das Interface belegt zwar nur einen kleinen Teil des Bildschirms, aber die gesamte Szene ist funktional nicht präsent, da der Himmelsdom nicht geladen wurde oder komplett dunkel ist. Die  Behebe genau das.
 ```
+
+## Teil 1162 (30.12.2026 17:03)
+Vorher verstanden: Der Fragment-Shader der Sterne wird auf Potenzfunktionen für das Glanz-Profil umgestellt, um einen scharfen Kern mit weichem Halo zu erzeugen, und die Kamera wird versetzt, damit die Szene nicht mehr schwarz erscheint. Schiefgehen kann eine fehlerhafte Shader-Injektion, die zum Verschwinden aller Sterne führt, oder eine Kameraposition außerhalb des Himmelsdoms.
+
+In `himmel.js` wurde das Punkt-Material mit `onBeforeCompile` angepasst, um das Kern-Halo-Profil via `pow()` zu berechnen. In `SceneBootstrap.js` wurde die Startposition der Kamera korrigiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
