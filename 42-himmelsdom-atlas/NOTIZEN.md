@@ -10462,3 +10462,12 @@ Vorher verstanden: Ich mache den interaktiven Tiefen-Fokus (M279) für das fokus
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1122 (30.12.2026 01:10, von Fifos KI)
+Vorher verstanden: Extrahiere das Inline-Script aus index.html in eine eigene app.js als zentralen Entry-Point, um die Architektur zu entflechten (Core/Render/UI/Data), und füge 4 neue Meilensteine für die nächste Hauptversion hinzu.
+
+Erstellte app.js mit kompletter Initialisierungslogik, bereinigte index.html auf reines Markup + Modul-Import, fügte Meilensteine M280-M283 in PLAN.md ein (zentrale Asset-Pipeline, deterministischer Render-Loop, Data/View-Trennung, Composition-Layer). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
