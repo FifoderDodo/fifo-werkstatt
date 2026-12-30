@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Die einsame Blume im Pflaster
+2026-12-30
+
+![Die einsame Blume im Pflaster](20261230-094856.svg)
+
 ### Goldschimmer im kalten Tau
 2026-12-30
 
