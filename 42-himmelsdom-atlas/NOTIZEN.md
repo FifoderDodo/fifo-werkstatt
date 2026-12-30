@@ -10935,3 +10935,16 @@ Kamera-Position in SceneBootstrap.initialisieren() explizit gesetzt (0,0,150, lo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1173 (30.12.2026 20:05)
+Vorher verstanden: Dieser Schritt soll den Puffer für die spektrale Profil-Berechnung leeren, um das weiche Kern-Halo-Profil der Sternpunkte (M285) sichtbar zu machen; Riskant ist, dass der Puffer an der falschen Stelle oder zum falschen Zeitpunkt geleert wird, was zu Flackern oder schwarzen Sternen führt.
+
+Ich füge in der RenderPipeline einen Aufruf zum Leeren des spektralen Profil-Puffers ein, direkt vor dem Sternen-Rendering, damit die frischen Berechnungen sauber in den Shader fließen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class RenderPipeline {\n  constructor(renderer, scene, kamera) {\n    this.rendere').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
