@@ -559,3 +559,12 @@ In `stern.js` den radialen Stern-Verlauf auf einen engen, brillanten Kern mit we
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 62 (30.12.2026 02:16, von Fifos KI)
+Vorher verstanden: Die 16 Plan-Punkte sind alle abgehakt, aber die visuelle Qualität ist nur 5/10 – Sterne wirken als kleine, ungleichmäßige Pünktchen ohne Leuchtkraft, Sternbild-Linien sind zu dünn/instabil, der Horizont-Kontrast ist zu hart. Ziel: Schärfere Stern-Textur mit brillantem Kern, dezent stärkere Sternbild-Linien, weichere Horizont-Übergänge – alles ohne bloße Helligkeitserhöhung.
+
+Stern-Textur auf steilen Kern mit schnellem Abfall umgestellt (Canvas-Gradient), Sternbild-Linien-Opazität leicht angehoben, Horizont-Glow-Geometrie erweitert und Falloff-Exponent erhöht für nahtloseren Übergang.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
