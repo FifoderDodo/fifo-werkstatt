@@ -1213,3 +1213,7 @@
 ## Version 300 – 30.12.2026
 - Meilenstein: Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
 - Sternpunkt- und Hauptstern-Shader in `himmel.js` und `katalogDaten.js` gestrafft und gegen Überstrahlung geschärft, HUD-Glas-Transparenz und Katalog-Listen-Höhe (`clamp(120px, 28vh, 175px)`) in `index.html` angepasst, doppeltes `shaderHotBadge` in `index.html`/`SceneBootstrap.js`/`katalogUI.js` entfernt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
+
+## Version 301 – 30.12.2026
+- Meilenstein: M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
+- Deterministischer 60-Hz-Fixed-Timestep-Loop, WebGL2-GPU-Timing-Queries, Frame-Budget-Balken (P95/P99, Over-Budget-%) und JS-Heap-Profiling in `app.js`, `SceneBootstrap.js` und `index.html` umgesetzt, Hauptstern-Beugungsspikes in `himmel.js` verfeinert und M283 in `PLAN.md` abgehakt.
