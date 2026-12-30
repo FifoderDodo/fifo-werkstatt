@@ -1217,3 +1217,7 @@
 ## Version 301 – 30.12.2026
 - Meilenstein: M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 - Deterministischer 60-Hz-Fixed-Timestep-Loop, WebGL2-GPU-Timing-Queries, Frame-Budget-Balken (P95/P99, Over-Budget-%) und JS-Heap-Profiling in `app.js`, `SceneBootstrap.js` und `index.html` umgesetzt, Hauptstern-Beugungsspikes in `himmel.js` verfeinert und M283 in `PLAN.md` abgehakt.
+
+## Version 302 – 30.12.2026
+- Meilenstein: M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
+- Das störende Performance-HUD ausgeblendet, die Kamera auf ein ausgewogenes Sichtfeld eingestellt und den Sternpunkt-Shader für helle, plastische Sternfarben neu kalibriert. Den Fehler gleich repariert.
