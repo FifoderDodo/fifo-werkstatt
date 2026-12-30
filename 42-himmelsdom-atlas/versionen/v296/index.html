@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #000; height: 100vh; width: 100vw; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; width: 100%; height: 100%; background: #000; z-index: 1; }
+    .hud-glas { background: rgba(2, 5, 15, 0.4); border: 1px solid rgba(140, 200, 255, 0.1); border-radius: 8px; backdrop-filter: blur(8px); color: #c0d8ff; transition: all 0.5s ease; }
+    .hud-glas:hover { background: rgba(5, 10, 25, 0.3); border-color: rgba(140, 200, 255, 0.2); }
+    .hud-knopf { background: rgba(80, 140, 220, 0.05); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.60rem; font-weight: 400; transition: all 0.3s ease; }
+    .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
+    .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.2); border-color: rgba(160, 220, 255, 0.4); color: #fff; }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: 156px; max-height: 62vh; z-index: 1000; padding: 8px; font-size: 0.62rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.85; pointer-events: auto; transition: opacity 0.4s ease; border: 1px solid rgba(140, 200, 255, 0.16); border-radius: 8px; background: rgba(4, 12, 28, 0.62); backdrop-filter: blur(12px); }
+    #katalogContainer:hover { opacity: 0.96; background: rgba(4, 12, 28, 0.82); }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(4, 15, 35, 0.7); border: 1px solid rgba(140, 200, 255, 0.3); border-radius: 3px; color: #fff; padding: 4px 7px; font-size: 0.68rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.8); outline: none; box-shadow: 0 0 8px rgba(140, 200, 255, 0.3); }
+    .filter-bar { display: flex; gap: 3px; margin: 2px 0; flex-wrap: wrap; }
+    .filter-chip { background: rgba(40, 80, 140, 0.25); border: 1px solid rgba(140, 200, 255, 0.2); color: #d0e8ff; border-radius: 3px; padding: 2px 6px; font-size: 0.63rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-weight: 500; }
+    .filter-chip:hover { background: rgba(80, 150, 255, 0.5); color: #fff; }
+    .filter-chip.aktiv { background: rgba(100, 190, 255, 0.4); border-color: rgba(200, 240, 255, 0.7); color: #fff; box-shadow: 0 0 6px rgba(100, 190, 255, 0.4); }
+    .katalog-liste { flex: 1 1 auto; min-height: 90px; overflow-y: auto; scrollbar-width: thin; margin-top: 2px; border-top: 1px solid rgba(140, 200, 255, 0.15); padding-top: 4px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border: none; border-radius: 2px; background: rgba(255,255,255,0.02); font-size: 0.70rem; color: #b8ccff; cursor: pointer; transition: all 0.2s; border-left: 2px solid rgba(140,200,255,0.2); margin-bottom: 2px; }
+    .katalog-eintrag:hover { background: rgba(80, 150, 255, 0.2); color: #fff; border-left-color: #90d0ff; padding-left: 8px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 10px #ffffff, 0 0 20px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.7); }
+      50% { transform: scale(0.94); box-shadow: 0 0 12px 2px rgba(145, 205, 255, 0.4); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.38); cursor: pointer; font-size: 0.82rem; padding: 0 4px; transition: color 0.15s, transform 0.15s; }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 8px rgba(255, 215, 60, 0.7); }
+    #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
+      display: none !important;
+    }
+    #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
+      opacity: 0.5 !important;
+      transform: scale(0.8) !important;
+      filter: none !important;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+    #infoKarte, .infokarte-container, [id*="info"], .infokarte-glas {
+      max-width: 120px !important;
+      font-size: 0.55rem !important;
+      padding: 4px !important;
+      right: 10px !important;
+      top: 10px !important;
+      background: rgba(0, 2, 8, 0.2) !important;
+      backdrop-filter: blur(4px) !important;
+      opacity: 0.1 !important;
+      border: 1px solid rgba(140, 205, 255, 0.05) !important;
+      border-radius: 3px !important;
+      box-shadow: none !important;
+      transition: all 0.5s ease !important;
+    }
+    #infoKarte:hover, .infokarte-container:hover, [id*="info"]:hover, .infokarte-glas:hover {
+      opacity: 0.92 !important;
+      background: rgba(4, 14, 32, 0.82) !important;
+    }
+    /* M276/M277: Politur HUD-Panels */
+    /* Panel entfernt zur Bereinigung der visuellen Überlagerung */
+    .audit-titel { display: flex; justify-content: space-between; margin-bottom: 3px; color: #50e3c2; font-weight: 500; font-family: monospace; }
+    .audit-bar-bg { display: none; }
+    .audit-bar-fill { display: none; }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.72rem; letter-spacing: 0.14em;" aria-hidden="true">ATLAS</span>
+      <button id="kontrastKnopf" class="hud-knopf" style="padding: 2px 6px; font-size: 0.68rem;" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.62rem; color: #cfe2ff; margin: 2px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.12); padding-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;">Sternenwelt lädt…</div>
+    <div class="sr-only">
+      <div id="a11yBadge" role="status" aria-live="polite"><span id="a11yText">Bereit</span></div>
+      <div id="uiOverlayBadge" role="region" aria-label="UI-Overlay Status"><span id="uiModeIndicator">AKTIV</span></div>
+      <div id="perfMonitor">... ms | .. FPS (100%)</div>
+      <div id="pipelineBadge" role="region" aria-label="Shader Pipeline Status"><span id="pipelineStatusText">ZENTRAL</span></div>
+    </div>
+    <div id="zeitSteuerung" style="display: flex; gap: 3px; margin-top: 2px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf" style="padding: 1px 4px; font-size: 0.60rem;">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv" style="padding: 1px 4px; font-size: 0.60rem;">1x</button>
+      <button id="zeit10x" class="hud-knopf" style="padding: 1px 4px; font-size: 0.60rem;">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.56rem; color: #a8c6ef; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px; padding-top: 3px; border-top: 1px solid rgba(130, 185, 255, 0.10);">
+      <span style="font-size: 0.5rem; color: #9abce8; letter-spacing: 0.04em;">Ephemeriden</span>
+      <span id="ephemeridenBadge" style="font-size: 0.44rem; color: #e8cfa0; background: rgba(255, 218, 136, 0.05); border: 1px solid rgba(255, 218, 136, 0.15); border-radius: 2px; padding: 1px 3px; font-weight: 400;">♂ ♃ ♄ SYNC</span>
+    </div>
+    <details style="margin-top: 2px; padding-top: 3px; border-top: 1px solid rgba(130, 185, 255, 0.08);">
+      <summary style="font-size: 0.6rem; color: #c8dcf8; cursor: pointer; user-select: none;">⚙ Werkzeuge</summary>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px;">
+        <button id="atlasExportKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Export">EXP</button>
+        <button id="atlasSvgKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="SVG">SVG</button>
+        <button id="atlasBatchKnopf" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Batch">SET</button>
+        <button id="atlasTactileToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Taktil">TAK</button>
+        <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Braille">BRL</button>
+        <button id="atlasGridToggle" class="hud-knopf" style="padding: 3px 5px; font-size: 0.64rem;" title="Gitter">⊞</button>
+        <button id="shaderRegistryKnopf" class="hud-knopf" style="grid-column:span 3;padding:3px 6px;font-size:0.60rem;display:flex;align-items:center;justify-content:center;gap:5px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
+          <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#50e3c2;box-shadow:0 0 6px #50e3c2;"></span>
+          <span id="shaderRegistryText">Shader-Registry: 8</span>
+        </button>
+      </div>
+    </details>
+    <div id="atlasExportFortschritt" style="margin-top: 5px; display: none;">
+      <div id="exportAktuell" style="font-size: 0.72rem;">Vorbereitung…</div>
+    </div>
+  </div>
+  <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
+  <div id="shaderRegistryPanel" style="position:absolute;top:14px;right:14px;width:220px;max-height:60vh;z-index:100;display:none;padding:8px;font-size:0.55rem;color:#cfe2ff;background:rgba(2,5,15,0.9);border:1px solid rgba(80,227,194,0.3);border-radius:6px;backdrop-filter:blur(8px);overflow:auto;"></div>
+  <span id="shaderHotBadge" class="hud-knopf" style="position:absolute;bottom:14px;right:14px;z-index:100;padding:3px 6px;font-size:0.55rem;cursor:pointer;" title="Shader Hot Reload">⚡ SYNC</span>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
