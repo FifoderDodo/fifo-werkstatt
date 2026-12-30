@@ -11059,3 +11059,12 @@ Der fehlende `./gitter.js`-Import in `SceneBootstrap.js` sowie der fehlerhafte `
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1186 (31.12.2026 00:01, von Fifos KI)
+Vorher verstanden: M285 (Spektrales Glanz-Profil) ist nach 43 Schritten immer noch nicht sichtbar – die Sterne sind winzig und farblos. Ich muss den Shader so anpassen, dass Kern-Halo-Überblendung, Spikes und Brillanz sofort nach Laden (ohne Klick, nach 3 s) deutlich erkennbar sind: größere Punkte, stärkerer Kontrast, weiche Übergänge ohne Dunkelfelder.
+
+Vertex-Shader: PointSize-Basis von 0.44 auf 1.2 erhöht, Zoom-Faktor großzügiger, Mindestgröße angehoben. Fragment-Shader: Kern schärfer (exp(-dist*dist*48)), Halo weicher & breiter, Glow verstärkt, Spikes für alle hellen Sterne (nicht nur Hauptsterne), Alpha-Kurve geglättet, Farb-Sättigung erhöht. Kamera-Startposition leicht näher (130 statt 150) für mehr scheinbare Größe. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
