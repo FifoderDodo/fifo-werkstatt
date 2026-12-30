@@ -10597,3 +10597,12 @@ Deterministischer 60-Hz-Fixed-Timestep-Loop, WebGL2-GPU-Timing-Queries, Frame-Bu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1137 (30.12.2026 08:51)
+Vorher verstanden: Der deterministische Fixed-Timestep-Loop (60 Hz, GPU-Timing, Frame-Budget-HUD) ist in `app.js` und `SceneBootstrap.js` bereits implementiert und funktionsfähig. Dieser Schritt bestätigt die Integration, fügt die nächsten 3–5 großen Meilensteine für Version 326 hinzu und beginnt mit dem ersten: fotografischer Sternpunkt-Shader (weiß-heißer Kern, spektraler Halo, Anti-Fuzzy-Filter) für sichtbare Bri
+
+Fixed-Timestep-Loop läuft stabil; PLAN.md um Version 326 mit Meilensteinen M284–M288 erweitert; Beginne M284 (Sternpunkt-Shader-Refactor) in `himmel.js`. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
