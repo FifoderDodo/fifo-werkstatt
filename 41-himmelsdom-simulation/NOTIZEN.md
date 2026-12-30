@@ -541,3 +541,12 @@ Horizont-Glow ohne harte Kante nach oben ausblendend korrigiert, dunkle Horizont
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 60 (30.12.2026 01:15, von Fifos KI)
+Vorher verstanden: Orion stand mit seinen unteren Sternen hinter dem Horizont und Fuhrmann lag oberhalb des Kamerablickfelds, während Sternschnuppen meist außerhalb des sichtbaren Bereichs entstanden; das soll durch leichtes Absenken des Horizonts, Einrücken von Fuhrmann ins Blickfeld sowie bevorzugtes Spawnen von Sternschnuppen mit Schweif-Verlauf im oberen Himmel behoben werden, ohne die Perspektive oder Helligkei
+
+Horizont-Silhouette in `himmel.js` leicht abgesenkt und Glow-Verlauf angepasst, Orion und Fuhrmann in `stern.js` vollständig ins Blickfeld gerückt, Sternbild-Kontrast leicht gestärkt sowie Sternschnuppen mit Farbverlauf-Schweif bevorzugt im oberen Himmel erzeugt; Selbsttest und Browser-Test bestanden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
