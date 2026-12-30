@@ -10872,3 +10872,12 @@ Doppelten `erzeugeSternenfeld`-Aufruf in app.js entfernt; in himmel.js Fragment-
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit einer Steuerungskonsole in der linken oberen Ecke und einem vollständig schwarzen Bildschirmbereich, der keine Sterne oder Hi). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist nahezu vollständig leer, es sind keine Sterne oder Himmelskörper erkennbar, was den Zweck eines Himmelsatlas komplett verfehlt. Die grafische Darstellung ist nicht vorhanden. Behebe genau das.
 ```
+
+## Teil 1166 (30.12.2026 18:17)
+Vorher verstanden: Der Bildschirm ist schwarz – keine Sterne sichtbar, nur das HUD. Der M285-Shader (Kern-Halo-Profil) ist zu steil (exp(-28·dist)), sodass nur der exakte Zentrumspixel leuchtet; bei kleinen PointSizes (1–2 px) fällt der Stern zwischen Pixelraster und wird unsichtbar. Ich verbreitere den Kern, hebe Halo/Glow an und sorge für additive Brillanz ohne Dunkelfelder.
+
+Fragment-Shader in himmel.js angepasst: Kern-Falloff von 28→12, Halo 10→5, Glow 2.5→1.5, Intensitäten erhöht; additive Mischung bleibt, keine Dunkelfelder. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
