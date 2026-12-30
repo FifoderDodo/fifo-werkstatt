@@ -10985,3 +10985,12 @@ Kamera weiter zurückgezogen (0, 30, 200), Sternen-Shader mit Airy-Disk-Kern + w
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienoberfläche auf einem komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine Sterne oder Himmelskörper erkennbar, nur die Menü-Box ist sichtbar. Das Design wirkt durch den massiven schwarzen Raum ineffektiv und leer, da die eigentliche Funktion der Anwendung (das Anzeigen von Sternen) nicht stattfindet. Behebe genau das.
 ```
+
+## Teil 1178 (30.12.2026 22:28)
+Vorher verstanden: Der Nachthimmel ist komplett schwarz (nur UI sichtbar), weil Sterne nicht gerendert werden – wahrscheinlich fehlt der Aufruf von `erzeugeSternenfeld` in `app.js` und/oder die Kamera steht im Zentrum statt davor. Erst Sichtbarkeit herstellen, dann M285 (weiche Kern-Halo-Überblendung) im Shader umsetzen.
+
+In `app.js` Kamera-Position gesetzt und Sternenfeld initialisiert; in `himmel.js` Shader um sanften Kern-Halo-Übergang erweitert (smoothstep statt harter Kante). PLAN.md um Sofortfix ergänzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Interface-Elementen auf einem komplett schwarzen Hintergrund ohne sichtbare Sternendarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Menüfeld in der linken oberen Ecke komplett schwarz. Es sind absolut keine Sterne, Himmelskörper oder sonstige astronomische Daten in der 3D-Szene sichtbar. Das Interface ist funktional, aber der eigentliche Inhalt der Anwendung fehlt komplett, was die Szene un Behebe genau das.
+```
