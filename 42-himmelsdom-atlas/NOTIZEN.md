@@ -11022,3 +11022,12 @@ Ich verstärke im Fragment-Shader die Kern-Halo-Glow-Intensitäten, glätte den 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (die 3D-Sternenwelt) ist komplett leer oder schwarz. Es sind keine Sterne oder Himmelskörper sichtbar. Das UI-Element nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest des Bildes nutzloser, leerer Raum ist. Es gibt keine visuelle Darstellung, die den Zweck der  Behebe genau das.
 ```
+
+## Teil 1182 (30.12.2026 23:01, von Fifos KI)
+Vorher verstanden: Die 3D-Sternenwelt ist komplett schwarz – keine Sterne sichtbar, Kamera steht wahrscheinlich am falschen Ort oder der Render-Loop läuft nicht. Erst muss die Grundszene (Sterne, Kamera, Loop) sichtbar laufen, bevor M285 (Glanz-Profil) Sinn ergibt.
+
+App-Einstieg repariert: SceneBootstrap initialisiert jetzt Szene, Sternenfeld, Kamera (Position 0,0,120 auf Zentrum) und startet deterministischen Render-Loop. HUD-Overlays bleiben erhalten. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Element 'ATLAS' in der oberen linken Ecke auf einem vollkommen schwarzen, leeren Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsmenü völlig leer. Es sind keine Sterne, Planeten oder astronomischen Objekte erkennbar, was das Kernziel der Szene verfehlt. Der schwarze Hintergrund wirkt nicht wie ein Nachthimmel, sondern wie ein fehlendes Rendering oder ein schwarzes Bild. Die Sze Behebe genau das.
+```
