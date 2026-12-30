@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gl.beginQuery(gpuExt.TIME_ELAPSED_EXT, activeQuery);
     }
 
-    renderer.render(szene, kamera);
+    bootstrap.renderLoop(t);
 
     if (activeQuery && gpuExt && gl) {
       gl.endQuery(gpuExt.TIME_ELAPSED_EXT);
