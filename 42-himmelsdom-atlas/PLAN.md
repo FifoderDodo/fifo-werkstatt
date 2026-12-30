@@ -125,7 +125,7 @@
 - [x] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - [x] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 
-## Meilensteine Version 318 (Nächste Hauptversion)
+## Meilensteine Version 318 (Abgeschlossen)
 - [x] Politur: Komposition & HUD entschlacken (kompakteres Katalog-HUD, nähere Start-Kamera für vollflächigen Sternenhimmel), UIOverlay & AtlasExport einbinden sowie ungenutzten Code entfernen.
 - [x] M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
 - [x] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
@@ -133,5 +133,11 @@
 - [x] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
 - [x] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
+## Meilensteine Version 325 (Nächste Hauptversion)
+- [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
+- [ ] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
+- [ ] M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
+- [ ] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
+
 ## Nächstes Mal
-Der deterministische 60-Hz-Fixed-Timestep-Loop mit WebGL2-GPU-Timing-Markern, Frame-Budget-Balken und Heap-Profiling läuft stabil und ist direkt im HUD sichtbar, während die Beugungs-Spikes den Hauptsternen mehr Tiefe geben. Beim nächsten Schritt prüfe ich die visuellen Details der Sternbild-Linien und Nebelkontraste für noch mehr fotografische Brillanz.
+Der Nachthimmel erstrahlt nun ohne störendes Performance-Panel vollflächig in brillanten Sternfarben. Im nächsten Schritt verfeinere ich das Glanz-Profil der Hauptsterne und die Sternbild-Verbindungslinien für maximale ästhetische Tiefe.
