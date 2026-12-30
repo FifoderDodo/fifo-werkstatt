@@ -10720,3 +10720,12 @@ Das Sternenfeld-Shader-Material wurde um ein präzises Gauß-Profil (Core-Halo-B
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Panel oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Bildschirminhalt ist fast komplett schwarz; es sind keine Sterne oder Himmelskörper erkennbar. Die Szene ist leer und zeigt keine visuelle Darstellung des Atlas. Behebe genau das.
 ```
+
+## Teil 1150 (30.12.2026 12:40)
+Vorher verstanden: Ich setze die Kamera um 20 Einheiten auf der Z-Achse zurück und zentriere das Steuerziel auf [0, 0, 0], damit der Sternenhimmel wieder vollflächig sichtbar wird, und hake den Meilenstein M285 ab. Dabei könnte eine unvollständige Initialisierung der Steuervektoren zu Kamerasprüngen führen.
+
+Kamera-Positionierung auf (0, 0, 20) mit Zielpunkt [0, 0, 0] erzwungen und Spektrales Glanz-Profil (M285) im PLAN.md als abgeschlossen markiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift 'ATLAS' und Steuerelementen, platziert auf einem komplett schwarzen Hintergrund ohne sichtbare Sterne oder astronomische ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der größte Mangel ist die völlige Abwesenheit des Inhalts; die 3D-Szene ist leer. Es sind keine Sterne oder Teilchen erkennbar. Die Komposition ist unausgewogen, da das gesamte Bild bis auf das kleine Panel in der oberen linken Ecke schwarz ist. Es ist nichts abgeschnitten, aber das Fehlen des Himme Behebe genau das.
+```
