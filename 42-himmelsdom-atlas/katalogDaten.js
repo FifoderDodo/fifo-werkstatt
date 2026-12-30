@@ -479,8 +479,12 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
   geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(() => 0.85 + Math.random() * 0.15), 1));
 
+  const pipe = getPipe();
     const mat = new THREE.ShaderMaterial({
-    uniforms: { uOp: { value: 0.95 } },
+    uniforms: {
+      uOp: { value: 0.95 },
+      uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 }
+    },
       vertexShader: `
       attribute float aEnde;
       attribute float aTiefenFade;
@@ -493,24 +497,25 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
         float dist = length(mvPos.xyz);
         // Weicherer sphärischer Tiefenverlauf relativ zur Kamera
-        vTiefe = mix(0.28, 1.0, smoothstep(260.0, 75.0, dist));
+        vTiefe = mix(0.35, 1.0, smoothstep(260.0, 75.0, dist));
         gl_Position = projectionMatrix * mvPos;
       }`,
       fragmentShader: `
       uniform float uOp;
+      uniform float uZeit;
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.85, 1.0, abs(vEnde));
-        float alpha = uOp * (0.15 + vTiefe * 0.85) * vTiefenFade * kantenFade;
-        gl_FragColor = vec4(vC * 1.35, alpha * 0.75);
+        float kantenFade = 1.0 - smoothstep(0.88, 1.0, abs(vEnde));
+        float fluss = 0.88 + 0.12 * sin(vEnde * 4.5 - uZeit * 1.2);
+        float alpha = uOp * (0.22 + vTiefe * 0.78) * vTiefenFade * kantenFade * fluss;
+        gl_FragColor = vec4(vC * 1.65, alpha * 0.90);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
   const group = new THREE.Group();
   group.name = "SternbildLinienGruppe";
   group.add(new THREE.LineSegments(geo, mat));
-  const pipe = getPipe();
   pipe?.registriereShader?.("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
 
   if (markerPos.length > 0) {
@@ -526,8 +531,8 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vC = color;
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           float dist = length(mvPos.xyz);
-          vTiefe = mix(0.28, 1.0, smoothstep(295.0, 105.0, dist));
-          gl_PointSize = clamp(820.0 / max(45.0, dist), 4.0, 11.0);
+          vTiefe = mix(0.35, 1.0, smoothstep(295.0, 105.0, dist));
+          gl_PointSize = clamp(960.0 / max(45.0, dist), 5.5, 14.0);
           gl_Position = projectionMatrix * mvPos;
         }`,
       fragmentShader: `
