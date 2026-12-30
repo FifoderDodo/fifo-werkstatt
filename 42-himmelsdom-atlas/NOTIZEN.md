@@ -10917,3 +10917,12 @@ Vertex-Shader: Mindest-PointSize 2.0→3.0, Zoomfaktor-Basis 450→600, Clamp-Ob
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1171 (30.12.2026 19:40)
+Vorher verstanden: M285 verlangt ein weiches Kern-Halo-Profil für Sternpunkte – der harte Übergang zwischen hellem Kern und diffusem Halo soll geglättet werden, Bloom-Parameter sanft angepasst, damit keine dunklen Ränder (Dunkelfelder) entstehen und die visuelle Tiefe wächst. Risiko: Zu starkes Bloom überstrahlt feine Sternfarben, zu weiches Profil lässt Sterne "verschwommen" wirken; der Shader muss also Kern/Halo m
+
+In himmel.js den Sternpunkt-Shader (Fragment) so umbauen, dass Kern (Airy-Disk) und Halo per smoothstep/exp(-r²) ineinander übergehen, Bloom-Schwelle leicht anheben, Stärke dämpfen; in SceneBootstrap.js die Bloom-Uniforms centralisieren und glätten. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikation zeigt, bei der jedoch keine Sterne, Planeten oder astronomische Daten im Hauptbereich da). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptbereich der Szene ist komplett leer und dunkel, was die Funktion der Anwendung zunichte macht. Es sind keine Sterne oder astronomischen Objekte erkennbar. Das Menü im oberen linken Bereich ist zwar vorhanden, nimmt aber in Kombination mit dem leeren Raum keinen ästhetischen Zweck ein. Aufgr Behebe genau das.
+```
