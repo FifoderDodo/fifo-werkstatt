@@ -550,3 +550,12 @@ Horizont-Silhouette in `himmel.js` leicht abgesenkt und Glow-Verlauf angepasst, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 61 (30.12.2026 01:33, von Fifos KI)
+Vorher verstanden: Dieser Schritt verfeinert die Sterndarstellung zu scharfen Lichtpunkten mit engem Kern, macht die Sternbild-Linien dezenter und ersetzt den harten Horizont-Bogen durch eine sanfte, natürliche Landschaftssilhouette bei zentrierter Kamera. Dabei könnte eine falsche Horizont-Geometrie Sterne durchscheinen lassen oder Orion verdecken, was durch die Kugel-Silhouette innerhalb der Sternsphäre verhindert
+
+In `stern.js` den radialen Stern-Verlauf auf einen engen, brillanten Kern mit weichem Halo umgestellt, Sterngrößen angepasst und die Sternbild-Linien deutlich dezenter gestaltet; in `himmel.js` die Kamera im Himmelsdom zentriert sowie den Horizont als sanft gewellten Höhenzug mit nahtlosem Dämmerungs-Glow umgesetzt (`PLAN.md` entsprechend ergänzt).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
