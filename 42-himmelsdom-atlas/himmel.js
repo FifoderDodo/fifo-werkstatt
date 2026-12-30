@@ -118,7 +118,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         // Fokus-Kern (bis 0.85x Radius) bleibt gestochen scharf, danach weicher Übergang in Schärfentiefe
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, vDistZuFokus) * uFokusAktiv;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (165.0 / max(25.0, -mv.z)), 1.5, 6.0);
+        float basisGroesse = clamp(aGroesse * (185.0 / max(25.0, -mv.z)), 1.8, 8.5);
         // Sanfte Bokeh-Vergrößerung im Unschärfebereich
         gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.4);
         gl_Position = projectionMatrix * mv;
