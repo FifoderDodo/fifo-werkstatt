@@ -10948,3 +10948,13 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1174 (30.12.2026 20:45)
+Vorher verstanden: Ich implementiere das M285-Profil für spektrale Glanz-Überblendung in der Sternpunkt-Shader von himmel.js, indem ich den radialen Falloff von Kern zu Halo glätte (smoothstep/exponentiell) und Dunkelfelder durch additive Überlagerung vermeide – sichtbar als weichere, brillantere Sternpunkte ohne Artefakte.
+
+Im Sternenfeld-Shader (erzeugeSternenfeld) das Glanz-Profil auf ein spektral differenziertes, weiches Kern-Halo-Profil umgestellt: Kern per smoothstep, Halo per exponentiellem Abfall, additive Mischung ohne dunkle Ringe. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten für das Programm 'ATLAS' in der linken oberen Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein sehr kleines UI-Element komplett schwarz. Es sind keine Sterne, Teilchen oder Himmelskörper zu sehen, was bei einem 'Himmelsdom-Atlas' einen Totalausfall des Inhalts darstellt. Das UI-Element nimmt nur einen winzigen Teil des Bildschirms ein, verdeckt aber durch die Le Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'function aktualisierePerfHud(jetzt)').)
+```
