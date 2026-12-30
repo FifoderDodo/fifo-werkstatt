@@ -10798,3 +10798,12 @@ Shader in `himmel.js` für M285 verfeinert (Glanz-Profil ohne Artefakte). Update
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem ausgeblendeten oder leeren schwarzen Bereich, ergänzt durch ein kleines Steuerungsfenster oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist fast vollständig schwarz, wodurch das eigentliche Motiv des Sternenhimmels fehlt. Es ist keine astronomische Szene erkennbar, nur ein funktionales UI-Fenster. Die Darstellung ist leer, informativ wertlos und visuell nicht ansprechend. Behebe genau das.
 ```
+
+## Teil 1158 (30.12.2026 15:43)
+Vorher verstanden: Ich verfeinere den Stern-Shader in `himmel.js` für ein leuchtendes spektrales Glanz-Profil (M285) und korrigiere die Kamera-Position in `app.js`, damit der Sternenhimmel im Screenshot deutlich sichtbar ist statt in Schwärze zu versinken. Schiefgehen kann, dass die Kamera bei zu großer Distanz die feinen Sternpunkte aufgrund von Aliasing oder zu geringer PointSize verschluckt.
+
+Shader in `himmel.js` für weichere Kern-Halo-Übergänge optimiert (M285) und Kamera-Setup in `app.js` für bessere Sichtbarkeit angepasst.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
