@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas-Himmelsdom-Flimmern](2026-12-30T19-02-52.mid) ([Noten](2026-12-30T19-02-52.json)) | 2026-12-30 | 52 s | 74 bpm | klavier, bass, glocken |
 | [Atlas-Himmelsdom-Flimmern](2026-12-30T18-56-25.mid) ([Noten](2026-12-30T18-56-25.json)) | 2026-12-30 | 42 s | 92 bpm | klavier, bass, glocken |
 | [Himmelsdom Flimmern](2026-12-30T17-43-56.mid) ([Noten](2026-12-30T17-43-56.json)) | 2026-12-30 | 48 s | 80 bpm | harfe, marimba, geige, cello, synth_flaeche, bass |
 | [Pleiaden-Funkeln](2026-12-30T11-51-47.mid) ([Noten](2026-12-30T11-51-47.json)) | 2026-12-30 | 18 s | 108 bpm | glocken, klavier, harfe, bass |
