@@ -204,7 +204,7 @@ export function erzeugeLichtPfad(startStern, zielStern, szene) {
     uniforms: { uZeit: { value: 0 }, uOp: { value: 1.0 } },
     vertexShader: `void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uZeit; uniform float uOp; void main() { gl_FragColor = vec4(0.8, 0.9, 1.0, uOp * (0.5 + 0.5 * sin(uZeit * 5.0))); }`,
-    transparent: true, blending: THREE.AdditiveBlending
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
   });
   const pfad = new THREE.Line(geo, mat);
   szene.add(pfad);
