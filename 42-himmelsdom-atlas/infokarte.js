@@ -230,6 +230,8 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
 }
 
 function baueKapitelTexte(sb) {
+  const storeDaten = Store.get("daten.mythologie")?.[sb.name];
+  if (storeDaten?.kapitel && storeDaten.kapitel.length >= 3) return storeDaten.kapitel;
   if (sb.kapitel && sb.kapitel.length === 3) return sb.kapitel;
   const sterne = new Set();
   (sb.indices || []).forEach(([a, b]) => { sterne.add(a); sterne.add(b); });
