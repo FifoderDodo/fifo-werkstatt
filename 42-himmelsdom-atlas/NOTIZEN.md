@@ -10770,3 +10770,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: PLAN.md (ALT-Text nicht genau einmal gefunden: '- [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Ov').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1155 (30.12.2026 14:30)
+Vorher verstanden: Ich verfeinere den Sternpunkt-Shader in `himmel.js`, um durch ein optimiertes Exponential-Profil (Glanz-Profil) einen fließenden Übergang zwischen dem heiß-weißen Kern und dem farbigen Spektral-Halo zu erzeugen. Dabei werden die Intensitäten so gewichtet, dass Sterne als plastische Lichtquellen statt flacher Punkte wahrgenommen werden.
+
+Der Fragment-Shader in `himmel.js` wurde auf ein differenziertes Glanz-Profil umgestellt, das Kern- und Glow-Ebenen spektral mischt. In `PLAN.md` wurde Meilenstein M285 als abgeschlossen markiert und der Ausblick aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz ohne sichtbare Sterne oder astronomische Objekte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist nahezu vollständig leer. Es sind keine Sterne oder astronomischen Inhalte erkennbar, was das Kernziel einer Sternenkarte verfehlt. Das Interface ist zwar funktionsfähig, aber das Hauptbild ist nicht vorhanden oder nicht gerendert. Behebe genau das.
+```
