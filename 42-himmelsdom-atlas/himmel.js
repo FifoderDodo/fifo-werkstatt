@@ -329,18 +329,23 @@ export function aktualisiereHimmel(dt = 0.016) {
   if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
   if (_sternMeshRef) {
     _sternMeshRef.rotation.y += dt * 0.0008;
-    const u = _sternMeshRef.material?.uniforms;
-    if (u && u.uFokusAktiv) {
+    const pipe = getPipe();
+    if (pipe) {
       const k = 1.0 - Math.exp(-dt * 5.0);
-      u.uFokusPos.value.lerp(_zielFokusPos, k);
-      u.uFokusRadius.value += (_zielFokusRadius - u.uFokusRadius.value) * k;
-      u.uFokusAktiv.value += (_zielFokusAktiv - u.uFokusAktiv.value) * k;
-      
-      // Fokus-Ring mitpulsieren lassen
-      if (_fokusRingMesh && _fokusRingMesh.visible) {
-        const pulse = 1.0 + Math.sin(performance.now() * 0.0015) * 0.08;
-        _fokusRingMesh.scale.setScalar((_zielFokusRadius / 20.0) * pulse);
-        _fokusRingMesh.material.opacity = 0.18 * u.uFokusAktiv.value * (0.7 + 0.3 * Math.sin(performance.now() * 0.003));
+      const uFokusPos = pipe.getUniform("uFokusPos");
+      const uFokusRadius = pipe.getUniform("uFokusRadius");
+      const uFokusAktiv = pipe.getUniform("uFokusAktiv");
+      if (uFokusPos && uFokusRadius && uFokusAktiv) {
+        uFokusPos.value.lerp(_zielFokusPos, k);
+        uFokusRadius.value += (_zielFokusRadius - uFokusRadius.value) * k;
+        uFokusAktiv.value += (_zielFokusAktiv - uFokusAktiv.value) * k;
+        
+        // Fokus-Ring mitpulsieren lassen
+        if (_fokusRingMesh && _fokusRingMesh.visible) {
+          const pulse = 1.0 + Math.sin(performance.now() * 0.0015) * 0.08;
+          _fokusRingMesh.scale.setScalar((_zielFokusRadius / 20.0) * pulse);
+          _fokusRingMesh.material.opacity = 0.18 * uFokusAktiv.value * (0.7 + 0.3 * Math.sin(performance.now() * 0.003));
+        }
       }
     }
   }
