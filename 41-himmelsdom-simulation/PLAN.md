@@ -16,6 +16,7 @@ Ziel: Am Ende kann man damit: einen rotierenden Sternenhimmel mit Sternbildern u
 - [x] Horizont-Glow ohne harte Kante korrigieren, Sternengrößen, Sternbilder und Milchstraßen-Band für mehr Tiefe verbessern
 - [x] Sichtbarkeit der Sternbilder (Orion komplett über Horizont, Fuhrmann im Blickfeld) sowie häufigere Sternschnuppen mit Schweif-Verlauf im sichtbaren Himmel umsetzen
 - [x] Sterne als scharfe Lichtpunkte mit engem Kern darstellen, Sternbild-Linien dezenter gestalten und Horizont als sanfte, natürliche Silhouette ohne harten Bogen umsetzen
+- [x] Stern-Brillanz und -Größen für klare Sichtbarkeit verbessern sowie tiefengestaffelte Horizont-Silhouette mit zweiter Gebirgsebene ergänzen
 
 ## Bauplan
 index.html: main() -> startet App, lädt Module, ruft initHimmel(), ruft animate()
