@@ -1,9 +1,11 @@
 // himmel.js – Prozedurales Sternenfeld (OBAFGKM), Doppelsterne, Deep-Sky-Nebel und Zodiakallicht
+// M284: Fotografischer Sternpunkt-Shader – weiß-heißer Kern, spektraler Halo, Anti-Fuzzy, Magnituden-Staffelung
 
 import { getPipe } from "./atmosphaere.js";
 
 const _sternPositionen = [];
 const _spektralDaten = [];
+const _magnituden = [];
 let _sternMeshRef = null;
 let _doppelsterneGruppe = null;
 let _nebelGruppe = null;
@@ -14,15 +16,15 @@ const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
 
-// OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse]
+// OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse, Temp-Kelvin]
 const OBAFGKM_KLASSEN = [
-  { id: 0, name: "O", farbe: [0.26, 0.58, 1.00], gewicht: 0.08, groesse: 3.8 },
-  { id: 1, name: "B", farbe: [0.48, 0.76, 1.00], gewicht: 0.16, groesse: 3.2 },
-  { id: 2, name: "A", farbe: [0.86, 0.94, 1.00], gewicht: 0.18, groesse: 2.6 },
-  { id: 3, name: "F", farbe: [1.00, 0.98, 0.90], gewicht: 0.16, groesse: 2.3 },
-  { id: 4, name: "G", farbe: [1.00, 0.86, 0.40], gewicht: 0.16, groesse: 2.6 },
-  { id: 5, name: "K", farbe: [1.00, 0.54, 0.18], gewicht: 0.14, groesse: 2.9 },
-  { id: 6, name: "M", farbe: [1.00, 0.26, 0.20], gewicht: 0.12, groesse: 3.1 }
+  { id: 0, name: "O", farbe: [0.26, 0.58, 1.00], gewicht: 0.08, groesse: 3.8, temp: 42000 },
+  { id: 1, name: "B", farbe: [0.48, 0.76, 1.00], gewicht: 0.16, groesse: 3.2, temp: 20000 },
+  { id: 2, name: "A", farbe: [0.86, 0.94, 1.00], gewicht: 0.18, groesse: 2.6, temp: 8500 },
+  { id: 3, name: "F", farbe: [1.00, 0.98, 0.90], gewicht: 0.16, groesse: 2.3, temp: 6500 },
+  { id: 4, name: "G", farbe: [1.00, 0.86, 0.40], gewicht: 0.16, groesse: 2.6, temp: 5500 },
+  { id: 5, name: "K", farbe: [1.00, 0.54, 0.18], gewicht: 0.14, groesse: 2.9, temp: 4200 },
+  { id: 6, name: "M", farbe: [1.00, 0.26, 0.20], gewicht: 0.12, groesse: 3.1, temp: 3000 }
 ];
 
 function waehleSpektralKlasse(zufall) {
@@ -34,31 +36,50 @@ function waehleSpektralKlasse(zufall) {
   return OBAFGKM_KLASSEN[4];
 }
 
+// M284: Magnitude aus Spektralklasse + Distanz + Zufall (realistische Verteilung)
+function berechneMagnitude(klasse, distanz, istKatalogStern) {
+  const absMagBasis = [ -4.5, -2.0, 0.5, 2.5, 4.0, 5.5, 8.0 ][klasse.id]; // O..M
+  const distMod = 5.0 * Math.log10(distanz / 10.0);
+  let mag = absMagBasis + distMod;
+  if (istKatalogStern) mag -= 1.5; // Hauptsterne heller
+  mag += (Math.random() - 0.5) * 0.8; // Streuung
+  return Math.max(-2.5, Math.min(10.0, mag));
+}
+
+// M284: Magnitude -> scheinbare Größe (PointSize-Basis)
+function magnitudeZuGroesse(mag, klasseGroesse) {
+  // Pogson: Helligkeit ~ 2.512^(-mag), Größe ~ sqrt(Helligkeit)
+  const helligkeit = Math.pow(2.512, -mag);
+  return klasseGroesse * Math.sqrt(helligkeit * 50.0 + 0.02);
+}
+
 export function erzeugeSternenfeld(szene, anzahl = 12000) {
   const geo = new THREE.BufferGeometry();
   const positionen = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
   const groessen = new Float32Array(anzahl);
   const spektral = new Float32Array(anzahl);
+  const magnArr = new Float32Array(anzahl);
+  const tempArr = new Float32Array(anzahl);
+  const istHauptStern = new Float32Array(anzahl);
 
   _sternPositionen.length = 0;
   _spektralDaten.length = 0;
+  _magnituden.length = 0;
 
   for (let i = 0; i < anzahl; i++) {
-    // Erste 600 Sterne bilden die Sternbild-Anker auf der Himmelskugel (r = 90)
     const istKatalogStern = i < 600;
     const istMilchstrasse = !istKatalogStern && i < anzahl * 0.45;
 
-    let x, y, z;
+    let x, y, z, distanz;
     if (istMilchstrasse) {
-      // Milchstraßen-Band leicht geneigt um die Ekliptik
       const lon = Math.random() * Math.PI * 2;
       const bandBreite = (Math.random() - 0.5) * 0.8;
       const r = 95.0 + (Math.random() - 0.5) * 20.0;
+      distanz = r;
       const bx = r * Math.cos(bandBreite) * Math.cos(lon);
       const by = r * Math.sin(bandBreite);
       const bz = r * Math.cos(bandBreite) * Math.sin(lon);
-      // Neigung um 38 Grad
       const neig = 0.66;
       x = bx;
       y = by * Math.cos(neig) - bz * Math.sin(neig);
@@ -69,6 +90,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       const theta = 2 * Math.PI * u;
       const phi = Math.acos(2 * v - 1);
       const r = istKatalogStern ? 90.0 : 70.0 + Math.random() * 60.0;
+      distanz = r;
       x = r * Math.sin(phi) * Math.cos(theta);
       y = r * Math.cos(phi);
       z = r * Math.sin(phi) * Math.sin(theta);
@@ -81,20 +103,30 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
 
     const klasse = waehleSpektralKlasse(Math.random());
     spektral[i] = klasse.id;
+    tempArr[i] = klasse.temp;
     _spektralDaten.push(klasse.id);
 
+    // M284: Spektrale Farbe als Basis (nicht vorgebacken)
     farben[i * 3] = klasse.farbe[0];
     farben[i * 3 + 1] = klasse.farbe[1];
     farben[i * 3 + 2] = klasse.farbe[2];
 
-    const magBoost = istKatalogStern ? 1.38 : (Math.random() > 0.94 ? 1.48 : 0.44);
-    groessen[i] = klasse.groesse * magBoost * (0.72 + Math.random() * 0.48);
+    const mag = berechneMagnitude(klasse, distanz, istKatalogStern);
+    magnArr[i] = mag;
+    _magnituden.push(mag);
+
+    const basisGroesse = magnitudeZuGroesse(mag, klasse.groesse);
+    groessen[i] = basisGroesse * (0.85 + Math.random() * 0.3);
+    istHauptStern[i] = istKatalogStern ? 1.0 : 0.0;
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
   geo.setAttribute("aSpektral", new THREE.BufferAttribute(spektral, 1));
+  geo.setAttribute("aMagnitude", new THREE.BufferAttribute(magnArr, 1));
+  geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
+  geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
   const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
@@ -108,6 +140,9 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       attribute float aGroesse;
       attribute vec3 color;
       attribute float aSpektral;
+      attribute float aMagnitude;
+      attribute float aTemp;
+      attribute float aIstHaupt;
       uniform float uZeit;
       uniform vec3 uFokusPos;
       uniform float uFokusRadius;
@@ -117,16 +152,26 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vFunkeln;
       varying float vSpektral;
       varying float vSpikes;
+      varying float vMagnitude;
+      varying float vTemp;
+      varying float vIstHaupt;
       void main() {
         vCol = color;
         vSpektral = aSpektral;
-        vSpikes = smoothstep(3.4, 5.2, aGroesse);
+        vMagnitude = aMagnitude;
+        vTemp = aTemp;
+        vIstHaupt = aIstHaupt;
+        // Spike-Threshold an Magnitude koppeln (nur helle Sterne)
+        vSpikes = smoothstep(-1.0, 3.5, -aMagnitude) * aIstHaupt;
         float distZuFokus = distance(position, uFokusPos);
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, distZuFokus) * uFokusAktiv;
-        vFunkeln = 0.96 + 0.04 * sin(uZeit * 1.4 + dot(position, vec3(0.19, 0.37, 0.29)));
+        // Szintillation: temperaturabhängig, hellere Sterne funkeln stärker
+        float funkelnBasis = 0.97 + 0.03 * sin(uZeit * 1.8 + dot(position, vec3(0.19, 0.37, 0.29)));
+        float funkelnTemp = mix(0.99, 1.02, clamp((aTemp - 3000.0) / 30000.0, 0.0, 1.0));
+        vFunkeln = funkelnBasis * funkelnTemp;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (135.0 / max(22.0, -mv.z)), 1.2, 7.2);
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.25);
+        float basisGroesse = clamp(aGroesse * (140.0 / max(20.0, -mv.z)), 1.0, 8.0);
+        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.15);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -136,20 +181,55 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vFunkeln;
       varying float vSpektral;
       varying float vSpikes;
+      varying float vMagnitude;
+      varying float vTemp;
+      varying float vIstHaupt;
+      // M284: Blackbody-Approximation für spektralreines Weiß im Kern
+      vec3 blackbodyToRGB(float T) {
+        float t = clamp(T / 10000.0, 0.1, 4.2);
+        vec3 c;
+        if (t < 0.66) {
+          c.r = 1.0;
+          c.g = 0.45 + 0.85 * t;
+          c.b = 0.0;
+        } else if (t < 1.5) {
+          c.r = 1.0;
+          c.g = 0.98;
+          c.b = 0.6 + 0.4 * (t - 0.66) / 0.84;
+        } else {
+          c.r = 1.05 - 0.15 * (t - 1.5);
+          c.g = 1.0;
+          c.b = 1.0;
+        }
+        return clamp(c, 0.0, 1.0);
+      }
       void main() {
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d = length(uv);
         if (d > 0.5) discard;
-        float randWeich = 1.0 - smoothstep(0.16, 0.49, d);
-        float core = exp(-d * d * mix(105.0, 18.0, vUnschaerfe));
-        float halo = exp(-d * d * mix(22.0, 7.5, vUnschaerfe)) * mix(0.28, 0.26, vUnschaerfe);
-        float spikeX = exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 7.0);
-        float spikeY = exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 7.0);
-        float spikes = (spikeX + spikeY) * 0.26 * vSpikes * (1.0 - vUnschaerfe);
-        float a = clamp((core + halo + spikes) * randWeich, 0.0, 1.0) * mix(1.0, 0.24, vUnschaerfe);
+        // Anti-Fuzzy: harter Rand, weicher Kern
+        float edge = 1.0 - smoothstep(0.42, 0.5, d);
+        // Kern: steil, weiß-heiß (Blackbody)
+        float coreSharp = mix(160.0, 60.0, vUnschaerfe);
+        float core = exp(-d * d * coreSharp);
+        // Halo: spektralfarbig, breit
+        float haloSharp = mix(28.0, 9.0, vUnschaerfe);
+        float halo = exp(-d * d * haloSharp) * mix(0.22, 0.18, vUnschaerfe);
+        // Beugungsspikes nur bei hellen Hauptsternen
+        float spikeX = exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 8.0);
+        float spikeY = exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 8.0);
+        float spikes = (spikeX + spikeY) * 0.22 * vSpikes * (1.0 - vUnschaerfe);
+        // Alpha: Kern dominant, Halo dezent
+        float a = clamp((core * 1.0 + halo * 0.6 + spikes) * edge, 0.0, 1.0);
+        a *= mix(1.0, 0.35, vUnschaerfe);
+        // Farbe: Kern -> Blackbody-Weiß, Halo -> Spektralfarbe
+        vec3 bbWhite = blackbodyToRGB(vTemp);
         vec3 spektralWeiss = mix(vec3(1.0, 0.99, 0.96), vec3(0.94, 0.91, 1.0), vSpektral / 6.0);
-        vec3 kernFarbe = mix(vCol, spektralWeiss, clamp(core * 0.88, 0.0, 1.0));
-        vec3 col = kernFarbe * mix(1.15 + core * 0.65 + spikes * 0.4, 0.60, vUnschaerfe) * vFunkeln;
+        vec3 kernFarbe = mix(vCol, bbWhite, clamp(core * 1.2, 0.0, 1.0));
+        vec3 haloFarbe = mix(vCol, spektralWeiss, 0.6);
+        vec3 col = mix(haloFarbe, kernFarbe, core * 0.9) * (1.0 + core * 0.5 + spikes * 0.35) * vFunkeln;
+        // Hauptsterne leicht boostern
+        col *= mix(1.0, 1.15, vIstHaupt);
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -177,6 +257,10 @@ export function gibSternPositionen() {
 
 export function gibSpektralDaten() {
   return _spektralDaten;
+}
+
+export function gibMagnituden() {
+  return _magnituden;
 }
 
 export function erzeugeDoppelsternsysteme(szene) {
@@ -360,7 +444,9 @@ export function aktualisiereHimmel(dt = 0.016) {
 export function highlightSternbilderIn3D(sternbilder = []) {
   if (!_sternMeshRef || !_sternMeshRef.geometry) return;
   const groesseAttr = _sternMeshRef.geometry.getAttribute("aGroesse");
-  if (!groesseAttr) return;
+  const magnitudeAttr = _sternMeshRef.geometry.getAttribute("aMagnitude");
+  const istHauptAttr = _sternMeshRef.geometry.getAttribute("aIstHaupt");
+  if (!groesseAttr || !magnitudeAttr) return;
   const hervorgehoben = new Set();
   sternbilder.forEach(sb => {
     (sb?.indices || []).forEach(([a, b]) => {
@@ -369,9 +455,10 @@ export function highlightSternbilderIn3D(sternbilder = []) {
     });
   });
   for (let i = 0; i < Math.min(600, groesseAttr.count); i++) {
-    const klassenId = _spektralDaten[i] ?? 4;
-    const basis = (OBAFGKM_KLASSEN[klassenId]?.groesse || 2.4) * 1.35;
-    groesseAttr.array[i] = hervorgehoben.has(i) ? basis * 1.45 : basis;
+    const mag = magnitudeAttr.array[i] ?? 5.0;
+    const istHaupt = istHauptAttr?.array[i] ?? 0.0;
+    const basis = magnitudeZuGroesse(mag, 2.4);
+    groesseAttr.array[i] = hervorgehoben.has(i) ? basis * 1.5 : basis;
   }
   groesseAttr.needsUpdate = true;
 }
