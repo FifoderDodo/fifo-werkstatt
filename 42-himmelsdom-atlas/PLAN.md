@@ -130,6 +130,7 @@
 - [x] M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
 - [x] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
 - [x] M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
+- [ ] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
 - [ ] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
 ## Nächstes Mal
