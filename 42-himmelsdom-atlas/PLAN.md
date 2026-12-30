@@ -128,9 +128,9 @@
 ## Meilensteine Version 318 (Nächste Hauptversion)
 - [x] Politur: Komposition & HUD entschlacken (kompakteres Katalog-HUD, nähere Start-Kamera für vollflächigen Sternenhimmel), UIOverlay & AtlasExport einbinden sowie ungenutzten Code entfernen.
 - [x] M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
-- [ ] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
+- [x] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
 - [ ] M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - [ ] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
 ## Nächstes Mal
-Die Entkopplung über `app.js` als zentraler Composition-Layer (`buehne`, `SceneBootstrap`, `UIOverlay`, `initialisiereKarte`, `Store`) samt Fixed-Timestep-Loop und besser sichtbaren Sternen/Linien lief sauber durch. Beim nächsten Meilenstein M281 konsolidiere ich die Shader-Registry und Uniform-Assets direkt in `RenderPipeline`, um doppelte Registrierungen endgültig abzubauen.
+Die Konsolidierung der Shader-Registry, Uniform-Assets und des Hot-Reloads in `RenderPipeline` ist samt sichtbarem Pipeline-Panel und schärferen Sternpunkten umgesetzt. Beim nächsten Meilenstein M282 trenne ich die Sternenfeld- und Sternbild-Daten sauber über Store/Events von der View-Schicht.
