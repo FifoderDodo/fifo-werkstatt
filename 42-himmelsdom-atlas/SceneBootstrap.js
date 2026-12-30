@@ -1,6 +1,6 @@
 import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub } from "./himmel.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
-import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben, aktiviereSternFunkeln } from "./atmosphaere.js";
+import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
 import { initialisiereKatalog, initialisiereHoverTooltip, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
@@ -105,6 +105,10 @@ export class RenderPipeline {
       hotBadge.textContent = istReload
         ? `⚡ Pipeline: ${n} · v${this.reloadCount}`
         : `⚡ Pipeline: ${n}`;
+      if (istReload) {
+        hotBadge.style.borderColor = "rgba(80, 227, 194, 0.55)";
+        hotBadge.style.color = "#9ff5e2";
+      }
     }
   }
 
@@ -152,15 +156,10 @@ export class SceneBootstrap {
   initialisieren() {
     // 1. Shader & Atmosphäre
     initialisiereAtmosphaereUniforms(this.pipeline);
-    aktiviereSpektralFarben(true);
 
     // 2. Primäre Himmelskörper & Nebel
     const sterne = erzeugeSternenfeld(this.szene, 12000);
-    sterne.name = "HauptSternenfeld";
-    sterne.frustumCulled = false;
-    this.szene.add(sterne);
     setzeSternMeshRef(sterne);
-    aktiviereSternFunkeln(sterne);
     erzeugeDoppelsternsysteme(this.szene);
     erzeugeDeepSpaceNebel(this.szene);
     erzeugeZodiakalLicht(this.szene);
