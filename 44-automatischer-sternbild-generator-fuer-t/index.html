@@ -56,14 +56,13 @@ const info = document.createElement("div");
 info.style.cssText = [
   "position:fixed", "top:14px", "right:14px", "z-index:20",
   "padding:8px 14px", "border-radius:10px", "text-align:right",
-  "background:rgba(6, 10, 26, 0.48)",
-  "backdrop-filter:blur(10px)",
-  "border:1px solid rgba(150, 185, 255, 0.22)",
-  "box-shadow:0 4px 16px rgba(0, 0, 0, 0.35)",
-  "color:#d0dcf8", "font-family:system-ui, -apple-system, sans-serif",
+  "background:rgba(6, 10, 26, 0.36)",
+  "backdrop-filter:blur(8px)",
+  "border:1px solid rgba(150, 185, 255, 0.16)",
+  "color:#c8d8f8", "font-family:system-ui, -apple-system, sans-serif",
   "pointer-events:none"
 ].join(";");
-info.innerHTML = `<div style="font-weight:600;font-size:12px;letter-spacing:0.8px;color:#eef4ff;">✦ FIFOS STERNEN-ATLAS</div><div style="font-size:11px;opacity:0.75;margin-top:2px;">Ziehen: Drehen · Rad: Zoomen · Klick: Fokus</div>`;
+info.innerHTML = `<div style="font-weight:600;font-size:12px;letter-spacing:1px;color:#e6efff;">✦ FIFOS STERNEN-ATLAS</div><div style="font-size:11px;opacity:0.72;margin-top:3px;">Ziehen: Drehen · Rad: Zoomen · Klick: Fokus</div>`;
 document.body.appendChild(info);
 
 // Sanfte Rotation für räumliche Dynamik und optionale Kamera-Fahrt
