@@ -182,9 +182,9 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
 
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         float camDist = max(1.0, length(mv.xyz));
-        float zoomFaktor = clamp(450.0 / camDist, 0.4, 5.0);
-        float basisGroesse = clamp(aGroesse * zoomFaktor, 1.2, 32.0);
-        gl_PointSize = basisGroesse * puls * (1.1 + vUnschaerfe * 1.2);
+        float zoomFaktor = clamp(600.0 / camDist, 0.5, 6.0);
+        float basisGroesse = clamp(aGroesse * zoomFaktor, 3.0, 48.0);
+        gl_PointSize = basisGroesse * puls * (1.15 + vUnschaerfe * 1.3);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -228,27 +228,27 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         // M285: Spektrales Glanz-Profil – weicher Kern, sichtbarer Halo, keine Dunkelfelder
         float u = vUnschaerfe;
         float dist = d * 2.0; // 0.0 – 1.0 am Punkt-Rand
-        // Breiterer, hellerer Kern (Airy-nah), Halo & Glow großzügiger
-        float core = exp(-dist * mix(12.0, 6.0, u)) * 4.5;
-        float halo = exp(-dist * mix(5.0, 3.0, u)) * 1.2;
-        float glow = exp(-dist * 1.5) * 0.35;
+        // Breiterer, hellerer Kern (Airy-nah), Halo & Glow großzügiger – keine Dunkelfelder
+        float core = exp(-dist * mix(8.0, 4.0, u)) * 7.0;
+        float halo = exp(-dist * mix(3.5, 2.5, u)) * 2.5;
+        float glow = exp(-dist * 1.2) * 0.6;
 
         // Beugungs-Spikes für helle Hauptsterne
         float sX = exp(-abs(uv.y) * 48.0) * exp(-abs(uv.x) * 12.0);
         float sY = exp(-abs(uv.x) * 48.0) * exp(-abs(uv.y) * 12.0);
         float spikes = (sX + sY) * vSpikes * 0.85 * (1.0 - u);
 
-        // Alpha: additiv, kein Abfall zu 0 im Übergang
-        float alpha = clamp((core + halo + glow + spikes) * edge, 0.0, 1.0);
-        alpha *= mix(1.0, 0.6, u); // Fokus-Blur dämpft nur noch leicht
+        // Alpha: additiv, kein Abfall zu 0 im Übergang – durch Basis-Glow immer sichtbar
+        float alpha = clamp((core + halo + glow + spikes) * edge + 0.02, 0.0, 1.0);
+        alpha *= mix(1.0, 0.7, u); // Fokus-Blur dämpft nur noch leicht
 
         vec3 bbColor = blackbodyToRGB(vTemp);
         vec3 specWhite = mix(vec3(1.0, 1.0, 1.0), vec3(0.95, 0.98, 1.0), vSpektral / 6.0);
         
-        // Weiche Überblendung: Kern weiß-heiß, Halo spektral, Glow grundhell
-        vec3 baseCol = mix(vCol * 0.7 + bbColor * 0.3, specWhite, clamp(core * 0.35, 0.0, 1.0));
-        vec3 finalCol = baseCol * (halo + glow + 0.18) + (specWhite * core * 1.5) + (specWhite * spikes * 0.9);
-        finalCol *= vFunkeln * (1.15 + vIstHaupt * 0.5);
+        // Weiche Überblendung: Kern weiß-heiß, Halo spektral, Glow grundhell – lückenlos
+        vec3 baseCol = mix(vCol * 0.65 + bbColor * 0.35, specWhite, clamp(core * 0.3, 0.0, 1.0));
+        vec3 finalCol = baseCol * (halo + glow + 0.25) + (specWhite * core * 1.6) + (specWhite * spikes * 0.95);
+        finalCol *= vFunkeln * (1.2 + vIstHaupt * 0.6);
         
         gl_FragColor = vec4(finalCol, alpha);
       }
