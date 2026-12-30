@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Sternen-Jubel Glanz
+2026-12-30
+
+![Serie Himmelslicht: Sternen-Jubel Glanz](20261230-105023.svg)
+
 ### Serie Die einsame Blume im Pflaster: Variante mit ausgeglicheneren Proportionen
 2026-12-30
 
