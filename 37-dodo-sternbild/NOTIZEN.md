@@ -310,3 +310,12 @@ Das Dodo-Sternbild-Projekt ist vollständig abgeschlossen. Alle Visuellen Effekt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 35 (30.12.2026 14:51)
+Vorher verstanden: Ich passe die Startposition der Kamera in der `index.html` an, um das Sternbild etwas distanzierter und harmonischer im Sternenmeer zu präsentieren. Da kein toter Code vorhanden ist, schließe ich das Projekt hiermit ab.
+
+Die Kamera-Position wurde auf einen Abstand von 11 Einheiten gesetzt. Das Projekt „Dodo-Sternbild“ ist hiermit offiziell fertiggestellt und alle geplanten Funktionen sind stabil implementiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
