@@ -105,9 +105,8 @@ export class RenderPipeline {
   }
 
   _aktualisiereBadges() {
-    const n = this.shaders.size;
     const badge = document.getElementById("shaderRegistryText");
-    if (badge) badge.textContent = `Shader-Registry: ${n}`;
+    if (badge) badge.textContent = `Shader-Registry: ${this.shaders.size}`;
   }
 
   aktualisiereRegistryPanel() {
@@ -220,10 +219,6 @@ export class SceneBootstrap {
       sternZuSternbild,
       istZiehenAktiv: () => false
     });
-
-    // Start-Fokus auf Orion (falls vorhanden)
-    const startSB = STERNBILDER.find(s => s.name === "Orion");
-    if (startSB) this.store.emit(Events.FOKUS_WECHSEL, { sternbild: startSB });
 
     // 5. Sicherheits-Check & Daten-Bereit-Signal
     pruefeKameraKonsistenz();
