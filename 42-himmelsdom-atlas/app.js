@@ -5,16 +5,18 @@ import { initialisiereKarte } from "./infokarte.js";
 import { erzeugeSternenfeld } from "./himmel.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const { szene, kamera, renderer } = buehne(0x01030a);
+  const { szene, kamera, renderer } = buehne(0x020408);
   const ziel = new THREE.Vector3(0, 0, 0);
 
-  // Composition-Layer
+  // Starte Bootstrap und Generierung
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
-  erzeugeSternenfeld(szene, 12000);
   
-  // Kamera-Startposition auf die Mitte ausrichten und initialisieren
-  kamera.position.set(0, 0, 300);
+  // Erzeuge Sternenfeld direkt in die Szene
+  erzeugeSternenfeld(szene, 15000);
+  
+  // Sichtbare Kamera-Ausrichtung auf den Ursprung
+  kamera.position.set(0, 20, 100);
   kamera.lookAt(ziel);
 
   const uiOverlay = new UIOverlay(bootstrap.pipeline);
