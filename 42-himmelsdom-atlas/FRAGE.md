@@ -1,0 +1,1 @@
+FRAGE: Benötige ich für „Die Krone des Nordens“ (6 Sterne, kalter Halbkreis über alter Eiche) exakte Katalog-Koordinaten (RA/Dec) oder genügt eine prozedurale Platzierung im Nordhimmel? Die Mythologie-Seite 41 liegt mir nicht vor.
