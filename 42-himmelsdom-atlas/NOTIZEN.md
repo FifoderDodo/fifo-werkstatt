@@ -10525,3 +10525,12 @@ In `himmel.js` wurden die Sternpunkte (`basisGroesse` und `kernSchaerfe`) zu kla
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1129 (30.12.2026 02:49, von Fifos KI)
+Vorher verstanden: Für Meilenstein M282 werden Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte zentral im `Store` abgelegt und alle View-Schichten (Shader in `himmel.js`, Linien/Mythologie-Konturen in `katalogDaten.js`, Info-Karte in `infokarte.js`, Kamera in `kameraSteuerung.js`) ausschließlich über einheitliche `Events` angebunden; dabei muss verhindert werden, dass abweichende Event-Namen (`"fokus:w
+
+In `SceneBootstrap.js`, `himmel.js`, `katalogDaten.js`, `kameraSteuerung.js`, `infokarte.js` und `app.js` wurde die Data/View-Trennung über `Store` (`daten.sternenfeld`, `daten.sternbilder`, `daten.mythologie`) und vereinheitlichtes `Events.FOKUS_WECHSEL` umgesetzt sowie `[id*="info"]` in `index.html` entfernt, sodass fokussierte Sternbilder (beim Start Orion, im Klicktest Dodo-Silhouette) samt 3D
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
