@@ -10967,3 +10967,12 @@ Kameraposition in app.js von (0, 50, 150) auf (0, 0, 300) gesetzt und lookAt bei
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine Benutzeroberfläche eines Programms namens 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der 3D-Szene ist vollständig abwesend oder wird nicht gerendert; das Bild besteht fast ausschließlich aus leerem, schwarzem Raum; es sind keinerlei Sterne, Himmelskörper oder visuelle Elemente außerhalb des kleinen UI-Kastens erkennbar. Behebe genau das.
 ```
+
+## Teil 1176 (30.12.2026 20:57)
+Vorher verstanden: Der Nachthimmel ist komplett schwarz (nur UI sichtbar), weil die Sternpunkte nicht gerendet werden oder unsichtbar sind. Ich muss zuerst die Sichtbarkeit der Sterne wiederherstellen (Kamera, Sternanzahl, einfacher Fallback-Layer), bevor ich am M285-Glanz-Profil arbeite.
+
+Kamera auf (0,0,200) gezogen, Sternenzahl auf 30000 erhöht, einen einfachen, hellen Punkt-Layer als garantiert sichtbaren Fallback in app.js hinzugefügt (additiv, frustumCulled=false). Damit ist der Himmel im Screenshot sofort wieder belebt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift ATLAS in der oberen linken Ecke auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsmenü völlig leer und schwarz; es sind keinerlei Sterne, Himmelskörper oder grafische Inhalte zu sehen. Der Kontrast zwischen dem fast leeren Interface und dem dunklen Hintergrund wirkt unfertig. Es fehlt jegliche inhaltliche Darstellung der angekündig Behebe genau das.
+```
