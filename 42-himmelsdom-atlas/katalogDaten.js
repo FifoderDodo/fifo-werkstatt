@@ -364,7 +364,7 @@ export function zeigeMythologieKontur(sb, positionen, szene) {
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(punkte3D, 3));
 
-  const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0x88e5ff), 0.38);
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0x9ed0ff), 0.32);
   const lineMat = new THREE.ShaderMaterial({
     uniforms: {
       uFarbe: { value: farbeBase },
@@ -477,9 +477,9 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(() => 0.85 + Math.random() * 0.15), 1));
 
   const pipe = getPipe();
-    const mat = new THREE.ShaderMaterial({
+  const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uOp: { value: 0.95 },
+      uOp: { value: 0.92 },
       uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 }
     },
       vertexShader: `
@@ -503,10 +503,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.82, 1.0, abs(vEnde));
-        float fluss = 0.88 + 0.12 * sin(vEnde * 4.5 - uZeit * 1.2);
-        float alpha = uOp * (0.18 + vTiefe * 0.72) * vTiefenFade * kantenFade * fluss;
-        gl_FragColor = vec4(vC * 1.18, alpha * 0.68);
+        float kantenFade = 1.0 - smoothstep(0.85, 1.0, abs(vEnde));
+        float fluss = 0.90 + 0.10 * sin(vEnde * 4.0 - uZeit * 1.0);
+        float alpha = uOp * (0.22 + vTiefe * 0.68) * vTiefenFade * kantenFade * fluss;
+        gl_FragColor = vec4(vC * 1.12, alpha * 0.72);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
@@ -539,14 +539,14 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 28.0);
-          float ring = smoothstep(0.06, 0.014, abs(r - 0.62)) * 0.08;
-          float achsen = max(smoothstep(0.055, 0.008, abs(uv.x)), smoothstep(0.055, 0.008, abs(uv.y)));
-          float kreuz = achsen * exp(-r * 2.8) * smoothstep(0.96, 0.40, r);
-          float puls = 0.90 + 0.10 * sin(uZeit * 2.0);
-          float alpha = clamp((kern * 0.95 + ring + kreuz * 0.55) * vTiefe * 0.78 * puls, 0.0, 1.0);
-          if (alpha < 0.02) discard;
-          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.98, 0.92), clamp(kern * 0.90 + 0.20, 0.0, 1.0)), alpha);
+          float kern = exp(-r * r * 32.0);
+          float ring = smoothstep(0.05, 0.012, abs(r - 0.58)) * 0.06;
+          float achsen = max(smoothstep(0.045, 0.006, abs(uv.x)), smoothstep(0.045, 0.006, abs(uv.y)));
+          float kreuz = achsen * exp(-r * 3.2) * smoothstep(0.96, 0.38, r);
+          float puls = 0.92 + 0.08 * sin(uZeit * 2.0);
+          float alpha = clamp((kern * 0.98 + ring + kreuz * 0.50) * vTiefe * 0.82 * puls, 0.0, 1.0);
+          if (alpha < 0.015) discard;
+          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.99, 0.94), clamp(kern * 0.95 + 0.15, 0.0, 1.0)), alpha);
         }`,
       transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
     });
