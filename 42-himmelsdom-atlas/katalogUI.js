@@ -370,7 +370,6 @@ export class UIOverlay {
     this.datumEl = document.getElementById("datumAnzeige");
     this.srKnopf = document.getElementById("shaderRegistryKnopf");
     this.srPanel = document.getElementById("shaderRegistryPanel");
-    this.hotBadge = document.getElementById("shaderHotBadge");
     this.kontrastKnopf = document.getElementById("kontrastKnopf");
     this.a11yEl = document.getElementById("a11yText");
     this.katStatus = document.getElementById("katalogStatus");
@@ -407,17 +406,6 @@ export class UIOverlay {
         this.srPanel.style.display = istSichtbar ? "none" : "block";
         this.srKnopf.classList.toggle("aktiv", !istSichtbar);
         if (!istSichtbar && this.pipeline) this.pipeline.aktualisiereRegistryPanel();
-      });
-    }
-
-    if (this.hotBadge && this.pipeline) {
-      this.pipeline._aktualisiereBadges?.();
-      this.hotBadge.addEventListener("click", () => {
-        const n = this.pipeline.hotReload();
-        this.hotBadge.classList.remove("interaktion-ping");
-        void this.hotBadge.offsetWidth;
-        this.hotBadge.classList.add("interaktion-ping");
-        if (this.a11yEl) this.a11yEl.textContent = `Shader Hot-Reload: ${n} Shader aktualisiert`;
       });
     }
 
