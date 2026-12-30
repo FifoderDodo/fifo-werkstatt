@@ -6,25 +6,25 @@
   <title>Himmelsdom-Atlas</title>
     <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { background: radial-gradient(circle at center, #0a1122 0%, #02050e 100%); height: 100%; width: 100%; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
-    canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; background: #000; }
-    .hud-glas { background: rgba(2, 5, 15, 0.15); border: 1px solid rgba(140, 200, 255, 0.05); border-radius: 8px; backdrop-filter: blur(16px); color: #c0d8ff; transition: all 0.5s ease; overflow: hidden; }
+    html, body { background: #000; height: 100vh; width: 100vw; margin: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; width: 100%; height: 100%; background: #000; z-index: 1; }
+    .hud-glas { background: rgba(2, 5, 15, 0.4); border: 1px solid rgba(140, 200, 255, 0.1); border-radius: 8px; backdrop-filter: blur(8px); color: #c0d8ff; transition: all 0.5s ease; }
     .hud-glas:hover { background: rgba(5, 10, 25, 0.3); border-color: rgba(140, 200, 255, 0.2); }
     .hud-knopf { background: rgba(80, 140, 220, 0.05); color: #90b0ef; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 2px; cursor: pointer; padding: 2px 6px; font-size: 0.60rem; font-weight: 400; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.2); border-color: rgba(160, 220, 255, 0.4); color: #fff; }
-    #katalogContainer { position: absolute; top: 14px; left: 14px; width: 140px; max-height: 50vh; z-index: 500; padding: 8px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.25; pointer-events: auto; transition: opacity 0.8s ease, background 0.4s ease; border: 1px solid rgba(140, 200, 255, 0.08); border-radius: 6px; background: rgba(2, 5, 12, 0.2); backdrop-filter: blur(12px); }
-    #katalogContainer:hover { opacity: 0.95; background: rgba(4, 12, 28, 0.8); }
+    #katalogContainer { position: absolute; top: 14px; left: 14px; width: 176px; max-height: 85vh; z-index: 1000; padding: 10px; font-size: 0.64rem; display: flex; flex-direction: column; gap: 5px; opacity: 0.85; pointer-events: auto; transition: opacity 0.4s ease; border: 1px solid rgba(140, 200, 255, 0.18); border-radius: 8px; background: rgba(4, 12, 28, 0.75); backdrop-filter: blur(12px); }
+    #katalogContainer:hover { opacity: 0.96; background: rgba(4, 12, 28, 0.85); }
     #katalogContainer * { pointer-events: auto; }
-    .katalog-suche { width: 100%; background: rgba(4, 15, 35, 0.7); border: 1px solid rgba(140, 200, 255, 0.3); border-radius: 3px; color: #fff; padding: 6px 10px; font-size: 0.72rem; }
+    .katalog-suche { width: 100%; background: rgba(4, 15, 35, 0.7); border: 1px solid rgba(140, 200, 255, 0.3); border-radius: 3px; color: #fff; padding: 5px 8px; font-size: 0.70rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.8); outline: none; box-shadow: 0 0 8px rgba(140, 200, 255, 0.3); }
-    .filter-bar { display: flex; gap: 4px; margin: 6px 0; flex-wrap: wrap; }
-    .filter-chip { background: rgba(40, 80, 140, 0.25); border: 1px solid rgba(140, 200, 255, 0.2); color: #d0e8ff; border-radius: 3px; padding: 3px 8px; font-size: 0.68rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-weight: 500; }
+    .filter-bar { display: flex; gap: 4px; margin: 4px 0; flex-wrap: wrap; }
+    .filter-chip { background: rgba(40, 80, 140, 0.25); border: 1px solid rgba(140, 200, 255, 0.2); color: #d0e8ff; border-radius: 3px; padding: 2px 7px; font-size: 0.66rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-weight: 500; }
     .filter-chip:hover { background: rgba(80, 150, 255, 0.5); color: #fff; }
     .filter-chip.aktiv { background: rgba(100, 190, 255, 0.4); border-color: rgba(200, 240, 255, 0.7); color: #fff; box-shadow: 0 0 6px rgba(100, 190, 255, 0.4); }
-    .katalog-liste { flex: 1 1 auto; min-height: 140px; overflow-y: auto; scrollbar-width: thin; margin-top: 6px; border-top: 1px solid rgba(140, 200, 255, 0.15); padding-top: 6px; }
-    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border: none; border-radius: 3px; background: transparent; font-size: 0.72rem; color: #d8ecff; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; margin-bottom: 3px; font-weight: 400; }
-    .katalog-eintrag:hover { background: linear-gradient(90deg, rgba(60, 120, 220, 0.55), transparent); color: #ffffff; border-left-color: #90d0ff; padding-left: 12px; }
+    .katalog-liste { flex: 1 1 auto; min-height: 120px; overflow-y: auto; scrollbar-width: thin; margin-top: 4px; border-top: 1px solid rgba(140, 200, 255, 0.15); padding-top: 4px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border: none; border-radius: 2px; background: rgba(255,255,255,0.02); font-size: 0.70rem; color: #b8ccff; cursor: pointer; transition: all 0.2s; border-left: 2px solid rgba(140,200,255,0.2); margin-bottom: 2px; }
+    .katalog-eintrag:hover { background: rgba(80, 150, 255, 0.2); color: #fff; border-left-color: #90d0ff; padding-left: 8px; }
     .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.35); }
     .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.35); }
     .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.35); }
@@ -319,36 +319,17 @@
         if (!ziel) return;
 
         try {
-          const { berechneFokusDaten } = await import('./kameraSteuerung.js');
-          if (berechneFokusDaten) {
-            const { zentrum, radius } = berechneFokusDaten(ziel, new THREE.Vector3());
-            
-            // setzeTiefenFokus aus himmel.js importieren
-            const { setzeTiefenFokus: setzeTF } = await import('./himmel.js');
-            if (setzeTF) {
-              setzeTF(zentrum, radius * 1.3, 1.0);
-            }
-            
+          const { waehleSternbild } = await import('./kameraSteuerung.js');
+          if (waehleSternbild) {
+            waehleSternbild(ziel);
             const badge = document.getElementById("atlasStatus");
-            if (badge) badge.innerText = `🔭 Tiefen-Fokus: ${ziel.name} (Radius ${radius.toFixed(1)}) — Hintergrund weichgezeichnet`;
-            
-            // Visueller Ping auf Grid-Toggle
-            const gridToggle = document.getElementById('atlasGridToggle');
-            if (gridToggle) gridToggle.classList.add('interaktion-ping');
-            
-            // Kamera sanft zum Fokus bewegen
-            if (window.__bootstrap?.kamera && window.__bootstrap?.steuerZiel) {
-              const richtung = zentrum.clone().normalize();
-              const kameraZiel = richtung.multiplyScalar(120);
-              window.__bootstrap.kamera.position.lerp(kameraZiel, 0.02);
-              window.__bootstrap.steuerZiel.lerp(richtung.multiplyScalar(10), 0.02);
-            }
+            if (badge) badge.innerText = `🔭 Tiefen-Fokus: ${ziel.name}`;
           }
         } catch (e) {
           console.warn('Tiefen-Fokus Fehler:', e);
         }
       };
-      setTimeout(versucheTiefenFokus, 3000);
+      setTimeout(versucheTiefenFokus, 1500);
     </script>
 </body>
 </html>
