@@ -41,17 +41,17 @@ export function initHimmel() {
   himmelGruppe.add(sternbilder);
 
   // Ruhige, dunkle Horizont-Silhouette am unteren Bildrand (Radius < Sternkugel, verdeckt Sterne darunter)
-  const erdeGeom = new THREE.SphereGeometry(350, 64, 24, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38);
+  const erdeGeom = new THREE.SphereGeometry(350, 64, 24, 0, Math.PI * 2, Math.PI * 0.66, Math.PI * 0.34);
   const erdeMat = new THREE.MeshBasicMaterial({ color: 0x020308, side: THREE.BackSide });
   szene.add(new THREE.Mesh(erdeGeom, erdeMat));
 
   // Zarter atmosphärischer Glow über dem Horizont – blendet weich in den Nachthimmel aus
-  const horGeom = new THREE.SphereGeometry(355, 64, 48, 0, Math.PI * 2, Math.PI * 0.20, Math.PI * 0.42);
+  const horGeom = new THREE.SphereGeometry(355, 64, 48, 0, Math.PI * 2, Math.PI * 0.22, Math.PI * 0.44);
   const horPos = horGeom.attributes.position;
   const horColors = new Float32Array(horPos.count * 3);
   for (let i = 0; i < horPos.count; i++) {
-    const h = horPos.getY(i) / 355; // von +0.81 (oben) bis -0.368 (Horizont)
-    const abstand = Math.max(0, (h + 0.368) / 0.55);
+    const h = horPos.getY(i) / 355; // von +0.77 (oben) bis -0.482 (Horizont)
+    const abstand = Math.max(0, (h + 0.482) / 0.55);
     const t = Math.pow(Math.max(0, 1 - abstand), 2.8);
     horColors[i * 3] = 0.04 * t;
     horColors[i * 3 + 1] = 0.10 * t;
