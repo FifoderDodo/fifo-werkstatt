@@ -1,13 +1,9 @@
 export function initialisiereAtmosphaereUniforms(params) { /* Platzhalter für Shader-Registry */ }
-export function konfiguriereBloomUniforms(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereGaswolkenUniforms(params) { /* Platzhalter für Shader-Registry */ }
 export function konfiguriereSternLOD(params) { 
   if (params && typeof params.nahDistanz === 'number') {
     window._sternLODState = params;
   }
-}
-export function justiereClusterHalo(params) { 
-  window._clusterHaloState = params;
 }
 export function konfiguriereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
 export function justiereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
