@@ -111,8 +111,11 @@
         </button>
       </div>
     </details>
-    <details id="perfPanel" style="margin-top: 1px; padding-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.06);">
-      <summary style="font-size: 0.58rem; color: #c8dcf8; cursor: pointer; user-select: none;">📊 Performance</summary>
+    <details id="perfPanel" open style="margin-top: 1px; padding-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.06);">
+      <summary style="font-size: 0.58rem; color: #c8dcf8; cursor: pointer; user-select: none;">📊 Frame-Budget (60Hz)</summary>
+      <div style="width: 100%; height: 3px; background: rgba(130, 185, 255, 0.14); border-radius: 2px; margin-top: 3px; overflow: hidden;">
+        <div id="perfBudgetBarFill" style="width: 12%; height: 100%; background: #50e3c2; transition: width 0.2s ease, background 0.2s ease;"></div>
+      </div>
       <div id="perfPanelContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; margin-top: 3px; font-size: 0.54rem; font-family: monospace;">
         <span style="color: #9abce8;">CPU Frame</span>
         <span id="perfCpuMs" style="color: #a4c4f8; text-align: right;">-- ms</span>
