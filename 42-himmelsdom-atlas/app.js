@@ -11,15 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
   
-  // Kamera-Startposition auf die Mitte des Sternenfeldes ausrichten
-  kamera.position.set(0, 0, 50);
+  // Kamera-Startposition auf die Mitte ausrichten und initialisieren
+  kamera.position.set(0, 0, 150);
   kamera.lookAt(ziel);
 
   const uiOverlay = new UIOverlay(bootstrap.pipeline);
   bootstrap.uiOverlay = uiOverlay;
   initialisiereKarte();
 
-  // M283: Deterministischer 60-Hz-Fixed-Timestep-Loop mit GPU-Timing & Speicher-Profiling
+  // Deterministischer 60-Hz-Loop zur Synchronisation von Bootstrap und Performance
   const FIXED_DT = 1 / 60;
   const BUDGET_MS = 1000 / 60;
   const gl = renderer.getContext();
@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let steps = 0;
     while (perfState.akku >= FIXED_DT && steps < 4) {
       perfState.simZeitMs += BUDGET_MS;
-      bootstrap.update(perfState.simZeitMs, FIXED_DT);
+      if (bootstrap.update) bootstrap.update(perfState.simZeitMs, FIXED_DT);
       perfState.akku -= FIXED_DT;
       steps++;
     }
