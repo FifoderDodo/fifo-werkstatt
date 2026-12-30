@@ -10674,3 +10674,12 @@ Doppelte Sternerzeugung in app.js entfernt, Kameraposition optimiert und spektra
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'erzeugePipeline() {\n        this.szene = new THREE.Scene();\n        this.kamera ').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap, Store } from "./SceneBootstrap.js";\n\nconst perfState = ').)
 ```
+
+## Teil 1145 (30.12.2026 11:23)
+Vorher verstanden: Wir entfernen doppelte Stern-Erzeugungen in app.js, richten die Kamera auf den gefüllten Sternenhimmel aus und registrieren das spektrale Kern-Halo-Glanz-Profil in der RenderPipeline. Bei falscher Blickrichtung bleibt die Szene schwarz, was durch die korrigierte Kameraausrichtung sichergestellt wird.
+
+Redundantes Sternenfeld in app.js entfernt, Kameraausrichtung auf den Himmelsdom angepasst und Kern-Halo-Profile für leuchtende Sternpunkte eingebunden. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikations-Oberfläche (Atlas) in der oberen linken Ecke zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht sichtbar; das Bild ist nahezu komplett schwarz. Es gibt keinerlei astronomische Objekte, Sterne oder Teilchen zu erkennen. Die Benutzeroberfläche nimmt nur einen winzigen Bruchteil des Bildschirms ein und lässt den Großteil der Fläche ungenutzt. Das Fehlen jeglich Behebe genau das.
+```
