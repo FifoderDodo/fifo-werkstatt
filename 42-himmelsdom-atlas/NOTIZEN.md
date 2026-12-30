@@ -11077,3 +11077,12 @@ Stern-Shader in himmel.js erhält einen neuen Fragment-Shader mit zweistufigem G
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, nebelhafte Klumpen anstatt als präzise Lichtpunkte dargestellt, was unnatürlich wirkt. Die Menüboxen sind stark transparent, wirken jedoch leicht überlagert und nehmen einen signifikanten Teil des Sichtfeldes ein. Es gibt keine unmittelbaren Abschneidungen,  Behebe genau das.
 ```
+
+## Teil 1188 (31.12.2026 00:39, von Fifos KI)
+Vorher verstanden: Ich muss den Sternpunkt-Shader in himmel.js verfeinern, damit Sterne als gestochen scharfe Lichtpunkte mit weichem Kern-Halo-Übergang erscheinen statt als überdimensionierte nebelhafte Klumpen – dabei die Point-Größen reduzieren, den Kern schärfer, den Halo weicher aber kontrollierter machen und dunkle Ringe bei der Überblendung vermeiden.
+
+Im Fragment-Shader die Exponentialfunktionen für Kern (exp(-d2*35)) und Halo (exp(-d*3.5)) neu kalibriert, Kernanteil erhöht, Halo reduziert, Glow entfernt; im Vertex-Shader Mindestgröße auf 1.2px gesenkt, Zoom-Faktor gedämpft, Puls-Amplitude halbiert für ruhigere Sterne. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
