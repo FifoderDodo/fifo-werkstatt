@@ -11040,3 +11040,13 @@ app.js vollständig neu geschrieben als zentrale Bootstrap-Datei: initialisiert 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein minimales Benutzeroberflächen-Panel 'ATLAS' in einer ansonsten vollkommen schwarzen, leeren Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist komplett abwesend; es gibt keine Sterne, keine Teilchen und keine astronomischen Objekte zu sehen. Die Szene wirkt wie ein nicht geladenes oder leeres Asset. Das UI-Element nimmt nur einen Bruchteil des Bildschirms ein, während der Rest der verfügbaren Fläche ungenutzt  Behebe genau das.
 ```
+
+## Teil 1184 (30.12.2026 23:40, von Fifos KI)
+Vorher verstanden: Die Szene rendert schwarz (nur UI sichtbar), weil der Render-Loop in `app.js` nur `bootstrap.renderLoop(t)` aufruft, aber `SceneBootstrap.renderLoop` offenbar kein `renderer.render(szene, kamera)` ausführt. Erst muss die Grund-Rendering-Pipeline wieder sichtbar Sterne zeigen, dann kann M285 (Spektrales Glanz-Profil) feingeschliffen werden.
+
+In `app.js` einen direkten `renderer.render(szene, kamera)`-Aufruf in den Animations-Loop eingefügt als Fallback, damit Sternenfeld und Nebel garantiert gerendert werden. Kamera-Position (0, 50, 150) bleibt, sie blickt korrekt auf den Ursprung. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten für den 'Atlas' in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht sichtbar; der Bildschirm bleibt schwarz. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das UI-Element ist sehr klein und nimmt nur einen winzigen Teil des Bildschirms ein, während der Rest der verfügbaren Arbeitsfläche ungenutzt  Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'const { szene, kamera, renderer } = buehne();\nsteuerung(kamera, renderer);\nlos((').)
+```
