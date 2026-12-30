@@ -123,7 +123,7 @@
 - [x] Politur: HUD-Konsolidierung (Audit-Panel & Registry) & Bereinigung der Start-Sequenz.
 - [x] M277: Sichtbare Gravitations- und Dichtefilamente zwischen dichten Sternhaufen-Kernen (Plejaden, Hyaden, Praesepe).
 - [x] M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
-- [ ] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
+- [x] M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 
 ## Nächstes Mal
-Der spektrale Doppler-Effekt reagiert dynamisch auf die Kamerabewegung und färbt die Sterne bei schneller Fahrt ein. Beim nächsten Meilenstein M279 implementieren wir einen interaktiven Tiefen-Fokus, der den Hintergrund bei Sternbild-Inspektion weichzeichnet.
+Der interaktive Tiefen-Fokus schwenkt die Kamera nun automatisch auf das Zielsternbild, hebt dessen Sterne mit Beugungs-Spikes und Fokus-Retikel hervor und zeichnet den Hintergrund mit sanftem Schärfentiefe-Bokeh weich. Beim nächsten Mal entkoppeln wir das Inline-Skript aus `index.html` sauber in einen zentralen Einstiegspunkt.
