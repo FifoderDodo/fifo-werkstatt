@@ -128,134 +128,98 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
-  const uZeit = { value: 1.0 };
-  const uFokusPos = { value: new THREE.Vector3() };
-  const uFokusRadius = { value: 20.0 };
-  const uFokusAktiv = { value: 0.0 };
+      const uZeit = { value: 1.0 };
+      const uFokusPos = { value: new THREE.Vector3() };
+      const uFokusRadius = { value: 20.0 };
+      const uFokusAktiv = { value: 0.0 };
 
-  const pipe = getPipe();
-  const mat = new THREE.ShaderMaterial({
-    uniforms: {
-      uZeit: { value: 1.0 },
-      uFokusPos: { value: new THREE.Vector3() },
-      uFokusRadius: { value: 20.0 },
-      uFokusAktiv: { value: 0.0 }
-    },
-    vertexShader: `
-      attribute float aGroesse;
-      attribute vec3 color;
-      attribute float aSpektral;
-      attribute float aMagnitude;
-      attribute float aTemp;
-      attribute float aIstHaupt;
-      uniform float uZeit;
-      uniform vec3 uFokusPos;
-      uniform float uFokusRadius;
-      uniform float uFokusAktiv;
-      varying vec3 vCol;
-      varying float vUnschaerfe;
-      varying float vFunkeln;
-      varying float vSpektral;
-      varying float vSpikes;
-      varying float vMagnitude;
-      varying float vTemp;
-      varying float vIstHaupt;
-      varying float vPuls;
-      void main() {
-        vCol = color;
-        vSpektral = aSpektral;
-        vMagnitude = aMagnitude;
-        vTemp = aTemp;
-        vIstHaupt = aIstHaupt;
-        
-        float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
-        float pulsFreq = mix(1.0, 2.5, fract(sin(pulsPhase) * 43758.5453));
-        float puls = 0.90 + 0.12 * sin(uZeit * pulsFreq + pulsPhase);
-        vPuls = puls;
+      const pipe = getPipe();
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uZeit: { value: 1.0 },
+          uFokusPos: { value: new THREE.Vector3() },
+          uFokusRadius: { value: 20.0 },
+          uFokusAktiv: { value: 0.0 }
+        },
+        vertexShader: `
+          attribute float aGroesse;
+          attribute vec3 color;
+          attribute float aSpektral;
+          attribute float aMagnitude;
+          attribute float aTemp;
+          attribute float aIstHaupt;
+          uniform float uZeit;
+          uniform vec3 uFokusPos;
+          uniform float uFokusRadius;
+          uniform float uFokusAktiv;
+          varying vec3 vCol;
+          varying float vUnschaerfe;
+          varying float vFunkeln;
+          varying float vSpektral;
+          varying float vSpikes;
+          varying float vMagnitude;
+          varying float vTemp;
+          varying float vIstHaupt;
+          varying float vPuls;
+          void main() {
+            vCol = color;
+            vSpektral = aSpektral;
+            vMagnitude = aMagnitude;
+            vTemp = aTemp;
+            vIstHaupt = aIstHaupt;
+            
+            float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
+            float pulsFreq = mix(1.0, 2.5, fract(sin(pulsPhase) * 43758.5453));
+            float puls = 0.92 + 0.15 * sin(uZeit * pulsFreq + pulsPhase);
+            vPuls = puls;
 
-        vSpikes = smoothstep(0.0, 4.0, -aMagnitude) * aIstHaupt;
-        float distZuFokus = distance(position, uFokusPos);
-        vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
+            // Spikes für alle hellen Sterne (mag < 4), nicht nur Hauptsterne
+            vSpikes = smoothstep(4.0, 0.0, aMagnitude) * (0.6 + 0.4 * aIstHaupt);
+            float distZuFokus = distance(position, uFokusPos);
+            vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
-        float funkelnBasis = 0.94 + 0.06 * sin(uZeit * 3.2 + pulsPhase);
-        vFunkeln = funkelnBasis * puls;
+            float funkelnBasis = 0.92 + 0.08 * sin(uZeit * 3.2 + pulsPhase);
+            vFunkeln = funkelnBasis * puls;
 
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float camDist = max(1.0, length(mv.xyz));
-        float zoomFaktor = clamp(195.0 / camDist, 0.55, 2.3);
-        float maxPunkt = mix(15.0, 30.0, aIstHaupt);
-        float basisGroesse = clamp(aGroesse * 0.44 * zoomFaktor, 2.0, maxPunkt);
-        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.9);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vCol;
-      varying float vUnschaerfe;
-      varying float vFunkeln;
-      varying float vSpektral;
-      varying float vSpikes;
-      varying float vMagnitude;
-      varying float vTemp;
-      varying float vIstHaupt;
-      varying float vPuls;
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            float camDist = max(1.0, length(mv.xyz));
+            float zoomFaktor = clamp(180.0 / camDist, 0.6, 2.5);
+            float maxPunkt = mix(12.0, 24.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 0.85 * zoomFaktor, 1.8, maxPunkt);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.5);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vCol;
+          varying float vUnschaerfe;
+          varying float vFunkeln;
+          varying float vSpikes;
+          varying float vIstHaupt;
+          void main() {
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float d2 = dot(uv, uv) * 4.0;
+            if (d2 > 1.0) discard;
 
-      vec3 blackbodyToRGB(float T) {
-        float t = clamp(T / 10000.0, 0.1, 4.2);
-        vec3 c;
-        if (t < 0.66) {
-          c.r = 1.0;
-          c.g = 0.45 + 0.85 * t;
-          c.b = 0.0;
-        } else if (t < 1.5) {
-          c.r = 1.0;
-          c.g = 0.98;
-          c.b = 0.6 + 0.4 * (t - 0.66) / 0.84;
-        } else {
-          c.r = 1.05 - 0.15 * (t - 1.5);
-          c.g = 1.0;
-          c.b = 1.0;
-        }
-        return clamp(c, 0.0, 1.0);
-      }
+            float d = sqrt(d2);
+            float core = exp(-d2 * 20.0);
+            float halo = exp(-d * 4.0) * 0.5;
+            float glow = exp(-d * 2.0) * 0.2;
+            
+            float sX = exp(-abs(uv.y) * 40.0) * exp(-abs(uv.x) * 4.0);
+            float sY = exp(-abs(uv.x) * 40.0) * exp(-abs(uv.y) * 4.0);
+            float spikes = (sX + sY) * vSpikes * 0.6;
 
-      void main() {
-        vec2 uv = gl_PointCoord - vec2(0.5);
-        float d = length(uv);
-        if (d > 0.5) discard;
-
-        float edge = 1.0 - smoothstep(0.40, 0.50, d);
-
-        // M285: Spektrales Glanz-Profil – gestochen scharfer Kern, weicher spektraler Halo, keine Dunkelfelder
-        float u = vUnschaerfe;
-        float dist = d * 2.0; // 0.0 – 1.0 am Punkt-Rand
-        float core = exp(-dist * dist * mix(32.0, 10.0, u)) * 1.55;
-        float halo = exp(-dist * mix(4.2, 2.6, u)) * mix(0.48, 0.88, vIstHaupt);
-        float glow = exp(-dist * 2.0) * 0.16;
-
-        // Zarte 4-fach Beugungs-Spikes für helle Hauptsterne
-        float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 8.5);
-        float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 8.5);
-        float spikes = (sX + sY) * vSpikes * 0.95 * (1.0 - u);
-
-        float alpha = clamp((core + halo + glow + spikes) * edge, 0.0, 1.0);
-        alpha *= mix(1.0, 0.55, u);
-
-        vec3 bbColor = blackbodyToRGB(vTemp);
-        vec3 spektralFarbe = mix(vCol, bbColor, 0.25);
-        vec3 kernFarbe = mix(spektralFarbe, vec3(1.0), 0.86);
-
-        // Weiche Kern-Halo-Überblendung: weiß-heißer Kern geht nahtlos in spektralen Halo über
-        vec3 finalCol = kernFarbe * core + spektralFarbe * (halo + glow) + mix(spektralFarbe, vec3(1.0), 0.45) * spikes;
-        finalCol *= vFunkeln * (0.90 + vIstHaupt * 0.35) * edge;
-
-        gl_FragColor = vec4(finalCol, alpha);
-      }
-    `,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
+            float alpha = (core + halo + glow + spikes) * vFunkeln * 0.8;
+            vec3 color = mix(vCol * 0.8, vec3(1.0), core * 0.6 + spikes * 0.4);
+            
+            gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
   pipe?.registriereShader?.("HauptSternenfeld", mat, { typ: "Points", modul: "himmel" });
 
   const mesh = new THREE.Points(geo, mat);
