@@ -116,14 +116,16 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vUnschaerfe;
       varying float vFunkeln;
       varying float vSpektral;
+      varying float vSpikes;
       void main() {
         vCol = color;
         vSpektral = aSpektral;
+        vSpikes = smoothstep(3.4, 5.2, aGroesse);
         float distZuFokus = distance(position, uFokusPos);
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, distZuFokus) * uFokusAktiv;
-        vFunkeln = 0.97 + 0.03 * sin(uZeit * 1.4 + dot(position, vec3(0.19, 0.37, 0.29)));
+        vFunkeln = 0.96 + 0.04 * sin(uZeit * 1.4 + dot(position, vec3(0.19, 0.37, 0.29)));
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (120.0 / max(25.0, -mv.z)), 1.1, 4.6);
+        float basisGroesse = clamp(aGroesse * (135.0 / max(22.0, -mv.z)), 1.2, 7.2);
         gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.25);
         gl_Position = projectionMatrix * mv;
       }
@@ -133,16 +135,21 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vUnschaerfe;
       varying float vFunkeln;
       varying float vSpektral;
+      varying float vSpikes;
       void main() {
-        float d = length(gl_PointCoord - vec2(0.5));
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float d = length(uv);
         if (d > 0.5) discard;
-        float randWeich = 1.0 - smoothstep(0.18, 0.49, d);
-        float core = exp(-d * d * mix(95.0, 18.0, vUnschaerfe));
-        float halo = exp(-d * d * mix(26.0, 7.5, vUnschaerfe)) * mix(0.22, 0.26, vUnschaerfe);
-        float a = clamp((core + halo) * randWeich, 0.0, 1.0) * mix(1.0, 0.24, vUnschaerfe);
+        float randWeich = 1.0 - smoothstep(0.16, 0.49, d);
+        float core = exp(-d * d * mix(105.0, 18.0, vUnschaerfe));
+        float halo = exp(-d * d * mix(22.0, 7.5, vUnschaerfe)) * mix(0.28, 0.26, vUnschaerfe);
+        float spikeX = exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 7.0);
+        float spikeY = exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 7.0);
+        float spikes = (spikeX + spikeY) * 0.26 * vSpikes * (1.0 - vUnschaerfe);
+        float a = clamp((core + halo + spikes) * randWeich, 0.0, 1.0) * mix(1.0, 0.24, vUnschaerfe);
         vec3 spektralWeiss = mix(vec3(1.0, 0.99, 0.96), vec3(0.94, 0.91, 1.0), vSpektral / 6.0);
-        vec3 kernFarbe = mix(vCol, spektralWeiss, clamp(core * 0.85, 0.0, 1.0));
-        vec3 col = kernFarbe * mix(1.08 + core * 0.52, 0.60, vUnschaerfe) * vFunkeln;
+        vec3 kernFarbe = mix(vCol, spektralWeiss, clamp(core * 0.88, 0.0, 1.0));
+        vec3 col = kernFarbe * mix(1.15 + core * 0.65 + spikes * 0.4, 0.60, vUnschaerfe) * vFunkeln;
         gl_FragColor = vec4(col, a);
       }
     `,
