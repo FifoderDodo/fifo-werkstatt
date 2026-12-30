@@ -10543,3 +10543,12 @@ Politur-Meilenstein in PLAN.md eingefügt; tote Shader-Uniforms (`uScharfstellun
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1131 (30.12.2026 03:28, von Fifos KI)
+Vorher verstanden: Dieser Schritt schärft das Kern/Halo-Profil der Sternpunkte und Hauptstern-Marker gegen Überstrahlung, passt die HUD-Glas-Transparenz sowie die Katalog-Listen-Höhe auf `clamp(120px, 28vh, 175px)` an und entfernt das doppelte `shaderHotBadge` sowie die ungenutzte `vDistZuFokus`-Varying; dabei muss darauf geachtet werden, dass alle UI-Elemente bedienbar bleiben und keine Referenzen auf entfernte DOM
+
+Sternpunkt- und Hauptstern-Shader in `himmel.js` und `katalogDaten.js` gestrafft und gegen Überstrahlung geschärft, HUD-Glas-Transparenz und Katalog-Listen-Höhe (`clamp(120px, 28vh, 175px)`) in `index.html` angepasst, doppeltes `shaderHotBadge` in `index.html`/`SceneBootstrap.js`/`katalogUI.js` entfernt sowie den Politur-Meilenstein in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
