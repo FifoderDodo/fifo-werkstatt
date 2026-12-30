@@ -11031,3 +11031,12 @@ App-Einstieg repariert: SceneBootstrap initialisiert jetzt Szene, Sternenfeld, K
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Element 'ATLAS' in der oberen linken Ecke auf einem vollkommen schwarzen, leeren Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsmenü völlig leer. Es sind keine Sterne, Planeten oder astronomischen Objekte erkennbar, was das Kernziel der Szene verfehlt. Der schwarze Hintergrund wirkt nicht wie ein Nachthimmel, sondern wie ein fehlendes Rendering oder ein schwarzes Bild. Die Sze Behebe genau das.
 ```
+
+## Teil 1183 (30.12.2026 23:19, von Fifos KI)
+Vorher verstanden: Die Szene bleibt schwarz, weil app.js nur Performance-Monitoring enthält, aber keine 3D-Szene initialisiert (kein buehne-Aufruf, kein Sternenfeld, kein Render-Loop). Dieser Schritt ersetzt app.js durch einen echten Entry-Point, der Szene, Sterne, Kamera-Steuerung und UI korrekt aufbaut und den Loop startet.
+
+app.js vollständig neu geschrieben als zentrale Bootstrap-Datei: initialisiert buehne mit dunklem Nachthimmel, erzeugt 12000 Sterne über himmel.js, bindet Kamera-Steuerung und Katalog-UI ein, startet deterministischen Render-Loop über los(). (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein minimales Benutzeroberflächen-Panel 'ATLAS' in einer ansonsten vollkommen schwarzen, leeren Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist komplett abwesend; es gibt keine Sterne, keine Teilchen und keine astronomischen Objekte zu sehen. Die Szene wirkt wie ein nicht geladenes oder leeres Asset. Das UI-Element nimmt nur einen Bruchteil des Bildschirms ein, während der Rest der verfügbaren Fläche ungenutzt  Behebe genau das.
+```
