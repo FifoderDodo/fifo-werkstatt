@@ -155,23 +155,30 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vMagnitude;
       varying float vTemp;
       varying float vIstHaupt;
+      varying float vPuls;
       void main() {
         vCol = color;
         vSpektral = aSpektral;
         vMagnitude = aMagnitude;
         vTemp = aTemp;
         vIstHaupt = aIstHaupt;
-        // Spike-Threshold an Magnitude koppeln (nur helle Sterne)
+        
+        float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
+        float pulsFreq = mix(1.2, 3.5, fract(sin(pulsPhase) * 43758.5453));
+        float puls = 0.88 + 0.14 * sin(uZeit * pulsFreq + pulsPhase) + 0.08 * cos(uZeit * (pulsFreq * 1.8) + pulsPhase * 1.3);
+        vPuls = puls;
+
         vSpikes = smoothstep(-1.0, 3.5, -aMagnitude) * aIstHaupt;
         float distZuFokus = distance(position, uFokusPos);
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, distZuFokus) * uFokusAktiv;
-        // Szintillation: temperaturabhängig, hellere Sterne funkeln stärker
-        float funkelnBasis = 0.97 + 0.03 * sin(uZeit * 1.8 + dot(position, vec3(0.19, 0.37, 0.29)));
-        float funkelnTemp = mix(0.99, 1.02, clamp((aTemp - 3000.0) / 30000.0, 0.0, 1.0));
-        vFunkeln = funkelnBasis * funkelnTemp;
+
+        float funkelnBasis = 0.95 + 0.05 * sin(uZeit * 2.4 + pulsPhase);
+        float funkelnTemp = mix(0.98, 1.04, clamp((aTemp - 3000.0) / 30000.0, 0.0, 1.0));
+        vFunkeln = funkelnBasis * funkelnTemp * puls;
+
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (140.0 / max(20.0, -mv.z)), 1.0, 8.0);
-        gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.15);
+        float basisGroesse = clamp(aGroesse * (140.0 / max(20.0, -mv.z)), 1.0, 9.0);
+        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 1.15);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -184,7 +191,8 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
       varying float vMagnitude;
       varying float vTemp;
       varying float vIstHaupt;
-      // M284: Blackbody-Approximation für spektralreines Weiß im Kern
+      varying float vPuls;
+
       vec3 blackbodyToRGB(float T) {
         float t = clamp(T / 10000.0, 0.1, 4.2);
         vec3 c;
@@ -203,33 +211,39 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         }
         return clamp(c, 0.0, 1.0);
       }
+
       void main() {
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d = length(uv);
         if (d > 0.5) discard;
-        // Anti-Fuzzy: harter Rand, weicher Kern
-        float edge = 1.0 - smoothstep(0.42, 0.5, d);
-        // Kern: steil, weiß-heiß (Blackbody)
-        float coreSharp = mix(160.0, 60.0, vUnschaerfe);
-        float core = exp(-d * d * coreSharp);
-        // Halo: spektralfarbig, breit
-        float haloSharp = mix(28.0, 9.0, vUnschaerfe);
-        float halo = exp(-d * d * haloSharp) * mix(0.22, 0.18, vUnschaerfe);
-        // Beugungsspikes nur bei hellen Hauptsternen
-        float spikeX = exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 8.0);
-        float spikeY = exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 8.0);
-        float spikes = (spikeX + spikeY) * 0.22 * vSpikes * (1.0 - vUnschaerfe);
-        // Alpha: Kern dominant, Halo dezent
-        float a = clamp((core * 1.0 + halo * 0.6 + spikes) * edge, 0.0, 1.0);
+
+        float edge = 1.0 - smoothstep(0.40, 0.50, d);
+        
+        float coreSharp = mix(180.0, 70.0, vUnschaerfe);
+        float core = exp(-d * d * coreSharp) * vPuls;
+
+        float midGlow = exp(-d * 6.5) * 0.45 * (0.8 + 0.3 * vPuls);
+
+        float haloSharp = mix(24.0, 8.0, vUnschaerfe);
+        float halo = exp(-d * d * haloSharp) * mix(0.28, 0.20, vUnschaerfe);
+
+        float spikeX = exp(-abs(uv.y) * 36.0) * exp(-abs(uv.x) * 7.0);
+        float spikeY = exp(-abs(uv.x) * 36.0) * exp(-abs(uv.y) * 7.0);
+        float spikes = (spikeX + spikeY) * 0.26 * vSpikes * (1.0 - vUnschaerfe) * vPuls;
+
+        float a = clamp((core * 1.1 + midGlow + halo * 0.6 + spikes) * edge, 0.0, 1.0);
         a *= mix(1.0, 0.35, vUnschaerfe);
-        // Farbe: Kern -> Blackbody-Weiß, Halo -> Spektralfarbe
+
         vec3 bbWhite = blackbodyToRGB(vTemp);
-        vec3 spektralWeiss = mix(vec3(1.0, 0.99, 0.96), vec3(0.94, 0.91, 1.0), vSpektral / 6.0);
-        vec3 kernFarbe = mix(vCol, bbWhite, clamp(core * 1.2, 0.0, 1.0));
-        vec3 haloFarbe = mix(vCol, spektralWeiss, 0.6);
-        vec3 col = mix(haloFarbe, kernFarbe, core * 0.9) * (1.0 + core * 0.5 + spikes * 0.35) * vFunkeln;
-        // Hauptsterne leicht boostern
-        col *= mix(1.0, 1.15, vIstHaupt);
+        vec3 spektralWeiss = mix(vec3(1.0, 0.99, 0.96), vec3(0.92, 0.90, 1.0), vSpektral / 6.0);
+
+        vec3 kernFarbe = mix(vCol, bbWhite, clamp(core * 1.3, 0.0, 1.0));
+        vec3 haloFarbe = mix(vCol, spektralWeiss, 0.55);
+
+        vec3 col = mix(haloFarbe, kernFarbe, clamp(core * 0.85 + midGlow * 0.4, 0.0, 1.0));
+        col *= (1.0 + core * 0.6 + spikes * 0.4) * vFunkeln;
+
+        col *= mix(1.0, 1.18, vIstHaupt);
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -421,6 +435,8 @@ export function aktualisiereHimmel(dt = 0.016) {
     _sternMeshRef.rotation.y += dt * 0.0008;
     const pipe = getPipe();
     if (pipe) {
+      const uZeit = pipe.getUniform("uZeit");
+      if (uZeit) uZeit.value += dt;
       const k = 1.0 - Math.exp(-dt * 5.0);
       const uFokusPos = pipe.getUniform("uFokusPos");
       const uFokusRadius = pipe.getUniform("uFokusRadius");
