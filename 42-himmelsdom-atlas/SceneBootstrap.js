@@ -1,4 +1,5 @@
 import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub, bindeHimmelView } from "./himmel.js";
+import { initialisiereKarte } from "./infokarte.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung } from "./kameraSteuerung.js";
@@ -211,6 +212,7 @@ export class SceneBootstrap {
     if (katContainer) {
       initialisiereKatalog(STERNBILDER, katContainer, (sb) => this.store.emit(Events.FOKUS_WECHSEL, { sternbild: sb }));
     }
+    initialisiereKarte();
     initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({
       renderer: this.renderer,
