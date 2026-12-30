@@ -237,8 +237,7 @@ export class SceneBootstrap {
     this.renderer.render(this.szene, this.kamera);
   }
 
-  update(t, dt = 0.016) {
-    const start = performance.now();
+  update(t, dt = 0.0166667) {
     // Zentrale Uniform-Assets & Module deterministisch aktualisieren
     this.pipeline.updateUniform("uZeit", t * 0.001);
     aktualisiereHimmel(dt);
@@ -248,14 +247,8 @@ export class SceneBootstrap {
     aktualisiereAtmosphaere(this.kamera, dt);
     aktualisiereKameraSteuerung(dt);
 
-    // Kamera-Sicherung
-    if (Math.floor(t) % 100 === 0) pruefeKameraKonsistenz();
-
-    // M283: Performance-Profiling (Sampling alle 60 Frames)
-    if (Math.floor(t) % 1000 === 0) {
-      const ms = (performance.now() - start).toFixed(2);
-      const perf = document.getElementById("perfMonitor");
-      if (perf) perf.textContent = `${ms} ms | 60 FPS (100%)`;
-    }
+    // Deterministische Kamera-Sicherung alle 60 Fixed-Steps (1 Sekunde)
+    this._stepCount = (this._stepCount || 0) + 1;
+    if (this._stepCount % 60 === 0) pruefeKameraKonsistenz();
   }
 }
