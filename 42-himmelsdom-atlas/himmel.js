@@ -169,24 +169,24 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             vIstHaupt = aIstHaupt;
             
             float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
-            float pulsFreq = mix(1.0, 2.5, fract(sin(pulsPhase) * 43758.5453));
-            float puls = 0.92 + 0.15 * sin(uZeit * pulsFreq + pulsPhase);
+            float pulsFreq = mix(1.0, 2.2, fract(sin(pulsPhase) * 43758.5453));
+            float puls = 0.96 + 0.07 * sin(uZeit * pulsFreq + pulsPhase);
             vPuls = puls;
 
-            // Spikes für alle hellen Sterne (mag < 4), nicht nur Hauptsterne
-            vSpikes = smoothstep(4.0, 0.0, aMagnitude) * (0.6 + 0.4 * aIstHaupt);
+            // Spikes nur für sehr helle Sterne (mag < 3.5), feiner dosiert
+            vSpikes = smoothstep(3.5, 0.0, aMagnitude) * (0.5 + 0.3 * aIstHaupt);
             float distZuFokus = distance(position, uFokusPos);
             vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
-            float funkelnBasis = 0.92 + 0.08 * sin(uZeit * 3.2 + pulsPhase);
+            float funkelnBasis = 0.96 + 0.04 * sin(uZeit * 2.8 + pulsPhase);
             vFunkeln = funkelnBasis * puls;
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(180.0 / camDist, 0.6, 2.5);
-            float maxPunkt = mix(12.0, 24.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 0.85 * zoomFaktor, 1.8, maxPunkt);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.5);
+            float zoomFaktor = clamp(140.0 / camDist, 0.55, 2.0);
+            float maxPunkt = mix(10.0, 20.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 0.75 * zoomFaktor, 1.2, maxPunkt);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -202,16 +202,20 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             if (d2 > 1.0) discard;
 
             float d = sqrt(d2);
-            float core = exp(-d2 * 20.0);
-            float halo = exp(-d * 4.0) * 0.5;
-            float glow = exp(-d * 2.0) * 0.2;
+            // M285: Spektrales Glanz-Profil – scharfer Kern, weicher Halo, kein Dunkelfeld
+            float core = exp(-d2 * 35.0);                    // nadelscharfer Kern
+            float halo = exp(-d * 3.2) * 0.35;               // weicher, aber begrenzter Halo
+            float corona = exp(-d * 1.8) * 0.12;             // feine Corona für Licht-Aura
             
-            float sX = exp(-abs(uv.y) * 40.0) * exp(-abs(uv.x) * 4.0);
-            float sY = exp(-abs(uv.x) * 40.0) * exp(-abs(uv.y) * 4.0);
-            float spikes = (sX + sY) * vSpikes * 0.6;
+            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 3.5);
+            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 3.5);
+            float spikes = (sX + sY) * vSpikes * 0.5;
 
-            float alpha = (core + halo + glow + spikes) * vFunkeln * 0.8;
-            vec3 color = mix(vCol * 0.8, vec3(1.0), core * 0.6 + spikes * 0.4);
+            // Überblendung ohne Lücke: Kern geht nahtlos in Halo über
+            float alpha = (core + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.4);
+            // Weiß-heißer Kern, spektrale Farbe im Halo, Spikes additiv
+            vec3 color = mix(vCol * 0.7, vec3(1.0), core * 0.75 + spikes * 0.35);
+            color += vCol * halo * 0.6;
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
