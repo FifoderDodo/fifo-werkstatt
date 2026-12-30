@@ -15,8 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bootstrap.uiOverlay = uiOverlay;
   initialisiereKarte();
 
-  const startSB = (Store.get("daten.sternbilder") || []).find(s => s.name === "Orion");
-  if (startSB) Store.emit(Events.FOKUS_WECHSEL, { sternbild: startSB });
+  // Start-Fokus wird in SceneBootstrap.initialisieren() gesetzt
 
   Store.set("app.composition", {
     bootstrap: true,
