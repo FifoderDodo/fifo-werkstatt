@@ -1193,3 +1193,7 @@
 ## Version 295 – 30.12.2026
 - Meilenstein: M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
 - `SceneBootstrap.js` exponiert nun `sternbilder` und `sternPositionen`, `index.html` ruft in `versucheTiefenFokus` nach 1,5 s `waehleSternbild(ziel)` auf, `himmel.js` zeichnet fokussierte Sterne brillant und Hintergrundsterne mit weichem Gauß-Bokeh sowie einem filigranen Fokus-Ring, und `M279` ist in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+## Version 296 – 30.12.2026
+- Meilenstein: Politur: Komposition & HUD entschlacken (kompakteres Katalog-HUD, nähere Start-Kamera für vollflächigen Sternenhimmel), UIOverlay & AtlasExport einbinden sowie ungenutzten Code entfernen.
+- Katalog-HUD in `index.html` auf 156 px Breite und 62 vh Höhe kompaktiert, Start-Kameradistanz (`fernDistanz = 128`) für einen vollflächigen Sternenhimmel angepasst, `UIOverlay`, `initialisiereAtlasExport`, `aktualisiereStatus` sowie `aktualisiereLichtPfad` eingebunden und ungenutzte Funktionen (`gibAudioResonanz`, `justiereClusterHalo`, `konfiguriereBloomUniforms`, doppeltes `aktiviereSpektralFarb
