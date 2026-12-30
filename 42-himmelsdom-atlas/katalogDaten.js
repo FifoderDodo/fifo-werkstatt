@@ -429,9 +429,6 @@ export function aktualisiereMythologieKontur(dt = 0.016) {
   if (ud.mat) {
     ud.currentOp += (ud.targetOp - ud.currentOp) * Math.min(1.0, dt * 4.0);
     ud.mat.uniforms.uOpazitaet.value = ud.currentOp;
-    if (ud.mat.uniforms.uZeit) {
-      ud.mat.uniforms.uZeit.value += dt;
-    }
   }
 }
 
@@ -444,7 +441,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
 
   sternbilder.forEach((sb) => {
     if (!sb.indices || !positionen) return;
-    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0xdbeaff), 0.35);
+    const farbeBase = new THREE.Color(sb.farbe || 0x66aaff).lerp(new THREE.Color(0x9ec4ef), 0.78);
     const grad = new Map();
     for (const [a, b] of sb.indices) {
       if (positionen[a] && positionen[b]) {
@@ -506,10 +503,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.88, 1.0, abs(vEnde));
+        float kantenFade = 1.0 - smoothstep(0.82, 1.0, abs(vEnde));
         float fluss = 0.88 + 0.12 * sin(vEnde * 4.5 - uZeit * 1.2);
-        float alpha = uOp * (0.22 + vTiefe * 0.78) * vTiefenFade * kantenFade * fluss;
-        gl_FragColor = vec4(vC * 1.65, alpha * 0.90);
+        float alpha = uOp * (0.18 + vTiefe * 0.72) * vTiefenFade * kantenFade * fluss;
+        gl_FragColor = vec4(vC * 1.18, alpha * 0.68);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
