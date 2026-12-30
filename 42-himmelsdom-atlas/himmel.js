@@ -122,7 +122,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, vDistZuFokus) * uFokusAktiv;
         vFunkeln = 0.97 + 0.03 * sin(uZeit * 1.4 + dot(position, vec3(0.19, 0.37, 0.29)));
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (175.0 / max(25.0, -mv.z)), 1.9, 8.2);
+        float basisGroesse = clamp(aGroesse * (135.0 / max(25.0, -mv.z)), 1.2, 5.4);
         // Sanfte Bokeh-Vergrößerung im Unschärfebereich
         gl_PointSize = basisGroesse * (1.0 + vUnschaerfe * 1.35);
         gl_Position = projectionMatrix * mv;
@@ -137,13 +137,13 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
         // Steiler, weiß-heißer Sternkern mit zartem Spektral-Halo statt großer Farbpunkte
-        float randWeich = 1.0 - smoothstep(0.20, 0.5, d);
-        float kernSchaerfe = mix(48.0, 11.0, vUnschaerfe);
+        float randWeich = 1.0 - smoothstep(0.15, 0.48, d);
+        float kernSchaerfe = mix(72.0, 14.0, vUnschaerfe);
         float core = exp(-d * d * kernSchaerfe);
-        float halo = exp(-d * d * mix(14.0, 5.5, vUnschaerfe)) * mix(0.22, 0.28, vUnschaerfe);
-        float a = clamp((core + halo) * randWeich, 0.0, 1.0) * mix(1.0, 0.20, vUnschaerfe);
-        vec3 kernFarbe = mix(vCol, vec3(1.0, 0.99, 0.96), clamp(core * 0.85, 0.0, 1.0));
-        vec3 col = kernFarbe * mix(1.35 + core * 1.35, 0.65, vUnschaerfe) * vFunkeln;
+        float halo = exp(-d * d * mix(22.0, 6.5, vUnschaerfe)) * mix(0.16, 0.25, vUnschaerfe);
+        float a = clamp((core + halo) * randWeich, 0.0, 1.0) * mix(1.0, 0.22, vUnschaerfe);
+        vec3 kernFarbe = mix(vCol, vec3(1.0, 0.99, 0.96), clamp(core * 0.9, 0.0, 1.0));
+        vec3 col = kernFarbe * mix(1.45 + core * 1.45, 0.65, vUnschaerfe) * vFunkeln;
         gl_FragColor = vec4(col, a);
       }
     `,
