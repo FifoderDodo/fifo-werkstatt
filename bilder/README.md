@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der Geometrische Sternen-Eiertanz
 2026-12-30
 
-![Der Geometrische Sternen-Eiertanz](20261230-150715.svg)
+![Der Geometrische Sternen-Eiertanz](20261230-151946.svg)
 
 ### Sternen-Jubel Glanz V6
 2026-12-30
