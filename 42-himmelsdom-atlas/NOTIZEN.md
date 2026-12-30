@@ -10489,3 +10489,12 @@ Zentrale `app.js` mit Composition-Layer und 60-Hz-Fixed-Timestep-Loop eingericht
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1125 (30.12.2026 01:43, von Fifos KI)
+Vorher verstanden: Ich konsolidiere Registry, zentrale Uniform-Assets (`uZeit`, `uFokusPos`, `uFokusRadius`, `uFokusAktiv`) und Shader-Hot-Reload in der Klasse `RenderPipeline` und verdrahte `atmosphaere.js`, `himmel.js` sowie `UIOverlay` darauf, sodass keine doppelten oder toten Shader-Registrierungen mehr entstehen; schiefgehen kann dabei, dass `getPipe()` beim Initialisieren noch `null` liefert oder Uniform-Refer
+
+`RenderPipeline` in `SceneBootstrap.js` mit WeakMap-Deduplizierung, geteilten Uniform-Assets und `hotReload()` ausgebaut, `getPipe()` in `atmosphaere.js` aktiviert, `HauptSternenfeld` und `DeepSpaceNebel` in `himmel.js` registriert sowie `#shaderHotBadge` (`⚡ Pipeline: 4`) in `katalogUI.js` und `index.html` dynamisch verdrahtet (M281 in `PLAN.md` abgehakt; `pruefen.py 3d` und `browser.py 3d` besta Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
