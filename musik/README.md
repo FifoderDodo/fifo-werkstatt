@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdom-Flimmern bei Regen](2026-12-30T22-13-08.mid) ([Noten](2026-12-30T22-13-08.json)) | 2026-12-30 | 20 s | 96 bpm | klavier, bass, cello, glocken |
 | [Regen-Dodo Blues](2026-12-30T21-42-18.mid) ([Noten](2026-12-30T21-42-18.json)) | 2026-12-30 | 9 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Regen-Dodo Blues](2026-12-30T21-36-14.mid) ([Noten](2026-12-30T21-36-14.json)) | 2026-12-30 | 23 s | 84 bpm | klavier, bass, glocken, trommel |
 | [Sternenwiege](2026-12-30T20-37-54.mid) ([Noten](2026-12-30T20-37-54.json)) | 2026-12-30 | 56 s | 68 bpm | harfe, glocken, geige, cello, bass |
