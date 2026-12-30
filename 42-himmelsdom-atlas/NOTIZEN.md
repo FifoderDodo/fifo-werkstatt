@@ -10498,3 +10498,12 @@ Vorher verstanden: Ich konsolidiere Registry, zentrale Uniform-Assets (`uZeit`, 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1126 (30.12.2026 01:59, von Fifos KI)
+Vorher verstanden: Ich konsolidiere die Shader-Registry und Uniform-Assets in RenderPipeline, beseitige doppelte Registrierungen, stelle alle Uniform-Updates auf die Pipeline um und mache den Hot-Reload nach 3 Sekunden automatisch sichtbar (Badge-Update + Ping-Animation), damit der Meilenstein im Screenshot-Vergleich erkennbar ist.
+
+Uniform-Updates in himmel.js laufen jetzt über pipeline.updateUniform(), RenderPipeline ist zentrale Instanz, Auto-Hot-Reload nach 3s triggert sichtbaren Badge-Wechsel (v1) und Ping-Animation. M281 in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
