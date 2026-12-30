@@ -128,13 +128,18 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
+  const uZeit = { value: 1.0 };
+  const uFokusPos = { value: new THREE.Vector3() };
+  const uFokusRadius = { value: 20.0 };
+  const uFokusAktiv = { value: 0.0 };
+
   const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: pipe?.holeUniform("uZeit", 1.0) || { value: 1.0 },
-      uFokusPos: pipe?.holeUniform("uFokusPos", new THREE.Vector3()) || { value: new THREE.Vector3() },
-      uFokusRadius: pipe?.holeUniform("uFokusRadius", 20.0) || { value: 20.0 },
-      uFokusAktiv: pipe?.holeUniform("uFokusAktiv", 0.0) || { value: 0.0 }
+      uZeit,
+      uFokusPos,
+      uFokusRadius,
+      uFokusAktiv
     },
     vertexShader: `
       attribute float aGroesse;
@@ -177,8 +182,10 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         vFunkeln = funkelnBasis * funkelnTemp * puls;
 
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        float basisGroesse = clamp(aGroesse * (140.0 / max(20.0, -mv.z)), 1.0, 9.0);
-        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 1.15);
+        float camDist = max(1.0, length(mv.xyz));
+        float zoomFaktor = clamp(300.0 / camDist, 0.5, 4.0);
+        float basisGroesse = clamp(aGroesse * zoomFaktor, 2.5, 15.0);
+        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.7);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -433,25 +440,19 @@ export function aktualisiereHimmel(dt = 0.016) {
   if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
   if (_sternMeshRef) {
     _sternMeshRef.rotation.y += dt * 0.0008;
-    const pipe = getPipe();
-    if (pipe) {
-      const uZeit = pipe.getUniform("uZeit");
-      if (uZeit) uZeit.value += dt;
+    if (_sternMeshRef.material && _sternMeshRef.material.uniforms) {
+      const u = _sternMeshRef.material.uniforms;
+      if (u.uZeit) u.uZeit.value += dt;
       const k = 1.0 - Math.exp(-dt * 5.0);
-      const uFokusPos = pipe.getUniform("uFokusPos");
-      const uFokusRadius = pipe.getUniform("uFokusRadius");
-      const uFokusAktiv = pipe.getUniform("uFokusAktiv");
-      if (uFokusPos && uFokusRadius && uFokusAktiv) {
-        uFokusPos.value.lerp(_zielFokusPos, k);
-        uFokusRadius.value += (_zielFokusRadius - uFokusRadius.value) * k;
-        uFokusAktiv.value += (_zielFokusAktiv - uFokusAktiv.value) * k;
-        
-        // Fokus-Ring mitpulsieren lassen
-        if (_fokusRingMesh && _fokusRingMesh.visible) {
-          const pulse = 1.0 + Math.sin(performance.now() * 0.0015) * 0.08;
-          _fokusRingMesh.scale.setScalar((_zielFokusRadius / 20.0) * pulse);
-          _fokusRingMesh.material.opacity = 0.18 * uFokusAktiv.value * (0.7 + 0.3 * Math.sin(performance.now() * 0.003));
-        }
+      if (u.uFokusPos) u.uFokusPos.value.lerp(_zielFokusPos, k);
+      if (u.uFokusRadius) u.uFokusRadius.value += (_zielFokusRadius - u.uFokusRadius.value) * k;
+      if (u.uFokusAktiv) u.uFokusAktiv.value += (_zielFokusAktiv - u.uFokusAktiv.value) * k;
+      
+      // Fokus-Ring mitpulsieren lassen
+      if (_fokusRingMesh && _fokusRingMesh.visible) {
+        const pulse = 1.0 + Math.sin(performance.now() * 0.0015) * 0.08;
+        _fokusRingMesh.scale.setScalar((_zielFokusRadius / 20.0) * pulse);
+        _fokusRingMesh.material.opacity = 0.18 * (u.uFokusAktiv ? u.uFokusAktiv.value : 1.0) * (0.7 + 0.3 * Math.sin(performance.now() * 0.003));
       }
     }
   }
