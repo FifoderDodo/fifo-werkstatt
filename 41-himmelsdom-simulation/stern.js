@@ -109,9 +109,9 @@ export function erzeugeSternbilder() {
   const gruppe = new THREE.Group();
   const textur = holeSternTextur();
   const sternbilder = [
-    { name: "Orion", punkte: [[-0.45, -0.05, -0.85], [-0.22, -0.02, -0.90], [-0.36, -0.18, -0.88], [-0.32, -0.20, -0.89], [-0.28, -0.22, -0.89], [-0.44, -0.40, -0.80], [-0.20, -0.38, -0.82]], linien: [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [0, 1], [5, 6]], farbe: 0x88ccff, sternFarben: [0xff6644, 0x44aaff, 0xffffff, 0xffffff, 0xffffff, 0xffaa66, 0xffaa66] },
-    { name: "Plejaden", punkte: [[0.15, 0.45, -0.88], [0.18, 0.48, -0.86], [0.12, 0.42, -0.90], [0.22, 0.44, -0.87], [0.10, 0.46, -0.88], [0.20, 0.40, -0.89], [0.16, 0.50, -0.85]], linien: [], farbe: 0xaad4ff, sternFarben: [0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff] },
-    { name: "Fuhrmann", punkte: [[-0.10, 0.75, -0.65], [-0.25, 0.70, -0.68], [-0.35, 0.65, -0.68], [-0.15, 0.68, -0.72], [-0.05, 0.72, -0.68], [0.00, 0.78, -0.62]], linien: [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5]], farbe: 0xffeeaa, sternFarben: [0xffeeaa, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0xffeeaa] }
+    { name: "Orion", punkte: [[-0.45, 0.03, -0.85], [-0.22, 0.06, -0.90], [-0.36, -0.10, -0.88], [-0.32, -0.12, -0.89], [-0.28, -0.14, -0.89], [-0.44, -0.31, -0.80], [-0.20, -0.29, -0.82]], linien: [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [0, 1], [5, 6]], farbe: 0x88ccff, sternFarben: [0xff6644, 0x44aaff, 0xffffff, 0xffffff, 0xffffff, 0xffaa66, 0xffaa66] },
+    { name: "Plejaden", punkte: [[0.15, 0.42, -0.88], [0.18, 0.45, -0.86], [0.12, 0.39, -0.90], [0.22, 0.41, -0.87], [0.10, 0.43, -0.88], [0.20, 0.37, -0.89], [0.16, 0.47, -0.85]], linien: [], farbe: 0xaad4ff, sternFarben: [0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff, 0xaad4ff] },
+    { name: "Fuhrmann", punkte: [[0.38, 0.44, -0.80], [0.26, 0.38, -0.84], [0.18, 0.32, -0.86], [0.34, 0.34, -0.84], [0.43, 0.39, -0.80], [0.47, 0.46, -0.78]], linien: [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [5, 0]], farbe: 0xffeeaa, sternFarben: [0xffeeaa, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0xffeeaa] }
   ];
   sternbilder.forEach((sb) => {
     const sbgruppe = new THREE.Group();
@@ -120,12 +120,12 @@ export function erzeugeSternbilder() {
     const farben = new Float32Array(coords.length * 3);
     sb.sternFarben.forEach((c, i) => { const col = new THREE.Color(c); farben[i*3]=col.r; farben[i*3+1]=col.g; farben[i*3+2]=col.b; });
     punkteGeo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
-    sbgruppe.add(new THREE.Points(punkteGeo, new THREE.PointsMaterial({ size: 8.5, map: textur, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })));
+    sbgruppe.add(new THREE.Points(punkteGeo, new THREE.PointsMaterial({ size: 9.5, map: textur, vertexColors: true, transparent: true, opacity: 0.98, blending: THREE.AdditiveBlending, depthWrite: false })));
     if (sb.linien && sb.linien.length > 0) {
       const linienPunkte = [];
       sb.linien.forEach(([a, b]) => { linienPunkte.push(coords[a], coords[b]); });
       const linienGeo = new THREE.BufferGeometry().setFromPoints(linienPunkte);
-      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false });
+      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending, depthWrite: false });
       sbgruppe.add(new THREE.LineSegments(linienGeo, linienMat));
     }
     gruppe.add(sbgruppe);
@@ -134,23 +134,29 @@ export function erzeugeSternbilder() {
 }
 
 export function erzeugeSternschnuppe() {
-  const startPos = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize().multiplyScalar(STERN_RADIUS * 0.98);
+  // Bevorzugt im oberen, sichtbaren Himmelsbereich spawnen
+  const startPos = new THREE.Vector3(
+    (Math.random() - 0.5) * 1.4,
+    0.05 + Math.random() * 0.55,
+    -0.5 - Math.random() * 0.6
+  ).normalize().multiplyScalar(STERN_RADIUS * 0.98);
   const radial = startPos.clone().normalize();
   const tangential = new THREE.Vector3(-radial.z, 0, radial.x).normalize();
   if (tangential.lengthSq() < 0.1) tangential.set(0, 1, 0).cross(radial).normalize();
-  const winkel = (Math.random() - 0.5) * 0.6;
+  const winkel = (Math.random() - 0.5) * 0.8;
   const richtung = tangential.clone().applyAxisAngle(radial, winkel);
-  const laenge = 15 + Math.random() * 25;
-  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0), richtung.clone().multiplyScalar(-laenge)]);
-  const linie = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const laenge = 22 + Math.random() * 28;
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), richtung.clone().multiplyScalar(-laenge)]);
+  geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array([1, 1, 1, 0.15, 0.35, 0.65]), 3));
+  const linie = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
   linie.position.copy(startPos);
-  const geschw = 0.8 + Math.random() * 0.6;
-  return { mesh: linie, v: richtung.multiplyScalar(geschw), life: 1.0, maxLife: 1.0 };
+  const geschw = 0.75 + Math.random() * 0.55;
+  return { mesh: linie, v: richtung.multiplyScalar(geschw), life: 1.1, maxLife: 1.1 };
 }
 
 export function updateSternschnuppen(delta, gruppe) {
   const dt = delta * 0.001;
-  if (sternschnuppen.length < STERN_SCHNUPPEN_MAX && Math.random() < 0.015 * dt * 60) {
+  if (sternschnuppen.length === 0 || (sternschnuppen.length < STERN_SCHNUPPEN_MAX && Math.random() < 0.04 * dt * 60)) {
     const s = erzeugeSternschnuppe();
     gruppe.add(s.mesh);
     sternschnuppen.push(s);
@@ -158,9 +164,9 @@ export function updateSternschnuppen(delta, gruppe) {
   for (let i = sternschnuppen.length - 1; i >= 0; i--) {
     const s = sternschnuppen[i];
     s.mesh.position.add(s.v.clone().multiplyScalar(delta));
-    s.life -= dt * 0.6;
+    s.life -= dt * 0.55;
     const fade = Math.max(0, s.life / s.maxLife);
-    s.mesh.material.opacity = 0.9 * fade * fade;
+    s.mesh.material.opacity = 0.95 * fade * fade;
     if (s.life <= 0) { gruppe.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); sternschnuppen.splice(i, 1); }
   }
 }
