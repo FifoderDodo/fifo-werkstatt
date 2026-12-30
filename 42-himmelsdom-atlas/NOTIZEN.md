@@ -10908,3 +10908,12 @@ PLAN.md um „Fix: Kamera-Position & Render-Loop-Sichtbarkeit prüfen“ vor M28
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Element oben links ('ATLAS'), das den aktuellen Status anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Es ist absolut keine 3D-Szene oder Sternenhimmel erkennbar, die Fläche ist bis auf das kleine Bedienfeld leer und schwarz. Es gibt keine Sterne, keine Teilchen und kein visuelles Objekt, das die Funktion der Software belegen würde. Das UI-Element ist zwar nicht verdeckt, aber der Hauptinhalt der App Behebe genau das.
 ```
+
+## Teil 1170 (30.12.2026 19:30)
+Vorher verstanden: Ich verstärke die Sternpunkt-Helligkeit und -Größe im Shader drastisch, damit der Nachthimmel auch bei ungünstiger Kameraposition sofort sichtbar wird, und justiere das M285-Glanzprofil (Kern/Halo/Glow) auf weiche, lückenlose Überblendung ohne Dunkelfelder. Risiko: Zu große Punkte oder additive Überstrahlung erzeugen „weiße Flecken“ statt feiner Sterne.
+
+Vertex-Shader: Mindest-PointSize 2.0→3.0, Zoomfaktor-Basis 450→600, Clamp-Obergrenze 32→48. Fragment-Shader: Kern 4.5→7.0, Halo 1.2→2.5, Glow 0.35→0.6, Kern-Weite 12/6→8/4, Halo-Weite 5/3→3.5/2.5, Glow-Falloff 1.5→1.2; Basis-Helligkeit +0.18→+0.25 für lückenloses Profil.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
