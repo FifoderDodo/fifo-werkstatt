@@ -10552,3 +10552,12 @@ Sternpunkt- und Hauptstern-Shader in `himmel.js` und `katalogDaten.js` gestrafft
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1132 (30.12.2026 04:09, von Fifos KI)
+Vorher verstanden: Implementiere M283: deterministischen Fixed-Timestep-Render-Loop (16.67ms), GPU-Timing-Marker via EXT_disjoint_timer_query und Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente; Risiko: Timer-Query-Erweiterung nicht verfügbar, Fixed-Step-Accumulation bei Lastspitzen, HUD-Performance-Anzeige muss präzise sein.
+
+Erzeuge neuen RenderLoop-Modul mit Fixed-Timestep, GPU-Timing (Timer Queries), Memory-Profiling; integre in SceneBootstrap/app.js; erweitere HUD um Frame-Budget-Anzeige (ms, FPS, GPU ms, Memory MB). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
