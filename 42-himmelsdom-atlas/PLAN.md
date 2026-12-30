@@ -131,7 +131,7 @@
 - [x] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
 - [x] M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - [x] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
-- [ ] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
+- [x] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
 ## Nächstes Mal
-Die visuelle Schärfung der Sternpunkte und Hauptstern-Marker sowie die kompaktere Katalog-Höhe und das Entfernen des doppelten Pipeline-Badges unten rechts lassen den Nachthimmel deutlich ruhiger und klarer wirken. Beim nächsten Meilenstein M283 ergänze ich das Frame-Budget- und Speicher-Profiling direkt im deterministischen 60-Hz-Render-Loop.
+Der deterministische 60-Hz-Fixed-Timestep-Loop mit WebGL2-GPU-Timing-Markern, Frame-Budget-Balken und Heap-Profiling läuft stabil und ist direkt im HUD sichtbar, während die Beugungs-Spikes den Hauptsternen mehr Tiefe geben. Beim nächsten Schritt prüfe ich die visuellen Details der Sternbild-Linien und Nebelkontraste für noch mehr fotografische Brillanz.
