@@ -10683,3 +10683,13 @@ Redundantes Sternenfeld in app.js entfernt, Kameraausrichtung auf den Himmelsdom
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikations-Oberfläche (Atlas) in der oberen linken Ecke zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht sichtbar; das Bild ist nahezu komplett schwarz. Es gibt keinerlei astronomische Objekte, Sterne oder Teilchen zu erkennen. Die Benutzeroberfläche nimmt nur einen winzigen Bruchteil des Bildschirms ein und lässt den Großteil der Fläche ungenutzt. Das Fehlen jeglich Behebe genau das.
 ```
+
+## Teil 1146 (30.12.2026 11:30)
+Vorher verstanden: Der Schritt behebt das Problem der unsichtbaren Szene durch eine bessere Kameraposition und korrigiert den Sternen-Shader, um den "Black Hole"-Effekt durch ein spektrales Glanz-Profil (Kern-Halo) zu ersetzen. Schiefgehen könnte eine falsche Attribut-Bindung im Shader, die die Sterne erneut verschwinden lässt.
+
+Kamera in `app.js` für bessere Übersicht zurückgesetzt und `himmel.js` um einen spektralen Glanz-Shader mit Kern-Halo-Überblendung ergänzt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz ohne sichtbare Sterne oder astronomische Inhalte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptmangel ist die vollständige Abwesenheit des Bildinhalts (die Sterne oder das 3D-Modell fehlen komplett). Das Bild besteht zu über 95% aus einem schwarzen, leeren Hintergrund. Es ist kein visuelles Erlebnis vorhanden, da die Szene nicht geladen oder nicht gerendert wurde. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternenfeld(szene, anzahl = 12000) {\n    const geometrie = new T'), app.js (ALT-Text nicht genau einmal gefunden: 'import { buehne, steuerung } from "./buehne.js";\nimport { erzeugeSternenfeld } f').)
+```
