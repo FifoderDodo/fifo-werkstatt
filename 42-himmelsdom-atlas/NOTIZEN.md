@@ -10843,3 +10843,12 @@ In `himmel.js` wurde das Punkt-Material mit `onBeforeCompile` angepasst, um das 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1163 (30.12.2026 17:15)
+Vorher verstanden: Ich schärfe das visuelle Profil der Sterne (M285), indem ich den Fragment-Shader in `himmel.js` für ein intensiveres Kern-Halo-Glänzen optimiere und die Mindestgröße der Hintergrundsterne reduziere, um ein brillanteres, weniger grobes Himmelsbild zu erzielen. Dabei achte ich auf eine weiche additive Überblendung ohne harte Kanten oder Artefakte.
+
+Stern-Shader in `himmel.js` verfeinert (Kern-Profil geschärft, Farbmischung verbessert, Punktgröße-Untergrenze gesenkt). Meilenstein M285 in `PLAN.md` als erledigt markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
