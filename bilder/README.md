@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Rotwurm-Navigation zum digitalen Horizont
+2026-12-30
+
+![Rotwurm-Navigation zum digitalen Horizont](20261230-195819.svg)
+
 ### Serie Himmelsdom-Atlas: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung
 2026-12-30
 
