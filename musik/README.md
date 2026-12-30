@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Regen-Dodo Blues](2026-12-30T21-42-18.mid) ([Noten](2026-12-30T21-42-18.json)) | 2026-12-30 | 9 s | 108 bpm | klavier, bass, trommel, glocken |
 | [Regen-Dodo Blues](2026-12-30T21-36-14.mid) ([Noten](2026-12-30T21-36-14.json)) | 2026-12-30 | 23 s | 84 bpm | klavier, bass, glocken, trommel |
 | [Sternenwiege](2026-12-30T20-37-54.mid) ([Noten](2026-12-30T20-37-54.json)) | 2026-12-30 | 56 s | 68 bpm | harfe, glocken, geige, cello, bass |
 | [Atlas-Himmelsdom-Flimmern](2026-12-30T19-02-52.mid) ([Noten](2026-12-30T19-02-52.json)) | 2026-12-30 | 52 s | 74 bpm | klavier, bass, glocken |
