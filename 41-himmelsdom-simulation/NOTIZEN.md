@@ -568,3 +568,12 @@ Stern-Textur auf steilen Kern mit schnellem Abfall umgestellt (Canvas-Gradient),
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 63 (30.12.2026 02:40, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll die Sichtbarkeit und Brillanz der Sterne (inklusive Sternbilder und Sternschnuppen) durch eine ausgewogenere Lichtkern-Textur und größere Punktgrößen deutlich verbessern sowie dem Horizont durch eine zweite, ferne Gebirgskette mehr Tiefe verleihen; dabei darf die Szene nicht überladen oder klumpig wirken.
+
+Stern-Textur, Punktgrößen, Sternbild-Brillanz und Sternschnuppen-Schweife in stern.js optimiert sowie eine zweistufige Gebirgssilhouette am Horizont in himmel.js ergänzt; alle 17 Punkte in PLAN.md sind erledigt und im Browser geprüft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
