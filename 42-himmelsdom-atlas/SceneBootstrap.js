@@ -84,6 +84,8 @@ export class SceneBootstrap {
 
     // 3. Sternbilder, Linien & Katalog
     const sternPositionen = gibSternPositionen();
+    this.sternbilder = STERNBILDER;
+    this.sternPositionen = sternPositionen;
     gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sterne);
     const linienProSternbild = new Map();
     const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, this.szene, linienProSternbild);
