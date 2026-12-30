@@ -10624,3 +10624,12 @@ Sternen-Shader in himmel.js mit zoom-adaptiver Punktgrößen-Berechnung, steilem
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface-Overlay mit dem Titel 'ATLAS' in der oberen linken Ecke, das über einem ansonsten völlig schwarzen Bildschirm liegt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Das Bild ist fast komplett leer und dunkel, da die eigentliche 3D-Szene nicht gerendert wird. Die Sterne und Teilchen sind nicht sichtbar. Das Interface ist zwar funktional und nicht überladen, aber das Fehlen des Hauptinhalts macht es als 3D-Visualisierung unbrauchbar. Behebe genau das.
 ```
+
+## Teil 1140 (30.12.2026 09:33)
+Vorher verstanden: Ich sichere die Initialisierung der Shader-Uniforms in `himmel.js` ab, um Abstürze beim Rendern der 3D-Szene zu verhindern, und passe den Sternen-Vertex-Shader für zoom-adaptive, gestochen scharfe Sternpunkte ohne Artefakte an. Dadurch wird der 3D-Himmel wieder zuverlässig gerendert.
+
+Neue Meilensteine M284-M287 für Version 325 in PLAN.md eingetragen, M284 abgehakt; Uniform-Erstellung in `himmel.js` abgesichert und zoom-adaptive Point-Size-Berechnung verfeinert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
