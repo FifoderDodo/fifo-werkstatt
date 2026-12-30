@@ -130,8 +130,8 @@
 - [x] M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
 - [x] M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
 - [x] M282: Saubere Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Inhalte nur noch über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
-- [ ] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
+- [x] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
 - [ ] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
 ## Nächstes Mal
-Die Data/View-Trennung über `Store` und `Events.FOKUS_WECHSEL` verbindet nun Sternenfeld-Shader, Mythologie-Konturen, Reiselinien und die Info-Karte sauber miteinander, und durch Entfernen der zu breiten `[id*="info"]`-CSS-Regel ist auch die Info-Karte wieder klar sichtbar. Beim nächsten Meilenstein M283 messe ich die Frame-Zeiten und ergänze das Performance-Profiling für stabile 60 FPS.
+Die visuelle Schärfung der Sternpunkte und Hauptstern-Marker sowie die kompaktere Katalog-Höhe und das Entfernen des doppelten Pipeline-Badges unten rechts lassen den Nachthimmel deutlich ruhiger und klarer wirken. Beim nächsten Meilenstein M283 ergänze ich das Frame-Budget- und Speicher-Profiling direkt im deterministischen 60-Hz-Render-Loop.
