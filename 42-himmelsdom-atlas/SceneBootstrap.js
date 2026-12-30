@@ -196,9 +196,6 @@ export class SceneBootstrap {
     bindeHimmelView(this.store, Events);
     bindeSternbildView(this.store, Events, this.szene, linienProSternbild, sternPositionen, linienGruppe);
 
-    this.kamera.position.set(0, 5, 20);
-    this.kamera.lookAt(0, 0, 0);
-
     initialisiereKameraSteuerung({
       kamera: this.kamera,
       szene: this.szene,
