@@ -10976,3 +10976,12 @@ Kamera auf (0,0,200) gezogen, Sternenzahl auf 30000 erhöht, einen einfachen, he
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift ATLAS in der oberen linken Ecke auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Steuerungsmenü völlig leer und schwarz; es sind keinerlei Sterne, Himmelskörper oder grafische Inhalte zu sehen. Der Kontrast zwischen dem fast leeren Interface und dem dunklen Hintergrund wirkt unfertig. Es fehlt jegliche inhaltliche Darstellung der angekündig Behebe genau das.
 ```
+
+## Teil 1177 (30.12.2026 21:16)
+Vorher verstanden: Zuerst muss der schwarze Bildschirm repariert werden – Sterne sichtbar machen durch korrekte Kameraposition, funktionierendes Sternen-Shader-Material und ausreichende Helligkeit. Dann M285 implementieren: weiche Kern-Halo-Überblendung im Fragment-Shader für spektrale Sternpunkte ohne Dunkelfelder.
+
+Kamera weiter zurückgezogen (0, 30, 200), Sternen-Shader mit Airy-Disk-Kern + weichem Halo-Übergang implementiert, spektrale Farben nach OBAFGKM-Klasse, Mindestgröße für Sichtbarkeit sichergestellt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Bedienoberfläche auf einem komplett schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine Sterne oder Himmelskörper erkennbar, nur die Menü-Box ist sichtbar. Das Design wirkt durch den massiven schwarzen Raum ineffektiv und leer, da die eigentliche Funktion der Anwendung (das Anzeigen von Sternen) nicht stattfindet. Behebe genau das.
+```
