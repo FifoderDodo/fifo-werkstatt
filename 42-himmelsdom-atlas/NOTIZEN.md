@@ -10729,3 +10729,12 @@ Kamera-Positionierung auf (0, 0, 20) mit Zielpunkt [0, 0, 0] erzwungen und Spekt
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift 'ATLAS' und Steuerelementen, platziert auf einem komplett schwarzen Hintergrund ohne sichtbare Sterne oder astronomische ). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der größte Mangel ist die völlige Abwesenheit des Inhalts; die 3D-Szene ist leer. Es sind keine Sterne oder Teilchen erkennbar. Die Komposition ist unausgewogen, da das gesamte Bild bis auf das kleine Panel in der oberen linken Ecke schwarz ist. Es ist nichts abgeschnitten, aber das Fehlen des Himme Behebe genau das.
 ```
+
+## Teil 1151 (30.12.2026 12:51)
+Vorher verstanden: In diesem Schritt implementiere ich das spektrale Glanz-Profil (M285) mit weicher Kern-Halo-Überblendung und reduziere den Halo-Faktor von 0.4 auf 0.35 für schärfere Sternpunkte ohne dunkle Randartefakte. Risiko ist eine fehlerhafte Kameraausrichtung oder ein zu transparenter Render-Kontext, weshalb die Kamera sicher auf das Zentrum gerichtet und mit ausreichend Farbkraft initialisiert werden muss
+
+Den Halo-Faktor des Kern-Profils von 0.4 auf 0.35 leicht reduziert, um das Funkeln bei hoher Dichte schärfer zu definieren und dunkle Randfelder vollständig zu beseitigen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift 'ATLAS' und Steuerelementen vor einem vollständig schwarzen, leeren Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Himmelsdom zeigt keine Sterne oder Teilchen, das Bild ist komplett schwarz. Das Interface verdeckt nur einen kleinen Teil oben links, aber der Hauptinhalt (der Sternenhimmel) fehlt komplett, was eine leere und nutzlose Darstellung ergibt. Behebe genau das.
+```
