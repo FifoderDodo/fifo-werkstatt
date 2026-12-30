@@ -1,5 +1,5 @@
 import { buehne } from "./buehne.js";
-import { SceneBootstrap, Store } from "./SceneBootstrap.js";
+import { SceneBootstrap, Store, Events } from "./SceneBootstrap.js";
 import { UIOverlay } from "./katalogUI.js";
 import { initialisiereKarte } from "./infokarte.js";
 
@@ -15,10 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
   bootstrap.uiOverlay = uiOverlay;
   initialisiereKarte();
 
+  const startSB = (Store.get("daten.sternbilder") || []).find(s => s.name === "Orion");
+  if (startSB) Store.emit(Events.FOKUS_WECHSEL, { sternbild: startSB });
+
   Store.set("app.composition", {
     bootstrap: true,
     ui: true,
     audio: true,
+    dataViewSync: true,
     loop: "fixed-60hz"
   });
 
