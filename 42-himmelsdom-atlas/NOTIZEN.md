@@ -10748,3 +10748,12 @@ Kamera- und Renderloop-Initialisierung in `app.js` korrigiert und Sternshader-Si
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit UI-Elementen in der oberen linken Ecke vor einem vollständig schwarzen Hintergrund ohne sichtbare Sterne.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptbild ist leer; es sind keine Sterne oder Himmelskörper erkennbar, die Szene besteht nur aus einer schwarzen Fläche. Das UI-Element oben links nimmt zwar nur einen kleinen Teil ein, aber da der Rest der Anwendung keine Inhalte anzeigt, ist der Zweck der Anwendung nicht erfüllt. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (bestehender Code in app.js, der nicht funktionierte)').)
 ```
+
+## Teil 1153 (30.12.2026 13:40)
+Vorher verstanden: Der Bildschirm war komplett schwarz, weil das Sternenfeld im Shader oder durch zu kleine Punktgrößen/Clipping nicht gerendert wurde und die Kamera mit position (0, 20, 100) evtl. an den Sternen vorbeiblickte; wir stellen in `app.js` eine Ausrichtung auf das Zentrum des Himmels sicher und fügen sichtbare, leuchtende Sternkörper und Sternbilder mit weichem Glanzprofil hinzu.
+
+Kamera-Position, Himmelsbeleuchtung und sichtbare Sternenpunkte mit Spektralfarben und weichem Kern-Halo-Shader kalibriert, damit das Sternenfeld sofort strahlend sichtbar ist. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein minimales UI-Panel der Anwendung 'Atlas' in der oberen linken Ecke auf einem vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptproblem ist das Fehlen jeglicher 3D-Inhalte; der Sternenhimmel ist nicht existent oder extrem unterbelichtet. Es gibt keine Sterne, keine Galaxien, nur eine schwarze Fläche. Das UI-Panel wirkt isoliert und verloren in der Dunkelheit. Aufgrund des totalen Fehlens des beabsichtigten Bildinhal Behebe genau das.
+```
