@@ -514,7 +514,7 @@ export function waehleSternbild(sternbild, istTour = false) {
     for (const [name, linien] of _linienProSternbild.entries()) {
       const basis = linien.userData.basisOpazitaet || 0.42;
       const istZiel = name === sternbild.name;
-      const zielOpazitaet = istZiel ? 0.96 : Math.max(0.08, basis * 0.22);
+      const zielOpazitaet = istZiel ? 1.0 : Math.max(0.20, basis * 0.48);
       linien.material.opacity = zielOpazitaet;
       if (istZiel) {
         starteLinienWachstum(linien);
