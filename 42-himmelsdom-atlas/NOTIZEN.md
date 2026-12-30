@@ -10644,3 +10644,12 @@ Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface-Overlay mit L
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'perfState = {…}; uiPerf = {…}; sammleGpuQueries(); aktualisierePerfHud(jetzt)').)
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1142 (30.12.2026 10:19)
+Vorher verstanden: In diesem Schritt blenden wir das überlagernde Performance-Overlay aus, stellen die Kameraposition optimal ein und passen das Shader-Kernprofil der Sterne an, sodass der sternenklare 3D-Nachthimmel wieder vollkommen sichtbar erstrahlt. Schiefgehen könnte, dass ein zu steiler Shader-Abfall die Punkte erneut unsichtbar macht oder UI-Referenzen fehlgehen.
+
+Das störende Performance-HUD ausgeblendet, die Kamera auf ein ausgewogenes Sichtfeld eingestellt und den Sternpunkt-Shader für helle, plastische Sternfarben neu kalibriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
