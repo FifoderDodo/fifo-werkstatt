@@ -169,23 +169,22 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         vIstHaupt = aIstHaupt;
         
         float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
-        float pulsFreq = mix(1.2, 3.5, fract(sin(pulsPhase) * 43758.5453));
-        float puls = 0.88 + 0.14 * sin(uZeit * pulsFreq + pulsPhase) + 0.08 * cos(uZeit * (pulsFreq * 1.8) + pulsPhase * 1.3);
+        float pulsFreq = mix(1.0, 2.5, fract(sin(pulsPhase) * 43758.5453));
+        float puls = 0.90 + 0.12 * sin(uZeit * pulsFreq + pulsPhase);
         vPuls = puls;
 
-        vSpikes = smoothstep(-1.0, 3.5, -aMagnitude) * aIstHaupt;
+        vSpikes = smoothstep(0.0, 4.0, -aMagnitude) * aIstHaupt;
         float distZuFokus = distance(position, uFokusPos);
-        vUnschaerfe = smoothstep(uFokusRadius * 0.85, uFokusRadius * 2.8, distZuFokus) * uFokusAktiv;
+        vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
-        float funkelnBasis = 0.95 + 0.05 * sin(uZeit * 2.4 + pulsPhase);
-        float funkelnTemp = mix(0.98, 1.04, clamp((aTemp - 3000.0) / 30000.0, 0.0, 1.0));
-        vFunkeln = funkelnBasis * funkelnTemp * puls;
+        float funkelnBasis = 0.94 + 0.06 * sin(uZeit * 3.2 + pulsPhase);
+        vFunkeln = funkelnBasis * puls;
 
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         float camDist = max(1.0, length(mv.xyz));
-        float zoomFaktor = clamp(300.0 / camDist, 0.5, 4.0);
-        float basisGroesse = clamp(aGroesse * zoomFaktor, 3.5, 22.0);
-        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.7);
+        float zoomFaktor = clamp(450.0 / camDist, 0.4, 5.0);
+        float basisGroesse = clamp(aGroesse * zoomFaktor, 4.5, 32.0);
+        gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.8);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -224,34 +223,40 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         float d = length(uv);
         if (d > 0.5) discard;
 
-        float edge = 1.0 - smoothstep(0.42, 0.50, d);
+        float edge = 1.0 - smoothstep(0.44, 0.50, d);
         
-        float coreSharp = mix(24.0, 10.0, vUnschaerfe);
-        float core = exp(-d * d * coreSharp) * vPuls;
+        // M285: Spektrales Glanz-Profil mit weicher Kern-Halo-Überblendung
+        float coreSharp = mix(32.0, 12.0, vUnschaerfe);
+        float core = exp(-d * d * coreSharp);
 
-        float midGlow = exp(-d * 5.0) * 0.55 * (0.8 + 0.3 * vPuls);
+        float midGlow = exp(-d * 6.0) * 0.45;
 
-        float haloSharp = mix(8.0, 4.0, vUnschaerfe);
-        float halo = exp(-d * d * haloSharp) * mix(0.35, 0.25, vUnschaerfe);
+        float haloSharp = mix(10.0, 5.0, vUnschaerfe);
+        float halo = exp(-d * d * haloSharp) * 0.3;
 
-        float spikeX = exp(-abs(uv.y) * 28.0) * exp(-abs(uv.x) * 5.0);
-        float spikeY = exp(-abs(uv.x) * 28.0) * exp(-abs(uv.y) * 5.0);
-        float spikes = (spikeX + spikeY) * 0.35 * vSpikes * (1.0 - vUnschaerfe) * vPuls;
+        // Beugungs-Spikes für helle Hauptsterne
+        float spikeX = exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 6.0);
+        float spikeY = exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 6.0);
+        float spikes = (spikeX + spikeY) * 0.45 * vSpikes * (1.0 - vUnschaerfe);
 
-        float a = clamp((core * 1.2 + midGlow + halo * 0.8 + spikes) * edge, 0.0, 1.0);
-        a *= mix(1.0, 0.45, vUnschaerfe);
+        // Alpha-Komposition ohne Dunkelfelder
+        float alpha = clamp((core * 1.5 + midGlow + halo + spikes) * edge, 0.0, 1.0);
+        alpha *= mix(0.9, 0.4, vUnschaerfe);
 
-        vec3 bbWhite = blackbodyToRGB(vTemp);
-        vec3 spektralWeiss = mix(vec3(1.0, 0.99, 0.96), vec3(0.92, 0.90, 1.0), vSpektral / 6.0);
+        vec3 bbColor = blackbodyToRGB(vTemp);
+        vec3 spectralWhite = mix(vec3(1.0, 0.98, 0.95), vec3(0.93, 0.95, 1.0), vSpektral / 6.0);
 
-        vec3 kernFarbe = mix(vCol, bbWhite, clamp(core * 1.3, 0.0, 1.0));
-        vec3 haloFarbe = mix(vCol, spektralWeiss, 0.55);
+        // Hot-White Core blending into spectral halo
+        vec3 coreCol = mix(vCol, bbColor, clamp(core * 1.4, 0.0, 1.0));
+        vec3 haloCol = mix(vCol, spectralWhite, 0.6);
 
-        vec3 col = mix(haloFarbe, kernFarbe, clamp(core * 0.85 + midGlow * 0.4, 0.0, 1.0));
-        col *= (1.2 + core * 0.8 + spikes * 0.5) * vFunkeln;
+        vec3 finalCol = mix(haloCol, coreCol, clamp(core * 0.9 + midGlow * 0.5, 0.0, 1.0));
+        finalCol *= (1.3 + core * 0.7 + spikes * 0.8) * vFunkeln;
 
-        col *= mix(1.0, 1.25, vIstHaupt);
-        gl_FragColor = vec4(col, a);
+        // Zusätzlicher Glanz für Hauptsterne
+        finalCol *= mix(1.0, 1.35, vIstHaupt);
+        
+        gl_FragColor = vec4(finalCol, alpha);
       }
     `,
     transparent: true,
