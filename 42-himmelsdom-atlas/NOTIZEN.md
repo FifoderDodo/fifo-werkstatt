@@ -10702,3 +10702,12 @@ Spektrales Glanz-Profil im Stern-Shader mit stufenloser Kern-Halo-Farbmischung o
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer komplett leeren, schwarzen Darstellung des Himmelsraums, ergänzt durch ein kleines, schmales Bedienfeld in der obere). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der Sternenhimmel) ist vollkommen leer und schwarz, was die Grundfunktion der Anwendung zunichte macht. Es sind keine Sterne, Planeten oder sonstige astronomische Daten erkennbar. Die Benutzeroberfläche nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest der Flä Behebe genau das.
 ```
+
+## Teil 1148 (30.12.2026 12:00)
+Vorher verstanden: Der schwarze Bildschirm entstand durch zu starke Schärfentiefe/Fokus-Abdunkelung oder ein unpassendes Sternpunkt-Shader-Profil, das Hintergrundsterne ausblendete. Ich überarbeite das Glanz-Profil in `himmel.js` für eine weiche Kern-Halo-Überblendung ohne Dunkelfelder bei gewährtem AdditiveBlending und stelle sicher, dass die Kamera-Initialansicht das Sternenfeld sofort leuchtend zeigt.
+
+Spektrales Glanz-Profil mit gaußschem Kern und auslaufendem Halo in `himmel.js` geglättet sowie Tiefen-Fokus-Standard deaktiviert für volle Sichtbarkeit. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke auf einem vollkommen schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptbildschirmbereich ist komplett schwarz und zeigt keine Sterne oder Himmelskörper an, obwohl dies das Hauptmerkmal sein sollte. Die visuelle Darstellung ist bis auf das kleine Interface-Menü völlig leer. Behebe genau das.
+```
