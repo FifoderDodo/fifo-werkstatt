@@ -1189,3 +1189,7 @@
 ## Version 294 – 29.12.2026
 - Meilenstein: M278: Spektrales Doppler-Licht-Shifting bei dynamischer Kamerafahrt durch dichte Sternhaufen.
 - Kamera-Vektortracking im RenderLoop integriert, um die Bewegungsenergie in einen spektralen Doppler-Faktor für die Shader umzurechnen. Das Audit-Panel zeigt nun die aktuelle Doppler-Verschiebung und die Spektral-Kompensation in Echtzeit an. Den Fehler gleich repariert.
+
+## Version 295 – 30.12.2026
+- Meilenstein: M279: Interaktiver Tiefen-Fokus mit adaptiver Schärfentiefe für fokussierte Sternbilder im 3D-Dom.
+- `SceneBootstrap.js` exponiert nun `sternbilder` und `sternPositionen`, `index.html` ruft in `versucheTiefenFokus` nach 1,5 s `waehleSternbild(ziel)` auf, `himmel.js` zeichnet fokussierte Sterne brillant und Hintergrundsterne mit weichem Gauß-Bokeh sowie einem filigranen Fokus-Ring, und `M279` ist in `PLAN.md` abgehakt. Den Fehler gleich repariert.
