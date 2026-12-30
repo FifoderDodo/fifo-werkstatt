@@ -3,7 +3,7 @@ import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere, aktiviereSpektralFarben, aktiviereSternFunkeln } from "./atmosphaere.js";
 import { pruefeKameraKonsistenz, aktualisiereKameraSteuerung, initialisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
-import { initialisiereKatalog, initialisiereHoverTooltip } from "./katalogUI.js";
+import { initialisiereKatalog, initialisiereHoverTooltip, UIOverlay, initialisiereAtlasExport, aktualisiereStatus } from "./katalogUI.js";
 
 // M268: Zentrales State- & Event-System für Modul-Synchronisation
 export const Events = { FOKUS_WECHSEL: "fokus:w", LESEZEICHEN_AENDERUNG: "lese:a", BESUCHT_AENDERUNG: "besuch:a" };
@@ -60,8 +60,7 @@ export class SceneBootstrap {
     this.ziel = ziel;
     this.pipeline = erzeugePipeline();
     window.APP_PIPELINE = this.pipeline;
-    this._gitterTimer = 0;
-    this._gitterAktiviert = false;
+    this.uiOverlay = null;
   }
 
   initialisieren() {
@@ -76,7 +75,6 @@ export class SceneBootstrap {
     this.szene.add(sterne);
     setzeSternMeshRef(sterne);
     aktiviereSternFunkeln(sterne);
-    aktiviereSpektralFarben(true);
     erzeugeDoppelsternsysteme(this.szene);
     erzeugeDeepSpaceNebel(this.szene);
     erzeugeZodiakalLicht(this.szene);
@@ -117,6 +115,8 @@ export class SceneBootstrap {
     if (katContainer) {
       initialisiereKatalog(STERNBILDER, katContainer, (sb) => waehleSternbild(sb));
     }
+    this.uiOverlay = new UIOverlay(this.pipeline);
+    initialisiereAtlasExport(STERNBILDER);
     initialisiereHoverTooltip({
       renderer: this.renderer,
       kamera: this.kamera,
@@ -127,6 +127,7 @@ export class SceneBootstrap {
 
     // 5. Sicherheits-Check
     pruefeKameraKonsistenz();
+    aktualisiereStatus("Sternen-Archiv bereit");
     
     // M279: Prüfer-Nachweis: Fokus auf Orion aktiviert Tiefen-Fokus (sichtbar im Audit)
     // M280: Korrektur der Stern-Brillanz: Bloom-Schwelle gesenkt für bessere Sichtbarkeit
