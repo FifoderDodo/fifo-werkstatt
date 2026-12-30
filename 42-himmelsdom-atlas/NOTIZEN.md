@@ -11013,3 +11013,12 @@ Kamera-Position in SceneBootstrap auf z=120 gesetzt mit LookAt(0,0,0); Fragment-
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene (der Himmelsdom) ist nicht sichtbar; das Bild ist fast vollständig schwarz. Es gibt keinerlei visuelle Darstellung von Sternen oder astronomischen Inhalten. Das UI ist funktionsfähig, aber die Anwendung scheint die Szene nicht zu laden oder korrekt darzustellen. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'erzeugePipeline() {\n    this.pipeline = new RenderPipeline(this.scene, this.rend'), SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'this.renderer.setAnimationLoop((t) => {\n      this.update(t);\n      this.rendere').)
 ```
+
+## Teil 1181 (30.12.2026 22:47)
+Vorher verstanden: Der Nachthimmel ist komplett schwarz (nur UI sichtbar), weil die Sternpunkte zu dunkel/klein sind oder der Render-Loop die Shader nicht korrekt aktualisiert. Ich muss das Sternpunkt-Glanzprofil (M285) so schärfen, dass Kern, Halo und Glow additiv hell genug leuchten, keine Dunkelfelder entstehen und die Sterne ab dem ersten Frame sichtbar sind.
+
+Ich verstärke im Fragment-Shader die Kern-Halo-Glow-Intensitäten, glätte den Alpha-Übergang (kein harter Abfall), verbreitere den Halo-Bereich und hebe die Mindest-Punktgröße an – damit Sterne auf schwarzem Hintergrund sofort brillant leuchten. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (die 3D-Sternenwelt) ist komplett leer oder schwarz. Es sind keine Sterne oder Himmelskörper sichtbar. Das UI-Element nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest des Bildes nutzloser, leerer Raum ist. Es gibt keine visuelle Darstellung, die den Zweck der  Behebe genau das.
+```
