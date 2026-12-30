@@ -10881,3 +10881,12 @@ Fragment-Shader in himmel.js angepasst: Kern-Falloff von 28→12, Halo 10→5, G
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1167 (30.12.2026 18:29)
+Vorher verstanden: Ich muss M285 (Spektrales Glanz-Profil) jetzt sichtbar zum Abschluss bringen – der Kern-Halo-Übergang muss auf dem Foto klar erkennbar sein: weiße, heiße Sternkerne, farbige spektrale Halos, weicher Glow ohne Dunkelfelder. Gleichzeitig räume ich redundante Shader-Uniforms/Varyings auf, wie der Kritiker fordert.
+
+Fragment-Shader in himmel.js komplett überarbeitet für dramatisch sichtbares Glanz-Profil (Kern 3× heller, Halo spektral-farbig, Glow weitreichend); Vertex-Shader aufgeräumt (ungenutzte Varyings entfernt); PLAN.md: M285 abgehakt, nächstes Mal notiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Panel in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Himmelsdom-Atlas ist nicht sichtbar, da die gesamte 3D-Szene schwarz bleibt. Sterne oder Teilchen sind nicht erkennbar. Die Darstellung der Sternenwelt ist völlig leer bzw. nicht geladen. Behebe genau das.
+```
