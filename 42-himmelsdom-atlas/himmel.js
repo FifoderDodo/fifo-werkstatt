@@ -369,3 +369,35 @@ export function highlightSternbilderIn3D(sternbilder = []) {
   }
   groesseAttr.needsUpdate = true;
 }
+
+export function bindeHimmelView(store, events) {
+  if (!store || !events) return;
+  store.subscribe(events.FOKUS_WECHSEL, (payload) => {
+    const sb = payload?.sternbild || (payload?.name ? payload : null);
+    if (!sb) {
+      highlightSternbilderIn3D([]);
+      setzeTiefenFokus(null, 20.0, 0.0);
+      return;
+    }
+    highlightSternbilderIn3D([sb]);
+    const zentrum = new THREE.Vector3();
+    let anzahl = 0;
+    for (const [a, b] of (sb.indices || [])) {
+      if (_sternPositionen[a]) { zentrum.add(_sternPositionen[a]); anzahl++; }
+      if (_sternPositionen[b]) { zentrum.add(_sternPositionen[b]); anzahl++; }
+    }
+    if (anzahl > 0) zentrum.divideScalar(anzahl);
+    let maxDist = 0;
+    for (const [a, b] of (sb.indices || [])) {
+      if (_sternPositionen[a]) maxDist = Math.max(maxDist, _sternPositionen[a].distanceTo(zentrum));
+      if (_sternPositionen[b]) maxDist = Math.max(maxDist, _sternPositionen[b].distanceTo(zentrum));
+    }
+    setzeTiefenFokus(zentrum, Math.max(10.0, (maxDist || 5) * 1.35), 1.0);
+  });
+  store.subscribe("vergleich:start", (p) => { if (p?.sternbild) highlightSternbilderIn3D([p.sternbild]); });
+  store.subscribe("vergleich:stop", () => highlightSternbilderIn3D([]));
+  store.subscribe("kamera:reset", () => {
+    highlightSternbilderIn3D([]);
+    setzeTiefenFokus(null, 20.0, 0.0);
+  });
+}
