@@ -10534,3 +10534,12 @@ In `SceneBootstrap.js`, `himmel.js`, `katalogDaten.js`, `kameraSteuerung.js`, `i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1130 (30.12.2026 03:05, von Fifos KI)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M283 in PLAN.md ein und bereinige dann doppelten/toten Code, verbessere die visuelle Hierarchie (HUD-Transparenz, Sternpunkt-Brillanz) und straffe die Shader-Struktur – messbar an saubererem Nachthimmel und weniger DOM-Overlays.
+
+Politur-Meilenstein in PLAN.md eingefügt; tote Shader-Uniforms (`uScharfstellung`, `uGasSchichtungen`, `uGasWeichheit`) in himmel.js entfernt, doppelte Shader-Registry-Badge-Logik in SceneBootstrap.js bereinigt, HUD-Glasflächen in index.html transparenter und schlanker gemacht, Katalog-Container-Höhe gekappt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
