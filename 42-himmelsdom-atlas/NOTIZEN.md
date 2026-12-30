@@ -10663,3 +10663,14 @@ Spektrales Glanz-Profil im Stern-Shader mit steiler Kern-Funktion und weichem Ha
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Überschrift ATLAS auf einem ansonsten vollständig schwarzen Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptziel der Szene, den Sternenhimmel darzustellen, wurde komplett verfehlt, da dieser nicht sichtbar ist. Es ist lediglich ein Einstellungsmenü zu sehen, der Rest der Leinwand ist leer und dunkel. Da der Inhalt der Darstellung fehlt, wirkt die Szene wie ein technischer Fehler oder ein unfertig Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: "import { SceneBootstrap } from './SceneBootstrap.js';\n\nperfState = {…};\nuiPerf =").)
 ```
+
+## Teil 1144 (30.12.2026 10:43)
+Vorher verstanden: Wir entfernen den doppelten Sternenfeld-Aufruf in app.js und richten die Kamera optimal auf den Nachthimmel aus. Zusätzlich konfigurieren wir das spektrale Glanz-Profil der Sternpunkte mit weicher Kern-Halo-Überblendung und AdditiveBlending in SceneBootstrap, um Dunkelfelder und schwarze Artefaktboxen um Sterne vollständig auszuschließen.
+
+Doppelte Sternerzeugung in app.js entfernt, Kameraposition optimiert und spektrales Glanz-Profil (AdditiveBlending, depthWrite=false) in SceneBootstrap für leuchtende Kern-Halo-Sterne registriert. (Versuch verworfen)
+
+```
+ Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Panel in der oberen linken Ecke, das 'ATLAS' und Zeitsteuerungsoptionen anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der 3D-Szene ist nicht vorhanden oder nicht gerendert, da das Bild komplett schwarz ist. Die Szene ist leer und zeigt keine Sterne oder Teilchen. Das UI-Panel ist minimal und verdeckt nur einen winzigen Bruchteil, aber das Fehlen der eigentlichen Visualisierung macht das Produkt unbr Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'erzeugePipeline() {\n        this.szene = new THREE.Scene();\n        this.kamera ').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap, Store } from "./SceneBootstrap.js";\n\nconst perfState = ').)
+```
