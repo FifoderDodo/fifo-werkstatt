@@ -111,6 +111,27 @@
         </button>
       </div>
     </details>
+    <details id="perfPanel" style="margin-top: 1px; padding-top: 2px; border-top: 1px solid rgba(130, 185, 255, 0.06);">
+      <summary style="font-size: 0.58rem; color: #c8dcf8; cursor: pointer; user-select: none;">📊 Performance</summary>
+      <div id="perfPanelContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; margin-top: 3px; font-size: 0.54rem; font-family: monospace;">
+        <span style="color: #9abce8;">CPU Frame</span>
+        <span id="perfCpuMs" style="color: #a4c4f8; text-align: right;">-- ms</span>
+        <span style="color: #9abce8;">GPU Frame</span>
+        <span id="perfGpuMs" style="color: #a4c4f8; text-align: right;">-- ms</span>
+        <span style="color: #9abce8;">FPS</span>
+        <span id="perfFps" style="color: #50e3c2; text-align: right;">--</span>
+        <span style="color: #9abce8;">P95 / P99</span>
+        <span id="perfPercentiles" style="color: #ffd644; text-align: right;">-- / -- ms</span>
+        <span style="color: #9abce8;">Over Budget</span>
+        <span id="perfOverBudget" style="color: #ff9a9a; text-align: right;">--%</span>
+        <span style="color: #9abce8;">JS Heap</span>
+        <span id="perfHeap" style="color: #c8dfff; text-align: right;">-- MB</span>
+        <span style="color: #9abce8;">Heap Trend</span>
+        <span id="perfHeapTrend" style="color: #c8dfff; text-align: right;">-- MB/s</span>
+        <span style="color: #9abce8;">GPU Timer</span>
+        <span id="perfGpuAvail" style="color: #c8dfff; text-align: right;">--</span>
+      </div>
+    </details>
     <div id="atlasExportFortschritt" style="margin-top: 4px; display: none;">
       <div id="exportAktuell" style="font-size: 0.70rem;">Vorbereitung…</div>
     </div>
