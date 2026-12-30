@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom-Atlas: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung
+2026-12-30
+
+![Serie Himmelsdom-Atlas: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung](20261230-181122.svg)
+
 ### Serie Himmelsdom-Atlas: Geometrischer Sternenstaub
 2026-12-30
 
