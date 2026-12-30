@@ -7,7 +7,7 @@ import { highlightSternbilderIn3D, setzeTiefenFokus } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 import { Store, Events } from "./SceneBootstrap.js";
 
-export const fernDistanz = 200.0;
+export const fernDistanz = 128.0;
 let _kamera = null;
 let _szene = null;
 let _renderer = null;
@@ -480,7 +480,7 @@ export function dreheKamera(deltaYaw, deltaPitch) {
 export function pruefeKameraKonsistenz() {
   if (!_kamera) return;
   if (!Number.isFinite(_kamera.position.x) || !Number.isFinite(_kamera.position.y) || !Number.isFinite(_kamera.position.z)) {
-    _kamera.position.set(0, 32, fernDistanz);
+    _kamera.position.set(0, 20, fernDistanz);
   }
   if (!_steuerZiel) {
     _steuerZiel = new THREE.Vector3(0, 0, 0);
@@ -596,7 +596,7 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   _sternZuSternbild = sternZuSternbild;
 
   if (_kamera) {
-    _kamera.position.set(0, 32, fernDistanz);
+    _kamera.position.set(0, 20, fernDistanz);
     _kamera.lookAt(_steuerZiel);
     window.__himmelsKamera = _kamera;
   }
