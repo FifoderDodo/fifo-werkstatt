@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom im Regen: Der achte Versuch
+2026-12-30
+
+![Himmelsdom im Regen: Der achte Versuch](20261230-215346.svg)
+
 ### Rotwurm-Navigation zum digitalen Horizont
 2026-12-30
 
