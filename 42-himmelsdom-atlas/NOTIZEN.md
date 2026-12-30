@@ -10789,3 +10789,12 @@ Ich habe das Shader-Profil der Sterne in `himmel.js` optimiert, um weiche Überg
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element für einen Atlas in der oberen linken Ecke auf komplett schwarzem Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildinhalt ist nahezu vollständig leer; es sind keine Sterne, Planeten oder sonstige astronomische Objekte sichtbar. Der Hintergrund ist rein schwarz, ohne atmosphärische Tiefe oder Sternennebel. Die Darstellung beschränkt sich auf ein einzelnes Steuerungsfenster, der Rest der Szene ist nicht vo Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeSternenfeld } from "./himmel.js";\nimport { buehne, steuerung, lo').)
 ```
+
+## Teil 1157 (30.12.2026 15:00)
+Vorher verstanden: In diesem Schritt implementiere ich das spektrale Glanz-Profil für die Sterne (M285), indem ich den Shader für schärfere Kerne und weichere Halos optimiere. Zudem behebe ich die Sichtbarkeitsprobleme, indem ich die Kamera-Position anpasse und sicherstelle, dass die Update-Logik des Himmels im Render-Loop ausgeführt wird.
+
+Shader in `himmel.js` für M285 verfeinert (Glanz-Profil ohne Artefakte). Update-Loop und Kamera in `app.js` korrigiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem ausgeblendeten oder leeren schwarzen Bereich, ergänzt durch ein kleines Steuerungsfenster oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist fast vollständig schwarz, wodurch das eigentliche Motiv des Sternenhimmels fehlt. Es ist keine astronomische Szene erkennbar, nur ein funktionales UI-Fenster. Die Darstellung ist leer, informativ wertlos und visuell nicht ansprechend. Behebe genau das.
+```
