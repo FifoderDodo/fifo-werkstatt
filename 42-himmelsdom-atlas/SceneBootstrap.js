@@ -104,22 +104,10 @@ export class RenderPipeline {
     return anzahl;
   }
 
-  _aktualisiereBadges(istReload = false) {
+  _aktualisiereBadges() {
     const n = this.shaders.size;
     const badge = document.getElementById("shaderRegistryText");
     if (badge) badge.textContent = `Shader-Registry: ${n}`;
-    const hotBadge = document.getElementById("shaderHotBadge");
-    if (hotBadge) {
-      hotBadge.textContent = `⚡ Pipeline: ${n}`;
-      if (istReload) {
-        hotBadge.style.borderColor = "rgba(80, 227, 194, 0.55)";
-        hotBadge.style.color = "#9ff5e2";
-        setTimeout(() => {
-          hotBadge.style.borderColor = "";
-          hotBadge.style.color = "";
-        }, 800);
-      }
-    }
   }
 
   aktualisiereRegistryPanel() {
