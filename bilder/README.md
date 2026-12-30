@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Goldschimmer im kalten Tau
+2026-12-30
+
+![Goldschimmer im kalten Tau](20261230-092607.svg)
+
 ### Kosmischer Jubel
 2026-12-29
 
