@@ -13,11 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
   bootstrap.initialisieren();
   
   // Erzeuge Sternenfeld direkt in die Szene
-  erzeugeSternenfeld(szene, 15000);
+  erzeugeSternenfeld(szene, 18000);
   
-  // Sichtbare Kamera-Ausrichtung auf den Ursprung
-  kamera.position.set(0, 20, 100);
-  kamera.lookAt(ziel);
+  // Sichtbare Kamera-Ausrichtung: Etwas weiter weg für Überblick über den Dom
+  kamera.position.set(0, 80, 240);
+  kamera.lookAt(0, 0, 0);
 
   const uiOverlay = new UIOverlay(bootstrap.pipeline);
   bootstrap.uiOverlay = uiOverlay;
