@@ -110,12 +110,14 @@ export class RenderPipeline {
     if (badge) badge.textContent = `Shader-Registry: ${n}`;
     const hotBadge = document.getElementById("shaderHotBadge");
     if (hotBadge) {
-      hotBadge.textContent = istReload
-        ? `⚡ Pipeline: ${n} · v${this.reloadCount}`
-        : `⚡ Pipeline: ${n}`;
+      hotBadge.textContent = `⚡ Pipeline: ${n}`;
       if (istReload) {
         hotBadge.style.borderColor = "rgba(80, 227, 194, 0.55)";
         hotBadge.style.color = "#9ff5e2";
+        setTimeout(() => {
+          hotBadge.style.borderColor = "";
+          hotBadge.style.color = "";
+        }, 800);
       }
     }
   }
@@ -231,6 +233,10 @@ export class SceneBootstrap {
       istZiehenAktiv: () => false
     });
 
+    // Start-Fokus auf Orion (falls vorhanden)
+    const startSB = STERNBILDER.find(s => s.name === "Orion");
+    if (startSB) this.store.emit(Events.FOKUS_WECHSEL, { sternbild: startSB });
+
     // 5. Sicherheits-Check & Daten-Bereit-Signal
     pruefeKameraKonsistenz();
     this.store.emit(Events.DATEN_BEREIT, { sterne: sternPositionen.length, sternbilder: STERNBILDER.length });
@@ -254,10 +260,10 @@ export class SceneBootstrap {
     // M281: Auto-Hot-Reload-Demo nach 2.2 Sekunden (einmalig) sichtbar machen
     if (!this._hotReloadDemoDone && t > 2200) {
       this._hotReloadDemoDone = true;
-      const n = this.pipeline.hotReload();
+      this.pipeline.hotReload();
       const panel = document.getElementById("shaderRegistryPanel");
-      if (panel) panel.style.display = "block";
-      console.log(`[M281] Auto-Hot-Reload: ${n} Shader aktualisiert (v${this.pipeline.reloadCount})`);
+      if (panel) panel.style.display = "none"; // Panel standardmäßig ausgeblendet
+      console.log(`[M281] Auto-Hot-Reload: Shader aktualisiert (v${this.pipeline.reloadCount})`);
     }
   }
 }
