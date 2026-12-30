@@ -556,3 +556,81 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   if (szene) szene.add(group);
   return group;
 }
+
+const MYTHOS_VIGNETTEN_DATEN = {
+  "Zwillinge": "Kastor und Pollux, die unzertrennlichen Dioskuren, teilen sich ein Band aus sechs Sternen und fünf Lichtpfaden – ein Symbol ewiger Bruderschaft am Winterhimmel.",
+  "Orion": "Der mächtige Himmelsjäger schreitet mit funkelndem Dreistern-Gürtel durch die Winternacht, stets beobachtet vom Stier und begleitet von seinen Jagdhunden.",
+  "Stier": "Mit feurigem Auge Aldebaran und dem zarten Schimmer der Plejaden stürmt der himmlische Stier über die Ekliptik.",
+  "Großer Wagen": "Seit Jahrtausenden weist das markante Siebengestirn Seefahrern den Weg zum Polarstern und hütet den Nordhimmel.",
+  "Kassiopeia": "Das leuchtende Himmels-W der Königin Kassiopeia umkreist unermüdlich den Himmelspol."
+};
+
+export function baueMythologieDaten(sternbilder = STERNBILDER) {
+  const daten = {};
+  sternbilder.forEach((sb) => {
+    const sterne = new Set();
+    (sb.indices || []).forEach(([a, b]) => { sterne.add(a); sterne.add(b); });
+    const linien = (sb.indices || []).length;
+    const mythos = MYTHOS_VIGNETTEN_DATEN[sb.name] || sb.geschichte || "Ein uraltes Sternbild, dessen Legenden tief im Fundament des Himmelsdom-Atlas verwoben sind.";
+    const astronomie = `Das System ${sb.name} (${sb.latein || "Siderisches Objekt"}) verknüpft ${sterne.size} Lichtanker durch ${linien} energetische Pfade. Es bildet eine gravitative Einheit innerhalb der galaktischen Sektoren des Atlas.`;
+    const beobachtung = `Beobachte das Glühen der ${linien} Pfade. Die interaktive Sternpfad-Hervorhebung zeigt die organische Struktur, während der Zeit-Regler den Tanz des Bildes um den Himmelsnordpol offenbart.`;
+    const historie = `Historische Mythologie-Einbettung: In antiken Sternkatalogen verzeichnet als Lichtgestalt, deren siderische Verwurzelung durch ${sterne.size} Hauptanker und ${linien} mythologische Linien im Himmelsdom verewigt ist.`;
+    daten[sb.name] = {
+      name: sb.name,
+      latein: sb.latein || "",
+      farbe: sb.farbe || 0x88aaff,
+      anzahlSterne: sterne.size,
+      anzahlLinien: linien,
+      kapitel: [mythos, astronomie, beobachtung, historie]
+    };
+  });
+  return daten;
+}
+
+export function bindeSternbildView(store, events, szene, linienProSternbild, positionen, linienGruppe) {
+  if (!store || !events) return;
+  let letztesSB = null;
+
+  const berechneZentrum = (sb) => {
+    const z = new THREE.Vector3();
+    let n = 0;
+    for (const [a, b] of (sb?.indices || [])) {
+      if (positionen?.[a]) { z.add(positionen[a]); n++; }
+      if (positionen?.[b]) { z.add(positionen[b]); n++; }
+    }
+    return n > 0 ? z.divideScalar(n) : z;
+  };
+
+  store.subscribe(events.FOKUS_WECHSEL, (payload) => {
+    const sb = payload?.sternbild || (payload?.name ? payload : null);
+    if (!sb) {
+      entferneMythologieKontur(szene);
+      letztesSB = null;
+      return;
+    }
+
+    if (linienProSternbild && linienProSternbild.size > 0) {
+      for (const [name, linien] of linienProSternbild.entries()) {
+        const basis = linien.userData.basisOpazitaet || 0.42;
+        const istZiel = name === sb.name;
+        linien.material.opacity = istZiel ? 1.0 : Math.max(0.20, basis * 0.48);
+        if (istZiel) starteLinienWachstum(linien);
+      }
+    }
+
+    if (letztesSB && letztesSB.name !== sb.name && szene && positionen) {
+      const rotY = linienGruppe ? linienGruppe.rotation.y : 0;
+      const startPos = berechneZentrum(letztesSB).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+      const zielPos = berechneZentrum(sb).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+      erzeugeInteraktiveReiselinie(startPos, zielPos, szene);
+    }
+
+    zeigeMythologieKontur(sb, positionen, szene);
+    letztesSB = sb;
+  });
+
+  store.subscribe("kamera:reset", () => {
+    entferneMythologieKontur(szene);
+    letztesSB = null;
+  });
+}
