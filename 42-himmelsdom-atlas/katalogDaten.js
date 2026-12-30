@@ -529,7 +529,7 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           float dist = length(mvPos.xyz);
           vTiefe = mix(0.35, 1.0, smoothstep(295.0, 105.0, dist));
-          gl_PointSize = clamp(960.0 / max(45.0, dist), 5.5, 14.0);
+          gl_PointSize = clamp(820.0 / max(45.0, dist), 4.5, 11.5);
           gl_Position = projectionMatrix * mvPos;
         }`,
       fragmentShader: `
@@ -539,14 +539,14 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 32.0);
-          float ring = smoothstep(0.05, 0.012, abs(r - 0.58)) * 0.06;
-          float achsen = max(smoothstep(0.045, 0.006, abs(uv.x)), smoothstep(0.045, 0.006, abs(uv.y)));
-          float kreuz = achsen * exp(-r * 3.2) * smoothstep(0.96, 0.38, r);
-          float puls = 0.92 + 0.08 * sin(uZeit * 2.0);
-          float alpha = clamp((kern * 0.98 + ring + kreuz * 0.50) * vTiefe * 0.82 * puls, 0.0, 1.0);
+          float kern = exp(-r * r * 42.0);
+          float ring = smoothstep(0.045, 0.012, abs(r - 0.58)) * 0.05;
+          float achsen = max(smoothstep(0.038, 0.005, abs(uv.x)), smoothstep(0.038, 0.005, abs(uv.y)));
+          float kreuz = achsen * exp(-r * 3.6) * smoothstep(0.92, 0.35, r);
+          float puls = 0.93 + 0.07 * sin(uZeit * 2.0);
+          float alpha = clamp((kern * 0.95 + ring + kreuz * 0.36) * vTiefe * 0.80 * puls, 0.0, 1.0);
           if (alpha < 0.015) discard;
-          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.99, 0.94), clamp(kern * 0.95 + 0.15, 0.0, 1.0)), alpha);
+          gl_FragColor = vec4(mix(vC, vec3(1.0, 0.99, 0.95), clamp(kern * 0.90 + 0.12, 0.0, 1.0)), alpha);
         }`,
       transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
     });
