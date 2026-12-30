@@ -10863,3 +10863,12 @@ Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift 
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SceneBootstrap {\n    constructor() {\n        this.store = new GlobalStore(').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap } from "./SceneBootstrap.js";\n\nconst perfState = {\n  las').)
 ```
+
+## Teil 1165 (30.12.2026 17:34)
+Vorher verstanden: Der schwarze Bildschirm kommt durch doppelte Sternenfelder (app.js und Bootstrap erzeugen beide Sterne) mit inkonsistenten Uniforms – das erste Feld wird nie geupdatet und verdeckt ggf. das zweite. Zudem fehlt dem Kern-Halo-Profil (M285) der letzte Schliff für weiche Übergänge ohne Dunkelfelder. Ich entferne den doppelten Aufruf, glätte den Shader-Übergang Kern→Halo und stelle die Kamera minimal b
+
+Doppelten `erzeugeSternenfeld`-Aufruf in app.js entfernt; in himmel.js Fragment-Shader auf einheitliches Falloff-Profil mit weicher Weiß-zu-Spektral-Überblendung und minimaler Grundhelligkeit umgestellt; Kamera in app.js leicht zurückgezoomt für mehr Überblick. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsdom-Atlas mit einer Steuerungskonsole in der linken oberen Ecke und einem vollständig schwarzen Bildschirmbereich, der keine Sterne oder Hi). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist nahezu vollständig leer, es sind keine Sterne oder Himmelskörper erkennbar, was den Zweck eines Himmelsatlas komplett verfehlt. Die grafische Darstellung ist nicht vorhanden. Behebe genau das.
+```
