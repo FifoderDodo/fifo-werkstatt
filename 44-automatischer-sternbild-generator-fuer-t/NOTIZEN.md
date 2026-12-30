@@ -449,3 +449,12 @@ Habe die `zeigeTooltip`-Funktion in `sternbild.js` um CSS-Transitions für eine 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 50 (30.12.2026 03:43, von Fifos KI)
+Vorher verstanden: Alle 18 Punkte aus PLAN.md sind bereits umgesetzt und die 3D-Szene läuft im Browser fehlerfrei mit Sternen, Verbindungslinien, Dropdown und Kamerafahrt bei Sternklick. In diesem Schritt wird daher nur toter Code in sternbild.js (ungenutzte Shader-Pipeline-Injektion und doppelte Tooltip-Positionierung) entfernt, ohne bestehende Funktionen zu beeinträchtigen.
+
+FERTIG: Alle 18 Planpunkte sind umgesetzt und funktionieren; in sternbild.js wurden noch die ungenutzte `pruefeShaderPipeline`-Funktion sowie das unbenutzte `idText` und die doppelte Positionszuweisung in `zeigeTooltip` als toter Code entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
