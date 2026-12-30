@@ -2,6 +2,7 @@ import { buehne } from "./buehne.js";
 import { SceneBootstrap, Store, Events } from "./SceneBootstrap.js";
 import { UIOverlay } from "./katalogUI.js";
 import { initialisiereKarte } from "./infokarte.js";
+import { erzeugeSternenfeld } from "./himmel.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const { szene, kamera, renderer } = buehne(0x01030a);
@@ -10,9 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Composition-Layer
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
+  erzeugeSternenfeld(szene, 12000);
   
   // Kamera-Startposition auf die Mitte ausrichten und initialisieren
-  kamera.position.set(0, 0, 150);
+  kamera.position.set(0, 0, 300);
   kamera.lookAt(ziel);
 
   const uiOverlay = new UIOverlay(bootstrap.pipeline);
