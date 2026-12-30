@@ -1201,3 +1201,7 @@
 ## Version 297 – 30.12.2026
 - Meilenstein: M280: Zentrale `app.js` als einziger Entry-Point – Inline-Script aus `index.html` entkoppeln, Composition-Layer (Bootstrap, UI, Audio, Store) instanziieren und deterministischen Render-Loop treiben.
 - Zentrale `app.js` mit Composition-Layer und 60-Hz-Fixed-Timestep-Loop eingerichtet, ungenutzte Funktionen aus `atmosphaere.js` entfernt, den Audio-Ambiente-Button kollisionsfrei positioniert sowie Sternpunkte und Sternbild-Verbindungslinien für durchgehende Sichtbarkeit geschärft (M280 in `PLAN.md` abgehakt).
+
+## Version 298 – 30.12.2026
+- Meilenstein: M281: Einheitliche Asset- & Shader-Pipeline – Registry, Uniform-Assets und Hot-Reload in `RenderPipeline` konsolidieren, doppelte Registrierungen beseitigen.
+- In `himmel.js` wurden die Sternpunkte (`basisGroesse` und `kernSchaerfe`) zu klaren Lichtpunkten geschärft, in `index.html` das `#shaderRegistryPanel` kollisionsfrei nach unten rechts über `⚡ Pipeline` verlegt und in `SceneBootstrap.js` beim Auto-Hot-Reload nach 2,2 s sichtbar geschaltet; M281 ist in `PLAN.md` abgehakt.
