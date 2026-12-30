@@ -11050,3 +11050,12 @@ In `app.js` einen direkten `renderer.render(szene, kamera)`-Aufruf in den Animat
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen UI-Kasten für den 'Atlas' in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht sichtbar; der Bildschirm bleibt schwarz. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das UI-Element ist sehr klein und nimmt nur einen winzigen Teil des Bildschirms ein, während der Rest der verfügbaren Arbeitsfläche ungenutzt  Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'const { szene, kamera, renderer } = buehne();\nsteuerung(kamera, renderer);\nlos((').)
 ```
+
+## Teil 1185 (30.12.2026 23:45, von Fifos KI)
+Vorher verstanden: Ich behebe zuerst den schwarzen Bildschirm durch den fehlerhaften Import `./gitter.js` in `SceneBootstrap.js` und den doppelten Start-/Pipeline-Aufruf in `app.js`, und passe anschließend in `himmel.js` die Punktgrößen-Staffelung sowie das Kern-Halo-Profil für M285 so an, dass gestochen scharfe Sterne mit weichem spektralem Halo statt überstrahlter weißer Klumpen erscheinen; dabei kann eine zu star
+
+Der fehlende `./gitter.js`-Import in `SceneBootstrap.js` sowie der fehlerhafte `bootstrap.erzeugePipeline()`- und doppelte `erzeugeSternenfeld()`-Aufruf in `app.js` wurden entfernt, und in `himmel.js` wurde das spektrale Glanz-Profil (M285) mit präziser `gl_PointSize`-Staffelung, gaußförmigem weiß-heißem Kern, weichem spektralem Halo und zarten Beugungs-Spikes umgesetzt und in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
