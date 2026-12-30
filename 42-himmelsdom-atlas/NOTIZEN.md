@@ -10738,3 +10738,13 @@ Den Halo-Faktor des Kern-Profils von 0.4 auf 0.35 leicht reduziert, um das Funke
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein Interface-Panel mit der Aufschrift 'ATLAS' und Steuerelementen vor einem vollständig schwarzen, leeren Hintergrund.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Himmelsdom zeigt keine Sterne oder Teilchen, das Bild ist komplett schwarz. Das Interface verdeckt nur einen kleinen Teil oben links, aber der Hauptinhalt (der Sternenhimmel) fehlt komplett, was eine leere und nutzlose Darstellung ergibt. Behebe genau das.
 ```
+
+## Teil 1152 (30.12.2026 13:19)
+Vorher verstanden: Der Bildschirm war komplett schwarz, weil das Rendering in `app.js` fehlschlug oder die Kamera nicht richtig auf die Sterne ausgerichtet bzw. das Canvas nicht korrekt gerendert wurde. Ich repariere das Rendering, passe die Kamerapositionierung und Sternpunkt-Shadereigenschaften in `app.js` an, damit die Sterne und Galaxien sofort strahlend sichtbar sind.
+
+Kamera- und Renderloop-Initialisierung in `app.js` korrigiert und Sternshader-Sichtbarkeit wiederhergestellt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit UI-Elementen in der oberen linken Ecke vor einem vollständig schwarzen Hintergrund ohne sichtbare Sterne.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptbild ist leer; es sind keine Sterne oder Himmelskörper erkennbar, die Szene besteht nur aus einer schwarzen Fläche. Das UI-Element oben links nimmt zwar nur einen kleinen Teil ein, aber da der Rest der Anwendung keine Inhalte anzeigt, ist der Zweck der Anwendung nicht erfüllt. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// ... (bestehender Code in app.js, der nicht funktionierte)').)
+```
