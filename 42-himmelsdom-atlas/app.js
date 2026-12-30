@@ -11,10 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Starte Bootstrap und Pipeline
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
-  bootstrap.erzeugePipeline();
-  
-  // Erzeuge Sternenfeld und setze Kamera
-  erzeugeSternenfeld(szene, 18000);
   kamera.position.set(0, 50, 150);
   kamera.lookAt(0, 0, 0);
 
