@@ -10588,3 +10588,12 @@ Neues renderLoop.js Modul erstellt mit Fixed-Timestep, GPU-Timing, Memory-Tracki
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1136 (30.12.2026 05:13, von Fifos KI)
+Vorher verstanden: Dieser Schritt implementiert M283 (Performance-Baseline & Frame-Budget) direkt in `app.js` mit einem deterministischen 60-Hz-Fixed-Timestep-Loop, WebGL2-GPU-Timing-Markern, P95/P99-Budget-Perzentilen und Heap-Speicher-Profiling sowie einer sichtbaren Frame-Budget-Anzeige im HUD und feineren Sternpunkt-Spikes in `himmel.js`. Schiefgehen könnten ein Verfälschen der Perzentile durch initiale Shader-K
+
+Deterministischer 60-Hz-Fixed-Timestep-Loop, WebGL2-GPU-Timing-Queries, Frame-Budget-Balken (P95/P99, Over-Budget-%) und JS-Heap-Profiling in `app.js`, `SceneBootstrap.js` und `index.html` umgesetzt, Hauptstern-Beugungsspikes in `himmel.js` verfeinert und M283 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
