@@ -228,5 +228,12 @@ export class SceneBootstrap {
 
     // Kamera-Sicherung
     if (Math.floor(t) % 100 === 0) pruefeKameraKonsistenz();
+
+    // M281: Auto-Hot-Reload-Demo nach 3 Sekunden (einmalig)
+    if (!this._hotReloadDemoDone && t > 3000) {
+      this._hotReloadDemoDone = true;
+      const n = this.pipeline.hotReload();
+      console.log(`[M281] Auto-Hot-Reload: ${n} Shader aktualisiert (v${this.pipeline.reloadCount})`);
+    }
   }
 }
