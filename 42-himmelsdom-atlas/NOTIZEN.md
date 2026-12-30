@@ -10471,3 +10471,12 @@ Erstellte app.js mit kompletter Initialisierungslogik, bereinigte index.html auf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1123 (30.12.2026 01:20, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde entschlackt das Katalog-HUD sowie die Start-Kameraperspektive für eine ausgewogenere Bildkomposition und räumt ungenutzten sowie doppelten Code auf; dabei muss sichergestellt bleiben, dass die Kamerafahrten auf Sternbilder und alle HUD-Steuerungen weiter fehlerfrei funktionieren.
+
+Katalog-HUD in `index.html` auf 156 px Breite und 62 vh Höhe kompaktiert, Start-Kameradistanz (`fernDistanz = 128`) für einen vollflächigen Sternenhimmel angepasst, `UIOverlay`, `initialisiereAtlasExport`, `aktualisiereStatus` sowie `aktualisiereLichtPfad` eingebunden und ungenutzte Funktionen (`gibAudioResonanz`, `justiereClusterHalo`, `konfiguriereBloomUniforms`, doppeltes `aktiviereSpektralFarb
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
