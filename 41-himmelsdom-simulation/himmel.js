@@ -13,10 +13,10 @@ export function initHimmel() {
   szene.background = new THREE.Color(0x02040a);
   szene.add(new THREE.AmbientLight(0x404040, 2));
 
-  // Kamera weiter weg für besseren Überblick
+  // Kamera im Zentrum des Himmelsdoms für natürlichen Rundumblick
   kamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
-  kamera.position.set(0, 0, 50);
-  kamera.lookAt(0, 0, 0);
+  kamera.position.set(0, 0, 0);
+  kamera.lookAt(0, 0, -1);
 
   // Renderer füllt ganzes Fenster, wächst mit
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -40,25 +40,37 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Ruhige, dunkle Horizont-Silhouette am unteren Bildrand (Radius < Sternkugel, verdeckt Sterne darunter)
-  const erdeGeom = new THREE.SphereGeometry(350, 64, 24, 0, Math.PI * 2, Math.PI * 0.66, Math.PI * 0.34);
+  // Ruhige, sanfte Horizont-Silhouette als ferner Höhenzug am unteren Bildrand (innerhalb der Sternkugel)
+  const erdeGeom = new THREE.SphereGeometry(340, 128, 24, 0, Math.PI * 2, Math.PI * 0.64, Math.PI * 0.36);
+  const erdePos = erdeGeom.attributes.position;
+  for (let i = 0; i < erdePos.count; i++) {
+    const x = erdePos.getX(i);
+    const y = erdePos.getY(i);
+    const z = erdePos.getZ(i);
+    if (y > -170) {
+      const winkel = Math.atan2(z, x);
+      const t = Math.max(0, 1 - Math.abs(y + 144) / 26);
+      const huegel = (Math.sin(winkel * 3 + 0.4) * 5.5 + Math.cos(winkel * 7 - 1.1) * 3.0 + Math.sin(winkel * 13) * 1.5) * t;
+      erdePos.setY(i, y + huegel);
+    }
+  }
   const erdeMat = new THREE.MeshBasicMaterial({ color: 0x020308, side: THREE.BackSide });
   szene.add(new THREE.Mesh(erdeGeom, erdeMat));
 
-  // Zarter atmosphärischer Glow über dem Horizont – blendet weich in den Nachthimmel aus
-  const horGeom = new THREE.SphereGeometry(355, 64, 48, 0, Math.PI * 2, Math.PI * 0.22, Math.PI * 0.44);
+  // Zarter atmosphärischer Glow über dem Horizont – blendet nahtlos in den Nachthimmel aus
+  const horGeom = new THREE.SphereGeometry(348, 96, 32, 0, Math.PI * 2, Math.PI * 0.30, Math.PI * 0.36);
   const horPos = horGeom.attributes.position;
   const horColors = new Float32Array(horPos.count * 3);
   for (let i = 0; i < horPos.count; i++) {
-    const h = horPos.getY(i) / 355; // von +0.77 (oben) bis -0.482 (Horizont)
-    const abstand = Math.max(0, (h + 0.482) / 0.55);
+    const h = horPos.getY(i) / 348; // von +0.588 (oben) bis -0.482 (Horizont)
+    const abstand = Math.max(0, (h + 0.482) / 0.72);
     const t = Math.pow(Math.max(0, 1 - abstand), 2.8);
-    horColors[i * 3] = 0.04 * t;
-    horColors[i * 3 + 1] = 0.10 * t;
-    horColors[i * 3 + 2] = 0.24 * t;
+    horColors[i * 3] = 0.03 * t;
+    horColors[i * 3 + 1] = 0.08 * t;
+    horColors[i * 3 + 2] = 0.20 * t;
   }
   horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
-  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.70, blending: THREE.AdditiveBlending, depthWrite: false });
   szene.add(new THREE.Mesh(horGeom, horMat));
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
