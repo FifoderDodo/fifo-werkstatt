@@ -10480,3 +10480,12 @@ Katalog-HUD in `index.html` auf 156 px Breite und 62 vh Höhe kompaktiert, Start
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1124 (30.12.2026 01:25, von Fifos KI)
+Vorher verstanden: `app.js` wird zum zentralen Composition-Layer ausgebaut, der `buehne`, `SceneBootstrap`, `UIOverlay`, `initialisiereKarte` (Audio/Info-Layer) und `Store` instanziiert sowie einen deterministischen Fixed-Timestep-Render-Loop (60 Hz) treibt; gleichzeitig werden ungenutzte Platzhalter in `atmosphaere.js` entfernt, die Überlappung von Audio- und Hot-Reload-Button behoben sowie die Tiefen-Dämpfung der 
+
+Zentrale `app.js` mit Composition-Layer und 60-Hz-Fixed-Timestep-Loop eingerichtet, ungenutzte Funktionen aus `atmosphaere.js` entfernt, den Audio-Ambiente-Button kollisionsfrei positioniert sowie Sternpunkte und Sternbild-Verbindungslinien für durchgehende Sichtbarkeit geschärft (M280 in `PLAN.md` abgehakt).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
