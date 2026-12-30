@@ -15,8 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bootstrap.uiOverlay = uiOverlay;
   initialisiereKarte();
 
-  // Start-Fokus wird in SceneBootstrap.initialisieren() gesetzt
-
   Store.set("app.composition", {
     bootstrap: true,
     ui: true,
