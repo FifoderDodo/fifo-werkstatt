@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Der leuchtende Regenwurm im feuchten Gras
+2026-12-30
+
+![Serie Himmelslicht: Der leuchtende Regenwurm im feuchten Gras](20261230-132727.svg)
+
 ### Zarte Blume im harten Pflaster
 2026-12-30
 
