@@ -10516,3 +10516,12 @@ Vorher verstanden: Ich konsolidiere `RenderPipeline` weiter (doppelte Szenen-Reg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1128 (30.12.2026 02:26, von Fifos KI)
+Vorher verstanden: Dieser Schritt macht den konsolidierten M281-Meilenstein (`RenderPipeline` mit zentraler Shader-Registry, Uniform-Assets und Hot-Reload) nach 2,2 Sekunden direkt auf dem Foto sichtbar, verhindert eine Überlappung des Registry-Panels mit dem Tour-Knopf und schärft die Sternpunkte zu präzisen astronomischen Lichtpunkten; dabei könnte ein zu frühes oder verdecktes Panel den Nachthimmel stören, weshal
+
+In `himmel.js` wurden die Sternpunkte (`basisGroesse` und `kernSchaerfe`) zu klaren Lichtpunkten geschärft, in `index.html` das `#shaderRegistryPanel` kollisionsfrei nach unten rechts über `⚡ Pipeline` verlegt und in `SceneBootstrap.js` beim Auto-Hot-Reload nach 2,2 s sichtbar geschaltet; M281 ist in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
