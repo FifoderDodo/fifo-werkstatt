@@ -10615,3 +10615,12 @@ M284 implementiert: Pulsationsfrequenz-Attribut sowie drei-stufigen Helligkeitsv
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1139 (30.12.2026 09:15)
+Vorher verstanden: In diesem Schritt optimieren wir den Sternen-Shader und die Kamera-Zoom-Skalierung, damit Sterne bei jeder Zoomstufe als brillante Himmelskörper mit steilem weiß-heißen Kern, spektralem Halo und sanften Beugungs-Spikes plastisch am Nachthimmel erstrahlen. Dabei achten wir darauf, dass die Sternpunkte bei dynamischem Heran- oder Herauszoomen ihre optische Schärfe behalten und weder zu unsichtbaren 
+
+Sternen-Shader in himmel.js mit zoom-adaptiver Punktgrößen-Berechnung, steilem Kern-Halo-Profil und spektraler Brillanz verfeinert sowie neue Meilensteine für Version 326 in PLAN.md ergänzt und M284 als abgeschlossen markiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface-Overlay mit dem Titel 'ATLAS' in der oberen linken Ecke, das über einem ansonsten völlig schwarzen Bildschirm liegt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Das Bild ist fast komplett leer und dunkel, da die eigentliche 3D-Szene nicht gerendert wird. Die Sterne und Teilchen sind nicht sichtbar. Das Interface ist zwar funktional und nicht überladen, aber das Fehlen des Hauptinhalts macht es als 3D-Visualisierung unbrauchbar. Behebe genau das.
+```
