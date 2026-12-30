@@ -10570,3 +10570,12 @@ Erzeuge RenderLoop-Modul mit Fixed-Timestep, GPU-Timer-Queries, Memory-Profiling
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1134 (30.12.2026 04:47, von Fifos KI)
+Vorher verstanden: Implementiere Performance-Baseline mit GPU-Timing-Queries, Memory-Profiling und Frame-Budget-Tracking im deterministischen 60-Hz-Loop; erweitere HUD um sichtbare Performance-Anzeige (ms, FPS, GPU-Zeit, Speicher). Risiko: WebGL2-Timer-Queries sind asynchron und brauchen Fallback; HUD-Darstellung darf nicht flackern.
+
+Erzeuge renderLoop.js mit Fixed-Timestep, GPU-Timer, Memory-Tracking und Frame-Budget; integre in SceneBootstrap; erweitere index.html HUD um Performance-Panel; aktualisiere app.js auf neues Modul. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
