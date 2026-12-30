@@ -10994,3 +10994,12 @@ In `app.js` Kamera-Position gesetzt und Sternenfeld initialisiert; in `himmel.js
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit Interface-Elementen auf einem komplett schwarzen Hintergrund ohne sichtbare Sternendarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Bildschirm ist bis auf ein kleines Menüfeld in der linken oberen Ecke komplett schwarz. Es sind absolut keine Sterne, Himmelskörper oder sonstige astronomische Daten in der 3D-Szene sichtbar. Das Interface ist funktional, aber der eigentliche Inhalt der Anwendung fehlt komplett, was die Szene un Behebe genau das.
 ```
+
+## Teil 1179 (30.12.2026 22:35)
+Vorher verstanden: Die Szene ist komplett schwarz (nur UI sichtbar), weil die Sterne entweder nicht gerendert werden oder zu dunkel/klein sind. Ich muss zuerst die grundlegende Sichtbarkeit der Sterne sicherstellen (Kamera, Shader-Helligkeit, Punktgröße), bevor ich am M285-Glanz-Profil feile.
+
+Erhöhe Sternpunkt-Helligkeit und -größe im Fragment-Shader drastisch, setze Kamera auf geradlinige Position (0,0,200) für sicheren Blick auf das Sternenfeld, und garantiere Mindest-Alpha für additive Blending-Sichtbarkeit. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein sehr dunkler bis schwarzer Bildschirm, der lediglich oben links ein kleines Infofenster zur Applikation 'ATLAS' zeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der Sternenhimmel) ist komplett leer oder nicht gerendert, was die Funktion unbrauchbar macht. Es sind keinerlei astronomische Objekte erkennbar. Das Interface ist funktionsfähig, aber das Hauptziel der Anwendung ist nicht sichtbar. Behebe genau das.
+```
