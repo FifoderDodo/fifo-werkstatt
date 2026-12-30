@@ -10926,3 +10926,12 @@ In himmel.js den Sternpunkt-Shader (Fragment) so umbauen, dass Kern (Airy-Disk) 
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikation zeigt, bei der jedoch keine Sterne, Planeten oder astronomische Daten im Hauptbereich da). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptbereich der Szene ist komplett leer und dunkel, was die Funktion der Anwendung zunichte macht. Es sind keine Sterne oder astronomischen Objekte erkennbar. Das Menü im oberen linken Bereich ist zwar vorhanden, nimmt aber in Kombination mit dem leeren Raum keinen ästhetischen Zweck ein. Aufgr Behebe genau das.
 ```
+
+## Teil 1172 (30.12.2026 19:46)
+Vorher verstanden: Die Szene ist schwarz, weil die Kamera wahrscheinlich im Zentrum der Sternensphäre (0,0,0) startet und keine Sterne sichtbar macht; ich positioniere die Kamera nach der Initialisierung außerhalb (0,0,150) mit Blick zum Zentrum, damit das Sternenfeld mit dem neuen M285-Shader sichtbar wird.
+
+Kamera-Position in SceneBootstrap.initialisieren() explizit gesetzt (0,0,150, lookAt Zentrum), damit der fotografische Sternpunkt-Shader mit weichem Kern-Halo-Profil endlich renderbar wird.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
