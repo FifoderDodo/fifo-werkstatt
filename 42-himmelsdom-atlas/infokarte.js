@@ -369,8 +369,8 @@ export function initialisiereKarte() {
     globalAudioBtn.className = "hud-glas hud-knopf";
     globalAudioBtn.textContent = _audioAktiv ? "🔊 Ambiente" : "🔇 Ambiente";
     Object.assign(globalAudioBtn.style, {
-      position: "fixed", bottom: "12px", right: "12px", zIndex: "900",
-      fontSize: "0.66rem", padding: "4px 8px"
+      position: "fixed", bottom: "14px", right: "78px", zIndex: "900",
+      fontSize: "0.60rem", padding: "3px 7px"
     });
     globalAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
     document.body.appendChild(globalAudioBtn);
