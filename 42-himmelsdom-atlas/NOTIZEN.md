@@ -10693,3 +10693,12 @@ Kamera in `app.js` für bessere Übersicht zurückgesetzt und `himmel.js` um ein
 Auf dem Bild ist kaum etwas zu erkennen (Ein UI-Element 'ATLAS' in der oberen linken Ecke, der Rest des Bildschirms ist komplett schwarz ohne sichtbare Sterne oder astronomische Inhalte.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptmangel ist die vollständige Abwesenheit des Bildinhalts (die Sterne oder das 3D-Modell fehlen komplett). Das Bild besteht zu über 95% aus einem schwarzen, leeren Hintergrund. Es ist kein visuelles Erlebnis vorhanden, da die Szene nicht geladen oder nicht gerendert wurde. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternenfeld(szene, anzahl = 12000) {\n    const geometrie = new T'), app.js (ALT-Text nicht genau einmal gefunden: 'import { buehne, steuerung } from "./buehne.js";\nimport { erzeugeSternenfeld } f').)
 ```
+
+## Teil 1147 (30.12.2026 11:40)
+Vorher verstanden: Wir implementieren das spektrale Glanz-Profil für eine weiche Kern-Halo-Überblendung ohne Dunkelfelder (M285) und stellen sicher, dass die Kamera-Fernebene (far) ausreichend hoch eingestellt ist, damit alle Sternpunkte im 3D-Dom vollständig sichtbar und brillant gerendert werden.
+
+Spektrales Glanz-Profil im Stern-Shader mit stufenloser Kern-Halo-Farbmischung ohne Artefakte umgesetzt sowie Kamera-Clipping-Distanz auf 2000 Einheiten angepasst. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas-Viewer mit einer komplett leeren, schwarzen Darstellung des Himmelsraums, ergänzt durch ein kleines, schmales Bedienfeld in der obere). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der Sternenhimmel) ist vollkommen leer und schwarz, was die Grundfunktion der Anwendung zunichte macht. Es sind keine Sterne, Planeten oder sonstige astronomische Daten erkennbar. Die Benutzeroberfläche nimmt nur einen winzigen Bruchteil des Bildschirms ein, während der Rest der Flä Behebe genau das.
+```
