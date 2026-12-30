@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternen-Jubel Glanz V6
+2026-12-30
+
+![Sternen-Jubel Glanz V6](20261230-142248.svg)
+
 ### Serie Himmelslicht: Sternen-Jubel Glanz
 2026-12-30
 
