@@ -1,4 +1,4 @@
-import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub, bindeHimmelView } from "./himmel.js";
+import { erzeugeSternenfeld, aktualisiereHimmel, setzeSternMeshRef, gibSternPositionen, gibSpektralDaten, gibMagnituden, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, erzeugeDeepSpaceNebel, erzeugeZodiakalLicht, erzeugeSternenstaub, bindeHimmelView } from "./himmel.js";
 import { initialisiereKarte } from "./infokarte.js";
 import { erzeugeHimmelsGitternetz } from "./gitter.js";
 import { initialisiereAtmosphaereUniforms, aktualisiereAtmosphaere } from "./atmosphaere.js";
@@ -186,6 +186,7 @@ export class SceneBootstrap {
       anzahl: sternPositionen.length,
       positionen: sternPositionen,
       spektral: gibSpektralDaten(),
+      magnituden: gibMagnituden(),
       sternZuSternbild
     });
     this.store.set("daten.sternbilder", STERNBILDER);
