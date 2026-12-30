@@ -10507,3 +10507,12 @@ Uniform-Updates in himmel.js laufen jetzt über pipeline.updateUniform(), Render
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1127 (30.12.2026 02:21, von Fifos KI)
+Vorher verstanden: Ich konsolidiere `RenderPipeline` weiter (doppelte Szenen-Registrierung, tote Platzhalter in `atmosphaere.js` und doppeltes `uZeit`-Update bei `MythologieKontur` entfernen), entzerre das überdeckte Pipeline-Badge neben dem Ambiente-Knopf und stimme die Sternbildlinien von bunten Pastelltönen auf ruhiges Sternenlicht-Silberblau ab, damit M281 sichtbar und sauber wirkt.
+
+`SceneBootstrap.js`, `atmosphaere.js` und `katalogDaten.js` von doppelten Registrierungen, toten Platzhaltern und manuellem `uZeit`-Inkrement bereinigt, den Ambiente-Knopf in `infokarte.js` auf `right: 148px` verschoben (sodass `⚡ Pipeline: 4 · v1` nach dem 3s-Hot-Reload frei leuchtet) und die Konstellationslinien natürlicher in Silberblau getönt; M281 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
