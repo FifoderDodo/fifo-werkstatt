@@ -717,16 +717,15 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
 
   // Store Subscriptions
-  Store.subscribe("fokus:wechsel", (p) => {
+  Store.subscribe(Events.FOKUS_WECHSEL, (p) => {
     if (p && p.sternbild) {
       if (_tourAktiv) stoppeSternenReise();
       waehleSternbild(p.sternbild);
     }
   });
   Store.subscribe("tour:wechsel", (p) => { if (p && p.sternbild) waehleSternbild(p.sternbild, true); });
-  Store.subscribe("vergleich:start", (p) => { if (p && p.sternbild) highlightSternbilderIn3D([p.sternbild]); });
-  Store.subscribe("vergleich:stop", () => highlightSternbilderIn3D([]));
   Store.subscribe("ruhe:an", () => { if (_fokusRetikel) entferneFokusRetikel(true); });
+  Store.subscribe("kamera:reset", () => { if (_fokusRetikel) entferneFokusRetikel(true); });
 }
 
 // M175: Vignetten-Export Logik bleibt hier zentral
