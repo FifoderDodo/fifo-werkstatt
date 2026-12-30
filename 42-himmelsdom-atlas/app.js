@@ -7,9 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const { szene, kamera, renderer } = buehne(0x01030a);
   const ziel = new THREE.Vector3(0, 0, 0);
 
-  // Composition-Layer: Bootstrap, UI, Audio/Info & Store instanziieren
+  // Composition-Layer
   const bootstrap = new SceneBootstrap(szene, kamera, renderer, ziel, Store);
   bootstrap.initialisieren();
+  
+  // Kamera-Startposition auf die Mitte des Sternenfeldes ausrichten
+  kamera.position.set(0, 0, 50);
+  kamera.lookAt(ziel);
 
   const uiOverlay = new UIOverlay(bootstrap.pipeline);
   bootstrap.uiOverlay = uiOverlay;
@@ -23,21 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
     loop: "fixed-60hz"
   });
 
-  // Deterministischer Fixed-Timestep Render-Loop (60 Hz)
-  const FIXED_DT = 1 / 60;
-  let letzteZeit = performance.now();
-  let akkumulator = 0;
-
-  renderer.setAnimationLoop((jetzt) => {
-    const rahmenDt = Math.min((jetzt - letzteZeit) / 1000, 0.1);
-    letzteZeit = jetzt;
-    akkumulator += rahmenDt;
-
-    while (akkumulator >= FIXED_DT) {
-      bootstrap.update(jetzt, FIXED_DT);
-      akkumulator -= FIXED_DT;
-    }
-
-    renderer.render(szene, kamera);
+  // Render-Loop manuell starten falls nicht durch Bootstrap init
+  renderer.setAnimationLoop((t) => {
+    bootstrap.renderLoop(t);
   });
 });
