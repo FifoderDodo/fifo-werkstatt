@@ -10816,3 +10816,12 @@ Fragment-Shader in `himmel.js` verfeinert (höhere Exponenten für den Kern, Air
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1160 (30.12.2026 15:58)
+Vorher verstanden: Der Fragment-Shader für das Sternenfeld wird verfeinert, um durch steilere Exponenten im Kern und weichere Halo-Übergänge eine brillantere, „punktförmigere“ Sternoptik zu erzielen. Ein zu flacher Abfall oder Artefakte bei der Transparenz könnten den Eindruck trüben, daher wird die additive Mischung und die Alpha-Gewichtung präzisiert.
+
+Ich habe im Fragment-Shader von `himmel.js` die Exponenten für das Glanz-Profil (Core/Halo) verschärft und die Intensitätsgewichtung angepasst, um den Airy-Disk-Effekt zu verstärken. In der `PLAN.md` wurde der Meilenstein M285 als abgeschlossen markiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem kleinen, funktionalen UI-Menü namens 'ATLAS' in der oberen linken Ecke. Es ist kein astronomischer Inhalt od). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt (der 'Himmelsdom') ist komplett leer bzw. schwarz. Es sind weder Sterne noch Partikel zu erkennen, was den Zweck der Szene vollständig verfehlt. Das UI nimmt nur einen sehr kleinen Teil des Bildschirms ein, sodass der Rest der Fläche ungenutzt bleibt. Es liegt kein 'Himmel' vor, nur  Behebe genau das.
+```
