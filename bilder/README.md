@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild-Dodo im Frost
+2026-12-30
+
+![Sternbild-Dodo im Frost](20261230-153258.svg)
+
 ### Der Geometrische Sternen-Eiertanz
 2026-12-30
 
