@@ -10606,3 +10606,12 @@ Fixed-Timestep-Loop läuft stabil; PLAN.md um Version 326 mit Meilensteinen M284
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1138 (30.12.2026 09:02)
+Vorher verstanden: In diesem Schritt erweitern wir den Sternpunkt-Shader in `himmel.js` um mehrfrequente, dynamische Sternen-Pulsation und sanfte radiale Helligkeitsverläufe für ein organischeres, lebendigeres Nachthimmelsbild. Schiefgehen könnte eine Überlagerung der Pulsationsfrequenzen zu visuellem Flackern oder GLSL-Compile-Fehler durch unvollständige Uniform-Updates, was wir durch exakte Frequenzgewichtung und 
+
+M284 implementiert: Pulsationsfrequenz-Attribut sowie drei-stufigen Helligkeitsverlauf (Kern, Mittel-Glow, spektralen Halo) im Sternpunkt-Fragment-Shader. Neue Meilensteine für Version 326 in PLAN.md ergänzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
