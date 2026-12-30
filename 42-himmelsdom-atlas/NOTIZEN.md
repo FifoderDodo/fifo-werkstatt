@@ -10633,3 +10633,14 @@ Neue Meilensteine M284-M287 für Version 325 in PLAN.md eingetragen, M284 abgeha
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1141 (30.12.2026 10:05)
+Vorher verstanden: In diesem Schritt wird der Sternpunkt-Shader überarbeitet, um einen brillanten, weiß-heißen Kern mit spektralem Halo und Beugungs-Spikes für Hauptsterne direkt beim Szenenstart sichtbar zu machen; schiefgehen kann dabei ein Verwaschen der Punkte durch zu schwache Alphas oder falsche Attribute.
+
+Meilensteine für Version 325 in PLAN.md ergänzt und M284 umgesetzt. Sternpunkt-Shader in `himmel.js` mit scharfem Kern-Halo-Profil, Blackbody-Farbmischung und hellen Airy-Disk-Spikes aufgewertet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein technisches Interface-Overlay mit Leistungsstatistiken vor einem ansonsten komplett schwarzen Hintergrund ohne sichtbare Himmelsdarstellung.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Es ist absolut keine 3D-Szene oder Sternenhimmel erkennbar, das Bild besteht nahezu vollständig aus einer leeren, schwarzen Fläche. Der Informationskasten am linken Rand verdeckt einen Teil des Bildbereichs, während der eigentliche Inhalt fehlt. Es liegt ein Totalausfall der visuellen Darstellung vo Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'perfState = {…}; uiPerf = {…}; sammleGpuQueries(); aktualisierePerfHud(jetzt)').)
+Deine Reparatur ließ sich nicht anwenden.
+```
