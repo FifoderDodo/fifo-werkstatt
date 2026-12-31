@@ -11293,3 +11293,12 @@ Fragment-Shader in `himmel.js` auf extremen Gauß-Abfall optimiert (Airy-Disk-Si
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1212 (31.12.2026 15:42)
+Vorher verstanden: Der Schritt verfeinert den Stern-Shader in `himmel.js`, um durch magnitude-abhängige Gauß-Kurven („Anschlagdynamik“) ein brillanteres Glanz-Profil zu erzeugen. Dies verhindert graue Halos und sorgt dafür, dass Hauptsterne einen stechend scharfen Kern bei weichem, spektralem Leuchten erhalten.
+
+Ich habe die `varying`-Variablen im Fragment-Shader von `himmel.js` ergänzt und die Alpha-Berechnung auf ein dynamisches, magnitude-basiertes Glanz-Profil umgestellt. Zudem wurde der Meilenstein M285 im Plan abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
