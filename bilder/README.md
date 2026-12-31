@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild-Dodo: Der geometrische Jahressprung
+2026-12-31
+
+![Sternbild-Dodo: Der geometrische Jahressprung](20261231-234142.svg)
+
 ### Letzter Silvester-Dodo unter dem Großen Wagen
 2026-12-31
 
