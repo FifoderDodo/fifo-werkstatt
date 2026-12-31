@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Minimaler Funkenflug
+2026-12-31
+
+![Minimaler Funkenflug](20261231-125909.svg)
+
 ### Sternenglanz im Park
 2026-12-31
 
