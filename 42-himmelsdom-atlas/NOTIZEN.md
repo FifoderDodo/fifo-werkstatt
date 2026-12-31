@@ -11257,3 +11257,12 @@ Die Sternpunkt-Textur wurde mit einer steileren Airy-Disk-Kurve und einem farbli
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das UI ist stark linkslastig und wirkt etwas altmodisch in der Typografie. Die Sterne erscheinen zum Teil als zu helle, pixelige Klumpen statt als filigrane Lichtpunkte. Der untere schwarze Balken ist ein störender Artefaktfaktor. Insgesamt wirkt die Darstellung etwas statisch und rein funktional, o Behebe genau das.
 ```
+
+## Teil 1208 (31.12.2026 14:32)
+Vorher verstanden: Ich implementiere eine hochauflösende prozedurale Sterntextur mit Gauß-Profil in `spektralGlanz.js`, um Brillanz ohne pixelige Klumpen zu erzielen, und behebe visuelle Artefakte (schwarzer Balken) sowie die UI-Linkslastigkeit in der `index.html`. Dabei stelle ich sicher, dass der Sternen-Beobachter die Szene korrekt veredelt.
+
+Spektrales Glanz-Profil mit Kern-Halo-Überblendung implementiert; Canvas-Layout robustisiert und HUD-Container entzerrt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, gleißende Lichtkugeln (Klumpen) dargestellt, statt als realistische feine Lichtpunkte. Das Interface am linken Rand wirkt durch die hohe Kontrastdichte und Schriftgröße deplatziert und nimmt unnötigen Raum ein. Die Sterne verlieren durch den zu starken 'Bloo Behebe genau das.
+```
