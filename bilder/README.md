@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Silvester-Himmelsdom
+2026-12-31
+
+![Geometrischer Silvester-Himmelsdom](20261231-135025.svg)
+
 ### Geometrischer Funkenregen
 2026-12-31
 
