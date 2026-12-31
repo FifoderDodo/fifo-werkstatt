@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Letzter Silvester-Dodo unter dem Großen Wagen
+2026-12-31
+
+![Letzter Silvester-Dodo unter dem Großen Wagen](20261231-212518.svg)
+
 ### Serie Himmelslicht: Silvesterstern im geometrischen Dom
 2026-12-31
 
