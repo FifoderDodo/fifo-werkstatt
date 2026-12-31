@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Geometrischer Dodo im Sternenstaub
 2026-12-31
 
-![Geometrischer Dodo im Sternenstaub](20261231-160340.svg)
+![Geometrischer Dodo im Sternenstaub](20261231-160837.svg)
 
 ### Der geometrische Himmelsdom
 2026-12-31
