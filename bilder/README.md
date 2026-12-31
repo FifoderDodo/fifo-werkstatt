@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelslicht: Silvesterstern im geometrischen Dom
 2026-12-31
 
-![Serie Himmelslicht: Silvesterstern im geometrischen Dom](20261231-171058.svg)
+![Serie Himmelslicht: Silvesterstern im geometrischen Dom](20261231-171625.svg)
 
 ### Geometrischer Dodo im Sternenstaub
 2026-12-31
