@@ -1,7 +1,7 @@
 // himmel.js – Prozedurales Sternenfeld (OBAFGKM), Doppelsterne, Deep-Sky-Nebel und Zodiakallicht
 // M284: Fotografischer Sternpunkt-Shader – weiß-heißer Kern, spektraler Halo, Anti-Fuzzy, Magnituden-Staffelung
 
-import { getPipe } from "./atmosphaere.js";
+import { getPipe, getDaemmerungsMesh } from "./atmosphaere.js";
 
 const _sternPositionen = [];
 const _spektralDaten = [];
@@ -220,6 +220,9 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   mesh.name = "HauptSternenfeld";
   mesh.frustumCulled = false;
   if (szene) szene.add(mesh);
+  // Dämmerungshorizont in Szene hängen
+  const daemmerung = getDaemmerungsMesh();
+  if (daemmerung && szene) szene.add(daemmerung);
   _sternMeshRef = mesh;
   return mesh;
 }
