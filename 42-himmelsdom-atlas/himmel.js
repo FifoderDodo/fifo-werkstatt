@@ -48,8 +48,8 @@ function berechneMagnitude(klasse, distanz, istKatalogStern) {
 
             // M284: Magnitude -> scheinbare Größe (PointSize-Basis)
 function magnitudeZuGroesse(mag, klasseGroesse) {
-  const helligkeit = Math.pow(2.512, -mag);
-  return klasseGroesse * Math.sqrt(helligkeit * 45.0 + 0.2);
+  const helligkeit = Math.pow(2.512, -mag + 1.0);
+  return klasseGroesse * Math.sqrt(helligkeit * 60.0 + 0.5);
 }
 
 export function erzeugeSternenfeld(szene, anzahl = 12000) {
@@ -198,13 +198,13 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
-            float glanz = clamp((6.0 - vMagnitude) * 0.25, 0.0, 1.0);
+            float glanz = clamp((7.0 - vMagnitude) * 0.25, 0.0, 1.0);
             
-            float core = exp(-d2 * 120.0);
-            float halo = exp(-d * 6.0) * (0.05 + glanz * 0.1);
-            float spikes = (exp(-pow(abs(uv.y * 10.0), 0.8)) + exp(-pow(abs(uv.x * 10.0), 0.8))) * vSpikes * 0.08;
+            float core = exp(-d2 * 70.0);
+            float halo = exp(-d * 3.5) * (0.15 + glanz * 0.25);
+            float spikes = (exp(-pow(abs(uv.y * 14.0), 0.8)) + exp(-pow(abs(uv.x * 14.0), 0.8))) * vSpikes * 0.08;
 
-            float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.8);
+            float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
             vec3 color = mix(vCol, vec3(1.0, 1.0, 1.0), core * 0.4 + spikes * 0.2);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
