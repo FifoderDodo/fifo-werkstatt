@@ -164,17 +164,20 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             vIstHaupt = aIstHaupt;
             
             float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
-            float pulsFreq = mix(1.0, 2.2, fract(sin(pulsPhase) * 43758.5453));
-            float puls = 0.96 + 0.07 * sin(uZeit * pulsFreq + pulsPhase);
-            vPuls = puls;
+            // Silvester-Stimmung: langsameres, sanfteres Atmen statt hektischem Flackern
+            float pulsFreq = mix(0.5, 1.2, fract(sin(pulsPhase) * 43758.5453));
+            float puls = 0.98 + 0.03 * sin(uZeit * pulsFreq + pulsPhase);
 
             // Spikes für helle Sterne (mag < 4.0)
             vSpikes = smoothstep(4.0, 0.0, aMagnitude) * (0.6 + 0.4 * aIstHaupt);
             float distZuFokus = distance(position, uFokusPos);
             vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
-            float funkelnBasis = 0.96 + 0.04 * sin(uZeit * 2.8 + pulsPhase);
+            // Weiches, warmes Funkeln – Gold-Schimmer bei hellem Puls
+            float funkelnBasis = 0.98 + 0.02 * sin(uZeit * 1.5 + pulsPhase);
             vFunkeln = funkelnBasis * puls;
+            // Warme Farbverschiebung zum Puls-Höhepunkt (Gold/Champagner)
+            vCol = mix(color, color * vec3(1.05, 1.02, 0.95), smoothstep(0.99, 1.02, puls));
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
@@ -186,26 +189,26 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
           }
         `,
           fragmentShader: `
-          varying vec3 vCol;
-          varying float vUnschaerfe;
-          varying float vFunkeln;
-          varying float vSpikes;
-          varying float vMagnitude;
-          void main() {
+        varying vec3 vCol;
+        varying float vUnschaerfe;
+        varying float vFunkeln;
+        varying float vSpikes;
+        varying float vMagnitude;
+        void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
             float glanz = clamp((6.0 - vMagnitude) * 0.2, 0.0, 1.0);
             
-            float core = exp(-d2 * (40.0 + glanz * 40.0));
-            float halo = exp(-d * (6.0 - glanz * 2.0)) * (0.15 + glanz * 0.15);
-            float spikes = (exp(-abs(uv.y) * 60.0) + exp(-abs(uv.x) * 60.0)) * vSpikes * 0.2;
+            float core = exp(-d2 * (80.0 + glanz * 20.0));
+            float halo = exp(-d * (8.0 - glanz * 2.0)) * (0.08 + glanz * 0.12);
+            float spikes = (exp(-abs(uv.y) * 80.0) + exp(-abs(uv.x) * 80.0)) * vSpikes * 0.15;
 
             float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.8);
-            vec3 color = mix(vCol, vec3(1.0), core * 0.8 + spikes * 0.5);
+            vec3 color = mix(vCol, vec3(1.0, 0.98, 0.95), core * 0.6 + spikes * 0.4);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
-          }
+        }
         `,
         transparent: true,
         depthWrite: false,
