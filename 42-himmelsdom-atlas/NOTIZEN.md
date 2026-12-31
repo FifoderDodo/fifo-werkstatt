@@ -11131,3 +11131,12 @@ Das Glanz-Profil im Fragment-Shader von `himmel.js` wurde intensiviert (Kern-Sch
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1194 (31.12.2026 09:19)
+Vorher verstanden: In diesem Schritt schärfen wir das spektrale Glanz-Profil der Sternpunkte im Fragment-Shader von himmel.js, um messerscharfe weiß-heiße Kerne mit gestuften spektralen Halos und 4-fach-Beugungs-Spikes zu erzeugen, und haken M285 im Entwicklungsplan ab. Dabei dürfen durch den Discard-Schwellenwert keine Dunkelfelder oder harten Kanten um die Sternpunkte entstehen.
+
+Den Sternpunkt-Shader überarbeitet: messerscharfer Kern (Gauß-Abfall), zweistufiger spektraler Halo-Verlauf, korrigierte Ausrichtung der 4-fach Beugungs-Spikes und Beseitigung violetter/dunkler Punkt-Ränder. Meilenstein M285 in PLAN.md abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
