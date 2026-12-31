@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenglanz im Park
+2026-12-31
+
+![Sternenglanz im Park](20261231-120614.svg)
+
 ### Serie Himmelslicht: Silvesterstern-Pracht
 2026-12-31
 
