@@ -316,6 +316,86 @@ export function erzeugeSternbild(szene, name = "orion") {
   return group;
 }
 
+// Sternschnuppen-System: seltene, flüchtige Lichtspuren im Hintergrund
+let _schnuppen = null;
+
+export function erzeugeSternschnuppen(szene) {
+  const gruppe = new THREE.Group();
+  gruppe.name = "sternschnuppen";
+  _schnuppen = [];
+
+  for (let i = 0; i < 3; i++) {
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0, 0)
+    ]);
+    const mat = new THREE.LineBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const linie = new THREE.Line(geo, mat);
+    linie.visible = false;
+    gruppe.add(linie);
+    _schnuppen.push({
+      linie,
+      start: new THREE.Vector3(),
+      dir: new THREE.Vector3(),
+      t: 0,
+      warte: 5 + Math.random() * 15,
+      aktiv: false
+    });
+  }
+
+  szene.add(gruppe);
+  return gruppe;
+}
+
+export function aktualisiereSternschnuppen(dt) {
+  if (!_schnuppen) return;
+  for (const s of _schnuppen) {
+    if (!s.aktiv) {
+      if ((s.warte -= dt) <= 0) {
+        s.aktiv = true;
+        s.t = 0;
+        // Startpunkt hoch am Himmelsrand, leicht zufällig verteilt
+        const theta = Math.random() * Math.PI * 2;
+        const radius = 60 + Math.random() * 20;
+        s.start.set(
+          Math.cos(theta) * radius,
+          20 + Math.random() * 25,
+          Math.sin(theta) * radius
+        );
+        // Richtung: schräg nach unten, leicht seitlich
+        s.dir.set(
+          (Math.random() - 0.5) * 30,
+          -25 - Math.random() * 15,
+          (Math.random() - 0.5) * 30
+        );
+        s.linie.visible = true;
+      }
+      continue;
+    }
+    if ((s.t += dt * 1.8) >= 1) {
+      s.aktiv = false;
+      s.linie.visible = false;
+      s.warte = 8 + Math.random() * 12;
+      continue;
+    }
+    const kopf = s.start.clone().addScaledVector(s.dir, s.t);
+    const schwanz = s.start.clone().addScaledVector(s.dir, Math.max(0, s.t - 0.15));
+    const attr = s.linie.geometry.attributes.position;
+    attr.setXYZ(0, kopf.x, kopf.y, kopf.z);
+    attr.setXYZ(1, schwanz.x, schwanz.y, schwanz.z);
+    attr.needsUpdate = true;
+    // Helligkeit verblasst zum Schweif hin
+    const alpha = 1 - s.t;
+    s.linie.material.opacity = alpha * 0.85;
+  }
+}
+
 // Tooltip für gehoverte Sterne anzeigen oder ausblenden
 export function zeigeTooltip(stern = null, position = null) {
   if (!tooltipEl) {
