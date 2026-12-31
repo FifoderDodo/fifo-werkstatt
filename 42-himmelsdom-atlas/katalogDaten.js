@@ -198,38 +198,182 @@ function stelleLinienVollWiederHer(linien) {
   posAttr.needsUpdate = true;
 }
 
-export function erzeugeLichtPfad(startStern, zielStern, szene) {
-  const geo = new THREE.BufferGeometry().setFromPoints([startStern, zielStern]);
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { uZeit: { value: 0 }, uOp: { value: 1.0 } },
-    vertexShader: `void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform float uZeit; uniform float uOp; void main() { gl_FragColor = vec4(0.8, 0.9, 1.0, uOp * (0.5 + 0.5 * sin(uZeit * 5.0))); }`,
-    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
+  const { schwarm = 5, extraStern = true, farbe = new THREE.Color(0x88ccff), dauer = 2.2 } = optionen;
+  const gruppe = new THREE.Group();
+  gruppe.name = "LichtPfadSchwarm";
+  gruppe.userData = { startZeit: performance.now(), dauer, zielStern: zielStern.clone() };
+
+  const richtung = new THREE.Vector3().subVectors(zielStern, startStern);
+  const laenge = richtung.length();
+  richtung.normalize();
+
+  // Orthogonale Basis für Strahl-Versatz
+  const up = Math.abs(richtung.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+  const rechts = new THREE.Vector3().crossVectors(richtung, up).normalize();
+  const oben = new THREE.Vector3().crossVectors(rechts, richtung).normalize();
+
+  const vertexShader = `
+    attribute float aOffset;
+    attribute float aPhase;
+    varying float vOffset;
+    varying float vPhase;
+    void main() {
+      vOffset = aOffset;
+      vPhase = aPhase;
+      vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mvPos;
+    }
+  `;
+
+  const fragmentShader = `
+    uniform float uZeit;
+    uniform float uOp;
+    uniform vec3 uFarbe;
+    uniform float uLaenge;
+    varying float vOffset;
+    varying float vPhase;
+    void main() {
+      float fortschritt = fract(uZeit * 0.45 + vPhase);
+      float kern = exp(-abs(vOffset) * 18.0);
+      float puls = 0.7 + 0.3 * sin(uZeit * 6.0 + vPhase * 20.0);
+      float alpha = uOp * kern * puls * smoothstep(0.0, 0.15, fortschritt) * smoothstep(1.0, 0.85, fortschritt);
+      if (alpha < 0.02) discard;
+      gl_FragColor = vec4(uFarbe * (1.0 + kern * 0.5), alpha);
+    }
+  `;
+
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      uZeit: { value: 0 },
+      uOp: { value: 1.0 },
+      uFarbe: { value: farbe },
+      uLaenge: { value: laenge }
+    },
+    vertexShader,
+    fragmentShader,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true
   });
-  const pfad = new THREE.Line(geo, mat);
-  szene.add(pfad);
-  return pfad;
+
+  // 5 Strahlen im Schwarm mit leichtem Versatz
+  for (let i = 0; i < schwarm; i++) {
+    const offset = (i - (schwarm - 1) * 0.5) * 0.18;
+    const phase = i * 0.13;
+
+    const punkte = [];
+    const segmente = 32;
+    for (let s = 0; s <= segmente; s++) {
+      const t = s / segmente;
+      const basis = startStern.clone().addScaledVector(richtung, laenge * t);
+      const wellenOffset = Math.sin(t * Math.PI * 2 + phase * 5) * 0.04 * laenge;
+      const punkt = basis.clone()
+        .addScaledVector(rechts, offset * laenge * 0.5 + wellenOffset * rechts.x)
+        .addScaledVector(oben, offset * laenge * 0.5 + wellenOffset * oben.y);
+      punkte.push(punkt);
+    }
+
+    const geo = new THREE.BufferGeometry().setFromPoints(punkte);
+    const offsets = new Float32Array(punkte.length);
+    const phases = new Float32Array(punkte.length);
+    for (let s = 0; s <= segmente; s++) {
+      offsets[s] = offset;
+      phases[s] = phase;
+    }
+    geo.setAttribute('aOffset', new THREE.BufferAttribute(offsets, 1));
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+    const strahl = new THREE.Line(geo, material);
+    strahl.userData = { index: i, offset, phase };
+    gruppe.add(strahl);
+  }
+
+  // Extra-Stern am Ziel (hellster Punkt)
+  if (extraStern) {
+    const sternGeo = new THREE.BufferGeometry();
+    sternGeo.setAttribute('position', new THREE.Float32BufferAttribute([zielStern.x, zielStern.y, zielStern.z], 3));
+    const sternMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uZeit: { value: 0 },
+        uOp: { value: 1.0 },
+        uFarbe: { value: farbe.clone().lerp(new THREE.Color(0xffffee), 0.6) }
+      },
+      vertexShader: `
+        uniform float uZeit;
+        varying float vPuls;
+        void main() {
+          vPuls = 0.85 + 0.15 * sin(uZeit * 4.0);
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = clamp(900.0 / max(20.0, length(mvPos.xyz)), 6.0, 18.0) * vPuls;
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uFarbe;
+        uniform float uOp;
+        varying float vPuls;
+        void main() {
+          vec2 uv = (gl_PointCoord - 0.5) * 2.0;
+          float r = length(uv);
+          float kern = exp(-r * r * 30.0);
+          float ring = smoothstep(0.55, 0.45, r) * 0.3;
+          float kreuz = max(smoothstep(0.04, 0.01, abs(uv.x)), smoothstep(0.04, 0.01, abs(uv.y))) * exp(-r * 4.0) * 0.4;
+          float alpha = uOp * vPuls * (kern + ring + kreuz);
+          if (alpha < 0.03) discard;
+          gl_FragColor = vec4(uFarbe, alpha);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true
+    });
+    const extraSternMesh = new THREE.Points(sternGeo, sternMat);
+    extraSternMesh.renderOrder = 10;
+    extraSternMesh.userData = { isExtraStern: true };
+    gruppe.add(extraSternMesh);
+  }
+
+  szene.add(gruppe);
+  return gruppe;
 }
 
 export function aktualisiereLichtPfad(pfad, dt) {
-  if (!pfad || !pfad.material.uniforms.uZeit) return;
-  pfad.material.uniforms.uZeit.value += dt * 5.0;
+  if (!pfad || !pfad.material?.uniforms?.uZeit) return;
+  pfad.material.uniforms.uZeit.value += dt;
+  // Auch Kinder (Extra-Stern) updaten
+  pfad.traverse(child => {
+    if (child.material?.uniforms?.uZeit) child.material.uniforms.uZeit.value += dt;
+  });
 }
 
-export function erzeugeInteraktiveReiselinie(start, ziel, szene) {
-  const pfad = erzeugeLichtPfad(start, ziel, szene);
-  let alpha = 1.0;
+export function erzeugeInteraktiveReiselinie(start, ziel, szene, sternbildFarbe) {
+  const farbe = sternbildFarbe ? new THREE.Color(sternbildFarbe) : new THREE.Color(0x88ccff);
+  const pfad = erzeugeLichtPfad(start, ziel, szene, {
+    schwarm: 5,
+    extraStern: true,
+    farbe: farbe,
+    dauer: 2.2
+  });
+
   const startZeit = performance.now();
   const animiereReise = () => {
     const fort = (performance.now() - startZeit) / 2200;
-    if (fort < 1.0 && pfad.material.uniforms.uOp) {
+    if (fort < 1.0) {
       aktualisiereLichtPfad(pfad, 0.016);
-      pfad.material.uniforms.uOp.value = Math.max(0, 1.0 - fort);
+      const opacity = Math.max(0, 1.0 - fort * 1.2);
+      pfad.traverse(child => {
+        if (child.material?.uniforms?.uOp) child.material.uniforms.uOp.value = opacity;
+      });
       requestAnimationFrame(animiereReise);
     } else {
       szene.remove(pfad);
-      if (pfad.geometry) pfad.geometry.dispose();
-      if (pfad.material) pfad.material.dispose();
+      pfad.traverse(child => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      });
     }
   };
   requestAnimationFrame(animiereReise);
