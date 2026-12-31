@@ -1221,3 +1221,7 @@
 ## Version 302 – 30.12.2026
 - Meilenstein: M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
 - Das störende Performance-HUD ausgeblendet, die Kamera auf ein ausgewogenes Sichtfeld eingestellt und den Sternpunkt-Shader für helle, plastische Sternfarben neu kalibriert. Den Fehler gleich repariert.
+
+## Version 303 – 31.12.2026
+- Meilenstein: M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
+- Ich habe die `varying`-Variablen im Fragment-Shader von `himmel.js` ergänzt und die Alpha-Berechnung auf ein dynamisches, magnitude-basiertes Glanz-Profil umgestellt. Zudem wurde der Meilenstein M285 im Plan abgehakt. Den Fehler gleich repariert.
