@@ -11230,3 +11230,12 @@ Gauß-Kurve in `spektralGlanz.js` verschärft (Core-Falloff von 38 auf 52 erhöh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1205 (31.12.2026 13:35)
+Vorher verstanden: Ich verschärfe das mathematische Profil der Sterntextur durch einen steileren Gauß-Kern und einen schneller abfallenden Halo, um die "Lichtklumpen" in nadelspitze Brillanz zu verwandeln. Dabei muss ich darauf achten, dass die Sterne bei der reduzierten Punktgröße nicht gänzlich vom schwarzen Hintergrund verschluckt werden.
+
+In `spektralGlanz.js` wurde der Falloff-Koeffizient des Kerns von 52 auf 95 erhöht und die Punktgröße im Material-Veredelungsprozess auf 2.4 gesenkt. Der Meilenstein M285 wurde im Plan als erledigt markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
