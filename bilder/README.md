@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Silvester: Dodo im leuchtenden Umhang
+2026-12-31
+
+![Serie Silvester: Dodo im leuchtenden Umhang](20261231-094449.svg)
+
 ### Serie Himmelslicht: Silvesterstern-Glanz
 2026-12-31
 
