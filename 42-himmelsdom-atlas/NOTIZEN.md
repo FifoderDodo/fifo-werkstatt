@@ -11149,3 +11149,12 @@ Das spektrale Kern-Halo-Profil der Sternpunkte wurde verfeinert und das Katalog-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1196 (31.12.2026 10:05)
+Vorher verstanden: Der schwarze Balken am unteren Bildschirmrand und die übermäßig großen, verwaschenen Sternen-Kleckse werden beseitigt, indem der Canvas auf volle Fensterhöhe skaliert und die Sternpunkt-Shader auf ein nadelscharfes, spektrales Kern-Halo-Glanzprofil mit steilem Gauß-Abfall umgestellt werden.
+
+Den Canvas-Resize auf volle Fensterhöhe fixiert, das Sternpunkt-Glanzprofil auf feine, nadelscharfe Kerne mit dezentem Farbsaum kalibriert und das Katalog-HUD noch zarter gestaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
