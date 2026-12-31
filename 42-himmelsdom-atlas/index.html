@@ -8,13 +8,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #000; height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; display: block; background: #02040a; z-index: 1; margin: 0; padding: 0; }
-    .hud-glas { background: rgba(2, 6, 12, 0.12); border: 1px solid rgba(100, 150, 200, 0.05); border-radius: 4px; backdrop-filter: blur(6px); color: #a0b8d8; transition: all 0.4s ease; }
-    .hud-glas:hover { background: rgba(4, 10, 20, 0.2); border-color: rgba(100, 150, 200, 0.08); }
-    .hud-knopf { background: rgba(80, 140, 220, 0.08); color: #a4c4f8; border: 1px solid rgba(120, 180, 255, 0.16); border-radius: 3px; cursor: pointer; padding: 2px 6px; font-size: 0.60rem; font-weight: 400; transition: all 0.3s ease; }
+    .hud-glas { background: rgba(5, 12, 22, 0.25); border: 1px solid rgba(100, 150, 200, 0.12); border-radius: 6px; backdrop-filter: blur(12px); color: #b8cce8; transition: all 0.4s ease; }
+    .hud-glas:hover { background: rgba(8, 18, 32, 0.4); border-color: rgba(100, 150, 200, 0.2); }
+    .hud-knopf { background: rgba(60, 110, 180, 0.15); color: #bcd0f0; border: 1px solid rgba(100, 160, 255, 0.2); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.65rem; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.3); border-color: rgba(180, 230, 255, 0.4); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.24); border-color: rgba(160, 220, 255, 0.45); color: #fff; }
-    #katalogContainer { position: fixed; top: 20px; left: 20px; bottom: 20px; width: clamp(120px, 12vw, 150px); z-index: 900; padding: 8px; font-size: 0.60rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.7; pointer-events: auto; transition: all 0.4s ease; border: 1px solid rgba(100, 160, 255, 0.1); border-radius: 6px; background: rgba(2, 6, 18, 0.6); backdrop-filter: blur(8px); }
-    #katalogContainer:hover { opacity: 0.95; border-color: rgba(140, 200, 255, 0.25); background: rgba(2, 6, 18, 0.8); }
+    #katalogContainer { position: fixed; top: 20px; left: 20px; bottom: 20px; width: clamp(100px, 10vw, 130px); z-index: 900; padding: 6px; font-size: 0.58rem; display: flex; flex-direction: column; gap: 4px; opacity: 0.55; pointer-events: auto; transition: all 0.5s ease; border: 1px solid rgba(100, 160, 255, 0.08); border-radius: 8px; background: rgba(2, 6, 18, 0.4); backdrop-filter: blur(12px); }
+    #katalogContainer:hover { opacity: 0.92; border-color: rgba(140, 200, 255, 0.2); background: rgba(2, 6, 18, 0.7); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 12, 30, 0.65); border: 1px solid rgba(140, 200, 255, 0.25); border-radius: 3px; color: #fff; padding: 3px 6px; font-size: 0.65rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.8); outline: none; box-shadow: 0 0 8px rgba(140, 200, 255, 0.3); }
@@ -142,7 +142,6 @@
   </div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
   <div id="shaderRegistryPanel" style="position:absolute;bottom:44px;right:14px;width:236px;max-height:48vh;z-index:100;display:none;padding:8px 10px;font-size:0.56rem;color:#cfe2ff;background:rgba(6,14,34,0.82);border:1px solid rgba(80,227,194,0.35);border-radius:6px;backdrop-filter:blur(10px);overflow:auto;"></div>
-  <script type="module" src="./app.js"></script>
-  <script type="module" src="./spektralGlanz.js"></script>
+    <script type="module" src="./app.js"></script>
 </body>
 </html>
