@@ -506,7 +506,6 @@ export function waehleSternbild(sternbild, istTour = false) {
   }
 
   const zentrum = berechneSternbildZentrum(sternbild);
-  const altesSternbild = Store.get("fokus.sternbild");
   Store.set("fokus.sternbild", sternbild);
   highlightSternbilderIn3D([sternbild]);
   
@@ -521,18 +520,6 @@ export function waehleSternbild(sternbild, istTour = false) {
         justiereSternbildLichtstreuung(name);
       }
     }
-  }
-
-  // M287: Dynamisches Sternbild-Tracing – 5-Strahlen-Schwarm + Extra-Stern
-  if (altesSternbild && altesSternbild.name !== sternbild.name && _szene) {
-    const startPos = berechneSternbildZentrum(altesSternbild);
-    const zielPos = zentrum.clone();
-    const rotY = _linienGruppe ? _linienGruppe.rotation.y : 0;
-    startPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-    zielPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-    import("./katalogDaten.js").then(mod => {
-      mod.erzeugeInteraktiveReiselinie(startPos, zielPos, _szene, sternbild.farbe);
-    });
   }
 
   Store.emit(Events.BESUCHT_AENDERUNG, { name: sternbild.name, besucht: true });
