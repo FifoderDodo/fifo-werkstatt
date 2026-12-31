@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Funkenregen
+2026-12-31
+
+![Geometrischer Funkenregen](20261231-132551.svg)
+
 ### Minimaler Funkenflug
 2026-12-31
 
