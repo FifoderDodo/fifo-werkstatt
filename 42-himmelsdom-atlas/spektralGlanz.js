@@ -31,18 +31,18 @@ export function erzeugeSpektralGlanzTextur() {
         continue;
       }
 
-      // 1. Nadelscharfer, weiß-heißer Gauß-Kern
-      const core = Math.exp(-dist * 14.0) * 1.6;
+      // 1. Nadelscharfer, reinweißer Gauß-Kern mit steilem Falloff gegen Klumpenbildung
+      const core = Math.exp(-dist * 24.0) * 2.2;
 
-      // 2. Weicher spektraler Halo ohne abrupte Kanten
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 3.2) * 0.45;
+      // 2. Weicher spektraler Halo mit steiler Transparenz-Kurve
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 5.0) * 0.35;
 
       // 3. Subtile Beugungs-Spikes (4-fach Kreuz) für brillante Hauptsterne
       const cdx = Math.abs(dx);
       const cdy = Math.abs(dy);
-      const spikeX = Math.exp(-cdx * 45.0) * Math.exp(-cdy * 3.5);
-      const spikeY = Math.exp(-cdy * 45.0) * Math.exp(-cdx * 3.5);
-      const spikes = (spikeX + spikeY) * 0.28;
+      const spikeX = Math.exp(-cdx * 50.0) * Math.exp(-cdy * 4.5);
+      const spikeY = Math.exp(-cdy * 50.0) * Math.exp(-cdx * 4.5);
+      const spikes = (spikeX + spikeY) * 0.35;
 
       const summe = Math.min(1.0, core + halo + spikes);
 
