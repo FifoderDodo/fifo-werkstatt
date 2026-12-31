@@ -11320,3 +11320,12 @@ Politur-Meilenstein in PLAN.md vor M286 eingefügt, Kamera-Position in SceneBoot
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1215 (31.12.2026 16:29)
+Vorher verstanden: Shader-Kern in himmel.js für sanfteres, weihnachtlicheres Sternenpulsing optimieren (geringere Amplitude, langsamere Frequenz, wärmere Farbnuance) und tote Varyings entfernen; Risiko: zu subtile Änderungen fallen im Screenshot nicht auf oder Brechung der bestehenden Fokus-Logik.
+
+Puls-Amplituden halbiert, Frequenz gedämpft, warme Gold-Nuance beim Puls hinzugefügt, ungenutzte Varyings (vPuls, vSpektral, vTemp, vIstHaupt) gestrichen, Fragment-Shader auf genutzte Varyings bereinigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
