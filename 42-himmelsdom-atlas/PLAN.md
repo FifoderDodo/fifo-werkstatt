@@ -136,9 +136,9 @@
 ## Meilensteine Version 325 (Nächste Hauptversion)
 - [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
 - [x] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
-- [ ] Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
+- [x] Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
 - [ ] M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
 - [ ] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 
 ## Nächstes Mal
-Die Sternpunkte besitzen nun ein dynamisches Glanz-Profil, das Hauptsterne scharf abhebt, während Hintergrundsterne weich glimmen. Als nächstes wird die atmosphärische Dämmerung und das volumetrische Himmelsleuchten integriert.
+Shader-Pulsing für Silvester-Stimmung sanft kalibriert (Amplitude 3 %, Frequenz ~1 Hz, warmer Gold-Schimmer) und tote Varyings entfernt. Szene läuft stabil. Nächster Schritt: atmosphärische Dämmerung (M286) und volumetrisches Himmelsleuchten einbauen.
