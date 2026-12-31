@@ -11453,3 +11453,12 @@ Ich füge in katalogDaten.js eine Funktion `erzeugeSternbildTracing` hinzu, die 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Hauptproblem ist der extreme Kontrast und die geringe Größe der Sterne, die auf dem dunklen Hintergrund oft als sehr feine, fast verschwindende Punkte wahrgenommen werden. Die UI-Elemente am linken Rand sind solide, wirken jedoch im Verhältnis zur riesigen leeren schwarzen Fläche des Himmels etw Behebe genau das.
 ```
+
+## Teil 1229 (31.12.2026 21:39)
+Vorher verstanden: Ich passe die Shader-Berechnung für die Hauptstern-Marker in katalogDaten.js an, um die Sternpunkte größer und weicher zu machen (extremen Kontrast reduzieren, feine Details sichtbarer machen). Risiko: Zu große Punkte überlagern sich, zu weicher Kern verliert Brillanz.
+
+Im HauptsternMarker-Shader (erzeugeSternbildLinien) die PointSize-Spanne erhöht, Gauss-Kern von 42 auf 28 abgeflacht, Ring- und Spike-Parameter geglättet, Discard-Schwelle gesenkt – Sterne wirken nun größer, weicher, weniger kontrastig. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sternendarstellung wirkt eher wie statische Punkte ohne atmosphärische Tiefe. Das Interface am linken Rand überlagert Teile des Himmelsbereichs, was die Sicht behindert. Die Menüelemente wirken sehr schlicht und technisch, nicht immersiv. Einige UI-Elemente sind sehr kleinteilig und könnten bess Behebe genau das.
+```
