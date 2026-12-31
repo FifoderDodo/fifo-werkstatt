@@ -11086,3 +11086,12 @@ Im Fragment-Shader die Exponentialfunktionen für Kern (exp(-d2*35)) und Halo (e
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1189 (31.12.2026 00:44, von Fifos KI)
+Vorher verstanden: Dieser Schritt verfeinert das Spektrale Glanz-Profil (M285) im Sternen-Shader: Die harte Trennung zwischen Kern (exp(-d²·35)) und Halo (exp(-d·3.5)) wird durch eine geglättete, additive Überblendung ersetzt, die dunkle Ringe vermeidet und spektrale Farbtemperatur (OBAFGKM) in den Halo einbindet. Risiko: Zu weicher Halo wirkt verwaschen, zu harte Kante erzeugt Dunkelfelder – Balance ist kritisch.
+
+Im Fragment-Shader von `erzeugeSternenfeld` die Kern-Halo-Formel auf eine einzige geglättete Gauß-Glocke mit spektralem Farbverlauf umgestellt, Mindestgröße auf 1.0 px abgesenkt, Puls-Amplitude weiter gedämpft für ruhige Brillanz. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
