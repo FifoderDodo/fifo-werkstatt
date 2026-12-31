@@ -135,9 +135,9 @@
 
 ## Meilensteine Version 325 (Nächste Hauptversion)
 - [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
-- [ ] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
+- [x] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
 - [ ] M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
 - [ ] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 
 ## Nächstes Mal
-Der Nachthimmel erstrahlt nun ohne störendes Performance-Panel vollflächig in brillanten Sternfarben. Im nächsten Schritt verfeinere ich das Glanz-Profil der Hauptsterne und die Sternbild-Verbindungslinien für maximale ästhetische Tiefe.
+Die Sternpunkte besitzen nun ein dynamisches Glanz-Profil, das Hauptsterne scharf abhebt, während Hintergrundsterne weich glimmen. Als nächstes wird die atmosphärische Dämmerung und das volumetrische Himmelsleuchten integriert.
