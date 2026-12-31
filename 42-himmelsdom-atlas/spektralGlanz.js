@@ -132,10 +132,12 @@ export function starteSpektralGlanzBeobachter() {
   // Wiederholte Prüfung zur Erfassung nachgeladener Sternenfelder
   let durchlaeufe = 0;
   const intervall = setInterval(() => {
-    pruefeUndAktualisiere();
-    durchlaeufe++;
-    if (durchlaeufe > 15) clearInterval(intervall);
-  }, 250);
+    if (window.__himmelsSzene) {
+      pruefeUndAktualisiere();
+      durchlaeufe++;
+    }
+    if (durchlaeufe > 20) clearInterval(intervall);
+  }, 500);
 }
 
 // Selbstanlauf beim Laden
