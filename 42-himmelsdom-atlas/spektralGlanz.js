@@ -32,10 +32,10 @@ export function erzeugeSpektralGlanzTextur() {
       }
 
       // 1. Nadelspitzer, reinweißer Gauß-Kern mit extrem steilem Falloff (M285)
-      const core = Math.exp(-dist * 52.0) * 3.2;
+      const core = Math.exp(-dist * 95.0) * 5.0;
 
       // 2. Weicher spektraler Halo mit Potenz-Kurve für brillante, klare Punkte ohne Rand-Klumpen
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 12.0) * 0.22;
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 38.0) * 0.12;
 
       // 3. Subtile Beugungs-Spikes (4-fach Kreuz) für brillante Hauptsterne
       const cdx = Math.abs(dx);
@@ -85,7 +85,7 @@ export function veredleSternMaterial(mat) {
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
     // M285: Drastische Reduktion der Punktgröße für nadelspitze Brillanz
-    if (mat.size > 4.5) mat.size = 3.8;
+    if (mat.size > 2.8) mat.size = 2.4;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
