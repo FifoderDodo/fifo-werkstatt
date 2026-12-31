@@ -11275,3 +11275,12 @@ Die Textur-Generierung in `spektralGlanz.js` wurde auf ein duales Profil (heiße
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als überstrahlte, große Lichtpunkte mit Kreuzblenden dargestellt, was unnatürlich wirkt. Die Benutzeroberfläche am linken Rand nimmt signifikanten Platz ein, ist jedoch nicht dominant (unter einem Drittel). Es gibt keine groben Überlappungen oder Abschneidungen, aber die Darstellun Behebe genau das.
 ```
+
+## Teil 1210 (31.12.2026 15:09)
+Vorher verstanden: Dieser Schritt implementiert das spektrale Glanz-Profil für die Sternenpunkte, indem eine prozedurale Textur mit heißem Gauß-Kern und weichem Halo erzeugt und via AdditiveBlending verlustfrei in die Szene integriert wird. Schiefgehen kann eine zu starke Überstrahlung (Bloom-Effekt), wenn die Punktgröße im Verhältnis zur Textur-Helligkeit zu hoch gewählt wird.
+
+Ich habe die Textur-Generierung in `spektralGlanz.js` für einen schärferen Kern optimiert, die Standard-Punktgröße für bessere Brillanz leicht reduziert und in `himmel.js` die notwendige Szenen-Referenz für den automatischen Beobachter hinterlegt. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind teilweise zu stark als 'Klumpen' oder helle Flecken dargestellt statt als feine Lichtpunkte. Die Benutzeroberfläche am linken Rand wirkt überladen und blockiert einen relevanten Teil der Sicht, auch wenn sie nicht ein komplettes Drittel einnimmt. Die allgemeine Ästhetik wirkt eher fu Behebe genau das.
+```
