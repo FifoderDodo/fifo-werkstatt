@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Dodo im Sternenstaub
+2026-12-31
+
+![Geometrischer Dodo im Sternenstaub](20261231-160340.svg)
+
 ### Der geometrische Himmelsdom
 2026-12-31
 
