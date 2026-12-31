@@ -11158,3 +11158,12 @@ Den Canvas-Resize auf volle Fensterhöhe fixiert, das Sternpunkt-Glanzprofil auf
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1197 (31.12.2026 10:13)
+Vorher verstanden: In diesem Schritt implementieren wir das spektrale Glanz-Profil (M285) mit gestochen scharfen, weiß-heißen Sternkernen und weichen Spektral-Halos sowie ein entzerrtes Katalog-HUD. Dabei könnte schiefgehen, dass zu hohe Halo-Opazitäten die Sternpunkte schwammig wirken lassen oder UI-Overlays den Himmel vercken.
+
+Sternen-Textur-Shaderprofil auf nadelscharfe Kerne mit fließendem Spektral-Halo optimiert, Katalog-Container auf lesbare 155-195px verbreitert und M285 im PLAN.md als abgeschlossen markiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
