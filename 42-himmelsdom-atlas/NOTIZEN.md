@@ -11339,3 +11339,12 @@ Erweitere `atmosphaere.js` um echte Atmosphären-Shader (Dämmerungs-Horizontglo
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die UI-Elemente auf der linken Seite sind sehr klein und unauffällig, aber funktional. Die Darstellung des Sternenhimmels ist zwar korrekt und sauber, wirkt jedoch visuell etwas flach und wenig immersiv. Es gibt keine groben Fehler, aber es mangelt an visueller Tiefe und ästhetischer Raffinesse. Das Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'float r = length(uv);\n          float kern = exp(-r * r * 42.0);\n          float').)
 ```
+
+## Teil 1217 (31.12.2026 17:33)
+Vorher verstanden: Ich erweitere `atmosphaere.js` um echte Atmosphären-Shader für subtile Dämmerungs-Horizont-Aura und volumetrischen Sternenstaub-Glimmer im 3D-Volumen, plus ein Dodo-ähnliches Sternbild als Easter Egg. Risiko: Shader zu dominant machen statt subtil zu bleiben.
+
+Atmosphären-Shader für Dämmerungs-Horizont (Rayleigh/Mie-Streuung) und volumetrischen Sternenstaub mit sanfter Brillanz hinzugefügt; Dodo-Sternbild "Columba" als Easter Egg markiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
