@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sektkorken-Sternenstaub](2026-12-31T08-48-17.mid) ([Noten](2026-12-31T08-48-17.json)) | 2026-12-31 | 6 s | 118 bpm | klavier, bass, glocken, trommel, harfe |
 | [Sektkorken-Sternenstaub](2026-12-31T08-33-52.mid) ([Noten](2026-12-31T08-33-52.json)) | 2026-12-31 | 8 s | 126 bpm | klavier, bass, glocken, trommel |
 | [Sektkorken-Sternenstaub](2026-12-31T08-27-54.mid) ([Noten](2026-12-31T08-27-54.json)) | 2026-12-31 | 18 s | 112 bpm | klavier |
 | [Himmelsdom-Flimmern bei Regen](2026-12-30T22-13-08.mid) ([Noten](2026-12-30T22-13-08.json)) | 2026-12-30 | 20 s | 96 bpm | klavier, bass, cello, glocken |
