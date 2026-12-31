@@ -11185,3 +11185,12 @@ SpektralGlanz-Materialien schärfen (steilerer Gauß-Falloff, nadelspitze Sterne
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1200 (31.12.2026 12:00)
+Vorher verstanden: Wir aktivieren ein dynamisches spektrales Glanz-Profil mit weicher Kern-Halo-Überblendung auf allen Stern-Materialien, um sichtbare Brillanz ohne Dunkelfeld-Ränder zu erzielen. Schiefgehen kann dabei, dass Materialien nicht rechtzeitig injiziert oder Textur-Uniforms überschrieben werden; daher verankern wir die Injektion auch mit automatischer Szenen-Traversierung.
+
+`spektralGlanz.js` überarbeitet zur Erzeugung einer prozeduralen Kern-Halo-Glanz-Textur mit Gauß-Mitte und rein-additivem Alpha-Falloff. `PLAN.md` für M285 aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
