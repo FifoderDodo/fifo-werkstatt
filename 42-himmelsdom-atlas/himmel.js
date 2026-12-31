@@ -106,10 +106,11 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
     tempArr[i] = klasse.temp;
     _spektralDaten.push(klasse.id);
 
-    // M284: Spektrale Farbe als Basis (nicht vorgebacken)
-    farben[i * 3] = klasse.farbe[0];
-    farben[i * 3 + 1] = klasse.farbe[1];
-    farben[i * 3 + 2] = klasse.farbe[2];
+    // M286: Spektrale Farbe mit leichtem Rauschen gegen technische Monotonie
+    const rausch = 1.0 + (Math.random() - 0.5) * 0.15;
+    farben[i * 3] = klasse.farbe[0] * rausch;
+    farben[i * 3 + 1] = klasse.farbe[1] * rausch;
+    farben[i * 3 + 2] = klasse.farbe[2] * rausch;
 
     const mag = berechneMagnitude(klasse, distanz, istKatalogStern);
     magnArr[i] = mag;
@@ -196,19 +197,20 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
             
-            float mask = smoothstep(1.0, 0.75, d2);
+            float mask = smoothstep(1.0, 0.82, d2);
             
-            float core = exp(-d2 * 28.0) * mask;
-            float halo = exp(-d * 3.2) * 0.55 * mask;
-            float corona = exp(-d * 1.4) * 0.22 * mask;
+            // M286: Gauß-Glanzeffekt für organische Brillanz
+            float core = exp(-d2 * 35.0);
+            float halo = exp(-d * 4.0) * 0.35;
+            float corona = exp(-d * 1.5) * 0.12;
             
-            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 3.5);
-            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 3.5);
+            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 2.0);
+            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 2.0);
             float spikes = (sX + sY) * vSpikes * 0.7;
 
-            float alpha = (core * 1.35 + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.35);
-            vec3 color = mix(vCol * 0.85, vec3(1.0), core * 0.85 + spikes * 0.45);
-            color += vCol * (halo * 0.75 + corona * 0.6);
+            float alpha = (core + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            vec3 color = mix(vCol, vec3(1.0), core * 0.6 + spikes * 0.4);
+            color += vCol * (halo * 0.5 + corona * 0.3);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
