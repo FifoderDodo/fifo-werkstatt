@@ -11408,3 +11408,12 @@ Ich füge in `katalogDaten.js` eine neue Funktion `erzeugeSternbildTracing` hinz
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden teilweise als unnatürlich große, grobe Punkte dargestellt, was die Detailgenauigkeit mindert. Das Menü am linken Rand wirkt aufdringlich und nimmt zu viel Platz ein. Es gibt keine nennenswerten Überlappungen oder abgeschnittene wichtige Elemente, aber das Design der grafischen Benu Behebe genau das.
 ```
+
+## Teil 1224 (31.12.2026 19:36)
+Vorher verstanden: Ich passe die linke Seitenleiste (#katalogContainer) an, um sie kompakter und lesbarer zu machen – schmaler, kleinere Abstände, reduzierte Schriftgrößen, ohne Funktionalität zu verlieren.
+
+Seitenleiste verschlankt: Breite clamp(110px, 10vw, 150px), Padding reduziert, Schriftgrößen um ~15% verkleinert, Abstände zwischen Elementen gestrafft, Suchfeld und Filter-Chips kompakter. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
