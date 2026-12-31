@@ -11140,3 +11140,12 @@ Den Sternpunkt-Shader überarbeitet: messerscharfer Kern (Gauß-Abfall), zweistu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1195 (31.12.2026 09:55)
+Vorher verstanden: Ich schärfe das spektrale Kern-Halo-Profil der Sternpunkte für punktgenaue Brillanz ohne dunkle Ränder und reduziere die Dominanz des Katalog-HUDs für eine freiere Sicht auf den 3D-Sternenhimmel. Dabei muss geachtet werden, dass die Transparenzen im Render-Loop stabil und ohne Artefakte bleiben.
+
+Das spektrale Kern-Halo-Profil der Sternpunkte wurde verfeinert und das Katalog-HUD optisch verschlankt sowie transparenter gestaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
