@@ -523,7 +523,7 @@ export function waehleSternbild(sternbild, istTour = false) {
     }
   }
 
-  // M257: Animierter Lichtpfad zwischen altem und neuen Sternbild-Zentrum
+  // M287: Dynamisches Sternbild-Tracing – 5-Strahlen-Schwarm + Extra-Stern
   if (altesSternbild && altesSternbild.name !== sternbild.name && _szene) {
     const startPos = berechneSternbildZentrum(altesSternbild);
     const zielPos = zentrum.clone();
@@ -531,7 +531,7 @@ export function waehleSternbild(sternbild, istTour = false) {
     startPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     zielPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     import("./katalogDaten.js").then(mod => {
-      mod.erzeugeInteraktiveReiselinie(startPos, zielPos, _szene);
+      mod.erzeugeInteraktiveReiselinie(startPos, zielPos, _szene, sternbild.farbe);
     });
   }
 
