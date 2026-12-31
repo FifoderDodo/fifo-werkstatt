@@ -11480,3 +11480,12 @@ Neue Tracing-Funktion in katalogDaten.js erstellt, waehleSternbild in kameraSteu
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1232 (31.12.2026 23:00)
+Vorher verstanden: M287 (Dynamisches Sternbild-Tracing) seit 12 Schritten offen – den sichtbaren Kern fertigstellen: interaktive Lichtstrahl-Spur beim Sternbild-Wechsel mit 5 parallelen Strahlen („Schwarm“) plus Extra-Stern-Highlight, damit es auf dem Foto erkennbar ist und der Meilenstein abgehakt werden kann.
+
+Light-Beam-Shader in katalogDaten.js erweitert (5 Strahlen mit Versatz, Pulsierung), waehleSternbild ruft neuen Schwarm-Tracing auf, Extra-Stern als hellster Marker am Ziel. RenderPipeline-Registrierung ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
