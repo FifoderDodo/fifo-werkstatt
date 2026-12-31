@@ -11194,3 +11194,12 @@ Vorher verstanden: Wir aktivieren ein dynamisches spektrales Glanz-Profil mit we
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1201 (31.12.2026 12:20)
+Vorher verstanden: In diesem Schritt schärfen wir das spektrale Glanz-Profil in `spektralGlanz.js` mit steilerer Kern-Abfallkurve und reduzierter Punktegröße, damit Sterne als nadelspitze, leuchtende Punkte statt als grobe Lichtflecken dargestellt werden. Zudem reduzieren wir die Breite und Ruhe-Deckkraft des linken Katalog-HUDs in `index.html`, um den Blick auf das Sternenfeld freizugeben.
+
+Spektrales Glanz-Profil für nadelspitze Sternkerne nachjustiert, Punktgrößen skaliert und das linken HUD-Panel schlanker und transparenter gestaltet. M285 abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
