@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternbild-Dodo: Der geometrische Jahressprung (II) – Apex
+2026-12-31
+
+![Sternbild-Dodo: Der geometrische Jahressprung (II) – Apex](20261231-235920.svg)
+
 ### Sternbild-Dodo: Der geometrische Jahressprung (I)
 2026-12-31
 
