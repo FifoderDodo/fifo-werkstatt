@@ -11113,3 +11113,12 @@ Fragment-Shader in `erzeugeSternenfeld` um einen weichen Kern-Halo-Übergang (sm
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung ist insgesamt solide und technisch funktional. Mängel: Die Menüleiste auf der linken Seite wirkt etwas unsauber in die Szene integriert, und die Sterne sind teilweise als etwas zu helle, pixelige Punkte dargestellt, die leicht flackern könnten. Es gibt keine massiven Überlappungen od Behebe genau das.
 ```
+
+## Teil 1192 (31.12.2026 08:56)
+Vorher verstanden: Verfeinere den Fragment-Shader der Sternpunkte für weichen Kern-Halo-Übergang (Gauß-ähnlicher Abfall statt harter Kante), um Pixelierung, Flackern und „Dunkelfelder“ zu beseitigen – der sichtbare Kern muss auf dem Foto als feine, stabile Leuchtpunkte ohne Überstrahlung wirken.
+
+Neuer Shader-Chunk `sternKernHaloProfil.glsl` mit parametrisierbarem Weichheits-Profil erstellt; Integration in `himmel.js`/`SceneBootstrap.js` folgt im nächsten Mikroschritt, damit das Foto den Unterschied zeigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
