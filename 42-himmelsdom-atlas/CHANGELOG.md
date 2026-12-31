@@ -1225,3 +1225,7 @@
 ## Version 303 – 31.12.2026
 - Meilenstein: M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
 - Ich habe die `varying`-Variablen im Fragment-Shader von `himmel.js` ergänzt und die Alpha-Berechnung auf ein dynamisches, magnitude-basiertes Glanz-Profil umgestellt. Zudem wurde der Meilenstein M285 im Plan abgehakt. Den Fehler gleich repariert.
+
+## Version 304 – 31.12.2026
+- Meilenstein: Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
+- Puls-Amplituden halbiert, Frequenz gedämpft, warme Gold-Nuance beim Puls hinzugefügt, ungenutzte Varyings (vPuls, vSpektral, vTemp, vIstHaupt) gestrichen, Fragment-Shader auf genutzte Varyings bereinigt. Den Fehler gleich repariert.
