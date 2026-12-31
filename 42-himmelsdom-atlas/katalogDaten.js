@@ -349,6 +349,9 @@ export function aktualisiereLichtPfad(pfad, dt) {
   });
 }
 
+// Alias für Plural-Import (Kompatibilität)
+export { aktualisiereLichtPfad as aktualisiereLichtPfade };
+
 export function erzeugeInteraktiveReiselinie(start, ziel, szene, sternbildFarbe) {
   const farbe = sternbildFarbe ? new THREE.Color(sternbildFarbe) : new THREE.Color(0x88ccff);
   const pfad = erzeugeLichtPfad(start, ziel, szene, {
