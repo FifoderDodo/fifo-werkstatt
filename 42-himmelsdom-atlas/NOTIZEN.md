@@ -11266,3 +11266,12 @@ Spektrales Glanz-Profil mit Kern-Halo-Überblendung implementiert; Canvas-Layout
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, gleißende Lichtkugeln (Klumpen) dargestellt, statt als realistische feine Lichtpunkte. Das Interface am linken Rand wirkt durch die hohe Kontrastdichte und Schriftgröße deplatziert und nimmt unnötigen Raum ein. Die Sterne verlieren durch den zu starken 'Bloo Behebe genau das.
 ```
+
+## Teil 1209 (31.12.2026 14:42)
+Vorher verstanden: Das Stern-Erscheinungsbild wird durch ein mathematisch präzises Glanz-Profil (Gauß-Kern für Schärfe, weicher Exponential-Abfall für den Halo) veredelt, um Klumpenbildung zu vermeiden. Additives Blending und der Verzicht auf Tiefenschreiben eliminieren dunkle Artefakte um die Lichtpunkte.
+
+Die Textur-Generierung in `spektralGlanz.js` wurde auf ein duales Profil (heißer Kern + atmosphärischer Halo) umgestellt. Die Punktgröße wurde für eine filigranere Darstellung leicht reduziert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als überstrahlte, große Lichtpunkte mit Kreuzblenden dargestellt, was unnatürlich wirkt. Die Benutzeroberfläche am linken Rand nimmt signifikanten Platz ein, ist jedoch nicht dominant (unter einem Drittel). Es gibt keine groben Überlappungen oder Abschneidungen, aber die Darstellun Behebe genau das.
+```
