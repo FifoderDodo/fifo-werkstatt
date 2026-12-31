@@ -1,6 +1,6 @@
 <!doctype html><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#040614}canvas{position:fixed;top:0;left:0;width:100%;height:100%;display:block}</style><body><script type="module">
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip } from "./sternbild.js";
+import { erzeugeSternbild, erzeugeHintergrundSterne, zeigeTooltip, erzeugeSternschnuppen, aktualisiereSternschnuppen } from "./sternbild.js";
 
 const { szene, kamera, renderer, los } = buehne(0x040614); // tiefer Nachthimmel
 renderer.setClearColor(0x040614, 1);
@@ -11,9 +11,13 @@ const steuerungZiel = steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0)
 // 3D-Hintergrund-Sternenfeld für räumliche Tiefenwirkung
 const hintergrundSterne = erzeugeHintergrundSterne(szene);
 
+// Sternschnuppen für lebendigen Nachthimmel
+const sternschnuppen = erzeugeSternschnuppen(szene);
+
 // Aktuelles Sternbild erzeugen (Orion als Standard) und per Dropdown wechselbar machen
 let sternbild = erzeugeSternbild(szene, "orion");
 let kameraFahrt = null;
+let letztesBild = performance.now();
 
 function waehleSternbild(name) {
   kameraFahrt = null;
@@ -67,9 +71,15 @@ document.body.appendChild(info);
 
 // Sanfte Rotation für räumliche Dynamik und optionale Kamera-Fahrt
 los(() => {
+  const jetzt = performance.now();
+  const dt = Math.min(0.1, (jetzt - letztesBild) / 1000);
+  letztesBild = jetzt;
+
   sternbild.rotation.y += 0.0005;
   sternbild.rotation.x += 0.00015;
   hintergrundSterne.rotation.y += 0.00008;
+  aktualisiereSternschnuppen(dt);
+
   if (kameraFahrt) {
     kameraFahrt.t = Math.min(1, kameraFahrt.t + 0.04);
     const e = 1 - Math.pow(1 - kameraFahrt.t, 3);
