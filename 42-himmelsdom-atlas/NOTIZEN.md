@@ -11377,3 +11377,16 @@ Neues Modul `sternbildTracing.js` für die Lichtstrahl-Logik erstellt, in `katal
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als sehr feine, teils pixelige Punkte dargestellt, was zu einem unruhigen Flimmern führt. Das Menü an der linken Seite ist mit seinen dünnen Linien und Texten unauffällig, verdeckt aber einen Teil des Sichtfeldes. Es gibt keine groben Überlappungen oder Abschneidungen, jedoch wirkt Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'const fragmentShader = `\n    varying vec2 vUv;\n    void main() {\n      float dis').)
 ```
+
+## Teil 1221 (31.12.2026 19:10)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) indem ich einen interaktiven Lichtstrahl erstelle, der sich beim Auswählen eines Sternbildes entlang der Verbindungslinien bewegt – als sichtbare „Zeichnung“ der Konstellation mit Partikeleffekt. Dabei muss ich die bestehende Linien-Wachstums-Logik erweitern, ohne die Sternen-Darstellung oder das HUD zu verschlechtern.
+
+Ich füge in katalogDaten.js ein neues LightTracer-System hinzu, das Partikel entlang der Sternbild-Linien bahnt, und binde es in kameraSteuerung.js bei der Auswahl an. Bestehende Shader und Geometrien bleiben unberührt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './katalogDaten.js' does not provide an export named 'aktualisiereLightTracerGlobal'
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: "import { Store, Events } from './SceneBootstrap.js';\nimport { getPipe } from './"), app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeLichtPfad, aktualisiereLichtPfad, aktualisiereLinienWachstum, ak').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
