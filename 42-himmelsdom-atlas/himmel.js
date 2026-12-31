@@ -185,7 +185,7 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             gl_Position = projectionMatrix * mv;
           }
         `,
-        fragmentShader: `
+          fragmentShader: `
           varying vec3 vCol;
           varying float vUnschaerfe;
           varying float vFunkeln;
@@ -194,23 +194,23 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
           void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
-            if (d2 > 1.0) discard;
-
             float d = sqrt(d2);
-            // M285: Spektrales Glanz-Profil – scharfer Kern, weicher Halo, kein Dunkelfeld
-            float core = exp(-d2 * 35.0);                    // nadelscharfer Kern
-            float halo = exp(-d * 3.2) * 0.35;               // weicher, aber begrenzter Halo
-            float corona = exp(-d * 1.8) * 0.12;             // feine Corona für Licht-Aura
             
-            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 3.5);
-            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 3.5);
-            float spikes = (sX + sY) * vSpikes * 0.5;
+            // Sanfterer Falloff gegen den Rand hin
+            float mask = smoothstep(1.0, 0.8, d2);
+            
+            // M285: Spektrales Glanz-Profil – scharfer Kern, weicher Halo, kein Dunkelfeld
+            float core = exp(-d2 * 40.0) * mask;
+            float halo = exp(-d * 4.0) * 0.4 * mask;
+            float corona = exp(-d * 2.0) * 0.15 * mask;
+            
+            float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 4.0);
+            float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 4.0);
+            float spikes = (sX + sY) * vSpikes * 0.6;
 
-            // Überblendung ohne Lücke: Kern geht nahtlos in Halo über
-            float alpha = (core + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.4);
-            // Weiß-heißer Kern, spektrale Farbe im Halo, Spikes additiv
-            vec3 color = mix(vCol * 0.7, vec3(1.0), core * 0.75 + spikes * 0.35);
-            color += vCol * halo * 0.6;
+            float alpha = (core * 1.2 + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.4);
+            vec3 color = mix(vCol * 0.8, vec3(1.0), core * 0.8 + spikes * 0.4);
+            color += vCol * (halo + corona) * 0.5;
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
