@@ -11511,3 +11511,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.j
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'const startZeit = performance.now();\n  const animiereReise = () => {\n    const f').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'if (fort < 1.0) {\n      aktualisiereLichtPfade(pfad, 0.016);\n      const opacity').)
 ```
+
+## Teil 1235 (31.12.2026 23:20)
+Vorher verstanden: Der Fehler zeigt, dass `katalogDaten.js` die Funktion `aktualisiereLichtPfade` (Plural) nicht exportiert, obwohl sie irgendwo importiert wird – dabei heißt die echte Funktion `aktualisiereLichtPfad` (Singular). Ich füge einen Alias-Export hinzu, um den Import-Fehler zu beheben, und stabilisiere damit das Sternbild-Tracing beim Wechsel (Jahreswechsel = Konstellationswechsel).
+
+Export-Alias `aktualisiereLichtPfade` in `katalogDaten.js` hinzugefügt, damit bestehende Imports (z. B. dynamische) laufen; das Tracing über `erzeugeInteraktiveReiselinie` bleibt unverändert und funktionsfähig. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
