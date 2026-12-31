@@ -11203,3 +11203,12 @@ Spektrales Glanz-Profil für nadelspitze Sternkerne nachjustiert, Punktgrößen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1202 (31.12.2026 12:28)
+Vorher verstanden: Der Meilenstein M285 war bisher auf dem Screenshot unsichtbar, weil die Sternpunkt-Veredelung nicht in den tatsächlichen THREE-Renderpfad eingeklinkt war und die Shader stumpfe Kreis-Blobs statt nadelspitzer Glanzpunkte renderten. Wir klinken das spektrale Glanz-Profil direkt in den Render-Zyklus ein, generieren eine feine Kern-Halo-Spike-Textur mit steilem Gauß-Falloff und veredeln das linke Kata
+
+Spektrales Glanz-Profil per THREE.WebGLRenderer-Hook nahtlos auf alle Sternen-Points angewendet (Airy-Kern, zarter Halo, Beugungsspikes ohne Dunkelfelder) und Katalog-HUD stilistisch veredelt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
