@@ -319,3 +319,12 @@ Die Kamera-Position wurde auf einen Abstand von 11 Einheiten gesetzt. Das Projek
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 36 (31.12.2026 10:34)
+Vorher verstanden: Alle 13 Punkte des Plans sind vollständig erledigt und wir sind bei Schritt 36 von 36, weshalb wir das Projekt ohne neue Baustellen abschließen und etwaige unnötige Reste säubern. Dabei darf nichts an der bestehenden Szene beschädigt werden, damit das Projekt stabil und fehlerfrei bleibt.
+
+Das Dodo-Sternbild ist fertiggestellt, alle Punkte im Plan sind abgehakt und die Szene glänzt am Nachthimmel.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
