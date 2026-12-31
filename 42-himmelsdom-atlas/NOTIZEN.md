@@ -11529,3 +11529,12 @@ In `katalogDaten.js` die Shader-Parameter in `erzeugeLichtPfad` geglättet (Farb
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1237 (01.01.2027 00:31, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt die Shader- und Animationsfehler in `erzeugeLichtPfad` und `aktualisiereLichtPfad` (`katalogDaten.js`), damit das 5-Strahlen-Bündel bei Sternbild-Reisen organisch konvergiert, mit Farbverlauf pulsiert und am Ziel harmonische 4+4-Spikes zeigt, und schließt Meilenstein M288 ab. Dabei können doppelte Aufrufe zwischen `kameraSteuerung.js` und `bindeSternbildView` oder fehlende Sh
+
+In `katalogDaten.js` die fehlende `uZeit`-Uniform im Extra-Stern-Fragment-Shader ergänzt, die Gruppen-Traversierung in `aktualisiereLichtPfad` repariert und den 5-Strahlen-Schwarm über eine Spindel-Hüllkurve mit `aT`-Farbverlauf und 4+4-Ziel-Spikes veredelt; doppelten Aufruf in `kameraSteuerung.js` entfernt und M288 in `PLAN.md` abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
