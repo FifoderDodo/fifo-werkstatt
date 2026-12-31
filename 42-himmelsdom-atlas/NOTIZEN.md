@@ -11095,3 +11095,12 @@ Im Fragment-Shader von `erzeugeSternenfeld` die Kern-Halo-Formel auf eine einzig
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1190 (31.12.2026 08:08)
+Vorher verstanden: Im Fragment-Shader von `erzeugeSternenfeld` (himmel.js) den Kern-Halo-Überblend auf eine einzige geglättete Gauß-Glocke mit spektralem Farbverlauf umstellen, Mindestgröße auf 1.0 px setzen und Puls-Amplitude dämpfen, damit Sternpunkte gestochen scharf ohne Dunkelfelder leuchten. Risiko: Zu harte Kanten oder Überbelichtung, wenn der Halo-Radius nicht sanft abfällt.
+
+Den Fragment-Shader in `erzeugeSternenfeld` auf eine weiche Gauss-Überblendung (Core + Halo in einer Formel) mit spektralem Tinting und Clamp auf 1 px Mindestgröße umgeschrieben; Puls-Faktor auf 0.03 gedämpft. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als relativ große, teils unnatürlich helle Punkte dargestellt, was den Eindruck von 'Klumpen' statt feiner Lichtpunkte erweckt. Das UI-Menü am linken Rand wirkt leicht deplatziert und nimmt einen Teil des Bildraums ein. Es gibt keine schweren Überlappungen, aber die Darstellung der Behebe genau das.
+```
