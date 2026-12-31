@@ -11104,3 +11104,12 @@ Den Fragment-Shader in `erzeugeSternenfeld` auf eine weiche Gauss-Überblendung 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als relativ große, teils unnatürlich helle Punkte dargestellt, was den Eindruck von 'Klumpen' statt feiner Lichtpunkte erweckt. Das UI-Menü am linken Rand wirkt leicht deplatziert und nimmt einen Teil des Bildraums ein. Es gibt keine schweren Überlappungen, aber die Darstellung der Behebe genau das.
 ```
+
+## Teil 1191 (31.12.2026 08:40)
+Vorher verstanden: Ich passe den Fragment-Shader in `erzeugeSternenfeld` (himmel.js) an, um ein spektrales Glanz-Profil mit weicher Kern-Halo-Überblendung zu erzeugen – scharfe, leuchtende Sternpunkte ohne Dunkelfelder durch mathematisch korrekte Gauß-Abfallkurven und perspektivisch korrekte Point-Size-Dämpfung. Risiko: Zu aggressive Helligkeit oder zu große Points erzeugen wieder Klumpen; zu schwacher Halo wirkt fl
+
+Fragment-Shader in `erzeugeSternenfeld` um einen weichen Kern-Halo-Übergang (smoothstep + exp(-r²)) ergänzt, Point-Size-Dämpfung perspektivisch korrigiert und spektrale Farbton-Einbettung im Kern verankert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Darstellung ist insgesamt solide und technisch funktional. Mängel: Die Menüleiste auf der linken Seite wirkt etwas unsauber in die Szene integriert, und die Sterne sind teilweise als etwas zu helle, pixelige Punkte dargestellt, die leicht flackern könnten. Es gibt keine massiven Überlappungen od Behebe genau das.
+```
