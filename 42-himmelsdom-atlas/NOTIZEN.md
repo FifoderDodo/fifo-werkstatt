@@ -11239,3 +11239,12 @@ In `spektralGlanz.js` wurde der Falloff-Koeffizient des Kerns von 52 auf 95 erh�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1206 (31.12.2026 13:43)
+Vorher verstanden: Der Meilenstein M285 wurde nicht anerkannt, da auf dem Foto die weiche Kern-Halo-Überblendung und die Differenzierung der Sternpunkte noch nicht klar sichtbar waren; ich gestalte die Sternpunkt-Textur und das spektrale Glanz-Profil in spektralGlanz.js mit einer deutlich sichtbaren, doppelten Kern-Halo-Glocke und zarten Spikes so um, dass die Sterne wie echte, funkelnde Himmelskörper mit leuchtende
+
+Die Sternen-Texturgenerierung in `spektralGlanz.js` wurde mit einem mehrstufigen Helligkeitsprofil (brillanter Kern, weicher Farbrand-Halo und zarte Vierfach-Spikes) ausgestattet und die Punktgrößen-Hierarchie direkt im Szenengraphen geschärft.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
