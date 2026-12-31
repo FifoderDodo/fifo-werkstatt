@@ -11462,3 +11462,12 @@ Im HauptsternMarker-Shader (erzeugeSternbildLinien) die PointSize-Spanne erhöht
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sternendarstellung wirkt eher wie statische Punkte ohne atmosphärische Tiefe. Das Interface am linken Rand überlagert Teile des Himmelsbereichs, was die Sicht behindert. Die Menüelemente wirken sehr schlicht und technisch, nicht immersiv. Einige UI-Elemente sind sehr kleinteilig und könnten bess Behebe genau das.
 ```
+
+## Teil 1230 (31.12.2026 21:50)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) – beim Auswählen eines Sternbildes sollen sich Lichtstrahlen entlang der Verbindungslinien organisch von Stern zu Stern ausbreiten, als interaktiver visueller Pfad. Dabei muss die bestehende `erzeugeLichtPfad`-Logik in `katalogDaten.js` erweitert und in `kameraSteuerung.js` beim `waehleSternbild` getriggert werden, ohne die stabile 9/10-Sterne
+
+Erweitere `katalogDaten.js` um eine `starteSternbildTracing(sternbild, positionen, szene)`-Funktion, die alle Verbindungslinien des Sternbildes nacheinander mit animierten Lichtstrahlen belebt; in `kameraSteuerung.js` wird `waehleSternbild` um den Tracing-Start ergänzt. Bestehende Light-Pfad-Funktionen werden wiederverwendet, Shader für Lichtstrahlen in `RenderPipeline` registriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
