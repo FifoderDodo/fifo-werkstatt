@@ -98,11 +98,7 @@ export function veredleSternMaterial(mat) {
     }
     // Falls Fragment-Shader vorhanden, erweitern wir das Glanz-Profil
     if (mat.fragmentShader && !mat.fragmentShader.includes("SPEKTRAL_GLANZ_PROFIL")) {
-      mat.fragmentShader = mat.fragmentShader.replace(
-        "void main() {",
-        `// SPEKTRAL_GLANZ_PROFIL
-        void main() {`
-      );
+      mat.fragmentShader = "#define SPEKTRAL_GLANZ_PROFIL\n" + mat.fragmentShader;
       mat.needsUpdate = true;
     }
   }
