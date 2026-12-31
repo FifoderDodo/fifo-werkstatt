@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Silvesterstern-Glanz
+2026-12-31
+
+![Serie Himmelslicht: Silvesterstern-Glanz](20261231-091040.svg)
+
 ### Himmelsdom im Regen: Der achte Versuch
 2026-12-31
 
