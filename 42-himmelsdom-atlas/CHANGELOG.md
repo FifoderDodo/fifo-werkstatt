@@ -1233,3 +1233,7 @@
 ## Version 305 – 31.12.2026
 - Meilenstein: M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
 - Neuer Shader `DaemmerungsHorizont` in `atmosphaere.js` erstellt, über `initialisiereAtmosphaereUniforms` in die Pipeline gehängt und mit sanftem Farbverlauf (Horizont → Zenit) sowie Zeit-Puls ausgestattet. Den Fehler gleich repariert.
+
+## Version 306 – 31.12.2026
+- Meilenstein: M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
+- Export-Alias `aktualisiereLichtPfade` in `katalogDaten.js` hinzugefügt, damit bestehende Imports (z. B. dynamische) laufen; das Tracing über `erzeugeInteraktiveReiselinie` bleibt unverändert und funktionsfähig. Den Fehler gleich repariert.
