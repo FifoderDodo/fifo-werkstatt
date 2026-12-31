@@ -11302,3 +11302,12 @@ Ich habe die `varying`-Variablen im Fragment-Shader von `himmel.js` ergänzt und
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1213 (31.12.2026 16:14)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M286 in PLAN.md ein und erweitere den Fragment-Shader in himmel.js um atmosphärisches Himmelsleuchten (Dämmerungs-Aura, volumetrisches Streulicht, Sternenstaub-Brillanz). Risiko: Shader wird zu komplex oder Performance leidet.
+
+Politur-Meilenstein in PLAN.md eingefügt; Fragment-Shader um atmosphärische Streuung, Horizont-Glanz und feine Sternenstaub-Schimmer erweitert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein benutzeroberflächenlastiger Bildschirm mit einer schwarzen, leeren 3D-Szene.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Das Hauptproblem ist der völlige Mangel an Inhalt in der Szene, sie ist komplett schwarz/leer. Die Benutzeroberfläche ist zwar funktional, nimmt aber einen unproportional großen Teil der verfügbaren Arbeitsfläche ein und wirkt im Verhältnis zur leeren Leinwand deplatziert. Behebe genau das.
+```
