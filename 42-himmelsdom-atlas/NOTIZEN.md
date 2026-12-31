@@ -11221,3 +11221,12 @@ Ich habe die `spektralGlanz.js` mit einer mathematisch steilen Glanz-Kurve (Gau�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1204 (31.12.2026 13:13)
+Vorher verstanden: Ich schärfe die Stern-Shader durch eine steilere Gauß-Kurve in der Textur-Generierung und reduziere die Basis-Punktgröße, um das "Klumpen" der Sterne zu verhindern. Gleichzeitig verkleinere ich das HUD-Menü, um den Blick auf das Sternenfeld freizugeben und die Immersion gemäß der Kritik zu steigern.
+
+Gauß-Kurve in `spektralGlanz.js` verschärft (Core-Falloff von 38 auf 52 erhöht) und HUD-Container-Breite in `index.html` um ~10% reduziert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
