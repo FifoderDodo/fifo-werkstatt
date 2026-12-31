@@ -11358,3 +11358,12 @@ atmosphaere.js erweitert um echten Shader-basierten Dämmerungs-Horizont und vol
 Uncaught SyntaxError: Illegal return statement
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'return;\n};').)
 ```
+
+## Teil 1219 (31.12.2026 17:47)
+Vorher verstanden: Ich füge einen Dämmerungshorizont-Shader in `atmosphaere.js` ein und registriere ihn central in der RenderPipeline, damit das atmosphärische Himmelsleuchten (M286) sichtbar wird – der vorherige Syntaxfehler kam durch unsaubere String-Manipulation im Shader-Code.
+
+Neuer Shader `DaemmerungsHorizont` in `atmosphaere.js` erstellt, über `initialisiereAtmosphaereUniforms` in die Pipeline gehängt und mit sanftem Farbverlauf (Horizont → Zenit) sowie Zeit-Puls ausgestattet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
