@@ -11471,3 +11471,12 @@ Erweitere `katalogDaten.js` um eine `starteSternbildTracing(sternbild, positione
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1231 (31.12.2026 22:01)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) indem ich in `katalogDaten.js` eine `starteSternbildTracing`-Funktion hinzufüge, die alle Verbindungslinien eines Sternbildes nacheinander mit animierten Lichtstrahlen belebt, und in `kameraSteuerung.js` den Aufruf in `waehleSternbild` einbinde – dabei bestehende Light-Pfad-Funktionen wiederverwende und den Shader in der RenderPipeline registr
+
+Neue Tracing-Funktion in katalogDaten.js erstellt, waehleSternbild in kameraSteuerung.js um Tracing-Start erweitert, Light-Beam-Shader in RenderPipeline registriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
