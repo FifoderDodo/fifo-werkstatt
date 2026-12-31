@@ -518,7 +518,7 @@ export function waehleSternbild(sternbild, istTour = false) {
       linien.material.opacity = zielOpazitaet;
       if (istZiel) {
         starteLinienWachstum(linien);
-        justiereSternbildLichtstreuung(name, { weichheit: 0.55, kernKontrast: 1.25, bloomFaktor: 1.1 });
+        justiereSternbildLichtstreuung(name);
       }
     }
   }
