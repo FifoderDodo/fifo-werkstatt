@@ -11176,3 +11176,12 @@ Neues Modul `spektralGlanz.js` mit spektralem Kern-Halo-Profil, nadelspitzem Gau
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1199 (31.12.2026 11:16)
+Vorher verstanden: Wir schärfen das Spektral-Glanz-Profil in `spektralGlanz.js` mit steileren Kern-Kurven und optimierten Points-Größen, damit die Sternpunkte sofort beim Start als brillante, nadelspitze Lichtpunkte mit zartem Halo ohne Klumpenbildung erscheinen. M285 wird in PLAN.md als erledigt markiert.
+
+SpektralGlanz-Materialien schärfen (steilerer Gauß-Falloff, nadelspitze Sternenpunkte) und M285 in PLAN.md als abgeschlossen markieren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
