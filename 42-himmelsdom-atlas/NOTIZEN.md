@@ -11417,3 +11417,12 @@ Seitenleiste verschlankt: Breite clamp(110px, 10vw, 150px), Padding reduziert, S
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1225 (31.12.2026 20:21)
+Vorher verstanden: M287 soll einen animierten Lichtstrahl erzeugen, der beim Auswählen eines Sternbildes entlang der Verbindungslinien von Stern zu Stern "wandert" – interaktives Tracing der Konstellation. Risiko: Zu viele gleichzeitige Animationen (Linienwachstum, Kamera, Lichtstrahl) könnten die Frame-Zeit sprengen oder visuell überladen wirken.
+
+Neues Modul `sternbildTracing.js` für die Lichtstrahl-Logik erstellt, in `kameraSteuerung.js` beim Sternbild-Wechsel aufgerufen, existierende `erzeugeLichtPfad`/`aktualisiereLichtPfad` aus `katalogDaten.js` genutzt und um Pfad-Folge-Logik erweitert. PLAN.md: M287 abgehakt, Rückblick eingetragen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
