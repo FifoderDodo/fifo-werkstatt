@@ -11426,3 +11426,12 @@ Neues Modul `sternbildTracing.js` für die Lichtstrahl-Logik erstellt, in `kamer
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1226 (31.12.2026 20:43)
+Vorher verstanden: Erstelle sternbildTracing.js für dynamisches Lichtstrahl-Tracing entlang der Sternbild-Linien bei Auswahl, integriere in kameraSteuerung.js beim Fokus-Wechsel, bereinige tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und hak M287 im PLAN.md ab.
+
+Neues Modul sternbildTracing.js mit Pfad-Verfolgung entlang der Konstellations-Linien erstellt, existierende Lichtpfad-Funktionen erweitert, tote Uniforms in atmosphaere.js und himmel.js entfernt, M287 im Plan abgehakt mit Rückblick. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem fast vollständig schwarzen Bildschirm und einem kleinen Menüfenster am linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Der Großteil des Bildschirms ist komplett leer und schwarz, was die Hauptfunktion der Szene (Darstellung von Sternen) nicht erfüllt. Es sind keine Sterne oder Himmelskörper erkennbar. Die Komposition ist unausgewogen, da der gesamte darstellbare Bereich ungenutzt bleibt. Behebe genau das.
+```
