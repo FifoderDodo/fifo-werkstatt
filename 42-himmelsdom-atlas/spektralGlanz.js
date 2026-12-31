@@ -31,24 +31,25 @@ export function erzeugeSpektralGlanzTextur() {
         continue;
       }
 
-      // 1. Nadelspitzer, reinweißer Gauß-Kern mit extrem steilem Falloff (M285)
-      const core = Math.exp(-dist * 95.0) * 5.0;
+      // 1. Scharfer, weiß-heißer Gauß-Kern (Airy-Zentrum)
+      const core = Math.exp(-dist * 42.0) * 2.5;
 
-      // 2. Weicher spektraler Halo mit Potenz-Kurve für brillante, klare Punkte ohne Rand-Klumpen
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 38.0) * 0.12;
+      // 2. Weicher, spektraler Halo mit fließendem Übergang für organischen Schimmer ohne harte Kanten
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 6.5) * 0.45;
 
-      // 3. Subtile Beugungs-Spikes (4-fach Kreuz) für brillante Hauptsterne
+      // 3. Zarte Vierfach-Beugungsspikes (Diffraction Spikes) für lebendiges Glitzern
       const cdx = Math.abs(dx);
       const cdy = Math.abs(dy);
-      const spikeX = Math.exp(-cdx * 75.0) * Math.exp(-cdy * 6.0);
-      const spikeY = Math.exp(-cdy * 75.0) * Math.exp(-cdx * 6.0);
-      const spikes = (spikeX + spikeY) * 0.15;
+      const spikeX = Math.exp(-cdx * 35.0) * Math.exp(-cdy * 4.0);
+      const spikeY = Math.exp(-cdy * 35.0) * Math.exp(-cdx * 4.0);
+      const spikes = (spikeX + spikeY) * 0.35;
 
+      // Harmonische Gesamthelligkeit
       const summe = Math.min(1.0, core + halo + spikes);
 
-      // Farbüberblendung: Kern reinweiß, Halo zart bläulich-weiß
-      const rot = Math.min(255, Math.floor((core * 1.0 + halo * 0.82 + spikes * 0.9) * 255));
-      const gruen = Math.min(255, Math.floor((core * 1.0 + halo * 0.88 + spikes * 0.94) * 255));
+      // Farbüberblendung: Heißer Kern (reinweiß), Halo mit zartem Cyan-Blau-Verlauf
+      const rot = Math.min(255, Math.floor((core * 1.0 + halo * 0.72 + spikes * 0.85) * 255));
+      const gruen = Math.min(255, Math.floor((core * 1.0 + halo * 0.86 + spikes * 0.92) * 255));
       const blau = Math.min(255, Math.floor((core * 1.0 + halo * 1.0 + spikes * 1.0) * 255));
       const alpha = Math.min(255, Math.floor(summe * 255));
 
@@ -84,8 +85,8 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    // M285: Drastische Reduktion der Punktgröße für nadelspitze Brillanz
-    if (mat.size > 2.8) mat.size = 2.4;
+    // Ausgewogene Punktgröße für sichtbare Halo-Differenzierung ohne Klumpen
+    mat.size = 3.6;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
