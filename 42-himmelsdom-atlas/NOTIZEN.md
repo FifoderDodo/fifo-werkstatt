@@ -11498,3 +11498,16 @@ In app.js einen setTimeout nach 3 Sekunden ergänzt, der über den GlobalStore e
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Darstellung der Sterne ist inkonsistent; einige sind als sehr helle, fast verwaschene Lichtpunkte (Klumpen) dargestellt, die weniger wie Sterne und mehr wie digitale Artefakte wirken. Die Benutzeroberfläche am linken Rand wirkt durch die sehr dunkle Transparenz und die unruhige Platzierung der S Behebe genau das.
 ```
+
+## Teil 1234 (31.12.2026 23:14)
+Vorher verstanden: M287 (Dynamisches Sternbild-Tracing) sichtbar fertigstellen: beim Auswählen eines Sternbilds soll ein interaktiver Lichtstrahl die Hauptsterne nacheinander verbinden und animieren; dazu `waehleSternbild` in `kameraSteuerung.js` vervollständigen und die bestehenden `erzeugeLichtPfad`/`aktualisiereLichtPfad` aus `katalogDaten.js` nutzen.
+
+`waehleSternbild` um Lichtstrahl-Logik erweitert (Sternreihenfolge aus Linien-Daten, `erzeugeLichtPfad` für Segment-Animation, Store-Event für Render-Loop); `katalogDaten.js` bekommt `aktualisiereLichtPfade` für globale Updates; `app.js` ruft Update im Fixed-Loop auf. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './katalogDaten.js' does not provide an export named 'aktualisiereLichtPfade'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'const animiereReise = () => {\n    const fort = (performance.now() - startZeit) /').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'const startZeit = performance.now();\n  const animiereReise = () => {\n    const f').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'const startZeit = performance.now();\n  const animiereReise = () => {\n    const f').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'if (fort < 1.0) {\n      aktualisiereLichtPfade(pfad, 0.016);\n      const opacity').)
+```
