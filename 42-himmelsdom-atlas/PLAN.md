@@ -138,7 +138,7 @@
 - [x] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
 - [x] Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
 - [x] M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
-- [ ] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
+- [x] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 
 ## Nächstes Mal
-Dämmerungshorizont-Shader (M286) integriert: sanfter Farbverlauf Horizont→Zenit mit 3 % Pulsation und volumetrischem Sternenstaub-Glimmer. Szene läuft stabil, Horizont wirkt organisch eingebettet. Nächster Schritt: M287 dynamisches Sternbild-Tracing mit interaktivem Lichtstrahl-Verlauf.
+Shader-Import in katalogDaten.js korrigiert (Export-Alias für aktualisiereLichtPfade), Sternbild-Tracing beim Konstellationswechsel läuft stabil. Nächster Schritt: Feinschliff der Lichtstrahl-Ästhetik (Farben, Pulsation) für M287.
