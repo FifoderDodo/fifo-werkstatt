@@ -46,11 +46,10 @@ function berechneMagnitude(klasse, distanz, istKatalogStern) {
   return Math.max(-2.5, Math.min(10.0, mag));
 }
 
-// M284: Magnitude -> scheinbare Größe (PointSize-Basis)
+            // M284: Magnitude -> scheinbare Größe (PointSize-Basis)
 function magnitudeZuGroesse(mag, klasseGroesse) {
-  // Pogson: Helligkeit ~ 2.512^(-mag), Größe ~ sqrt(Helligkeit)
   const helligkeit = Math.pow(2.512, -mag);
-  return klasseGroesse * Math.sqrt(helligkeit * 80.0 + 0.5);
+  return klasseGroesse * Math.sqrt(helligkeit * 45.0 + 0.2);
 }
 
 export function erzeugeSternenfeld(szene, anzahl = 12000) {
@@ -181,8 +180,8 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             float camDist = max(1.0, length(mv.xyz));
             float zoomFaktor = clamp(140.0 / camDist, 0.6, 2.2);
             float maxPunkt = mix(14.0, 28.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 1.15 * zoomFaktor, 1.8, maxPunkt);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
+            float basisGroesse = clamp(aGroesse * 0.95 * zoomFaktor, 1.2, maxPunkt * 0.7);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -191,31 +190,19 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
           varying float vUnschaerfe;
           varying float vFunkeln;
           varying float vSpikes;
-          varying float vIstHaupt;
           varying float vMagnitude;
           void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
+            float glanz = clamp((6.0 - vMagnitude) * 0.2, 0.0, 1.0);
             
-            // M285: Dynamisches Glanz-Profil ("Anschlagdynamik") basierend auf Magnitude
-            // Helle Sterne (kleine Magnitude) haben steilere, heißere Kerne
-            float glanzFaktor = clamp((6.0 - vMagnitude) * 0.25, 0.0, 1.2);
-            float steilheit = 32.0 + glanzFaktor * 28.0;
-            
-            float core = exp(-d2 * steilheit);
-            float halo = exp(-d * (4.5 - glanzFaktor * 1.5)) * (0.25 + glanzFaktor * 0.2);
-            float corona = exp(-d * 1.8) * 0.08;
-            
-            float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 1.5);
-            float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 1.5);
-            float spikes = (sX + sY) * vSpikes * (0.6 + glanzFaktor * 0.4);
+            float core = exp(-d2 * (40.0 + glanz * 40.0));
+            float halo = exp(-d * (6.0 - glanz * 2.0)) * (0.15 + glanz * 0.15);
+            float spikes = (exp(-abs(uv.y) * 60.0) + exp(-abs(uv.x) * 60.0)) * vSpikes * 0.2;
 
-            float alpha = (core + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            
-            // Kern wird bei hellen Sternen weiß-heißer (Überstrahlung)
-            vec3 color = mix(vCol, vec3(1.0), core * (0.5 + glanzFaktor * 0.4) + spikes * 0.3);
-            color += vCol * (halo * 0.6 + corona * 0.4);
+            float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.8);
+            vec3 color = mix(vCol, vec3(1.0), core * 0.8 + spikes * 0.5);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
