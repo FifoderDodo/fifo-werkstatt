@@ -1229,3 +1229,7 @@
 ## Version 304 – 31.12.2026
 - Meilenstein: Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
 - Puls-Amplituden halbiert, Frequenz gedämpft, warme Gold-Nuance beim Puls hinzugefügt, ungenutzte Varyings (vPuls, vSpektral, vTemp, vIstHaupt) gestrichen, Fragment-Shader auf genutzte Varyings bereinigt. Den Fehler gleich repariert.
+
+## Version 305 – 31.12.2026
+- Meilenstein: M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
+- Neuer Shader `DaemmerungsHorizont` in `atmosphaere.js` erstellt, über `initialisiereAtmosphaereUniforms` in die Pipeline gehängt und mit sanftem Farbverlauf (Horizont → Zenit) sowie Zeit-Puls ausgestattet. Den Fehler gleich repariert.
