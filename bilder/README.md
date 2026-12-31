@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Der geometrische Himmelsdom
 2026-12-31
 
-![Der geometrische Himmelsdom](20261231-145611.svg)
+![Der geometrische Himmelsdom](20261231-150103.svg)
 
 ### Geometrischer Silvester-Himmel
 2026-12-31
