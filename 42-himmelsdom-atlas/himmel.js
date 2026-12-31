@@ -128,11 +128,6 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
-      const uZeit = { value: 1.0 };
-      const uFokusPos = { value: new THREE.Vector3() };
-      const uFokusRadius = { value: 20.0 };
-      const uFokusAktiv = { value: 0.0 };
-
       const pipe = getPipe();
       const mat = new THREE.ShaderMaterial({
         uniforms: {
