@@ -11329,3 +11329,13 @@ Puls-Amplituden halbiert, Frequenz gedämpft, warme Gold-Nuance beim Puls hinzug
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1216 (31.12.2026 16:57)
+Vorher verstanden: Ich implementiere M286 - atmosphärisches Himmelsleuchten mit subtiler Dämmerungs-Aura am Horizont und sanfter volumetrischer Sternenstaub-Brillanz im 3D-Raum. Das erfordert die Erweiterung von `atmosphaere.js` von Platzhaltern zu echten Shader-Effekten und Integration in die Render-Pipeline.
+
+Erweitere `atmosphaere.js` um echte Atmosphären-Shader (Dämmerungs-Horizontglow, volumetrische Lichtstreuung, Sternenstaub-Brillanz) und binde sie in `SceneBootstrap`/`RenderPipeline` ein. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die UI-Elemente auf der linken Seite sind sehr klein und unauffällig, aber funktional. Die Darstellung des Sternenhimmels ist zwar korrekt und sauber, wirkt jedoch visuell etwas flach und wenig immersiv. Es gibt keine groben Fehler, aber es mangelt an visueller Tiefe und ästhetischer Raffinesse. Das Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'float r = length(uv);\n          float kern = exp(-r * r * 42.0);\n          float').)
+```
