@@ -198,14 +198,14 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
-            float glanz = clamp((6.0 - vMagnitude) * 0.2, 0.0, 1.0);
+            float glanz = clamp((6.0 - vMagnitude) * 0.25, 0.0, 1.0);
             
-            float core = exp(-d2 * (80.0 + glanz * 20.0));
-            float halo = exp(-d * (8.0 - glanz * 2.0)) * (0.08 + glanz * 0.12);
-            float spikes = (exp(-abs(uv.y) * 80.0) + exp(-abs(uv.x) * 80.0)) * vSpikes * 0.15;
+            float core = exp(-d2 * 120.0);
+            float halo = exp(-d * 6.0) * (0.05 + glanz * 0.1);
+            float spikes = (exp(-pow(abs(uv.y * 10.0), 0.8)) + exp(-pow(abs(uv.x * 10.0), 0.8))) * vSpikes * 0.08;
 
             float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.8);
-            vec3 color = mix(vCol, vec3(1.0, 0.98, 0.95), core * 0.6 + spikes * 0.4);
+            vec3 color = mix(vCol, vec3(1.0, 1.0, 1.0), core * 0.4 + spikes * 0.2);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
         }
