@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Letztes Lichtgeflimmer](2026-12-31T14-08-14.mid) ([Noten](2026-12-31T14-08-14.json)) | 2026-12-31 | 41 s | 94 bpm | klavier, bass, harfe, glocken, trommel |
 | [Glocken überm Himmelsdom](2026-12-31T12-37-15.mid) ([Noten](2026-12-31T12-37-15.json)) | 2026-12-31 | 16 s | 120 bpm | glocken, trompete, orgel, bass |
 | [Kristallkorken](2026-12-31T11-49-02.mid) ([Noten](2026-12-31T11-49-02.json)) | 2026-12-31 | 36 s | 108 bpm | glocken, marimba, floete, bass, trommel |
 | [Atlas-Funkenflug](2026-12-31T10-44-58.mid) ([Noten](2026-12-31T10-44-58.json)) | 2026-12-31 | 29 s | 132 bpm | glocken, klavier, cello, floete |
