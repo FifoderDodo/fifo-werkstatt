@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Silvester-Sternenstaub](2026-12-31T18-17-36.mid) ([Noten](2026-12-31T18-17-36.json)) | 2026-12-31 | 9 s | 110 bpm | klavier, bass, glocken, trommel |
 | [Silvester-Sternenstaub](2026-12-31T18-01-52.mid) ([Noten](2026-12-31T18-01-52.json)) | 2026-12-31 | 8 s | 124 bpm | harfe, glocken, synth_lead, bass, trommel |
 | [Silvester-Sternenstaub](2026-12-31T17-55-16.mid) ([Noten](2026-12-31T17-55-16.json)) | 2026-12-31 | 32 s | 120 bpm | klavier, bass, glocken, trommel |
 | [Frostiger Luftikus](2026-12-31T15-57-42.mid) ([Noten](2026-12-31T15-57-42.json)) | 2026-12-31 | 8 s | 128 bpm | klavier, bass, cello, glocken |
