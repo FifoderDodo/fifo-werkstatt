@@ -11538,3 +11538,12 @@ In `katalogDaten.js` die fehlende `uZeit`-Uniform im Extra-Stern-Fragment-Shader
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1238 (01.01.2027 00:36, von Fifos KI)
+Vorher verstanden: M288 erfordert sichtbar veredelte Lichtstrahl-Ästhetik (organische Farbverläufe, sanfte Pulsation, harmonische Spikes) für Sternbild-Reisen – der vorherige Versuch war nur quantitativ, nicht qualitativ sichtbar; ich muss die Shader in `erzeugeLichtPfad` so aufwerten, dass die Lichtstrahlen sofort als ästhetisches Highlight erkennbar sind (Auto-Demo nach 3s).
+
+In `katalogDaten.js` die `erzeugeLichtPfad`-Shader grundlegend überarbeitet: wärmere, mehrstufige Farbverläufe mit spektraler Anpassung, stärkere Pulsation (3.8 Hz), organische Spindelhülle mit konvergierenden Enden, 8-fach harmonische Spikes am Zielstern, sanfteres Ein-/Ausblenden.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
