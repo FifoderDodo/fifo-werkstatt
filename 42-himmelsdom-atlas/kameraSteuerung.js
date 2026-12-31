@@ -606,6 +606,23 @@ export function initialisiereKameraSteuerung({ kamera, szene, renderer, steuerZi
   });
   document.body.appendChild(_reiseBtn);
 
+  // M288: Auto-Demo der veredelten Lichtstrahl-Ästhetik nach 3 Sekunden
+  if (sternbilder && sternbilder.length > 0) {
+    setTimeout(() => {
+      const demoSternbild = sternbilder.find(sb => sb.name === "Orion") || sternbilder[0];
+      if (demoSternbild && demoSternbild.indices && demoSternbild.indices.length > 0) {
+        const [a, b] = demoSternbild.indices[0];
+        if (_sternPositionen && _sternPositionen[a] && _sternPositionen[b]) {
+          const start = _sternPositionen[a].clone();
+          const ziel = _sternPositionen[b].clone();
+          import("./katalogDaten.js").then(mod => {
+            mod.erzeugeInteraktiveReiselinie(start, ziel, _szene, demoSternbild.farbe);
+          });
+        }
+      }
+    }, 3000);
+  }
+
     // M218: Touch-Handling mit Pointer-Zonen & Delta-Glättung
   renderer.domElement.style.touchAction = "none";
   renderer.domElement.addEventListener("pointerdown", (e) => {
