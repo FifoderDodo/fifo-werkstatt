@@ -11284,3 +11284,12 @@ Ich habe die Textur-Generierung in `spektralGlanz.js` für einen schärferen Ker
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne sind teilweise zu stark als 'Klumpen' oder helle Flecken dargestellt statt als feine Lichtpunkte. Die Benutzeroberfläche am linken Rand wirkt überladen und blockiert einen relevanten Teil der Sicht, auch wenn sie nicht ein komplettes Drittel einnimmt. Die allgemeine Ästhetik wirkt eher fu Behebe genau das.
 ```
+
+## Teil 1211 (31.12.2026 15:16)
+Vorher verstanden: Wir schärfen das Glanz-Profil der Sterne durch steilere Intensitätskurven im Shader, um die kritisierte „Klumpenbildung“ in brillante Nadelstiche zu verwandeln, und entschlacken das HUD radikal für maximale Immersion. Schiefgehen kann, dass sehr feine Sterne bei niedrigen Auflösungen an Sichtbarkeit verlieren, was wir durch eine adaptive Mindestgröße abfangen.
+
+Fragment-Shader in `himmel.js` auf extremen Gauß-Abfall optimiert (Airy-Disk-Simulation) und HUD-Opazität sowie Breite im Standardzustand reduziert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
