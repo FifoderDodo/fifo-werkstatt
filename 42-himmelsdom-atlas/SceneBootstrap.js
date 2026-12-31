@@ -130,10 +130,6 @@ export class RenderPipeline {
   }
 }
 
-function erzeugePipeline() {
-  return new RenderPipeline();
-}
-
 /**
  * SceneBootstrap kapselt die Initialisierung und den Render-Loop-Sync.
  * Dies entkoppelt die App-Logik vom Three.js Boilerplate.
@@ -145,7 +141,7 @@ export class SceneBootstrap {
     this.renderer = renderer;
     this.ziel = ziel;
     this.store = store;
-    this.pipeline = erzeugePipeline();
+    this.pipeline = new RenderPipeline();
     window.APP_PIPELINE = this.pipeline;
     this.uiOverlay = null;
   }
