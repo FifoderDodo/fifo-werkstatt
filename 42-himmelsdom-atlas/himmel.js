@@ -198,7 +198,6 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             
             float mask = smoothstep(1.0, 0.75, d2);
             
-            // M285: Spektrales Glanz-Profil – scharfer, weiß-heißer Kern + weicher spektraler Halo
             float core = exp(-d2 * 28.0) * mask;
             float halo = exp(-d * 3.2) * 0.55 * mask;
             float corona = exp(-d * 1.4) * 0.22 * mask;
