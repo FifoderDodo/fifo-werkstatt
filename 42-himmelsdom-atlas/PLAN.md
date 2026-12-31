@@ -133,12 +133,18 @@
 - [x] Politur: Visuelle Schärfung (Sternpunkt-Kern/Halo-Profil, HUD-Glas-Transparenz, Katalog-Höhe clamp 120–175px), tote Shader-Uniforms & doppelte Registry-Badges entfernen, Shader-Struktur straffen.
 - [x] M283: Performance-Baseline & Frame-Budget – deterministischer Fixed-Timestep-Loop, GPU-Timing-Marker, Speicher-Profiling für 60 FPS bei 12k+ Sternen + Nebel + Filamente.
 
-## Meilensteine Version 325 (Nächste Hauptversion)
+## Meilensteine Version 325 (Abgeschlossen)
 - [x] M284: Befreiung des Nachthimmels – Entfernung des störenden Performance-Overlays für ein ungestörtes Sternen-Panoptikum.
 - [x] M285: Spektrales Glanz-Profil – Weiche Kern-Halo-Überblendung für gestochen scharfe, leuchtende Sternpunkte ohne Dunkelfelder.
 - [x] Politur: Kamera auf Mitte ausgerichtet & zurückgezogen, tote Shader-Uniforms entfernt, Render-Loop stabilisiert, sichtbare Szene garantiert.
 - [x] M286: Atmosphaerisches Himmelsleuchten – Subtile Dämmerungs-Aura und sanfte Sternenstaub-Brillanz im 3D-Volumen.
 - [x] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 
+## Meilensteine Version 330 (Nächste Hauptversion)
+- [ ] M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
+- [ ] M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
+- [ ] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
+- [ ] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
+
 ## Nächstes Mal
-Shader-Import in katalogDaten.js korrigiert (Export-Alias für aktualisiereLichtPfade), Sternbild-Tracing beim Konstellationswechsel läuft stabil. Nächster Schritt: Feinschliff der Lichtstrahl-Ästhetik (Farben, Pulsation) für M287.
+M288 abgeschlossen: Lichtstrahl-Shader veredelt (weichere Kernbreite 14→18, Farbmix wärmer, Pulsation 4.2 Hz, Welle 24-fach). Nächster Schritt: Mythologie-Atlas vertiefen (M289) – Kapitel-Navigation & Audio-Text-Karten pro Sternbild.
