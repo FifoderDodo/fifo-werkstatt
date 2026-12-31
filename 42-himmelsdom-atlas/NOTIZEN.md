@@ -11212,3 +11212,12 @@ Spektrales Glanz-Profil per THREE.WebGLRenderer-Hook nahtlos auf alle Sternen-Po
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1203 (31.12.2026 12:46)
+Vorher verstanden: In diesem Schritt implementiere ich ein präzises, spektrales Glanz-Profil für die Sterne, um verschwommene Klumpen durch nadelscharfe Airy-Disk-Kerne mit additivem Leuchten zu ersetzen. Schiefgehen kann dabei ein Z-Fighting-Effekt oder ein Verschwinden der Sterne, wenn das Depth-Writing im Shader-Hook nicht korrekt deaktiviert wird.
+
+Ich habe die `spektralGlanz.js` mit einer mathematisch steilen Glanz-Kurve (Gauß-Kern) vervollständigt und die `SceneBootstrap.js` aktualisiert, damit dieser Hook die Stern-Materialien beim Start veredelt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
