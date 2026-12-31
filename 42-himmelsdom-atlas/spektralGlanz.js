@@ -31,18 +31,18 @@ export function erzeugeSpektralGlanzTextur() {
         continue;
       }
 
-      // 1. Nadelspitzer, reinweißer Gauß-Kern mit sehr steilem Falloff gegen klumpige Scheiben
-      const core = Math.exp(-dist * 38.0) * 2.6;
+      // 1. Nadelspitzer, reinweißer Gauß-Kern mit extrem steilem Falloff (M285)
+      const core = Math.exp(-dist * 52.0) * 3.2;
 
-      // 2. Weicher spektraler Halo mit steiler Transparenz-Kurve für brillante Punkte
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 7.0) * 0.18;
+      // 2. Weicher spektraler Halo mit Potenz-Kurve für brillante, klare Punkte ohne Rand-Klumpen
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 12.0) * 0.22;
 
       // 3. Subtile Beugungs-Spikes (4-fach Kreuz) für brillante Hauptsterne
       const cdx = Math.abs(dx);
       const cdy = Math.abs(dy);
-      const spikeX = Math.exp(-cdx * 60.0) * Math.exp(-cdy * 5.0);
-      const spikeY = Math.exp(-cdy * 60.0) * Math.exp(-cdx * 5.0);
-      const spikes = (spikeX + spikeY) * 0.18;
+      const spikeX = Math.exp(-cdx * 75.0) * Math.exp(-cdy * 6.0);
+      const spikeY = Math.exp(-cdy * 75.0) * Math.exp(-cdx * 6.0);
+      const spikes = (spikeX + spikeY) * 0.15;
 
       const summe = Math.min(1.0, core + halo + spikes);
 
@@ -84,8 +84,8 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    // Harmonische Skalierung: Nadelscharfe Punkte statt grober Scheiben
-    if (mat.size > 8.0) mat.size = 5.5;
+    // M285: Drastische Reduktion der Punktgröße für nadelspitze Brillanz
+    if (mat.size > 4.5) mat.size = 3.8;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
