@@ -1,8 +1,7 @@
 import { buehne } from "./buehne.js";
-import { SceneBootstrap, Store, Events } from "./SceneBootstrap.js";
+import { SceneBootstrap, Store } from "./SceneBootstrap.js";
 import { UIOverlay } from "./katalogUI.js";
 import { initialisiereKarte } from "./infokarte.js";
-import { erzeugeSternenfeld } from "./himmel.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const { szene, kamera, renderer } = buehne(0x020408);
