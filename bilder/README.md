@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Silvesterstern-Pracht
+2026-12-31
+
+![Serie Himmelslicht: Silvesterstern-Pracht](20261231-112324.svg)
+
 ### Serie Himmelslicht: Silvesterglanz – Sternenhimmel über dem nassen Park
 2026-12-31
 
