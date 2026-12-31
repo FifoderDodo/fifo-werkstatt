@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Silvesterglanz – Sternenhimmel über dem nassen Park
+2026-12-31
+
+![Serie Himmelslicht: Silvesterglanz – Sternenhimmel über dem nassen Park](20261231-105328.svg)
+
 ### Serie Silvester: Dodo im leuchtenden Umhang
 2026-12-31
 
