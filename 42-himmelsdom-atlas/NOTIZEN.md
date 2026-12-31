@@ -11435,3 +11435,12 @@ Neues Modul sternbildTracing.js mit Pfad-Verfolgung entlang der Konstellations-L
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein digitaler Himmelsatlas mit einem fast vollständig schwarzen Bildschirm und einem kleinen Menüfenster am linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 9 von 10): Der Großteil des Bildschirms ist komplett leer und schwarz, was die Hauptfunktion der Szene (Darstellung von Sternen) nicht erfüllt. Es sind keine Sterne oder Himmelskörper erkennbar. Die Komposition ist unausgewogen, da der gesamte darstellbare Bereich ungenutzt bleibt. Behebe genau das.
 ```
+
+## Teil 1227 (31.12.2026 20:50)
+Vorher verstanden: M287 soll einen dynamischen Lichtstrahl erzeugen, der beim Auswählen eines Sternbildes entlang der Konstellationslinien organisch verläuft. Dabei muss zuerst sichergestellt sein, dass die Sterne und Linien überhaupt sichtbar sind (Kamera-Position, Sternenfeld-Rendering). Schiefgehen kann: Lichtstrahl wird nicht getriggert, Performance-Einbruch durch Partikel, oder Strahl verläuft nicht korrekt ent
+
+Kamera in SceneBootstrap auf Abstand 150 gesetzt und auf (0,0,0) ausgerichtet; Sternenfeld in himmel.js wird jetzt korrekt zur Szene hinzugefügt; M287: Neue Datei `sternbildTracing.js` für Lichtstrahl-Logik, Integration in kameraSteuerung.js bei waehleSternbild. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Sternbilder werden als sehr feine, teils schwer erkennbare Linien und Punkte dargestellt, was bei einem hochauflösenden Display zu einer unruhigen Optik führt. Das Menü an der linken Seite verdeckt einen erheblichen Teil der Karte, und der schwarze Bereich am unteren Rand stört das Ge Behebe genau das.
+```
