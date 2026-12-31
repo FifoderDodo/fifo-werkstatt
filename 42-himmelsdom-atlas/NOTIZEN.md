@@ -11444,3 +11444,12 @@ Kamera in SceneBootstrap auf Abstand 150 gesetzt und auf (0,0,0) ausgerichtet; S
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne und Sternbilder werden als sehr feine, teils schwer erkennbare Linien und Punkte dargestellt, was bei einem hochauflösenden Display zu einer unruhigen Optik führt. Das Menü an der linken Seite verdeckt einen erheblichen Teil der Karte, und der schwarze Bereich am unteren Rand stört das Ge Behebe genau das.
 ```
+
+## Teil 1228 (31.12.2026 21:33)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) – beim Auswählen eines Sternbildes soll ein animierter Lichtstrahl die Hauptsterne der Konstellation nacheinander verbinden. Dabei darf die bestehende visuelle Qualität (Sternpunkt-Brillanz, HUD-Layout) nicht leiden.
+
+Ich füge in katalogDaten.js eine Funktion `erzeugeSternbildTracing` hinzu, die einen animierten Lichtpfad durch die Sternbild-Indizes legt, und rufe sie in kameraSteuerung.js bei `waehleSternbild` auf. Bestehende Reise-Linien zwischen Sternbildern bleiben erhalten. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das Hauptproblem ist der extreme Kontrast und die geringe Größe der Sterne, die auf dem dunklen Hintergrund oft als sehr feine, fast verschwindende Punkte wahrgenommen werden. Die UI-Elemente am linken Rand sind solide, wirken jedoch im Verhältnis zur riesigen leeren schwarzen Fläche des Himmels etw Behebe genau das.
+```
