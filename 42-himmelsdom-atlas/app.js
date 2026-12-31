@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gl.beginQuery(gpuExt.TIME_ELAPSED_EXT, activeQuery);
     }
 
-    bootstrap.renderLoop(t);
+    bootstrap.renderLoop();
 
     if (activeQuery && gpuExt && gl) {
       gl.endQuery(gpuExt.TIME_ELAPSED_EXT);
