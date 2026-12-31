@@ -168,8 +168,8 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             float puls = 0.96 + 0.07 * sin(uZeit * pulsFreq + pulsPhase);
             vPuls = puls;
 
-            // Spikes nur für sehr helle Sterne (mag < 3.5), feiner dosiert
-            vSpikes = smoothstep(3.5, 0.0, aMagnitude) * (0.5 + 0.3 * aIstHaupt);
+            // Spikes für helle Sterne (mag < 4.0)
+            vSpikes = smoothstep(4.0, 0.0, aMagnitude) * (0.6 + 0.4 * aIstHaupt);
             float distZuFokus = distance(position, uFokusPos);
             vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
@@ -178,9 +178,9 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(140.0 / camDist, 0.55, 2.0);
-            float maxPunkt = mix(10.0, 20.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 0.75 * zoomFaktor, 1.2, maxPunkt);
+            float zoomFaktor = clamp(140.0 / camDist, 0.6, 2.2);
+            float maxPunkt = mix(14.0, 28.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 1.15 * zoomFaktor, 1.8, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
             gl_Position = projectionMatrix * mv;
           }
@@ -196,21 +196,20 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
             
-            // Sanfterer Falloff gegen den Rand hin
-            float mask = smoothstep(1.0, 0.8, d2);
+            float mask = smoothstep(1.0, 0.75, d2);
             
-            // M285: Spektrales Glanz-Profil – scharfer Kern, weicher Halo, kein Dunkelfeld
-            float core = exp(-d2 * 40.0) * mask;
-            float halo = exp(-d * 4.0) * 0.4 * mask;
-            float corona = exp(-d * 2.0) * 0.15 * mask;
+            // M285: Spektrales Glanz-Profil – scharfer, weiß-heißer Kern + weicher spektraler Halo
+            float core = exp(-d2 * 28.0) * mask;
+            float halo = exp(-d * 3.2) * 0.55 * mask;
+            float corona = exp(-d * 1.4) * 0.22 * mask;
             
-            float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 4.0);
-            float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 4.0);
-            float spikes = (sX + sY) * vSpikes * 0.6;
+            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 3.5);
+            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 3.5);
+            float spikes = (sX + sY) * vSpikes * 0.7;
 
-            float alpha = (core * 1.2 + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.4);
-            vec3 color = mix(vCol * 0.8, vec3(1.0), core * 0.8 + spikes * 0.4);
-            color += vCol * (halo + corona) * 0.5;
+            float alpha = (core * 1.35 + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.35);
+            vec3 color = mix(vCol * 0.85, vec3(1.0), core * 0.85 + spikes * 0.45);
+            color += vCol * (halo * 0.75 + corona * 0.6);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
