@@ -11390,3 +11390,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1222 (31.12.2026 19:21)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) indem ich ein LightTracer-System in katalogDaten.js hinzufüge, das beim Auswählen eines Sternbildes einen animierten Lichtstrahl entlang der Verbindungslinien zeichnet. Das System muss global aktualisierbar sein und sich in den bestehenden Auswahl-Flow (Store Events, Kamera-Steuerung) integrieren.
+
+Füge LightTracer-Klasse mit globaler Update-Funktion zu katalogDaten.js hinzu, exportiere aktualisiereLightTracerGlobal, und verbinde es mit dem FOKUS_WECHSEL-Event über die Store-Subscription in kameraSteuerung.js. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als feine Punkte korrekt dargestellt, jedoch sind die Menüelemente (insbesondere die linke Seitenleiste) eher klein und dezent, was die Lesbarkeit bei einem hohen Kontrastverhältnis einschränken könnte. Es gibt keine großen Überlappungen, aber das Interface wirkt insgesamt sehr tec Behebe genau das.
+```
