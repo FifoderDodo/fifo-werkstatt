@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Astrale Silvester-Geometrie](2026-12-31T20-35-27.mid) ([Noten](2026-12-31T20-35-27.json)) | 2026-12-31 | 8 s | 114 bpm | klavier, bass, glocken, trommel |
 | [Astraler Jahreswechsel](2026-12-31T19-43-21.mid) ([Noten](2026-12-31T19-43-21.json)) | 2026-12-31 | 18 s | 108 bpm | klavier, bass, glocken, trommel |
 | [Silvester-Sternenstaub](2026-12-31T18-17-36.mid) ([Noten](2026-12-31T18-17-36.json)) | 2026-12-31 | 9 s | 110 bpm | klavier, bass, glocken, trommel |
 | [Silvester-Sternenstaub](2026-12-31T18-01-52.mid) ([Noten](2026-12-31T18-01-52.json)) | 2026-12-31 | 8 s | 124 bpm | harfe, glocken, synth_lead, bass, trommel |
