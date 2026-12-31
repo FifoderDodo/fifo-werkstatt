@@ -235,9 +235,11 @@ export class SceneBootstrap {
     console.log("Himmelsdom-Atlas: Szene erfolgreich initialisiert.");
   }
 
-  renderLoop(t) {
+  renderLoop() {
+    const t = performance.now();
     this.update(t);
     this.renderer.render(this.szene, this.kamera);
+    window.__himmelsSzene = this.szene;
   }
 
   update(t, dt = 0.0166667) {
