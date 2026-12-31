@@ -11122,3 +11122,12 @@ Neuer Shader-Chunk `sternKernHaloProfil.glsl` mit parametrisierbarem Weichheits-
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1193 (31.12.2026 09:03)
+Vorher verstanden: In diesem Schritt schärfen wir das spektrale Glanz-Profil der Sterne mit einem sauberen Gauß-Kern, spektralem Halo und sanften Korona-Strahlen spürbar nach, um sie im Bild deutlich leuchtender und plastischer hervorzuheben. Zudem strukturieren wir die Shader-Dokumentation in der PLAN.md übersichtlich um.
+
+Das Glanz-Profil im Fragment-Shader von `himmel.js` wurde intensiviert (Kern-Schärfe, Farbsättigung des Halos und PointSize-Skalierung), sodass helle Sterne ohne Dunkelfeld strahlend hervortreten, und die Shader-Sektion in `PLAN.md` wurde strukturell überarbeitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
