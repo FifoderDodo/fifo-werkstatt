@@ -11348,3 +11348,13 @@ Atmosphären-Shader für Dämmerungs-Horizont (Rayleigh/Mie-Streuung) und volume
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1218 (31.12.2026 17:39)
+Vorher verstanden: Ich implementiere M286 – atmosphärisches Himmelsleuchten mit subtiler Dämmerungs-Aura am Horizont (Rayleigh/Mie-Streuung) und volumetrischem Sternenstaub-Glimmer im 3D-Raum, integriert in die zentrale RenderPipeline. Risiko: Zu starke Effekte überstrahlen die feinen Sternpunkte; daher halte ich Opazitäten niedrig und nutze additive Blending nur für den Glanz.
+
+atmosphaere.js erweitert um echten Shader-basierten Dämmerungs-Horizont und volumetrischen Sternenstaub-Pass; Uniforms in RenderPipeline registriert; himmel.js nutzt die neuen Atmosphären-Funktionen für die Szene. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Illegal return statement
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'return;\n};').)
+```
