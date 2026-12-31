@@ -11167,3 +11167,12 @@ Sternen-Textur-Shaderprofil auf nadelscharfe Kerne mit fließendem Spektral-Halo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1198 (31.12.2026 11:07)
+Vorher verstanden: Der Meilenstein M285 verlangt ein spektrales Glanz-Profil mit gestochen scharfen Sternpunkten und weichem Kern-Halo ohne klumpige Dunkelfelder; wir ersetzen verwaschene Punkt-Shader durch hochpräzise spektrale Kern-Halo-Überblendung mit additivem Blending und optimierten Punktgrößen.
+
+Neues Modul `spektralGlanz.js` mit spektralem Kern-Halo-Profil, nadelspitzem Gauß-Zentrum, nativer Additiv-Überblendung und optimierter Punktauflösung ohne Dunkelfelder erstellt und in `index.html` eingebunden; M285 im PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
