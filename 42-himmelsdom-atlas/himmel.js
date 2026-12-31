@@ -192,25 +192,30 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
           varying float vFunkeln;
           varying float vSpikes;
           varying float vIstHaupt;
+          varying float vMagnitude;
           void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float d2 = dot(uv, uv) * 4.0;
             float d = sqrt(d2);
             
-            float mask = smoothstep(1.0, 0.82, d2);
+            // M285: Dynamisches Glanz-Profil ("Anschlagdynamik") basierend auf Magnitude
+            // Helle Sterne (kleine Magnitude) haben steilere, heißere Kerne
+            float glanzFaktor = clamp((6.0 - vMagnitude) * 0.25, 0.0, 1.2);
+            float steilheit = 32.0 + glanzFaktor * 28.0;
             
-            // M286: Gauß-Glanzeffekt für organische Brillanz
-            float core = exp(-d2 * 35.0);
-            float halo = exp(-d * 4.0) * 0.35;
-            float corona = exp(-d * 1.5) * 0.12;
+            float core = exp(-d2 * steilheit);
+            float halo = exp(-d * (4.5 - glanzFaktor * 1.5)) * (0.25 + glanzFaktor * 0.2);
+            float corona = exp(-d * 1.8) * 0.08;
             
-            float sX = exp(-abs(uv.y) * 45.0) * exp(-abs(uv.x) * 2.0);
-            float sY = exp(-abs(uv.x) * 45.0) * exp(-abs(uv.y) * 2.0);
-            float spikes = (sX + sY) * vSpikes * 0.7;
+            float sX = exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 1.5);
+            float sY = exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 1.5);
+            float spikes = (sX + sY) * vSpikes * (0.6 + glanzFaktor * 0.4);
 
             float alpha = (core + halo + corona + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            vec3 color = mix(vCol, vec3(1.0), core * 0.6 + spikes * 0.4);
-            color += vCol * (halo * 0.5 + corona * 0.3);
+            
+            // Kern wird bei hellen Sternen weiß-heißer (Überstrahlung)
+            vec3 color = mix(vCol, vec3(1.0), core * (0.5 + glanzFaktor * 0.4) + spikes * 0.3);
+            color += vCol * (halo * 0.6 + corona * 0.4);
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
           }
