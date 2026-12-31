@@ -234,12 +234,14 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
     varying float vOffset;
     varying float vPhase;
     void main() {
-      float fortschritt = fract(uZeit * 0.45 + vPhase);
-      float kern = exp(-abs(vOffset) * 18.0);
-      float puls = 0.7 + 0.3 * sin(uZeit * 6.0 + vPhase * 20.0);
-      float alpha = uOp * kern * puls * smoothstep(0.0, 0.15, fortschritt) * smoothstep(1.0, 0.85, fortschritt);
-      if (alpha < 0.02) discard;
-      gl_FragColor = vec4(uFarbe * (1.0 + kern * 0.5), alpha);
+      float fortschritt = fract(uZeit * 0.38 + vPhase);
+      float kern = exp(-abs(vOffset) * 14.0);
+      float puls = 0.82 + 0.18 * sin(uZeit * 4.2 + vPhase * 16.0);
+      float wellen = 0.95 + 0.05 * sin(fortschritt * 24.0 + vPhase * 8.0);
+      float alpha = uOp * kern * puls * wellen * smoothstep(0.0, 0.12, fortschritt) * smoothstep(1.0, 0.88, fortschritt);
+      if (alpha < 0.015) discard;
+      vec3 farbe = mix(uFarbe, uFarbe * 1.3 + vec3(0.12, 0.08, 0.03), kern * 0.6);
+      gl_FragColor = vec4(farbe, alpha * 0.85);
     }
   `;
 
@@ -298,15 +300,15 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
       uniforms: {
         uZeit: { value: 0 },
         uOp: { value: 1.0 },
-        uFarbe: { value: farbe.clone().lerp(new THREE.Color(0xffffee), 0.6) }
+        uFarbe: { value: farbe.clone().lerp(new THREE.Color(0xffffee), 0.55) }
       },
       vertexShader: `
         uniform float uZeit;
         varying float vPuls;
         void main() {
-          vPuls = 0.85 + 0.15 * sin(uZeit * 4.0);
+          vPuls = 0.9 + 0.1 * sin(uZeit * 3.5);
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp(900.0 / max(20.0, length(mvPos.xyz)), 6.0, 18.0) * vPuls;
+          gl_PointSize = clamp(850.0 / max(22.0, length(mvPos.xyz)), 5.5, 16.0) * vPuls;
           gl_Position = projectionMatrix * mvPos;
         }
       `,
@@ -317,12 +319,14 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 30.0);
-          float ring = smoothstep(0.55, 0.45, r) * 0.3;
-          float kreuz = max(smoothstep(0.04, 0.01, abs(uv.x)), smoothstep(0.04, 0.01, abs(uv.y))) * exp(-r * 4.0) * 0.4;
-          float alpha = uOp * vPuls * (kern + ring + kreuz);
-          if (alpha < 0.03) discard;
-          gl_FragColor = vec4(uFarbe, alpha);
+          float kern = exp(-r * r * 36.0);
+          float ring = smoothstep(0.52, 0.42, r) * 0.22;
+          float kreuz = max(smoothstep(0.035, 0.008, abs(uv.x)), smoothstep(0.035, 0.008, abs(uv.y))) * exp(-r * 3.2) * 0.35;
+          float puls = 0.93 + 0.07 * sin(uZeit * 2.8);
+          float alpha = uOp * vPuls * puls * (kern * 0.95 + ring + kreuz * 0.8);
+          if (alpha < 0.02) discard;
+          vec3 finaleFarbe = mix(uFarbe, vec3(1.0, 0.98, 0.92), kern * 0.7);
+          gl_FragColor = vec4(finaleFarbe, alpha * 0.9);
         }
       `,
       transparent: true,
