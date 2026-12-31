@@ -458,3 +458,12 @@ FERTIG: Alle 18 Planpunkte sind umgesetzt und funktionieren; in sternbild.js wur
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 51 (31.12.2026 20:28)
+Vorher verstanden: Eine Sternschnuppe als atmosphärisches Detail zum Nachthimmel hinzufügen – sie soll selten, flüchtig und dezent erscheinen, ohne die Sternbild-Darstellung zu stören; Risiko: zu häufige oder zu helle Sternschnuppen lenken vom Hauptinhalt ab.
+
+In sternbild.js eine `erzeugeSternschnuppen(szene)`-Funktion ergänzt, die 2–3 Line-Objekte mit AdditiveBlending vorbereitet und eine `aktualisiereSternschnuppen(dt)`-Funktion exportiert; in index.html wird die Gruppe erzeugt und im Render-Loop mit `dt` (Sekunden seit letztem Frame) aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
