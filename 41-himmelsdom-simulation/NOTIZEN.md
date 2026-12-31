@@ -577,3 +577,12 @@ Stern-Textur, Punktgrößen, Sternbild-Brillanz und Sternschnuppen-Schweife in s
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 64 (31.12.2026 11:38)
+Vorher verstanden: Im finalen Schritt wird die Himmelsrotation durch Begrenzung des Zeitschritts stabilisiert, damit der Sternenhimmel auch bei Tab-Wechseln ruckelfrei weitergleitet. Wenn Delta unbegrenzt verarbeitet würde, könnten beim Reaktivieren des Fensters plötzliche Winkelsprünge und Sternschnuppen-Explosionen entstehen.
+
+Die Rotation und Zeitberechnung wurden gegen Ruckler bei Tab-Wechseln abgesichert und ungenutzte Kleinigkeiten bereinigt. Das Projekt Himmelsdom-Simulation ist damit vollständig fertiggestellt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
