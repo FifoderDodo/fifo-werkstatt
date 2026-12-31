@@ -11248,3 +11248,12 @@ Die Sternen-Texturgenerierung in `spektralGlanz.js` wurde mit einem mehrstufigen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1207 (31.12.2026 13:57)
+Vorher verstanden: Ich schärfe die mathematischen Kurven der Sternen-Textur (stärkerer Gauß-Abfall für den Kern, tiefer gesättigter spektraler Halo), um die Brillanz der Hauptsterne visuell unverkennbar zu machen. Zudem erweitere ich die Szenen-Erkennung, damit die Shader-Optimierung zuverlässig greift, auch wenn die Szene unter verschiedenen Namen im globalen Fenster-Objekt liegt.
+
+Die Sternpunkt-Textur wurde mit einer steileren Airy-Disk-Kurve und einem farblich abgesetzten Halo (bläulicher Rand) versehen, um Tiefe und Realismus zu steigern. In der Material-Veredelung wurde die Größen-Dämpfung aktiviert, um die perspektivische Wirkung im 3D-Raum zu stabilisieren. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Das UI ist stark linkslastig und wirkt etwas altmodisch in der Typografie. Die Sterne erscheinen zum Teil als zu helle, pixelige Klumpen statt als filigrane Lichtpunkte. Der untere schwarze Balken ist ein störender Artefaktfaktor. Insgesamt wirkt die Darstellung etwas statisch und rein funktional, o Behebe genau das.
+```
