@@ -85,8 +85,9 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    // Ausgewogene Punktgröße für sichtbare Halo-Differenzierung ohne Klumpen
-    mat.size = 3.6;
+    // Reduzierte Größe für punktgenaue Brillanz statt Überstrahlung
+    mat.size = 2.2;
+    mat.sizeAttenuation = true;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
