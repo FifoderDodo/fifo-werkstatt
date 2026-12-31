@@ -97,10 +97,10 @@ function dreheHimmel(delta) {
   }
 }
 
-// Haupt-Animationsschleife
+// Haupt-Animationsschleife – gleichmäßig und stabil gegen Ruckler
 export function animate(zeit) {
-  if (!letzteZeit) letzteZeit = zeit; // Fix: Erster Frame ohne großen Zeitsprung
-  const delta = zeit - letzteZeit;
+  if (!letzteZeit) letzteZeit = zeit;
+  const delta = Math.min(zeit - letzteZeit, 100);
   letzteZeit = zeit;
 
   dreheHimmel(delta);
