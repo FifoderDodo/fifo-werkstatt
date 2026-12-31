@@ -11520,3 +11520,12 @@ Export-Alias `aktualisiereLichtPfade` in `katalogDaten.js` hinzugefügt, damit b
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1236 (01.01.2027 00:19, von Fifos KI)
+Vorher verstanden: Verfeinere die Lichtstrahl-Ästhetik beim Sternbild-Wechsel (M287-Feinschliff): weichere Farbübergänge, organischere Pulsation und harmonischere Spikes für den "Reise"-Effekt; riskiert: zu starke Werte erzeugen Flimmern oder Überstrahlung.
+
+In `katalogDaten.js` die Shader-Parameter in `erzeugeLichtPfad` geglättet (Farbverlauf, Pulsfrequenz, Kernbreite) und den Extra-Stern sanfter eingebettet; PLAN.md um Version 330+ mit 4 neuen Meilensteinen erweitert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
