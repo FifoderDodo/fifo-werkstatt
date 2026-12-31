@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frostiger Luftikus](2026-12-31T15-35-57.mid) ([Noten](2026-12-31T15-35-57.json)) | 2026-12-31 | 21 s | 102 bpm | glocken, klavier, bass, trommel, floete |
 | [Pfeifen im Wolkenbruch](2026-12-31T14-50-46.mid) ([Noten](2026-12-31T14-50-46.json)) | 2026-12-31 | 34 s | 112 bpm | glocken, klavier, bass, trommel, floete |
 | [Freuden-Gewölbe am Firmament](2026-12-31T14-24-20.mid) ([Noten](2026-12-31T14-24-20.json)) | 2026-12-31 | 45 s | 86 bpm | glocken, klavier, bass, synth_flaeche |
 | [Letztes Lichtgeflimmer](2026-12-31T14-08-14.mid) ([Noten](2026-12-31T14-08-14.json)) | 2026-12-31 | 41 s | 94 bpm | klavier, bass, harfe, glocken, trommel |
