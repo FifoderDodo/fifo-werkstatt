@@ -11367,3 +11367,13 @@ Neuer Shader `DaemmerungsHorizont` in `atmosphaere.js` erstellt, über `initiali
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1220 (31.12.2026 18:09)
+Vorher verstanden: M287 soll einen dynamischen, interaktiven Lichtstrahl beim Auswählen eines Sternbildes entlang der Verbindungslinien animieren – der Strahl "zeichnet" das Sternbild nach und reagiert auf Interaktion. Risiko: Performance bei 12k+ Sternen, saubere Integration in bestehende Selection-Pipeline ohne doppelte Animationen.
+
+Neues Modul `sternbildTracing.js` für die Lichtstrahl-Logik erstellt, in `katalogDaten.js` die bestehende `erzeugeLichtPfad`/`animierteReise` erweitert und in `kameraSteuerung.js` beim `waehleSternbild` der Tracing-Effekt getriggert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden als sehr feine, teils pixelige Punkte dargestellt, was zu einem unruhigen Flimmern führt. Das Menü an der linken Seite ist mit seinen dünnen Linien und Texten unauffällig, verdeckt aber einen Teil des Sichtfeldes. Es gibt keine groben Überlappungen oder Abschneidungen, jedoch wirkt Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: himmel.js (ALT-Text nicht genau einmal gefunden: 'const fragmentShader = `\n    varying vec2 vUv;\n    void main() {\n      float dis').)
+```
