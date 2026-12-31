@@ -216,11 +216,14 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
   const vertexShader = `
     attribute float aOffset;
     attribute float aPhase;
+    attribute float aT;
     varying float vOffset;
     varying float vPhase;
+    varying float vT;
     void main() {
       vOffset = aOffset;
       vPhase = aPhase;
+      vT = aT;
       vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
       gl_Position = projectionMatrix * mvPos;
     }
@@ -233,15 +236,20 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
     uniform float uLaenge;
     varying float vOffset;
     varying float vPhase;
+    varying float vT;
     void main() {
-      float fortschritt = fract(uZeit * 0.38 + vPhase);
-      float kern = exp(-abs(vOffset) * 14.0);
-      float puls = 0.82 + 0.18 * sin(uZeit * 4.2 + vPhase * 16.0);
-      float wellen = 0.95 + 0.05 * sin(fortschritt * 24.0 + vPhase * 8.0);
-      float alpha = uOp * kern * puls * wellen * smoothstep(0.0, 0.12, fortschritt) * smoothstep(1.0, 0.88, fortschritt);
+      float kopf = fract(uZeit * 0.48 + vPhase * 0.35);
+      float welle = exp(-pow((vT - kopf) * 3.8, 2.0));
+      float kern = exp(-abs(vOffset) * 3.2);
+      float puls = 0.78 + 0.22 * sin(uZeit * 3.4 + vPhase * 12.0);
+      float enden = smoothstep(0.0, 0.08, vT) * smoothstep(1.0, 0.92, vT);
+      float alpha = uOp * kern * puls * enden * (0.35 + 0.65 * welle);
       if (alpha < 0.015) discard;
-      vec3 farbe = mix(uFarbe, uFarbe * 1.3 + vec3(0.12, 0.08, 0.03), kern * 0.6);
-      gl_FragColor = vec4(farbe, alpha * 0.85);
+      vec3 startTon = mix(vec3(0.42, 0.78, 1.0), uFarbe, 0.35);
+      vec3 zielTon = mix(uFarbe, vec3(1.0, 0.93, 0.78), 0.45);
+      vec3 verlauf = mix(startTon, zielTon, vT);
+      vec3 farbe = mix(verlauf, vec3(1.0, 0.98, 0.92), welle * kern * 0.55);
+      gl_FragColor = vec4(farbe, clamp(alpha * 0.92, 0.0, 1.0));
     }
   `;
 
@@ -260,39 +268,50 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
     depthTest: true
   });
 
-  // 5 Strahlen im Schwarm mit leichtem Versatz
+  // 5 Strahlen im Schwarm mit organischer Spindel-Hülle (konvergieren sauber in Start & Ziel)
+  const segmente = 40;
+  const rStart = startStern.length();
+  const rZiel = zielStern.length();
   for (let i = 0; i < schwarm; i++) {
     const offset = (i - (schwarm - 1) * 0.5) * 0.18;
-    const phase = i * 0.13;
+    const phase = i * 0.17;
 
     const punkte = [];
-    const segmente = 32;
     for (let s = 0; s <= segmente; s++) {
       const t = s / segmente;
-      const basis = startStern.clone().addScaledVector(richtung, laenge * t);
-      const wellenOffset = Math.sin(t * Math.PI * 2 + phase * 5) * 0.04 * laenge;
-      const punkt = basis.clone()
-        .addScaledVector(rechts, offset * laenge * 0.5 + wellenOffset * rechts.x)
-        .addScaledVector(oben, offset * laenge * 0.5 + wellenOffset * oben.y);
+      const huellkurve = Math.sin(t * Math.PI);
+      const basis = new THREE.Vector3().lerpVectors(startStern, zielStern, t);
+      if (rStart > 1 && rZiel > 1) {
+        const zielRadius = rStart + (rZiel - rStart) * t;
+        basis.normalize().multiplyScalar(zielRadius);
+      }
+      const welle = Math.sin(t * Math.PI * 3.0 + phase * 6.0) * 0.025 * laenge * huellkurve;
+      const spreiz = offset * Math.min(8.5, laenge * 0.12) * huellkurve;
+      const punkt = basis
+        .addScaledVector(rechts, spreiz + welle)
+        .addScaledVector(oben, spreiz * 0.55 - welle * 0.6);
       punkte.push(punkt);
     }
 
     const geo = new THREE.BufferGeometry().setFromPoints(punkte);
     const offsets = new Float32Array(punkte.length);
     const phases = new Float32Array(punkte.length);
+    const ts = new Float32Array(punkte.length);
     for (let s = 0; s <= segmente; s++) {
       offsets[s] = offset;
       phases[s] = phase;
+      ts[s] = s / segmente;
     }
     geo.setAttribute('aOffset', new THREE.BufferAttribute(offsets, 1));
     geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+    geo.setAttribute('aT', new THREE.BufferAttribute(ts, 1));
 
     const strahl = new THREE.Line(geo, material);
     strahl.userData = { index: i, offset, phase };
     gruppe.add(strahl);
   }
 
-  // Extra-Stern am Ziel (hellster Punkt)
+  // Extra-Stern am Ziel mit harmonischen 4+4 Beugungs-Spikes
   if (extraStern) {
     const sternGeo = new THREE.BufferGeometry();
     sternGeo.setAttribute('position', new THREE.Float32BufferAttribute([zielStern.x, zielStern.y, zielStern.z], 3));
@@ -308,25 +327,28 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
         void main() {
           vPuls = 0.9 + 0.1 * sin(uZeit * 3.5);
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp(850.0 / max(22.0, length(mvPos.xyz)), 5.5, 16.0) * vPuls;
+          gl_PointSize = clamp(2400.0 / max(22.0, length(mvPos.xyz)), 14.0, 38.0) * vPuls;
           gl_Position = projectionMatrix * mvPos;
         }
       `,
       fragmentShader: `
+        uniform float uZeit;
         uniform vec3 uFarbe;
         uniform float uOp;
         varying float vPuls;
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 36.0);
-          float ring = smoothstep(0.52, 0.42, r) * 0.22;
-          float kreuz = max(smoothstep(0.035, 0.008, abs(uv.x)), smoothstep(0.035, 0.008, abs(uv.y))) * exp(-r * 3.2) * 0.35;
-          float puls = 0.93 + 0.07 * sin(uZeit * 2.8);
-          float alpha = uOp * vPuls * puls * (kern * 0.95 + ring + kreuz * 0.8);
+          float kern = exp(-r * r * 30.0);
+          float ring = smoothstep(0.54, 0.40, r) * 0.24;
+          float hauptSpikes = max(smoothstep(0.042, 0.008, abs(uv.x)), smoothstep(0.042, 0.008, abs(uv.y))) * exp(-r * 2.6) * 0.55;
+          vec2 rotUv = vec2(uv.x * 0.7071 - uv.y * 0.7071, uv.x * 0.7071 + uv.y * 0.7071);
+          float nebenSpikes = max(smoothstep(0.032, 0.006, abs(rotUv.x)), smoothstep(0.032, 0.006, abs(rotUv.y))) * exp(-r * 3.8) * 0.28;
+          float puls = 0.90 + 0.10 * sin(uZeit * 3.0);
+          float alpha = uOp * vPuls * puls * (kern + ring + hauptSpikes + nebenSpikes);
           if (alpha < 0.02) discard;
-          vec3 finaleFarbe = mix(uFarbe, vec3(1.0, 0.98, 0.92), kern * 0.7);
-          gl_FragColor = vec4(finaleFarbe, alpha * 0.9);
+          vec3 finaleFarbe = mix(uFarbe, vec3(1.0, 0.98, 0.92), clamp(kern * 0.75 + hauptSpikes * 0.35, 0.0, 1.0));
+          gl_FragColor = vec4(finaleFarbe, clamp(alpha * 0.92, 0.0, 1.0));
         }
       `,
       transparent: true,
@@ -345,9 +367,7 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
 }
 
 export function aktualisiereLichtPfad(pfad, dt) {
-  if (!pfad || !pfad.material?.uniforms?.uZeit) return;
-  pfad.material.uniforms.uZeit.value += dt;
-  // Auch Kinder (Extra-Stern) updaten
+  if (!pfad) return;
   pfad.traverse(child => {
     if (child.material?.uniforms?.uZeit) child.material.uniforms.uZeit.value += dt;
   });
@@ -358,19 +378,26 @@ export { aktualisiereLichtPfad as aktualisiereLichtPfade };
 
 export function erzeugeInteraktiveReiselinie(start, ziel, szene, sternbildFarbe) {
   const farbe = sternbildFarbe ? new THREE.Color(sternbildFarbe) : new THREE.Color(0x88ccff);
+  const dauerMs = 3000;
   const pfad = erzeugeLichtPfad(start, ziel, szene, {
     schwarm: 5,
     extraStern: true,
     farbe: farbe,
-    dauer: 2.2
+    dauer: dauerMs / 1000
   });
 
   const startZeit = performance.now();
+  let letzteZeit = startZeit;
   const animiereReise = () => {
-    const fort = (performance.now() - startZeit) / 2200;
+    const jetzt = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (jetzt - letzteZeit) / 1000));
+    letzteZeit = jetzt;
+    const fort = (jetzt - startZeit) / dauerMs;
     if (fort < 1.0) {
-      aktualisiereLichtPfad(pfad, 0.016);
-      const opacity = Math.max(0, 1.0 - fort * 1.2);
+      aktualisiereLichtPfad(pfad, dt);
+      const einblenden = Math.min(1.0, fort / 0.15);
+      const ausblenden = fort > 0.65 ? Math.max(0.0, 1.0 - (fort - 0.65) / 0.35) : 1.0;
+      const opacity = einblenden * ausblenden;
       pfad.traverse(child => {
         if (child.material?.uniforms?.uOp) child.material.uniforms.uOp.value = opacity;
       });
@@ -773,7 +800,7 @@ export function bindeSternbildView(store, events, szene, linienProSternbild, pos
       const rotY = linienGruppe ? linienGruppe.rotation.y : 0;
       const startPos = berechneZentrum(letztesSB).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
       const zielPos = berechneZentrum(sb).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
-      erzeugeInteraktiveReiselinie(startPos, zielPos, szene);
+      erzeugeInteraktiveReiselinie(startPos, zielPos, szene, sb.farbe);
     }
 
     zeigeMythologieKontur(sb, positionen, szene);
