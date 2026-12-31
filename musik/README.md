@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Kristallkorken](2026-12-31T11-49-02.mid) ([Noten](2026-12-31T11-49-02.json)) | 2026-12-31 | 36 s | 108 bpm | glocken, marimba, floete, bass, trommel |
 | [Atlas-Funkenflug](2026-12-31T10-44-58.mid) ([Noten](2026-12-31T10-44-58.json)) | 2026-12-31 | 29 s | 132 bpm | glocken, klavier, cello, floete |
 | [Sektkorken-Sternenstaub](2026-12-31T08-48-17.mid) ([Noten](2026-12-31T08-48-17.json)) | 2026-12-31 | 6 s | 118 bpm | klavier, bass, glocken, trommel, harfe |
 | [Sektkorken-Sternenstaub](2026-12-31T08-33-52.mid) ([Noten](2026-12-31T08-33-52.json)) | 2026-12-31 | 8 s | 126 bpm | klavier, bass, glocken, trommel |
