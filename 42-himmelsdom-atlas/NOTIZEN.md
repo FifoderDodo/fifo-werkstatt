@@ -11399,3 +11399,12 @@ Füge LightTracer-Klasse mit globaler Update-Funktion zu katalogDaten.js hinzu, 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden als feine Punkte korrekt dargestellt, jedoch sind die Menüelemente (insbesondere die linke Seitenleiste) eher klein und dezent, was die Lesbarkeit bei einem hohen Kontrastverhältnis einschränken könnte. Es gibt keine großen Überlappungen, aber das Interface wirkt insgesamt sehr tec Behebe genau das.
 ```
+
+## Teil 1223 (31.12.2026 19:28)
+Vorher verstanden: Ich implementiere M287 (Dynamisches Sternbild-Tracing) – beim Auswählen eines Sternbildes soll ein interaktiver Lichtstrahl organisch durch die Hauptsterne der Konstellation fließen. Dabei muss ich darauf achten, dass die UI-Lesbarkeit nicht leidet (der letzte Test monierte zu kleine Menüelemente).
+
+Ich füge in `katalogDaten.js` eine neue Funktion `erzeugeSternbildTracing` hinzu, die einen animierten Lichtpfad durch die Sternbild-Sterne legt. In `kameraSteuerung.js` rufe ich diese beim Fokus-Wechsel auf. Die HUD-Schriftgrößen in `index.html` werden minimal angehoben für bessere Lesbarkeit. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 6 statt 9 von 10): Die Sterne werden teilweise als unnatürlich große, grobe Punkte dargestellt, was die Detailgenauigkeit mindert. Das Menü am linken Rand wirkt aufdringlich und nimmt zu viel Platz ein. Es gibt keine nennenswerten Überlappungen oder abgeschnittene wichtige Elemente, aber das Design der grafischen Benu Behebe genau das.
+```
