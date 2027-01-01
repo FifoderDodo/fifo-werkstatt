@@ -11900,3 +11900,12 @@ Feinjustierung der Sterntextur-Parameter (weicherer Halo-Übergang, natürlicher
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1277 (01.01.2027 19:39)
+Vorher verstanden: Prüfe M292-Implementierung (spektral neutrale Glanz-Textur in LinearSRGBColorSpace) und aktualisiere PLAN.md-Rückblick; Foto-Abnahme für M292 noch ausstehend, Haken bleibt ungesetzt.
+
+M292-Code implementiert (reine Luminanz-Textur, gamma-korrigiert, Anisotropie-Filter), CIE-Referenzwerte für OBAFGKM-Farben fehlen (FRAGE in spektralGlanz.js), Foto-Verifikation ausstehend. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
