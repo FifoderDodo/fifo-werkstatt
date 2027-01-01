@@ -21,7 +21,10 @@
       offsetX: 0,      // Blickverschiebung X
       offsetY: 0,      // Blickverschiebung Y
       sterne: [],      // wird in init gefüllt
-      hoverStern: null // Stern unter Maus
+      hoverStern: null, // Stern unter Maus
+      klickInfo: null,  // {text: string, bis: timestamp}
+      mausX: 0,
+      mausY: 0
     };
 
     // === EINGABE ===
@@ -272,6 +275,17 @@
     }
 
     function uiZeichnen(ctx) {
+      const jetzt = performance.now() / 1000;
+
+      // Klick-Info anzeigen (falls aktiv)
+      if (Z.klickInfo && jetzt < Z.klickInfo.bis) {
+        ctx.fillStyle = '#ffcc66';
+        ctx.font = '12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(Z.klickInfo.text, canvas.width / 2, 24);
+        ctx.textAlign = 'start';
+      }
+
       // Offset-Anzeige
       ctx.fillStyle = '#446';
       ctx.font = '10px monospace';
@@ -279,8 +293,30 @@
     }
 
     function handleKlick(x, y) {
-      // Platzhalter für Schritt 3
-      console.log('kommt noch: handleKlick', x, y);
+      const cx = canvas.width / 2 + Z.offsetX;
+      const cy = canvas.height / 2 + Z.offsetY;
+      const klickRadius = 20; // Pixel für Klick-Erkennung (etwas größer als Hover)
+
+      let getroffenerStern = null;
+
+      Z.sternbilder.forEach(sb => {
+        sb.sterne.forEach(stern => {
+          const sx = cx + stern.x;
+          const sy = cy + stern.y;
+          const dx = x - sx;
+          const dy = y - sy;
+          if (dx * dx + dy * dy < klickRadius * klickRadius) {
+            getroffenerStern = stern;
+          }
+        });
+      });
+
+      if (getroffenerStern) {
+        Z.klickInfo = {
+          text: `${getroffenerStern.name} (${getroffenerStern.mag} mag)`,
+          bis: performance.now() / 1000 + 3 // 3 Sekunden anzeigen
+        };
+      }
     }
 
     // === SCHLEIFE ===
