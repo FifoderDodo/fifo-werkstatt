@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Regenguss-Galopp](2027-01-01T15-36-50.mid) ([Noten](2027-01-01T15-36-50.json)) | 2027-01-01 | 17 s | 110 bpm | klavier, cello, glocken, floete, marimba, trommel |
 | [Regenguss-Galopp](2027-01-01T15-30-28.mid) ([Noten](2027-01-01T15-30-28.json)) | 2027-01-01 | 13 s | 144 bpm | klavier, cello, glocken, floete, marimba, trommel |
 | [Matschiger Neujahrsglanz](2027-01-01T13-38-37.mid) ([Noten](2027-01-01T13-38-37.json)) | 2027-01-01 | 30 s | 95 bpm | glocken, bass, klavier, trommel |
 | [Matschiger Neujahrsglanz](2027-01-01T13-28-43.mid) ([Noten](2027-01-01T13-28-43.json)) | 2027-01-01 | 16 s | 120 bpm | glocken, bass, klavier, marimba, trommel |
