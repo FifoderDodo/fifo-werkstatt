@@ -4,13 +4,32 @@ import { gibSpektralDaten } from "./himmel.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
 const STORAGE_AUDIO = "himmelsdom-audio";
-const KAPITEL_NAMEN = ["Mythos", "Astronomie", "Beobachtung"];
-const MYTHOS_VIGNETTEN = {
-  "Zwillinge": "Kastor und Pollux, die unzertrennlichen Dioskuren, teilen sich ein Band aus sechs Sternen und fünf Lichtpfaden – ein Symbol ewiger Bruderschaft am Winterhimmel.",
-  "Orion": "Der mächtige Himmelsjäger schreitet mit funkelndem Dreistern-Gürtel durch die Winternacht, stets beobachtet vom Stier und begleitet von seinen Jagdhunden.",
-  "Stier": "Mit feurigem Auge Aldebaran und dem zarten Schimmer der Plejaden stürmt der himmlische Stier über die Ekliptik.",
-  "Großer Wagen": "Seit Jahrtausenden weist das markante Siebengestirn Seefahrern den Weg zum Polarstern und hütet den Nordhimmel.",
-  "Kassiopeia": "Das leuchtende Himmels-W der Königin Kassiopeia umkreist unermüdlich den Himmelspol."
+const STORAGE_SPRACHE = "himmelsdom-sprache";
+const KAPITEL_NAMEN = ["Mythos", "Astronomie", "Beobachtung", "Historie"];
+let _aktuelleSprache = "DE";
+
+const MEHRSPRACHIGE_VIGNETTEN = {
+  DE: {
+    "Orion": "Der mächtige Himmelsjäger schreitet mit funkelndem Dreistern-Gürtel durch die Winternacht, stets beobachtet vom Stier und begleitet von seinen Jagdhunden.",
+    "Zwillinge": "Kastor und Pollux, die unzertrennlichen Dioskuren, teilen sich ein Band aus sechs Sternen – ein Symbol ewiger Bruderschaft am Winterhimmel.",
+    "Stier": "Mit feurigem Auge Aldebaran und dem zarten Schimmer der Plejaden stürmt der himmlische Stier über die Ekliptik.",
+    "Großer Wagen": "Seit Jahrtausenden weist das markante Siebengestirn Seefahrern den Weg zum Polarstern.",
+    "Kassiopeia": "Das leuchtende Himmels-W der Königin Kassiopeia umkreist unermüdlich den Himmelspol."
+  },
+  EN: {
+    "Orion": "The mighty celestial hunter strides through the winter night with his shimmering three-star belt, observed by Taurus and accompanied by his hounds.",
+    "Zwillinge": "Castor and Pollux, the inseparable Dioscuri, share a constellation of luminous stars – a symbol of eternal brotherhood.",
+    "Stier": "With Aldebaran's fiery eye and the delicate glow of the Pleiades, the celestial bull charges across the ecliptic.",
+    "Großer Wagen": "For millennia, the Big Dipper has guided navigators to the North Star.",
+    "Kassiopeia": "Queen Cassiopeia's glowing celestial W tirelessly orbits the celestial pole."
+  },
+  LA: {
+    "Orion": "Venator caelestis magnus cum cingulo micante per noctem hiemalem incedit, a Tauro observatus.",
+    "Zwillinge": "Castor et Pollux, Dioscuri inseparabiles, astrorum nexum communicant – signum fraternitatis aeternae.",
+    "Stier": "Oculo igneo Aldebaran et splendore tenui Pleiadum, Taurus caelestis super eclipticam ruit.",
+    "Großer Wagen": "Per millennia Septemtrio navigatores ad Stellam Polarem direxit.",
+    "Kassiopeia": "Forma W Reginae Cassiopeiae circum polum caeli indefessa gyrat."
+  }
 };
 
 let _karte = null, _titelEl = null, _untertitelEl = null, _textEl = null, _akzentEl = null;
@@ -230,16 +249,28 @@ function spieleKlanghinweis(sternbild, kapitelIdx) {
 }
 
 function baueKapitelTexte(sb) {
-  const storeDaten = Store.get("daten.mythologie")?.[sb.name];
-  if (storeDaten?.kapitel && storeDaten.kapitel.length >= 3) return storeDaten.kapitel;
-  if (sb.kapitel && sb.kapitel.length === 3) return sb.kapitel;
+  const sprache = _aktuelleSprache || "DE";
+  const mehspr = MEHRSPRACHIGE_VIGNETTEN[sprache] || MEHRSPRACHIGE_VIGNETTEN.DE;
   const sterne = new Set();
   (sb.indices || []).forEach(([a, b]) => { sterne.add(a); sterne.add(b); });
   const linien = (sb.indices || []).length;
-  const mythos = MYTHOS_VIGNETTEN[sb.name] || sb.geschichte || "Ein uraltes Sternbild, dessen Legenden tief im Fundament des Himmelsdom-Atlas verwoben sind.";
-  const astronomie = `Das System ${sb.name} (${sb.latein || "Siderisches Objekt"}) verknüpft ${sterne.size} Lichtanker durch ${linien} energetische Pfade. Es bildet eine gravitative Einheit innerhalb der galaktischen Sektoren des Atlas.`;
-  const beobachtung = `Beobachte das Glühen der ${linien} Pfade. Die interaktive Sternpfad-Hervorhebung zeigt die organische Struktur, während der Zeit-Regler den Tanz des Bildes um den Himmelsnordpol offenbart.`;
-  const mythologieHistorie = `Historische Mythologie-Einbettung: In antiken Sternkatalogen verzeichnet als Lichtgestalt, deren siderische Verwurzelung durch ${sterne.size} Hauptanker und ${linien} mythologische Linien im Himmelsdom verewigt ist.`;
+
+  const mythos = mehspr[sb.name] || sb.geschichte || "Ein uraltes Sternbild, dessen Legenden tief im Fundament des Himmelsdom-Atlas verwoben sind.";
+  
+  let astronomie = `Das System ${sb.name} (${sb.latein || "Sideria"}) verknüpft ${sterne.size} Lichtanker durch ${linien} energetische Pfade.`;
+  let beobachtung = `Beobachte das Glühen der ${linien} Pfade im 3D-Dom.`;
+  let mythologieHistorie = `Historische Vignette (${sprache}): In antiken Sternkatalogen (Ptolemäus/Al-Sufi) verzeichnet als Lichtgestalt mit ${sterne.size} Hauptsternen.`;
+
+  if (sprache === "EN") {
+    astronomie = `The constellation ${sb.name} (${sb.latein || "Sideria"}) connects ${sterne.size} stellar anchors via ${linien} energy paths.`;
+    beobachtung = `Observe the gentle glow of ${linien} paths in the 3D dome.`;
+    mythologieHistorie = `Historic Vignette (EN): Recorded in ancient catalogs with ${sterne.size} key stars and ${linien} celestial lines.`;
+  } else if (sprache === "LA") {
+    astronomie = `Sidus ${sb.name} (${sb.latein || "Sideria"}) nectit ${sterne.size} stellas per ${linien} vias luminis.`;
+    beobachtung = `Specta fulgorem ${linien} viarum in tholo caelesti.`;
+    mythologieHistorie = `Vignetta Historica (LA): In catalogis antiquis descripta cum ${sterne.size} stellis praecipuis.`;
+  }
+
   return [mythos, astronomie, beobachtung, mythologieHistorie];
 }
 
@@ -313,6 +344,9 @@ export function initialisiereKarte() {
     <div id="info-karte-kopf">
       <div id="info-karte-titel-wrap"><span id="info-karte-akzent"></span><h2 id="info-karte-titel"></h2></div>
       <div id="info-karte-aktionen">
+        <button id="info-lang-de" class="info-kopf-btn aktiv" type="button" style="font-size:0.5rem; width:16px;">DE</button>
+        <button id="info-lang-en" class="info-kopf-btn" type="button" style="font-size:0.5rem; width:16px;">EN</button>
+        <button id="info-lang-la" class="info-kopf-btn" type="button" style="font-size:0.5rem; width:16px;">LA</button>
         <button id="info-karte-audio" class="info-kopf-btn" type="button" aria-label="Audio-Flüstern umschalten">🔇</button>
         <button id="info-karte-schliessen" class="info-kopf-btn" type="button" aria-label="Info-Karte schließen">×</button>
       </div>
@@ -380,6 +414,19 @@ export function initialisiereKarte() {
 
   _audioBtn.addEventListener("click", (e) => { e.stopPropagation(); umschalteAudio(); });
   window.addEventListener("pointerdown", () => { if (_audioAktiv) starteTiefenAmbiente(); }, { once: true });
+
+  const schalteSprache = (lang) => {
+    _aktuelleSprache = lang;
+    try { localStorage.setItem(STORAGE_SPRACHE, lang); } catch (e) {}
+    _karte.querySelectorAll("[id^='info-lang-']").forEach(b => {
+      b.classList.toggle("aktiv", b.id === `info-lang-${lang.toLowerCase()}`);
+    });
+    aktualisiereKapitelAnsicht(false);
+  };
+
+  _karte.querySelector("#info-lang-de").addEventListener("click", (e) => { e.stopPropagation(); schalteSprache("DE"); });
+  _karte.querySelector("#info-lang-en").addEventListener("click", (e) => { e.stopPropagation(); schalteSprache("EN"); });
+  _karte.querySelector("#info-lang-la").addEventListener("click", (e) => { e.stopPropagation(); schalteSprache("LA"); });
 
   _tabsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".info-tab");
