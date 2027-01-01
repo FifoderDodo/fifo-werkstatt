@@ -148,6 +148,7 @@
 - [x] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 
 ## Meilensteine Version 340 (Aktuell)
+- [x] Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
 - [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - [ ] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
