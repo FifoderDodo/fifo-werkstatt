@@ -54,7 +54,7 @@ function magnitudeZuGroesse(mag, klasseGroesse) {
   return klasseGroesse * Math.sqrt(helligkeit * 60.0 + 0.5);
 }
 
-export function erzeugeSternenfeld(szene, anzahl = 12000) {
+export function erzeugeSternenfeld(szene, anzahl = 18000) {
   const geo = new THREE.BufferGeometry();
   const positionen = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
@@ -185,10 +185,10 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(140.0 / camDist, 0.6, 2.2);
-            float maxPunkt = mix(14.0, 28.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 0.95 * zoomFaktor, 1.2, maxPunkt * 0.7);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
+            float zoomFaktor = clamp(120.0 / camDist, 0.4, 2.8);
+            float maxPunkt = mix(18.0, 36.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 1.2 * zoomFaktor, 1.5, maxPunkt);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -201,24 +201,25 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
         varying float vMagnitude;
         void main() {
             vec2 uv = gl_PointCoord;
-            // Neutrale Airy-Disk-Texture (Grauwert) samplen
+            float dist = length(uv - vec2(0.5));
             float tex = texture2D(uPointTexture, uv).r;
+            
+            // Sanfter Halo-Kern
+            float kern = smoothstep(0.5, 0.1, dist) * tex;
             
             // Prozedurale 4-fach Spikes für helle Sterne
             vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-pow(abs(centered.y * 18.0), 0.8)) + exp(-pow(abs(centered.x * 18.0), 0.8))) * vSpikes * 0.06;
+            float spikes = (exp(-pow(abs(centered.y * 22.0), 0.7)) + exp(-pow(abs(centered.x * 22.0), 0.7))) * vSpikes * 0.08;
             
-            // Glanz aus Magnitude für Halo-Stärke
-            float glanz = clamp((7.0 - vMagnitude) * 0.25, 0.0, 1.0);
-            float haloBoost = 1.0 + glanz * 0.3;
+            // Glanz aus Magnitude
+            float glanz = clamp((8.0 - vMagnitude) * 0.3, 0.0, 1.2);
+            float haloBoost = 0.5 + glanz * 0.5;
             
-            // Alpha: Texture (Kern/Halo) + Spikes, moduliert mit Funkeln und Fokus-Unschärfe
-            float alpha = (tex * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
+            // Alpha mit weichem Abfall – Eliminierung der quadratischen Artefakte durch radiale Glättung
+            float alpha = (kern * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            float mask = smoothstep(0.5, 0.45, dist);
             
-            // Farbe: reine Vertex-Farbe (Spektralklasse), KEIN Weiß-Mix → farbechte OBAFGKM
-            vec3 color = vCol;
-            
-            gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
+            gl_FragColor = vec4(vCol * (1.0 + glanz * 0.2), clamp(alpha * mask, 0.0, 1.0));
         }
         `,
         transparent: true,
