@@ -11744,3 +11744,12 @@ Vorher verstanden: Einbinden und Aufrufen des `HimmelsEreignisse`-Moduls in `app
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1260 (01.01.2027 14:01)
+Vorher verstanden: Automatische adaptive Qualitätsstufen (30–144 Hz) mit Bildraten-Erkennung, automatischer PixelRatio-, LOD- und Shader-Skalierung sowie Schärfung der Sternpunkt-Größen einbauen; dabei muss die Kameraansicht so justiert werden, dass der Nachthimmel ohne abgeschnittenen Horizontbalken die gesamte Bildfläche füllt.
+
+`qualitaet.js` für adaptive LOD- und Shader-Skalierung implementiert, HUD-Anzeige für aktive Qualitätsstufe ergänzt, Sternpunkt-Größen geschärft und Kamerawinkel für nahtlose Himmelskuppel optimiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
