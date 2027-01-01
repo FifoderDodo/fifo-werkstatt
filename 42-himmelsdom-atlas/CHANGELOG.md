@@ -1245,3 +1245,7 @@
 ## Version 308 – 01.01.2027
 - Meilenstein: Politur: Visuelle Bereinigung – unteren schwarzen Balken (verstecktes Perf-Panel/Registry) entfernen, HUD-Glastransparenz harmonisieren, tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & doppelte Shader-Registry (SceneBootstrap + index.html) beseitigen, atmosphaere.js-Proxy-Platzhalter aufräumen; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
 - Politur-Meilenstein in PLAN.md vor M289 eingefügt; index.html: störenden unteren schwarzen Balken (vermutlich durch verstecktes Perf-Panel/Shader-Registry) per CSS beseitigt, HUD-Glasflächen einheitlich transparenter gemacht, tote Panel-Container ganz entfernt; atmosphaere.js: ungenutzte Proxy-Funktionen und Uniform-Platzhalter bereinigt; SceneBootstrap.js: doppelte Shader-Registry-Registrierung a Den Fehler gleich repariert.
+
+## Version 309 – 01.01.2027
+- Meilenstein: M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
+- `app.js` instanziiert die Baukasten-Bühne, Sternenfelder und Steuerung. `infokarte.js` erhält Sprachumschalter (DE/EN/LA) und 4 Kapitel inkl. Historie-Vignetten.
