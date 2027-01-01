@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Astrales Silvester-Dodo am Teich
+2027-01-01
+
+![Astrales Silvester-Dodo am Teich](20270101-184004.svg)
+
 ### Sternenregen-Euphorie
 2027-01-01
 
