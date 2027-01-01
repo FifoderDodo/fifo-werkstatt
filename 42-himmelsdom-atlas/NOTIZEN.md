@@ -11662,3 +11662,12 @@ Vollständiges `app.js` erstellt, das buehne, Sternenfeld, Nebel, Konstellatione
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem schmalen Bedienmenü am linken Rand, das die Bezeichnung 'ATLAS' und 'Sternenwelt aktiv' trägt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der gesamte visuelle Hauptbereich der Szene ist komplett schwarz und leer, es sind keine Sterne, Teilchen oder Himmelskörper erkennbar. Die Szene ist funktionslos und bietet keinen Inhalt. Behebe genau das.
 ```
+
+## Teil 1251 (01.01.2027 10:18)
+Vorher verstanden: Ich erstelle die fehlende Entrypoint-Datei `app.js`, um die 3D-Bühne, das Sternenfeld, Nebel und Kamera-Steuerungen ordnungsgemäß zu verbinden, damit der Bildschirm nicht schwarz bleibt.
+
+Erstellen von `app.js` mit vollständiger Initialisierung von `buehne`, `himmel`, `katalogDaten`, `kameraSteuerung` und `infokarte` inklusive Render-Loop. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit einem schmalen Bedienfeld am linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Bild zeigt keine Sterne oder Teilchen, da die Szene komplett leer bzw. dunkel ist. Das UI ist zwar erkennbar, nimmt aber den Bildinhalt komplett weg und zeigt keine 3D-Inhalte. Die Darstellung ist aufgrund der fehlenden visuellen Information nicht präsentierbar. Behebe genau das.
+```
