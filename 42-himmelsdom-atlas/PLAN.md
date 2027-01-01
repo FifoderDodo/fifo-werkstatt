@@ -142,6 +142,7 @@
 
 ## Meilensteine Version 330 (Nächste Hauptversion)
 - [x] M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
+- [x] Politur: Visuelle Bereinigung – unteren schwarzen Balken (verstecktes Perf-Panel/Registry) entfernen, HUD-Glastransparenz harmonisieren, tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & doppelte Shader-Registry (SceneBootstrap + index.html) beseitigen, atmosphaere.js-Proxy-Platzhalter aufräumen; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
 - [ ] M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
 - [ ] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
 - [ ] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
