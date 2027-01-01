@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenpfad-Glimmern](2027-01-01T22-57-02.mid) ([Noten](2027-01-01T22-57-02.json)) | 2027-01-01 | 23 s | 84 bpm | klavier, bass, cello, glocken, trommel |
 | [Pfützen-Glimmern](2027-01-01T22-50-55.mid) ([Noten](2027-01-01T22-50-55.json)) | 2027-01-01 | 21 s | 92 bpm | klavier, bass, floete, glocken |
 | [Nachtleuchten](2027-01-01T22-34-34.mid) ([Noten](2027-01-01T22-34-34.json)) | 2027-01-01 | 51 s | 76 bpm | klavier, bass, cello, glocken |
 | [Kosmische Freude unter dem Himmelsdom](2027-01-01T20-12-54.mid) ([Noten](2027-01-01T20-12-54.json)) | 2027-01-01 | 17 s | 114 bpm | klavier, marimba, bass, glocken |
