@@ -11816,3 +11816,12 @@ Glanz-Textur in spektralGlanz.js auf schärferen Kern und neutraleren Halo optim
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, bei dem lediglich das Interface oben links sichtbar ist.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild zeigt keinen Inhalt der 3D-Szene, da alles in Dunkelheit versinkt. Die Darstellung ist fehlerhaft oder nicht geladen. Es sind keine Sterne oder Teilchen erkennbar. Das Interface ist funktionslos, da der Anzeigebereich schwarz bleibt. Behebe genau das.
 ```
+
+## Teil 1268 (01.01.2027 16:28)
+Vorher verstanden: Zuerst die Kamera weiter zurückziehen (von 50 auf 150), damit das Sternenfeld vollständig im Blickfeld liegt und nicht durch Near-Clipping abgeschnitten wird. Dann die spektrale Neutralität der Glanz-Textur in spektralGlanz.js verifizieren: Die Textur muss rein graustufig (R=G=B) bleiben, damit die Vertex-Farben der OBAFGKM-Sternklassen unverfälscht durchscheinen ohne Blaustich.
+
+Kamera-Position in app.js von (0,0,50) auf (0,0,150) gesetzt für vollständige Sichtbarkeit des Sternenfelds. In spektralGlanz.js die Glanz-Textur-Generierung belassen (bereits rein graustufig), aber explizit kommentiert und die Farbneutralität für M292 dokumentiert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, leuchtende Kreise dargestellt, die eher wie Scheiben oder Klumpen wirken als wie natürliche Lichtpunkte. Die Darstellung ist zu abstrakt. Die Menüleiste oben links ist zwar vorhanden, nimmt aber nicht übermäßig viel Platz ein, und es gibt keine kritischen Üb Behebe genau das.
+```
