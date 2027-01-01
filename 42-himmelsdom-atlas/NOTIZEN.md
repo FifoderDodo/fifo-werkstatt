@@ -11735,3 +11735,12 @@ Modul `ereignisse.js` für Meteoritenschauer, Kometen und Planeten hinzugefügt;
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1259 (01.01.2027 13:11)
+Vorher verstanden: Einbinden und Aufrufen des `HimmelsEreignisse`-Moduls in `app.js` mit prominent positionierten Planetenoppositionen, Kometenschweif und kontinuierlich ziehenden Meteoren. Ohne den Loop-Aufruf oder bei Platzierung außerhalb der Kamera würde der Effekt unsichtbar bleiben.
+
+`HimmelsEreignisse` in `app.js` eingebunden und in `los(dt)` aktualisiert. Komet, Planetenoppositionen (Mars, Jupiter, Saturn) und Meteoritenschauer in `ereignisse.js` prägnant im Sichtfeld inszeniert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
