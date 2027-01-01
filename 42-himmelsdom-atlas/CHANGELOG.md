@@ -1249,3 +1249,7 @@
 ## Version 309 – 01.01.2027
 - Meilenstein: M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
 - `app.js` instanziiert die Baukasten-Bühne, Sternenfelder und Steuerung. `infokarte.js` erhält Sprachumschalter (DE/EN/LA) und 4 Kapitel inkl. Historie-Vignetten.
+
+## Version 310 – 01.01.2027
+- Meilenstein: M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
+- `HimmelsEreignisse` in `app.js` eingebunden und in `los(dt)` aktualisiert. Komet, Planetenoppositionen (Mars, Jupiter, Saturn) und Meteoritenschauer in `ereignisse.js` prägnant im Sichtfeld inszeniert.
