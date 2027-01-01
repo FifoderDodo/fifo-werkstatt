@@ -11681,3 +11681,12 @@ Vorher verstanden: Wir erstellen `app.js` als zentralen Modul-Einstiegspunkt fü
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Panel in der oberen linken Ecke, das 'ATLAS' und einige Steuerungsoptionen anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der 3D-Szene (der Himmelsdom) ist nicht sichtbar. Es findet keine Darstellung der Sterne oder Teilchen statt. Das Bild zeigt lediglich die Benutzeroberfläche vor einem schwarzen Hintergrund, was den Zweck der Anwendung nicht erfüllt. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: '// Initialisiere App\nbuehne();\nsteuerung(kamera, renderer);\nlos(aktualisiere);').)
 ```
+
+## Teil 1253 (01.01.2027 10:43)
+Vorher verstanden: Wir erstellen app.js als vollständigen Modul-Einstiegspunkt, damit die 3D-Sternensphäre mit Kamera und Nebeln gerendert wird, und erweitern infokarte.js um mehrsprachige Audio-Text-Karten (DE/EN/LA) mit Kapitel-Navigation für M289.
+
+`app.js` instanziiert die Baukasten-Bühne, Sternenfelder und Steuerung. `infokarte.js` erhält Sprachumschalter (DE/EN/LA) und 4 Kapitel inkl. Historie-Vignetten.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
