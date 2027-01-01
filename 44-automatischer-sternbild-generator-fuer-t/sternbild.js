@@ -184,7 +184,7 @@ export function verbindeSterne(group, daten) {
     const radius = istNebenlinie ? 0.008 : 0.012;
     const zielDeckkraft = istNebenlinie ? 0.28 : 0.44;
 
-    const kernGeo = new THREE.CylinderGeometry(radius, radius, laenge, 6, 1, true);
+    const kernGeo = new THREE.CylinderGeometry(radius, radius, laenge, 8, 1, true);
     const kernMat = new THREE.MeshBasicMaterial({
       color: 0x99c2ff,
       map: linienAlpha,
@@ -192,6 +192,8 @@ export function verbindeSterne(group, daten) {
       opacity: 0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1
     });
     kernMat.userData.zielOpacity = zielDeckkraft;
     const kernLinie = new THREE.Mesh(kernGeo, kernMat);
