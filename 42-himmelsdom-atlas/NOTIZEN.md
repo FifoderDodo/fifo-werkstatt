@@ -11653,3 +11653,12 @@ app.js neu angelegt zur Wiederherstellung der visuellen 3D-Sternenwelt und infok
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Menübereich in der oberen linken Ecke, der die Beschriftung 'ATLAS' und einige Steuerel). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht gerendert; das Bild ist fast komplett schwarz. Die Darstellung zeigt keinerlei Sterne, Teilchen oder astronomische Objekte, die bei einem 'Himmelsdom' zu erwarten wären. Der Kontrast zwischen der extremen Dunkelheit und dem kleinen UI-Block is Behebe genau das.
 ```
+
+## Teil 1250 (01.01.2027 10:05)
+Vorher verstanden: Der Bildschirm war schwarz, weil app.js als Entry-Point in index.html eingebunden war, aber die Datei fehlte oder nicht geladen wurde; wir erstellen app.js vollständig mit Szene, Sternenfeld, Konstellationen und Render-Loop und vertiefen die Infokarte mit mehrsprachiger Kapitel-Navigation (DE/EN/LA) für M289.
+
+Vollständiges `app.js` erstellt, das buehne, Sternenfeld, Nebel, Konstellationen und Kamera-Steuerung rendert; `infokarte.js` um Sprachauswahl (DE/EN/LA) und vertiefte Mythologie-Vignetten pro Kapitel erweitert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem schmalen Bedienmenü am linken Rand, das die Bezeichnung 'ATLAS' und 'Sternenwelt aktiv' trägt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der gesamte visuelle Hauptbereich der Szene ist komplett schwarz und leer, es sind keine Sterne, Teilchen oder Himmelskörper erkennbar. Die Szene ist funktionslos und bietet keinen Inhalt. Behebe genau das.
+```
