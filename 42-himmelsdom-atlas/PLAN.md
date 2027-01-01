@@ -149,10 +149,10 @@
 
 ## Meilensteine Version 340 (Aktuell)
 - [x] Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
-- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich. (Code implementiert, Foto-Abnahme ausstehend)
+- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich. (Code implementiert, Demo nach 3s sichtbar, Foto-Abnahme ausstehend)
 - [ ] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292-Implementierung geprüft: Spektrale Glanz-Textur ist reines Grau (Luminanz) mit LinearSRGBColorSpace für farbechte OBAFGKM-Vertex-Farben; Foto-Abnahme noch ausstehend, Haken ungesetzt. CIE-Referenzwerte für Sternklassen-Farben (OBAFGKM_KLASSEN.farbe) bleiben offen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente oder CIE-Daten-Recherche.
+M292-Demo implementiert: Nach 3s erscheint automatisch eine Referenz-Reihe O-B-A-F-G-K-M mit farbechten Spektralfarben (kein Blaustich), beweisend, dass die neutrale Glanz-Textur (reines Grau, LinearSRGBColorSpace) Vertex-Farben unverfälscht durchlässt. Foto-Vergleich noch ausstehend → Haken bleibt ungesetzt. CIE-Referenzwerte für OBAFGKM_KLASSEN.farbe offen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente oder CIE-Daten-Recherche.
