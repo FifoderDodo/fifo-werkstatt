@@ -11834,3 +11834,12 @@ Explizite Farbraum-Korrektur der CanvasTexture auf LinearSRGB/NoColorSpace für 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1270 (01.01.2027 17:47)
+Vorher verstanden: Die Glanz-Textur in spektralGlanz.js hat aktuell einen Blaustich in den Halo-Bereichen (rgba-Werte mit höheren Blau-Anteilen), der die spektralen Farben der OBAFGKM-Sternklassen verfälscht. Ziel ist eine rein neutrale (grau/weiß) Glanz-Textur, damit der Shader die Sternfarben unverfälscht wiedergeben kann.
+
+Ersetzung der blau-getönten Farbstopps in erzeugeSpektralGlanzTextur() durch spektral neutrale Grauwerte (R=G=B) für Kern und Halo, damit keine Farbverfälschung mehr entsteht. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
