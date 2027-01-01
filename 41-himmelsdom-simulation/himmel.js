@@ -40,40 +40,31 @@ export function initHimmel() {
   const sternbilder = erzeugeSternbilder();
   himmelGruppe.add(sternbilder);
 
-  // Tiefengestaffelte Horizont-Silhouette: ferner Bergrücken (dunstig-blau) vor nahem Höhenzug (dunkel)
-  const erzeugeHorizont = (radius, farbe, startTheta, staerke, phasenVersatz, schwelleY) => {
-    const geom = new THREE.SphereGeometry(radius, 192, 24, 0, Math.PI * 2, startTheta, Math.PI - startTheta);
+  // Tiefengestaffelte Horizont-Silhouette: harmonischer Übergang ohne schwarzen Balken
+  const erzeugeHorizont = (radius, farbe, startTheta, staerke, phasenVersatz) => {
+    const geom = new THREE.SphereGeometry(radius, 256, 32, 0, Math.PI * 2, startTheta, Math.PI * 0.35);
     const pos = geom.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const y = pos.getY(i);
-      const z = pos.getZ(i);
-      if (y > schwelleY) {
-        const w = Math.atan2(z, x) + phasenVersatz;
-        const t = Math.max(0, 1 - Math.abs(y - (schwelleY + 26)) / 26);
-        const huegel = (Math.sin(w * 3 + 0.4) * 5.2 + Math.cos(w * 7 - 1.1) * 3.1 + Math.sin(w * 13 + 2.0) * 1.6 + Math.cos(w * 23) * 0.8) * staerke * t;
-        pos.setY(i, y + huegel);
-      }
+      const v = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i));
+      const w = Math.atan2(v.z, v.x) + phasenVersatz;
+      const t = Math.pow(Math.max(0, (v.y + radius * 0.5) / (radius * 0.5)), 2);
+      const huegel = (Math.sin(w * 4) * 6 + Math.cos(w * 9) * 3 + Math.sin(w * 17) * 2) * staerke * t;
+      v.setLength(radius + huegel);
+      pos.setXYZ(i, v.x, v.y, v.z);
     }
     szene.add(new THREE.Mesh(geom, new THREE.MeshBasicMaterial({ color: farbe, side: THREE.BackSide })));
   };
-  erzeugeHorizont(344, 0x091326, Math.PI * 0.625, 1.35, 0.9, -162);
-  erzeugeHorizont(336, 0x020308, Math.PI * 0.65, 1.0, 0.0, -172);
+  erzeugeHorizont(340, 0x050a14, Math.PI * 0.6, 1.5, 0.5);
+  erzeugeHorizont(330, 0x02040a, Math.PI * 0.62, 1.2, 0.0);
 
-  // Zarter atmosphärischer Glow über dem Horizont – breiter, exponentiell weicher ausblendend
+  // Zarter atmosphärischer Glow über dem Horizont
   const horGeom = new THREE.SphereGeometry(350, 96, 40, 0, Math.PI * 2, Math.PI * 0.28, Math.PI * 0.40);
-  const horPos = horGeom.attributes.position;
-  const horColors = new Float32Array(horPos.count * 3);
-  for (let i = 0; i < horPos.count; i++) {
-    const h = horPos.getY(i) / 350; // von ca. +0.62 (oben) bis -0.44 (Horizont)
-    const abstand = Math.max(0, (h + 0.44) / 0.78);
-    const t = Math.pow(Math.max(0, 1 - abstand), 3.5);
-    horColors[i * 3] = 0.025 * t;
-    horColors[i * 3 + 1] = 0.07 * t;
-    horColors[i * 3 + 2] = 0.18 * t;
-  }
-  horGeom.setAttribute("color", new THREE.BufferAttribute(horColors, 3));
-  const horMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false });
+  const horMat = new THREE.ShaderMaterial({
+    uniforms: { color: { value: new THREE.Color(0x051020) } },
+    vertexShader: `varying float vY; void main() { vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying float vY; uniform vec3 color; void main() { float alpha = smoothstep(140.0, -150.0, vY); gl_FragColor = vec4(color, alpha * 0.4); }`,
+    side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
   szene.add(new THREE.Mesh(horGeom, horMat));
 
   // Sternschnuppen werden in updateSternschnuppen dynamisch erzeugt
