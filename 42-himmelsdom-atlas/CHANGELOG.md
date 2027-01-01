@@ -1253,3 +1253,7 @@
 ## Version 310 – 01.01.2027
 - Meilenstein: M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
 - `HimmelsEreignisse` in `app.js` eingebunden und in `los(dt)` aktualisiert. Komet, Planetenoppositionen (Mars, Jupiter, Saturn) und Meteoritenschauer in `ereignisse.js` prägnant im Sichtfeld inszeniert.
+
+## Version 311 – 01.01.2027
+- Meilenstein: M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
+- `qualitaet.js` für adaptive LOD- und Shader-Skalierung implementiert, HUD-Anzeige für aktive Qualitätsstufe ergänzt, Sternpunkt-Größen geschärft und Kamerawinkel für nahtlose Himmelskuppel optimiert.
