@@ -1,7 +1,8 @@
 import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternenfeld, aktualisiereHimmel } from "./himmel.js";
 
-const { szene, kamera, renderer } = buehne(0x000000);
+const { szene, kamera, renderer } = buehne(0x020612);
+window.__himmelsSzene = szene;
 kamera.position.set(0, 0, 150);
 kamera.lookAt(0, 0, 0);
 
