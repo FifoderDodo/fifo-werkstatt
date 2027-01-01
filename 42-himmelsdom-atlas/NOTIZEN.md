@@ -11861,3 +11861,15 @@ Import von `erzeugeSpektralGlanzTextur` hinzugefügt, Textur als Uniform `uPoint
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1273 (01.01.2027 18:29)
+Vorher verstanden: Ich prüfe und vervollständige die spektrale Neutralisierung der Glanz-Textur (M292), damit OBAFGKM-Sternfarben ohne Blaustich farbecht rendern – dabei stelle ich sicher, dass die neutrale Airy-Disk-Textur korrekt als Point-Texture eingebunden ist, der Weiß-Core-Mix im Shader entfernt wurde und Vertex-Farben unverfälscht durchgereicht werden.
+
+Prüfe spektralGlanz.js und himmel.js auf korrekte Textur-Generierung, Shader-Uniform-Bindung und Farb-Pipeline; ergänze fehlende Teile für echte spektrale Neutralität. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'canvas' has already been declared
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: "const canvas = document.querySelector('canvas');").)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
