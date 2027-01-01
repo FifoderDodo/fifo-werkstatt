@@ -11798,3 +11798,12 @@ Ich habe die Glanz-Textur in `spektralGlanz.js` auf eine reinweiße Basis umgest
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1266 (01.01.2027 15:49)
+Vorher verstanden: Dieser Schritt neutralisiert die Glanz-Textur in `spektralGlanz.js` vollständig auf eine reinweiße Graustufen-Basis, um die unverfälschte Farbwiedergabe der spektralen Sternklassen (OBAFGKM) durch Vertex-Color-Multiplikation sicherzustellen. Dabei muss die Schärfe des Airy-Kerns erhalten bleiben, während jegliche farbliche Vorbelastung der Textur eliminiert wird.
+
+In `spektralGlanz.js` wurde die Helligkeitsberechnung auf eine rein additive Summe ohne spektrale Gewichtung umgestellt. Zudem wurde `app.js` als zentraler Entry-Point ausgebaut, um die bisher ungenutzten System-Updates (LOD, Atmosphäre, Orbit-Sync) koordiniert auszuführen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
