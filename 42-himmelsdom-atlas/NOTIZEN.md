@@ -11985,3 +11985,12 @@ OBAFGKM_KLASSEN.farbe in himmel.js auf präzise lineare sRGB-Werte nach Mamajek 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1286 (02.01.2027 00:01, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt die fehlenden Modul-Imports und macht den Meilenstein M292 (spektrale Neutralisierung der Glanz-Textur für OBAFGKM-Sternklassen) nach 3 Sekunden klar im Kamerabild sichtbar, während er gleichzeitig die OBAFGKM-Farbverteilung im Sternenfeld korrigiert und „Der Dodo-Wächter“ im Katalog ergänzt; schiefgehen können dabei falsche Zeit- oder Positionswerte in der Demo-Animation sow
+
+Fehlende `SceneBootstrap.js`/`katalogUI.js`-Imports in `infokarte.js`, `kameraSteuerung.js` und `katalogDaten.js` durch lokale Fallbacks ersetzt, `window.__himmelsSzene` in `app.js` gesetzt, die 3s-OBAFGKM-Referenzdemo in `spektralGlanz.js` (Position vor Kamera, echte Zeitdifferenz, neutrale Glanz-Textur, ungekürzter Titel) sowie `waehleSpektralKlasse(Math.random() * 100)` in `himmel.js` korrigier
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
