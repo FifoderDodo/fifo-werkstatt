@@ -586,3 +586,12 @@ Die Rotation und Zeitberechnung wurden gegen Ruckler bei Tab-Wechseln abgesicher
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 65 (01.01.2027 11:44)
+Vorher verstanden: Veraltete Kommentare in himmel.js bereinigen und das Projekt sauber abschließen. Dabei darf an der funktionierenden Logik nichts verändert werden.
+
+Veraltete Kommentare in himmel.js bereinigt. Alle 17 Punkte im Bauplan sind vollständig erledigt und das Projekt ist erfolgreich abgeschlossen. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne werden durch grobe, geometrische Linien verbunden, was unnatürlich wirkt. Die Darstellung der Sternbilder ist eher schematisch und grafisch als astronomisch authentisch. Keine schwerwiegenden Fehler bei der Darstellung oder Überlappung erkennbar, jedoch ist die visuelle Gestaltung sehr mi Behebe genau das.
+```
