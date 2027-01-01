@@ -1241,3 +1241,7 @@
 ## Version 307 – 01.01.2027
 - Meilenstein: M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
 - Shader-Parameter für Farbverlauf, Pulsfrequenz und Spike-Harmonik im Lichtpfad verfeinert; Kernbreite leicht erhöht für weichere Übergänge.
+
+## Version 308 – 01.01.2027
+- Meilenstein: Politur: Visuelle Bereinigung – unteren schwarzen Balken (verstecktes Perf-Panel/Registry) entfernen, HUD-Glastransparenz harmonisieren, tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & doppelte Shader-Registry (SceneBootstrap + index.html) beseitigen, atmosphaere.js-Proxy-Platzhalter aufräumen; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
+- Politur-Meilenstein in PLAN.md vor M289 eingefügt; index.html: störenden unteren schwarzen Balken (vermutlich durch verstecktes Perf-Panel/Shader-Registry) per CSS beseitigt, HUD-Glasflächen einheitlich transparenter gemacht, tote Panel-Container ganz entfernt; atmosphaere.js: ungenutzte Proxy-Funktionen und Uniform-Platzhalter bereinigt; SceneBootstrap.js: doppelte Shader-Registry-Registrierung a Den Fehler gleich repariert.
