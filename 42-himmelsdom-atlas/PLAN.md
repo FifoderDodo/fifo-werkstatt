@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-Spektrale Neutralisierung (M292) Code-seitig bestätigt: Grau-Textur + direkte Vertex-Farben ohne Weiß-Mix verhindern Blaustich. Exakte CIE-Referenzwerte für OBAFGKM fehlen weiterhin (FRAGE in spektralGlanz.js). Foto-Vergleich für Abnahme steht aus. Nächster Meilenstein M293: Perlin-Noise-Nebel-Filamente entlang der Milchstraße.
+M292-Code verfeinert: Textur nutzt gamma-korrigierte Luminanz (LinearSRGBColorSpace), schärferer Kern (exp-48), seidenweicherer Halo (pow-7.2), natürlichere Spikes (Falloff 3.2/40) + Anisotropie-Filter. Foto-Abnahme für M292 weiterhin ausstehend; CIE-Referenzwerte für OBAFGKM-Farben fehlen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente.
