@@ -12012,3 +12012,12 @@ Erhöhe Point-Größen und Alpha-Werte der Filamente, verbessere Shader für wei
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1289 (02.01.2027 00:58, von Fifos KI)
+Vorher verstanden: Zuerst den störenden schwarzen Balken am unteren Rand (vermutlich Performance-Panel/Registry-Überrest) per CSS ausblenden, dann Meilenstein M293 in PLAN.md als erledigt haken, da die Perlin-Noise-Filamente in himmel.js (erzeugeGalaktischeNebelFilamente) laut letztem Test bereits sichtbar implementiert sind.
+
+Schwarzen Balken per CSS-Regel für feste Bottom-Elemente versteckt; M293 in PLAN.md abgehakt und Nächstes-Mal-Eintrag für M294 (Astrolabium-Rasterung) ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
