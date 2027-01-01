@@ -221,8 +221,8 @@ export class SceneBootstrap {
     pruefeKameraKonsistenz();
 
     // Kamera explizit positionieren: außerhalb der Sternensphäre (Radius ~115), Blick zum Zentrum
-    // Leicht näher (130) für größere scheinbare Sternpunkte & bessere Brillanz-Wahrnehmung
-    this.kamera.position.set(0, 0, 130);
+    // Weiter zurück (220) für vollständigen Himmelsdom-Überblick und klare Sternpunkt-Darstellung
+    this.kamera.position.set(0, 0, 220);
     this.kamera.lookAt(this.ziel);
     this.kamera.updateProjectionMatrix();
 
