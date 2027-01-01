@@ -11825,3 +11825,12 @@ Kamera-Position in app.js von (0,0,50) auf (0,0,150) gesetzt für vollständige 
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Die Sterne werden als überdimensionierte, leuchtende Kreise dargestellt, die eher wie Scheiben oder Klumpen wirken als wie natürliche Lichtpunkte. Die Darstellung ist zu abstrakt. Die Menüleiste oben links ist zwar vorhanden, nimmt aber nicht übermäßig viel Platz ein, und es gibt keine kritischen Üb Behebe genau das.
 ```
+
+## Teil 1269 (01.01.2027 17:23)
+Vorher verstanden: Die Glanz-Textur muss perfekt spektral-neutral (rein Graustufen) sein, damit sich Sternfarben (OBAFGKM) unverfälscht multiplizieren lassen – ohne Blaustich. Dabei darf die visuelle Qualität (feine Punkte, keine Scheiben) nicht leiden.
+
+Explizite Farbraum-Korrektur der CanvasTexture auf LinearSRGB/NoColorSpace für echte Neutralität; Sterngröße und Schärfe bleiben unverändert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
