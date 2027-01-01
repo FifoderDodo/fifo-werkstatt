@@ -62,6 +62,14 @@
       background: rgba(4, 12, 28, 0.72) !important;
     }
     /* M276/M277: Politur HUD-Panels */
+    /* Fix: Versteckte Performance-/Debug-Panels am unteren Rand vollständig ausblenden */
+    #perfMonitor, #pipelineBadge, [id*="perf" i], [id*="debug" i], [class*="perf" i], [class*="debug" i] {
+      display: none !important;
+    }
+    /* Sicherstellen, dass kein festes Bottom-Element den Himmel verdeckt */
+    [style*="bottom: 0"], [style*="bottom:0"], .fixed-bottom, .bottom-bar, .perf-panel, .debug-panel {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
