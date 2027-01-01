@@ -13,7 +13,7 @@
     .hud-knopf { background: rgba(60, 110, 180, 0.3); color: #dceaff; border: 1px solid rgba(100, 160, 255, 0.4); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.7rem; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.5); border-color: rgba(180, 230, 255, 0.6); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.4); border-color: rgba(160, 220, 255, 0.7); color: #fff; }
-    #katalogContainer { position: fixed; top: 24px; left: 24px; width: 12vw; min-width: 140px; z-index: 500; padding: 10px; font-size: 0.7rem; display: flex; flex-direction: column; gap: 6px; opacity: 0.8; pointer-events: auto; transition: all 0.6s ease; border: 1px solid rgba(140, 200, 255, 0.15); border-radius: 12px; background: rgba(2, 6, 12, 0.3); backdrop-filter: blur(15px); }
+    #katalogContainer { position: fixed; top: 24px; left: 24px; width: 220px; min-width: 200px; z-index: 500; padding: 16px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px; opacity: 0.9; pointer-events: auto; transition: all 0.6s ease; border: 1px solid rgba(140, 200, 255, 0.25); border-radius: 16px; background: rgba(2, 6, 18, 0.5); backdrop-filter: blur(20px); }
     #katalogContainer:hover { opacity: 0.75; border-color: rgba(140, 200, 255, 0.2); background: rgba(4, 10, 20, 0.4); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 12, 30, 0.6); border: 1px solid rgba(140, 200, 255, 0.2); border-radius: 2px; color: #fff; padding: 2px 5px; font-size: 0.58rem; }
@@ -42,12 +42,7 @@
     #sektorRadar, #sektorRadarContainer, [id*="radar"], [id*="Radar"], [class*="radar"] {
       display: none !important;
     }
-    #sektorRadar:hover, #sektorRadarContainer:hover, [id*="radar"]:hover, [id*="Radar"]:hover, [class*="radar"]:hover {
-      opacity: 0.5 !important;
-      transform: scale(0.8) !important;
-      filter: none !important;
-    }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .sr-only { display: none; }
     #infoKarte, .infokarte-container, .infokarte-glas {
       max-width: 125px !important;
       font-size: 0.56rem !important;
@@ -72,7 +67,7 @@
 <body>
     <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.62rem; letter-spacing: 0.1em;" aria-hidden="true">ATLAS</span>
+      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.8rem; letter-spacing: 0.1em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" style="padding: 1px 4px; font-size: 0.58rem;" title="Kontrast umschalten">👁</button>
     </div>
     <div id="atlasStatus" style="font-size: 0.52rem; color: #cfe2ff; margin: 1px 0; font-weight: 400; border-bottom: 1px solid rgba(130, 185, 255, 0.08); padding-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;" title="Meridian: Orion, Taurus, Gemini">Meridian: Orion • Taurus • Gemini</div>
@@ -108,7 +103,6 @@
       </div>
     </details>
   </div>
-  <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
 </body>
 </html>
