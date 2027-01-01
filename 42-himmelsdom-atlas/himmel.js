@@ -1,19 +1,93 @@
 // himmel.js – Prozedurales Sternenfeld (OBAFGKM), Doppelsterne, Deep-Sky-Nebel und Zodiakallicht
 // M284: Fotografischer Sternpunkt-Shader – weiß-heißer Kern, spektraler Halo, Anti-Fuzzy, Magnituden-Staffelung
 // M292: Spektrale Neutralisierung – neutrale Airy-Disk-Texture, farbechte Vertex-Farben ohne Weiß-Mix
+// M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes
 
 import { getPipe, getDaemmerungsMesh } from "./atmosphaere.js";
 import { erzeugeSpektralGlanzTextur } from "./spektralGlanz.js";
 
-const _sternPositionen = [];
-const _spektralDaten = [];
-const _magnituden = [];
+// Perlin Noise Implementation (2D/3D) für organische Filament-Strukturen
+class PerlinNoise {
+  constructor(seed = 0xC0FFEE) {
+    this.p = new Array(512);
+    this.perm = new Array(256);
+    this.seed(seed);
+  }
+  seed(s) {
+    let x = s >>> 0;
+    for (let i = 0; i < 256; i++) {
+      x = (x * 1664525 + 1013904223) >>> 0;
+      this.perm[i] = i;
+    }
+    for (let i = 255; i > 0; i--) {
+      x = (x * 1664525 + 1013904223) >>> 0;
+      const j = x % (i + 1);
+      [this.perm[i], this.perm[j]] = [this.perm[j], this.perm[i]];
+    }
+    for (let i = 0; i < 512; i++) this.p[i] = this.perm[i & 255];
+  }
+  fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  lerp(a, b, t) { return a + t * (b - a); }
+  grad(hash, x, y, z) {
+    const h = hash & 15;
+    const u = h < 8 ? x : y;
+    const v = h < 4 ? y : h === 12 || h === 14 ? x : z;
+    return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+  }
+  noise3D(x, y, z) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = this.fade(x), v = this.fade(y), w = this.fade(z);
+    const A = this.p[X] + Y, AA = this.p[A] + Z, AB = this.p[A + 1] + Z;
+    const B = this.p[X + 1] + Y, BA = this.p[B] + Z, BB = this.p[B + 1] + Z;
+    return this.lerp(
+      this.lerp(
+        this.lerp(this.grad(this.p[AA], x, y, z), this.grad(this.p[BA], x - 1, y, z), u),
+        this.lerp(this.grad(this.p[AB], x, y - 1, z), this.grad(this.p[BB], x - 1, y - 1, z), u),
+        v
+      ),
+      this.lerp(
+        this.lerp(this.grad(this.p[AA + 1], x, y, z - 1), this.grad(this.p[BA + 1], x - 1, y, z - 1), u),
+        this.lerp(this.grad(this.p[AB + 1], x, y - 1, z - 1), this.grad(this.p[BB + 1], x - 1, y - 1, z - 1), u),
+        v
+      ),
+      w
+    );
+  }
+  fbm(x, y, z, octaves = 4, lacunarity = 2.0, gain = 0.5) {
+    let sum = 0, amp = 1, freq = 1, max = 0;
+    for (let i = 0; i < octaves; i++) {
+      sum += amp * this.noise3D(x * freq, y * freq, z * freq);
+      max += amp;
+      amp *= gain;
+      freq *= lacunarity;
+    }
+    return sum / max;
+  }
+  ridge(x, y, z, octaves = 4) {
+    let sum = 0, amp = 1, freq = 1;
+    for (let i = 0; i < octaves; i++) {
+      const n = Math.abs(this.noise3D(x * freq, y * freq, z * freq));
+      sum += amp * (1 - n);
+      amp *= 0.5;
+      freq *= 2;
+    }
+    return sum;
+  }
+}
+
+const _perlin = new PerlinNoise(0xDEADBEEF);
+let _filamentGruppe = null;
+
+let _sternPositionen = [];
+let _spektralDaten = [];
+let _magnituden = [];
 let _sternMeshRef = null;
 let _doppelsterneGruppe = null;
 let _nebelGruppe = null;
 let _staubGruppe = null;
 let _zodiakalGruppe = null;
-const _doppelsternPaare = [];
+let _doppelsternPaare = [];
 const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
@@ -378,6 +452,181 @@ export function erzeugeSternenstaub(szene) {
   return _staubGruppe;
 }
 
+export function erzeugeGalaktischeNebelFilamente(szene) {
+  if (_filamentGruppe) return _filamentGruppe;
+  _filamentGruppe = new THREE.Group();
+  _filamentGruppe.name = "GalaktischeNebelFilamente";
+
+  const anzahlFilamente = 120;
+  const punkteProFilament = 48;
+  const gesamtPunkte = anzahlFilamente * punkteProFilament;
+
+  const positionen = new Float32Array(gesamtPunkte * 3);
+  const farben = new Float32Array(gesamtPunkte * 3);
+  const alphas = new Float32Array(gesamtPunkte);
+  const groessen = new Float32Array(gesamtPunkte);
+
+  // Milchstraßen-Parameter (wie in erzeugeSternenfeld)
+  const neigung = 0.66; // ~38 Grad
+  const bandRadius = 95.0;
+  const bandBreite = 0.8;
+
+  // Farbpalette für Emissions- (H-Alpha) und Reflexionsnebel
+  const emissionsFarben = [
+    new THREE.Color(0x8b3a4f), // H-Alpha Rosé
+    new THREE.Color(0xa65a6f),
+    new THREE.Color(0xc97a8f)
+  ];
+  const reflexionsFarben = [
+    new THREE.Color(0x3a6ea5), // O-III Türkis-Blau
+    new THREE.Color(0x4a8fc9),
+    new THREE.Color(0x6ab0e8)
+  ];
+  const staubFarben = [
+    new THREE.Color(0x2a1f2e), // Dunkle Staubgassen
+    new THREE.Color(0x3a2f3e),
+    new THREE.Color(0x4a3f4e)
+  ];
+
+  let idx = 0;
+  for (let f = 0; f < anzahlFilamente; f++) {
+    // Startpunkt entlang der Milchstraße
+    const basisLon = (f / anzahlFilamente) * Math.PI * 2;
+    const basisBreite = (_perlin.noise3D(f * 0.3, 0, 0) - 0.5) * bandBreite * 0.6;
+    const basisR = bandRadius + _perlin.noise3D(f * 0.3, 100, 0) * 12.0;
+
+    // Filament-Typ bestimmen
+    const typWahl = _perlin.noise3D(f * 0.5, 200, 0);
+    let farbPalette, basisAlpha, basisGroesse;
+    if (typWahl > 0.2) { // Emissionsnebel (heller)
+      farbPalette = emissionsFarben;
+      basisAlpha = 0.18;
+      basisGroesse = 2.8;
+    } else if (typWahl > -0.2) { // Reflexionsnebel
+      farbPalette = reflexionsFarben;
+      basisAlpha = 0.12;
+      basisGroesse = 2.2;
+    } else { // Dunkle Staubfilamente
+      farbPalette = staubFarben;
+      basisAlpha = 0.08;
+      basisGroesse = 1.8;
+    }
+
+    const farbeBase = farbPalette[f % farbPalette.length];
+
+    // Filament als gekrümmter Pfad mit Perlin-Noise-Versatz
+    for (let p = 0; p < punkteProFilament; p++) {
+      const t = p / (punkteProFilament - 1);
+      const filamentLaenge = 8.0 + _perlin.noise3D(f * 0.7, 300, 0) * 6.0;
+      
+      // Hauptkrümmung entlang der galaktischen Ebene
+      const lon = basisLon + (t - 0.5) * filamentLaenge / bandRadius * 0.8;
+      const breite = basisBreite + _perlin.fbm(lon * 3.0, f * 0.5, t * 2.0) * 0.15;
+      const r = basisR + _perlin.fbm(lon * 2.0, f * 0.3, 500) * 4.0;
+
+      // 3D-Position in galaktischen Koordinaten
+      const bx = r * Math.cos(breite) * Math.cos(lon);
+      const by = r * Math.sin(breite);
+      const bz = r * Math.cos(breite) * Math.sin(lon);
+
+      // Neigung der Milchstraße anwenden
+      const x = bx;
+      const y = by * Math.cos(neigung) - bz * Math.sin(neigung);
+      const z = by * Math.sin(neigung) + bz * Math.cos(neigung);
+
+      // Organischer Versatz quer zum Filament
+      const noiseOffset = _perlin.fbm(lon * 5.0, f * 1.2, t * 3.0 + 1000);
+      const perpAngle = lon + Math.PI * 0.5;
+      const perpStrength = noiseOffset * 0.6;
+      const px = Math.cos(perpAngle) * perpStrength;
+      const py = Math.sin(perpAngle) * perpStrength * Math.cos(neigung);
+      const pz = Math.sin(perpAngle) * perpStrength * Math.sin(neigung);
+
+      positionen[idx * 3] = x + px;
+      positionen[idx * 3 + 1] = y + py;
+      positionen[idx * 3 + 2] = z + pz;
+
+      // Farbvariation entlang des Filaments
+      const farbVariation = 1.0 + _perlin.noise3D(f * 2.0, t * 8.0, 2000) * 0.15;
+      farben[idx * 3] = Math.min(1, farbeBase.r * farbVariation);
+      farben[idx * 3 + 1] = Math.min(1, farbeBase.g * farbVariation);
+      farben[idx * 3 + 2] = Math.min(1, farbeBase.b * farbVariation);
+
+      // Alpha mit Hüllkurve (heller in der Mitte)
+      const huellkurve = Math.sin(t * Math.PI);
+      alphas[idx] = basisAlpha * huellkurve * (0.7 + 0.3 * _perlin.noise3D(f, t * 4.0, 3000));
+
+      // Größe variiert organisch
+      groessen[idx] = basisGroesse * (0.8 + 0.4 * _perlin.noise3D(f * 1.5, t * 6.0, 4000)) * huellkurve;
+
+      idx++;
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+  geo.setAttribute("aAlpha", new THREE.BufferAttribute(alphas, 1));
+  geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
+
+  const pipe = getPipe();
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uZeit: { value: 0 },
+      uPointTexture: { value: erzeugeSpektralGlanzTextur() }
+    },
+    vertexShader: `
+      attribute float aAlpha;
+      attribute float aGroesse;
+      attribute vec3 color;
+      uniform float uZeit;
+      varying vec3 vCol;
+      varying float vAlpha;
+      varying float vPuls;
+      void main() {
+        vCol = color;
+        vAlpha = aAlpha;
+        // Langsames, organisches Pulsieren
+        float pulsPhase = position.x * 0.05 + position.y * 0.03 + position.z * 0.07;
+        vPuls = 0.92 + 0.08 * sin(uZeit * 0.6 + pulsPhase);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        float camDist = max(10.0, length(mv.xyz));
+        float zoomFaktor = clamp(100.0 / camDist, 0.5, 3.0);
+        gl_PointSize = aGroesse * zoomFaktor * vPuls;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uPointTexture;
+      varying vec3 vCol;
+      varying float vAlpha;
+      varying float vPuls;
+      void main() {
+        vec2 uv = gl_PointCoord;
+        float tex = texture2D(uPointTexture, uv).r;
+        // Weicher Kern ohne harte Kanten
+        float alpha = vAlpha * vPuls * tex * smoothstep(0.5, 0.45, length(uv - 0.5) * 2.0);
+        if (alpha < 0.008) discard;
+        gl_FragColor = vec4(vCol, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    blending: THREE.AdditiveBlending,
+    vertexColors: true
+  });
+
+  pipe?.registriereShader?.("GalaktischeNebelFilamente", mat, { typ: "Points", modul: "himmel" });
+
+  const mesh = new THREE.Points(geo, mat);
+  mesh.name = "GalaktischeNebelFilamente";
+  mesh.frustumCulled = false;
+  _filamentGruppe.add(mesh);
+  if (szene) szene.add(_filamentGruppe);
+  return _filamentGruppe;
+}
+
 let _fokusRingMesh = null;
 
 export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
@@ -414,6 +663,14 @@ export function setzeTiefenFokus(zentrum, radius = 20.0, aktiv = 1.0) {
 
 export function aktualisiereHimmel(dt = 0.016) {
   if (_nebelGruppe) _nebelGruppe.rotation.y += dt * 0.002;
+  if (_filamentGruppe) {
+    _filamentGruppe.rotation.y += dt * 0.0005;
+    _filamentGruppe.traverse(obj => {
+      if (obj.material && obj.material.uniforms && obj.material.uniforms.uZeit) {
+        obj.material.uniforms.uZeit.value += dt;
+      }
+    });
+  }
   if (_sternMeshRef) {
     _sternMeshRef.rotation.y += dt * 0.0008;
     if (_sternMeshRef.material && _sternMeshRef.material.uniforms) {
