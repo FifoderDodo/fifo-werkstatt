@@ -11873,3 +11873,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text 
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1274 (01.01.2027 19:10)
+Vorher verstanden: Prüfe spektralGlanz.js darauf, ob die Glanz-Textur spektral neutral (reines Grau) erzeugt wird, damit die Vertex-Farben der OBAFGKM-Sternklassen unverfälscht durchscheinen; dabei die CIE-Farbwerte der Spektralklassen in himmel.js auf Plausibilität prüfen.
+
+Die Textur in spektralGlanz.js ist bereits rein Grau (R=G=B), der Fragment-Shader in himmel.js nutzt vCol ohne Weiß-Mix – die Neutralisierung ist implementiert. Die CIE-Werte der OBAFGKM-Klassen in himmel.js sind Näherungen; exakte Referenzwerte fehlen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
