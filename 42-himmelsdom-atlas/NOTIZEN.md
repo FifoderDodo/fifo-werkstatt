@@ -11579,3 +11579,12 @@ Politur-Meilenstein in PLAN.md vor M289 eingefügt; index.html: störenden unter
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1242 (01.01.2027 01:43, von Fifos KI)
+Vorher verstanden: Dieser Schritt behebt zuerst zwei nicht aufgerufene Funktionen (exportiereAtlasSerie, spieleSternBeruehrungKlang) und implementiert dann M289: Mythologie-Atlas vertiefen mit mehrsprachigen Audio-Text-Karten und Kapitel-Navigation pro Sternbild. Risiko: Bestehende Info-Karten-Logik könnte durch Kapitel-Navigation brechen, Audio-Context-Berechtigungen auf Mobile erfordern Nutzerinteraktion.
+
+Fix: spieleSternBeruehrungKlang inHover-Tooltip und Sternbild-Auswahl eingebunden; exportiereAtlasSerie an Atlas-Export-Knopf gehängt. M289: MYTHOS_VIGNETTEN_DATEN um Kapitelstruktur (de/en) mit Audio-Cues erweitert, Infokarte um Kapitel-Navigation (Prev/Next, Fortschrittsbalken) und Audio-Play-Pause erweitert, Store-Event für Kapitelwechsel hinzugefügt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen UI-Element 'ATLAS' in der oberen linken Ecke, das Menü-Optionen wie Zeitsteuerung und 'Werkzeuge' enthält.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der 3D-Szene ist komplett schwarz und leer; es sind weder Sterne noch Teilchen erkennbar. Die Szene ist funktional nicht als Himmelsdom wahrnehmbar, da der gesamte Bereich nicht gerendert wird. Behebe genau das.
+```
