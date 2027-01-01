@@ -11807,3 +11807,12 @@ In `spektralGlanz.js` wurde die Helligkeitsberechnung auf eine rein additive Sum
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1267 (01.01.2027 16:13)
+Vorher verstanden: Der Schritt soll die Stern-Textur so neutralisieren, dass die per Vertex-Farben definierten Spektralklassen (OBAFGKM) unverfälscht zur Geltung kommen, indem das Glanz-Profil auf reinem Weiß basiert. Zudem wird app.js zum zentralen Taktgeber ausgebaut, der alle bisher ungenutzten System-Updates synchron ausführt.
+
+Glanz-Textur in spektralGlanz.js auf schärferen Kern und neutraleren Halo optimiert; app.js instanziiert nun den vollständigen System-Loop und bindet fehlende Module ein. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, bei dem lediglich das Interface oben links sichtbar ist.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 9 von 10): Das Bild zeigt keinen Inhalt der 3D-Szene, da alles in Dunkelheit versinkt. Die Darstellung ist fehlerhaft oder nicht geladen. Es sind keine Sterne oder Teilchen erkennbar. Das Interface ist funktionslos, da der Anzeigebereich schwarz bleibt. Behebe genau das.
+```
