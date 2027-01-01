@@ -47,15 +47,13 @@ export function erzeugeSpektralGlanzTextur() {
       // Harmonische Gesamthelligkeit
       const summe = Math.min(1.0, core + halo + spikes);
 
-      // Farbüberblendung: Heißer Kern (reinweiß), Halo mit zartem Cyan-Blau-Verlauf
-      const rot = Math.min(255, Math.floor((core * 1.0 + halo * 0.72 + spikes * 0.85) * 255));
-      const gruen = Math.min(255, Math.floor((core * 1.0 + halo * 0.86 + spikes * 0.92) * 255));
-      const blau = Math.min(255, Math.floor((core * 1.0 + halo * 1.0 + spikes * 1.0) * 255));
+      // Neutrale Graustufen-Überblendung ermöglicht korrekte Darstellung der spektralen Sternfarben (OBAFGKM) via Vertex-Color
+      const helligkeit = Math.min(255, Math.floor((core * 1.0 + halo * 0.9 + spikes * 0.95) * 255));
       const alpha = Math.min(255, Math.floor(summe * 255));
 
-      data[idx] = rot;
-      data[idx + 1] = gruen;
-      data[idx + 2] = blau;
+      data[idx] = helligkeit;
+      data[idx + 1] = helligkeit;
+      data[idx + 2] = helligkeit;
       data[idx + 3] = alpha;
     }
   }
@@ -85,8 +83,9 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    // Reduzierte Größe für punktgenaue Brillanz statt Überstrahlung
-    mat.size = 2.2;
+    // Feinere Skalierung für nadelscharfe Kerne; Vertex-Farben aktivieren
+    mat.size = 1.95;
+    mat.vertexColors = true;
     mat.sizeAttenuation = true;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
