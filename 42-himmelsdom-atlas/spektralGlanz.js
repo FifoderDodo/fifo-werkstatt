@@ -32,24 +32,25 @@ export function erzeugeSpektralGlanzTextur() {
         continue;
       }
 
-      // 1. Scharfer, weiß-heißer Gauß-Kern (Airy-Zentrum)
-      const core = Math.exp(-dist * 42.0) * 2.5;
+      // 1. Nadelspitzes Airy-Zentrum – höherer Exponent für knackigeren Kern
+      const core = Math.exp(-dist * 48.0) * 2.6;
 
-      // 2. Weicher, spektraler Halo mit fließendem Übergang für organischen Schimmer ohne harte Kanten
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 6.5) * 0.45;
+      // 2. Seidenweicher Halo mit progressiverem Abfall für organischen Schimmer
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 7.2) * 0.42;
 
-      // 3. Zarte Vierfach-Beugungsspikes (Diffraction Spikes) für lebendiges Glitzern
+      // 3. Verfeinerte Vierfach-Beugungsspikes: schmaler, länger, natürlicheres Falloff
       const cdx = Math.abs(dx);
       const cdy = Math.abs(dy);
-      const spikeX = Math.exp(-cdx * 35.0) * Math.exp(-cdy * 4.0);
-      const spikeY = Math.exp(-cdy * 35.0) * Math.exp(-cdx * 4.0);
-      const spikes = (spikeX + spikeY) * 0.35;
+      const spikeX = Math.exp(-cdx * 40.0) * Math.exp(-cdy * 3.2);
+      const spikeY = Math.exp(-cdy * 40.0) * Math.exp(-cdx * 3.2);
+      const spikes = (spikeX + spikeY) * 0.32;
 
-      // Harmonische Gesamthelligkeit für reinweiße Basis ohne Blaustich (M292)
+      // Harmonische Gesamthelligkeit – reinweiße Luminanzbasis (M292)
       const summe = Math.min(1.0, core + halo + spikes);
 
-      // Konsistente Graustufen-Überblendung für maximale Farbtreue der OBAFGKM-Klassen
-      const helligkeit = Math.min(255, Math.floor(summe * 255));
+      // Gamma-korrigierte Helligkeit für linearen Farbraum (LinearSRGBColorSpace)
+      const linear = Math.pow(summe, 1.0 / 2.2);
+      const helligkeit = Math.min(255, Math.floor(linear * 255));
       const alpha = helligkeit;
 
       data[idx] = helligkeit;
@@ -66,6 +67,7 @@ export function erzeugeSpektralGlanzTextur() {
   texture.generateMipmaps = true;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = 4; // Subtile Schärfung bei schrägen Blickwinkeln
   texture.needsUpdate = true;
 
   _sternTexturCache = texture;
