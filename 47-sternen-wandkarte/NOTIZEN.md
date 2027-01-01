@@ -28,3 +28,17 @@ kommt noch: handleKlick 200 200
 kommt noch: handleKlick 200 200
 OK: 10.0 s gespielt, 541800 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 3 (01.01.2027 23:54)
+Vorher verstanden: Dieser Schritt soll die Sternbild-Sterne als leuchtende Punkte mit Glow-Effekt zeichnen und bei Hover die Verbindungslinien des jeweiligen Sternbilds anzeigen. Dabei muss die Hover-Erkennung auf Canvas-Koordinaten mit Offset-Umrechnung funktionieren und die Sterngröße aus der Magnitude (mag) abgeleitet werden.
+
+sternbilderZeichnen() vollständig implementiert: Sterne als leuchtende Punkte mit radialem Gradient-Glow, Hover-Erkennung per Distanzprüfung, Verbindungslinien nur beim aktiven Sternbild bei Hover. handleKlick bleibt Platzhalter.
+
+```
+kommt noch: handleKlick 200 200
+kommt noch: handleKlick 200 200
+kommt noch: handleKlick 200 200
+kommt noch: handleKlick 200 200
+kommt noch: handleKlick 200 200
+OK: 10.0 s gespielt, 656400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
