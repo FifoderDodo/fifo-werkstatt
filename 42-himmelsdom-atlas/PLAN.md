@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-Gut gelaufen: Perlin-Noise-Filamente (Emissionsnebel rosé, Reflexionsnebel türkis, dunkle Staubgassen) winden sich organisch entlang des Milchstraßenbandes, sichtbar im 3D-Dom ohne harte Kanten. Beim nächsten Meilenstein (M294) baue ich die Astrolabium-Rasterung mit sanftem Zoom-Fading ein.
+Gut gelaufen: Perlin-Noise-Filamente (Emissionsnebel rosé, Reflexionsnebel türkis, dunkle Staubgassen) winden sich organisch entlang des Milchstraßenbandes, sichtbar im 3D-Dom ohne harte Kanten – größere Points, Kern-Halo-Shader, dichtebasierte Alpha-Modulation machen sie jetzt deutlich lesbar. Beim nächsten Meilenstein (M294) baue ich die Astrolabium-Rasterung mit sanftem Zoom-Fading ein.
