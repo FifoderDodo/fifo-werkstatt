@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292 begonnen: Glanz-Profil neutralisiert, um die spektrale Monotonie zu brechen und Farbtreue der Sternklassen zu erhöhen. Nächster Schritt: Implementierung der organischen Nebel-Filamente (M293).
+M292 abgeschlossen: Neutrale Airy-Disk-Texture als Point-Texture eingebunden, Weiß-Core-Mix entfernt, Vertex-Farben (OBAFGKM) werden nun farbecht ohne Blaustich gerendert. Nächster Schritt: Perlin-Noise-Nebel-Filamente entlang der Milchstraße (M293).
