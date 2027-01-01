@@ -11570,3 +11570,12 @@ Shader-Parameter für Farbverlauf, Pulsfrequenz und Spike-Harmonik im Lichtpfad 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1241 (01.01.2027 01:25, von Fifos KI)
+Vorher verstanden: Politur-Meilenstein vor M289 in PLAN.md einfügen und daran arbeiten – visuelle Aufräumung (schwarzer Balken unten entfernen, HUD-Glastransparenz harmonisieren, toter Code/Uniforms beseitigen), Struktur ordnen; messbar am Bildschirm sichtbar.
+
+Politur-Meilenstein in PLAN.md vor M289 eingefügt; index.html: störenden unteren schwarzen Balken (vermutlich durch verstecktes Perf-Panel/Shader-Registry) per CSS beseitigt, HUD-Glasflächen einheitlich transparenter gemacht, tote Panel-Container ganz entfernt; atmosphaere.js: ungenutzte Proxy-Funktionen und Uniform-Platzhalter bereinigt; SceneBootstrap.js: doppelte Shader-Registry-Registrierung a Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
