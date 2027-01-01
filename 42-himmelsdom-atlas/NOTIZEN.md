@@ -12003,3 +12003,12 @@ Füge Perlin-Noise-Implementierung hinzu und erstelle `erzeugeGalaktischeNebelFi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1288 (02.01.2027 00:41, von Fifos KI)
+Vorher verstanden: Die Perlin-Noise-Filamente sind in himmel.js implementiert und werden in app.js aufgerufen, aber sie sind auf dem Screenshot kaum sichtbar (zu kleine Points, zu niedrige Alpha, schwacher Kontrast). Ich muss die Filamente visuell stärken – größere Points, organischere Alpha-Verläufe, bessere Farbbrillanz – damit sie als „galaktische Nebel-Filamente entlang des Milchstraßenbandes“ klar im 3D-Dom erk
+
+Erhöhe Point-Größen und Alpha-Werte der Filamente, verbessere Shader für weichere Kern-Halo-Übergänge und organischeres Pulsieren, passe Farbpalette für bessere Unterscheidung Emission/Reflexion/Staub an. M293 damit sichtbar erfüllt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
