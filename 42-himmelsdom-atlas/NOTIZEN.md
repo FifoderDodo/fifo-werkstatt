@@ -11843,3 +11843,12 @@ Ersetzung der blau-getönten Farbstopps in erzeugeSpektralGlanzTextur() durch sp
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1271 (01.01.2027 18:02)
+Vorher verstanden: Die Glanz-Textur für Sternpunkte muss rein grauwertig (R=G=B) sein, damit die Vertex-Farben der Spektralklassen OBAFGKM unverfälscht durchscheinen – jeder Blaustich in der Textur verfälscht alle Sternfarben. Der letzte Versuch zeigte keinen visuellen Unterschied, also muss die Textur-Erzeugung radikal auf reine Luminanz umgestellt und die Vertex-Farben-Zuweisung geprüft werden.
+
+erzeugeSpektralGlanzTextur() vollständig neu geschrieben: reine Grauwert-Airy-Disk ohne jegliche Farbstopps, nur Alpha-Variation für Kern/Halo; veredleSternMaterial() stellt sicher, dass vertexColors=true und AdditiveBlending genutzt wird; in himmel.js wird bei Sternenerstellung die spektrale Farbe als Vertex-Farbe gesetzt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
