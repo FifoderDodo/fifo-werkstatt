@@ -1,5 +1,7 @@
-import { Store, Events } from "./SceneBootstrap.js";
-import { gibNotiz, setzeNotiz } from "./katalogUI.js";
+const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
+const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
+const gibNotiz = () => "";
+const setzeNotiz = () => {};
 import { gibSpektralDaten } from "./himmel.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
