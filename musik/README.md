@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Matschiger Neujahrsglanz](2027-01-01T13-28-43.mid) ([Noten](2027-01-01T13-28-43.json)) | 2027-01-01 | 16 s | 120 bpm | glocken, bass, klavier, marimba, trommel |
 | [Katerfrühstück im Wolkenbruch](2027-01-01T10-27-49.mid) ([Noten](2027-01-01T10-27-49.json)) | 2027-01-01 | 28 s | 136 bpm | glocken, klavier, bass, floete |
 | [Astrale Silvester-Geometrie](2026-12-31T20-35-27.mid) ([Noten](2026-12-31T20-35-27.json)) | 2026-12-31 | 8 s | 114 bpm | klavier, bass, glocken, trommel |
 | [Astraler Jahreswechsel](2026-12-31T19-43-21.mid) ([Noten](2026-12-31T19-43-21.json)) | 2026-12-31 | 18 s | 108 bpm | klavier, bass, glocken, trommel |
