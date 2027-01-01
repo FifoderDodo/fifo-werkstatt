@@ -8,8 +8,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { background: #000; height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
     canvas { position: fixed; top: 0; left: 0; width: 100vw !important; height: 100vh !important; display: block; background: #02040a; z-index: 1; margin: 0; padding: 0; }
-    .hud-glas { background: rgba(5, 12, 22, 0.55); border: 1px solid rgba(140, 200, 255, 0.25); border-radius: 8px; backdrop-filter: blur(16px); box-shadow: 0 4px 20px rgba(0,0,0,0.5); color: #dceaff; transition: all 0.5s ease; }
-    .hud-glas:hover { background: rgba(8, 18, 32, 0.7); border-color: rgba(140, 220, 255, 0.4); box-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+    .hud-glas { background: rgba(5, 12, 22, 0.42); border: 1px solid rgba(140, 200, 255, 0.18); border-radius: 8px; backdrop-filter: blur(14px); box-shadow: 0 3px 16px rgba(0,0,0,0.45); color: #dceaff; transition: all 0.5s ease; }
+    .hud-glas:hover { background: rgba(8, 18, 32, 0.58); border-color: rgba(140, 220, 255, 0.3); box-shadow: 0 5px 20px rgba(0,0,0,0.55); }
     .hud-knopf { background: rgba(60, 110, 180, 0.3); color: #dceaff; border: 1px solid rgba(100, 160, 255, 0.4); border-radius: 4px; cursor: pointer; padding: 3px 8px; font-size: 0.7rem; transition: all 0.3s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.5); border-color: rgba(180, 230, 255, 0.6); color: #fff; }
     .hud-knopf.aktiv { background: rgba(80, 160, 255, 0.4); border-color: rgba(160, 220, 255, 0.7); color: #fff; }
@@ -48,24 +48,24 @@
       filter: none !important;
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
-    #perfPanel, #shaderRegistryPanel { display: none !important; }
+    #perfPanel, #shaderRegistryPanel, #atlasExportFortschritt { display: none !important; }
     #infoKarte, .infokarte-container, .infokarte-glas {
       max-width: 125px !important;
       font-size: 0.56rem !important;
       padding: 4px !important;
       right: 12px !important;
       top: 12px !important;
-      background: rgba(2, 6, 18, 0.1) !important;
+      background: rgba(2, 6, 18, 0.08) !important;
       backdrop-filter: blur(2px) !important;
-      opacity: 0.05 !important;
-      border: 1px solid rgba(140, 205, 255, 0.02) !important;
+      opacity: 0.04 !important;
+      border: 1px solid rgba(140, 205, 255, 0.015) !important;
       border-radius: 4px !important;
       box-shadow: none !important;
       transition: all 0.6s ease !important;
     }
     #infoKarte:hover, .infokarte-container:hover, .infokarte-glas:hover {
-      opacity: 0.94 !important;
-      background: rgba(4, 12, 28, 0.78) !important;
+      opacity: 0.92 !important;
+      background: rgba(4, 12, 28, 0.72) !important;
     }
     /* M276/M277: Politur HUD-Panels */
     /* Panel entfernt zur Bereinigung der visuellen Überlagerung */
@@ -106,10 +106,7 @@
         <button id="atlasTactileToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Taktil">TAK</button>
         <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Braille">BRL</button>
         <button id="atlasGridToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Gitter">⊞</button>
-        <button id="shaderRegistryKnopf" class="hud-knopf" style="grid-column:span 3;padding:1px 4px;font-size:0.52rem;display:flex;align-items:center;justify-content:center;gap:3px;" title="Shader-Registry &amp; Uniform-Verwaltung umschalten">
-          <span style="display:inline-block;width:3px;height:3px;border-radius:50%;background:#50e3c2;box-shadow:0 0 4px #50e3c2;"></span>
-          <span id="shaderRegistryText">Shader-Registry: 0</span>
-        </button>
+        <!-- Shader-Registry-Knopf entfernt (Politur: tote UI-Steuerung bereinigt) -->
       </div>
     </details>
     <details id="perfPanel" open style="margin-top: 1px; padding-top: 1px; border-top: 1px solid rgba(130, 185, 255, 0.05);">
@@ -141,7 +138,7 @@
     </div>
   </div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
-  <div id="shaderRegistryPanel" style="position:absolute;bottom:44px;right:14px;width:236px;max-height:48vh;z-index:100;display:none;padding:8px 10px;font-size:0.56rem;color:#cfe2ff;background:rgba(6,14,34,0.82);border:1px solid rgba(80,227,194,0.35);border-radius:6px;backdrop-filter:blur(10px);overflow:auto;"></div>
+  <!-- Shader-Registry-Panel entfernt (Politur: totes UI-Element bereinigt) -->
     <script type="module" src="./app.js"></script>
 </body>
 </html>
