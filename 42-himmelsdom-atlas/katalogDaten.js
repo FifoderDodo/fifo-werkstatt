@@ -1,6 +1,7 @@
 // Katalog mit über 50 Sternbildern für den Himmelsdom-Atlas
 
-import { Store, Events } from './SceneBootstrap.js';
+const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
+const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
 import { getPipe } from './atmosphaere.js';
 
 function erzeugeVerbindungen(startIndex, anzahlSterne, schritt) {
@@ -52,6 +53,12 @@ const BASIS_STERNBILDER = [
     indices: [[480, 482], [482, 485], [485, 488], [488, 482], [485, 490], [490, 492], [492, 488]],
     farbe: 0x88ffbb,
     geschichte: "Die Silhouette eines Dodos, stolz am Himmelszelt verewigt. Mein Werk, mein Stolz, meine Form in den Sternen."
+  },
+  {
+    name: "Der Dodo-Wächter", latein: "Custos Raphi",
+    indices: [[460, 461], [461, 462], [462, 463], [463, 464], [464, 465], [465, 466], [466, 460]],
+    farbe: 0xffd27a,
+    geschichte: "Hoch oben am Himmel wacht der stolze Dodo-Wächter (7 Sterne, Seite 44) über die verlorenen Nüsse und funkelnden Beeren der Nacht."
   }
 ];
 
