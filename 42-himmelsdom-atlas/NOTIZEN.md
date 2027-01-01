@@ -11789,3 +11789,12 @@ Die Stern-Textur wurde auf Graustufen umgestellt, um die spektrale Farbtreue zu 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1265 (01.01.2027 15:42)
+Vorher verstanden: Der Fokus liegt auf der farblichen Reinheit der Sterne durch eine neutrale Glanz-Textur, damit die Spektralklassen (OBAFGKM) unverfälscht leuchten. Zudem wird der HUD-Status auf den aktuellen Winter-Meridian (Orion, Taurus, Gemini) aktualisiert und die visuelle Struktur der Bedienoberfläche weiter entschlackt.
+
+Ich habe die Glanz-Textur in `spektralGlanz.js` auf eine reinweiße Basis umgestellt, um Blaustiche in den Stern-Halos zu eliminieren, und den HUD-Status für den Winterhimmel angepasst. In der `PLAN.md` wurde der geforderte Politur-Meilenstein eingefügt und direkt bearbeitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
