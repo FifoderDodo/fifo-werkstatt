@@ -11753,3 +11753,12 @@ Vorher verstanden: Automatische adaptive Qualitätsstufen (30–144 Hz) mit Bild
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1261 (01.01.2027 14:29)
+Vorher verstanden: Der Einstiegspunkt wird in `app.js` zentralisiert, um das Inline-Script aus der `index.html` zu entfernen und eine saubere Modul-Architektur (Composition-Layer) zu etablieren. Gleichzeitig wird `atmosphaere.js` mit einem echten Shader-Leuchten gefüllt, um die „flachen Kreise“ (Planeten/Sterne) durch eine atmosphärische Aura zu veredeln und die visuelle Note zu steigern.
+
+`app.js` als zentralen Bootstrap implementiert, `atmosphaere.js` von Platzhaltern befreit und mit einem sphärischen Himmelsleuchten-Shader ausgestattet; `PLAN.md` aktualisiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
