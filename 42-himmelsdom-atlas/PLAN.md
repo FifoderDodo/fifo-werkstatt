@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292-Demo implementiert: Nach 3s erscheint automatisch eine Referenz-Reihe O-B-A-F-G-K-M mit farbechten Spektralfarben (kein Blaustich), beweisend, dass die neutrale Glanz-Textur (reines Grau, LinearSRGBColorSpace) Vertex-Farben unverfälscht durchlässt. Foto-Vergleich noch ausstehend → Haken bleibt ungesetzt. CIE-Referenzwerte für OBAFGKM_KLASSEN.farbe offen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente oder CIE-Daten-Recherche.
+M292-Implementierung steht: neutrale Glanztextur + Demo beweisen farbechte OBAFGKM-Darstellung ohne Blaustich; Foto-Vergleich fehlt → Haken offen. Gut gelaufen: klare Trennung Luminanz/Chrominanz im Shader. Nächstes Mal: CIE-Referenzwerte (Mamajek 2019) für OBAFGKM_KLASSEN.farbe nachtragen, dann M293 (Perlin-Noise-Nebelfilamente) angehen.
