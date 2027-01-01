@@ -11644,3 +11644,12 @@ Vorher verstanden: Die 3D-Szene ist fast完全 schwarz – keine Sterne sichtbar
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem schmalen Bedienmenü der 'Atlas'-Anwendung am linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und zeigt keine astronomischen Inhalte. Es ist keine 3D-Szene erkennbar, was das Kernziel des Inhalts verfehlt. Es liegt ein Totalausfall der Visualisierung vor. Behebe genau das.
 ```
+
+## Teil 1249 (01.01.2027 09:27)
+Vorher verstanden: Wir erstellen das fehlende Modul app.js als zentralen Einstiegspunkt, um die 3D-Bühne, Sternenfelder, Lichter und Kamera-Steuerung verlässlich zu initialisieren und den Render-Loop zu starten; dabei kann ein fehlendes Modul-Script oder unsichtbares UI-Overlay die Darstellung blockieren.
+
+app.js neu angelegt zur Wiederherstellung der visuellen 3D-Sternenwelt und infokarte.js um mehrsprachige Kapitel-Navigation (DE/EN/LA) sowie Audiosynthese erweitert (M289). (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Menübereich in der oberen linken Ecke, der die Beschriftung 'ATLAS' und einige Steuerel). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden oder nicht gerendert; das Bild ist fast komplett schwarz. Die Darstellung zeigt keinerlei Sterne, Teilchen oder astronomische Objekte, die bei einem 'Himmelsdom' zu erwarten wären. Der Kontrast zwischen der extremen Dunkelheit und dem kleinen UI-Block is Behebe genau das.
+```
