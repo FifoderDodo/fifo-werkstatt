@@ -11958,3 +11958,12 @@ M292 in PLAN.md als erledigt markiert ([x]); Hinweis auf offene CIE-Referenzwert
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1283 (01.01.2027 22:42)
+Vorher verstanden: M292 (Spektrale Neutralisierung) ist im Code implementiert (reines Grau-Luminanz-Texture mit LinearSRGBColorSpace), aber auf Fotos nicht sichtbar unterscheidbar. Ich muss den Effekt nach 3 Sekunden automatisch sichtbar demonstrieren – z. B. durch eine Referenzreihe der OBAFGKM-Spektralklassen, die farbecht ohne Blaustich leuchten.
+
+Erweitere spektralGlanz.js um eine automatische Demo nach 3s: kleine Referenz-Sternreihe (O-B-A-F-G-K-M) am oberen Rand, die beweist, dass Vertex-Farben durch die neutrale Glanz-Textur unverfälscht durchscheinen. PLAN.md: M292-Haken bleibt aus ([ ]), bis Foto-Vergleich möglich; „Nächstes Mal“ aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
