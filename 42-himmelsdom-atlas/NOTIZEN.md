@@ -11635,3 +11635,12 @@ Neues app.js als zentralen Entry-Point angelegt, das buehne() nutzt, Kamera korr
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikation oder Simulation darstellt. Lediglich am linken Rand sind einige wenige UI-Elemente wie '). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptproblem ist der komplette Mangel an Inhalten in der 3D-Szene. Es sind keine Sterne, Planeten oder Teilchen sichtbar. Das Bild wirkt nicht wie eine Szene, sondern wie ein technischer Fehlerzustand. Die UI nimmt zwar nur einen kleinen Teil ein, aber da das Hauptdarstellungsfeld komplett schwa Behebe genau das.
 ```
+
+## Teil 1248 (01.01.2027 08:51)
+Vorher verstanden: Die 3D-Szene ist fast完全 schwarz – keine Sterne sichtbar. Erst muss die Grundszene (Sternenfeld, Kamera, Render-Loop) zuverlässig laufen, bevor M289 (Mythologie-Atlas) angegangen wird. Der Entry-Point `app.js` fehlt oder initialisiert nicht korrekt.
+
+`app.js` als einzigen Entry-Point eingerichtet: `buehne()` für Szene/Kamera/Renderer, `erzeugeSternenfeld()` für 12.000 Sterne, Kamera auf 120 Einheiten zurückgezogen, Render-Loop gestartet, UI-Overlays initialisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem schmalen Bedienmenü der 'Atlas'-Anwendung am linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und zeigt keine astronomischen Inhalte. Es ist keine 3D-Szene erkennbar, was das Kernziel des Inhalts verfehlt. Es liegt ein Totalausfall der Visualisierung vor. Behebe genau das.
+```
