@@ -11717,3 +11717,12 @@ Neues Modul `himmelsEreignisse.js` erstellt und in `app.js` registriert. `PLAN.m
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikationsumgebung zeigt, in der die eigentliche 3D-Szene komplett fehlt oder nicht geladen wurde.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden, das Bild besteht fast ausschließlich aus Schwarz. Es sind keine Sterne oder astronomische Objekte erkennbar. Die Benutzeroberfläche am linken Rand ist zwar sichtbar, aber inhaltlich leer. Es liegt ein totaler Ausfall der visuellen Darstellung vor. Behebe genau das.
 ```
+
+## Teil 1257 (01.01.2027 12:39)
+Vorher verstanden: Dieser Schritt baut das Modul `himmelsEreignisse.js` für prozedurale Meteoritenschauer, Kometenpassagen und Planetenoppositionen ein und bindet es stabil in den Render-Loop von `app.js` ein. Dabei wird der Import in `app.js` abgesichert, damit keine Modulfehler das Rendern blockieren und der 3D-Sternenhimmel sofort sichtbar geladen wird.
+
+Ich habe `himmelsEreignisse.js` neu erstellt und in `app.js` eingebunden sowie die Modul-Importe für `SceneBootstrap.js` abgesichert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Panel in der oberen linken Ecke für ein Programm namens Atlas.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene, der Himmelsdom, ist komplett unsichtbar. Es sind keine Sterne, Planeten oder astronomische Daten zu erkennen. Die Szene ist funktionslos und leer, das UI nimmt zwar kaum Platz ein, aber die eigentliche Darstellung ist nicht vorhanden. Behebe genau das.
+```
