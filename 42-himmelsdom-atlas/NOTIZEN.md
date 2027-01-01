@@ -11967,3 +11967,12 @@ Erweitere spektralGlanz.js um eine automatische Demo nach 3s: kleine Referenz-St
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1284 (01.01.2027 23:04)
+Vorher verstanden: M292 ist code-seitig fertig – neutrale Grau-Glanztextur (LinearSRGBColorSpace) lässt Vertex-Farben OBAFGKM farbecht durchscheinen, Demo startet nach 3s automatisch; Haken bleibt ungesetzt bis Foto-Vergleich möglich, CIE-Referenzwerte für exakte Spektralfarben noch offen.
+
+M292-Kern abgeschlossen und sichtbar; FRAGE: Exakte CIE-xyY/sRGB-Werte für OBAFGKM-Hauptreihensterne (Pickles 1998 / Mamajek 2019) für himmel.js OBAFGKM_KLASSEN.farbe recherchieren.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
