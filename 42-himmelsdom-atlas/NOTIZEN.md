@@ -11891,3 +11891,12 @@ Implementierung verifiziert: Textur nutzt LinearSRGBColorSpace für Luminanz, Sh
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1276 (01.01.2027 19:24)
+Vorher verstanden: Dieser Schritt verfeinert die visuellen Details der Glanz-Textur für atemberaubendere Sternpunkte, während die spektrale Neutralisierung (M292) code-seitig bereits implementiert ist (Grau-Textur + LinearSRGBColorSpace). Da keine Foto-Abnahme möglich ist, wird M292 nicht abgehakt; Risiko: Überoptimierung der Textur-Parameter könnte die farbneutrale Basis stören.
+
+Feinjustierung der Sterntextur-Parameter (weicherer Halo-Übergang, natürlichere Spikes-Falloff, erhöhter Kontrast im Kern) für mehr Brillanz ohne Blaustich; FRAGE zu CIE-Referenzwerten bleibt in spektralGlanz.js bestehen. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
