@@ -102,50 +102,25 @@ class Sternbild {
 }
 
 function erzeugeSternenhimmel(szene) {
-    const anzahl = 1100;
-    const positionen = new Float32Array(anzahl * 3);
-    const farben = new Float32Array(anzahl * 3);
-    const palette = [
-        new THREE.Color(0xeaf2ff),
-        new THREE.Color(0xfff4dc),
-        new THREE.Color(0xbcd6ff),
-        new THREE.Color(0xffdfc4)
-    ];
+    const anzahl = 1000;
+    const geo = new THREE.SphereGeometry(0.12, 8, 8);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
+    hintergrundSterne = new THREE.InstancedMesh(geo, mat, anzahl);
+
+    const dummy = new THREE.Object3D();
+    const palette = [0xeaf2ff, 0xfff4dc, 0xbcd6ff, 0xffdfc4];
 
     for (let i = 0; i < anzahl; i++) {
-        // Gleichmäßig auf einer Kugeloberfläche in der Ferne verteilen
-        const u = Math.random();
-        const v = Math.random();
-        const theta = 2 * Math.PI * u;
-        const phi = Math.acos(2 * v - 1);
-        const r = 24 + Math.random() * 48;
-
-        positionen[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        positionen[i * 3 + 1] = r * Math.cos(phi);
-        positionen[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-        const c = palette[i % palette.length];
-        const hell = 0.55 + Math.random() * 0.45;
-        farben[i * 3] = c.r * hell;
-        farben[i * 3 + 1] = c.g * hell;
-        farben[i * 3 + 2] = c.b * hell;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(Math.random() * 2 - 1);
+        const r = 25 + Math.random() * 45;
+        dummy.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+        const s = 0.2 + Math.random() * 0.5;
+        dummy.scale.set(s, s, s);
+        dummy.updateMatrix();
+        hintergrundSterne.setMatrixAt(i, dummy.matrix);
+        hintergrundSterne.setColorAt(i, new THREE.Color(palette[i % 4]));
     }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
-
-    const mat = new THREE.PointsMaterial({
-        size: 0.34,
-        map: erzeugePunktTextur(false),
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.45,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-    });
-
-    hintergrundSterne = new THREE.Points(geo, mat);
     szene.add(hintergrundSterne);
 }
 
