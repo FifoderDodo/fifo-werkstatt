@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292-Code verfeinert: Textur nutzt gamma-korrigierte Luminanz (LinearSRGBColorSpace), schärferer Kern (exp-48), seidenweicherer Halo (pow-7.2), natürlichere Spikes (Falloff 3.2/40) + Anisotropie-Filter. Foto-Abnahme für M292 weiterhin ausstehend; CIE-Referenzwerte für OBAFGKM-Farben fehlen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente.
+M292-Implementierung geprüft: Spektrale Glanz-Textur ist reines Grau (Luminanz) mit LinearSRGBColorSpace für farbechte OBAFGKM-Vertex-Farben; Foto-Abnahme noch ausstehend, Haken ungesetzt. CIE-Referenzwerte für Sternklassen-Farben (OBAFGKM_KLASSEN.farbe) bleiben offen (FRAGE in spektralGlanz.js). Nächster Fokus: M293 Perlin-Noise-Nebel-Filamente oder CIE-Daten-Recherche.
