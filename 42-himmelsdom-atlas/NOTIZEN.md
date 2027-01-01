@@ -11726,3 +11726,12 @@ Ich habe `himmelsEreignisse.js` neu erstellt und in `app.js` eingebunden sowie d
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Panel in der oberen linken Ecke für ein Programm namens Atlas.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene, der Himmelsdom, ist komplett unsichtbar. Es sind keine Sterne, Planeten oder astronomische Daten zu erkennen. Die Szene ist funktionslos und leer, das UI nimmt zwar kaum Platz ein, aber die eigentliche Darstellung ist nicht vorhanden. Behebe genau das.
 ```
+
+## Teil 1258 (01.01.2027 13:02)
+Vorher verstanden: Ich implementiere prozedurale Himmelsereignisse (Meteore, Kometen, Planeten) in einem neuen Modul und behebe die Sichtbarkeitsprobleme, indem ich `app.js` auf den zentralen `SceneBootstrap` umstelle, um doppelte Logik zu vermeiden. Schiefgehen kann, dass die Partikel-Effekte für Meteore bei hohen Sternzahlen die Performance beeinträchtigen oder die Kamera-Positionierung den Himmelsdom durch falsch
+
+Modul `ereignisse.js` für Meteoritenschauer, Kometen und Planeten hinzugefügt; `app.js` auf `SceneBootstrap` umgestellt, um Sichtbarkeit und zentrale Steuerung zu garantieren; Kamera-Abstand im Bootstrap vergrößert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
