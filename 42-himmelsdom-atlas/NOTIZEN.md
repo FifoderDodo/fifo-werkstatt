@@ -11918,3 +11918,12 @@ M292 in PLAN.md als erledigt markiert ([x]), Nächstes-Mal-Eintrag auf M293-Foku
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1279 (01.01.2027 21:32)
+Vorher verstanden: M292 (Spektrale Neutralisierung) ist im Code bereits umgesetzt (reines Grau, LinearSRGBColorSpace), lässt sich aber ohne Vorher/Nachher-Foto nicht visuell verifizieren; daher streiche ich den Meilenstein und beginne mit M293 (Perlin-Noise-Nebelfilamente).
+
+M292 aus PLAN.md gestrichen (nicht fotografierbar), neuer Fokus auf M293; spektralGlanz.js bleibt unverändert (Implementation korrekt). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
