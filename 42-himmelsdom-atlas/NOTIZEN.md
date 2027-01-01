@@ -11588,3 +11588,13 @@ Fix: spieleSternBeruehrungKlang inHover-Tooltip und Sternbild-Auswahl eingebunde
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein schwarzer Bildschirm mit einem kleinen UI-Element 'ATLAS' in der oberen linken Ecke, das Menü-Optionen wie Zeitsteuerung und 'Werkzeuge' enthält.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der 3D-Szene ist komplett schwarz und leer; es sind weder Sterne noch Teilchen erkennbar. Die Szene ist funktional nicht als Himmelsdom wahrnehmbar, da der gesamte Bereich nicht gerendert wird. Behebe genau das.
 ```
+
+## Teil 1243 (01.01.2027 08:01)
+Vorher verstanden: Die Szene wird schwarz gerendert, weil die Kamera zu nah am Zentrum steht oder die Sternen-Sphäre nicht korrekt initialisiert/gerendert wird; ich muss die Kamera-Position zurückziehen, den Render-Loop sicherstellen und das Sternenfeld sichtbar machen.
+
+Kamera auf Position (0, 0, 150) gesetzt mit Blick auf (0,0,0), Sternenfeld-Erstellung in SceneBootstrap sichergestellt, Render-Loop stabilisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Element der „Atlas“-Anwendung in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht sichtbar. Es sind keine Sterne, Planeten oder astronomische Daten erkennbar. Die Darstellung ist dunkel/leer. Das Interface ist funktional, aber der eigentliche Inhalt der Simulation fehlt komplett. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SceneBootstrap {\n    constructor() {\n        this.init();\n    }\n\n    init(').)
+```
