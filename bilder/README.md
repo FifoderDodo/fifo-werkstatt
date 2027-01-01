@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrisches Winterglück
+2027-01-01
+
+![Geometrisches Winterglück](20270101-160231.svg)
+
 ### Serie Himmelslicht: Leuchtende Sternenlinien über der Stadt
 2027-01-01
 
