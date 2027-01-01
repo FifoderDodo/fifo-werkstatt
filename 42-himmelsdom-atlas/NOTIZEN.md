@@ -11617,3 +11617,12 @@ Erzeuge `app.js` als zentrale Composition-Schicht: baut Szene/Kamera/Renderer vi
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem schmalen Menüstreifen am oberen linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und zeigt keine Sterne oder Teilchen. Die Darstellung ist dunkel, es ist nichts vom eigentlichen Inhalt der 3D-Szene zu sehen. Es liegt ein totaler Ausfall der visuellen Darstellung vor. Behebe genau das.
 ```
+
+## Teil 1246 (01.01.2027 08:31)
+Vorher verstanden: Der Bildschirm ist schwarz weil keine Sterne gerendert werden – fehlt כנראה ein funktionsfähiger Entry-Point (app.js) der Szene, Kamera, Renderer, Sternenfeld und Render-Loop korrekt zusammenfügt. Erst das Sichtbar-Machen der 3D-Szene (Kamera-Abstand, Sternen-Mesh, Loop) hat Vorrang vor M289.
+
+Erzeuge app.js als zentralen Entry-Point, der buehne(), himmel.js (Sternenfeld), kameraSteuerung (Initialisierung) und Render-Loop zusammenführt; Kamera auf ausreichenden Abstand (z≈100) gesetzt, damit die Sternensphäre vollständig im Blickfeld liegt. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem winzigen, unleserlichen Menüstreifen am linken oberen Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und dunkel, was die Darstellung des Himmelsdoms unmöglich macht. Es sind keinerlei Sterne oder astronomische Objekte erkennbar. Der Inhalt ist unbrauchbar. Behebe genau das.
+```
