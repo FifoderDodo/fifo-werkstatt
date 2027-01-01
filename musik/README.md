@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Pfützen-Jazz](2027-01-01T17-39-04.mid) ([Noten](2027-01-01T17-39-04.json)) | 2027-01-01 | 8 s | 128 bpm | klavier, bass, trommel |
 | [Pfützen-Jazz](2027-01-01T17-31-28.mid) ([Noten](2027-01-01T17-31-28.json)) | 2027-01-01 | 9 s | 105 bpm | klavier, bass, trommel |
 | [Sternbild-Regen](2027-01-01T16-20-36.mid) ([Noten](2027-01-01T16-20-36.json)) | 2027-01-01 | 51 s | 76 bpm | klavier, bass, geige, glocken |
 | [Regenguss-Galopp](2027-01-01T15-36-50.mid) ([Noten](2027-01-01T15-36-50.json)) | 2027-01-01 | 17 s | 110 bpm | klavier, cello, glocken, floete, marimba, trommel |
