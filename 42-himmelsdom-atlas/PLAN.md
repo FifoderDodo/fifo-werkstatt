@@ -147,5 +147,11 @@
 - [x] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
 - [x] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 
+## Meilensteine Version 340 (Aktuell)
+- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
+- [ ] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
+- [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
+- [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
+
 ## Nächstes Mal
-M291 abgeschlossen: Adaptive Qualitätssteuerung (LOD/Shader/DPR für 30–144 Hz) mit HUD-Statusanzeige eingeführt, Sternpunkte geschärft und Kamera für ein nahtloses, balkenfreies Himmelsdom-Panorama nach oben ausgerichtet. Nächster Schritt: Galaktische Nebel-Verflechtungen und Astrolabium-Führungslinien vertiefen.
+M292 begonnen: Glanz-Profil neutralisiert, um die spektrale Monotonie zu brechen und Farbtreue der Sternklassen zu erhöhen. Nächster Schritt: Implementierung der organischen Nebel-Filamente (M293).
