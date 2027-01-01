@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Sternenregen-Euphorie
+2027-01-01
+
+![Sternenregen-Euphorie](20270101-160652.svg)
+
 ### Geometrisches Winterglück
 2027-01-01
 
