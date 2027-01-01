@@ -160,15 +160,15 @@ function _zeigeSpektralReferenzDemo() {
   if (window.__M292_demo_gezeigt) return;
   window.__M292_demo_gezeigt = true;
 
-  // Grobe CIE-nahe sRGB-Farben für Hauptreihensterne (OBAFGKM) – Näherungswerte
+  // Spektralklassen OBAFGKM mit klaren sRGB-Farben (von heiß-blau O bis kühl-rotorange M)
   const spektralFarben = [
-    { klasse: 'O', farbe: 0x9bb0ff, temp: 35000 },  // blau-weiß
-    { klasse: 'B', farbe: 0xaabfff, temp: 20000 },  // blau
-    { klasse: 'A', farbe: 0xcad7ff, temp: 8500 },   // weiß-blau
-    { klasse: 'F', farbe: 0xf8f7ff, temp: 6500 },   // weiß
-    { klasse: 'G', farbe: 0xfff4ea, temp: 5500 },   // gelb-weiß (Sonne)
-    { klasse: 'K', farbe: 0xffd2a0, temp: 4500 },   // orange
-    { klasse: 'M', farbe: 0xffcc6f, temp: 3000 }    // rot-orange
+    { klasse: 'O', farbe: 0x6b9cff, temp: 35000 },
+    { klasse: 'B', farbe: 0x8cb4ff, temp: 20000 },
+    { klasse: 'A', farbe: 0xc8dcff, temp: 8500 },
+    { klasse: 'F', farbe: 0xffffff, temp: 6500 },
+    { klasse: 'G', farbe: 0xffe8b0, temp: 5500 },
+    { klasse: 'K', farbe: 0xffa654, temp: 4200 },
+    { klasse: 'M', farbe: 0xff6230, temp: 3000 }
   ];
 
   const szene = window.__himmelsSzene;
@@ -182,84 +182,102 @@ function _zeigeSpektralReferenzDemo() {
   const anzahl = spektralFarben.length;
   const positionen = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
-  const groessen = new Float32Array(anzahl);
 
-  const abstand = 2.5;
+  const abstand = 4.2;
   const startX = -(anzahl - 1) * abstand / 2;
+  const refY = 6.0;
+  const refZ = 112.0;
 
   spektralFarben.forEach((s, i) => {
-    const x = startX + i * abstand;
-    const y = 12; // oberer Rand, gut sichtbar
-    const z = -8; // vor der Kamera
-    positionen[i * 3] = x;
-    positionen[i * 3 + 1] = y;
-    positionen[i * 3 + 2] = z;
+    positionen[i * 3] = startX + i * abstand;
+    positionen[i * 3 + 1] = refY;
+    positionen[i * 3 + 2] = refZ;
 
     const col = new THREE.Color(s.farbe);
     farben[i * 3] = col.r;
     farben[i * 3 + 1] = col.g;
     farben[i * 3 + 2] = col.b;
-
-    groessen[i] = 3.2; // deutlich größer als Hintergrundsterne
   });
 
   geometrie.setAttribute('position', new THREE.BufferAttribute(positionen, 3));
   geometrie.setAttribute('color', new THREE.BufferAttribute(farben, 3));
-  geometrie.setAttribute('size', new THREE.BufferAttribute(groessen, 1));
 
   const material = new THREE.PointsMaterial({
-    size: 1,
+    size: 11.0,
+    map: erzeugeSpektralGlanzTextur(),
     vertexColors: true,
     sizeAttenuation: true,
     transparent: true,
     depthWrite: false,
-    depthTest: true,
+    depthTest: false,
     blending: THREE.AdditiveBlending
   });
 
   const punkte = new THREE.Points(geometrie, material);
+  punkte.renderOrder = 1000;
   refGroup.add(punkte);
 
-  // Beschriftung als Sprite-Text (einfache Canvas-Textur pro Klasse)
-  const loader = new THREE.TextureLoader();
+  // Titel-Sprite über der Referenzreihe
+  const titelCanvas = document.createElement('canvas');
+  titelCanvas.width = 768;
+  titelCanvas.height = 64;
+  const tCtx = titelCanvas.getContext('2d');
+  tCtx.font = 'bold 26px Inter, system-ui, sans-serif';
+  tCtx.fillStyle = '#dceaff';
+  tCtx.textAlign = 'center';
+  tCtx.textBaseline = 'middle';
+  tCtx.fillText('OBAFGKM Spektralklassen · neutrale Glanz-Textur', 384, 32);
+  const titelTex = new THREE.CanvasTexture(titelCanvas);
+  titelTex.colorSpace = THREE.SRGBColorSpace;
+  const titelSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: titelTex, transparent: true, depthTest: false })
+  );
+  titelSprite.position.set(0, refY + 3.2, refZ);
+  titelSprite.scale.set(22.0, 1.85, 1);
+  titelSprite.renderOrder = 1000;
+  refGroup.add(titelSprite);
+
+  // Beschriftung als Sprite-Text pro Spektralklasse
   spektralFarben.forEach((s, i) => {
     const canvas = document.createElement('canvas');
     canvas.width = 128;
-    canvas.height = 48;
+    canvas.height = 64;
     const ctx = canvas.getContext('2d');
-    ctx.font = 'bold 28px Inter, system-ui, sans-serif';
-    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 34px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#' + s.farbe.toString(16).padStart(6, '0');
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(s.klasse, 64, 24);
+    ctx.fillText(s.klasse, 64, 32);
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     const spriteMat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
     const sprite = new THREE.Sprite(spriteMat);
-    sprite.position.set(startX + i * abstand, y - 1.2, z);
-    sprite.scale.set(1.8, 0.7, 1);
+    sprite.position.set(startX + i * abstand, refY - 2.6, refZ);
+    sprite.scale.set(2.8, 1.4, 1);
+    sprite.renderOrder = 1000;
     refGroup.add(sprite);
   });
 
   szene.add(refGroup);
 
-  // Sanftes Einblenden + Pulsieren für 10s, dann Ausblenden
-  let phase = 0;
-  const animiere = (dt) => {
+  // Sanftes Einblenden + Pulsieren für 12s, dann Ausblenden
+  const startZeit = performance.now();
+  const animiere = (jetzt) => {
     if (!refGroup.parent) return;
-    refGroup.userData.zeit += dt;
-    const t = refGroup.userData.zeit;
-    if (t < 1.0) {
-      material.opacity = Math.min(1, t * 2);
-      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = material.opacity; });
-    } else if (t < 10.0) {
-      const puls = 0.85 + Math.sin(t * 3) * 0.15;
-      material.opacity = puls;
-      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = puls; });
+    const t = (jetzt - startZeit) / 1000.0;
+    refGroup.userData.zeit = t;
+    if (t < 0.8) {
+      const alpha = Math.min(1, t / 0.8);
+      material.opacity = alpha;
+      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = alpha; });
     } else if (t < 12.0) {
-      const fade = 1 - (t - 10) / 2;
+      const puls = 0.92 + Math.sin(t * 3.0) * 0.08;
+      material.opacity = puls;
+      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = 1.0; });
+    } else if (t < 14.0) {
+      const fade = 1.0 - (t - 12.0) / 2.0;
       material.opacity = Math.max(0, fade);
-      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = fade; });
+      refGroup.children.forEach(c => { if (c.isSprite) c.material.opacity = Math.max(0, fade); });
     } else {
       szene.remove(refGroup);
       geometrie.dispose();
@@ -268,9 +286,9 @@ function _zeigeSpektralReferenzDemo() {
       window.removeEventListener('beforeunload', cleanup);
       return;
     }
-    requestAnimationFrame(animieren);
+    requestAnimationFrame(animiere);
   };
-  requestAnimationFrame(animieren);
+  requestAnimationFrame(animiere);
 
   const cleanup = () => {
     if (refGroup.parent) szene.remove(refGroup);
