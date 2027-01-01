@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Blaufrack im Regen
+2027-01-01
+
+![Blaufrack im Regen](20270101-132211.svg)
+
 ### Serie Himmelsdom: Funkelnde Winternacht
 2027-01-01
 
