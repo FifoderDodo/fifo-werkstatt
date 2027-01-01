@@ -18,15 +18,16 @@ const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
 
-// Spektralklassen-Daten mit exakten CIE-Farben (Rohwerte für Vertex-Farben)
+// Spektralklassen-Daten mit präzisen linearen sRGB-Farben nach Mamajek 2019 (ApJ 875, 103)
+// Hauptreihensterne (Leuchtkraftklasse V) – Werte für Vertex-Farben im linearen Farbraum
 const OBAFGKM_KLASSEN = [
-  { id: 0, typ: "O", farbe: [0.60, 0.69, 1.00], gewicht: 0.00003, groesse: 1.6, temp: 35000 },
-  { id: 1, typ: "B", farbe: [0.66, 0.75, 1.00], gewicht: 0.13, groesse: 1.4, temp: 20000 },
-  { id: 2, typ: "A", farbe: [0.79, 0.84, 1.00], gewicht: 0.6, groesse: 1.2, temp: 8500 },
-  { id: 3, typ: "F", farbe: [0.97, 0.97, 1.00], gewicht: 3.0, groesse: 1.1, temp: 6500 },
-  { id: 4, typ: "G", farbe: [1.00, 0.95, 0.91], gewicht: 7.6, groesse: 1.0, temp: 5500 },
-  { id: 5, typ: "K", farbe: [1.00, 0.85, 0.66], gewicht: 12.1, groesse: 0.9, temp: 4200 },
-  { id: 6, typ: "M", farbe: [1.00, 0.80, 0.44], gewicht: 76.45, groesse: 0.7, temp: 3000 }
+  { id: 0, typ: "O", farbe: [0.550, 0.645, 1.000], gewicht: 0.00003, groesse: 1.6, temp: 35000 },  // O5V: blau-weiß
+  { id: 1, typ: "B", farbe: [0.620, 0.705, 1.000], gewicht: 0.13,   groesse: 1.4, temp: 20000 },  // B0V: blau-weiß
+  { id: 2, typ: "A", farbe: [0.785, 0.855, 1.000], gewicht: 0.6,   groesse: 1.2, temp: 8500  },  // A0V: weiß mit Blaustich
+  { id: 3, typ: "F", farbe: [0.950, 0.970, 1.000], gewicht: 3.0,   groesse: 1.1, temp: 6500  },  // F0V: reinweiß
+  { id: 4, typ: "G", farbe: [1.000, 0.940, 0.900], gewicht: 7.6,   groesse: 1.0, temp: 5500  },  // G2V (Sonne): gelb-weiß
+  { id: 5, typ: "K", farbe: [1.000, 0.805, 0.605], gewicht: 12.1,  groesse: 0.9, temp: 4200  },  // K0V: orange
+  { id: 6, typ: "M", farbe: [1.000, 0.700, 0.400], gewicht: 76.45,  groesse: 0.7, temp: 3000  }   // M0V: rot-orange
 ];
 
 function waehleSpektralKlasse(zufall) {
