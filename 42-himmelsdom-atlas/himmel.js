@@ -16,15 +16,15 @@ const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
 
-// OBAFGKM Spektralklassen: [Klasse, RGB, Anteil-Gewicht, Basis-Groesse, Temp-Kelvin]
+// Spektralklassen-Daten mit exakten CIE-Farben (Rohwerte für Vertex-Farben)
 const OBAFGKM_KLASSEN = [
-  { id: 0, name: "O", farbe: [0.26, 0.58, 1.00], gewicht: 0.08, groesse: 3.8, temp: 42000 },
-  { id: 1, name: "B", farbe: [0.48, 0.76, 1.00], gewicht: 0.16, groesse: 3.2, temp: 20000 },
-  { id: 2, name: "A", farbe: [0.86, 0.94, 1.00], gewicht: 0.18, groesse: 2.6, temp: 8500 },
-  { id: 3, name: "F", farbe: [1.00, 0.98, 0.90], gewicht: 0.16, groesse: 2.3, temp: 6500 },
-  { id: 4, name: "G", farbe: [1.00, 0.86, 0.40], gewicht: 0.16, groesse: 2.6, temp: 5500 },
-  { id: 5, name: "K", farbe: [1.00, 0.54, 0.18], gewicht: 0.14, groesse: 2.9, temp: 4200 },
-  { id: 6, name: "M", farbe: [1.00, 0.26, 0.20], gewicht: 0.12, groesse: 3.1, temp: 3000 }
+  { id: 0, typ: "O", farbe: [0.60, 0.69, 1.00], gewicht: 0.00003, groesse: 1.6, temp: 35000 },
+  { id: 1, typ: "B", farbe: [0.66, 0.75, 1.00], gewicht: 0.13, groesse: 1.4, temp: 20000 },
+  { id: 2, typ: "A", farbe: [0.79, 0.84, 1.00], gewicht: 0.6, groesse: 1.2, temp: 8500 },
+  { id: 3, typ: "F", farbe: [0.97, 0.97, 1.00], gewicht: 3.0, groesse: 1.1, temp: 6500 },
+  { id: 4, typ: "G", farbe: [1.00, 0.95, 0.91], gewicht: 7.6, groesse: 1.0, temp: 5500 },
+  { id: 5, typ: "K", farbe: [1.00, 0.85, 0.66], gewicht: 12.1, groesse: 0.9, temp: 4200 },
+  { id: 6, typ: "M", farbe: [1.00, 0.80, 0.44], gewicht: 76.45, groesse: 0.7, temp: 3000 }
 ];
 
 function waehleSpektralKlasse(zufall) {
@@ -241,6 +241,10 @@ export function gibSpektralDaten() {
 
 export function gibMagnituden() {
   return _magnituden;
+}
+
+export function gibSternMeshRef() {
+  return _sternMeshRef;
 }
 
 export function erzeugeDoppelsternsysteme(szene) {
