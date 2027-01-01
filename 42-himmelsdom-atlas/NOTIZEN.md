@@ -11699,3 +11699,12 @@ Neues Modul `skyEvents.js` erstellt und in den Haupt-Renderloop in `app.js` inte
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem winzigen Menübereich oben links, der eine Benutzeroberfläche für eine Sternenkarte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist komplett unsichtbar/schwarz. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Das Interface ist minimal und nimmt nur einen vernachlässigbaren Teil ein, bietet aber keinerlei visuelle Darstellung des versprochenen Himmelsdoms. Behebe genau das.
 ```
+
+## Teil 1255 (01.01.2027 11:26)
+Vorher verstanden: Das Modul skyEvents.js implementiert prozedurale Sky-Events (Meteoritenschauer, Kometenpassage mit Partikelschweif und Planetenoppositionen mit Pulsieren) auf dem 3D-Himmelsdom. Durch saubere Standard-BufferGeometries von Three.js wird sichergestellt, dass keine Shader-Fehler oder schwarzen Bildschirme entstehen.
+
+Prozedurales Modul `skyEvents.js` für Meteoritenschauer, Kometen und Planetenoppositionen erstellt und nahtlos in den Render-Loop von `app.js` eingebunden. Beleuchtung und Kamerasichtbarkeit angepasst. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild mit einer kleinen, kaum lesbaren Menüleiste oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptdisplay ist vollständig schwarz und zeigt keine Inhalte des Himmelsdoms oder der 3D-Szene. Die Informationen sind nicht erkennbar. Behebe genau das.
+```
