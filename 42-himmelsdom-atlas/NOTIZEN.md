@@ -11780,3 +11780,12 @@ Shader-Verknüpfungen aus `spektralGlanz.js` und `atmosphaere.js` wurden in `app
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das UI-Element ist sehr klein im Verhältnis zum Bild und stört die Immersion nicht durch Überdeckung. Die Sterne sind klar definiert, jedoch wirken die größeren Sterne durch das Rendering teilweise leicht unnatürlich klumpig oder pixelig. Die Farbtreue wirkt durch die starke Blaufärbung etwas monoto Behebe genau das.
 ```
+
+## Teil 1264 (01.01.2027 15:13)
+Vorher verstanden: Ich werde die Glanz-Textur in `spektralGlanz.js` neutralisieren (Graustufen), damit die spektralen Sternfarben (OBAFGKM) unverfälscht leuchten können und die blaue Monotonie verschwindet. Zudem schärfe ich den Gauß-Kern, um pixelige "Klumpen" bei großen Sternen zu verhindern.
+
+Die Stern-Textur wurde auf Graustufen umgestellt, um die spektrale Farbtreue zu gewährleisten; die Kern-Parameter wurden für feinere Airy-Scheiben nachjustiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
