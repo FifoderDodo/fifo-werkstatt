@@ -238,18 +238,21 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
     varying float vPhase;
     varying float vT;
     void main() {
-      float kopf = fract(uZeit * 0.48 + vPhase * 0.35);
-      float welle = exp(-pow((vT - kopf) * 3.8, 2.0));
-      float kern = exp(-abs(vOffset) * 3.2);
-      float puls = 0.78 + 0.22 * sin(uZeit * 3.4 + vPhase * 12.0);
-      float enden = smoothstep(0.0, 0.08, vT) * smoothstep(1.0, 0.92, vT);
-      float alpha = uOp * kern * puls * enden * (0.35 + 0.65 * welle);
-      if (alpha < 0.015) discard;
-      vec3 startTon = mix(vec3(0.42, 0.78, 1.0), uFarbe, 0.35);
-      vec3 zielTon = mix(uFarbe, vec3(1.0, 0.93, 0.78), 0.45);
-      vec3 verlauf = mix(startTon, zielTon, vT);
-      vec3 farbe = mix(verlauf, vec3(1.0, 0.98, 0.92), welle * kern * 0.55);
-      gl_FragColor = vec4(farbe, clamp(alpha * 0.92, 0.0, 1.0));
+      float kopf = fract(uZeit * 0.42 + vPhase * 0.28);
+      float welle = exp(-pow((vT - kopf) * 3.2, 2.0));
+      float kern = exp(-abs(vOffset) * 2.6);
+      float puls = 0.82 + 0.18 * sin(uZeit * 4.2 + vPhase * 24.0);
+      float enden = smoothstep(0.0, 0.12, vT) * smoothstep(1.0, 0.88, vT);
+      float alpha = uOp * kern * puls * enden * (0.3 + 0.7 * welle);
+      if (alpha < 0.012) discard;
+      vec3 startTon = mix(vec3(0.38, 0.72, 1.0), uFarbe, 0.42);
+      vec3 zielTon = mix(uFarbe, vec3(1.0, 0.95, 0.82), 0.52);
+      vec3 mittelTon = mix(vec3(0.55, 0.85, 1.0), uFarbe, 0.65);
+      vec3 verlauf = vT < 0.5
+        ? mix(startTon, mittelTon, vT * 2.0)
+        : mix(mittelTon, zielTon, (vT - 0.5) * 2.0);
+      vec3 farbe = mix(verlauf, vec3(1.0, 0.99, 0.94), welle * kern * 0.48);
+      gl_FragColor = vec4(farbe, clamp(alpha * 0.95, 0.0, 1.0));
     }
   `;
 
@@ -319,15 +322,15 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
       uniforms: {
         uZeit: { value: 0 },
         uOp: { value: 1.0 },
-        uFarbe: { value: farbe.clone().lerp(new THREE.Color(0xffffee), 0.55) }
+        uFarbe: { value: farbe.clone().lerp(new THREE.Color(0xffffee), 0.52) }
       },
       vertexShader: `
         uniform float uZeit;
         varying float vPuls;
         void main() {
-          vPuls = 0.9 + 0.1 * sin(uZeit * 3.5);
+          vPuls = 0.92 + 0.08 * sin(uZeit * 3.8);
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp(2400.0 / max(22.0, length(mvPos.xyz)), 14.0, 38.0) * vPuls;
+          gl_PointSize = clamp(2600.0 / max(24.0, length(mvPos.xyz)), 15.0, 40.0) * vPuls;
           gl_Position = projectionMatrix * mvPos;
         }
       `,
@@ -339,16 +342,16 @@ export function erzeugeLichtPfad(startStern, zielStern, szene, optionen = {}) {
         void main() {
           vec2 uv = (gl_PointCoord - 0.5) * 2.0;
           float r = length(uv);
-          float kern = exp(-r * r * 30.0);
-          float ring = smoothstep(0.54, 0.40, r) * 0.24;
-          float hauptSpikes = max(smoothstep(0.042, 0.008, abs(uv.x)), smoothstep(0.042, 0.008, abs(uv.y))) * exp(-r * 2.6) * 0.55;
+          float kern = exp(-r * r * 28.0);
+          float ring = smoothstep(0.58, 0.42, r) * 0.22;
+          float hauptSpikes = max(smoothstep(0.038, 0.007, abs(uv.x)), smoothstep(0.038, 0.007, abs(uv.y))) * exp(-r * 2.4) * 0.58;
           vec2 rotUv = vec2(uv.x * 0.7071 - uv.y * 0.7071, uv.x * 0.7071 + uv.y * 0.7071);
-          float nebenSpikes = max(smoothstep(0.032, 0.006, abs(rotUv.x)), smoothstep(0.032, 0.006, abs(rotUv.y))) * exp(-r * 3.8) * 0.28;
-          float puls = 0.90 + 0.10 * sin(uZeit * 3.0);
+          float nebenSpikes = max(smoothstep(0.030, 0.005, abs(rotUv.x)), smoothstep(0.030, 0.005, abs(rotUv.y))) * exp(-r * 3.6) * 0.32;
+          float puls = 0.92 + 0.08 * sin(uZeit * 2.8);
           float alpha = uOp * vPuls * puls * (kern + ring + hauptSpikes + nebenSpikes);
-          if (alpha < 0.02) discard;
-          vec3 finaleFarbe = mix(uFarbe, vec3(1.0, 0.98, 0.92), clamp(kern * 0.75 + hauptSpikes * 0.35, 0.0, 1.0));
-          gl_FragColor = vec4(finaleFarbe, clamp(alpha * 0.92, 0.0, 1.0));
+          if (alpha < 0.018) discard;
+          vec3 finaleFarbe = mix(uFarbe, vec3(1.0, 0.99, 0.94), clamp(kern * 0.78 + hauptSpikes * 0.32, 0.0, 1.0));
+          gl_FragColor = vec4(finaleFarbe, clamp(alpha * 0.95, 0.0, 1.0));
         }
       `,
       transparent: true,
