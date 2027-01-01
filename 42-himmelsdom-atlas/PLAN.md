@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292 abgeschlossen: Neutrale Airy-Disk-Texture als Point-Texture eingebunden, Weiß-Core-Mix entfernt, Vertex-Farben (OBAFGKM) werden nun farbecht ohne Blaustich gerendert. Nächster Schritt: Perlin-Noise-Nebel-Filamente entlang der Milchstraße (M293).
+spektralGlanz.js geprüft: Textur ist rein Grau (Luminanz), Vertex-Farben werden im Shader ohne Weiß-Mix übergeben – Neutralisierung implementiert. CIE-Farbwerte der OBAFGKM-Klassen in himmel.js sind Näherungen; exakte Referenzwerte (Pickles/Mamajek) fehlen (FRAGE notiert). Nächster Schritt: Perlin-Noise-Nebel-Filamente entlang der Milchstraße (M293).
