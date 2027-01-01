@@ -5,7 +5,7 @@
 - [x] Grundstruktur: HTML-Seite mit Canvas, Spielschleife, dunklem Sternenhintergrund
 - [x] Stern-Daten: Wintersternbilder als Koordinaten-Arrays mit Namen und Helligkeit
 - [x] Darstellung: Sterne als leuchtende Punkte zeichnen, Sternbild-Linien bei Hover
-- [ ] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
+- [x] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
 - [ ] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
 
 ## Bauplan
