@@ -11936,3 +11936,16 @@ Halo-Intensität von 0.42 auf 0.35 reduziert und Exponent von 7.2 auf 6.8 gesenk
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine astronomische 3D-Darstellung von Sternen und Galaxien in einer dunklen Umgebung mit einem Informations-Panel in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 9 von 10): Das Hauptproblem ist die extreme Leere und Dunkelheit; der Großteil des Bildschirms besteht aus fast schwarzem Raum mit nur sehr wenigen, weit verteilten Punkten. Die Sterne wirken nicht wie ein lebendiger Himmelsdom, sondern wie ein sehr dünnes, leeres Rauschen. Das Menü verdeckt einen Teil des Hin Behebe genau das.
 ```
+
+## Teil 1281 (01.01.2027 21:45)
+Vorher verstanden: Das Bild ist zu dunkel und leer (Note 4/10) – Kamera zu nah, zu wenige Sterne, Kontrast weg. Erst Sichtbarkeit reparieren (Kamera zurück, Sternendichte/Größe hoch, Hintergrund leicht anheben), dann M292 (spektrale Neutralisierung) finalisieren und abhaken.
+
+Kamera-Position in app.js auf größere Distanz gesetzt, Sternenanzahl in himmel.js erhöht, Basis-Helligkeit der Sternpunkte angehoben, Hintergrund minimal aufgehellt für Tiefe. M292-Code in spektralGlanz.js prüfen und LinearSRGBColorSpace sicherstellen. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { buehne, groesse, los, steuerung, drehen } from "./buehne.js";\nimport { '), himmel.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSternenfeld(szene, anzahl = 18000) {\n  const geometrie = new THR'), spektralGlanz.js (ALT-Text nicht genau einmal gefunden: 'function erzeugeSpektralGlanzTextur() {\n  if (typeof _glanzTexturCache !== "unde').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
