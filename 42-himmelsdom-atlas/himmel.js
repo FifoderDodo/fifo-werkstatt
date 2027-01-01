@@ -41,12 +41,12 @@ function waehleSpektralKlasse(zufall) {
 
 // M284: Magnitude aus Spektralklasse + Distanz + Zufall (realistische Verteilung)
 function berechneMagnitude(klasse, distanz, istKatalogStern) {
-  const absMagBasis = [ -4.5, -2.0, 0.5, 2.5, 4.0, 5.5, 8.0 ][klasse.id]; // O..M
+  const absMagBasis = [ -3.5, -2.2, -1.0, 0.0, 0.8, 1.4, 2.0 ][klasse.id]; // O..M
   const distMod = 5.0 * Math.log10(distanz / 10.0);
   let mag = absMagBasis + distMod;
-  if (istKatalogStern) mag -= 1.5; // Hauptsterne heller
-  mag += (Math.random() - 0.5) * 0.8; // Streuung
-  return Math.max(-2.5, Math.min(10.0, mag));
+  if (istKatalogStern) mag -= 2.4; // Hauptsterne heller
+  mag += (Math.random() - 0.5) * 1.4; // Streuung
+  return Math.max(-2.5, Math.min(6.5, mag));
 }
 
             // M284: Magnitude -> scheinbare Größe (PointSize-Basis)
@@ -103,7 +103,7 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
     positionen[i * 3 + 2] = z;
     _sternPositionen.push(new THREE.Vector3(x, y, z));
 
-    const klasse = waehleSpektralKlasse(Math.random());
+    const klasse = waehleSpektralKlasse(Math.random() * 100);
     spektral[i] = klasse.id;
     tempArr[i] = klasse.temp;
     _spektralDaten.push(klasse.id);
