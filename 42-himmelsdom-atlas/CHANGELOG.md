@@ -1237,3 +1237,7 @@
 ## Version 306 – 31.12.2026
 - Meilenstein: M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 - Export-Alias `aktualisiereLichtPfade` in `katalogDaten.js` hinzugefügt, damit bestehende Imports (z. B. dynamische) laufen; das Tracing über `erzeugeInteraktiveReiselinie` bleibt unverändert und funktionsfähig. Den Fehler gleich repariert.
+
+## Version 307 – 01.01.2027
+- Meilenstein: M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
+- Shader-Parameter für Farbverlauf, Pulsfrequenz und Spike-Harmonik im Lichtpfad verfeinert; Kernbreite leicht erhöht für weichere Übergänge.
