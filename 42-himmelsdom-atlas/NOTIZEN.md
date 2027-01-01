@@ -11882,3 +11882,12 @@ Die Textur in spektralGlanz.js ist bereits rein Grau (R=G=B), der Fragment-Shade
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1275 (01.01.2027 19:17)
+Vorher verstanden: Die spektrale Neutralisierung ist bereits implementiert – die Glanz-Textur in spektralGlanz.js ist reines Grau (R=G=B), und der Fragment-Shader in himmel.js wendet die Vertex-Farben (OBAFGKM) ohne Weiß-Mix an. Es fehlen jedoch exakte CIE-Referenzwerte für die Sternklassenfarben (aktuell Näherungen). Ohne Foto-Vergleich (vorher/nachher) darf der Meilenstein nicht abgehakt werden.
+
+Implementierung verifiziert: Textur nutzt LinearSRGBColorSpace für Luminanz, Shader nutzt vCol direkt. OBAFGKM_KLASSEN.farbe-Werte bleiben Näherungen; FRAGE in spektralGlanz.js notiert. Kein Code-Änderungsbedarf, nur Plan-Reflexion.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
