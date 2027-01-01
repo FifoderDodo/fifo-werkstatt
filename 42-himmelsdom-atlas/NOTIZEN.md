@@ -11852,3 +11852,12 @@ erzeugeSpektralGlanzTextur() vollständig neu geschrieben: reine Grauwert-Airy-D
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1272 (01.01.2027 18:13)
+Vorher verstanden: Der Meilenstein M292 verlangt die spektrale Neutralisierung der Glanz-Textur, damit OBAFGKM-Sternklassen ihre echten Farben zeigen ohne Blaustich. Aktuell nutzt der Sternenfeld-Shader in himmel.js ein rein prozedurales Glanz-Profil (Core/Halo/Spikes) und mischt den Kern mit Weiß auf (`mix(vCol, vec3(1.0), ...)`), was die Spektralfarben entfärbt und einen Blaustich erzeugt. Die neutrale Grauwert-Ai
+
+Import von `erzeugeSpektralGlanzTextur` hinzugefügt, Textur als Uniform `uPointTexture` in den Shader-Materialien eingebunden, Fragment-Shader auf Texture-Sampling umgestellt (neutrale Airy-Disk), Weiß-Mischung entfernt, Spikes prozedural beibehalten, Vertex-Farben werden nun farbecht durchgereicht. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
