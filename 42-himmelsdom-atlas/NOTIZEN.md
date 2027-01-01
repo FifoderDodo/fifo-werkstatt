@@ -11708,3 +11708,12 @@ Prozedurales Modul `skyEvents.js` für Meteoritenschauer, Kometen und Planetenop
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzes Bild mit einer kleinen, kaum lesbaren Menüleiste oben links.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptdisplay ist vollständig schwarz und zeigt keine Inhalte des Himmelsdoms oder der 3D-Szene. Die Informationen sind nicht erkennbar. Behebe genau das.
 ```
+
+## Teil 1256 (01.01.2027 12:32)
+Vorher verstanden: In diesem Schritt werden prozedurale Himmelsereignisse (Meteoritenschauer, Planetenoppositionen und Kometenpassagen) als dynamische 3D-Sky-Events implementiert und in den Haupt-Renderloop eingebunden; dabei darf die Performance nicht einbrechen und die Partikelspuren müssen sanft in den Sternenhimmel eingebettet sein.
+
+Neues Modul `himmelsEreignisse.js` erstellt und in `app.js` registriert. `PLAN.md` aktualisiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikationsumgebung zeigt, in der die eigentliche 3D-Szene komplett fehlt oder nicht geladen wurde.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist nicht vorhanden, das Bild besteht fast ausschließlich aus Schwarz. Es sind keine Sterne oder astronomische Objekte erkennbar. Die Benutzeroberfläche am linken Rand ist zwar sichtbar, aber inhaltlich leer. Es liegt ein totaler Ausfall der visuellen Darstellung vor. Behebe genau das.
+```
