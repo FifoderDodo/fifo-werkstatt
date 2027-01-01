@@ -145,7 +145,7 @@
 - [x] Politur: Visuelle Bereinigung – unteren schwarzen Balken (verstecktes Perf-Panel/Registry) entfernen, HUD-Glastransparenz harmonisieren, tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & doppelte Shader-Registry (SceneBootstrap + index.html) beseitigen, atmosphaere.js-Proxy-Platzhalter aufräumen; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
 - [x] M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
 - [x] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
-- [ ] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
+- [x] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 
 ## Nächstes Mal
-M290 abgeschlossen: Meteoritenschauer mit kontinuierlichen Leuchtspuren, Planetenoppositionen (Mars, Jupiter, Saturn) mit pulsierenden Auren und Kometenpassage mit Fächerschweif prozedural inszeniert. Nächster Schritt: M291 (Adaptive Qualitätsstufen).
+M291 abgeschlossen: Adaptive Qualitätssteuerung (LOD/Shader/DPR für 30–144 Hz) mit HUD-Statusanzeige eingeführt, Sternpunkte geschärft und Kamera für ein nahtloses, balkenfreies Himmelsdom-Panorama nach oben ausgerichtet. Nächster Schritt: Galaktische Nebel-Verflechtungen und Astrolabium-Führungslinien vertiefen.
