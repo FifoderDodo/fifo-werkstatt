@@ -51,9 +51,83 @@
           speed: Math.random() * 0.02 + 0.005
         });
       }
-      // Wintersternbilder-Daten (Platzhalter – kommen in Schritt 2)
-      Z.sternbilder = [];
-      console.log('kommt noch: sternbilderLaden');
+
+      // Wintersternbilder-Daten: Koordinaten relativ zu Canvas-Mitte (200,200)
+      // mag = scheinbare Helligkeit (kleiner = heller), wird für Radius genutzt
+      Z.sternbilder = [
+        {
+          name: "Orion",
+          latein: "Orion",
+          farbe: "#ff8844",
+          sterne: [
+            { name: "Beteigeuze", x: -60, y: -80, mag: 0.5, farbe: "#ff7744" },
+            { name: "Rigel", x: 70, y: 90, mag: 0.13, farbe: "#77b5ff" },
+            { name: "Bellatrix", x: 40, y: -70, mag: 1.6, farbe: "#88c4ff" },
+            { name: "Mintaka", x: -10, y: -10, mag: 2.2, farbe: "#aaccff" },
+            { name: "Alnilam", x: 0, y: 0, mag: 1.7, farbe: "#99bbff" },
+            { name: "Alnitak", x: 10, y: 10, mag: 1.8, farbe: "#99ccff" },
+            { name: "Saiph", x: -40, y: 80, mag: 2.1, farbe: "#88bbff" },
+            { name: "Meissa", x: 5, y: -95, mag: 3.3, farbe: "#bbd4ff" }
+          ],
+          linien: [[0, 2], [2, 4], [4, 5], [5, 6], [6, 3], [3, 1], [1, 4], [0, 7]]
+        },
+        {
+          name: "Großer Wagen",
+          latein: "Ursa Major",
+          farbe: "#ffcc66",
+          sterne: [
+            { name: "Dubhe", x: -180, y: -120, mag: 1.8, farbe: "#ffcc66" },
+            { name: "Merak", x: -180, y: -40, mag: 2.3, farbe: "#ffcc66" },
+            { name: "Phecda", x: -100, y: -30, mag: 2.4, farbe: "#ffcc66" },
+            { name: "Megrez", x: -110, y: 20, mag: 3.3, farbe: "#ffcc66" },
+            { name: "Alioth", x: -50, y: 30, mag: 1.8, farbe: "#ffcc66" },
+            { name: "Mizar", x: 10, y: 40, mag: 2.2, farbe: "#ffcc66" },
+            { name: "Alkaid", x: 70, y: 60, mag: 1.9, farbe: "#ffcc66" }
+          ],
+          linien: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]]
+        },
+        {
+          name: "Kassiopeia",
+          latein: "Cassiopeia",
+          farbe: "#ff99cc",
+          sterne: [
+            { name: "Schedar", x: 160, y: -140, mag: 2.2, farbe: "#ff99cc" },
+            { name: "Caph", x: 220, y: -130, mag: 2.3, farbe: "#ff99cc" },
+            { name: "Gamma Cas", x: 190, y: -80, mag: 2.2, farbe: "#ff99cc" },
+            { name: "Ruchbah", x: 150, y: -60, mag: 2.7, farbe: "#ff99cc" },
+            { name: "Segin", x: 110, y: -70, mag: 3.4, farbe: "#ff99cc" }
+          ],
+          linien: [[0, 1], [1, 2], [2, 3], [3, 4]]
+        },
+        {
+          name: "Stier",
+          latein: "Taurus",
+          farbe: "#ffaa77",
+          sterne: [
+            { name: "Aldebaran", x: -120, y: 100, mag: 0.9, farbe: "#ff8844" },
+            { name: "Elnath", x: -30, y: 30, mag: 1.7, farbe: "#ffaa77" },
+            { name: "Zeta Tau", x: -60, y: 50, mag: 3.0, farbe: "#ffaa77" },
+            { name: "Theta1 Tau", x: -140, y: 80, mag: 3.8, farbe: "#ffaa77" },
+            { name: "Theta2 Tau", x: -150, y: 90, mag: 3.4, farbe: "#ffaa77" },
+            { name: "Ain", x: -130, y: 120, mag: 3.5, farbe: "#ffaa77" }
+          ],
+          linien: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 2]]
+        },
+        {
+          name: "Zwillinge",
+          latein: "Gemini",
+          farbe: "#88ffbb",
+          sterne: [
+            { name: "Castor", x: 80, y: -20, mag: 1.6, farbe: "#88ffbb" },
+            { name: "Pollux", x: 130, y: 30, mag: 1.1, farbe: "#ffcc66" },
+            { name: "Alhena", x: 150, y: 100, mag: 1.9, farbe: "#88ffbb" },
+            { name: "Wasat", x: 110, y: 60, mag: 3.5, farbe: "#88ffbb" },
+            { name: "Mebsuta", x: 50, y: 20, mag: 3.1, farbe: "#88ffbb" },
+            { name: "Tejat", x: 60, y: 80, mag: 2.9, farbe: "#88ffbb" }
+          ],
+          linien: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 5], [5, 3]]
+        }
+      ];
     }
 
     // === UPDATE ===
