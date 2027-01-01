@@ -11626,3 +11626,12 @@ Erzeuge app.js als zentralen Entry-Point, der buehne(), himmel.js (Sternenfeld),
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein nahezu komplett schwarzer Bildschirm mit einem winzigen, unleserlichen Menüstreifen am linken oberen Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und dunkel, was die Darstellung des Himmelsdoms unmöglich macht. Es sind keinerlei Sterne oder astronomische Objekte erkennbar. Der Inhalt ist unbrauchbar. Behebe genau das.
 ```
+
+## Teil 1247 (01.01.2027 08:41)
+Vorher verstanden: Die Szene ist schwarz, weil die Kamera zu nah am Zentrum steht oder der Render-Loop nicht richtig läuft – Sterne bei ~70-100 Einheiten Distanz werden nicht gerendert. Erst die Kamera auf z≈120 zurückziehen, auf (0,0,0) ausrichten und den Render-Loop sauber starten, dann ist der Sternenhimmel sichtbar.
+
+Neues app.js als zentralen Entry-Point angelegt, das buehne() nutzt, Kamera korrekt positioniert (0,0,120), Sternenfeld erzeugt und los() startet – damit die Szene sofort sichtbar wird. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzes Bild, das eine astronomische Applikation oder Simulation darstellt. Lediglich am linken Rand sind einige wenige UI-Elemente wie '). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Das Hauptproblem ist der komplette Mangel an Inhalten in der 3D-Szene. Es sind keine Sterne, Planeten oder Teilchen sichtbar. Das Bild wirkt nicht wie eine Szene, sondern wie ein technischer Fehlerzustand. Die UI nimmt zwar nur einen kleinen Teil ein, aber da das Hauptdarstellungsfeld komplett schwa Behebe genau das.
+```
