@@ -11771,3 +11771,12 @@ Ich habe `app.js` zum zentralen Knotenpunkt ausgebaut, der alle Update-Zyklen st
 ```
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
 ```
+
+## Teil 1263 (01.01.2027 15:04)
+Vorher verstanden: Ich integriere die Shader-Initialisierungen für Spektralglanz und Atmosphäre direkt in den Render-Loop der `app.js`, um die visuelle Brillanz der Sterne und das Dom-Leuchten zu reaktivieren. Zudem starte ich Version 340 des Plans mit Fokus auf galaktische Nebel-Strukturen.
+
+Shader-Verknüpfungen aus `spektralGlanz.js` und `atmosphaere.js` wurden in `app.js` eingebunden und die Kamera-Position für ein besseres Panorama-Erlebnis optimiert. FRAGE: Benötigt `initialisiereAtmosphaereUniforms` ein spezifisches Pipeline-Objekt oder reicht die Übergabe des Renderers? (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Das UI-Element ist sehr klein im Verhältnis zum Bild und stört die Immersion nicht durch Überdeckung. Die Sterne sind klar definiert, jedoch wirken die größeren Sterne durch das Rendering teilweise leicht unnatürlich klumpig oder pixelig. Die Farbtreue wirkt durch die starke Blaufärbung etwas monoto Behebe genau das.
+```
