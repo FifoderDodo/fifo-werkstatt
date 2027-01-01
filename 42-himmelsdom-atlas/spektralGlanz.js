@@ -44,12 +44,12 @@ export function erzeugeSpektralGlanzTextur() {
       const spikeY = Math.exp(-cdy * 35.0) * Math.exp(-cdx * 4.0);
       const spikes = (spikeX + spikeY) * 0.35;
 
-      // Harmonische Gesamthelligkeit
+      // Harmonische Gesamthelligkeit für reinweiße Basis ohne Blaustich (M292)
       const summe = Math.min(1.0, core + halo + spikes);
 
-      // Neutrale Graustufen-Überblendung ermöglicht korrekte Darstellung der spektralen Sternfarben (OBAFGKM) via Vertex-Color
-      const helligkeit = Math.min(255, Math.floor((core * 1.0 + halo * 0.9 + spikes * 0.95) * 255));
-      const alpha = Math.min(255, Math.floor(summe * 255));
+      // Konsistente Graustufen-Überblendung für maximale Farbtreue der OBAFGKM-Klassen
+      const helligkeit = Math.min(255, Math.floor(summe * 255));
+      const alpha = helligkeit;
 
       data[idx] = helligkeit;
       data[idx + 1] = helligkeit;
