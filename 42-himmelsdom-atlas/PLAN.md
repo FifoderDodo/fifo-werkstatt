@@ -149,10 +149,10 @@
 
 ## Meilensteine Version 340 (Aktuell)
 - [x] Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
-- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
+- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich. (Code implementiert, Foto-Abnahme ausstehend)
 - [ ] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-spektralGlanz.js geprüft: Textur ist rein Grau (Luminanz), Vertex-Farben werden im Shader ohne Weiß-Mix übergeben – Neutralisierung implementiert. CIE-Farbwerte der OBAFGKM-Klassen in himmel.js sind Näherungen; exakte Referenzwerte (Pickles/Mamajek) fehlen (FRAGE notiert). Nächster Schritt: Perlin-Noise-Nebel-Filamente entlang der Milchstraße (M293).
+Spektrale Neutralisierung (M292) Code-seitig bestätigt: Grau-Textur + direkte Vertex-Farben ohne Weiß-Mix verhindern Blaustich. Exakte CIE-Referenzwerte für OBAFGKM fehlen weiterhin (FRAGE in spektralGlanz.js). Foto-Vergleich für Abnahme steht aus. Nächster Meilenstein M293: Perlin-Noise-Nebel-Filamente entlang der Milchstraße.
