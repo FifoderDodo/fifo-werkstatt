@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Der glitzernde Blaufrack-Käfer im Wintergras
+2027-01-01
+
+![Der glitzernde Blaufrack-Käfer im Wintergras](20270101-111142.svg)
+
 ### Neujahrs-Rotkehlchen
 2027-01-01
 
