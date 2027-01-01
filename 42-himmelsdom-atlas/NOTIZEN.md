@@ -11927,3 +11927,12 @@ M292 aus PLAN.md gestrichen (nicht fotografierbar), neuer Fokus auf M293; spektr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1280 (01.01.2027 21:39)
+Vorher verstanden: Ich passe die Halo-Parameter in der spektralen Glanz-Textur sanft an (etwas schwächerer Halo, weichere Ausblendung), damit die Sternpunkte ruhiger und weniger "überstrahlt" wirken, ohne die spektrale Neutralität (reines Grau/Luminanz) zu verletzen; Risiko: zu schwacher Halo lässt Sterne flach wirken, zu starker Halo erzeugt wieder Klumpen.
+
+Halo-Intensität von 0.42 auf 0.35 reduziert und Exponent von 7.2 auf 6.8 gesenkt für weicheren, organischeren Abfall; Kern und Spikes unverändert, LinearSRGBColorSpace bleibt erhalten. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine astronomische 3D-Darstellung von Sternen und Galaxien in einer dunklen Umgebung mit einem Informations-Panel in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 4 statt 9 von 10): Das Hauptproblem ist die extreme Leere und Dunkelheit; der Großteil des Bildschirms besteht aus fast schwarzem Raum mit nur sehr wenigen, weit verteilten Punkten. Die Sterne wirken nicht wie ein lebendiger Himmelsdom, sondern wie ein sehr dünnes, leeres Rauschen. Das Menü verdeckt einen Teil des Hin Behebe genau das.
+```
