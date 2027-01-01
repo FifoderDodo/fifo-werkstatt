@@ -11547,3 +11547,17 @@ In `katalogDaten.js` die `erzeugeLichtPfad`-Shader grundlegend überarbeitet: w�
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1239 (01.01.2027 00:54, von Fifos KI)
+Vorher verstanden: M288 verlangt veredelte Lichtstrahl-Ästhetik (organische Farbverläufe, Pulsation, harmonische Spikes) bei Sternbild-Reisen sichtbar zu machen – aktuell läuft die Animation nur bei Nutzerklick, daher automatischer Demo-Start nach 3 s ohne Interaktion. Risiko: Initialisierungsreihenfolge (Store, Scene, Kamera) muss stehen, sonst wirft der Auto-Trigger Fehler.
+
+In `app.js` Auto-Demo nach 3 s ergänzt, die per Store-Event `FOKUS_WECHSEL` einen Sternbild-Wechsel auslöst und so den Lichtstrahl-Shader (bereits in `katalogDaten.js` veredelt) sichtbar macht. Kein neuer Shader-Code nötig, nur der Trigger. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: "import { SceneBootstrap } from './SceneBootstrap.js';\nimport { buehne, los, steu").)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
