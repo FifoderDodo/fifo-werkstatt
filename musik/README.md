@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas-Siegesschrei](2027-01-01T20-05-10.mid) ([Noten](2027-01-01T20-05-10.json)) | 2027-01-01 | 8 s | 128 bpm | klavier, bass, glocken, trommel |
 | [Atlas-Siegesschrei](2027-01-01T19-58-24.mid) ([Noten](2027-01-01T19-58-24.json)) | 2027-01-01 | 9 s | 105 bpm | klavier, cello, glocken, trommel |
 | [Sternenflug-Fantasie](2027-01-01T19-03-11.mid) ([Noten](2027-01-01T19-03-11.json)) | 2027-01-01 | 35 s | 110 bpm | klavier, bass, glocken, trommel |
 | [Sternenflug-Fantasie](2027-01-01T18-56-09.mid) ([Noten](2027-01-01T18-56-09.json)) | 2027-01-01 | 21 s | 92 bpm | klavier, bass, glocken, synth_flaeche |
