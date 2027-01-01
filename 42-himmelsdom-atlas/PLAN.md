@@ -144,8 +144,8 @@
 - [x] M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
 - [x] Politur: Visuelle Bereinigung – unteren schwarzen Balken (verstecktes Perf-Panel/Registry) entfernen, HUD-Glastransparenz harmonisieren, tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & doppelte Shader-Registry (SceneBootstrap + index.html) beseitigen, atmosphaere.js-Proxy-Platzhalter aufräumen; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
 - [x] M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
-- [ ] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
+- [x] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
 - [ ] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 
 ## Nächstes Mal
-M289 abgeschlossen: Mythologie-Atlas vertieft mit 4 Kapitel-Tabs ("Mythos", "Astronomie", "Beobachtung", "Historie"), mehrsprachigen Audio-Text-Karten (DE/EN/LA) und sauberem app.js-Renderloop. Nächster Schritt: M290 (Prozedurale Sky-Events).
+M290 abgeschlossen: Meteoritenschauer mit kontinuierlichen Leuchtspuren, Planetenoppositionen (Mars, Jupiter, Saturn) mit pulsierenden Auren und Kometenpassage mit Fächerschweif prozedural inszeniert. Nächster Schritt: M291 (Adaptive Qualitätsstufen).
