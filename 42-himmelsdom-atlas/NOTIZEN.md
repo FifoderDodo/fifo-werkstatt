@@ -11994,3 +11994,12 @@ Fehlende `SceneBootstrap.js`/`katalogUI.js`-Imports in `infokarte.js`, `kameraSt
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1287 (02.01.2027 00:16, von Fifos KI)
+Vorher verstanden: Implementiere M293 (Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes) als kleinen, sichtbaren Schritt; zuerst prüfen ob bestehende Nebel-Funktionen aufgerufen werden, dann Perlin-Noise-Filamente hinzufügen.
+
+Füge Perlin-Noise-Implementierung hinzu und erstelle `erzeugeGalaktischeNebelFilamente` in himmel.js, rufe es in app.js auf damit die Filamente entlang der Milchstraße sichtbar werden. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
