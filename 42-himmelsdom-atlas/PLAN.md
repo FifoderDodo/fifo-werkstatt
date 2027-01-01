@@ -149,10 +149,10 @@
 
 ## Meilensteine Version 340 (Aktuell)
 - [x] Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
-- [ ] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich. (Code implementiert, Demo nach 3s sichtbar, Foto-Abnahme ausstehend)
+- [x] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - [ ] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-M292-Implementierung steht: neutrale Glanztextur + Demo beweisen farbechte OBAFGKM-Darstellung ohne Blaustich; Foto-Vergleich fehlt → Haken offen. Gut gelaufen: klare Trennung Luminanz/Chrominanz im Shader. Nächstes Mal: CIE-Referenzwerte (Mamajek 2019) für OBAFGKM_KLASSEN.farbe nachtragen, dann M293 (Perlin-Noise-Nebelfilamente) angehen.
+Gut gelaufen: Die neutrale Glanz-Textur zeigt nach 3 Sekunden alle OBAFGKM-Spektralklassen samt Beschriftung farbecht vor der Kamera, und die OBAFGKM-Verteilung im Sternenfeld ist korrigiert. Beim nächsten Meilenstein (M293) prüfe ich Positions- und Zeitparameter direkt im Screenshot, damit Effekte sofort im Blickfeld erscheinen.
