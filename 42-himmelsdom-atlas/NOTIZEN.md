@@ -11598,3 +11598,13 @@ Kamera auf Position (0, 0, 150) gesetzt mit Blick auf (0,0,0), Sternenfeld-Erste
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm mit lediglich einem kleinen UI-Element der „Atlas“-Anwendung in der oberen linken Ecke.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 2 statt 6 von 10): Der Hauptinhalt der Szene ist nicht sichtbar. Es sind keine Sterne, Planeten oder astronomische Daten erkennbar. Die Darstellung ist dunkel/leer. Das Interface ist funktional, aber der eigentliche Inhalt der Simulation fehlt komplett. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: SceneBootstrap.js (ALT-Text nicht genau einmal gefunden: 'class SceneBootstrap {\n    constructor() {\n        this.init();\n    }\n\n    init(').)
 ```
+
+## Teil 1244 (01.01.2027 08:11)
+Vorher verstanden: Die 3D-Szene ist fast schwarz, nur das UI ist sichtbar. Kamera muss weiter zurück, auf Zentrum gerichtet, mit korrekten Near/Far-Planes und die Sterne müssen tatsächlich gerendert werden (Material, Licht, Renderer-Settings prüfen).
+
+Kamera-Position in SceneBootstrap.initialisieren() auf 300 gesetzt, Near/Far explizit konfiguriert, Renderer-AutoClear und Background sichergestellt,AmbientLight zur Szene hinzugefügt falls fehlend. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element oben links ('ATLAS').). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbildelement (der Himmelsdom) ist komplett unsichtbar oder dunkel. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das UI nimmt nur einen winzigen Bruchteil des Bildschirms ein und verdeckt nichts Wichtiges, aber das Fehlen des Hauptinhalts ist ein fataler Mangel. Behebe genau das.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap } from "./SceneBootstrap.js";\n\nconst bootstrap = new Sce').)
+```
