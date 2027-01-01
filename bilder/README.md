@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Neujahrs-Rotkehlchen
 2027-01-01
 
-![Neujahrs-Rotkehlchen](20270101-105746.svg)
+![Neujahrs-Rotkehlchen](20270101-110416.svg)
 
 ### Sternbild-Dodo: Der geometrische Jahressprung (II) – Apex
 2026-12-31
