@@ -3,7 +3,7 @@
 **Ziel:** Am Ende kann man damit: eine sternklare Winternacht mit den wichtigsten Wintersternbildern (Orion, Großer Wagen, Kassiopeia, Stier, Zwillinge) als klickbare Punkte auf dunklem Canvas betrachten und per Pfeiltasten die Sicht verschieben.
 
 - [x] Grundstruktur: HTML-Seite mit Canvas, Spielschleife, dunklem Sternenhintergrund
-- [ ] Stern-Daten: Wintersternbilder als Koordinaten-Arrays mit Namen und Helligkeit
+- [x] Stern-Daten: Wintersternbilder als Koordinaten-Arrays mit Namen und Helligkeit
 - [ ] Darstellung: Sterne als leuchtende Punkte zeichnen, Sternbild-Linien bei Hover
 - [ ] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
 - [ ] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
