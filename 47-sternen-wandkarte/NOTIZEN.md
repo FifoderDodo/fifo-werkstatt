@@ -42,3 +42,12 @@ kommt noch: handleKlick 200 200
 kommt noch: handleKlick 200 200
 OK: 10.0 s gespielt, 656400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 4 (02.01.2027 00:35, von Fifos KI)
+Vorher verstanden: Der Schritt soll die Klick-Interaktion implementieren: Beim Klick auf einen Stern wird dessen Name angezeigt (die Pfeiltasten-Verschiebung funktioniert bereits). Risiko: Die Klick-Erkennung muss den aktuellen Offset berücksichtigen und robust gegen Fehlklicks sein.
+
+handleKlick implementiert mit Distanzprüfung aller Sterne aller Sternbilder unter Berücksichtigung von Z.offsetX/Y; getroffener Stern zeigt Namen im Info-Div für 3 Sekunden.
+
+```
+OK: 10.0 s gespielt, 656989 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
