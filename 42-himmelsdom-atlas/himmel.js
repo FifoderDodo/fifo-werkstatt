@@ -1,7 +1,9 @@
 // himmel.js – Prozedurales Sternenfeld (OBAFGKM), Doppelsterne, Deep-Sky-Nebel und Zodiakallicht
 // M284: Fotografischer Sternpunkt-Shader – weiß-heißer Kern, spektraler Halo, Anti-Fuzzy, Magnituden-Staffelung
+// M292: Spektrale Neutralisierung – neutrale Airy-Disk-Texture, farbechte Vertex-Farben ohne Weiß-Mix
 
 import { getPipe, getDaemmerungsMesh } from "./atmosphaere.js";
+import { erzeugeSpektralGlanzTextur } from "./spektralGlanz.js";
 
 const _sternPositionen = [];
 const _spektralDaten = [];
@@ -129,12 +131,14 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
       const pipe = getPipe();
+      const glanzTextur = erzeugeSpektralGlanzTextur();
       const mat = new THREE.ShaderMaterial({
         uniforms: {
           uZeit: { value: 1.0 },
           uFokusPos: { value: new THREE.Vector3() },
           uFokusRadius: { value: 20.0 },
-          uFokusAktiv: { value: 0.0 }
+          uFokusAktiv: { value: 0.0 },
+          uPointTexture: { value: glanzTextur }
         },
         vertexShader: `
           attribute float aGroesse;
@@ -176,8 +180,8 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
             // Weiches, warmes Funkeln – Gold-Schimmer bei hellem Puls
             float funkelnBasis = 0.98 + 0.02 * sin(uZeit * 1.5 + pulsPhase);
             vFunkeln = funkelnBasis * puls;
-            // Warme Farbverschiebung zum Puls-Höhepunkt (Gold/Champagner)
-            vCol = mix(color, color * vec3(1.05, 1.02, 0.95), smoothstep(0.99, 1.02, puls));
+            // Warme Farbverschiebung zum Puls-Höhepunkt (Gold/Champagner) – nur Helligkeit, kein Weiß-Mix
+            vCol = color * (0.98 + 0.04 * sin(uZeit * 1.5 + pulsPhase));
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
@@ -189,23 +193,30 @@ export function erzeugeSternenfeld(szene, anzahl = 12000) {
           }
         `,
           fragmentShader: `
+        uniform sampler2D uPointTexture;
         varying vec3 vCol;
         varying float vUnschaerfe;
         varying float vFunkeln;
         varying float vSpikes;
         varying float vMagnitude;
         void main() {
-            vec2 uv = gl_PointCoord - vec2(0.5);
-            float d2 = dot(uv, uv) * 4.0;
-            float d = sqrt(d2);
-            float glanz = clamp((7.0 - vMagnitude) * 0.25, 0.0, 1.0);
+            vec2 uv = gl_PointCoord;
+            // Neutrale Airy-Disk-Texture (Grauwert) samplen
+            float tex = texture2D(uPointTexture, uv).r;
             
-            float core = exp(-d2 * 85.0);
-            float halo = exp(-d * 4.5) * (0.1 + glanz * 0.15);
-            float spikes = (exp(-pow(abs(uv.y * 18.0), 0.8)) + exp(-pow(abs(uv.x * 18.0), 0.8))) * vSpikes * 0.06;
-
-            float alpha = (core + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
-            vec3 color = mix(vCol, vec3(1.0, 1.0, 1.0), core * 0.3 + spikes * 0.15);
+            // Prozedurale 4-fach Spikes für helle Sterne
+            vec2 centered = uv - vec2(0.5);
+            float spikes = (exp(-pow(abs(centered.y * 18.0), 0.8)) + exp(-pow(abs(centered.x * 18.0), 0.8))) * vSpikes * 0.06;
+            
+            // Glanz aus Magnitude für Halo-Stärke
+            float glanz = clamp((7.0 - vMagnitude) * 0.25, 0.0, 1.0);
+            float haloBoost = 1.0 + glanz * 0.3;
+            
+            // Alpha: Texture (Kern/Halo) + Spikes, moduliert mit Funkeln und Fokus-Unschärfe
+            float alpha = (tex * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
+            
+            // Farbe: reine Vertex-Farbe (Spektralklasse), KEIN Weiß-Mix → farbechte OBAFGKM
+            vec3 color = vCol;
             
             gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
         }
