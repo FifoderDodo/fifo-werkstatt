@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelslicht: Leuchtende Sternenlinien über der Stadt
 2027-01-01
 
-![Serie Himmelslicht: Leuchtende Sternenlinien über der Stadt](20270101-141905.svg)
+![Serie Himmelslicht: Leuchtende Sternenlinien über der Stadt](20270101-142346.svg)
 
 ### Blaufrack im Regen
 2027-01-01
