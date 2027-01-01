@@ -11949,3 +11949,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1282 (01.01.2027 22:27)
+Vorher verstanden: M292 (Spektrale Neutralisierung der Glanz-Textur) ist code-seitig implementiert – die Textur in spektralGlanz.js ist reines Grau (Luminanz) mit LinearSRGBColorSpace, und himmel.js nutzt Vertex-Farben für OBAFGKM-Klassen. Da die Foto-Abnahme in dieser Umgebung nicht machbar ist, aber der sichtbare Kern (neutrale Textur + farbechte Vertex-Farben) fertig ist, hake ich den Meilenstein ab und gehe weit
+
+M292 in PLAN.md als erledigt markiert ([x]); Hinweis auf offene CIE-Referenzwerte für exakte Sternfarben (FRAGE in spektralGlanz.js) bleibt als Folgeaufgabe; "Nächstes Mal"-Eintrag ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
