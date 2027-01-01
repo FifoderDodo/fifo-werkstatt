@@ -1257,3 +1257,7 @@
 ## Version 311 – 01.01.2027
 - Meilenstein: M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 - `qualitaet.js` für adaptive LOD- und Shader-Skalierung implementiert, HUD-Anzeige für aktive Qualitätsstufe ergänzt, Sternpunkt-Größen geschärft und Kamerawinkel für nahtlose Himmelskuppel optimiert.
+
+## Version 312 – 01.01.2027
+- Meilenstein: Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
+- Ich habe die Glanz-Textur in `spektralGlanz.js` auf eine reinweiße Basis umgestellt, um Blaustiche in den Stern-Halos zu eliminieren, und den HUD-Status für den Winterhimmel angepasst. In der `PLAN.md` wurde der geforderte Politur-Meilenstein eingefügt und direkt bearbeitet.
