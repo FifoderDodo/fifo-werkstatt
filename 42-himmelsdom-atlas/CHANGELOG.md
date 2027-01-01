@@ -1261,3 +1261,7 @@
 ## Version 312 – 01.01.2027
 - Meilenstein: Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
 - Ich habe die Glanz-Textur in `spektralGlanz.js` auf eine reinweiße Basis umgestellt, um Blaustiche in den Stern-Halos zu eliminieren, und den HUD-Status für den Winterhimmel angepasst. In der `PLAN.md` wurde der geforderte Politur-Meilenstein eingefügt und direkt bearbeitet.
+
+## Version 313 – 02.01.2027
+- Meilenstein: M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
+- Fehlende `SceneBootstrap.js`/`katalogUI.js`-Imports in `infokarte.js`, `kameraSteuerung.js` und `katalogDaten.js` durch lokale Fallbacks ersetzt, `window.__himmelsSzene` in `app.js` gesetzt, die 3s-OBAFGKM-Referenzdemo in `spektralGlanz.js` (Position vor Kamera, echte Zeitdifferenz, neutrale Glanz-Textur, ungekürzter Titel) sowie `waehleSpektralKlasse(Math.random() * 100)` in `himmel.js` korrigier
