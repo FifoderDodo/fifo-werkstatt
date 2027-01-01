@@ -155,4 +155,4 @@
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-Gut gelaufen: Die neutrale Glanz-Textur zeigt nach 3 Sekunden alle OBAFGKM-Spektralklassen samt Beschriftung farbecht vor der Kamera, und die OBAFGKM-Verteilung im Sternenfeld ist korrigiert. Beim nächsten Meilenstein (M293) prüfe ich Positions- und Zeitparameter direkt im Screenshot, damit Effekte sofort im Blickfeld erscheinen.
+Gut gelaufen: Perlin-Noise-Filamente (Emissionsnebel rosé, Reflexionsnebel türkis, dunkle Staubgassen) winden sich organisch entlang des Milchstraßenbandes, sichtbar im 3D-Dom ohne harte Kanten. Beim nächsten Meilenstein (M294) baue ich die Astrolabium-Rasterung mit sanftem Zoom-Fading ein.
