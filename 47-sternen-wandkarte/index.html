@@ -158,7 +158,7 @@
       // Hintergrundsterne
       sterneZeichnen(ctx);
 
-      // Sternbilder (Platzhalter)
+      // Sternbilder mit Hover-Linien
       sternbilderZeichnen(ctx);
 
       // UI-Hinweise
@@ -176,10 +176,99 @@
     }
 
     function sternbilderZeichnen(ctx) {
-      // Platzhalter für Schritt 2
-      ctx.fillStyle = '#668';
-      ctx.font = '12px monospace';
-      ctx.fillText('Sternbilder: kommt noch', 10, 20);
+      const cx = canvas.width / 2 + Z.offsetX;
+      const cy = canvas.height / 2 + Z.offsetY;
+      const mx = Z.mausX ?? -9999;
+      const my = Z.mausY ?? -9999;
+      const hoverRadius = 18; // Pixel für Hover-Erkennung
+
+      let hoverSternbildIndex = -1;
+      let hoverSternIndex = -1;
+
+      // Erst alle Sterne aller Sternbilder prüfen, welches gehovert wird
+      Z.sternbilder.forEach((sb, si) => {
+        sb.sterne.forEach((stern, idx) => {
+          const sx = cx + stern.x;
+          const sy = cy + stern.y;
+          const dx = mx - sx;
+          const dy = my - sy;
+          if (dx * dx + dy * dy < hoverRadius * hoverRadius) {
+            hoverSternbildIndex = si;
+            hoverSternIndex = idx;
+          }
+        });
+      });
+
+      Z.hoverStern = hoverSternIndex >= 0 ? { sternbild: hoverSternbildIndex, index: hoverSternIndex } : null;
+
+      // Alle Sternbilder zeichnen
+      Z.sternbilder.forEach((sb, si) => {
+        const isHover = si === hoverSternbildIndex;
+
+        // Verbindungslinien bei Hover
+        if (isHover && sb.linien) {
+          ctx.strokeStyle = sb.farbe + 'aa';
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          sb.linien.forEach(([a, b]) => {
+            const sa = sb.sterne[a];
+            const sb_ = sb.sterne[b];
+            const ax = cx + sa.x;
+            const ay = cy + sa.y;
+            const bx = cx + sb_.x;
+            const by = cy + sb_.y;
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+          });
+          ctx.stroke();
+        }
+
+        // Sterne zeichnen (immer, aber gehovertes Sternbild etwas heller)
+        sb.sterne.forEach((stern, idx) => {
+          const x = cx + stern.x;
+          const y = cy + stern.y;
+          // Radius aus Magnitude: heller (kleiner mag) = größer
+          const baseRadius = Math.max(2, 6 - stern.mag * 1.2);
+          const isHoverStern = isHover && idx === hoverSternIndex;
+          const radius = isHoverStern ? baseRadius * 1.4 : baseRadius;
+
+          // Glow-Effekt mit radialem Gradient
+          const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 4);
+          glow.addColorStop(0, stern.farbe);
+          glow.addColorStop(0.3, stern.farbe + '88');
+          glow.addColorStop(1, stern.farbe + '00');
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius * 4, 0, Math.PI * 2);
+          ctx.fillStyle = glow;
+          ctx.fill();
+
+          // Kern
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = stern.farbe;
+          ctx.fill();
+
+          // Namen beim Hover-Stern anzeigen
+          if (isHoverStern) {
+            ctx.fillStyle = '#fff';
+            ctx.font = '11px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(stern.name, x, y - radius - 6);
+            ctx.textAlign = 'start';
+          }
+        });
+
+        // Sternbild-Name bei Hover anzeigen
+        if (isHover) {
+          ctx.fillStyle = sb.farbe;
+          ctx.font = '13px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(sb.name, cx, cy - 120);
+          ctx.textAlign = 'start';
+        }
+      });
     }
 
     function uiZeichnen(ctx) {
