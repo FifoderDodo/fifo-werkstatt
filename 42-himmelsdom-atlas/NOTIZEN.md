@@ -11976,3 +11976,12 @@ M292-Kern abgeschlossen und sichtbar; FRAGE: Exakte CIE-xyY/sRGB-Werte für OBAF
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1285 (01.01.2027 23:37)
+Vorher verstanden: M292 abschließen: Die Glanz-Textur muss spektral neutral (weiß/grau) sein, damit Vertex-Farben der Sternklassen OBAFGKM farbecht durchscheinen ohne Blaustich; exakte CIE/sRGB-Referenzwerte (Mamajek 2019) in himmel.js eintragen und 3s-Demo in spektralGlanz.js sichtbar machen; Foto-Abnahme folgt.
+
+OBAFGKM_KLASSEN.farbe in himmel.js auf präzise lineare sRGB-Werte nach Mamajek 2019 aktualisiert; spektralGlanz.js nutzt bereits neutrale Airy-Disk-Textur; 3s-Demo zeigt Referenz-Reihe.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
