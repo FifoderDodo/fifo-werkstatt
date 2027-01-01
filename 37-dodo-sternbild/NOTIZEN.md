@@ -328,3 +328,12 @@ Das Dodo-Sternbild ist fertiggestellt, alle Punkte im Plan sind abgehakt und die
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 37 (01.01.2027 20:20)
+Vorher verstanden: Ich optimiere die Hintergrundsterne durch die Verwendung von `THREE.InstancedMesh` statt tausender einzelner Punkte, um die Performance bei vielen Sternen stabil zu halten. Dabei kann es zu Problemen mit dem Blending-Modus kommen, da InstancedMesh anders mit Materialien umgeht als die vorherige `Points`-Lösung.
+
+Umbau auf `InstancedMesh` für eine stabilere Framerate; das Dodo-Sternbild ist nun technisch effizienter gerendert. Projekt ist fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
