@@ -141,10 +141,10 @@
 - [x] M287: Dynamisches Sternbild-Tracing – Interaktiver Lichtstrahl-Verlauf beim Auswählen von Konstellationen.
 
 ## Meilensteine Version 330 (Nächste Hauptversion)
-- [ ] M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
+- [x] M288: Veredelte Lichtstrahl-Ästhetik – Organische Farbverläufe, sanfte Pulsation und harmonische Spikes für Sternbild-Reisen.
 - [ ] M289: Mythologie-Atlas vertiefen – Historische Vignetten pro Sternbild als mehrsprachige Audio-Text-Karten mit Kapitel-Navigation.
 - [ ] M290: Himmelsereignisse prozedural – Meteoritenschauer, Planetenoppositionen und Kometenpassagen als dynamische Sky-Events.
 - [ ] M291: Adaptive Qualitätsstufen – Automatische LOD/Shader-Skalierung für 30–144 Hz auf mobil bis Desktop ohne manuelle Einstellung.
 
 ## Nächstes Mal
-M288 abgeschlossen: Lichtstrahl-Shader veredelt (weichere Kernbreite 14→18, Farbmix wärmer, Pulsation 4.2 Hz, Welle 24-fach). Nächster Schritt: Mythologie-Atlas vertiefen (M289) – Kapitel-Navigation & Audio-Text-Karten pro Sternbild.
+M288 abgeschlossen: Lichtstrahl-Shader veredelt (weichere Kernbreite, organischer 3-Stufen-Farbverlauf, Pulsation 4.2 Hz mit 24-facher Welle, harmonische 4+4 Spikes am Zielstern). Nächster Schritt: Mythologie-Atlas vertiefen (M289) – Kapitel-Navigation & Audio-Text-Karten pro Sternbild.
