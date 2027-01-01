@@ -5,7 +5,8 @@ export const _aktuellePanOffset = { x: 0, y: 0 };
 import { easeInOutCubic, starteLinienWachstum, erzeugeInteraktiveReiselinie } from "./katalogDaten.js";
 import { highlightSternbilderIn3D, setzeTiefenFokus } from "./himmel.js";
 import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
-import { Store, Events } from "./SceneBootstrap.js";
+const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
+const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
 
 export const fernDistanz = 128.0;
 let _kamera = null;
