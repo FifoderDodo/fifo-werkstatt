@@ -1,5 +1,6 @@
 // Fifos spektrales Glanz-Profil für Himmelsdom-Atlas
 // Erzeugt nadelspitze Sternkerne mit weicher Kern-Halo-Überblendung und nativer Lichtaddition
+// M292: Spektrale Neutralisierung – Textur ist reines Grau (Luminanz), damit Vertex-Farben (OBAFGKM) farbecht bleiben
 
 let _sternTexturCache = null;
 
@@ -150,3 +151,5 @@ if (typeof window !== "undefined") {
     starteSpektralGlanzBeobachter();
   }
 }
+
+// FRAGE: Exakte CIE-xyY- oder sRGB-Referenzwerte für OBAFGKM-Hauptreihensterne (z. B. aus Pickles 1998 oder Mamajek 2019) für himmel.js OBAFGKM_KLASSEN.farbe prüfen – aktuelle Werte sind Näherungen.
