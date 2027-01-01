@@ -11690,3 +11690,12 @@ Vorher verstanden: Wir erstellen app.js als vollständigen Modul-Einstiegspunkt,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1254 (01.01.2027 11:18)
+Vorher verstanden: In diesem Schritt implementiere ich das Modul `skyEvents.js`, um den Himmelsdom mit prozeduralen Meteoritenschauern, einem majestätischen Kometen und planetaren Oppositionen zu beleben, die über den globalen Store gesteuert werden. Ein Risiko ist die Performance-Last durch zu viele Partikel, weshalb ich auf effiziente Linien-Pools und einfache Geometrien setze.
+
+Neues Modul `skyEvents.js` erstellt und in den Haupt-Renderloop in `app.js` integriert; Meilenstein M290 im Plan als erledigt markiert. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem winzigen Menübereich oben links, der eine Benutzeroberfläche für eine Sternenkarte anzeigt.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Der Hauptinhalt der Szene ist komplett unsichtbar/schwarz. Es sind keine Sterne, Teilchen oder astronomische Objekte erkennbar. Das Interface ist minimal und nimmt nur einen vernachlässigbaren Teil ein, bietet aber keinerlei visuelle Darstellung des versprochenen Himmelsdoms. Behebe genau das.
+```
