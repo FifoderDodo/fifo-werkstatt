@@ -123,13 +123,14 @@ export function erzeugeSternbilder() {
     const farben = new Float32Array(coords.length * 3);
     sb.sternFarben.forEach((c, i) => { const col = new THREE.Color(c); farben[i*3]=col.r; farben[i*3+1]=col.g; farben[i*3+2]=col.b; });
     punkteGeo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
-    sbgruppe.add(new THREE.Points(punkteGeo, new THREE.PointsMaterial({ size: 12.0, map: textur, vertexColors: true, transparent: true, opacity: 1.0, blending: THREE.AdditiveBlending, depthWrite: false })));
+    sbgruppe.add(new THREE.Points(punkteGeo, new THREE.PointsMaterial({ size: 8.0, map: textur, vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true })));
     if (sb.linien && sb.linien.length > 0) {
       const linienPunkte = [];
       sb.linien.forEach(([a, b]) => { linienPunkte.push(coords[a], coords[b]); });
       const linienGeo = new THREE.BufferGeometry().setFromPoints(linienPunkte);
-      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false });
-      sbgruppe.add(new THREE.LineSegments(linienGeo, linienMat));
+      const linienMat = new THREE.LineBasicMaterial({ color: sb.farbe, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false });
+      const linien = new THREE.LineSegments(linienGeo, linienMat);
+      sbgruppe.add(linien);
     }
     gruppe.add(sbgruppe);
   });
