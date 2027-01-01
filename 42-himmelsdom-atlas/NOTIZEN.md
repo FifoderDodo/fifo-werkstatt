@@ -11608,3 +11608,12 @@ Kamera-Position in SceneBootstrap.initialisieren() auf 300 gesetzt, Near/Far exp
 Auf dem Bild ist kaum etwas zu erkennen (Ein komplett schwarzer Bildschirm mit einem kleinen UI-Element oben links ('ATLAS').). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbildelement (der Himmelsdom) ist komplett unsichtbar oder dunkel. Es gibt keine Sterne, Teilchen oder Himmelskörper zu sehen. Das UI nimmt nur einen winzigen Bruchteil des Bildschirms ein und verdeckt nichts Wichtiges, aber das Fehlen des Hauptinhalts ist ein fataler Mangel. Behebe genau das.
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { SceneBootstrap } from "./SceneBootstrap.js";\n\nconst bootstrap = new Sce').)
 ```
+
+## Teil 1245 (01.01.2027 08:21)
+Vorher verstanden: Der Eintragspunkt `app.js` fehlt komplett – `index.html` lädt ihn, aber die Datei existiert nicht, daher bleibt der Bildschirm schwarz. Zuerst muss `app.js` als einziger Entry-Point erstellt werden, der `SceneBootstrap` instanziiert, die `buehne()` initialisiert und den Render-Loop startet. Danach kann M289 (Mythologie-Atlas) angegangen werden.
+
+Erzeuge `app.js` als zentrale Composition-Schicht: baut Szene/Kamera/Renderer via `buehne()`, instanziiert `SceneBootstrap`, startet deterministischen Render-Loop. Damit wird der Himmelsdom sichtbar. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein vollständig schwarzer Bildschirm mit einem schmalen Menüstreifen am oberen linken Rand.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 6 von 10): Das Hauptbild ist komplett leer und zeigt keine Sterne oder Teilchen. Die Darstellung ist dunkel, es ist nichts vom eigentlichen Inhalt der 3D-Szene zu sehen. Es liegt ein totaler Ausfall der visuellen Darstellung vor. Behebe genau das.
+```
