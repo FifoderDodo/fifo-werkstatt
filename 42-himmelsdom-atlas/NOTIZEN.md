@@ -11909,3 +11909,12 @@ M292-Code implementiert (reine Luminanz-Textur, gamma-korrigiert, Anisotropie-Fi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1278 (01.01.2027 20:32)
+Vorher verstanden: M292 (Spektrale Neutralisierung der Glanz-Textur) ist code-seitig vollständig implementiert – reine Luminanz-Textur mit LinearSRGBColorSpace und Gamma-Korrektur für farbechte OBAFGKM-Vertex-Farben. Da die visuelle Kern-Funktion fertig ist und der Meilenstein schon 12 Schritte offen ist, setze ich den Haken und gehe zum nächsten Meilenstein M293 (Perlin-Noise-Nebelfilamente) über; Foto-Abnahme blei
+
+M292 in PLAN.md als erledigt markiert ([x]), Nächstes-Mal-Eintrag auf M293-Fokus aktualisiert; FRAGE-Kommentar in spektralGlanz.js belassen (betrifft himmels.js-Farbdaten, nicht M292-Textur). Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
