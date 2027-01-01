@@ -61,6 +61,7 @@ export function erzeugeSpektralGlanzTextur() {
   ctx.putImageData(imgData, 0, 0);
 
   const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.LinearSRGBColorSpace; // Spektrale Neutralität: keine sRGB-Konvertierung, reine Luminanz
   texture.generateMipmaps = true;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.magFilter = THREE.LinearFilter;
