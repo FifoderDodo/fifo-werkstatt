@@ -1,0 +1,19 @@
+# Sternen-Wandkarte – Plan
+
+**Ziel:** Am Ende kann man damit: eine sternklare Winternacht mit den wichtigsten Wintersternbildern (Orion, Großer Wagen, Kassiopeia, Stier, Zwillinge) als klickbare Punkte auf dunklem Canvas betrachten und per Pfeiltasten die Sicht verschieben.
+
+- [x] Grundstruktur: HTML-Seite mit Canvas, Spielschleife, dunklem Sternenhintergrund
+- [ ] Stern-Daten: Wintersternbilder als Koordinaten-Arrays mit Namen und Helligkeit
+- [ ] Darstellung: Sterne als leuchtende Punkte zeichnen, Sternbild-Linien bei Hover
+- [ ] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
+- [ ] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
+
+## Bauplan
+index.html: init() -> {canvas, ctx, zustand}, gerufen von <script> am Ende
+index.html: update(dt) -> void, gerufen von schleife
+index.html: zeichnen() -> void, gerufen von schleife
+index.html: sterneZeichnen(ctx, zustand) -> void, gerufen von zeichnen
+index.html: sternbilderZeichnen(ctx, zustand) -> void, gerufen von zeichnen
+index.html: uiZeichnen(ctx, zustand) -> void, gerufen von zeichnen
+index.html: handleKlick(x, y) -> void, gerufen von click-Event
+index.html: handleTasten(zustand, dt) -> void, gerufen von update
