@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Himmelsdom: Warmes Fenster im kalten Regen
+2027-01-01
+
+![Himmelsdom: Warmes Fenster im kalten Regen](20270101-210912.svg)
+
 ### Astrales Silvester-Dodo am Teich
 2027-01-01
 
