@@ -48,7 +48,6 @@
       filter: none !important;
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
-    #perfPanel, #shaderRegistryPanel, #atlasExportFortschritt { display: none !important; }
     #infoKarte, .infokarte-container, .infokarte-glas {
       max-width: 125px !important;
       font-size: 0.56rem !important;
@@ -68,10 +67,6 @@
       background: rgba(4, 12, 28, 0.72) !important;
     }
     /* M276/M277: Politur HUD-Panels */
-    /* Panel entfernt zur Bereinigung der visuellen Überlagerung */
-    .audit-titel { display: flex; justify-content: space-between; margin-bottom: 3px; color: #50e3c2; font-weight: 500; font-family: monospace; }
-    .audit-bar-bg { display: none; }
-    .audit-bar-fill { display: none; }
   </style>
 </head>
 <body>
@@ -110,36 +105,8 @@
         <button id="atlasTactileToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Taktil">TAK</button>
         <button id="atlasBrailleToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Braille">BRL</button>
         <button id="atlasGridToggle" class="hud-knopf" style="padding: 1px 3px; font-size: 0.56rem;" title="Gitter">⊞</button>
-        <!-- Shader-Registry-Knopf entfernt (Politur: tote UI-Steuerung bereinigt) -->
       </div>
     </details>
-    <details id="perfPanel" open style="margin-top: 1px; padding-top: 1px; border-top: 1px solid rgba(130, 185, 255, 0.05);">
-      <summary style="font-size: 0.52rem; color: #c8dcf8; cursor: pointer; user-select: none;">📊 Frame-Budget (60Hz)</summary>
-      <div style="width: 100%; height: 2px; background: rgba(130, 185, 255, 0.12); border-radius: 1px; margin-top: 2px; overflow: hidden;">
-        <div id="perfBudgetBarFill" style="width: 12%; height: 100%; background: #50e3c2; transition: width 0.2s ease, background 0.2s ease;"></div>
-      </div>
-      <div id="perfPanelContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px 4px; margin-top: 2px; font-size: 0.48rem; font-family: monospace;">
-        <span style="color: #9abce8;">CPU Frame</span>
-        <span id="perfCpuMs" style="color: #a4c4f8; text-align: right;">-- ms</span>
-        <span style="color: #9abce8;">GPU Frame</span>
-        <span id="perfGpuMs" style="color: #a4c4f8; text-align: right;">-- ms</span>
-        <span style="color: #9abce8;">FPS</span>
-        <span id="perfFps" style="color: #50e3c2; text-align: right;">--</span>
-        <span style="color: #9abce8;">P95 / P99</span>
-        <span id="perfPercentiles" style="color: #ffd644; text-align: right;">-- / -- ms</span>
-        <span style="color: #9abce8;">Over Budget</span>
-        <span id="perfOverBudget" style="color: #ff9a9a; text-align: right;">--%</span>
-        <span style="color: #9abce8;">JS Heap</span>
-        <span id="perfHeap" style="color: #c8dfff; text-align: right;">-- MB</span>
-        <span style="color: #9abce8;">Heap Trend</span>
-        <span id="perfHeapTrend" style="color: #c8dfff; text-align: right;">-- MB/s</span>
-        <span style="color: #9abce8;">GPU Timer</span>
-        <span id="perfGpuAvail" style="color: #c8dfff; text-align: right;">--</span>
-      </div>
-    </details>
-    <div id="atlasExportFortschritt" style="margin-top: 3px; display: none;">
-      <div id="exportAktuell" style="font-size: 0.62rem;">Vorbereitung…</div>
-    </div>
   </div>
   <div id="katalogStatus" class="sr-only" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
