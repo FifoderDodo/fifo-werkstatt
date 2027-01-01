@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Serie Himmelsdom: Funkelnde Winternacht
 2027-01-01
 
-![Serie Himmelsdom: Funkelnde Winternacht](20270101-122047.svg)
+![Serie Himmelsdom: Funkelnde Winternacht](20270101-122535.svg)
 
 ### Der glitzernde Blaufrack-Käfer im Wintergras
 2027-01-01
