@@ -467,3 +467,12 @@ In sternbild.js eine `erzeugeSternschnuppen(szene)`-Funktion ergänzt, die 2–3
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 52 (01.01.2027 20:26)
+Vorher verstanden: Ich werde die Übergänge der Sternenlinien in `sternbild.js` durch ein dynamisches Längen-Mapping in der Shader-Logik (bzw. Material-Opacity) verfeinern und die Helligkeitsberechnung für die feinen Verbindungspunkte an die Skalierung anpassen, damit keine unschönen "Kanten" entstehen. Dabei ist darauf zu achten, die `renderOrder` der transparenten Linien beizubehalten, um Überlagerungsfehler mit de
+
+Die `verbindeSterne` Funktion wurde angepasst, um die Linien-Opazität stärker an die Distanz und die Magnitude der Sterne zu koppeln, wodurch die Übergänge zwischen den Objekten natürlicher und weniger abgehackt wirken. Alle Punkte des Plans sind erledigt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
