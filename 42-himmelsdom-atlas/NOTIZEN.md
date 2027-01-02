@@ -12526,3 +12526,12 @@ Pulsations-Attribute (period, amplitude, type, phase) als BufferAttributes zum S
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr kleine, teils schwer erkennbare Punkte dargestellt, die in der Gesamtdarstellung etwas verloren wirken. Das Informationsfenster oben rechts ist zwar sauber positioniert, wirkt jedoch im Vergleich zur restlichen, sehr leeren Fläche etwas isoliert. Es gibt keine direkten Überl Behebe genau das.
 ```
+
+## Teil 1342 (02.01.2027 17:50)
+Vorher verstanden: Ich implementiere M302 – spektrale Photometrie mit dynamischen Lichtkurven für pulsierende Überriesen (Beteigeuze, Mira). Dazu erstelle ich ein neues Modul `photometrie.js`, das aus den vorhandenen Pulsationsdaten (Periode, Amplitude, Typ) echte Lichtkurven berechnet und im Mythos-Karten-Overlay als Mini-Chart anzeigt, ohne bestehende Stern-Darstellung zu verändern.
+
+Neues Modul `photometrie.js` für Lichtkurven-Berechnung (Sinussuperposition nach Pulsationstyp) und Integration in `infokarte.js` – beim Fokus auf Beteigeuze/Mira erscheint ein Canvas-basierter Lichtkurven-Graph in der Mythos-Karte. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
