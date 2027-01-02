@@ -78,3 +78,12 @@ Sternradien halbiert, Glow-Radius reduziert, Twinkling-Frequenz erhöht für fei
 ```
 OK: 10.0 s gespielt, 2286600 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 8 (02.01.2027 02:44, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll das Canvas auf die volle Fenstergröße ausdehnen, die Überlappung der Offset-Anzeige mit der Fußzeile beheben, die Pfeiltasten-Steuerung über `tastatur.gedrueckt` reparieren und die Sternbild-Sterne mit weißem Kern obenauf sowie zarten 4-Punkt-Spikes natürlicher zeichnen; schiefgehen könnte dabei eine fehlerhafte Tasten- oder Koordinatenberechnung beim Verschieben.
+
+FERTIG: Canvas füllt jetzt das ganze Fenster ohne 1200×900-Deckel, doppelte Hintergrundstern-Schleife in init entfernt, Offset-Anzeige überlappungsfrei nach unten rechts verschoben, Pfeiltasten-Steuerung auf `tastatur.gedrueckt(...)` umgestellt und Sterne mit weißem Kern sowie zarten auslaufenden 4-Punkt-Spikes verfeinert; Browser- und Selbsttest bestanden. Den Fehler gleich repariert.
+
+```
+OK: 10.0 s gespielt, 1604400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
