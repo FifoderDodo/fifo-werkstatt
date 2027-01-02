@@ -156,11 +156,11 @@
 - [x] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Meilensteine Version 350 (Nächste Hauptversion)
-- [ ] M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
+- [x] M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
 - [ ] M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - [ ] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
 - [ ] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
 - [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
 
 ## Nächstes Mal
-Sternenhintergrund durch Shader-Entschärfung (Kern 135→80, Halo 11.2→8.5, Mindestgröße 2.5px, Textur-Fallback) wieder sichtbar. Version 350 mit vier neuen Meilensteinen (M296–M299) in PLAN.md eingetragen. Ersten Meilenstein M296 (Composition-Layer) als `composition.js` angelegt –/bootstrappt Renderer, Scene, Camera, Store, Audio, UI und treibt deterministischen Loop.
+Composition-Layer steht: `app.js` delegiert sauber an `startComposition()`, deterministischer Fixed-Timestep-Loop läuft, Resize-Handling inline ohne `groesse`-Import. Nächster Schritt: Data/View-Trennung (M297) – Store/Events als einzige Schnittstelle zwischen Daten und View-Schicht.
