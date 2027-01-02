@@ -12131,3 +12131,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1300 (02.01.2027 04:25, von Fifos KI)
+Vorher verstanden: Dieser Schritt entfernt die verbliebenen Pipeline-Proxies (`getPipe`, `initialisiereAtmosphaereUniforms`) und doppelte `registriereShader`-Aufrufe aus `atmosphaere.js`, `himmel.js` und `katalogDaten.js`, beseitigt den toten `justiereSternbildLichtstreuung`-Import in `kameraSteuerung.js` sowie die versteckten Perf-/Debug-Panels im HTML/CSS von `index.html` und harmonisiert die HUD-Glastransparenz. 
+
+Proxy-Platzhalter und doppelte Shader-Registry-Aufrufe aus `atmosphaere.js`, `himmel.js` und `katalogDaten.js` sowie toten Import in `kameraSteuerung.js` entfernt, versteckte Perf-/Debug-Panels aus `index.html` eliminiert, das ATLAS-HUD schlanker und transparenter gestaltet und den Politur-Meilenstein in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
