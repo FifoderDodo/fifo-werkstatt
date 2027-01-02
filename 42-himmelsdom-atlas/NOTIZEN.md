@@ -12293,3 +12293,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function baum(x = 0, z = 0, hoehe = 1) {\n    const stamm = new THREE.Mesh(new TH').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function baum(x = 0, z = 0, hoehe = 1) {\n    const stamm = new THREE.Mesh(new TH').)
 ```
+
+## Teil 1317 (02.01.2027 08:41)
+Vorher verstanden: Dieser Schritt macht `app.js` zur reinen Bootstrap-Schicht, die nur `startComposition()` aus `composition.js` aufruft, und behebt den Importfehler für `groesse` in `composition.js` durch Inline-Resize-Handling.
+
+`app.js` wird auf einen minimalen Entry-Point reduziert; `composition.js` verliert den `groesse`-Import und behandelt Resize direkt über Renderer/Kamera. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
