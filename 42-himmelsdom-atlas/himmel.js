@@ -498,27 +498,27 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
     let farbPalette, basisAlpha, basisGroesse;
     if (typWahl > 0.1) { // Emissionsnebel ~65%
       farbPalette = emissionsFarben;
-      basisAlpha = 0.55;
-      basisGroesse = 5.2;
+      basisAlpha = 0.055;
+      basisGroesse = 34.0;
     } else if (typWahl > -0.3) { // Reflexionsnebel ~30%
       farbPalette = reflexionsFarben;
-      basisAlpha = 0.45;
-      basisGroesse = 4.4;
-    } else { // Dunkle Staubfilamente ~5% – als dunkle Kontrastlinien
+      basisAlpha = 0.048;
+      basisGroesse = 30.0;
+    } else { // Dunkle Staubfilamente ~5% – dezente Kontrast-Schleier
       farbPalette = staubFarben;
-      basisAlpha = 0.35;
-      basisGroesse = 3.8;
+      basisAlpha = 0.035;
+      basisGroesse = 26.0;
     }
 
     const farbeBase = farbPalette[f % farbPalette.length];
 
     for (let p = 0; p < punkteProFilament; p++) {
       const t = p / (punkteProFilament - 1);
-      const filamentLaenge = 14.0 + _perlin.noise3D(f * 0.7, 300, 0) * 10.0;
+      const filamentLaenge = 16.0 + _perlin.noise3D(f * 0.7, 300, 0) * 10.0;
       
-      const lon = basisLon + (t - 0.5) * filamentLaenge / bandRadius * 0.9;
-      const breite = basisBreite + _perlin.fbm(lon * 3.0, f * 0.5, t * 2.0) * 0.22;
-      const r = basisR + _perlin.fbm(lon * 2.0, f * 0.3, 500) * 6.0;
+      const lon = basisLon + (t - 0.5) * filamentLaenge / bandRadius * 0.95;
+      const breite = basisBreite + _perlin.fbm(lon * 1.4, f * 0.35, t * 0.75) * 0.20;
+      const r = basisR + _perlin.fbm(lon * 1.2, f * 0.25, 500) * 6.0;
 
       const bx = r * Math.cos(breite) * Math.cos(lon);
       const by = r * Math.sin(breite);
@@ -528,8 +528,8 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
       const y = by * Math.cos(neigung) - bz * Math.sin(neigung);
       const z = by * Math.sin(neigung) + bz * Math.cos(neigung);
 
-      const noiseOffset = _perlin.fbm(lon * 5.0, f * 1.2, t * 3.0 + 1000);
-      const perpStrength = noiseOffset * 0.85;
+      const noiseOffset = _perlin.fbm(lon * 2.2, f * 0.8, t * 1.1 + 1000);
+      const perpStrength = noiseOffset * 0.75;
       const px = Math.cos(lon) * perpStrength;
       const py = 0;
       const pz = Math.sin(lon) * perpStrength;
@@ -541,17 +541,17 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
       positionen[idx * 3 + 1] = y + pyGeneigt;
       positionen[idx * 3 + 2] = z + pzGeneigt;
 
-      const farbVariation = 1.0 + _perlin.noise3D(f * 2.0, t * 8.0, 2000) * 0.3;
+      const farbVariation = 1.0 + _perlin.noise3D(f * 2.0, t * 4.0, 2000) * 0.25;
       farben[idx * 3] = Math.min(1, farbeBase.r * farbVariation);
       farben[idx * 3 + 1] = Math.min(1, farbeBase.g * farbVariation);
       farben[idx * 3 + 2] = Math.min(1, farbeBase.b * farbVariation);
 
-      // Hüllkurve: Cosinus-Basis → Enden nicht bei 0, sondern bei ~0.3
-      const huellkurve = 0.3 + 0.7 * Math.cos(t * Math.PI) * Math.cos(t * Math.PI);
-      const dichteMod = 0.55 + 0.45 * _perlin.fbm(f * 0.8, t * 5.0, 3000);
+      // Hüllkurve: sanftes Auslaufen an den Filament-Enden
+      const huellkurve = 0.25 + 0.75 * Math.sin(t * Math.PI);
+      const dichteMod = 0.55 + 0.45 * _perlin.fbm(f * 0.6, t * 2.5, 3000);
       alphas[idx] = basisAlpha * huellkurve * dichteMod;
 
-      groessen[idx] = basisGroesse * (0.75 + 0.5 * _perlin.noise3D(f * 1.5, t * 6.0, 4000)) * huellkurve * (0.9 + 0.25 * dichteMod);
+      groessen[idx] = basisGroesse * (0.8 + 0.4 * _perlin.noise3D(f * 1.2, t * 3.0, 4000)) * huellkurve * (0.9 + 0.2 * dichteMod);
 
       idx++;
     }
@@ -566,8 +566,7 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
   const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
-      uZeit: { value: 0 },
-      uPointTexture: { value: erzeugeSpektralGlanzTextur() }
+      uZeit: { value: 0 }
     },
     vertexShader: `
       attribute float aAlpha;
@@ -586,40 +585,36 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vDist = length(mv.xyz);
         float camDist = max(12.0, vDist);
-        float zoomFaktor = clamp(140.0 / camDist, 0.7, 4.0);
+        float zoomFaktor = clamp(140.0 / camDist, 0.8, 3.5);
         gl_PointSize = aGroesse * zoomFaktor * vPuls;
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
-      uniform sampler2D uPointTexture;
       varying vec3 vCol;
       varying float vAlpha;
       varying float vPuls;
       varying float vDist;
       void main() {
-        vec2 uv = gl_PointCoord;
-        vec2 centered = uv - vec2(0.5);
-        float dist = length(centered) * 2.0;
-        float tex = texture2D(uPointTexture, uv).r;
-        
-        float kern = smoothstep(0.5, 0.12, dist) * tex;
-        float halo = smoothstep(0.85, 0.4, dist) * (1.0 - tex * 0.5) * 0.45;
-        
-        float distFade = clamp(1.0 - (vDist - 85.0) * 0.0012, 0.5, 1.0);
-        
-        float alpha = (kern + halo) * vAlpha * vPuls * distFade;
-        if (alpha < 0.008) discard;
-        
-        vec3 finalCol = vCol * (1.0 + kern * 0.55);
+        vec2 centered = gl_PointCoord - vec2(0.5);
+        float r2 = dot(centered, centered) * 4.0;
+        if (r2 > 1.0) discard;
+
+        // Weicher Gauß-Gas-Puff ohne harte Ränder
+        float falloff = exp(-r2 * 2.2) * (1.0 - smoothstep(0.55, 1.0, r2));
+        float distFade = clamp(1.0 - (vDist - 85.0) * 0.0012, 0.55, 1.0);
+
+        float alpha = falloff * vAlpha * vPuls * distFade;
+        if (alpha < 0.002) discard;
+
+        vec3 finalCol = vCol * (1.0 + falloff * 0.35);
         gl_FragColor = vec4(finalCol, clamp(alpha, 0.0, 1.0));
       }
     `,
     transparent: true,
     depthWrite: false,
     depthTest: true,
-    blending: THREE.AdditiveBlending,
-    vertexColors: true
+    blending: THREE.AdditiveBlending
   });
 
   pipe?.registriereShader?.("GalaktischeNebelFilamente", mat, { typ: "Points", modul: "himmel" });
