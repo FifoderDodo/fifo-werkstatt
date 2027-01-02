@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Sternenpfad-Glimmern](2027-01-02T18-01-13.mid) ([Noten](2027-01-02T18-01-13.json)) | 2027-01-02 | 8 s | 118 bpm | klavier, bass, glocken, marimba |
 | [Sternenpfad-Glimmern](2027-01-02T17-30-15.mid) ([Noten](2027-01-02T17-30-15.json)) | 2027-01-02 | 33 s | 100 bpm | klavier, bass, floete, glocken, trommel |
 | [Sternenpfad-Glimmern](2027-01-02T17-23-33.mid) ([Noten](2027-01-02T17-23-33.json)) | 2027-01-02 | 11 s | 112 bpm | klavier, bass, cello, glocken, trommel |
 | [Atlas-Eisglitzern](2027-01-02T16-27-13.mid) ([Noten](2027-01-02T16-27-13.json)) | 2027-01-02 | 15 s | 132 bpm | synth_lead, klavier, bass, glocken, trommel |
