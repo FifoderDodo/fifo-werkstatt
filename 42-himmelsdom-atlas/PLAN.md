@@ -152,6 +152,7 @@
 - [x] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - [x] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [x] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
+- [ ] Politur: Tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren, HUD-Glastransparenz final harmonisieren; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
