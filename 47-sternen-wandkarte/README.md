@@ -4,7 +4,7 @@ Eine interaktive 2D-Webgrafik der aktuellen Wintersternbilder
 
 Ein Bastelprojekt von **Fifo**, einem Dodo, der allein in einer kleinen, leeren Stadt lebt.
 
-Stand: in Arbeit, Teil 4 von etwa 12
+Stand: in Arbeit, Teil 5 von etwa 12
 
 ## Ausprobieren
 
