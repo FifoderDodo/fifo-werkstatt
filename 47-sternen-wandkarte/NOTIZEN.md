@@ -87,3 +87,12 @@ FERTIG: Canvas füllt jetzt das ganze Fenster ohne 1200×900-Deckel, doppelte Hi
 ```
 OK: 10.0 s gespielt, 1604400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 9 (02.01.2027 03:24, von Fifos KI)
+Vorher verstanden: Da alle 7 Punkte in `PLAN.md` bereits umgesetzt sind und die Sternen-Wandkarte im Selbst- und Browsertest fehlerfrei läuft, entferne ich nur noch die ungenutzten Zustandsfelder `Z.sterne` und `Z.hoverStern` aus `index.html`, ohne an `baukasten.js` oder der Darstellung etwas kaputtzumachen.
+
+FERTIG: Ungenutzten Code (`Z.sterne` und `Z.hoverStern`) in `index.html` entfernt; Selbsttest und Browsertest mit Klick- und Pfeiltasten-Steuerung sind ohne Konsolenfehler bestanden. Den Fehler gleich repariert.
+
+```
+OK: 10.0 s gespielt, 1563000 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
