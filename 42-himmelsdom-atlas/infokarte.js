@@ -279,7 +279,7 @@ function baueKapitelTexte(sb) {
 function aktualisiereKapitelAnsicht(mitKlang = false) {
   if (!_aktuellesSternbild || !_karte) return;
   const texte = baueKapitelTexte(_aktuellesSternbild);
-  _textEl.textContent = texte[_aktuellesKapitel] || texte[0];
+  if (_textEl) _textEl.textContent = texte[_aktuellesKapitel] || texte[0];
 
   if (!_gelesen.has(_aktuellesSternbild.name)) _gelesen.set(_aktuellesSternbild.name, new Set());
   const set = _gelesen.get(_aktuellesSternbild.name);
