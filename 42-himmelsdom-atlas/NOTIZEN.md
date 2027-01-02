@@ -12185,3 +12185,12 @@ HUD-Glastransparenz in index.html harmonisiert (einheitliche Basis rgba(6,14,32,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1306 (02.01.2027 06:03, von Fifos KI)
+Vorher verstanden: Dieser Schritt harmonisiert die HUD-Glastransparenz sichtbar (Infokarte an Katalog-Container angleichen), macht HUD-Elemente schlanker (Padding/Max-Width reduzieren), entfernt tote CSS-Guards für nicht existente Perf-Panels und streicht den defensiven Body-Pseudoelement-Schutz – alles messbar am freien Nachthimmel ohne Balken und einheitlicheren Glasflächen.
+
+Infokarte-Hintergrund auf 0.25 angehoben (wie .hud-glas), Border und Box-Schatten vereinheitlicht, Padding leicht reduziert, Katalog-Container auf clamp(120px,16vw,170px) verschmälert, tote CSS-Selektoren für Perf/Debug/Stats und body::after/before-Regel entfernt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
