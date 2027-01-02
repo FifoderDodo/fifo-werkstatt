@@ -12311,3 +12311,16 @@ Data/View-Trennung über Store & Events für Sternbilder, Mythologie und Sternen
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1319 (02.01.2027 09:35)
+Vorher verstanden: Wir binden Sternenfeld-Geometrie, Sternbild-Daten und Mythologie-Konturen strikt über den Store und Event-Bus an die View-Schicht an. Beim Initialisieren wird automatisch das Hauptsternbild Orion über ein Store-Event fokussiert, sodass Sternbild-Verbindungslinien, Mythologie-Konturen und Fokus-Auren sofort am Nachthimmel erstrahlen. Dabei kann schiefgehen, dass Events ohne vorbereitete Liniengeome
+
+Store/Events Data-View-Binding für Sternbild-Linien, Mythologie-Konturen und Sternenfeld-LOD vervollständigt. Automatische Orion-Fokussierung beim Start zur visuellen Hervorhebung der Konstellations-Geometrie integriert. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: composition.js, katalogDaten.js (ALT-Text nicht genau einmal gefunden: 'export function bindeSternbildView(store, events, szene, linienProSternbild, pos').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
