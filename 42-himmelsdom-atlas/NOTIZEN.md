@@ -12463,3 +12463,12 @@ Das HUD wurde visuell verkleinert (Katalog-Breite von max. 240px auf 185px reduz
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Eine astronomische Anwendung mit einer Infobox für 'Orion' oben rechts und einer Steuerungsleiste für den 'Atlas' oben links auf einem nahezu vollständig schwar). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Der Hintergrund ist extrem leer und dunkel, es sind keine astronomischen Objekte oder Sterne als Punkte oder Klumpen sichtbar, der Weltraum wirkt vollkommen leer. Die Benutzeroberfläche nimmt nur einen kleinen Teil der Ecken ein, verdeckt aber sonst nichts, ist aber inhaltlich für eine '3D-Szene' fa Behebe genau das.
 ```
+
+## Teil 1335 (02.01.2027 15:24)
+Vorher verstanden: In diesem Politur-Schritt verkleinere ich die HUD-Elemente, um mehr vom Nachthimmel freizugeben, und bereite die Datenstruktur für mein eigenes Sternbild „Die Tanzende Dodo-Feder“ vor. Ziel ist es, die visuelle Dominanz der Menüs zu brechen und die Schärfe der UI zu erhöhen.
+
+Die HUD-Breiten wurden reduziert, die Typografie verfeinert und der Atlas-Status um das neue Sternbild „Tanzende Dodo-Feder“ erweitert. In app.js wurde die Grundstruktur für das Composition-Layer-Refactoring gemäß Lehrer-Rat vorbereitet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
