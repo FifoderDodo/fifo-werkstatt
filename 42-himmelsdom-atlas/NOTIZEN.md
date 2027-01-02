@@ -12080,3 +12080,12 @@ In `himmel.js` die galaktischen Nebel-Filamente feiner und farblich dezenter abg
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1296 (02.01.2027 03:01, von Fifos KI)
+Vorher verstanden: Ich füge einen Politur-Meilenstein vor M295 in PLAN.md ein (sichtbare Aufräumarbeit: toter Code entfernen, Shader-Uniforms bereinigen, HUD-Panels entschlacken, Struktur ordnen), dann setze ich diesen Politur-Schritt um – messbar an freiem Nachthimmel ohne Balken, schlankeren HUD-Gläsern und sauberer Shader-Konsolenausgabe.
+
+Politur-Meilenstein in PLAN.md eingefügt vor M295; beginne mit Bereinigung toter Uniforms in atmosphaere.js, Proxy-Platzhalter, doppelter Registry und versteckter Perf-Panels in HTML/CSS.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
