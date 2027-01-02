@@ -1,21 +1,22 @@
 // composition.js – Composition Layer (M296): einziger Entry-Point, instanziiert Bootstrap, UI, Audio, Store, treibt Render-Loop
 // Löst Knoten aus kameraSteuerung.js / himmel.js, ermöglicht echte Modul-Kapselung (Data/View-Trennung M297)
 
-import { buehne, los, steuerung, groesse } from "./buehne.js";
+import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternenfeld, aktualisiereHimmel, bindeHimmelView, gibSternPositionen } from "./himmel.js";
 import { erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./himmel.js";
 import { erzeugeDeepSpaceNebel, erzeugeGalaktischeNebelFilamente } from "./himmel.js";
 import { HimmelsEreignisse } from "./ereignisse.js";
-import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster } from "./atmosphaere.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild, starteSternenReise } from "./kameraSteuerung.js";
+import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, aktualisiereAtmosphaere } from "./atmosphaere.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
 import { Store, Events, bindeSternbildView } from "./katalogDaten.js";
 import { initialisiereKarte, schliesseInfoKarte } from "./infokarte.js";
 import { AdaptiveQualitaet } from "./qualitaet.js";
 
 export function startComposition() {
   // 1. Bühne (Szene, Kamera, Renderer, Licht)
-  const { szene, kamera, renderer, los } = buehne(0x02050e);
-  kamera.position.set(0, 10, 120);
+  const { szene, kamera, renderer } = buehne(0x02050e);
+  kamera.position.set(0, 10, 50);
+  kamera.lookAt(0, 0, 0);
   const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
   // 2. Zentrale Store & Events (Singleton)
@@ -68,6 +69,7 @@ export function startComposition() {
       himmelsEreignisse.update(fixedDt);
       aktualisiereAstrolabiumRaster(kamera, fixedDt);
       aktualisiereKameraSteuerung(fixedDt);
+      aktualisiereAtmosphaere(kamera, fixedDt);
       qualitaet.pruefeUndAktualisiere(fixedDt);
       accumulator -= fixedDt;
     }
@@ -81,8 +83,14 @@ export function startComposition() {
 
   requestAnimationFrame(frame);
 
-  // Resize-Handling
-  window.addEventListener("resize", () => groesse(renderer, kamera));
+  // Resize-Handling (inline, ohne groesse-Import)
+  window.addEventListener("resize", () => {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    renderer.setSize(width, height);
+    kamera.aspect = width / height;
+    kamera.updateProjectionMatrix();
+  });
 
   // Globale Shortcuts (Esc schließt Infokarte)
   window.addEventListener("keydown", (e) => {
