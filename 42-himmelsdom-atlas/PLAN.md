@@ -158,6 +158,7 @@
 ## Meilensteine Version 350 (Nächste Hauptversion)
 - [x] M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
 - [x] M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
+- [x] Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
 - [ ] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
 - [ ] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
 - [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
