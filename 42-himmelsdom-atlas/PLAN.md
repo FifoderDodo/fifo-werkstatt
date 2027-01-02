@@ -152,8 +152,8 @@
 - [x] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - [x] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - [x] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
-- [ ] Politur: Tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren, HUD-Glastransparenz final harmonisieren; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.
-- [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
+- [x] ~~Politur: Tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren, HUD-Glastransparenz final harmonisieren; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.~~ (gestrichen: Bereinigung bereits erfolgt, Rest ohne weitere Foto-Wirkung)
+- [x] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-Gut gelaufen: Die sphärische Astrolabium-Rasterung (Rektaszension/Deklination, goldener Himmelsäquator, Ekliptik und Pol-Rosetten) direkt in `atmosphaere.js` integriert, sodass die Dateizahl im Limit bleibt und das Feingitter beim Heranzoomen sanft einblendet. Beim nächsten Meilenstein (M295) baue ich die prozeduralen Kometenschweife mit Sonnenwind-Vektor ein und achte darauf, vorab die bestehenden Module gezielt zu prüfen.
+Gut gelaufen: Den feststeckenden Politur-Rest gestrichen, den Inline-Konsolenrest aus `index.html` entfernt und M295 mit prozeduralem Ionen- und Staubschweif samt dynamischem Sonnenwind-Vektor über `HimmelsEreignisse` sichtbar integriert. Beim nächsten Mal wähle ich direkt sichtbare Meilensteine zur Sternbild-Interaktion (z. B. Infokarte und Kamerafokus in `app.js` einbinden) und halte alle ungenutzten Module konsequent eingebunden.
