@@ -31,17 +31,28 @@ export function startComposition() {
   const himmelsEreignisse = new HimmelsEreignisse(szene);
   const astrolabiumRaster = erzeugeAstrolabiumRaster(szene);
 
-  // 4. Kamera-Steuerung initialisieren (übernimmt Fokus, Touren, Reisen)
+  // 4. Kamera-Steuerung & Sternbild-Geometrie initialisieren (Data/View-Trennung M297)
   const sternPositionen = gibSternPositionen();
-  // Sternbild-Daten werden in katalogDaten.js definiert (STERNBILDER)
   import("./katalogDaten.js").then(mod => {
-    const { STERNBILDER, linienGruppe, linienProSternbild, sternZuSternbild } = mod;
+    const { STERNBILDER, erzeugeSternbildLinien, bindeSternbildView } = mod;
+    const linienProSternbild = new Map();
+    const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, linienProSternbild);
+
+    const sternZuSternbild = new Map();
+    STERNBILDER.forEach((sb, sbIdx) => {
+      (sb.indices || []).forEach(([a, b]) => {
+        sternZuSternbild.set(a, sbIdx);
+        sternZuSternbild.set(b, sbIdx);
+      });
+    });
+
     initialisiereKameraSteuerung({
       kamera, szene, renderer, steuerZiel,
       sternPositionen, linienGruppe, linienProSternbild,
       sternMesh, sternZuSternbild, sternbilder: STERNBILDER
     });
-    // View-Bindings (Data → View)
+
+    // View-Bindings (Data → View über Store/Events)
     bindeHimmelView(store, events);
     bindeSternbildView(store, events, szene, linienProSternbild, sternPositionen, linienGruppe);
   });
