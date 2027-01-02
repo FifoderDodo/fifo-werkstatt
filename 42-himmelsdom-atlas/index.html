@@ -61,15 +61,20 @@
       opacity: 0.92 !important;
       background: rgba(4, 12, 28, 0.72) !important;
     }
-    /* M276/M277: Politur HUD-Panels */
-    /* Fix: Versteckte Performance-/Debug-Panels am unteren Rand vollständig ausblenden */
+    /* M276/M277/M340: Politur HUD-Panels – finale Bereinigung */
+    /* Versteckte Performance-/Debug-Panels am unteren Rand vollständig ausblenden */
     #perfMonitor, #pipelineBadge, [id*="perf" i], [id*="debug" i], [class*="perf" i], [class*="debug" i] {
       display: none !important;
     }
-    /* Sicherstellen, dass kein festes Bottom-Element den Himmel verdeckt */
+    /* Kein festes Bottom-Element darf den Himmel verdecken */
     [style*="bottom: 0"], [style*="bottom:0"], .fixed-bottom, .bottom-bar, .perf-panel, .debug-panel {
       display: none !important;
     }
+    /* HUD-Glastransparenz harmonisiert – schlankere, unaufdringlichere Panels */
+    .hud-glas { background: rgba(5, 12, 22, 0.18); border: 1px solid rgba(140, 200, 255, 0.08); }
+    .hud-glas:hover { background: rgba(8, 18, 32, 0.45); border-color: rgba(140, 220, 255, 0.2); }
+    #katalogContainer { background: rgba(2, 6, 18, 0.35); border: 1px solid rgba(140, 200, 255, 0.15); }
+    #katalogContainer:hover { background: rgba(4, 10, 20, 0.28); border-color: rgba(140, 200, 255, 0.1); }
   </style>
 </head>
 <body>
