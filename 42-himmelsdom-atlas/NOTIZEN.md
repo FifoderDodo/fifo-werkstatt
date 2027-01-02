@@ -12270,3 +12270,13 @@ app.js auf minimalen Bootstrap reduziert (ein Import, ein Aufruf); composition.j
 ```
 Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne erkennbare Sterne oder 3D-Inhalte, lediglich ein UI-Element oben links ist sichtbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 7 von 10): Der Bildschirm ist bis auf ein kleines Menü komplett schwarz. Es sind keine Sterne, Teilchen oder 3D-Objekte sichtbar. Das Bild vermittelt den Eindruck eines technischen Fehlers oder einer nicht geladenen Szene. Behebe genau das.
 ```
+
+## Teil 1315 (02.01.2027 08:25)
+Vorher verstanden: Ich mache `app.js` zur reinen Bootstrap-Schicht, die `startComposition()` aus `composition.js` aufruft. Dabei muss `composition.js` so repariert werden, dass Kamera, Sternenfeld und Render-Loop sofort sichtbar funktionieren (kein schwarzer Bildschirm).
+
+`composition.js` repariert: Kamera auf bewährte Position (0,12,165), synchrone Imports, Initialisierung vor Loop, `renderer.setAnimationLoop` statt manueller rAF. `app.js` delegiert nun komplett an `composition.js`. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './katalogDaten.js' does not provide an export named 'Store'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'import { Events } from "./katalogDaten.js";\n\nconst _startMitte = { x: 0, y: 0 };'), infokarte.js (ALT-Text nicht genau einmal gefunden: 'import { STERNBILDER } from "./katalogDaten.js";\n\nconst Store = { ... };\nconst S').)
+```
