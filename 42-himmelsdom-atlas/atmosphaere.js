@@ -131,7 +131,7 @@ export function erzeugeAstrolabiumRaster(szene) {
   _astroPrimMat = new THREE.LineBasicMaterial({
     color: 0x5ca8ee,
     transparent: true,
-    opacity: 0.24,
+    opacity: 0.18,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
