@@ -9,6 +9,7 @@
 - [x] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
 - [x] Visuelle Verfeinerung: feinere Sterne, subtilere Glows, unaufdringliche Glas-Legende, Vignette-Tiefe
 - [x] Vollbild-Canvas ohne 1200px-Deckel, überlappungsfreie Offset-Anzeige und natürliche Sterne mit weißem Kern und zarten Spikes
+- [x] Sternbild-Anordnung entzerrt (keine Überlappung), zarte Grundlinien und Hover-Beschriftung direkt über dem Sternbild
 
 ## Bauplan
 index.html: init() -> {canvas, ctx, zustand}, gerufen von <script> am Ende
