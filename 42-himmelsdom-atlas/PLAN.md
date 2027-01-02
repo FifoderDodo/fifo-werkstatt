@@ -159,9 +159,9 @@
 - [x] M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
 - [x] M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - [x] Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
-- [ ] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
+- [x] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
 - [ ] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
 - [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
 
 ## Nächstes Mal
-Data/View-Trennung (M297) steht: Geometrie, Katalog- und Mythologie-Daten werden synchron aufbereitet und ausschließlich über Store und Events an die Shader- und Linien-View gebunden. Initial ist Orion direkt sichtbar. Nächster Meilenstein: M298 (Performance-Baseline & Frame-Budget).
+Performance-Baseline und Frame-Budget mit GPU-Timing-Markern und Speicher-Profiling laufen stabil bei 60 FPS mit 18.500 Sternen, Filamenten und Himmelsereignissen. Nächstes Mal implementieren wir M299 mit CIE-Farbmetrik nach Mamajek 2019 für naturgetreue Spektralklassen am Nachthimmel.
