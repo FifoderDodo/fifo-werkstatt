@@ -12391,3 +12391,12 @@ PerformanceBudget-Modul mit GPU-Timing-Markern und Heap-Profiling integriert, St
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1327 (02.01.2027 12:18)
+Vorher verstanden: In diesem Schritt implementiere ich die physikalisch korrekte Farbmethode für Sterne basierend auf Mamajek 2019, indem ich die OBAFGKM-Klassen von bloßen Schätzungen auf validierte lineare sRGB-Werte umstelle. Dabei muss ich darauf achten, dass die Umwandlung von CIE-xy-Koordinaten in den Farbraum der Engine (Linear-sRGB) die Brillanz der Sterne erhält, ohne sie zu übersättigen.
+
+Ich habe die Spektralklassen-Daten in `himmel.js` nach Mamajek 2019 aktualisiert und die verwaisten Shader-Uniforms in `atmosphaere.js` entfernt, um die Pipeline zu bereinigen. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Identifier 'OBAFGKM_KLASSEN' has already been declared
+```
