@@ -1306,3 +1306,7 @@
 ## Version 323 – 02.01.2027
 - Meilenstein: Politur: HUD-Skalierung verfeinern (kompakter), Sternpunkt-Kontrast schärfen und 'Dodo-Feder' im Atlas-Status verankern.
 - Die HUD-Breiten wurden reduziert, die Typografie verfeinert und der Atlas-Status um das neue Sternbild „Tanzende Dodo-Feder“ erweitert. In app.js wurde die Grundstruktur für das Composition-Layer-Refactoring gemäß Lehrer-Rat vorbereitet.
+
+## Version 324 – 02.01.2027
+- Meilenstein: M301: Organische Konstellations-Gesten – Freihand-Tracing und leuchtende Resonanzpfade bei Stern-Berührung.
+- `ereignisse.js` um Raycasting und einen flüchtigen "Lichtpfad"-Buffer erweitert; `app.js` vervollständigt, um alle Modul-Animationen zu synchronisieren. Den Fehler gleich repariert.
