@@ -8,7 +8,7 @@ import { erzeugeDeepSpaceNebel, erzeugeGalaktischeNebelFilamente } from "./himme
 import { HimmelsEreignisse } from "./ereignisse.js";
 import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
-import { Store, Events, bindeSternbildView } from "./katalogDaten.js";
+import { Store, Events, bindeSternbildView, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
 import { initialisiereKarte, schliesseInfoKarte } from "./infokarte.js";
 import { AdaptiveQualitaet } from "./qualitaet.js";
 
@@ -70,6 +70,8 @@ export function startComposition() {
       aktualisiereAstrolabiumRaster(kamera, fixedDt);
       aktualisiereKameraSteuerung(fixedDt);
       aktualisiereAtmosphaere(kamera, fixedDt);
+      aktualisiereLinienWachstum(fixedDt);
+      aktualisiereMythologieKontur(fixedDt);
       qualitaet.pruefeUndAktualisiere(fixedDt);
       accumulator -= fixedDt;
     }
