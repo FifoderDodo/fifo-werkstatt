@@ -1302,3 +1302,7 @@
 ## Version 322 – 02.01.2027
 - Meilenstein: M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
 - Meilenstein M300 abgeschlossen: Mehrsprachige Mythologie-Vignetten mit Kapitel-Navigation und Audio-Klang integriert, HUD-Kartenlayout optimiert und Gitternetz-Präsenz harmonisiert.
+
+## Version 323 – 02.01.2027
+- Meilenstein: Politur: HUD-Skalierung verfeinern (kompakter), Sternpunkt-Kontrast schärfen und 'Dodo-Feder' im Atlas-Status verankern.
+- Die HUD-Breiten wurden reduziert, die Typografie verfeinert und der Atlas-Status um das neue Sternbild „Tanzende Dodo-Feder“ erweitert. In app.js wurde die Grundstruktur für das Composition-Layer-Refactoring gemäß Lehrer-Rat vorbereitet.
