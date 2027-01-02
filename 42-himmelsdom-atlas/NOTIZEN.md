@@ -12248,3 +12248,16 @@ Vorher verstanden: `app.js` soll zur reinen Bootstrap-Schicht werden, die Render
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1313 (02.01.2027 07:52, von Fifos KI)
+Vorher verstanden: app.js soll zur reinen Bootstrap-Schicht werden, die nur startComposition() aus composition.js aufruft und globale Fehlerbehandlung/Resize bereitstellt; composition.js muss alle Initialisierung (Renderer, Scene, Camera, Store, Audio, UI, deterministischer Fixed-Timestep-Loop) enthalten und fehlerfrei laufen. Risiko: fehlende qualitaet.js bricht den Import, zirkuläre Abhängigkeiten durch dynamische
+
+app.js auf schlanken Entry-Point reduziert, der startComposition() aufruft; composition.js von qualitaet.js-Import bereinigt, Zeitsteuerung und Kontrast-Button in composition.js integriert; PLAN.md Meilenstein M296 abgehakt und Nächstes-Mal-Eintrag ergänzt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: '- baum(x = 0, z = 0, hoehe = 1)').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
