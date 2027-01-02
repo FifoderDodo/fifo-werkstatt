@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Schaumzikade auf Halm
+2027-01-02
+
+![Schaumzikade auf Halm](20270102-142958.svg)
+
 ### Serie Himmelsdom: Das goldene Leuchten der Winternacht
 2027-01-02
 
