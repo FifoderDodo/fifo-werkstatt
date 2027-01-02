@@ -12,15 +12,34 @@ export class HimmelsEreignisse {
     this.kometen = [];
     this.planeten = [];
     
+    this._auraTextur = this._erzeugeAuraTextur();
     this._erzeugePlaneten();
     this._erzeugeKomet();
   }
 
+  _erzeugeAuraTextur() {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 128;
+    const ctx = c.getContext("2d");
+    const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
+    g.addColorStop(0.22, "rgba(255, 255, 255, 0.52)");
+    g.addColorStop(0.55, "rgba(255, 255, 255, 0.12)");
+    g.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
+    return tex;
+  }
+
   _erzeugePlaneten() {
     const daten = [
-      { name: "Mars (Opposition)", farbe: 0xff6644, glowFarbe: 0xff3311, pos: [-26, 16, -28], radius: 0.42 },
-      { name: "Jupiter (Opposition)", farbe: 0xffe6bb, glowFarbe: 0xffaa44, pos: [24, -18, -32], radius: 0.55 },
-      { name: "Saturn (Opposition)", farbe: 0xeeddaa, glowFarbe: 0xccaa66, pos: [-8, 26, -34], radius: 0.48 }
+      { name: "Mars (Opposition)", farbe: 0xff6644, glowFarbe: 0xff4422, pos: [-26, 16, -28], radius: 0.34 },
+      { name: "Jupiter (Opposition)", farbe: 0xffe6bb, glowFarbe: 0xffaa44, pos: [24, -18, -32], radius: 0.44 },
+      { name: "Saturn (Opposition)", farbe: 0xeeddaa, glowFarbe: 0xccaa66, pos: [-8, 26, -34], radius: 0.38 }
     ];
 
     daten.forEach(d => {
@@ -31,18 +50,20 @@ export class HimmelsEreignisse {
       const m = new THREE.MeshBasicMaterial({ color: d.farbe });
       pGruppe.add(new THREE.Mesh(g, m));
 
-      const haloGeom = new THREE.SphereGeometry(d.radius * 2.6, 14, 14);
-      const haloMat = new THREE.MeshBasicMaterial({
+      const basisHalo = d.radius * 5.8;
+      const haloMat = new THREE.SpriteMaterial({
+        map: this._auraTextur,
         color: d.glowFarbe,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.52,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
-      const haloMesh = new THREE.Mesh(haloGeom, haloMat);
-      pGruppe.add(haloMesh);
+      const haloSprite = new THREE.Sprite(haloMat);
+      haloSprite.scale.set(basisHalo, basisHalo, 1);
+      pGruppe.add(haloSprite);
 
-      pGruppe.userData = { name: d.name, phase: Math.random() * Math.PI, halo: haloMesh };
+      pGruppe.userData = { name: d.name, phase: Math.random() * Math.PI, halo: haloSprite, basisHalo };
       this.gruppe.add(pGruppe);
       this.planeten.push(pGruppe);
     });
@@ -93,35 +114,33 @@ export class HimmelsEreignisse {
     const komet = new THREE.Group();
     komet.name = "Komet";
 
-    // Kern & mehrschichtige Koma
+    // Kern & weiche radiale Koma
     const kern = new THREE.Mesh(
-      new THREE.SphereGeometry(0.45, 14, 14),
+      new THREE.SphereGeometry(0.32, 12, 12),
       new THREE.MeshBasicMaterial({ color: 0xffffff })
     );
     komet.add(kern);
 
-    const komaInnen = new THREE.Mesh(
-      new THREE.SphereGeometry(1.25, 16, 16),
-      new THREE.MeshBasicMaterial({
-        color: 0x99f0ff,
-        transparent: true,
-        opacity: 0.48,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
+    const komaInnen = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: this._auraTextur,
+      color: 0x99f0ff,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    komaInnen.scale.set(3.4, 3.4, 1);
     komet.add(komaInnen);
 
-    const komaAussen = new THREE.Mesh(
-      new THREE.SphereGeometry(2.6, 16, 16),
-      new THREE.MeshBasicMaterial({
-        color: 0x44aaff,
-        transparent: true,
-        opacity: 0.16,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
+    const komaAussen = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: this._auraTextur,
+      color: 0x44aaff,
+      transparent: true,
+      opacity: 0.34,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    komaAussen.scale.set(7.2, 7.2, 1);
     komet.add(komaAussen);
 
     // 1. Ionenschweif (Type I): geradlinig entlang des Sonnenwind-Vektors
@@ -226,10 +245,11 @@ export class HimmelsEreignisse {
     // Planeten-Pulsieren
     this.planeten.forEach(p => {
       p.userData.phase += dt * 2.5;
-      const s = 1.0 + Math.sin(p.userData.phase) * 0.2;
+      const s = 1.0 + Math.sin(p.userData.phase) * 0.14;
       if (p.userData.halo) {
-        p.userData.halo.scale.set(s, s, s);
-        p.userData.halo.material.opacity = 0.25 + Math.sin(p.userData.phase) * 0.1;
+        const hs = (p.userData.basisHalo || 1) * s;
+        p.userData.halo.scale.set(hs, hs, 1);
+        p.userData.halo.material.opacity = 0.44 + Math.sin(p.userData.phase) * 0.1;
       }
     });
   }
