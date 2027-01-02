@@ -12048,3 +12048,17 @@ In [himmel.js](file:///workspace/projekt/himmel.js) `vertexColors: true` aus dem
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1293 (02.01.2027 02:05, von Fifos KI)
+Vorher verstanden: Ich implementiere M294 – eine dynamische Astrolabium-Rasterung (Rektaszension/Deklination) als 3D-Gitternetz auf der Himmelskugel, das sanft basierend auf Zoom-Level ein- und ausblendet; Risiko: falsche Polausrichtung, Z-Fighting mit Sternen, Performance bei vielen Linien.
+
+Neue Datei `astrolabium.js` erstellt mit RA/Dec-Gitternetz, Polausrichtung an Y-Achse, Zoom-Fading über Uniform; in `app.js` initialisiert und in Render-Loop eingebunden. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: astrolabium.js, app.js (ALT-Text nicht genau einmal gefunden: 'import { buehne, los, steuerung, groesse } from "./buehne.js";\nimport { erzeugeS').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
