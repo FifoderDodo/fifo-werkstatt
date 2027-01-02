@@ -12,7 +12,7 @@ const steuerungZiel = steuerung(kamera, renderer, new THREE.Vector3(0.2, 0.4, 0)
 const hintergrundSterne = erzeugeHintergrundSterne(szene);
 
 // Sternschnuppen für lebendigen Nachthimmel
-const sternschnuppen = erzeugeSternschnuppen(szene);
+erzeugeSternschnuppen(szene);
 
 // Aktuelles Sternbild erzeugen (Orion als Standard) und per Dropdown wechselbar machen
 let sternbild = erzeugeSternbild(szene, "orion");
@@ -125,6 +125,7 @@ function sternBeiPointer(e) {
 
 renderer.domElement.addEventListener("pointerdown", (e) => {
   kameraFahrt = null;
+  if (!e.isPrimary) zeigeTooltip(null);
   tippStart = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
 });
 
