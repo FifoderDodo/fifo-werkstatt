@@ -119,3 +119,12 @@ Die fünf Wintersternbilder (Orion, Großer Wagen, Kassiopeia, Stier, Zwillinge)
 ```
 OK: 10.0 s gespielt, 1620600 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 12 (02.01.2027 12:31)
+Vorher verstanden: In diesem finalen Schritt binden wir die verbliebenen Baukasten-Funktionen (`wackelnUpdate` und `mitWackeln`) über einen dezenten Klick-Impuls (`rums`) ein und ergänzen die Nordrichtungsausrichtung mit Himmelspol-Hinweis. Schiefgehen kann dabei eine unbeabsichtigte Bildverschiebung, wenn die Canvas-Transformationen während des Wackelns nicht sauber geschlossen werden.
+
+Das Projekt ist vollständig abgeschlossen: Alle Funktionen aus baukasten.js sind aktiv genutzt, Klicks auf Sterne erzeugen ein sanftes Wackeln (`rums`/`mitWackeln`), und die Nordrichtung bezüglich des Himmelspols ist dezent markiert.
+
+```
+OK: 10.0 s gespielt, 1621200 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
