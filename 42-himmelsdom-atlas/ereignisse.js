@@ -212,7 +212,7 @@ export class HimmelsEreignisse {
     });
   }
 
-  update(dt) {
+  aktualisiere(dt) {
     // Meteore verblassen und bewegen
     for (let i = this.meteore.length - 1; i >= 0; i--) {
       const m = this.meteore[i];
