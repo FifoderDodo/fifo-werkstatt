@@ -12089,3 +12089,17 @@ Politur-Meilenstein in PLAN.md eingefügt vor M295; beginne mit Bereinigung tote
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1297 (02.01.2027 03:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt bereinigt tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und Proxy-Platzhalter (getPipe) in atmosphaere.js, entfernt die doppelten Shader-Registry-Referenzen und eliminiert die versteckten Perf-/Debug-Panels (perfMonitor, pipelineBadge) vollständig aus HTML und CSS statt sie nur zu verstecken. Risiko: Wenn noch Code auf getPipe() oder die Uniforms zugreift, 
+
+In atmosphaere.js die Proxy-Funktion getPipe() entfernt, da _renderPipeline direkt genutzt wird. In index.html die Perf-/Debug-Panel-DIVs (perfMonitor, pipelineBadge) aus dem HTML und die entsprechenden CSS-Versteck-Regeln entfernt. PLAN.md Meilenstein als erledigt markiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'getPipe'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { initialisiereAtmosphaereUniforms, getPipe, aktualisiereAtmosphaere, erz').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
