@@ -1269,3 +1269,7 @@
 ## Version 314 – 02.01.2027
 - Meilenstein: M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
 - In [himmel.js](file:///workspace/projekt/himmel.js) `vertexColors: true` aus dem Nebel-`ShaderMaterial` entfernt, die Perlin-Noise-Frequenz entlang des Milchstraßenbandes geglättet und den Fragment-Shader auf weiche, größer skalierte Gauß-Gaswolken umgestellt, sodass die H-Alpha- und O-III-Filamente im Browser ohne Konsolenfehler deutlich leuchten; in [PLAN.md](file:///workspace/projekt/PLAN.md) M
+
+## Version 315 – 02.01.2027
+- Meilenstein: M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
+- Dynamische Astrolabium-Rasterung (M294) mit Rektaszensions-/Deklinationskreisen, goldenem Himmelsäquator, 23,44°-Ekliptik, Äquator-Gradmarkierungen und sanftem Zoom-Fading in `atmosphaere.js` ergänzt und in `app.js` sowie `PLAN.md` aktiviert.
