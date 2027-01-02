@@ -12508,3 +12508,12 @@ Füge Pulsations-Attribute (Periode, Amplitude, Typ) für Katalogsterne hinzu, i
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1340 (02.01.2027 17:02)
+Vorher verstanden: Implementiere sichtbare Pulsation für veränderliche Sterne (Beteigeuze, Mira) im Shader durch Periode/Amplitude-Attribute und Zeit-Uniform, sodass sie nach 3 Sekunden automatisch sichtbar pulsen ohne Interaktion.
+
+Füge Pulsations-Attribute (period, amplitude, type) als BufferAttributes zum Sternen-Mesh hinzu, erweitere den Vertex/Fragment-Shader um Zeit-basierte Helligkeitsmodulation mit physikalischen Parametern für Mira (332d, ~5mag) und Beteigeuze (~400d, ~1mag), und stelle sicher, dass die Animation sofort beim Laden startet. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
