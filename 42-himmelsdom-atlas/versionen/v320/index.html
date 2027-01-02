@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #030816; height: 100vh; width: 100vw; margin: 0; padding: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; width: 100%; height: 100%; z-index: 0; }
+    .hud-glas { background: rgba(6, 14, 32, 0.12); border: 1px solid rgba(140, 205, 255, 0.06); box-shadow: 0 2px 8px rgba(0, 4, 16, 0.2), inset 0 1px 0 rgba(190, 225, 255, 0.03); border-radius: 6px; backdrop-filter: blur(8px); color: #dceaff; transition: border-color 0.2s ease, background 0.2s ease; }
+    .hud-glas:hover { background: rgba(8, 18, 40, 0.18); border-color: rgba(150, 220, 255, 0.12); }
+    body.hoher-kontrast .hud-glas { background: rgba(4, 10, 24, 0.5); border-color: rgba(180, 225, 255, 0.2); }
+    .hud-knopf { background: rgba(50, 95, 160, 0.08); color: #cfe2ff; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 4px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; transition: all 0.15s ease; }
+    .hud-knopf:hover { background: rgba(70, 140, 240, 0.2); border-color: rgba(180, 230, 255, 0.3); color: #fff; }
+    .hud-knopf.aktiv { background: rgba(90, 165, 255, 0.15); border-color: rgba(175, 225, 255, 0.3); color: #fff; box-shadow: 0 0 6px rgba(100, 180, 255, 0.12); }
+    #katalogContainer { position: absolute; top: 10px; left: 10px; width: clamp(100px, 14vw, 150px); z-index: 500; padding: 5px 6px; font-size: 0.65rem; display: flex; flex-direction: column; gap: 3px; pointer-events: auto; border-radius: 6px; }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(4, 12, 30, 0.4); border: 1px solid rgba(140, 200, 255, 0.12); border-radius: 3px; color: #fff; padding: 2px 5px; font-size: 0.64rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.5); outline: none; box-shadow: 0 0 4px rgba(140, 200, 255, 0.15); }
+    .filter-bar { display: flex; gap: 2px; margin: 1px 0; flex-wrap: wrap; }
+    .filter-chip { background: rgba(35, 75, 135, 0.12); border: 1px solid rgba(140, 200, 255, 0.08); color: #c8dfff; border-radius: 2px; padding: 1px 4px; font-size: 0.58rem; cursor: pointer; transition: all 0.12s; white-space: nowrap; font-weight: 500; }
+    .filter-chip:hover { background: rgba(80, 150, 255, 0.25); color: #fff; }
+    .filter-chip.aktiv { background: rgba(100, 190, 255, 0.2); border-color: rgba(200, 240, 255, 0.4); color: #fff; box-shadow: 0 0 3px rgba(100, 190, 255, 0.2); }
+    .katalog-liste { flex: 1 1 auto; min-height: 60px; max-height: clamp(60px, 20vh, 110px); overflow-y: auto; scrollbar-width: thin; margin-top: 1px; border-top: 1px solid rgba(140, 200, 255, 0.06); padding-top: 2px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border: none; border-radius: 4px; background: rgba(255,255,255,0.02); font-size: 0.7rem; color: #dceaff; cursor: pointer; transition: all 0.15s; border-left: 1px solid rgba(140,200,255,0.15); margin-bottom: 2px; }
+    .katalog-eintrag:hover { background: rgba(80, 150, 255, 0.1); color: #fff; border-left-color: #90d0ff; padding-left: 7px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.2); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.2); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.2); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 8px #ffffff, 0 0 16px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.5); }
+      50% { transform: scale(0.96); box-shadow: 0 0 8px 1px rgba(145, 205, 255, 0.25); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.15s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.25); cursor: pointer; font-size: 0.72rem; padding: 0 2px; transition: color 0.12s, transform 0.12s; }
+    .fav-btn:hover { transform: scale(1.1); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 4px rgba(255, 215, 60, 0.4); }
+    #infoKarte, .infokarte-container, .infokarte-glas {
+      max-width: 150px !important;
+      font-size: 0.62rem !important;
+      padding: 5px 7px !important;
+      right: 10px !important;
+      top: 10px !important;
+      background: rgba(6, 14, 32, 0.12) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(140, 205, 255, 0.06) !important;
+      border-radius: 6px !important;
+      box-shadow: 0 2px 8px rgba(0, 4, 16, 0.2), inset 0 1px 0 rgba(190, 225, 255, 0.03) !important;
+      transition: all 0.2s ease !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.82rem; letter-spacing: 0.1em;" aria-hidden="true">ATLAS</span>
+      <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Meridian: Orion, Taurus, Gemini">Orion • Taurus • Gemini</div>
+    <div id="zeitSteuerung" style="display: flex; gap: 3px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv">1x</button>
+      <button id="zeit10x" class="hud-knopf">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.64rem; color: #a8c6ef; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <div id="perfHud" style="font-size: 0.58rem; color: #8ec5ff; opacity: 0.85; border-top: 1px solid rgba(140, 205, 255, 0.08); padding-top: 2px; margin-top: 1px; display: flex; justify-content: space-between;">
+      <span id="perfStats">18.5k ★ • 60 FPS</span>
+      <span id="perfBudget" style="color: #7ee787;">1.2ms</span>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
