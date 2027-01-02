@@ -12167,3 +12167,12 @@ HUD-Glastransparenz von 0.15 auf 0.10 reduziert und mit Infokarte-Glas (0.42 →
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1304 (02.01.2027 05:31, von Fifos KI)
+Vorher verstanden: Die Politur soll die HUD-Glastransparenz harmonisieren, den Dämmerungshorizont in atmosphaere.js ohne harte Kante aktivieren und Sternpunkte, Nebel sowie Sternbildlinien sichtbar veredeln; schiefgehen kann dabei eine harte Horizontkante oder zu dunkle HUD-Elemente.
+
+HUD-Glastransparenz und Zeit-/Kontrastknöpfe in index.html und app.js harmonisiert, Dämmerungshorizont in atmosphaere.js nahtlos eingebunden, Sternpunkt-Halo und Nebel in himmel.js sowie Linienklarheit in katalogDaten.js verfeinert und den Politur-Meilenstein in PLAN.md abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
