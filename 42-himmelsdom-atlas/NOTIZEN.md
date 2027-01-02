@@ -12062,3 +12062,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1294 (02.01.2027 02:28, von Fifos KI)
+Vorher verstanden: Ich füge in `atmosphaere.js` eine sphärische Astrolabium-Rasterung für Rektaszension und Deklination samt Himmelsäquator, Ekliptik und Pol-Rosetten hinzu, deren Feingitter beim Heranzoomen sanft einblendet, und binde sie in `app.js` ein; dabei darf weder die Dateizahl von 12 überschritten noch die Sternenszene durch zu opake Linien überdeckt werden.
+
+Dynamische Astrolabium-Rasterung (M294) mit Rektaszensions-/Deklinationskreisen, goldenem Himmelsäquator, 23,44°-Ekliptik, Äquator-Gradmarkierungen und sanftem Zoom-Fading in `atmosphaere.js` ergänzt und in `app.js` sowie `PLAN.md` aktiviert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
