@@ -12418,3 +12418,12 @@ Farbtabelle in `himmel.js` präzisiert, `spektralGlanz.js` mit Validierungs-Demo
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1330 (02.01.2027 13:12)
+Vorher verstanden: Implementierung präziser CIE-Farbwerte für Sternspektren nach Mamajek 2019, um das "grafische" Aussehen durch physikalische Korrektheit zu ersetzen. Dabei werden die Sternpunkte in `himmel.js` verfeinert, um das "Verklumpen" zu reduzieren und eine sichtbare Validierungs-Referenz in `spektralGlanz.js` zu aktivieren.
+
+Spektralfarben in `himmel.js` auf linear sRGB (Mamajek 2019) aktualisiert, Sternpunkt-Skalierung für mehr Brillanz geschärft und die spektrale Referenz-Demo in `spektralGlanz.js` scharfgeschaltet.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
