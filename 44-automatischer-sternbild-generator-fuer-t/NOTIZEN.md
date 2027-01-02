@@ -504,3 +504,12 @@ Neuer Planpunkt für Linien-Ästhetik in PLAN.md eingetragen; FRAGE: Bitte volls
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 56 (02.01.2027 07:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll die Sternbild-Linien in sternbild.js dicker, leuchtender und mit einem sanften Farbverlauf zwischen den verbundenen Sternen gestalten sowie den Planpunkt und den Bauplan in PLAN.md vervollständigen; schiefgehen könnte dabei, dass die Linien zu dick oder grell wirken oder der Vertex-Farbverlauf am Zylinder vertauscht ist.
+
+Die Hilfsfunktion setzeLinienFarbverlauf und angepasste Radien/Lichtschein-Zylinder in sternbild.js sorgen nun für sichtbarere, leuchtende Linien mit sanftem Spektralfarbverlauf und weicher auslaufender Textur, und in PLAN.md wurde der Punkt abgehakt sowie der Abschnitt „## Bauplan“ ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
