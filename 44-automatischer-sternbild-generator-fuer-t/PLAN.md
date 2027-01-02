@@ -21,9 +21,28 @@
 - [x] Kamera-Fahrt bei Sternklick in die Hauptschleife integrieren (ohne Rotation zu stoppen) und Welt-Skalierung der Stern-Halos/Spikes korrigieren
 - [x] Sternbild „Der Fliegende Federnfisch“ (Fifos Sternenbuch, Seite 31) in sterne.js und im Auswahlmenü ergänzt
 
-- [ ] Sternbild-Linien sichtbarer und ästhetischer gestalten (dicker, leuchten, sanfter Farbverlauf statt haarfeiner Linien)
+- [x] Sternbild-Linien sichtbarer und ästhetischer gestalten (dicker, leuchten, sanfter Farbverlauf statt haarfeiner Linien)
 
-**Status: Fast fertig** – 18/19 Schritte umgesetzt, Linien-Ästhetik offen.
+**Status: Fertig** – 19/19 Schritte umgesetzt.
+
+## Bauplan
+buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
+buehne.js: steuerung(kamera, renderer, ziel) -> Vector3, gerufen von index.html
+buehne.js: los(jedesBild) -> void, gerufen von index.html
+sterne.js: getSternbild(name) -> SternbildDaten, gerufen von sternbild.js
+sternbild.js: holeLeuchtTextur() -> CanvasTexture, gerufen von erzeugeHintergrundSterne, erzeugeSternbild
+sternbild.js: holeSternTextur() -> CanvasTexture, gerufen von erzeugeSternbild
+sternbild.js: holeLinienTextur() -> CanvasTexture, gerufen von verbindeSterne
+sternbild.js: setzeLinienFarbverlauf(geo, farbeA, farbeB) -> void, gerufen von verbindeSterne
+sternbild.js: erzeugeHintergrundSterne(szene, anzahl) -> THREE.Group, gerufen von index.html
+sternbild.js: verbindeSterne(group, daten) -> void, gerufen von erzeugeSternbild
+sternbild.js: animiereEinblenden(group, dauerMs) -> void, gerufen von erzeugeSternbild
+sternbild.js: erzeugeSternbild(szene, name) -> THREE.Group, gerufen von index.html
+sternbild.js: erzeugeSternschnuppen(szene) -> THREE.Group, gerufen von index.html
+sternbild.js: aktualisiereSternschnuppen(dt) -> void, gerufen von index.html
+sternbild.js: zeigeTooltip(stern, position) -> void, gerufen von index.html
+index.html: waehleSternbild(name) -> void, gerufen von Dropdown-Event
+index.html: sternBeiPointer(e) -> THREE.Object3D|null, gerufen von Pointer-Events
 
 ## Quick Start
 ```html
