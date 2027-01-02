@@ -62,6 +62,7 @@ export function aktualisiereAtmosphaere(kamera, dt) {
     const u = _daemmerungsMesh.material.uniforms;
     if (u.uKameraPos) u.uKameraPos.value.copy(kamera.position);
     if (u.uZeit) u.uZeit.value += dt;
+    // Tote Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) nicht mehr aktualisieren
   }
 }
 
