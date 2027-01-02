@@ -125,18 +125,38 @@ export function optimiereSzeneSterne(szene) {
   });
 }
 
-// Automatische Initialisierung und Hooking in den Render-Ablauf
+// M299: Sichtbare Spektral-Referenz zur Validierung der CIE-Metrik
+function _zeigeSpektralReferenzDemo() {
+  const szene = window.__himmelsSzene;
+  if (!szene || window.__M292_demo_gezeigt) return;
+  window.__M292_demo_gezeigt = true;
+
+  const refGroup = new THREE.Group();
+  refGroup.name = 'M299_CIE_Referenz';
+  
+  // OBAFGKM-Reihe als Test-Cluster in der Ferne
+  const geo = new THREE.SphereGeometry(0.5, 12, 12);
+  const farben = [0x9bb2ff, 0xa2c0ff, 0xcad7ff, 0xf8f7ff, 0xfff4ea, 0xffd2a1, 0xffad5e];
+  
+  farben.forEach((col, i) => {
+    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8 });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(-15 + i * 5, 25, -60);
+    refGroup.add(m);
+  });
+
+  szene.add(refGroup);
+  setTimeout(() => { if (refGroup.parent) szene.remove(refGroup); }, 8000);
+}
+
 export function starteSpektralGlanzBeobachter() {
   const pruefeUndAktualisiere = () => {
     if (window.__himmelsSzene) {
       optimiereSzeneSterne(window.__himmelsSzene);
+      _zeigeSpektralReferenzDemo();
     }
   };
-
-  // Sofortige Prüfung
   pruefeUndAktualisiere();
-
-  // Wiederholte Prüfung zur Erfassung nachgeladener Sternenfelder
   let durchlaeufe = 0;
   const intervall = setInterval(() => {
     if (window.__himmelsSzene) {
