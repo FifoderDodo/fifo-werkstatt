@@ -4,7 +4,6 @@ export const _zielPanOffset = { x: 0, y: 0 };
 export const _aktuellePanOffset = { x: 0, y: 0 };
 import { easeInOutCubic, starteLinienWachstum, erzeugeInteraktiveReiselinie } from "./katalogDaten.js";
 import { highlightSternbilderIn3D, setzeTiefenFokus } from "./himmel.js";
-import { justiereSternbildLichtstreuung } from "./atmosphaere.js";
 const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
 const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
 
@@ -518,7 +517,6 @@ export function waehleSternbild(sternbild, istTour = false) {
       linien.material.opacity = zielOpazitaet;
       if (istZiel) {
         starteLinienWachstum(linien);
-        justiereSternbildLichtstreuung(name);
       }
     }
   }
