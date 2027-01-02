@@ -7,8 +7,19 @@ import { erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme } from "./him
 import { erzeugeDeepSpaceNebel, erzeugeGalaktischeNebelFilamente } from "./himmel.js";
 import { HimmelsEreignisse } from "./ereignisse.js";
 import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, aktualisiereAtmosphaere } from "./atmosphaere.js";
-import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung } from "./kameraSteuerung.js";
-import { Store, Events, bindeSternbildView, aktualisiereLinienWachstum, aktualisiereMythologieKontur } from "./katalogDaten.js";
+import { initialisiereKameraSteuerung, aktualisiereKameraSteuerung, waehleSternbild } from "./kameraSteuerung.js";
+import {
+  Store,
+  Events,
+  STERNBILDER,
+  erzeugeSternbildLinien,
+  bindeSternbildView,
+  baueMythologieDaten,
+  gruppiereSternbilderLokal,
+  aktualisiereLinienWachstum,
+  aktualisiereMythologieKontur
+} from "./katalogDaten.js";
+import { setzeSternMeshRef, gibSternMeshRef, gibMagnituden } from "./himmel.js";
 import { initialisiereKarte, schliesseInfoKarte } from "./infokarte.js";
 import { AdaptiveQualitaet } from "./qualitaet.js";
 
@@ -19,43 +30,60 @@ export function startComposition() {
   kamera.lookAt(0, 0, 0);
   const steuerZiel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
 
-  // 2. Zentrale Store & Events (Singleton)
+  // 2. Zentrale Store & Events (Data-Layer Singleton)
   const store = Store;
   const events = Events;
 
   // 3. Sternenfeld & Himmelsobjekte erzeugen
   const sternMesh = erzeugeSternenfeld(szene, 18000);
+  setzeSternMeshRef(sternMesh);
   erzeugeDoppelsternsysteme(szene);
   erzeugeDeepSpaceNebel(szene);
   erzeugeGalaktischeNebelFilamente(szene);
   const himmelsEreignisse = new HimmelsEreignisse(szene);
   const astrolabiumRaster = erzeugeAstrolabiumRaster(szene);
 
-  // 4. Kamera-Steuerung & Sternbild-Geometrie initialisieren (Data/View-Trennung M297)
+  // 4. Daten vorbereiten (Geometrie, Clustering, Mythologie)
   const sternPositionen = gibSternPositionen();
-  import("./katalogDaten.js").then(mod => {
-    const { STERNBILDER, erzeugeSternbildLinien, bindeSternbildView } = mod;
-    const linienProSternbild = new Map();
-    const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, linienProSternbild);
+  const sternMagnituden = gibMagnituden();
+  const mythologieDaten = baueMythologieDaten(STERNBILDER);
+  store.mythologie = mythologieDaten;
+  store.sternPositionen = sternPositionen;
+  store.sternMagnituden = sternMagnituden;
+  store.sternMesh = gibSternMeshRef();
 
-    const sternZuSternbild = new Map();
-    STERNBILDER.forEach((sb, sbIdx) => {
-      (sb.indices || []).forEach(([a, b]) => {
-        sternZuSternbild.set(a, sbIdx);
-        sternZuSternbild.set(b, sbIdx);
-      });
+  gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+
+  // 5. Linien-Geometrie und Zuordnungen synchron binden
+  const linienProSternbild = new Map();
+  const linienGruppe = erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, linienProSternbild);
+  if (linienGruppe && !linienGruppe.parent) {
+    szene.add(linienGruppe);
+  }
+
+  const sternZuSternbild = new Map();
+  STERNBILDER.forEach((sb, sbIdx) => {
+    (sb.indices || []).forEach(([a, b]) => {
+      sternZuSternbild.set(a, sbIdx);
+      sternZuSternbild.set(b, sbIdx);
     });
-
-    initialisiereKameraSteuerung({
-      kamera, szene, renderer, steuerZiel,
-      sternPositionen, linienGruppe, linienProSternbild,
-      sternMesh, sternZuSternbild, sternbilder: STERNBILDER
-    });
-
-    // View-Bindings (Data → View über Store/Events)
-    bindeHimmelView(store, events);
-    bindeSternbildView(store, events, szene, linienProSternbild, sternPositionen, linienGruppe);
   });
+
+  initialisiereKameraSteuerung({
+    kamera, szene, renderer, steuerZiel,
+    sternPositionen, linienGruppe, linienProSternbild,
+    sternMesh, sternZuSternbild, sternbilder: STERNBILDER
+  });
+
+  // View-Bindings (Data → View über Store/Events)
+  bindeHimmelView(store, events);
+  bindeSternbildView(store, events, szene, linienProSternbild, sternPositionen, linienGruppe);
+
+  // Initiales Sternbild (Orion) über Store/Events zur Schau stellen
+  const orion = STERNBILDER.find(s => s.name === "Orion") || STERNBILDER[0];
+  if (orion) {
+    waehleSternbild(orion);
+  }
 
   // 5. UI & Audio initialisieren
   initialisiereKarte();
