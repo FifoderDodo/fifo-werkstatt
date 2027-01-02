@@ -1294,3 +1294,7 @@
 ## Version 320 – 02.01.2027
 - Meilenstein: M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
 - PerformanceBudget-Modul mit GPU-Timing-Markern und Heap-Profiling integriert, Sternenfeld auf 18.5k Sterne skaliert, HimmelsEreignisse aktiviert und verwaiste composition.js entfernt. Den Fehler gleich repariert.
+
+## Version 321 – 02.01.2027
+- Meilenstein: M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
+- CIE-Farbmetrik nach Mamajek 2019 (OBAFGKM) mit sichtbarem Spektral-Referenzbogen direkt im Blickfeld eingebunden, Sternpunkt-Shader für nadelscharfe Brillanz ohne Klumpenbildung verfeinert und M299 im Plan abgehakt.
