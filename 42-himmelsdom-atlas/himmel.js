@@ -85,8 +85,6 @@ let _magnituden = [];
 let _sternMeshRef = null;
 let _doppelsterneGruppe = null;
 let _nebelGruppe = null;
-let _staubGruppe = null;
-let _zodiakalGruppe = null;
 let _doppelsternPaare = [];
 const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
@@ -261,8 +259,8 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
             float zoomFaktor = clamp(120.0 / camDist, 0.4, 2.8);
-            float maxPunkt = mix(18.0, 36.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 1.2 * zoomFaktor, 1.5, maxPunkt);
+            float maxPunkt = mix(22.0, 40.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 2.8 * zoomFaktor, 3.2, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
             gl_Position = projectionMatrix * mv;
           }
@@ -278,23 +276,24 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             vec2 uv = gl_PointCoord;
             float dist = length(uv - vec2(0.5));
             float tex = texture2D(uPointTexture, uv).r;
-            
-            // Sanfter Halo-Kern
-            float kern = smoothstep(0.5, 0.1, dist) * tex;
-            
+
+            // Scharfer weiß-heißer Kern + weicher spektraler Halo
+            float kern = exp(-dist * dist * 12.0);
+            float halo = smoothstep(0.5, 0.0, dist) * tex;
+
             // Prozedurale 4-fach Spikes für helle Sterne
             vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-pow(abs(centered.y * 22.0), 0.7)) + exp(-pow(abs(centered.x * 22.0), 0.7))) * vSpikes * 0.08;
-            
+            float spikes = (exp(-pow(abs(centered.y * 20.0), 0.7)) + exp(-pow(abs(centered.x * 20.0), 0.7))) * vSpikes * 0.18;
+
             // Glanz aus Magnitude
-            float glanz = clamp((8.0 - vMagnitude) * 0.3, 0.0, 1.2);
-            float haloBoost = 0.5 + glanz * 0.5;
-            
-            // Alpha mit weichem Abfall – Eliminierung der quadratischen Artefakte durch radiale Glättung
-            float alpha = (kern * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            float mask = smoothstep(0.5, 0.45, dist);
-            
-            gl_FragColor = vec4(vCol * (1.0 + glanz * 0.2), clamp(alpha * mask, 0.0, 1.0));
+            float glanz = clamp((7.5 - vMagnitude) * 0.35, 0.15, 1.5);
+            float haloBoost = 0.55 + glanz * 0.45;
+
+            float alpha = (kern * 0.95 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            float mask = smoothstep(0.5, 0.38, dist);
+            vec3 sternFarbe = mix(vCol, vec3(1.0), kern * 0.45);
+
+            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.3), clamp(alpha * mask, 0.0, 1.0));
         }
         `,
         transparent: true,
@@ -436,22 +435,6 @@ export function erzeugeDeepSpaceNebel(szene) {
   return _nebelGruppe;
 }
 
-export function erzeugeZodiakalLicht(szene) {
-  if (!szene || _zodiakalGruppe) return _zodiakalGruppe;
-  _zodiakalGruppe = new THREE.Group();
-  _zodiakalGruppe.name = "ZodiakalLicht";
-  szene.add(_zodiakalGruppe);
-  return _zodiakalGruppe;
-}
-
-export function erzeugeSternenstaub(szene) {
-  if (_staubGruppe) return _staubGruppe;
-  _staubGruppe = new THREE.Group();
-  _staubGruppe.name = "Sternenstaub";
-  if (szene) szene.add(_staubGruppe);
-  return _staubGruppe;
-}
-
 export function erzeugeGalaktischeNebelFilamente(szene) {
   if (_filamentGruppe) return _filamentGruppe;
   _filamentGruppe = new THREE.Group();
@@ -469,45 +452,45 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
   // Milchstraßen-Parameter (wie in erzeugeSternenfeld)
   const neigung = 0.66; // ~38 Grad
   const bandRadius = 95.0;
-  const bandBreite = 0.8;
+  const bandBreite = 0.95;
 
-  // Farbpalette – volle sRGB-Leuchtkraft für Emissions- (H-Alpha), Reflexionsnebel (O-III) und dunkle Staubgassen
+  // Subtile astronomische Farbpalette für Emissions- (H-Alpha), Reflexionsnebel (O-III) und zarte Staubschleier
   const emissionsFarben = [
-    new THREE.Color(0xff5566), // H-Alpha Rosé – leuchtend
-    new THREE.Color(0xff7a8a),
-    new THREE.Color(0xffaabb)
+    new THREE.Color(0x8c4a6b),
+    new THREE.Color(0xa35a7e),
+    new THREE.Color(0xb87294)
   ];
   const reflexionsFarben = [
-    new THREE.Color(0x44aaff), // O-III Türkis-Blau – strahlend
-    new THREE.Color(0x66ccff),
-    new THREE.Color(0x99ddff)
+    new THREE.Color(0x4a7ab5),
+    new THREE.Color(0x5b89c4),
+    new THREE.Color(0x7c9ed9)
   ];
   const staubFarben = [
-    new THREE.Color(0x100818), // Dunkle Staubgassen – tief, fast schwarz mit Blaustich
-    new THREE.Color(0x1a1028),
-    new THREE.Color(0x241830)
+    new THREE.Color(0x161224),
+    new THREE.Color(0x1f1930),
+    new THREE.Color(0x28203a)
   ];
 
   let idx = 0;
   for (let f = 0; f < anzahlFilamente; f++) {
     const basisLon = (f / anzahlFilamente) * Math.PI * 2;
-    const basisBreite = (_perlin.noise3D(f * 0.3, 0, 0) - 0.5) * bandBreite * 0.6;
+    const basisBreite = (_perlin.noise3D(f * 0.3, 0, 0) - 0.5) * bandBreite * 0.7;
     const basisR = bandRadius + _perlin.noise3D(f * 0.3, 100, 0) * 12.0;
 
     const typWahl = _perlin.noise3D(f * 0.5, 200, 0);
     let farbPalette, basisAlpha, basisGroesse;
-    if (typWahl > 0.1) { // Emissionsnebel ~65%
+    if (typWahl > 0.1) { // Emissionsnebel
       farbPalette = emissionsFarben;
-      basisAlpha = 0.055;
-      basisGroesse = 34.0;
-    } else if (typWahl > -0.3) { // Reflexionsnebel ~30%
+      basisAlpha = 0.042;
+      basisGroesse = 12.0;
+    } else if (typWahl > -0.3) { // Reflexionsnebel
       farbPalette = reflexionsFarben;
-      basisAlpha = 0.048;
-      basisGroesse = 30.0;
-    } else { // Dunkle Staubfilamente ~5% – dezente Kontrast-Schleier
+      basisAlpha = 0.038;
+      basisGroesse = 11.0;
+    } else { // Zarte Staubschleier
       farbPalette = staubFarben;
-      basisAlpha = 0.035;
-      basisGroesse = 26.0;
+      basisAlpha = 0.022;
+      basisGroesse = 13.0;
     }
 
     const farbeBase = farbPalette[f % farbPalette.length];
