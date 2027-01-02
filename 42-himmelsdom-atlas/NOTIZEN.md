@@ -12230,3 +12230,12 @@ Version 350 mit vier neuen Meilensteinen (M296–M299) in `PLAN.md` eingetragen 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1311 (02.01.2027 07:12, von Fifos KI)
+Vorher verstanden: Zuerst den kritischen Fehler beheben – der Sternenhintergrund ist unsichtbar, weil der Shader in himmel.js zu aggressive Kern-Schärfe (exp(-dist*dist*135)) und zu kleine Mindest-Punktgrößen hat; danach PLAN.md um 4 neue Meilensteine für Version 350 erweitern (Composition-Layer, Data/View-Trennung, Performance-Baseline, CIE-Farbmetrik) und den ersten (Composition-Layer) als neue Datei composition.j
+
+Stern-Shader in himmel.js entschärft (Kern-Faktor 135→80, Halo-Faktor 11.2→8.5, Mindest-Punktgröße 1.5→2.5, Fallback-Textur im Shader), PLAN.md um Version 350 mit M296–M299 erweitert, composition.js als Composition-Layer angelegt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
