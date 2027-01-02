@@ -7,6 +7,7 @@
 - [x] Darstellung: Sterne als leuchtende Punkte zeichnen, Sternbild-Linien bei Hover
 - [x] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
 - [x] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
+- [x] Visuelle Verfeinerung: feinere Sterne, subtilere Glows, unaufdringliche Glas-Legende, Vignette-Tiefe
 
 ## Bauplan
 index.html: init() -> {canvas, ctx, zustand}, gerufen von <script> am Ende
