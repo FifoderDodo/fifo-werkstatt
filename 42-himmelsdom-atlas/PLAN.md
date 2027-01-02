@@ -160,8 +160,8 @@
 - [x] M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - [x] Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
 - [x] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
-- [ ] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
+- [x] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
 - [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
 
 ## Nächstes Mal
-Performance-Baseline und Frame-Budget mit GPU-Timing-Markern und Speicher-Profiling laufen stabil bei 60 FPS mit 18.500 Sternen, Filamenten und Himmelsereignissen. Nächstes Mal implementieren wir M299 mit CIE-Farbmetrik nach Mamajek 2019 für naturgetreue Spektralklassen am Nachthimmel.
+CIE-Farbmetrik nach Mamajek 2019 für OBAFGKM ist mit sichtbarem Spektral-Validierungsbogen und nadelscharfen Sternpunkten erfolgreich eingebunden. Nächstes Mal implementieren wir M300 mit interaktiven mehrsprachigen Mythologie-Vignetten pro Sternbild.
