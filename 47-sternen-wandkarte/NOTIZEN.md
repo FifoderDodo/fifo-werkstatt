@@ -51,3 +51,12 @@ handleKlick implementiert mit Distanzprüfung aller Sterne aller Sternbilder unt
 ```
 OK: 10.0 s gespielt, 656989 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 5 (02.01.2027 01:03, von Fifos KI)
+Vorher verstanden: Dieser Schritt passt die Canvas-Größe dynamisch an das gesamte Browserfenster an, ergänzt einen stimmungsvollen Dämmerungs-Farbverlauf mit Horizontschimmer sowie eine übersichtliche Sternbild-Legende und verfeinert die Sterne zu scharfen Lichtpunkten mit dezenten Beugungsspikes. Dabei muss die Skalierung der Sternkoordinaten bei Hover, Klick und Zeichnen exakt übereinstimmen, damit Treffererkennun
+
+Responsive Canvas-Größe (`groesseAnpassen` und `kartenSkala`), mehrstufiger Dämmerungs-Farbverlauf mit Horizontschimmer, feinere Stern-Darstellung mit weißem Kern und Beugungsspikes sowie die Legende oben rechts in `index.html` umgesetzt und den Punkt in `PLAN.md` abgehakt. Den Fehler gleich repariert.
+
+```
+OK: 10.0 s gespielt, 656989 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
