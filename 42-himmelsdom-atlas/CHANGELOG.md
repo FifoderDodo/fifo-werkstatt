@@ -1282,3 +1282,7 @@
 ## Version 317 – 02.01.2027
 - Meilenstein: M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
 - `app.js` wird auf einen minimalen Entry-Point reduziert; `composition.js` verliert den `groesse`-Import und behandelt Resize direkt über Renderer/Kamera. Den Fehler gleich repariert.
+
+## Version 318 – 02.01.2027
+- Meilenstein: M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
+- `composition.js` auf synchrone Modul-Bindung umgestellt, `baueMythologieDaten`, `gruppiereSternbilderLokal` und `setzeSternMeshRef` integriert und initialen Sternbild-Fokus über Store/Events aktiviert.
