@@ -12280,3 +12280,16 @@ Vorher verstanden: Ich mache `app.js` zur reinen Bootstrap-Schicht, die `startCo
 Uncaught SyntaxError: The requested module './katalogDaten.js' does not provide an export named 'Store'
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: kameraSteuerung.js (ALT-Text nicht genau einmal gefunden: 'import { Events } from "./katalogDaten.js";\n\nconst _startMitte = { x: 0, y: 0 };'), infokarte.js (ALT-Text nicht genau einmal gefunden: 'import { STERNBILDER } from "./katalogDaten.js";\n\nconst Store = { ... };\nconst S').)
 ```
+
+## Teil 1316 (02.01.2027 08:32)
+Vorher verstanden: Ich mache `app.js` zur reinen Bootstrap-Schicht, die nur `composition.js` startet und den Fixed-Timestep-Loop dort delegiert; dabei müssen `Store` und `Events` aus `katalogDaten.js` exportiert werden, damit Imports in `infokarte.js` und `kameraSteuerung.js` funktionieren.
+
+Exportiere `Store` und `Events` in `katalogDaten.js`, reduziere `app.js` auf einen einzigen Import/Start von `startComposition()`, und stelle sicher, dass `composition.js` alle Bootstrap-Aufgaben übernimmt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'groesse'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'baum(x = 0, z = 0, hoehe = 1)').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'return gruppe;\n}').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function baum(x = 0, z = 0, hoehe = 1) {\n    const stamm = new THREE.Mesh(new TH').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'function baum(x = 0, z = 0, hoehe = 1) {\n    const stamm = new THREE.Mesh(new TH').)
+```
