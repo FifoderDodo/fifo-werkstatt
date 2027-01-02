@@ -12212,3 +12212,12 @@ Der feststeckende Politur-Rest wurde in `PLAN.md` gestrichen und das Inline-Scri
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1309 (02.01.2027 06:44, von Fifos KI)
+Vorher verstanden: Integriere Infokarte (Sternbild-Katalog, Mythologie, Audio) und Kamera-Steuerung (Fokus-Animation, Sternbild-Auswahl) in app.js als Composition-Layer, damit Sternbild-Interaktion sichtbar wird; Risiko: Import-Fehler durch fehlende Exports oder falsche Initialisierungsreihenfolge.
+
+app.js um Imports und Initialisierung für infokarte.js, kameraSteuerung.js, katalogDaten.js (Mythologie, View-Binding) erweitert; Render-Loop um Kamera-Update ergänzt; Katalog-UI und Sternbild-Fokus funktional verbunden. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token 'export'
+```
