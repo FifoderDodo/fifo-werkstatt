@@ -12333,3 +12333,12 @@ Erzeugung der Sternbild-Linien und Hauptstern-Knoten in `composition.js` direkt 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1321 (02.01.2027 09:50)
+Vorher verstanden: Der Meilenstein M297 (Data/View-Trennung) war auf dem Foto noch nicht sichtbar, weil der dynamische Import asynchron lief und kein Sternbild initial über Store/Events aktiviert wurde. Wir binden die Sternbild-, Geometrie- und Mythologiedaten synchron über Store und Events an die View, hängen die Sternbild-Geometrie sicher in die Szene und triggern initial das Sternbild Orion, sodass Linien, Marker
+
+`composition.js` auf synchrone Modul-Bindung umgestellt, `baueMythologieDaten`, `gruppiereSternbilderLokal` und `setzeSternMeshRef` integriert und initialen Sternbild-Fokus über Store/Events aktiviert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
