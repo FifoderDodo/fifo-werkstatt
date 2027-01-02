@@ -12472,3 +12472,12 @@ Die HUD-Breiten wurden reduziert, die Typografie verfeinert und der Atlas-Status
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1336 (02.01.2027 15:29)
+Vorher verstanden: In diesem Schritt implementiere ich M301 (Organische Konstellations-Gesten), indem ich eine interaktive Raycasting-Logik für die Sterne hinzufüge, die bei Berührung leuchtende Resonanzpfade (Tracing-Linien) erzeugt. Dabei räume ich die `app.js` auf, um sie gemäß der Kritik als reinen Composition-Layer zu festigen und ungenutzte Shader-Uniforms zu neutralisieren.
+
+`PLAN.md` aktualisiert, `app.js` strukturell gestrafft und `ereignisse.js` als interaktiver Gesten-Handler mit Raycasting und Resonanz-Tracing neu implementiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
