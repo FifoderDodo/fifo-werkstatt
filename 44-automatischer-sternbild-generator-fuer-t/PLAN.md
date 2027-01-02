@@ -21,7 +21,9 @@
 - [x] Kamera-Fahrt bei Sternklick in die Hauptschleife integrieren (ohne Rotation zu stoppen) und Welt-Skalierung der Stern-Halos/Spikes korrigieren
 - [x] Sternbild „Der Fliegende Federnfisch“ (Fifos Sternenbuch, Seite 31) in sterne.js und im Auswahlmenü ergänzt
 
-**Status: Fertig!** Alle 18 Schritte umgesetzt, Szene läuft flüssig.
+- [ ] Sternbild-Linien sichtbarer und ästhetischer gestalten (dicker, leuchten, sanfter Farbverlauf statt haarfeiner Linien)
+
+**Status: Fast fertig** – 18/19 Schritte umgesetzt, Linien-Ästhetik offen.
 
 ## Quick Start
 ```html
