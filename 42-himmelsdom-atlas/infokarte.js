@@ -343,7 +343,7 @@ export function initialisiereKarte() {
   _karte.id = "info-karte";
   _karte.setAttribute("aria-live", "polite");
   _karte.innerHTML = `
-    <div id="info-karte-kopf">
+    <div id="info-karte-kopf" style="display:flex; justify-content:space-between; align-items:center;">
       <div id="info-karte-titel-wrap"><span id="info-karte-akzent"></span><h2 id="info-karte-titel"></h2></div>
       <div id="info-karte-aktionen">
         <button id="info-lang-de" class="info-kopf-btn aktiv" type="button" style="font-size:0.5rem; width:16px;">DE</button>
