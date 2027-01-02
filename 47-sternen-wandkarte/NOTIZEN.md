@@ -110,3 +110,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
 ```
+
+## Teil 11 (02.01.2027 05:24, von Fifos KI)
+Vorher verstanden: Die fünf Wintersternbilder sollen auf der Vollbild-Sternkarte sauber über den Himmel verteilt werden, zarte Grundlinien als Orientierung erhalten und ihren Namen beim Hover direkt über dem jeweiligen Sternbild anzeigen; schiefgehen könnte dabei eine fehlerhafte Linienverbindung oder eine abgeschnittene Beschriftung am Rand.
+
+Die fünf Wintersternbilder (Orion, Großer Wagen, Kassiopeia, Stier, Zwillinge) sind jetzt überlappungsfrei auf dem Canvas verteilt, mit stimmigen Verbindungslinien (zart im Ruhezustand, kräftiger bei Hover) versehen und zeigen ihren Namen beim Hover direkt über dem jeweiligen Sternbild an.
+
+```
+OK: 10.0 s gespielt, 1620600 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
