@@ -33,10 +33,10 @@ export function erzeugeSpektralGlanzTextur() {
       }
 
       // 1. Nadelspitzes Airy-Zentrum – höherer Exponent für knackigeren Kern
-      const core = Math.exp(-dist * 48.0) * 2.6;
+      const core = Math.exp(-dist * 64.0) * 2.8;
 
       // 2. Seidenweicher Halo mit progressiverem Abfall für organischen Schimmer
-      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 7.2) * 0.42;
+      const halo = Math.pow(Math.max(0.0, 1.0 - dist), 8.0) * 0.35;
 
       // 3. Verfeinerte Vierfach-Beugungsspikes: schmaler, länger, natürlicheres Falloff
       const cdx = Math.abs(dx);
@@ -87,10 +87,10 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    // Feinere Skalierung für nadelscharfe Kerne; Vertex-Farben aktivieren
-    mat.size = 1.95;
+    mat.size = 1.75;
     mat.vertexColors = true;
     mat.sizeAttenuation = true;
+    mat.alphaTest = 0.05;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
