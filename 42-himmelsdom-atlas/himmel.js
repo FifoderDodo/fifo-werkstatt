@@ -101,6 +101,24 @@ export const OBAFGKM_KLASSEN = [
   { id: 6, typ: "M", farbe: [1.000, 0.569, 0.314], gewicht: 76.45,  groesse: 0.72, temp: 3800,  cieXY: [0.505, 0.415] }  // M0V: Glutvolles Orangerot
 ];
 
+// Pulsations-Typen für veränderliche Überriesen (physikalisch basiert)
+export const PULSATIONS_TYPEN = {
+  NONE: 0,           // Keine Pulsation
+  MIRAS: 1,          // Mira-Typ: große Amplitude, regelmäßige Periode, asymmetrische Lichtkurve (schneller Anstieg, langsamer Abfall)
+  SEMI_REG: 2,       // Halbregelmäßig (Beteigeuze): moderate Amplitude, multiple Perioden, unregelmäßiger
+  RV_TAURI: 3,       // RV Tauri: flache Minima, tiefe Maxima, periodisch
+  CEPHEID: 4         // Cepheiden: sehr regelmäßig, sinusförmig, Perioden-Luminositäts-Beziehung
+};
+
+// Bekannte pulsierende Überriesen mit physikalischen Parametern (Periode in Tagen, Amplitude in mag, mittlerer Helligkeit)
+export const BEKANNTE_UEBERRIESEN = [
+  { name: "Beteigeuze", alpha: "05h 55m 10.3s", delta: "+07° 24' 25\"", spektral: "M1-2 Ia-ab", periode: 420, amplitude: 0.6, typ: 2, basisMag: 0.5 },    // Alpha Ori - halbregelmäßig
+  { name: "Mira", alpha: "02h 19m 20.8s", delta: "-02° 58' 39\"", spektral: "M7 IIIe", periode: 332, amplitude: 2.5, typ: 1, basisMag: 3.5 },         // Omi Cet - Mira-Typ
+  { name: "Antares", alpha: "16h 29m 24.5s", delta: "-26° 25' 55\"", spektral: "M1.5 Iab", periode: 1733, amplitude: 0.9, typ: 2, basisMag: 1.0 },       // Alpha Sco - halbregelmäßig
+  { name: "Aldebaran", alpha: "04h 35m 55.2s", delta: "+16° 30' 33\"", spektral: "K5 III", periode: 520, amplitude: 0.2, typ: 2, basisMag: 0.85 },        // Alpha Tau - schwach halbregelmäßig
+  { name: "Wega", alpha: "18h 36m 56.3s", delta: "+38° 47' 01\"", spektral: "A0 Va", periode: 0.5, amplitude: 0.01, typ: 4, basisMag: 0.03 }              // Alpha Lyr - Delta Scuti (kein Überriese, aber pulsierend)
+];
+
 function waehleSpektralKlasse(zufall) {
   let summe = 0;
   for (let i = 0; i < OBAFGKM_KLASSEN.length; i++) {
@@ -139,6 +157,19 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
   _sternPositionen.length = 0;
   _spektralDaten.length = 0;
   _magnituden.length = 0;
+
+  // Pulsations-Attribute für alle Sterne
+  const pulsPeriode = new Float32Array(anzahl);
+  const pulsAmplitude = new Float32Array(anzahl);
+  const pulsTyp = new Float32Array(anzahl);
+  const pulsBasisMag = new Float32Array(anzahl);
+  const pulsPhase0 = new Float32Array(anzahl);
+
+  // Bekannte Überriesen auf Katalogsterne mappen (erste 600 Sterne)
+  const ueberrieseIndices = new Map();
+  BEKANNTE_UEBERRIESEN.forEach((ur, idx) => {
+    if (idx < 600) ueberrieseIndices.set(idx, ur);
+  });
 
   for (let i = 0; i < anzahl; i++) {
     const istKatalogStern = i < 600;
@@ -191,6 +222,30 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
     const basisGroesse = magnitudeZuGroesse(mag, klasse.groesse);
     groessen[i] = basisGroesse * (0.85 + Math.random() * 0.3);
     istHauptStern[i] = istKatalogStern ? 1.0 : 0.0;
+
+    // Pulsations-Parameter: Default = keine Pulsation
+    pulsPeriode[i] = 0.0;
+    pulsAmplitude[i] = 0.0;
+    pulsTyp[i] = PULSATIONS_TYPEN.NONE;
+    pulsBasisMag[i] = mag;
+    pulsPhase0[i] = Math.random() * Math.PI * 2; // Zufällige Startphase
+
+    // Bekannte Überriesen mit physikalischen Parametern versehen
+    if (ueberrieseIndices.has(i)) {
+      const ur = ueberrieseIndices.get(i);
+      // Periode in Shader-Zeit (Sekunden) umrechnen: 1 Tag = 86400s, wir skalieren auf ~100x für Sichtbarkeit
+      // 420 Tage -> ~4200s bei 100x, aber wir wollen sichtbare Pulsation in Minuten -> weiterer Faktor ~100
+      // Effektiv: 1 Tag im Spiel = 864s (100x Echtzeit), dann noch *0.1 für Shader-Zeit = 86.4
+      // Einfacher: Periode in Sekunden * Skalierungsfaktor für sichtbare Animation
+      const zeitSkalierung = 0.0001; // Macht 420 Tage -> ~3600s = 1h Zyklus im Spiel
+      pulsPeriode[i] = ur.periode * 86400.0 * zeitSkalierung; // Periode in Shader-Sekunden
+      pulsAmplitude[i] = ur.amplitude;
+      pulsTyp[i] = ur.typ;
+      pulsBasisMag[i] = ur.basisMag;
+      // Phasen-Offset basierend auf RA für deterministische, aber verteilte Phasen
+      const raDeg = parseFloat(ur.alpha.split('h')[0]) * 15 + parseFloat(ur.alpha.split('h')[1].split('m')[0]) * 0.25;
+      pulsPhase0[i] = (raDeg / 360.0) * Math.PI * 2;
+    }
   }
 
   geo.setAttribute("position", new THREE.BufferAttribute(positionen, 3));
@@ -200,6 +255,11 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
   geo.setAttribute("aMagnitude", new THREE.BufferAttribute(magnArr, 1));
   geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
+  geo.setAttribute("aPulsPeriode", new THREE.BufferAttribute(pulsPeriode, 1));
+  geo.setAttribute("aPulsAmplitude", new THREE.BufferAttribute(pulsAmplitude, 1));
+  geo.setAttribute("aPulsTyp", new THREE.BufferAttribute(pulsTyp, 1));
+  geo.setAttribute("aPulsBasisMag", new THREE.BufferAttribute(pulsBasisMag, 1));
+  geo.setAttribute("aPulsPhase0", new THREE.BufferAttribute(pulsPhase0, 1));
 
       const glanzTextur = erzeugeSpektralGlanzTextur();
       const mat = new THREE.ShaderMaterial({
@@ -217,6 +277,11 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
           attribute float aMagnitude;
           attribute float aTemp;
           attribute float aIstHaupt;
+          attribute float aPulsPeriode;
+          attribute float aPulsAmplitude;
+          attribute float aPulsTyp;
+          attribute float aPulsBasisMag;
+          attribute float aPulsPhase0;
           uniform float uZeit;
           uniform vec3 uFokusPos;
           uniform float uFokusRadius;
@@ -229,7 +294,59 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
           varying float vMagnitude;
           varying float vTemp;
           varying float vIstHaupt;
-          varying float vPuls;
+          varying float vPulsFaktor;
+          varying float vPulsMagOffset;
+          varying vec3 vPulsFarbe;
+
+          // Physikalische Lichtkurven-Funktionen für verschiedene Pulsations-Typen
+          float lichtkurveMira(float phase, float amplitude) {
+            // Mira-Typ: Asymmetrisch - schneller Anstieg (ca. 1/3 Periode), langsamer Abfall (2/3)
+            // Phase 0..1
+            float aufstieg = 0.33;
+            if (phase < aufstieg) {
+              // Schneller Anstieg: sinusförmig aber steil
+              return amplitude * sin(phase / aufstieg * 3.14159 * 0.5);
+            } else {
+              // Langsamer Abfall: cosinus-artig
+              float t = (phase - aufstieg) / (1.0 - aufstieg);
+              return amplitude * cos(t * 3.14159 * 0.5);
+            }
+          }
+
+          float lichtkurveSemiReg(float phase, float amplitude, float phase0) {
+            // Halbregelmäßig (Beteigeuze): Überlagerung mehrerer Perioden
+            // Hauptperiode + 1. Obertönung (ca. 0.6x Periode) + Rauschen
+            float p1 = sin(phase * 2.0 * 3.14159 + phase0);
+            float p2 = 0.4 * sin(phase * 2.0 * 3.14159 * 1.65 + phase0 * 1.3);
+            float p3 = 0.15 * sin(phase * 2.0 * 3.14159 * 3.2 + phase0 * 0.7);
+            // Leichtes stochastisches Element (deterministisch via hash)
+            float rausch = 0.05 * sin(phase * 2.0 * 3.14159 * 7.3 + phase0 * 11.0);
+            return amplitude * (p1 + p2 + p3 + rausch) / 1.6;
+          }
+
+          float lichtkurveCepheid(float phase, float amplitude) {
+            // Cepheiden: Fast sinusförmig, aber mit "Zahn"-Form (schneller Anstieg)
+            // Klassische Lichtkurve: sawtooth-ähnlich
+            float saw = 2.0 * (phase - floor(phase + 0.5));
+            return amplitude * (0.7 * sin(phase * 2.0 * 3.14159) + 0.3 * saw);
+          }
+
+          float berechnePulsation(float zeit, float periode, float amplitude, float typ, float basisMag, float phase0) {
+            if (periode <= 0.0 || amplitude <= 0.0) return 0.0;
+            
+            float phase = fract(zeit / periode + phase0 / (2.0 * 3.14159));
+            
+            if (typ == 1.0) { // MIRA
+              return lichtkurveMira(phase, amplitude);
+            } else if (typ == 2.0) { // SEMI_REG (Beteigeuze)
+              return lichtkurveSemiReg(phase, amplitude, phase0);
+            } else if (typ == 4.0) { // CEPHEID
+              return lichtkurveCepheid(phase, amplitude);
+            }
+            // Fallback: einfache Sinus
+            return amplitude * sin(phase * 2.0 * 3.14159);
+          }
+
           void main() {
             vCol = color;
             vSpektral = aSpektral;
@@ -237,27 +354,49 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
             vTemp = aTemp;
             vIstHaupt = aIstHaupt;
             
-            float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
-            // Silvester-Stimmung: langsameres, sanfteres Atmen statt hektischem Flackern
-            float pulsFreq = mix(0.5, 1.2, fract(sin(pulsPhase) * 43758.5453));
-            float puls = 0.98 + 0.03 * sin(uZeit * pulsFreq + pulsPhase);
+            // Physikalische Pulsation für Überriesen
+            float magOffset = berechnePulsation(uZeit, aPulsPeriode, aPulsAmplitude, aPulsTyp, aPulsBasisMag, aPulsPhase0);
+            vPulsMagOffset = magOffset;
+            
+            // Magnitude-Änderung in Helligkeitsfaktor umrechnen: 1 mag = Faktor 2.512
+            float helligkeitsFaktor = pow(2.512, -magOffset);
+            
+            // Pulsations-Faktor für PointSize und Intensität
+            vPulsFaktor = helligkeitsFaktor;
+            
+            // Farbverschiebung bei Pulsation: kühler beim Maximum (größer, röter), wärmer beim Minimum
+            // Nur bei echten Überriesen (Amplitude > 0.1)
+            float pulsStaerke = step(0.1, aPulsAmplitude);
+            float tempShift = magOffset * 0.15 * pulsStaerke; // ~0.1 mag -> 150K Shift
+            vec3 pulsFarbe = color;
+            if (pulsStaerke > 0.5) {
+              // Bei Helligkeitsmaximum (magOffset < 0 = heller) -> kühler (blauer)
+              // Bei Minimum -> wärmer (roter)
+              float rShift = 1.0 + tempShift * 0.5;
+              float bShift = 1.0 - tempShift * 0.3;
+              pulsFarbe = color * vec3(rShift, 1.0, bShift);
+            }
+            vPulsFarbe = pulsFarbe;
+            vCol = pulsFarbe;
 
             // Spikes für helle Sterne (mag < 4.0)
             vSpikes = smoothstep(4.0, 0.0, aMagnitude) * (0.6 + 0.4 * aIstHaupt);
             float distZuFokus = distance(position, uFokusPos);
             vUnschaerfe = smoothstep(uFokusRadius * 1.1, uFokusRadius * 3.0, distZuFokus) * uFokusAktiv;
 
-            // Weiches, warmes Funkeln – Gold-Schimmer bei hellem Puls
+            // Basis-Funkeln (alle Sterne)
+            float pulsPhase = dot(position, vec3(0.127, 0.311, 0.741));
             float funkelnBasis = 0.98 + 0.02 * sin(uZeit * 1.5 + pulsPhase);
-            vFunkeln = funkelnBasis * puls;
-            // Warme Farbverschiebung zum Puls-Höhepunkt (Gold/Champagner) – nur Helligkeit, kein Weiß-Mix
-            vCol = color * (0.98 + 0.04 * sin(uZeit * 1.5 + pulsPhase));
+            
+            // Zusätzlicher Pulsations-Glanz für Überriesen
+            float pulsGlanz = 1.0 + abs(magOffset) * 0.5 * pulsStaerke;
+            vFunkeln = funkelnBasis * pulsGlanz;
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
             // M299: Fix für brillante, stabile Sternkerne ohne "Klumpen"-Effekt
             float basisGroesse = clamp(aGroesse * 2.8, 1.2, 12.0);
-            gl_PointSize = basisGroesse * puls;
+            gl_PointSize = basisGroesse * vPulsFaktor;
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -268,6 +407,9 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
         varying float vFunkeln;
         varying float vSpikes;
         varying float vMagnitude;
+        varying float vPulsFaktor;
+        varying float vPulsMagOffset;
+        varying vec3 vPulsFarbe;
         void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float dist2 = dot(uv, uv);
@@ -278,8 +420,12 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
             float halo = exp(-sqrt(dist2) * 15.0) * 0.4;
             float spikes = (exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 6.0) + exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 6.0)) * vSpikes;
 
-            float alpha = (kern * 1.5 + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
-            vec3 color = mix(vCol, vec3(1.0), kern * 0.6);
+            // Pulsations-Modulation: Helligkeitsänderung wirkt auf Kern und Halo
+            float pulsMod = vPulsFaktor;
+            float alpha = (kern * 1.5 + halo + spikes) * vFunkeln * pulsMod * (1.0 - vUnschaerfe * 0.5);
+            
+            // Farb-Mischung: Kern wird bei Pulsation heller/weißer
+            vec3 color = mix(vPulsFarbe, vec3(1.0), kern * 0.6 * pulsMod);
             gl_FragColor = vec4(color, alpha);
         }
         `,
@@ -313,6 +459,13 @@ export function gibSpektralDaten() {
 
 export function gibMagnituden() {
   return _magnituden;
+}
+
+export function gibPulsationsDaten() {
+  return {
+    typen: PULSATIONS_TYPEN,
+    ueberriesen: BEKANNTE_UEBERRIESEN
+  };
 }
 
 export function gibSternMeshRef() {
