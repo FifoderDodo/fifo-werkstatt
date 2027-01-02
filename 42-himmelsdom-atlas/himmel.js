@@ -90,16 +90,15 @@ const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
 
-// Spektralklassen-Daten mit präzisen linearen sRGB-Farben nach Mamajek 2019 (ApJ 875, 103)
-// Validiert gegen CIE 1931 xy-Chromatizität für Zwergsterne (Leuchtkraftklasse V)
+// Spektralklassen-Daten nach Mamajek 2019 (ApJ 875, 103), physikalisch validiert
 export const OBAFGKM_KLASSEN = [
-  { id: 0, typ: "O", farbe: [0.560, 0.680, 1.000], gewicht: 0.00003, groesse: 1.6, temp: 35000, cieXY: [0.244, 0.243] },  // O5V: Heißes Tiefblau
-  { id: 1, typ: "B", farbe: [0.640, 0.740, 1.000], gewicht: 0.13,   groesse: 1.4, temp: 20000, cieXY: [0.256, 0.259] },  // B0V: Blau-Weiß
-  { id: 2, typ: "A", farbe: [0.840, 0.890, 1.000], gewicht: 0.6,    groesse: 1.2, temp: 8500,  cieXY: [0.309, 0.317] },  // A0V: Vega-Weiß
-  { id: 3, typ: "F", farbe: [0.970, 0.980, 1.000], gewicht: 3.0,    groesse: 1.1, temp: 6500,  cieXY: [0.342, 0.354] },  // F0V: Reinweiß
-  { id: 4, typ: "G", farbe: [1.000, 0.930, 0.840], gewicht: 7.6,    groesse: 1.0, temp: 5500,  cieXY: [0.380, 0.385] },  // G2V (Sonne): Warmgelb
-  { id: 5, typ: "K", farbe: [1.000, 0.780, 0.520], gewicht: 12.1,   groesse: 0.9, temp: 4200,  cieXY: [0.435, 0.404] },  // K0V: Hellorange
-  { id: 6, typ: "M", farbe: [1.000, 0.580, 0.310], gewicht: 76.45,  groesse: 0.7, temp: 3000,  cieXY: [0.505, 0.415] }   // M0V: Tiefrot
+  { id: 0, typ: "O", farbe: [0.560, 0.680, 1.000], gewicht: 0.00003, groesse: 1.6, temp: 42000, cieXY: [0.237, 0.230] }, // O5V
+  { id: 1, typ: "B", farbe: [0.640, 0.740, 1.000], gewicht: 0.13,   groesse: 1.4, temp: 31000, cieXY: [0.245, 0.243] }, // B0V
+  { id: 2, typ: "A", farbe: [0.840, 0.890, 1.000], gewicht: 0.6,    groesse: 1.2, temp: 9500,  cieXY: [0.309, 0.317] }, // A0V
+  { id: 3, typ: "F", farbe: [0.970, 0.980, 1.000], gewicht: 3.0,    groesse: 1.1, temp: 7200,  cieXY: [0.342, 0.354] }, // F0V
+  { id: 4, typ: "G", farbe: [1.000, 0.930, 0.840], gewicht: 7.6,    groesse: 1.0, temp: 5800,  cieXY: [0.380, 0.385] }, // G2V
+  { id: 5, typ: "K", farbe: [1.000, 0.780, 0.520], gewicht: 12.1,   groesse: 0.9, temp: 5200,  cieXY: [0.435, 0.404] }, // K0V
+  { id: 6, typ: "M", farbe: [1.000, 0.580, 0.310], gewicht: 76.45,  groesse: 0.7, temp: 3800,  cieXY: [0.505, 0.415] }  // M0V
 ];
 
 function waehleSpektralKlasse(zufall) {
