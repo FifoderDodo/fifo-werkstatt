@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Geometrischer Frostpark
+2027-01-02
+
+![Geometrischer Frostpark](20270102-174240.svg)
+
 ### Brunnen in der Dämmerung
 2027-01-02
 
