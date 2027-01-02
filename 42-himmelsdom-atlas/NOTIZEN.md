@@ -12149,3 +12149,12 @@ HUD-Glastransparenz in index.html erhöht (rgba 0.36→0.22), Katalog-Container 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1302 (02.01.2027 05:01, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und Proxy-Platzhalter in atmosphaere.js entfernen, die doppelte Shader-Registry bereinigen und versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren – sichtbar an freiem Nachthimmel ohne Balken, schlankeren HUD-Gläsern und sauberer Shader-Konsolenausgabe. Risiko: Wenn ich CSS-Regeln lösche, die 
+
+HUD-Glastransparenz von 0.22 auf 0.15 reduziert für schlankere Gläser, „Werkzeuge“-Details-Sektion (verstecktes Perf-/Debug-Panel) aus index.html entfernt, damit der Nachthimmel frei von Balken ist; PLAN.md Meilenstein abgehakt und Nächstes-Mal-Eintrag ergänzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
