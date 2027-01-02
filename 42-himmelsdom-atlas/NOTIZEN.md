@@ -12239,3 +12239,12 @@ Stern-Shader in himmel.js entschärft (Kern-Faktor 135→80, Halo-Faktor 11.2→
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1312 (02.01.2027 07:35, von Fifos KI)
+Vorher verstanden: `app.js` soll zur reinen Bootstrap-Schicht werden, die Renderer, Scene, Camera, Store, Audio und UI-Controller instanziiert und den deterministischen Fixed-Timestep-Loop treibt; `composition.js` enthält bereits die Logik, muss aber von `app.js` als Entry-Point aufgerufen werden. Risiko: Doppelte Initialisierung oder fehlende Exports, wenn Imports nicht sauber zusammenpassen.
+
+`app.js` neu geschrieben als sauberer Bootstrap-Entry-Point, der `startComposition` aus `composition.js` aufruft und globale Fehlerbehandlung sowie Resize-Handling bereitstellt; `composition.js` leicht bereinigt (Export von `startComposition` bereits vorhanden).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
