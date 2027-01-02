@@ -12071,3 +12071,12 @@ Dynamische Astrolabium-Rasterung (M294) mit Rektaszensions-/Deklinationskreisen,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1295 (02.01.2027 02:37, von Fifos KI)
+Vorher verstanden: Diese Politur-Runde entfernt die klumpigen roten/blauen Nebel-Artefakte und das störende M292-Demo-Banner aus der Himmelsmitte, schärft die Sternpunkte des Sternenfelds und räumt ungenutzte Stub-Funktionen auf; schiefgehen könnte dabei, dass Sterne durch zu steilen Gauß-Abfall bei kleinen Punktgrößen unsichtbar werden oder Modul-Imports brechen.
+
+In `himmel.js` die galaktischen Nebel-Filamente feiner und farblich dezenter abgestimmt, das Sternenfeld-Kern/Halo-Profil sowie die Mindest-Punktgröße für klare OBAFGKM-Sterne geschärft und leere Stubs (`erzeugeZodiakalLicht`, `erzeugeSternenstaub`, `justiereSternbildLichtstreuung`) sowie die automatische M292-Referenz-Demo in `spektralGlanz.js` entfernt; `aktualisiereAtmosphaere` wird nun in `app
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
