@@ -1298,3 +1298,7 @@
 ## Version 321 – 02.01.2027
 - Meilenstein: M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
 - CIE-Farbmetrik nach Mamajek 2019 (OBAFGKM) mit sichtbarem Spektral-Referenzbogen direkt im Blickfeld eingebunden, Sternpunkt-Shader für nadelscharfe Brillanz ohne Klumpenbildung verfeinert und M299 im Plan abgehakt.
+
+## Version 322 – 02.01.2027
+- Meilenstein: M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
+- Meilenstein M300 abgeschlossen: Mehrsprachige Mythologie-Vignetten mit Kapitel-Navigation und Audio-Klang integriert, HUD-Kartenlayout optimiert und Gitternetz-Präsenz harmonisiert.
