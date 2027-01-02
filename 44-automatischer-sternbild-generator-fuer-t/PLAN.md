@@ -22,8 +22,9 @@
 - [x] Sternbild „Der Fliegende Federnfisch“ (Fifos Sternenbuch, Seite 31) in sterne.js und im Auswahlmenü ergänzt
 
 - [x] Sternbild-Linien sichtbarer und ästhetischer gestalten (dicker, leuchten, sanfter Farbverlauf statt haarfeiner Linien)
+- [ ] Januar-Sternbilder Stier und Zwillinge integrieren und Linien-Farbverläufe für weichere Farbübergänge mathematisch präzisieren
 
-**Status: Fertig** – 19/19 Schritte umgesetzt.
+**Status: In Arbeit** – 19/20 Schritte umgesetzt.
 
 ## Bauplan
 buehne.js: buehne(himmel) -> {szene, kamera, renderer, los}, gerufen von index.html
