@@ -12039,3 +12039,12 @@ In `himmel.js` die Filament-Parameter (basisAlpha, basisGroesse, Farbsättigung,
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1292 (02.01.2027 01:56, von Fifos KI)
+Vorher verstanden: Der Schritt soll den Shader-Kompilierungsfehler (`'color' : redefinition` durch `vertexColors: true` neben `attribute vec3 color`) in `erzeugeGalaktischeNebelFilamente` beheben und die Perlin-Noise-Nebel-Filamente entlang des Milchstraßenbandes mit weichen Gauß-Gaswolken sichtbar machen, damit M293 im Browserfoto erkennbar ist; schiefgehen kann dabei ein erneuter GLSL-Fehler oder zu blasse bzw. zu
+
+In [himmel.js](file:///workspace/projekt/himmel.js) `vertexColors: true` aus dem Nebel-`ShaderMaterial` entfernt, die Perlin-Noise-Frequenz entlang des Milchstraßenbandes geglättet und den Fragment-Shader auf weiche, größer skalierte Gauß-Gaswolken umgestellt, sodass die H-Alpha- und O-III-Filamente im Browser ohne Konsolenfehler deutlich leuchten; in [PLAN.md](file:///workspace/projekt/PLAN.md) M
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
