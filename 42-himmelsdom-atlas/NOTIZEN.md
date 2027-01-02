@@ -12302,3 +12302,12 @@ Vorher verstanden: Dieser Schritt macht `app.js` zur reinen Bootstrap-Schicht, d
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1318 (02.01.2027 09:27)
+Vorher verstanden: Dieser Schritt setzt Meilenstein M297 zur Data/View-Trennung um, indem Sternbild-Daten, Geometrien und Mythologie-Inhalte strikt über den Store und Event-Bus an Shader, Linien und Konturen gebunden werden und deren Animationen im Composition-Loop laufen. Schiefgehen kann dabei, dass bei unvollständiger Event-Entkopplung visuelle Updates bei Fokuswechseln abreißend oder doppelt getriggert werden.
+
+Data/View-Trennung über Store & Events für Sternbilder, Mythologie und Sternenfeld-Geometrie abgeschlossen sowie Linienwachstum und Mythologie-Konturen in den Composition-Render-Loop integriert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
