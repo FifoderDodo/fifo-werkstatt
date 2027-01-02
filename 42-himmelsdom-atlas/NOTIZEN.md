@@ -12354,3 +12354,13 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 1323 (02.01.2027 10:54)
+Vorher verstanden: Wir stellen `buehne.js` als eigenständige Modulklasse `Buehne` mit zusätzlichen benannten Exports bereit und binden sie in `app.js` sauber ein. Dabei könnte bei Modul-Importen Namenskonflikte oder fehlende Exporte auftreten, was wir durch gleichzeitigen Named- und Default-Export ausschließen.
+
+`buehne.js` neu strukturiert mit `export default class Buehne` sowie kompatiblen Funktionen (`buehne`, `steuerung`, `los`), in `app.js` eingebunden und Astrolabium & Dämmerungs-Horizont aktiviert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
