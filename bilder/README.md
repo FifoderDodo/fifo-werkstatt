@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Quadrantiden-Nacht
+2027-01-02
+
+![Quadrantiden-Nacht](20270102-151734.svg)
+
 ### Tanzende Feder im Winterfrost
 2027-01-02
 
