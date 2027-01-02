@@ -12324,3 +12324,12 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1320 (02.01.2027 09:41)
+Vorher verstanden: Wir wollen Meilenstein M297 (Data/View-Trennung) und die Bildnote verbessern, indem wir Sternbild-Verbindungslinien und leuchtende Hauptstern-Knoten als sichtbare Geometrie in die Szene einfügen und über Store/Events anbinden, ohne dass das Ersetzen im Code fehlschlägt.
+
+Erzeugung der Sternbild-Linien und Hauptstern-Knoten in `composition.js` direkt an die Szene angebunden und automatisch für Orion, Taurus und Gemini sichtbar gemacht.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
