@@ -12481,3 +12481,12 @@ Vorher verstanden: In diesem Schritt implementiere ich M301 (Organische Konstell
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1337 (02.01.2027 15:39)
+Vorher verstanden: In diesem Schritt implementiere ich die organischen Konstellations-Gesten (M301) durch ein Raycasting-System in `ereignisse.js`, das Stern-Berührungen erkennt und leuchtende Resonanzpfade erzeugt. Zudem repariere ich die Render-Pipeline in `app.js`, indem ich alle bisher verwaisten Update-Funktionen (Atmosphäre, Kamera, Linienwachstum) korrekt in den Loop einbinde.
+
+`ereignisse.js` um Raycasting und einen flüchtigen "Lichtpfad"-Buffer erweitert; `app.js` vervollständigt, um alle Modul-Animationen zu synchronisieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
