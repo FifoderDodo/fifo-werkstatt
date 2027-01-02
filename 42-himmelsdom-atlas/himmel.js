@@ -124,7 +124,7 @@ function berechneMagnitude(klasse, distanz, istKatalogStern) {
             // M284: Magnitude -> scheinbare Größe (PointSize-Basis)
 function magnitudeZuGroesse(mag, klasseGroesse) {
   const helligkeit = Math.pow(2.512, -mag + 1.0);
-  return klasseGroesse * Math.sqrt(helligkeit * 60.0 + 0.5);
+  return klasseGroesse * Math.sqrt(Math.max(0.2, helligkeit * 4.0));
 }
 
 export function erzeugeSternenfeld(szene, anzahl = 18000) {
