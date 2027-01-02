@@ -12261,3 +12261,12 @@ Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Te
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 1314 (02.01.2027 08:18)
+Vorher verstanden: app.js soll zur reinen Bootstrap-Schicht werden, die nur startComposition() aus composition.js aufruft; composition.js muss den fehlenden groesse-Import aus buehne.js durch einen nativen Resize-Handler ersetzen, damit der deterministische Fixed-Timestep-Loop läuft.
+
+app.js auf minimalen Bootstrap reduziert (ein Import, ein Aufruf); composition.js repariert: groesse-Import entfernt, Resize-Handler inline implementiert (renderer.setSize + camera.aspect.updateProjectionMatrix), damit der Loop ohne Fehler startet. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Ein fast vollständig schwarzer Bildschirm ohne erkennbare Sterne oder 3D-Inhalte, lediglich ein UI-Element oben links ist sichtbar.). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 1 statt 7 von 10): Der Bildschirm ist bis auf ein kleines Menü komplett schwarz. Es sind keine Sterne, Teilchen oder 3D-Objekte sichtbar. Das Bild vermittelt den Eindruck eines technischen Fehlers oder einer nicht geladenen Szene. Behebe genau das.
+```
