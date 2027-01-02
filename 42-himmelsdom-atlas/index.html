@@ -67,11 +67,12 @@
       <button id="zeit10x" class="hud-knopf">10x</button>
       <span id="datumAnzeige" style="font-size: 0.64rem; color: #a8c6ef; margin-left: auto; white-space: nowrap;">2026-05-12</span>
     </div>
-    <div id="perfHud" style="font-size: 0.58rem; color: #8ec5ff; opacity: 0.85; border-top: 1px solid rgba(140, 205, 255, 0.08); padding-top: 2px; margin-top: 1px; display: flex; justify-content: space-between;">
-      <span id="perfStats">18.5k ★ • 60 FPS</span>
-      <span id="perfBudget" style="color: #7ee787;">1.2ms</span>
-    </div>
   </div>
   <script type="module" src="./app.js"></script>
+  <style>
+    /* Fix für den schwarzen Balken: Sicherstellen, dass das HUD den Content nicht schiebt */
+    #katalogContainer { box-sizing: border-box; }
+    canvas { position: fixed; top: 0; left: 0; }
+  </style>
 </body>
 </html>
