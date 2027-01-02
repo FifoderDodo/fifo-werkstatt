@@ -259,7 +259,7 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             float camDist = max(1.0, length(mv.xyz));
             float zoomFaktor = clamp(120.0 / camDist, 0.55, 2.2);
             float maxPunkt = mix(8.5, 17.5, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 1.45 * zoomFaktor, 1.5, maxPunkt);
+            float basisGroesse = clamp(aGroesse * 1.45 * zoomFaktor, 2.5, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
             gl_Position = projectionMatrix * mv;
           }
@@ -276,10 +276,12 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             float dist = length(uv - vec2(0.5));
             if (dist > 0.5) discard;
             float tex = texture2D(uPointTexture, uv).r;
+            // Fallback falls Textur nicht geladen: radialer Gauß
+            if (tex < 0.01) tex = exp(-dist * dist * 50.0);
 
             // Nadelscharfer weiß-heißer Lichtkern + zarter, nahtlos abfallender Spektral-Halo
-            float kern = exp(-dist * dist * 135.0);
-            float halo = exp(-dist * 11.2) * (0.35 + 0.65 * tex);
+            float kern = exp(-dist * dist * 80.0);
+            float halo = exp(-dist * 8.5) * (0.35 + 0.65 * tex);
 
             // Feine 4-fach Beugungs-Spikes nur für helle Hauptsterne
             vec2 centered = uv - vec2(0.5);
