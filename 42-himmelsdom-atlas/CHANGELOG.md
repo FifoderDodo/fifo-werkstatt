@@ -1290,3 +1290,7 @@
 ## Version 319 – 02.01.2027
 - Meilenstein: Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
 - Politur-Meilenstein in PLAN.md eingefügt und umgesetzt: Nebel-Filamente und Astrolabium-Raster in app.js initialisiert und sanft animiert für mehr räumliche Tiefe am Nachthimmel ohne UI-Überladung.
+
+## Version 320 – 02.01.2027
+- Meilenstein: M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
+- PerformanceBudget-Modul mit GPU-Timing-Markern und Heap-Profiling integriert, Sternenfeld auf 18.5k Sterne skaliert, HimmelsEreignisse aktiviert und verwaiste composition.js entfernt. Den Fehler gleich repariert.
