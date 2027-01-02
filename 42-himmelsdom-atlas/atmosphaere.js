@@ -1,18 +1,6 @@
-let _renderPipeline = null;
 let _daemmerungsMesh = null;
 
-export function initialisiereAtmosphaereUniforms(pipeline) {
-  if (!pipeline) return;
-  _renderPipeline = pipeline;
-  pipeline.holeUniform("uZeit", 0);
-  pipeline.holeUniform("uFokusPos", new THREE.Vector3());
-  pipeline.holeUniform("uFokusRadius", 20.0);
-  pipeline.holeUniform("uFokusAktiv", 0.0);
-  // Dämmerungshorizont-Shader registrieren
-  _erzeugeDaemmerungsHorizont(pipeline);
-}
-
-function _erzeugeDaemmerungsHorizont(pipeline) {
+function _erzeugeDaemmerungsHorizont() {
   if (_daemmerungsMesh) return;
   const geo = new THREE.SphereGeometry(500, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52); // oberer Halbkreis + Horizontband
   const mat = new THREE.ShaderMaterial({
@@ -60,15 +48,10 @@ function _erzeugeDaemmerungsHorizont(pipeline) {
   _daemmerungsMesh = new THREE.Mesh(geo, mat);
   _daemmerungsMesh.name = "DaemmerungsHorizont";
   _daemmerungsMesh.renderOrder = -10; // ganz hinter dem Sternenfeld
-  pipeline.registriereShader?.("DaemmerungsHorizont", mat, { typ: "Mesh", modul: "atmosphaere" });
 }
 
 export function getDaemmerungsMesh() {
   return _daemmerungsMesh;
-}
-
-export function getPipe() {
-  return _renderPipeline || (typeof window !== "undefined" ? window.APP_PIPELINE : null) || null;
 }
 
 export function aktualisiereAtmosphaere(kamera, dt) {
