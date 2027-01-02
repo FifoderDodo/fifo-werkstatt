@@ -12535,3 +12535,12 @@ Neues Modul `photometrie.js` für Lichtkurven-Berechnung (Sinussuperposition nac
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1343 (02.01.2027 18:17)
+Vorher verstanden: Ich verfeinere die Shader-Logik in `photometrie.js` für dynamische Lichtkurven pulsierender Überriesen (Beteigeuze, Mira) – die Graphen in der Mythos-Karte müssen physikalisch plausibel pulsen und farbspektral korrekt rendern. Risiko: Shader-Uniforms nicht korrekt an `himmel.js` Pulsationsdaten gebunden oder Canvas-Graph flackert bei Frame-Updates.
+
+Neues Modul `photometrie.js` mit Pulsations-Shader (Sinussuperposition nach Typ: SRV, Mira, Beteigeuze) und `LightCurveCanvas`-Renderer für die Infokarte erstellt; Integration in `infokarte.js` bei Fokus-Wechsel auf M-Sterne vervollständigt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
