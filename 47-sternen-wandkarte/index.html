@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <title>Sternen-Wandkarte</title>
   <style>
-    body { margin: 0; background: #0a0a1a; overflow: hidden; font-family: system-ui, sans-serif; }
-    canvas { display: block; }
+    body { margin: 0; background: #0a0a1a; overflow: hidden; font-family: system-ui, sans-serif; height: 100vh; }
+    canvas { display: block; width: 100vw; height: 100vh; }
     #info { position: fixed; bottom: 12px; left: 12px; color: #aaa; font-size: 12px; pointer-events: none; }
   </style>
 </head>
@@ -20,8 +20,6 @@
     const Z = {
       offsetX: 0,
       offsetY: 0,
-      sterne: [],
-      hoverStern: null,
       klickInfo: null,
       mausX: 0,
       mausY: 0,
@@ -247,8 +245,6 @@
         });
       });
 
-      Z.hoverStern = hoverSternIndex >= 0 ? { sternbild: hoverSternbildIndex, index: hoverSternIndex } : null;
-
       Z.sternbilder.forEach((sb, si) => {
         const isHover = si === hoverSternbildIndex;
 
@@ -271,25 +267,23 @@
           ctx.stroke();
         }
 
-        // Sterne zeichnen: feine Lichtpunkte mit weichem Farb-Halo
-        sb.sterne.forEach((stern, idx) => {
-          const x = cx + stern.x;
-          const y = cy + stern.y;
-          const baseRadius = Math.max(0.8, 2.0 - stern.mag * 0.35);
-          const isHoverStern = isHover && idx === hoverSternIndex;
-          const radius = isHoverStern ? baseRadius * 1.45 : baseRadius;
-          const glowRadius = radius * 3.5;
+          // Sterne zeichnen: präzise, helle Lichtpunkte
+          sb.sterne.forEach((stern, idx) => {
+            const x = cx + stern.x;
+            const y = cy + stern.y;
+            const baseRadius = Math.max(0.5, 1.2 - stern.mag * 0.2);
+            const isHoverStern = isHover && idx === hoverSternIndex;
+            const radius = isHoverStern ? baseRadius * 1.8 : baseRadius;
+            const glowRadius = radius * 5;
 
-          // 1. Weicher, luftiger Lichtschein (ohne harte Kante)
-          const glow = ctx.createRadialGradient(x, y, 0, x, y, glowRadius);
-          glow.addColorStop(0.00, '#ffffff');
-          glow.addColorStop(0.18, stern.farbe + 'aa');
-          glow.addColorStop(0.45, stern.farbe + '30');
-          glow.addColorStop(1.00, stern.farbe + '00');
-          ctx.beginPath();
-          ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
-          ctx.fillStyle = glow;
-          ctx.fill();
+            // 1. Subtiler Halo
+            const glow = ctx.createRadialGradient(x, y, radius * 0.5, x, y, glowRadius);
+            glow.addColorStop(0.00, stern.farbe + '66');
+            glow.addColorStop(1.00, 'transparent');
+            ctx.beginPath();
+            ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
+            ctx.fillStyle = glow;
+            ctx.fill();
 
           // 2. Hauchdünne 4-Punkt-Spikes nur bei den hellsten Sternen
           if (stern.mag < 1.3 || isHoverStern) {
