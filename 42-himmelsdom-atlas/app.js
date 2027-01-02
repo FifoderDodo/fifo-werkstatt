@@ -2,6 +2,7 @@ import { buehne, steuerung } from "./buehne.js";
 import { erzeugeSternenfeld, aktualisiereHimmel, erzeugeGalaktischeNebelFilamente, erzeugeDeepSpaceNebel, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, gibSternPositionen } from "./himmel.js";
 import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, aktualisiereAtmosphaere } from "./atmosphaere.js";
 import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien } from "./katalogDaten.js";
+import { HimmelsEreignisse } from "./ereignisse.js";
 
 const { szene, kamera, renderer } = buehne(0x030816);
 window.__himmelsSzene = szene;
@@ -16,6 +17,7 @@ erzeugeDoppelsternsysteme(szene);
 erzeugeGalaktischeNebelFilamente(szene);
 erzeugeDeepSpaceNebel(szene);
 erzeugeAstrolabiumRaster(szene);
+const himmelsEreignisse = new HimmelsEreignisse(szene);
 
 const linienProSternbild = new Map();
 erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, linienProSternbild);
@@ -43,5 +45,6 @@ renderer.setAnimationLoop(() => {
   aktualisiereDoppelsternsysteme(dt);
   aktualisiereAtmosphaere(kamera, dt);
   aktualisiereAstrolabiumRaster(kamera, dt);
+  himmelsEreignisse.update(dt);
   renderer.render(szene, kamera);
 });
