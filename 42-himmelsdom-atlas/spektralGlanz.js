@@ -87,10 +87,12 @@ export function veredleSternMaterial(mat) {
 
   if (mat.isPointsMaterial) {
     mat.map = glanzTex;
-    mat.size = 1.75;
+    mat.size = 1.2;
     mat.vertexColors = true;
     mat.sizeAttenuation = true;
-    mat.alphaTest = 0.05;
+    mat.alphaTest = 0.01;
+    mat.transparent = true;
+    mat.depthWrite = false;
     mat.needsUpdate = true;
   } else if (mat.isShaderMaterial) {
     if (mat.uniforms) {
