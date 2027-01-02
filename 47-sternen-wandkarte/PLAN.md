@@ -8,6 +8,7 @@
 - [x] Interaktion: Klick auf Stern zeigt Namen, Pfeiltasten verschieben Ausschnitt
 - [x] Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe
 - [x] Visuelle Verfeinerung: feinere Sterne, subtilere Glows, unaufdringliche Glas-Legende, Vignette-Tiefe
+- [x] Vollbild-Canvas ohne 1200px-Deckel, überlappungsfreie Offset-Anzeige und natürliche Sterne mit weißem Kern und zarten Spikes
 
 ## Bauplan
 index.html: init() -> {canvas, ctx, zustand}, gerufen von <script> am Ende
