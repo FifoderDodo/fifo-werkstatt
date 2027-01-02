@@ -12499,3 +12499,12 @@ In `himmel.js` wurde eine Pulsations-Logik für Überriesen integriert, die das 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1339 (02.01.2027 16:51)
+Vorher verstanden: Ich implementiere physikalisch korrekte Lichtkurven für pulsierende Überriesen (Beteigeuze, Mira) im Sternen-Shader, indem ich spezifische Pulsationsparameter (Periode, Amplitude, Phasenform) für bekannte Überriesen in den Vertex-Attribute speichere und im Shader auswerte – Risiko: zu starke visuelle Dominanz oder Performance-Einbruch bei vielen Sternen.
+
+Füge Pulsations-Attribute (Periode, Amplitude, Typ) für Katalogsterne hinzu, implementiere Mira- und Beteigeuze-spezifische Lichtkurven im Shader mit physikalisch plausiblen Parametern.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
