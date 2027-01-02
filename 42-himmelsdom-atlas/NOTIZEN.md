@@ -12517,3 +12517,12 @@ Füge Pulsations-Attribute (period, amplitude, type) als BufferAttributes zum St
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1341 (02.01.2027 17:09)
+Vorher verstanden: Ich implementiere M302 – dynamische Lichtkurven für pulsierende Überriesen (Beteigeuze ~400d/1mag, Mira ~332d/5mag) durch Hinzufügen von Pulsations-BufferAttributes (periode, amplitude, typ, phase) zum Sternen-Mesh und Erweiterung des Shaders um zeitbasierte Helligkeitsmodulation; Risiko: Shader-Kompilierungsfehler oder falsche Stern-IDs führen zu nicht sichtbaren Pulsationen.
+
+Pulsations-Attribute (period, amplitude, type, phase) als BufferAttributes zum Sternen-Mesh hinzugefügt, Vertex/Fragment-Shader um physikalische Lichtkurven-Modulation für Beteigeuze (M1-2 Ia-ab, ~400d, ~1mag) und Mira (M7 IIIe, ~332d, ~5mag) erweitert, Animation startet sofort beim Laden. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 7 statt 9 von 10): Die Sterne sind als sehr kleine, teils schwer erkennbare Punkte dargestellt, die in der Gesamtdarstellung etwas verloren wirken. Das Informationsfenster oben rechts ist zwar sauber positioniert, wirkt jedoch im Vergleich zur restlichen, sehr leeren Fläche etwas isoliert. Es gibt keine direkten Überl Behebe genau das.
+```
