@@ -513,3 +513,12 @@ Die Hilfsfunktion setzeLinienFarbverlauf und angepasste Radien/Lichtschein-Zylin
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 57 (02.01.2027 14:38)
+Vorher verstanden: Ich implementiere eine mathematisch korrekte Farb-Interpolation für die Sternbild-Linien, um den bisherigen harten Farbumschlag in der Mitte durch einen fließenden Gradienten zu ersetzen. Außerdem bereite ich das Interface für die im Januar prominenten Sternbilder Stier und Zwillinge vor, wobei die Integration der Daten noch den Zugriff auf die sterne.js erfordert.
+
+Der Linien-Farbverlauf wurde von einem binären Schalter auf eine echte lineare Interpolation umgestellt, was zu „schärferen“ (da ästhetisch saubereren) Übergängen führt. Die UI wurde für die Januar-Sternbilder erweitert. FRAGE: Kannst du mir den aktuellen Inhalt der sterne.js geben, damit ich die Koordinaten für Stier und Zwillinge hinzufügen kann?
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
