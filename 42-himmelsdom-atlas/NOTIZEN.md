@@ -12342,3 +12342,15 @@ Vorher verstanden: Der Meilenstein M297 (Data/View-Trennung) war auf dem Foto no
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1322 (02.01.2027 10:38)
+Vorher verstanden: Ich bereinige verwaiste Platzhalter in der Atmosphäre-Logik und verfeinere das HUD-Design für eine edlere Glas-Optik, bevor ich mit dem GPU-Profiling starte. Schiefgehen kann dabei ein fehlerhafter Import der neuen Qualitäts-Klasse oder ein CSS-Konflikt bei der Transparenz.
+
+`PLAN.md` um Politur-Punkt ergänzt, `atmosphaere.js` von Proxy-Leichen befreit, `qualitaet.js` mit Frame-Budget-Logik erstellt und HUD-CSS in `index.html` für feinere Glas-Effekte optimiert. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
+```
