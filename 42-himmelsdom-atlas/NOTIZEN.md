@@ -12021,3 +12021,12 @@ Schwarzen Balken per CSS-Regel für feste Bottom-Elemente versteckt; M293 in PLA
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1290 (02.01.2027 01:29, von Fifos KI)
+Vorher verstanden: M293 (Perlin-Noise-Nebel-Filamente entlang der Milchstraße) ist im Plan nicht abgehakt und war auf dem Screenshot nicht sichtbar. Die Funktion `erzeugeGalaktischeNebelFilamente` existiert in `himmel.js`, wird aber offenbar nicht aufgerufen oder die Filamente sind zu transparent/klein. Ich muss sie initialisieren, zur Szene hinzufügen und im Render-Loop animieren.
+
+`erzeugeGalaktischeNebelFilamente` in `himmel.js` vervollständigt (Perlin-Noise, 120 Filamente, 48 Punkte, Emissions-/Reflexionsfarben, additive Blending, sizeAttenuation), Export ergänzt. In `app.js` Initialisierung und Update-Loop eingebunden, damit Filamente sichtbar rotieren und pulsieren. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
