@@ -12221,3 +12221,12 @@ app.js um Imports und Initialisierung für infokarte.js, kameraSteuerung.js, kat
 ```
 Uncaught SyntaxError: Unexpected token 'export'
 ```
+
+## Teil 1310 (02.01.2027 07:06, von Fifos KI)
+Vorher verstanden: Ich trage in `PLAN.md` vier neue, direkt sichtbare Meilensteine für Version 350 ein und setze als ersten Schritt M296 um, indem ich die zu großen, klumpigen Sternpunkte in `himmel.js` sowie die hartkantigen Kugel-Halos von Planeten und Kometenkoma in `ereignisse.js` durch nadelscharfe Lichtkerne und weiche Radial-Sprites ersetze; schiefgehen könnten dabei abgeschnittene Shader-Ränder oder fehlerha
+
+Version 350 mit vier neuen Meilensteinen (M296–M299) in `PLAN.md` eingetragen und M296 umgesetzt: Sternpunkt-Shader in `himmel.js` auf feine, nadelscharfe Lichtkerne mit dezenten Beugungsspikes umgestellt sowie die harten Kugel-Halos der Planeten und Kometenkoma in `ereignisse.js` durch weiche radiale Sprite-Auren ersetzt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
