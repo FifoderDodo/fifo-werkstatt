@@ -12490,3 +12490,12 @@ Vorher verstanden: In diesem Schritt implementiere ich die organischen Konstella
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1338 (02.01.2027 16:35)
+Vorher verstanden: Einführung einer spektralen Photometrie-Logik zur Simulation der Lichtkurven von pulsierenden Überriesen wie Beteigeuze, wobei die Punktgröße im Shader-Attribut rhythmisch variiert; Risiko ist ein Performance-Einbruch durch zu häufige Buffer-Updates.
+
+In `himmel.js` wurde eine Pulsations-Logik für Überriesen integriert, die das `size`-Attribut der Sterngeometrie dynamisch steuert, und der Meilenstein M302 wurde im Plan abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
