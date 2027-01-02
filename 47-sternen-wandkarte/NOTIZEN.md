@@ -69,3 +69,12 @@ Responsive Canvas-Größe mit groesseAnpassen(), Device-Pixel-Ratio, Neuverteilu
 ```
 OK: 10.0 s gespielt, 1580400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 7 (02.01.2027 02:23, von Fifos KI)
+Vorher verstanden: Die Sternenkarte läuft stabil, aber die Sterne wirken zu groß und klumpig (Note 6/10), die Legende verdeckt Sichtfeld, und baukasten.js-Funktionen (wackelnUpdate, mitWackeln) werden nicht genutzt. Ziel: Sterne feinpunktiger und realistischer rendern, Legende unaufdringlicher gestalten, dezente Atmosphäre hinzufügen – ohne Helligkeit nur zu erhöhen.
+
+Sternradien halbiert, Glow-Radius reduziert, Twinkling-Frequenz erhöht für feineres Flimmern; Legende halbtransparent mit Blur-Hintergrund, kleiner, weiter rechts; Vignette-Randabdunklung für Tiefe; toter Code (wackeln-Imports) nicht vorhanden, baukasten.js unberührt.
+
+```
+OK: 10.0 s gespielt, 2286600 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
