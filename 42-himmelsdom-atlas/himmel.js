@@ -257,9 +257,9 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(120.0 / camDist, 0.5, 2.5);
-            float maxPunkt = mix(14.0, 26.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 2.25 * zoomFaktor, 2.2, maxPunkt);
+            float zoomFaktor = clamp(120.0 / camDist, 0.55, 2.5);
+            float maxPunkt = mix(16.0, 28.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 2.55 * zoomFaktor, 2.4, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
             gl_Position = projectionMatrix * mv;
           }
@@ -274,25 +274,26 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
         void main() {
             vec2 uv = gl_PointCoord;
             float dist = length(uv - vec2(0.5));
+            if (dist > 0.5) discard;
             float tex = texture2D(uPointTexture, uv).r;
 
-            // Gestochen scharfer weißer Kern + kräftiger spektraler Halo
-            float kern = exp(-dist * dist * 24.0);
-            float halo = exp(-dist * 5.2) * tex * 0.78;
+            // Gestochen scharfer weißer Kern + weicher radialer Spektral-Halo
+            float kern = exp(-dist * dist * 52.0);
+            float halo = exp(-dist * 6.4) * (0.48 + 0.52 * tex);
 
             // Feine 4-fach Beugungs-Spikes nur für helle Hauptsterne
             vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-pow(abs(centered.y * 24.0), 0.7)) + exp(-pow(abs(centered.x * 24.0), 0.7))) * vSpikes * 0.24;
+            float spikes = (exp(-abs(centered.y) * 32.0) * exp(-abs(centered.x) * 4.5) + exp(-abs(centered.x) * 32.0) * exp(-abs(centered.y) * 4.5)) * vSpikes * 0.34;
 
             // Glanz aus Magnitude
-            float glanz = clamp((7.5 - vMagnitude) * 0.38, 0.30, 1.6);
-            float haloBoost = 0.60 + glanz * 0.45;
+            float glanz = clamp((7.5 - vMagnitude) * 0.38, 0.32, 1.65);
+            float haloBoost = 0.52 + glanz * 0.42;
 
-            float alpha = (kern * 1.2 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            float mask = smoothstep(0.5, 0.36, dist);
-            vec3 sternFarbe = mix(vCol * 1.28, vec3(1.0), kern * 0.45);
+            float alpha = (kern * 1.25 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            float mask = smoothstep(0.5, 0.32, dist);
+            vec3 sternFarbe = mix(vCol * 1.32, vec3(1.0), kern * 0.58);
 
-            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.36), clamp(alpha * mask, 0.0, 1.0));
+            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.32), clamp(alpha * mask, 0.0, 1.0));
         }
         `,
         transparent: true,
@@ -478,16 +479,16 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
     let farbPalette, basisAlpha, basisGroesse;
     if (typWahl > 0.1) { // Emissionsnebel
       farbPalette = emissionsFarben;
-      basisAlpha = 0.042;
-      basisGroesse = 12.0;
+      basisAlpha = 0.068;
+      basisGroesse = 13.0;
     } else if (typWahl > -0.3) { // Reflexionsnebel
       farbPalette = reflexionsFarben;
-      basisAlpha = 0.038;
-      basisGroesse = 11.0;
+      basisAlpha = 0.062;
+      basisGroesse = 12.0;
     } else { // Zarte Staubschleier
       farbPalette = staubFarben;
-      basisAlpha = 0.022;
-      basisGroesse = 13.0;
+      basisAlpha = 0.028;
+      basisGroesse = 13.5;
     }
 
     const farbeBase = farbPalette[f % farbPalette.length];
