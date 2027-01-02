@@ -12,11 +12,11 @@
 <body>
   <canvas id="himmel" width="400" height="400"></canvas>
   <div id="info">Pfeiltasten: verschieben | Klick: Stern-Info</div>
+  <script src="baukasten.js"></script>
   <script>
     // === ZUSTAND ===
     const canvas = document.getElementById('himmel');
     const ctx = canvas.getContext('2d');
-    const tasten = new Set();
     const Z = {
       offsetX: 0,      // Blickverschiebung X
       offsetY: 0,      // Blickverschiebung Y
@@ -28,8 +28,6 @@
     };
 
     // === EINGABE ===
-    addEventListener('keydown', e => tasten.add(e.key));
-    addEventListener('keyup', e => tasten.delete(e.key));
     canvas.addEventListener('mousemove', e => {
       const rect = canvas.getBoundingClientRect();
       Z.mausX = e.clientX - rect.left;
@@ -142,10 +140,10 @@
 
     function handleTasten(dt) {
       const speed = 200 * dt;
-      if (tasten.has('ArrowLeft')) Z.offsetX += speed;
-      if (tasten.has('ArrowRight')) Z.offsetX -= speed;
-      if (tasten.has('ArrowUp')) Z.offsetY += speed;
-      if (tasten.has('ArrowDown')) Z.offsetY -= speed;
+      if (tastatur['ArrowLeft']) Z.offsetX += speed;
+      if (tastatur['ArrowRight']) Z.offsetX -= speed;
+      if (tastatur['ArrowUp']) Z.offsetY += speed;
+      if (tastatur['ArrowDown']) Z.offsetY -= speed;
     }
 
     // === ZEICHNEN ===
@@ -320,17 +318,8 @@
     }
 
     // === SCHLEIFE ===
-    let last = 0;
-    function schleife(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      update(dt);
-      zeichnen();
-      requestAnimationFrame(schleife);
-    }
-
     init();
-    requestAnimationFrame(schleife);
+    spielschleife(update, zeichnen);
   </script>
 </body>
 </html>
