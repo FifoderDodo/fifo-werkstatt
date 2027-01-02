@@ -257,9 +257,9 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(120.0 / camDist, 0.55, 2.5);
-            float maxPunkt = mix(16.0, 28.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 2.55 * zoomFaktor, 2.4, maxPunkt);
+            float zoomFaktor = clamp(120.0 / camDist, 0.55, 2.2);
+            float maxPunkt = mix(8.5, 17.5, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 1.45 * zoomFaktor, 1.5, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
             gl_Position = projectionMatrix * mv;
           }
@@ -277,23 +277,23 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             if (dist > 0.5) discard;
             float tex = texture2D(uPointTexture, uv).r;
 
-            // Gestochen scharfer weißer Kern + weicher radialer Spektral-Halo
-            float kern = exp(-dist * dist * 52.0);
-            float halo = exp(-dist * 6.4) * (0.48 + 0.52 * tex);
+            // Nadelscharfer weiß-heißer Lichtkern + zarter, nahtlos abfallender Spektral-Halo
+            float kern = exp(-dist * dist * 135.0);
+            float halo = exp(-dist * 11.2) * (0.35 + 0.65 * tex);
 
             // Feine 4-fach Beugungs-Spikes nur für helle Hauptsterne
             vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-abs(centered.y) * 32.0) * exp(-abs(centered.x) * 4.5) + exp(-abs(centered.x) * 32.0) * exp(-abs(centered.y) * 4.5)) * vSpikes * 0.34;
+            float spikes = (exp(-abs(centered.y) * 46.0) * exp(-abs(centered.x) * 5.2) + exp(-abs(centered.x) * 46.0) * exp(-abs(centered.y) * 5.2)) * vSpikes * 0.42;
 
             // Glanz aus Magnitude
-            float glanz = clamp((7.5 - vMagnitude) * 0.38, 0.32, 1.65);
-            float haloBoost = 0.52 + glanz * 0.42;
+            float glanz = clamp((7.0 - vMagnitude) * 0.34, 0.28, 1.45);
+            float haloBoost = 0.28 + glanz * 0.28;
 
-            float alpha = (kern * 1.25 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            float mask = smoothstep(0.5, 0.32, dist);
-            vec3 sternFarbe = mix(vCol * 1.32, vec3(1.0), kern * 0.58);
+            float alpha = (kern * 1.35 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            float mask = smoothstep(0.5, 0.28, dist);
+            vec3 sternFarbe = mix(vCol * 1.35, vec3(1.0), kern * 0.72);
 
-            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.32), clamp(alpha * mask, 0.0, 1.0));
+            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.28), clamp(alpha * mask, 0.0, 1.0));
         }
         `,
         transparent: true,
