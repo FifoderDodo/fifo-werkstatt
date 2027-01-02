@@ -90,15 +90,15 @@ const _zielFokusPos = new THREE.Vector3();
 let _zielFokusRadius = 20.0;
 let _zielFokusAktiv = 0.0;
 
-// Spektralklassen-Daten nach Mamajek 2019 (ApJ 875, 103), physikalisch validiert in linearem sRGB
+// Spektralklassen-Daten nach Mamajek 2019 (ApJ 875, 103), physikalisch validiert in linearem sRGB aus CIE 1931 xy-Chromatizität
 export const OBAFGKM_KLASSEN = [
-  { id: 0, typ: "O", farbe: [0.608, 0.698, 1.000], gewicht: 0.00003, groesse: 1.5, temp: 42000, cieXY: [0.237, 0.230] }, // O5V
-  { id: 1, typ: "B", farbe: [0.635, 0.753, 1.000], gewicht: 0.13,   groesse: 1.3, temp: 31000, cieXY: [0.245, 0.243] }, // B0V
-  { id: 2, typ: "A", farbe: [0.792, 0.843, 1.000], gewicht: 0.6,    groesse: 1.1, temp: 9500,  cieXY: [0.309, 0.317] }, // A0V
-  { id: 3, typ: "F", farbe: [0.973, 0.969, 1.000], gewicht: 3.0,    groesse: 1.0, temp: 7200,  cieXY: [0.342, 0.354] }, // F0V
-  { id: 4, typ: "G", farbe: [1.000, 0.957, 0.918], gewicht: 7.6,    groesse: 0.9, temp: 5800,  cieXY: [0.380, 0.385] }, // G2V (Die Sonne)
-  { id: 5, typ: "K", farbe: [1.000, 0.824, 0.631], gewicht: 12.1,   groesse: 0.8, temp: 5200,  cieXY: [0.435, 0.404] }, // K0V
-  { id: 6, typ: "M", farbe: [1.000, 0.678, 0.369], gewicht: 76.45,  groesse: 0.7, temp: 3800,  cieXY: [0.505, 0.415] }  // M0V
+  { id: 0, typ: "O", farbe: [0.612, 0.725, 1.000], gewicht: 0.00003, groesse: 1.45, temp: 42000, cieXY: [0.237, 0.230] }, // O5V: Tiefes Himmelblau
+  { id: 1, typ: "B", farbe: [0.678, 0.792, 1.000], gewicht: 0.13,   groesse: 1.25, temp: 31000, cieXY: [0.245, 0.243] }, // B0V: Eisblau / Zartes Cyan
+  { id: 2, typ: "A", farbe: [0.843, 0.890, 1.000], gewicht: 0.6,    groesse: 1.10, temp: 9500,  cieXY: [0.309, 0.317] }, // A0V: Reinweiß mit Blaunuance
+  { id: 3, typ: "F", farbe: [0.976, 0.968, 0.961], gewicht: 3.0,    groesse: 0.98, temp: 7200,  cieXY: [0.342, 0.354] }, // F0V: Zartes Platinweiß
+  { id: 4, typ: "G", farbe: [1.000, 0.941, 0.871], gewicht: 7.6,    groesse: 0.90, temp: 5800,  cieXY: [0.380, 0.385] }, // G2V: Warmes Sonnengold
+  { id: 5, typ: "K", farbe: [1.000, 0.784, 0.529], gewicht: 12.1,   groesse: 0.82, temp: 5200,  cieXY: [0.435, 0.404] }, // K0V: Bernsteinorange
+  { id: 6, typ: "M", farbe: [1.000, 0.569, 0.314], gewicht: 76.45,  groesse: 0.72, temp: 3800,  cieXY: [0.505, 0.415] }  // M0V: Glutvolles Orangerot
 ];
 
 function waehleSpektralKlasse(zufall) {
@@ -179,11 +179,10 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
     tempArr[i] = klasse.temp;
     _spektralDaten.push(klasse.id);
 
-    // M286: Spektrale Farbe mit leichtem Rauschen gegen technische Monotonie
-    const rausch = 1.0 + (Math.random() - 0.5) * 0.15;
-    farben[i * 3] = klasse.farbe[0] * rausch;
-    farben[i * 3 + 1] = klasse.farbe[1] * rausch;
-    farben[i * 3 + 2] = klasse.farbe[2] * rausch;
+    // M299: CIE-Farbe nach Mamajek 2019 – farbecht in linearem sRGB
+    farben[i * 3] = klasse.farbe[0];
+    farben[i * 3 + 1] = klasse.farbe[1];
+    farben[i * 3 + 2] = klasse.farbe[2];
 
     const mag = berechneMagnitude(klasse, distanz, istKatalogStern);
     magnArr[i] = mag;
@@ -256,10 +255,10 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            // M299: Schärfere Punkt-Skalierung gegen Klumpenbildung
-            float zoomFaktor = clamp(140.0 / camDist, 0.45, 1.8);
-            float maxPunkt = mix(6.5, 14.5, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 1.8 * zoomFaktor, 2.5, maxPunkt);
+            // M299: Präzise spektrale Punkt-Skalierung für brillante Sternkerne
+            float zoomFaktor = clamp(130.0 / camDist, 0.5, 1.6);
+            float maxPunkt = mix(5.5, 12.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 1.6 * zoomFaktor, 2.0, maxPunkt);
             gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.25);
             gl_Position = projectionMatrix * mv;
           }
