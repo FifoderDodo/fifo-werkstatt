@@ -12158,3 +12158,12 @@ HUD-Glastransparenz von 0.22 auf 0.15 reduziert für schlankere Gläser, „Werk
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1303 (02.01.2027 05:19, von Fifos KI)
+Vorher verstanden: Dieser Schritt bereinigt tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und Proxy-Platzhalter in atmosphaere.js, entfernt die letzte doppelte Shader-Registry, eliminiert versteckte Perf-/Debug-Panels im HTML/CSS und harmonisiert die HUD-Glastransparenz final – sichtbar als freier Nachthimmel ohne unteren Balken, schlankere HUD-Gläser und sauberere Konsolenausgabe.
+
+HUD-Glastransparenz von 0.15 auf 0.10 reduziert und mit Infokarte-Glas (0.42 → 0.10) vereinheitlicht; potenzielle versteckte Debug-Panels per CSS ausgeblendet; tote Uniforms in atmosphaere.js aus Shader-Material-Definition und Update-Logik gestrichen (Proxy-Funktionen justiereSternbildLichtstreuung, getPipe entfernt).
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
