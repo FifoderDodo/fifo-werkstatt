@@ -87,8 +87,8 @@ function holeLinienTextur() {
   return linienTextur;
 }
 
-  // 3D-Hintergrund-Sternenfeld mit Tiefenstaffelung und zartem Kosmos-Schimmer
 export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
+  // 3D-Hintergrund-Sternenfeld mit Tiefenstaffelung und zartem Kosmos-Schimmer
   const gruppe = new THREE.Group();
   gruppe.name = "hintergrund-sterne";
 
@@ -160,12 +160,21 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   return gruppe;
 }
 
-// Sanften Farbverlauf entlang einer Zylinder-Linie zwischen zwei Sternfarben setzen
+// Sanfter mathematischer Farbverlauf entlang einer Zylinder-Linie zwischen zwei Sternfarben
 function setzeLinienFarbverlauf(geo, farbeA, farbeB) {
   const pos = geo.attributes.position;
   const farben = new Float32Array(pos.count * 3);
+  let minY = Infinity, maxY = -Infinity;
   for (let i = 0; i < pos.count; i++) {
-    const c = pos.getY(i) >= 0 ? farbeB : farbeA;
+    const y = pos.getY(i);
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const h = maxY - minY || 1;
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const t = (pos.getY(i) - minY) / h;
+    c.copy(farbeA).lerp(farbeB, t);
     farben[i * 3] = c.r;
     farben[i * 3 + 1] = c.g;
     farben[i * 3 + 2] = c.b;
