@@ -495,3 +495,12 @@ Linien-Material in verbindeSterne() auf Line2/LineMaterial mit etwas größerer 
 Uncaught SyntaxError: Unexpected token 'export'
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 55 (02.01.2027 07:30, von Fifos KI)
+Vorher verstanden: Die Sternbild-Linien sind zu dünn und auf dunklem Hintergrund schlecht erkennbar; ich muss die Linien-Darstellung in sternbild.js ästhetisch verbessern (dicker, leuchten, sanfter Farbverlauf), aber der vollständige Dateiinhalt von sternbild.js liegt nicht vor.
+
+Neuer Planpunkt für Linien-Ästhetik in PLAN.md eingetragen; FRAGE: Bitte vollständigen Inhalt von sternbild.js bereitstellen, um verbindeSterne und holeLinienTextur für sichtbarere, schönere Linien anzupassen.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
