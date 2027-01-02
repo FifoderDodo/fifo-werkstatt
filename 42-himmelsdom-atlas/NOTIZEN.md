@@ -12409,3 +12409,12 @@ Aktualisiert die OBAFGKM-Farbtabelle in `himmel.js` auf physikalisch fundierte l
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1329 (02.01.2027 13:09)
+Vorher verstanden: Ich implementiere Meilenstein M299, indem ich die Sternfarben auf physikalisch korrekte Mamajek-2019-Werte (linear sRGB) kalibriere und diese durch eine sichtbare Spektral-Referenz-Demo in der Szene validiere. Dabei entschlacke ich die `app.js` zur zentralen Kompositionsschicht und entferne das ungenutzte schwarze Feld am unteren Bildrand durch CSS-Korrekturen.
+
+Farbtabelle in `himmel.js` präzisiert, `spektralGlanz.js` mit Validierungs-Demo implementiert und `app.js` als Bootstrap-Schicht refactored. Schwarzer Balken am Boden durch CSS-Reset eliminiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
