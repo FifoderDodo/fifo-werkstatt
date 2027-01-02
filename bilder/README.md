@@ -5,7 +5,7 @@ Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neuest
 ### Winterlicht am Himmelsdom
 2027-01-02
 
-![Winterlicht am Himmelsdom](20270102-084939.svg)
+![Winterlicht am Himmelsdom](20270102-085529.svg)
 
 ### Himmelsdom: Warmes Fenster im kalten Regen
 2027-01-01
