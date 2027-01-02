@@ -13,29 +13,26 @@ erzeugeSternenfeld(szene, 18500);
 erzeugeGalaktischeNebelFilamente(szene);
 erzeugeAstrolabiumRaster(szene);
 
-const ereignisse = new HimmelsEreignisse(szene);
 const budget = new PerformanceBudget(renderer);
+const ereignisse = new HimmelsEreignisse(szene, kamera, renderer);
 
 steuerung(kamera, renderer);
 
-if (typeof window !== "undefined") {
-  window.exportiereAtlasSerie = exportiereAtlasSerie;
-  window.spieleSternBeruehrungKlang = spieleSternBeruehrungKlang;
-}
+// Globale Hooks für Interaktion
+window.exportiereAtlasSerie = exportiereAtlasSerie;
+window.spieleSternBeruehrungKlang = spieleSternBeruehrungKlang;
 
 let vorherigeZeit = performance.now();
 renderer.setAnimationLoop((jetzt) => {
   budget.frameStart();
-
   const dt = Math.min((jetzt - vorherigeZeit) * 0.001, 0.05);
   vorherigeZeit = jetzt;
 
+  // Render-Pipeline Delegation
   aktualisiereHimmel(dt);
   aktualisiereAstrolabiumRaster(kamera, dt);
-  if (ereignisse.aktualisiere) ereignisse.aktualisiere(dt);
-  else if (ereignisse.update) ereignisse.update(dt);
+  ereignisse.aktualisiere(dt);
 
   renderer.render(szene, kamera);
-
   budget.frameEnde();
 });
