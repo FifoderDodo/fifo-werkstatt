@@ -255,11 +255,9 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            // M299: Dynamische Skalierung für brillante Sternkerne, die den Raum füllen
-            float zoomFaktor = clamp(180.0 / camDist, 0.8, 2.2);
-            float maxPunkt = mix(6.0, 15.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 2.2 * zoomFaktor, 1.5, maxPunkt);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
+            // M299: Fix für brillante, stabile Sternkerne ohne "Klumpen"-Effekt
+            float basisGroesse = clamp(aGroesse * 2.8, 1.2, 12.0);
+            gl_PointSize = basisGroesse * puls;
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -271,30 +269,18 @@ export function erzeugeSternenfeld(szene, anzahl = 30000) {
         varying float vSpikes;
         varying float vMagnitude;
         void main() {
-            vec2 uv = gl_PointCoord;
-            float dist = length(uv - vec2(0.5));
-            if (dist > 0.5) discard;
-            float tex = texture2D(uPointTexture, uv).r;
-            // Fallback falls Textur nicht geladen: radialer Gauß
-            if (tex < 0.01) tex = exp(-dist * dist * 50.0);
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float dist2 = dot(uv, uv);
+            if (dist2 > 0.25) discard;
 
-            // Nadelscharfer weiß-heißer Lichtkern + zarter, nahtlos abfallender Spektral-Halo
-            float kern = exp(-dist * dist * 80.0);
-            float halo = exp(-dist * 8.5) * (0.35 + 0.65 * tex);
+            // Airy-Disk-Näherung: harter weißer Kern, sanfter spektraler Abfall
+            float kern = exp(-dist2 * 120.0);
+            float halo = exp(-sqrt(dist2) * 15.0) * 0.4;
+            float spikes = (exp(-abs(uv.y) * 50.0) * exp(-abs(uv.x) * 6.0) + exp(-abs(uv.x) * 50.0) * exp(-abs(uv.y) * 6.0)) * vSpikes;
 
-            // Feine 4-fach Beugungs-Spikes nur für helle Hauptsterne
-            vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-abs(centered.y) * 46.0) * exp(-abs(centered.x) * 5.2) + exp(-abs(centered.x) * 46.0) * exp(-abs(centered.y) * 5.2)) * vSpikes * 0.42;
-
-            // Glanz aus Magnitude
-            float glanz = clamp((7.0 - vMagnitude) * 0.25, 0.2, 1.2);
-            float haloBoost = 0.2 + glanz * 0.2;
-
-            float alpha = (kern * 1.2 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
-            float mask = smoothstep(0.5, 0.2, dist);
-            vec3 sternFarbe = mix(vCol * 1.2, vec3(1.0), kern * 0.5);
-
-            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.1), clamp(alpha * mask, 0.0, 1.0));
+            float alpha = (kern * 1.5 + halo + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.5);
+            vec3 color = mix(vCol, vec3(1.0), kern * 0.6);
+            gl_FragColor = vec4(color, alpha);
         }
         `,
         transparent: true,
