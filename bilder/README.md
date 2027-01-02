@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Atlas-Eisglitzern
+2027-01-02
+
+![Atlas-Eisglitzern](20270102-162106.svg)
+
 ### Quadrantiden-Nacht
 2027-01-02
 
