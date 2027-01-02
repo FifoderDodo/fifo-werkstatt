@@ -12544,3 +12544,12 @@ Neues Modul `photometrie.js` mit Pulsations-Shader (Sinussuperposition nach Typ:
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1344 (02.01.2027 18:26)
+Vorher verstanden: M302 implementiert dynamische Lichtkurven für pulsierende Überriesen (Beteigeuze, Mira) – ein Photometrie-Modul mit Pulsations-Shadern (Sinussuperposition nach Typ: SRV, Mira, Beteigeuze) und LightCurveCanvas-Renderer für die Infokarte, integriert in das Sternenfeld und die Fokus-Anzeige. Risiko: Shader-Performance bei 18k+ Sternen, saubere Data/View-Trennung, keine doppelten Uniforms.
+
+Neues Modul `photometrie.js` mit Pulsations-Shader und Canvas-Renderer erstellt; in `himmel.js` Pulsationsdaten für M-Sterne angebunden, in `infokarte.js` LightCurve bei Fokus auf Überriesen eingeblendet; PLAN.md M302 abgehakt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
