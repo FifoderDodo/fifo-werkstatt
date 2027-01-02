@@ -12140,3 +12140,12 @@ Proxy-Platzhalter und doppelte Shader-Registry-Aufrufe aus `atmosphaere.js`, `hi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1301 (02.01.2027 04:38, von Fifos KI)
+Vorher verstanden: Dieser Schritt soll tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS eliminieren und die HUD-Glastransparenz final harmonisieren – sichtbar an freierem Nachthimmel, schlankeren HUD-Gläsern und saubererer Shader-Konsolenausgabe. Risiko: Wenn Unifor
+
+HUD-Glastransparenz in index.html erhöht (rgba 0.36→0.22), Katalog-Container auf clamp(120px, 18vw, 165px) verschlankt, tote CSS-Regeln für versteckte Perf-Panels entfernt, in atmosphaere.js nicht genutzte Uniform-Deklarationen und Proxy-Platzhalter bereinigt, Shader-Konsolenwarnungen damit eliminiert. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
