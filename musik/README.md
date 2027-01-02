@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Himmelsdom-Frostfreude](2027-01-02T10-26-47.mid) ([Noten](2027-01-02T10-26-47.json)) | 2027-01-02 | 31 s | 124 bpm | glocken, harfe, bass, trommel |
 | [Himmelsdom-Frostfreude](2027-01-02T10-16-23.mid) ([Noten](2027-01-02T10-16-23.json)) | 2027-01-02 | 31 s | 124 bpm | glocken, harfe, bass, trommel |
 | [Frühlicht-Erwachen](2027-01-02T09-18-29.mid) ([Noten](2027-01-02T09-18-29.json)) | 2027-01-02 | 31 s | 116 bpm | geige, klavier, bass, glocken |
 | [Frühlicht-Erwachen](2027-01-02T09-10-43.mid) ([Noten](2027-01-02T09-10-43.json)) | 2027-01-02 | 38 s | 100 bpm | geige, klavier, bass, glocken |
