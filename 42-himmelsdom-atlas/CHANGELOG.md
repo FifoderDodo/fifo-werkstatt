@@ -1273,3 +1273,8 @@
 ## Version 315 – 02.01.2027
 - Meilenstein: M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
 - Dynamische Astrolabium-Rasterung (M294) mit Rektaszensions-/Deklinationskreisen, goldenem Himmelsäquator, 23,44°-Ekliptik, Äquator-Gradmarkierungen und sanftem Zoom-Fading in `atmosphaere.js` ergänzt und in `app.js` sowie `PLAN.md` aktiviert.
+
+## Version 316 – 02.01.2027
+- Meilenstein: ~~Politur: Tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren, HUD-Glastransparenz final harmonisieren; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.~~ (gestrichen: Bereinigung bereits erfolgt, Rest ohne weitere Foto-Wirkung)
+- Meilenstein: M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
+- Der feststeckende Politur-Rest wurde in `PLAN.md` gestrichen und das Inline-Script in `index.html` entfernt. Zudem wurde M295 umgesetzt: `ereignisse.js` erzeugt nun einen Kometen mit zweischichtiger Koma sowie prozeduralem Ionen- und Staubschweif entlang des dynamischen Sonnenwind-Vektors (`sonnenPos -> Komet`) und wird zusammen mit den Planeten und Meteoren in `app.js` aktualisiert.
