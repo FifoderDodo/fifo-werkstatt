@@ -126,7 +126,7 @@ function magnitudeZuGroesse(mag, klasseGroesse) {
   return klasseGroesse * Math.sqrt(Math.max(0.4, helligkeit * 4.0));
 }
 
-export function erzeugeSternenfeld(szene, anzahl = 18000) {
+export function erzeugeSternenfeld(szene, anzahl = 30000) {
   const geo = new THREE.BufferGeometry();
   const positionen = new Float32Array(anzahl * 3);
   const farben = new Float32Array(anzahl * 3);
@@ -255,11 +255,11 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            // M299: Präzise spektrale Punkt-Skalierung für brillante Sternkerne
-            float zoomFaktor = clamp(130.0 / camDist, 0.5, 1.6);
-            float maxPunkt = mix(5.5, 12.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 1.6 * zoomFaktor, 2.0, maxPunkt);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.25);
+            // M299: Dynamische Skalierung für brillante Sternkerne, die den Raum füllen
+            float zoomFaktor = clamp(180.0 / camDist, 0.8, 2.2);
+            float maxPunkt = mix(6.0, 15.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 2.2 * zoomFaktor, 1.5, maxPunkt);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
             gl_Position = projectionMatrix * mv;
           }
         `,
