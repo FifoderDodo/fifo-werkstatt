@@ -91,6 +91,31 @@ export function getSternbild(name) {
         [2, 8], [8, 9], [9, 3], [3, 10], [10, 9],
         [4, 11], [11, 2]
       ]
+    },
+    stier: {
+      name: "Stier",
+      sterne: [
+        { name: "Aldebaran", x: 2.0, y: 1.2, z: 0.6, mag: 0.85, farbe: 0xff9966 },
+        { name: "Elnath", x: -1.5, y: 4.2, z: -0.4, mag: 1.65, farbe: 0xaaccff },
+        { name: "Zeta Tauri", x: -0.8, y: 2.2, z: 0.1, mag: 3.0, farbe: 0x99ccff },
+        { name: "Hyadum I (γ Tau)", x: 2.6, y: 0.6, z: 0.8, mag: 3.6, farbe: 0xffeecc },
+        { name: "Ain (ε Tau)", x: 1.4, y: 2.0, z: 0.3, mag: 3.5, farbe: 0xffeecc },
+        { name: "θ¹ Tauri", x: 1.8, y: 0.8, z: 0.5, mag: 3.8, farbe: 0xffeeaa }
+      ],
+      verbindungen: [[0, 3], [3, 5], [5, 0], [4, 0], [4, 1], [0, 2]]
+    },
+    zwillinge: {
+      name: "Zwillinge",
+      sterne: [
+        { name: "Castor", x: -1.2, y: 3.6, z: 0.3, mag: 1.6, farbe: 0xddeeff },
+        { name: "Pollux", x: -1.8, y: 2.8, z: 0.5, mag: 1.1, farbe: 0xffcc88 },
+        { name: "Alhena", x: 2.2, y: -1.2, z: -0.4, mag: 1.9, farbe: 0xcce6ff },
+        { name: "Mebsuta", x: 0.2, y: 1.5, z: -0.1, mag: 3.1, farbe: 0xffeeaa },
+        { name: "Tejat Posterior", x: 1.1, y: 0.5, z: -0.2, mag: 2.9, farbe: 0xffe4b5 },
+        { name: "Wasat", x: -0.6, y: 1.2, z: 0.1, mag: 3.5, farbe: 0xffeeaa },
+        { name: "Mekbuda", x: 0.8, y: -0.2, z: -0.3, mag: 3.9, farbe: 0xffeecc }
+      ],
+      verbindungen: [[0, 3], [3, 4], [4, 2], [1, 5], [5, 6], [6, 2], [0, 1]]
     }
   };
   return daten[name.toLowerCase()] || daten.orion;
