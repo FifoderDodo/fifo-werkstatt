@@ -14,7 +14,7 @@
     .hud-knopf { background: rgba(50, 95, 160, 0.08); color: #cfe2ff; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 4px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; transition: all 0.15s ease; }
     .hud-knopf:hover { background: rgba(70, 140, 240, 0.2); border-color: rgba(180, 230, 255, 0.3); color: #fff; }
     .hud-knopf.aktiv { background: rgba(90, 165, 255, 0.15); border-color: rgba(175, 225, 255, 0.3); color: #fff; box-shadow: 0 0 6px rgba(100, 180, 255, 0.12); }
-    #katalogContainer { position: absolute; top: 20px; left: 20px; width: clamp(180px, 20vw, 240px); z-index: 500; padding: 12px; font-size: 0.75rem; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; border-radius: 12px; background: rgba(6, 14, 32, 0.4); border: 1px solid rgba(140, 205, 255, 0.15); }
+    #katalogContainer { position: absolute; top: 20px; left: 20px; width: clamp(160px, 16vw, 210px); z-index: 500; padding: 10px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; border-radius: 10px; background: rgba(6, 14, 32, 0.3); border: 1px solid rgba(140, 205, 255, 0.12); }
     #katalogContainer * { pointer-events: auto; }
     .katalog-suche { width: 100%; background: rgba(4, 12, 30, 0.4); border: 1px solid rgba(140, 200, 255, 0.12); border-radius: 3px; color: #fff; padding: 2px 5px; font-size: 0.64rem; }
     .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.5); outline: none; box-shadow: 0 0 4px rgba(140, 200, 255, 0.15); }
@@ -57,7 +57,7 @@
       position: absolute;
       top: 20px;
       right: 20px;
-      width: clamp(230px, 24vw, 310px);
+      width: clamp(210px, 20vw, 280px);
       z-index: 500;
       padding: 12px 14px;
       display: flex;
@@ -100,7 +100,7 @@
       <span style="font-weight: 600; color: #e8cfa0; font-size: 0.82rem; letter-spacing: 0.1em;" aria-hidden="true">ATLAS</span>
       <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten">👁</button>
     </div>
-    <div id="atlasStatus" style="font-size: 0.66rem; color: #cfe2ff; padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Meridian: Orion, Taurus, Gemini">Orion • Taurus • Gemini</div>
+    <div id="atlasStatus" style="font-size: 0.62rem; color: #cfe2ff; padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Meridian: Orion, Taurus, Gemini, Dodo-Feder">Orion • Taurus • Gemini • Dodo-Feder</div>
     <div id="zeitSteuerung" style="display: flex; gap: 3px; align-items: center;">
       <button id="zeitPause" class="hud-knopf">⏸</button>
       <button id="zeit1x" class="hud-knopf aktiv">1x</button>
