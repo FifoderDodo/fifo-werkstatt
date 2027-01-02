@@ -1265,3 +1265,7 @@
 ## Version 313 – 02.01.2027
 - Meilenstein: M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - Fehlende `SceneBootstrap.js`/`katalogUI.js`-Imports in `infokarte.js`, `kameraSteuerung.js` und `katalogDaten.js` durch lokale Fallbacks ersetzt, `window.__himmelsSzene` in `app.js` gesetzt, die 3s-OBAFGKM-Referenzdemo in `spektralGlanz.js` (Position vor Kamera, echte Zeitdifferenz, neutrale Glanz-Textur, ungekürzter Titel) sowie `waehleSpektralKlasse(Math.random() * 100)` in `himmel.js` korrigier
+
+## Version 314 – 02.01.2027
+- Meilenstein: M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
+- In [himmel.js](file:///workspace/projekt/himmel.js) `vertexColors: true` aus dem Nebel-`ShaderMaterial` entfernt, die Perlin-Noise-Frequenz entlang des Milchstraßenbandes geglättet und den Fragment-Shader auf weiche, größer skalierte Gauß-Gaswolken umgestellt, sodass die H-Alpha- und O-III-Filamente im Browser ohne Konsolenfehler deutlich leuchten; in [PLAN.md](file:///workspace/projekt/PLAN.md) M
