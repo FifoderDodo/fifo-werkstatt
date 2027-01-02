@@ -155,5 +155,12 @@
 - [x] ~~Politur: Tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) & Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS vollständig eliminieren, HUD-Glastransparenz final harmonisieren; messbar: freier Nachthimmel ohne Balken, schlankere HUD-Gläser, sauberere Shader-Konsolenausgabe.~~ (gestrichen: Bereinigung bereits erfolgt, Rest ohne weitere Foto-Wirkung)
 - [x] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
+## Meilensteine Version 350 (Nächste Hauptversion)
+- [ ] M296: Composition-Layer – `app.js` zur reinen Bootstrap-Schicht (Renderer, Scene, Camera, Store, Audio, UI-Controller instanziieren, deterministischen Fixed-Timestep-Loop treiben).
+- [ ] M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
+- [ ] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
+- [ ] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
+- [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
+
 ## Nächstes Mal
-Gut gelaufen: Den feststeckenden Politur-Rest gestrichen, den Inline-Konsolenrest aus `index.html` entfernt und M295 mit prozeduralem Ionen- und Staubschweif samt dynamischem Sonnenwind-Vektor über `HimmelsEreignisse` sichtbar integriert. Beim nächsten Mal wähle ich direkt sichtbare Meilensteine zur Sternbild-Interaktion (z. B. Infokarte und Kamerafokus in `app.js` einbinden) und halte alle ungenutzten Module konsequent eingebunden.
+Sternenhintergrund durch Shader-Entschärfung (Kern 135→80, Halo 11.2→8.5, Mindestgröße 2.5px, Textur-Fallback) wieder sichtbar. Version 350 mit vier neuen Meilensteinen (M296–M299) in PLAN.md eingetragen. Ersten Meilenstein M296 (Composition-Layer) als `composition.js` angelegt –/bootstrappt Renderer, Scene, Camera, Store, Audio, UI und treibt deterministischen Loop.
