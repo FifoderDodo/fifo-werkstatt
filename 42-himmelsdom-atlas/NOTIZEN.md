@@ -12454,3 +12454,12 @@ Meilenstein M300 abgeschlossen: Mehrsprachige Mythologie-Vignetten mit Kapitel-N
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1334 (02.01.2027 14:44)
+Vorher verstanden: In diesem Schritt wird das HUD entschlackt und kompakter gestaltet, um den Blick auf das Sternenmeer freizugeben, während die Code-Struktur durch eine sauberere Definition des Himmelsdom-Layouts poliert wird. Ein zu starker HUD-Umbau könnte die Bedienbarkeit am Handy einschränken, daher werden clamp-Werte zur Skalierung verwendet.
+
+Das HUD wurde visuell verkleinert (Katalog-Breite von max. 240px auf 185px reduziert), die Glastransparenz für mehr Immersion erhöht und doppelte Canvas-Stylings bereinigt. In der PLAN.md wurde der Politur-Meilenstein als abgeschlossen eingetragen. (Versuch verworfen)
+
+```
+Auf dem Bild ist kaum etwas zu erkennen (Eine astronomische Anwendung mit einer Infobox für 'Orion' oben rechts und einer Steuerungsleiste für den 'Atlas' oben links auf einem nahezu vollständig schwar). Mach es sichtbar: Kamera weiter weg und auf die Mitte gerichtet, etwas mehr Licht (nicht alles aufdrehen), kräftige Farben. Das Bild ist schlechter als beim letzten Stand (Note 3 statt 6 von 10): Der Hintergrund ist extrem leer und dunkel, es sind keine astronomischen Objekte oder Sterne als Punkte oder Klumpen sichtbar, der Weltraum wirkt vollkommen leer. Die Benutzeroberfläche nimmt nur einen kleinen Teil der Ecken ein, verdeckt aber sonst nichts, ist aber inhaltlich für eine '3D-Szene' fa Behebe genau das.
+```
