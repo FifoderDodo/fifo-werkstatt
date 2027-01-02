@@ -67,8 +67,6 @@ export function getDaemmerungsMesh() {
   return _daemmerungsMesh;
 }
 
-export function justiereSternbildLichtstreuung(params) { /* Shader-Proxy aktiv */ }
-
 export function getPipe() {
   return _renderPipeline || (typeof window !== "undefined" ? window.APP_PIPELINE : null) || null;
 }
