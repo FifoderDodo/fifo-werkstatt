@@ -125,28 +125,41 @@ export function optimiereSzeneSterne(szene) {
   });
 }
 
-// M299: Sichtbare Spektral-Referenz zur Validierung der CIE-Metrik
+// M299: Sichtbare Spektral-Referenz zur Validierung der CIE-Metrik nach Mamajek 2019
 function _zeigeSpektralReferenzDemo() {
   const szene = window.__himmelsSzene;
-  if (!szene || window.__M292_demo_gezeigt) return;
-  window.__M292_demo_gezeigt = true;
+  if (!szene || window.__M299_cie_gezeigt) return;
+  window.__M299_cie_gezeigt = true;
 
   const refGroup = new THREE.Group();
   refGroup.name = 'M299_CIE_Referenz';
   
-  // OBAFGKM-Reihe als Test-Cluster in der Ferne
-  const geo = new THREE.SphereGeometry(0.5, 12, 12);
-  const farben = [0x9bb2ff, 0xa2c0ff, 0xcad7ff, 0xf8f7ff, 0xfff4ea, 0xffd2a1, 0xffad5e];
+  // OBAFGKM-Reihe nach Mamajek 2019: O(Blau) -> B(Hellblau) -> A(Weißblau) -> F(Platin) -> G(Gold) -> K(Orange) -> M(Rot)
+  const farbenMamajek = [
+    0x9cb9ff, // O5V (42000K, xy=[0.237, 0.230])
+    0xadcaff, // B0V (31000K, xy=[0.245, 0.243])
+    0xd7e3ff, // A0V (9500K,  xy=[0.309, 0.317])
+    0xf9f7f5, // F0V (7200K,  xy=[0.342, 0.354])
+    0xfff0de, // G2V (5800K,  xy=[0.380, 0.385] - Sonne)
+    0xffc887, // K0V (5200K,  xy=[0.435, 0.404])
+    0xff9150  // M0V (3800K,  xy=[0.505, 0.415])
+  ];
   
-  farben.forEach((col, i) => {
-    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8 });
+  const geo = new THREE.SphereGeometry(0.35, 16, 16);
+  farbenMamajek.forEach((col, i) => {
+    const mat = new THREE.MeshBasicMaterial({ 
+      color: col, 
+      transparent: true, 
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending 
+    });
     const m = new THREE.Mesh(geo, mat);
-    m.position.set(-15 + i * 5, 25, -60);
+    // Platziert sanft sichtbar im oberen Halbbogen
+    m.position.set(-18 + i * 6.0, 18, -75);
     refGroup.add(m);
   });
 
   szene.add(refGroup);
-  setTimeout(() => { if (refGroup.parent) szene.remove(refGroup); }, 8000);
 }
 
 export function starteSpektralGlanzBeobachter() {
