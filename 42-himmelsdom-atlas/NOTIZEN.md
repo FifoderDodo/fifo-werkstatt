@@ -12203,3 +12203,12 @@ HUD-Gläser in index.html deutlich verschlankt (Hintergrund-Opazität 0.12, Bord
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1308 (02.01.2027 06:38, von Fifos KI)
+Vorher verstanden: Dieser Schritt streicht den feststeckenden Politur-Meilenstein ohne weitere Foto-Wirkung, entfernt den überflüssigen Inline-Konsolenblock aus `index.html` und setzt M295 um, indem `HimmelsEreignisse` in `app.js` eingebunden und mit prozeduralen Kometenschweifen (Ionen- und Staubschweif) entlang des dynamischen Sonnenwind-Vektors ausgestattet wird; schiefgehen könnten falsche Geometrie-Ausrichtunge
+
+Der feststeckende Politur-Rest wurde in `PLAN.md` gestrichen und das Inline-Script in `index.html` entfernt. Zudem wurde M295 umgesetzt: `ereignisse.js` erzeugt nun einen Kometen mit zweischichtiger Koma sowie prozeduralem Ionen- und Staubschweif entlang des dynamischen Sonnenwind-Vektors (`sonnenPos -> Komet`) und wird zusammen mit den Planeten und Meteoren in `app.js` aktualisiert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
