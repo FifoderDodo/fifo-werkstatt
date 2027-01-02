@@ -75,9 +75,11 @@ function holeLinienTextur() {
   const ctx = canvas.getContext("2d");
   const grad = ctx.createLinearGradient(0, 0, 0, 128);
   grad.addColorStop(0.0, "rgba(255, 255, 255, 0.0)");
-  grad.addColorStop(0.14, "rgba(255, 255, 255, 0.85)");
+  grad.addColorStop(0.08, "rgba(255, 255, 255, 0.45)");
+  grad.addColorStop(0.22, "rgba(255, 255, 255, 0.92)");
   grad.addColorStop(0.5, "rgba(255, 255, 255, 1.0)");
-  grad.addColorStop(0.86, "rgba(255, 255, 255, 0.85)");
+  grad.addColorStop(0.78, "rgba(255, 255, 255, 0.92)");
+  grad.addColorStop(0.92, "rgba(255, 255, 255, 0.45)");
   grad.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 4, 128);
@@ -158,7 +160,20 @@ export function erzeugeHintergrundSterne(szene, anzahl = 3000) {
   return gruppe;
 }
 
-// Verbindungslinien zwischen den Hauptsternen als feine, an den Enden auslaufende Lichtlinien
+// Sanften Farbverlauf entlang einer Zylinder-Linie zwischen zwei Sternfarben setzen
+function setzeLinienFarbverlauf(geo, farbeA, farbeB) {
+  const pos = geo.attributes.position;
+  const farben = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const c = pos.getY(i) >= 0 ? farbeB : farbeA;
+    farben[i * 3] = c.r;
+    farben[i * 3 + 1] = c.g;
+    farben[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(farben, 3));
+}
+
+// Verbindungslinien zwischen den Hauptsternen als leuchtende, an den Enden auslaufende Lichtlinien
 export function verbindeSterne(group, daten) {
   if (!daten.verbindungen || !daten.verbindungen.length) return;
   const linienGruppe = new THREE.Group();
@@ -166,6 +181,8 @@ export function verbindeSterne(group, daten) {
   const hoch = new THREE.Vector3(0, 1, 0);
   const richtung = new THREE.Vector3();
   const linienAlpha = holeLinienTextur();
+  const basisBlau = new THREE.Color(0x9ac6ff);
+  const scheinBlau = new THREE.Color(0x4b82f0);
 
   for (const [a, b] of daten.verbindungen) {
     const sA = daten.sterne[a];
@@ -181,12 +198,17 @@ export function verbindeSterne(group, daten) {
 
     const maxMag = Math.max(sA.mag ?? 2, sB.mag ?? 2);
     const istNebenlinie = maxMag > 2.6;
-    const radius = istNebenlinie ? 0.008 : 0.012;
-    const zielDeckkraft = istNebenlinie ? 0.28 : 0.44;
+    const radius = istNebenlinie ? 0.014 : 0.022;
+    const zielDeckkraft = istNebenlinie ? 0.42 : 0.62;
+
+    const kernFarbeA = new THREE.Color(sA.farbe ?? 0x9ac6ff).lerp(basisBlau, 0.52);
+    const kernFarbeB = new THREE.Color(sB.farbe ?? 0x9ac6ff).lerp(basisBlau, 0.52);
 
     const kernGeo = new THREE.CylinderGeometry(radius, radius, laenge, 8, 1, true);
+    setzeLinienFarbverlauf(kernGeo, kernFarbeA, kernFarbeB);
     const kernMat = new THREE.MeshBasicMaterial({
-      color: 0x99c2ff,
+      color: 0xffffff,
+      vertexColors: true,
       map: linienAlpha,
       transparent: true,
       opacity: 0,
@@ -201,23 +223,26 @@ export function verbindeSterne(group, daten) {
     kernLinie.quaternion.setFromUnitVectors(hoch, richtung);
     linienGruppe.add(kernLinie);
 
-    // Zarter äußerer Lichtschein um Hauptlinien
-    if (!istNebenlinie) {
-      const scheinGeo = new THREE.CylinderGeometry(0.032, 0.032, laenge, 6, 1, true);
-      const scheinMat = new THREE.MeshBasicMaterial({
-        color: 0x4477ee,
-        map: linienAlpha,
-        transparent: true,
-        opacity: 0,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      scheinMat.userData.zielOpacity = 0.1;
-      const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
-      scheinLinie.position.copy(mitte);
-      scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
-      linienGruppe.add(scheinLinie);
-    }
+    // Weicher äußerer Lichtschein für leuchtende Sternbild-Linien
+    const scheinRadius = istNebenlinie ? 0.042 : 0.068;
+    const scheinFarbeA = new THREE.Color(sA.farbe ?? 0x4b82f0).lerp(scheinBlau, 0.65);
+    const scheinFarbeB = new THREE.Color(sB.farbe ?? 0x4b82f0).lerp(scheinBlau, 0.65);
+    const scheinGeo = new THREE.CylinderGeometry(scheinRadius, scheinRadius, laenge, 6, 1, true);
+    setzeLinienFarbverlauf(scheinGeo, scheinFarbeA, scheinFarbeB);
+    const scheinMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      map: linienAlpha,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    scheinMat.userData.zielOpacity = istNebenlinie ? 0.11 : 0.18;
+    const scheinLinie = new THREE.Mesh(scheinGeo, scheinMat);
+    scheinLinie.position.copy(mitte);
+    scheinLinie.quaternion.setFromUnitVectors(hoch, richtung);
+    linienGruppe.add(scheinLinie);
   }
 
   group.add(linienGruppe);
