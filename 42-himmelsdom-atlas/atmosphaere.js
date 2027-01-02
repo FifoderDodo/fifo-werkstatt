@@ -9,8 +9,7 @@ function _erzeugeDaemmerungsHorizont() {
       uKameraPos: { value: new THREE.Vector3() },
       uHorizontFarbe: { value: new THREE.Color(0xff8844) },
       uZenitFarbe: { value: new THREE.Color(0x1a2a4a) },
-      uDaemmerungsIntensitaet: { value: 0.35 },
-      uSternenstaubDichte: { value: 0.15 }
+      uDaemmerungsIntensitaet: { value: 0.35 }
     },
     vertexShader: `
       varying float vHoehe;
@@ -24,7 +23,6 @@ function _erzeugeDaemmerungsHorizont() {
     fragmentShader: `
       uniform float uZeit;
       uniform float uDaemmerungsIntensitaet;
-      uniform float uSternenstaubDichte;
       uniform vec3 uHorizontFarbe;
       uniform vec3 uZenitFarbe;
       varying float vHoehe;
@@ -34,8 +32,7 @@ function _erzeugeDaemmerungsHorizont() {
         float horGlaettung = (1.0 - smoothstep(0.08, 0.42, vHoehe)) * unterFade;
         float puls = 1.0 + 0.03 * sin(uZeit * 0.7 + vWeltPos.x * 0.01);
         vec3 farbe = mix(uZenitFarbe, uHorizontFarbe, horGlaettung * 0.55) * puls;
-        float staub = uSternenstaubDichte * (0.5 + 0.5 * sin(uZeit * 1.3 + vWeltPos.y * 0.02 + vWeltPos.z * 0.015)) * horGlaettung;
-        float alpha = uDaemmerungsIntensitaet * 0.34 * horGlaettung * (1.0 + staub);
+        float alpha = uDaemmerungsIntensitaet * 0.34 * horGlaettung;
         gl_FragColor = vec4(farbe, clamp(alpha, 0.0, 0.14));
       }
     `,
