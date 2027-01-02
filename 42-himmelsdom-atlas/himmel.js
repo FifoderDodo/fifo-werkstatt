@@ -3,7 +3,7 @@
 // M292: Spektrale Neutralisierung – neutrale Airy-Disk-Texture, farbechte Vertex-Farben ohne Weiß-Mix
 // M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes
 
-import { getPipe, getDaemmerungsMesh } from "./atmosphaere.js";
+import { getDaemmerungsMesh } from "./atmosphaere.js";
 import { erzeugeSpektralGlanzTextur } from "./spektralGlanz.js";
 
 // Perlin Noise Implementation (2D/3D) für organische Filament-Strukturen
@@ -203,7 +203,6 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
   geo.setAttribute("aTemp", new THREE.BufferAttribute(tempArr, 1));
   geo.setAttribute("aIstHaupt", new THREE.BufferAttribute(istHauptStern, 1));
 
-      const pipe = getPipe();
       const glanzTextur = erzeugeSpektralGlanzTextur();
       const mat = new THREE.ShaderMaterial({
         uniforms: {
@@ -258,10 +257,10 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
 
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float camDist = max(1.0, length(mv.xyz));
-            float zoomFaktor = clamp(120.0 / camDist, 0.4, 2.8);
-            float maxPunkt = mix(22.0, 40.0, aIstHaupt);
-            float basisGroesse = clamp(aGroesse * 2.8 * zoomFaktor, 3.2, maxPunkt);
-            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.3);
+            float zoomFaktor = clamp(120.0 / camDist, 0.5, 2.5);
+            float maxPunkt = mix(14.0, 26.0, aIstHaupt);
+            float basisGroesse = clamp(aGroesse * 2.25 * zoomFaktor, 2.2, maxPunkt);
+            gl_PointSize = basisGroesse * puls * (1.0 + vUnschaerfe * 0.2);
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -277,30 +276,29 @@ export function erzeugeSternenfeld(szene, anzahl = 18000) {
             float dist = length(uv - vec2(0.5));
             float tex = texture2D(uPointTexture, uv).r;
 
-            // Scharfer weiß-heißer Kern + weicher spektraler Halo
-            float kern = exp(-dist * dist * 12.0);
-            float halo = smoothstep(0.5, 0.0, dist) * tex;
+            // Gestochen scharfer weißer Kern + kräftiger spektraler Halo
+            float kern = exp(-dist * dist * 24.0);
+            float halo = exp(-dist * 5.2) * tex * 0.78;
 
-            // Prozedurale 4-fach Spikes für helle Sterne
+            // Feine 4-fach Beugungs-Spikes nur für helle Hauptsterne
             vec2 centered = uv - vec2(0.5);
-            float spikes = (exp(-pow(abs(centered.y * 20.0), 0.7)) + exp(-pow(abs(centered.x * 20.0), 0.7))) * vSpikes * 0.18;
+            float spikes = (exp(-pow(abs(centered.y * 24.0), 0.7)) + exp(-pow(abs(centered.x * 24.0), 0.7))) * vSpikes * 0.24;
 
             // Glanz aus Magnitude
-            float glanz = clamp((7.5 - vMagnitude) * 0.35, 0.15, 1.5);
-            float haloBoost = 0.55 + glanz * 0.45;
+            float glanz = clamp((7.5 - vMagnitude) * 0.38, 0.30, 1.6);
+            float haloBoost = 0.60 + glanz * 0.45;
 
-            float alpha = (kern * 0.95 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
-            float mask = smoothstep(0.5, 0.38, dist);
-            vec3 sternFarbe = mix(vCol, vec3(1.0), kern * 0.45);
+            float alpha = (kern * 1.2 + halo * haloBoost + spikes) * vFunkeln * (1.0 - vUnschaerfe * 0.6);
+            float mask = smoothstep(0.5, 0.36, dist);
+            vec3 sternFarbe = mix(vCol * 1.28, vec3(1.0), kern * 0.45);
 
-            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.3), clamp(alpha * mask, 0.0, 1.0));
+            gl_FragColor = vec4(sternFarbe * (1.0 + glanz * 0.36), clamp(alpha * mask, 0.0, 1.0));
         }
         `,
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       });
-  pipe?.registriereShader?.("HauptSternenfeld", mat, { typ: "Points", modul: "himmel" });
 
   const mesh = new THREE.Points(geo, mat);
   mesh.name = "HauptSternenfeld";
@@ -412,7 +410,7 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         vCol = color;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = clamp(240.0 / max(25.0, -mv.z), 1.8, 6.0);
+        gl_PointSize = clamp(680.0 / max(25.0, -mv.z), 4.0, 18.0);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -421,8 +419,8 @@ export function erzeugeDeepSpaceNebel(szene) {
       void main() {
         float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
         if (d > 1.0) discard;
-        float a = exp(-d * d * 4.5) * 0.14;
-        gl_FragColor = vec4(vCol, a);
+        float a = exp(-d * d * 3.2) * 0.24;
+        gl_FragColor = vec4(vCol * 1.25, a);
       }
     `,
     transparent: true,
@@ -430,7 +428,6 @@ export function erzeugeDeepSpaceNebel(szene) {
     blending: THREE.AdditiveBlending
   });
   _nebelGruppe.add(new THREE.Points(geo, mat));
-  getPipe()?.registriereShader?.("DeepSpaceNebel", mat, { typ: "Points", modul: "himmel" });
   szene.add(_nebelGruppe);
   return _nebelGruppe;
 }
@@ -546,7 +543,6 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
   geo.setAttribute("aAlpha", new THREE.BufferAttribute(alphas, 1));
   geo.setAttribute("aGroesse", new THREE.BufferAttribute(groessen, 1));
 
-  const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uZeit: { value: 0 }
@@ -599,8 +595,6 @@ export function erzeugeGalaktischeNebelFilamente(szene) {
     depthTest: true,
     blending: THREE.AdditiveBlending
   });
-
-  pipe?.registriereShader?.("GalaktischeNebelFilamente", mat, { typ: "Points", modul: "himmel" });
 
   const mesh = new THREE.Points(geo, mat);
   mesh.name = "GalaktischeNebelFilamente";
