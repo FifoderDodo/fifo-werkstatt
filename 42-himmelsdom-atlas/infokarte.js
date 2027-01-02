@@ -1,7 +1,7 @@
 const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
-const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
-const gibNotiz = () => "";
-const setzeNotiz = () => {};
+const Events = { FOKUS_WECHSEL: "fokus:wechsel", BESUCHT_AENDERUNG: "besucht:aenderung", NOTIZ_AENDERUNG: "notiz:aenderung" };
+const gibNotiz = (name) => localStorage.getItem(`notiz_${name}`) || "";
+const setzeNotiz = (name, text) => localStorage.setItem(`notiz_${name}`, text);
 import { gibSpektralDaten } from "./himmel.js";
 
 const STORAGE_KAPITEL = "himmelsdom-kapitel";
