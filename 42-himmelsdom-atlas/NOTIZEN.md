@@ -12194,3 +12194,12 @@ Infokarte-Hintergrund auf 0.25 angehoben (wie .hud-glas), Border und Box-Schatte
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1307 (02.01.2027 06:21, von Fifos KI)
+Vorher verstanden: Dieser Schritt muss den Meilenstein sichtbar machen: tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) und Proxy-Platzhalter in atmosphaere.js entfernen, doppelte Shader-Registry bereinigen, versteckte Perf-/Debug-Panels im HTML/CSS eliminieren, HUD-Glastransparenz final harmonisieren – messbar an freierem Nachthimmel ohne Balken, schlankeren HUD-Gläsern, saubererer Shader-Ko
+
+HUD-Gläser in index.html deutlich verschlankt (Hintergrund-Opazität 0.12, Border fast unsichtbar, Schatten reduziert), Katalog-Container auf clamp(100px,14vw,150px) geschmälert, Infokarte auf 150px max-width mit 0.12er Hintergrund, alle !important-Border/Shadow auf minimal reduziert. In atmosphaere.js die toten Uniforms uScharfstellung, uGasSchichtungen, uGasWeichheit aus dem Daemmerungs-Shader en
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
