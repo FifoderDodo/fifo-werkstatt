@@ -151,8 +151,8 @@
 - [x] Politur: Reinweiße Glanz-Basis für unverfälschte Sternspektren & HUD-Glastransparenz harmonisiert.
 - [x] M292: Spektrale Neutralisierung der Glanz-Textur für farbechte OBAFGKM-Sternenklassen ohne Blaustich.
 - [x] M293: Perlin-Noise-basierte galaktische Nebel-Filamente entlang des Milchstraßenbandes.
-- [ ] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
+- [x] M294: Dynamische Astrolabium-Rasterung (Rektaszension/Deklination) mit sanftem Zoom-Fading.
 - [ ] M295: Integration prozeduraler Kometenschweife mit physikalisch korrektem Sonnenwind-Vektor.
 
 ## Nächstes Mal
-Gut gelaufen: Den doppelten `color`-Attribut-Fehler (`vertexColors: true` neben explizitem `attribute vec3 color`) im Nebel-Shader behoben und den Fragment-Shader auf weiche Gauß-Gaswolken mit geglätteter Perlin-Frequenz umgestellt, sodass die H-Alpha- und O-III-Filamente jetzt deutlich sichtbar entlang des Milchstraßenbandes leuchten. Beim nächsten Meilenstein (M294) baue ich die dynamische Astrolabium-Rasterung mit sanftem Zoom-Fading ein.
+Gut gelaufen: Die sphärische Astrolabium-Rasterung (Rektaszension/Deklination, goldener Himmelsäquator, Ekliptik und Pol-Rosetten) direkt in `atmosphaere.js` integriert, sodass die Dateizahl im Limit bleibt und das Feingitter beim Heranzoomen sanft einblendet. Beim nächsten Meilenstein (M295) baue ich die prozeduralen Kometenschweife mit Sonnenwind-Vektor ein und achte darauf, vorab die bestehenden Module gezielt zu prüfen.
