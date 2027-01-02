@@ -2,7 +2,6 @@
 
 const Store = { subscribe: () => {}, emit: () => {}, get: () => null, set: () => {} };
 const Events = { FOKUS_WECHSEL: "fokus:wechsel" };
-import { getPipe } from './atmosphaere.js';
 
 function erzeugeVerbindungen(startIndex, anzahlSterne, schritt) {
   const paare = [];
@@ -592,9 +591,6 @@ export function zeigeMythologieKontur(sb, positionen, szene) {
   _aktiveKonturGroup.add(lineMesh);
   _aktiveKonturGroup.userData = { mat: lineMat, targetOp: 0.9, currentOp: 0.0 };
 
-  const pipe = getPipe();
-  pipe?.registriereShader?.("MythologieKontur", lineMat, { typ: "LineSegments", modul: "katalogDaten" });
-
   szene.add(_aktiveKonturGroup);
 }
 
@@ -664,11 +660,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   geo.setAttribute("aEnde", new THREE.Float32BufferAttribute(alleEnden, 1));
   geo.setAttribute("aTiefenFade", new THREE.Float32BufferAttribute(alleEnden.map(() => 0.85 + Math.random() * 0.15), 1));
 
-  const pipe = getPipe();
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uOp: { value: 0.92 },
-      uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 }
+      uZeit: { value: 0 }
     },
       vertexShader: `
       attribute float aEnde;
@@ -701,14 +696,13 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
   const group = new THREE.Group();
   group.name = "SternbildLinienGruppe";
   group.add(new THREE.LineSegments(geo, mat));
-  pipe?.registriereShader?.("SternbildLinien", mat, { typ: "LineSegments", modul: "katalogDaten" });
 
   if (markerPos.length > 0) {
     const mGeo = new THREE.BufferGeometry();
     mGeo.setAttribute("position", new THREE.Float32BufferAttribute(markerPos, 3));
     mGeo.setAttribute("color", new THREE.Float32BufferAttribute(markerFarben, 3));
     const mMat = new THREE.ShaderMaterial({
-      uniforms: { uZeit: pipe?.holeUniform("uZeit", 0) || { value: 0 } },
+      uniforms: { uZeit: { value: 0 } },
       vertexShader: `
         varying vec3 vC;
         varying float vTiefe;
@@ -739,7 +733,6 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
     });
     group.add(new THREE.Points(mGeo, mMat));
-    pipe?.registriereShader?.("HauptsternMarker", mMat, { typ: "Points", modul: "katalogDaten" });
   }
   if (szene) szene.add(group);
   return group;
