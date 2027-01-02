@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Frühlicht-Erwachen](2027-01-02T09-10-43.mid) ([Noten](2027-01-02T09-10-43.json)) | 2027-01-02 | 38 s | 100 bpm | geige, klavier, bass, glocken |
 | [Frühlicht-Erwachen](2027-01-02T09-02-45.mid) ([Noten](2027-01-02T09-02-45.json)) | 2027-01-02 | 36 s | 108 bpm | floete, klavier, bass, glocken, trommel |
 | [Sternenpfad-Glimmern](2027-01-01T22-57-02.mid) ([Noten](2027-01-01T22-57-02.json)) | 2027-01-01 | 23 s | 84 bpm | klavier, bass, cello, glocken, trommel |
 | [Pfützen-Glimmern](2027-01-01T22-50-55.mid) ([Noten](2027-01-01T22-50-55.json)) | 2027-01-01 | 21 s | 92 bpm | klavier, bass, floete, glocken |
