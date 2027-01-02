@@ -92,7 +92,4 @@ export function startComposition() {
   return { szene, kamera, renderer, store, events, qualitaet };
 }
 
-// Auto-Start wenn direkt geladen
-if (typeof window !== "undefined") {
-  startComposition();
-}
+// Kein Auto-Start mehr – wird von app.js gesteuert
