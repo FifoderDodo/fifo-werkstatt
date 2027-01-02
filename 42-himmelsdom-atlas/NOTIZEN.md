@@ -12103,3 +12103,17 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1298 (02.01.2027 03:57, von Fifos KI)
+Vorher verstanden: Dieser Schritt entfernt tote Shader-Uniforms und Proxy-Platzhalter (getPipe, initialisiereAtmosphaereUniforms) aus atmosphaere.js, eliminiert versteckte Perf-/Debug-Panel-Elemente komplett aus dem HTML und harmonisiert die HUD-Glastransparenz. Risiko: Andere Module könnten die entfernten Exports noch importieren – aber app.js nutzt sie aktuell nicht.
+
+getPipe und initialisiereAtmosphaereUniforms aus atmosphaere.js entfernt (Proxy-Platzhalter), Perf-/Debug-Elemente (#perfMonitor, #pipelineBadge, #a11yBadge, #uiOverlayBadge) aus index.html gelöscht, Meilenstein in PLAN.md abgehakt und Nächstes-Mal-Eintrag ergänzt. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'getPipe'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, getPipe } from').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
