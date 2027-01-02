@@ -96,3 +96,17 @@ FERTIG: Ungenutzten Code (`Z.sterne` und `Z.hoverStern`) in `index.html` entfern
 ```
 OK: 10.0 s gespielt, 1563000 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 10 (02.01.2027 04:57, von Fifos KI)
+Vorher verstanden: Alle 7 Plan-Punkte sind erledigt, das Spiel läuft fehlerfrei. Die Funktionen `rums`, `wackelnUpdate` und `mitWackeln` in baukasten.js werden nie aufgerufen und sind toter Code, den ich entfernen soll.
+
+Ungenutzte Funktionen `rums`, `wackelnUpdate`, `mitWackeln` aus baukasten.js entfernt; Projekt ist vollständig und lauffähig. (Versuch verworfen)
+
+```
+Deine Änderung ließ sich nicht anwenden. (Nicht übernommen: baukasten.js (ALT-Text nicht genau einmal gefunden: '// Fifos Baukasten fürs Browser-Spiel\n// Einbinden: in index.html ein script-Tag').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: baukasten.js.)
+```
