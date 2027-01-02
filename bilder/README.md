@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Das goldene Leuchten der Winternacht
+2027-01-02
+
+![Serie Himmelsdom: Das goldene Leuchten der Winternacht](20270102-125827.svg)
+
 ### Serie Himmelsdom: Sanfter Übergang zu den Plejaden
 2027-01-02
 
