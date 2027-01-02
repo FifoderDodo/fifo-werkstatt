@@ -1286,3 +1286,7 @@
 ## Version 318 – 02.01.2027
 - Meilenstein: M297: Data/View-Trennung – Sternenfeld-Geometrie, Sternbild-Daten, Mythologie-Inhalte nur über Store/Events an View-Schicht (Shader, Lines, Labels) binden.
 - `composition.js` auf synchrone Modul-Bindung umgestellt, `baueMythologieDaten`, `gruppiereSternbilderLokal` und `setzeSternMeshRef` integriert und initialen Sternbild-Fokus über Store/Events aktiviert.
+
+## Version 319 – 02.01.2027
+- Meilenstein: Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
+- Politur-Meilenstein in PLAN.md eingefügt und umgesetzt: Nebel-Filamente und Astrolabium-Raster in app.js initialisiert und sanft animiert für mehr räumliche Tiefe am Nachthimmel ohne UI-Überladung.
