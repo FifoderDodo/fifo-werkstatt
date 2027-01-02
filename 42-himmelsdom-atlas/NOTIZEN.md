@@ -12427,3 +12427,12 @@ Spektralfarben in `himmel.js` auf linear sRGB (Mamajek 2019) aktualisiert, Stern
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1331 (02.01.2027 13:22)
+Vorher verstanden: Der schwarze Balken am unteren Rand muss behoben werden, das dominante Astrolabium-Gitter abgemildert werden und M299 (CIE-Farbmetrik nach Mamajek 2019 mit xy-Validierung für OBAFGKM) in himmel.js und spektralGlanz.js visuell sichtbar verankert werden; schiefgehen kann ein schwarzer Bildschirm bei falschen Shader-Berechnungen oder CSS-Positionierungsfehlern.
+
+Schwarzen Rand durch Canvas-Höhen- und Resizing-Fix in index.html behoben, Astrolabium-Raster zarter und transparenter gestaltet und die CIE-1931-Chromatizitätswerte für OBAFGKM nach Mamajek 2019 samt sichtbarer Farbmetrik-Validierungsreihe im Sternenfeld und Shader integriert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
