@@ -60,3 +60,12 @@ Responsive Canvas-Größe (`groesseAnpassen` und `kartenSkala`), mehrstufiger D�
 ```
 OK: 10.0 s gespielt, 656989 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
 ```
+
+## Teil 6 (02.01.2027 01:51, von Fifos KI)
+Vorher verstanden: Der letzte Plan-Punkt "Feinschliff: Dämmerungs-Farbverlauf, Legende, responsive Canvas-Größe" muss umgesetzt werden. Der aktuelle Code hat feste 400x400 Canvas-Größe, einfachen 3-Stop-Gradienten, keine Legende und die Sterne wirken unscharf (Note 4/10). Ich muss responsive Resize mit Device-Pixel-Ratio, mehrstufigen Dämmerungsverlauf mit Horizontschimmer, Legende oben rechts und schärfere Sterne m
+
+Responsive Canvas-Größe mit groesseAnpassen(), Device-Pixel-Ratio, Neuverteilung der Hintergrundsterne bei Resize; mehrstufiger Dämmerungs-Hintergrundverlauf mit Horizontglühen; Legende oben rechts mit Sternbild-Namen und Farben; Sterne mit weißem Kern, radialem Glow und 4 Beugungsspikes statt unscharfer Klumpen; PLAN.md abgehakt.
+
+```
+OK: 10.0 s gespielt, 1580400 Zeichenbefehle, 30 Tasten gedrückt, kein Absturz.
+```
