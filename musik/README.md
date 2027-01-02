@@ -5,6 +5,7 @@ in jedem Musikprogramm abspielen), „Noten“ zu Ton und Dauer als Text.
 
 | Titel | Datum | Länge | Tempo | Instrumente |
 |---|---|---|---|---|
+| [Atlas-Eisglitzern](2027-01-02T16-27-13.mid) ([Noten](2027-01-02T16-27-13.json)) | 2027-01-02 | 15 s | 132 bpm | synth_lead, klavier, bass, glocken, trommel |
 | [Atlas-Eisglitzern](2027-01-02T16-14-42.mid) ([Noten](2027-01-02T16-14-42.json)) | 2027-01-02 | 36 s | 108 bpm | floete, klavier, bass, glocken |
 | [Atlas-Eisglitzern](2027-01-02T16-09-03.mid) ([Noten](2027-01-02T16-09-03.json)) | 2027-01-02 | 34 s | 92 bpm | marimba, bass, glocken, synth_flaeche, trommel |
 | [Himmelsdom-Frostfreude](2027-01-02T10-26-47.mid) ([Noten](2027-01-02T10-26-47.json)) | 2027-01-02 | 31 s | 124 bpm | glocken, harfe, bass, trommel |
