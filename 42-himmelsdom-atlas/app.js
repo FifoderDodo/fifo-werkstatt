@@ -1,22 +1,31 @@
 import { buehne, steuerung } from "./buehne.js";
-import { erzeugeSternenfeld, aktualisiereHimmel, erzeugeGalaktischeNebelFilamente, erzeugeDeepSpaceNebel } from "./himmel.js";
+import { erzeugeSternenfeld, aktualisiereHimmel, erzeugeGalaktischeNebelFilamente, erzeugeDeepSpaceNebel, erzeugeDoppelsternsysteme, aktualisiereDoppelsternsysteme, gibSternPositionen } from "./himmel.js";
 import { erzeugeAstrolabiumRaster, aktualisiereAstrolabiumRaster, aktualisiereAtmosphaere } from "./atmosphaere.js";
+import { STERNBILDER, gruppiereSternbilderLokal, erzeugeSternbildLinien } from "./katalogDaten.js";
 
-const { szene, kamera, renderer } = buehne(0x020612);
+const { szene, kamera, renderer } = buehne(0x030816);
 window.__himmelsSzene = szene;
-kamera.position.set(0, 0, 150);
+kamera.position.set(0, 12, 165);
 kamera.lookAt(0, 0, 0);
 
-erzeugeSternenfeld(szene, 8000);
+const sternMesh = erzeugeSternenfeld(szene, 10000);
+const sternPositionen = gibSternPositionen();
+gruppiereSternbilderLokal(STERNBILDER, sternPositionen, sternMesh);
+
+erzeugeDoppelsternsysteme(szene);
 erzeugeGalaktischeNebelFilamente(szene);
 erzeugeDeepSpaceNebel(szene);
 erzeugeAstrolabiumRaster(szene);
 
-const ziel = steuerung(kamera, renderer);
+const linienProSternbild = new Map();
+erzeugeSternbildLinien(STERNBILDER, sternPositionen, szene, linienProSternbild);
 
-renderer.setAnimationLoop((time) => {
-  const dt = 0.016; 
+const ziel = steuerung(kamera, renderer, new THREE.Vector3(0, 0, 0));
+
+renderer.setAnimationLoop(() => {
+  const dt = 0.016;
   aktualisiereHimmel(dt);
+  aktualisiereDoppelsternsysteme(dt);
   aktualisiereAtmosphaere(kamera, dt);
   aktualisiereAstrolabiumRaster(kamera, dt);
   renderer.render(szene, kamera);
