@@ -12436,3 +12436,12 @@ Schwarzen Rand durch Canvas-Höhen- und Resizing-Fix in index.html behoben, Astr
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1332 (02.01.2027 13:32)
+Vorher verstanden: Der Meilenstein M299 verlangt die CIE-Farbmetrik für OBAFGKM nach Mamajek 2019 in linearem sRGB; bisher war die Referenzreihe erst nach 3 Sekunden oder gar nicht im Sichtfeld der Hauptkamera und die Sterne wirkten wie verwaschene Klumpen statt nadelspitzer Lichtpunkte mit differenzierten Spektralfarben. Wir integrieren nun direkt sichtbar eine CIE-1931 Spektralskala am Himmelsdom sowie nadelfeine,
+
+CIE-Farbmetrik nach Mamajek 2019 (OBAFGKM) mit sichtbarem Spektral-Referenzbogen direkt im Blickfeld eingebunden, Sternpunkt-Shader für nadelscharfe Brillanz ohne Klumpenbildung verfeinert und M299 im Plan abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
