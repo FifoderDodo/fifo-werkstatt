@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script type="module">import * as T from "https://unpkg.com/three@0.170.0/build/three.module.js"; window.THREE = T;</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmelsdom-Atlas</title>
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { background: #030816; height: 100vh; width: 100vw; margin: 0; padding: 0; overflow: hidden; font-family: "Inter", system-ui, sans-serif; user-select: none; }
+    canvas { display: block; width: 100%; height: 100%; z-index: 0; }
+    .hud-glas { background: rgba(6, 14, 32, 0.12); border: 1px solid rgba(140, 205, 255, 0.06); box-shadow: 0 2px 8px rgba(0, 4, 16, 0.2), inset 0 1px 0 rgba(190, 225, 255, 0.03); border-radius: 6px; backdrop-filter: blur(8px); color: #dceaff; transition: border-color 0.2s ease, background 0.2s ease; }
+    .hud-glas:hover { background: rgba(8, 18, 40, 0.18); border-color: rgba(150, 220, 255, 0.12); }
+    body.hoher-kontrast .hud-glas { background: rgba(4, 10, 24, 0.5); border-color: rgba(180, 225, 255, 0.2); }
+    .hud-knopf { background: rgba(50, 95, 160, 0.08); color: #cfe2ff; border: 1px solid rgba(120, 180, 255, 0.1); border-radius: 4px; cursor: pointer; padding: 2px 5px; font-size: 0.62rem; transition: all 0.15s ease; }
+    .hud-knopf:hover { background: rgba(70, 140, 240, 0.2); border-color: rgba(180, 230, 255, 0.3); color: #fff; }
+    .hud-knopf.aktiv { background: rgba(90, 165, 255, 0.15); border-color: rgba(175, 225, 255, 0.3); color: #fff; box-shadow: 0 0 6px rgba(100, 180, 255, 0.12); }
+    #katalogContainer { position: absolute; top: 20px; left: 20px; width: clamp(160px, 16vw, 210px); z-index: 500; padding: 10px; font-size: 0.72rem; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; border-radius: 10px; background: rgba(6, 14, 32, 0.3); border: 1px solid rgba(140, 205, 255, 0.12); }
+    #katalogContainer * { pointer-events: auto; }
+    .katalog-suche { width: 100%; background: rgba(4, 12, 30, 0.4); border: 1px solid rgba(140, 200, 255, 0.12); border-radius: 3px; color: #fff; padding: 2px 5px; font-size: 0.64rem; }
+    .katalog-suche:focus { border-color: rgba(180, 230, 255, 0.5); outline: none; box-shadow: 0 0 4px rgba(140, 200, 255, 0.15); }
+    .filter-bar { display: flex; gap: 2px; margin: 1px 0; flex-wrap: wrap; }
+    .filter-chip { background: rgba(35, 75, 135, 0.12); border: 1px solid rgba(140, 200, 255, 0.08); color: #c8dfff; border-radius: 2px; padding: 1px 4px; font-size: 0.58rem; cursor: pointer; transition: all 0.12s; white-space: nowrap; font-weight: 500; }
+    .filter-chip:hover { background: rgba(80, 150, 255, 0.25); color: #fff; }
+    .filter-chip.aktiv { background: rgba(100, 190, 255, 0.2); border-color: rgba(200, 240, 255, 0.4); color: #fff; box-shadow: 0 0 3px rgba(100, 190, 255, 0.2); }
+    .katalog-liste { flex: 1 1 auto; min-height: 60px; max-height: clamp(60px, 20vh, 110px); overflow-y: auto; scrollbar-width: thin; margin-top: 1px; border-top: 1px solid rgba(140, 200, 255, 0.06); padding-top: 2px; }
+    .katalog-eintrag { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border: none; border-radius: 4px; background: rgba(255,255,255,0.02); font-size: 0.7rem; color: #dceaff; cursor: pointer; transition: all 0.15s; border-left: 1px solid rgba(140,200,255,0.15); margin-bottom: 2px; }
+    .katalog-eintrag:hover { background: rgba(80, 150, 255, 0.1); color: #fff; border-left-color: #90d0ff; padding-left: 7px; }
+    .katalog-eintrag[data-kategorie="Zodiak"] { border-left-color: rgba(255, 190, 70, 0.2); }
+    .katalog-eintrag[data-kategorie="Nord"] { border-left-color: rgba(90, 210, 255, 0.2); }
+    .katalog-eintrag[data-kategorie="Süd"] { border-left-color: rgba(220, 130, 255, 0.2); }
+    @keyframes puls-glow { 0% { text-shadow: 0 0 2px #7fa8ff; } 50% { text-shadow: 0 0 8px #ffffff, 0 0 16px #7fa8ff; color: #fff; } 100% { text-shadow: 0 0 2px #7fa8ff; } }
+    .status-puls { animation: puls-glow 2s ease-in-out; }
+    @keyframes tactile-ping {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0.5); }
+      50% { transform: scale(0.96); box-shadow: 0 0 8px 1px rgba(145, 205, 255, 0.25); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(145, 205, 255, 0); }
+    }
+    .hud-knopf.interaktion-ping { animation: tactile-ping 0.15s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fav-btn { background: none; border: none; color: rgba(255, 255, 255, 0.25); cursor: pointer; font-size: 0.72rem; padding: 0 2px; transition: color 0.12s, transform 0.12s; }
+    .fav-btn:hover { transform: scale(1.1); }
+    .fav-btn.aktiv { color: #ffd644; text-shadow: 0 0 4px rgba(255, 215, 60, 0.4); }
+    #infoKarte, .infokarte-container, .infokarte-glas {
+      max-width: 150px !important;
+      font-size: 0.62rem !important;
+      padding: 5px 7px !important;
+      right: 10px !important;
+      top: 10px !important;
+      background: rgba(6, 14, 32, 0.12) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(140, 205, 255, 0.06) !important;
+      border-radius: 6px !important;
+      box-shadow: 0 2px 8px rgba(0, 4, 16, 0.2), inset 0 1px 0 rgba(190, 225, 255, 0.03) !important;
+      transition: all 0.2s ease !important;
+    }
+    /* M300: Mythologie-Vignettenkarte Styling */
+    #mythosKarte {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: clamp(210px, 20vw, 280px);
+      z-index: 500;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: auto;
+      border-radius: 12px;
+      background: rgba(6, 14, 32, 0.45);
+      border: 1px solid rgba(140, 205, 255, 0.18);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 4, 16, 0.45);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kapitel-tab {
+      background: rgba(50, 95, 160, 0.1);
+      color: #9ac2ef;
+      border: 1px solid rgba(140, 200, 255, 0.1);
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 3px 6px;
+      font-size: 0.6rem;
+      transition: all 0.15s ease;
+    }
+    .kapitel-tab:hover {
+      background: rgba(80, 150, 255, 0.2);
+      color: #fff;
+    }
+    .kapitel-tab.aktiv {
+      background: rgba(90, 165, 255, 0.25);
+      border-color: rgba(180, 230, 255, 0.45);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 6px rgba(100, 180, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div id="katalogContainer" class="hud-glas" role="region" aria-label="Sternbild-Katalog">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-weight: 600; color: #e8cfa0; font-size: 0.82rem; letter-spacing: 0.1em;" aria-hidden="true">ATLAS</span>
+      <button id="kontrastKnopf" class="hud-knopf" title="Kontrast umschalten">👁</button>
+    </div>
+    <div id="atlasStatus" style="font-size: 0.62rem; color: #cfe2ff; padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Meridian: Orion, Taurus, Gemini, Dodo-Feder">Orion • Taurus • Gemini • Dodo-Feder</div>
+    <div id="zeitSteuerung" style="display: flex; gap: 3px; align-items: center;">
+      <button id="zeitPause" class="hud-knopf">⏸</button>
+      <button id="zeit1x" class="hud-knopf aktiv">1x</button>
+      <button id="zeit10x" class="hud-knopf">10x</button>
+      <span id="datumAnzeige" style="font-size: 0.64rem; color: #a8c6ef; margin-left: auto; white-space: nowrap;">2026-05-12</span>
+    </div>
+    <!-- M299: CIE 1931 OBAFGKM Mamajek 2019 Spektral-Indikator -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px; padding-top: 4px; border-top: 1px solid rgba(140, 205, 255, 0.1);">
+      <span style="font-size: 0.56rem; color: #8cb8f0; font-weight: 500;">CIE OBAFGKM:</span>
+      <div style="display: flex; gap: 3px; align-items: center;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #9cb9ff; display: inline-block;" title="O5V 42000K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #adcaff; display: inline-block;" title="B0V 31000K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #d7e3ff; display: inline-block;" title="A0V 9500K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #f9f7f5; display: inline-block;" title="F0V 7200K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #fff0de; display: inline-block;" title="G2V 5800K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #ffc887; display: inline-block;" title="K0V 5200K"></span>
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #ff9150; display: inline-block;" title="M0V 3800K"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- M300: Interaktive Mythologie-Karte mit Kapitel-Navigation und Audio-Vignette -->
+  <div id="mythosKarte" class="hud-glas" role="complementary" aria-label="Mythologie-Vignette">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <span id="mythosTitel" style="font-weight: 600; color: #eed5a1; font-size: 0.85rem; letter-spacing: 0.08em;">ORION</span>
+        <span id="mythosUntertitel" style="display: block; font-size: 0.58rem; color: #86b0e8;">Der Himmelsjäger • α Ori</span>
+      </div>
+      <div style="display: flex; gap: 4px; align-items: center;">
+        <button id="spracheUmschalter" class="hud-knopf" title="Sprache wechseln (DE / EN / LA)" style="font-size: 0.58rem; padding: 2px 4px;">DE</button>
+        <button id="mythosAudioBtn" class="hud-knopf" title="Vignette akustisch abspielen" style="font-size: 0.65rem; padding: 2px 5px;">🔊</button>
+      </div>
+    </div>
+
+    <!-- Kapitel-Navigation -->
+    <div style="display: flex; gap: 3px; margin-top: 2px;">
+      <button class="kapitel-tab aktiv" data-kapitel="0">Mythos</button>
+      <button class="kapitel-tab" data-kapitel="1">Astronomie</button>
+      <button class="kapitel-tab" data-kapitel="2">Beobachtung</button>
+      <button class="kapitel-tab" data-kapitel="3">Historie</button>
+    </div>
+
+    <!-- Vignetten-Inhalt -->
+    <div id="mythosText" style="font-size: 0.65rem; line-height: 1.4; color: #d6e7ff; min-height: 48px; border-left: 2px solid rgba(140, 205, 255, 0.4); padding-left: 8px; transition: opacity 0.2s ease;">
+      Der gigantische Himmelsjäger durchschreitet die Frostnächte mit strahlendem Gürtel. Flankiert von Beteigeuze und Rigel trotzt er dem heranpreschenden Himmelsstier Taurus.
+    </div>
+
+    <!-- Fußzeile mit Hauptsternen-Kennung -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(140, 205, 255, 0.08); padding-top: 4px; font-size: 0.56rem; color: #7fa8df;">
+      <span>Spektraltyp: <strong style="color: #ff9150;">M1-2 Ia-ab</strong> (Beteigeuze)</span>
+      <span id="mythosKapitelZaehler" style="color: #a8cdff;">Kapitel 1/4</span>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+  <style>
+    /* Vollständige Abdeckung ohne schwarzen Rand: Canvas exakt auf Viewport fixieren */
+    canvas { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; display: block; }
+    body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #030816; }
+  </style>
+</body>
+</html>
