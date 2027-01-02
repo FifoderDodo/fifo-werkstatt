@@ -522,3 +522,12 @@ Der Linien-Farbverlauf wurde von einem binären Schalter auf eine echte lineare 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 58 (02.01.2027 14:50)
+Vorher verstanden: Ergänzung der astronomischen Daten für Stier und Zwillinge in der sterne.js und Implementierung einer mathematisch präzisen Vertex-Farbinterpolation in der sternbild.js für sanftere Verbindungslinien. Schiefgehen könnte eine falsche Zuordnung der Farben zu den Linienenden, was den Glow-Effekt ruinieren würde.
+
+Stier und Zwillinge integriert; setzeLinienFarbverlauf nutzt nun lineare Interpolation über die Vertex-Indizes für perfekt abgestufte Übergänge.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
