@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelsdom: Sanfter Übergang zu den Plejaden
+2027-01-02
+
+![Serie Himmelsdom: Sanfter Übergang zu den Plejaden](20270102-124620.svg)
+
 ### Serie Himmelslicht: Sternen-Reflexion im Winterfrost
 2027-01-02
 
