@@ -12400,3 +12400,12 @@ Ich habe die Spektralklassen-Daten in `himmel.js` nach Mamajek 2019 aktualisiert
 ```
 Uncaught SyntaxError: Identifier 'OBAFGKM_KLASSEN' has already been declared
 ```
+
+## Teil 1328 (02.01.2027 12:24)
+Vorher verstanden: Wir integrieren die präzisen OBAFGKM-Spektralklassenfarben nach Mamajek 2019 in linearem sRGB mit Referenzierung auf CIE 1931 xy-Chromatizitätskoordinaten in `himmel.js`. Dabei darf die Konstante `OBAFGKM_KLASSEN` nur einmal deklariert werden, um SyntaxFehler zu vermeiden.
+
+Aktualisiert die OBAFGKM-Farbtabelle in `himmel.js` auf physikalisch fundierte lineare sRGB-Werte nach Mamajek 2019 inklusive CIE 1931 xy Chromatizitäts-Daten und hakt M299 im Entwicklungsplan ab. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
