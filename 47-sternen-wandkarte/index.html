@@ -151,6 +151,7 @@
     // === UPDATE ===
     function update(dt) {
       handleTasten(dt);
+      wackelnUpdate(dt);
       Z.hintergrundSterne.forEach(s => s.flackern += s.speed * dt * 60);
     }
 
@@ -164,6 +165,7 @@
 
     // === ZEICHNEN ===
     function zeichnen() {
+      mitWackeln(ctx, () => {
       // Mehrstufiger Dämmerungs-Farbverlauf mit Horizontschimmer
       const grad = ctx.createLinearGradient(0, 0, 0, Z.hoehe);
       grad.addColorStop(0.00, '#010104');          // Zenit: fast schwarz
@@ -196,6 +198,7 @@
 
       // UI-Hinweise
       uiZeichnen(ctx);
+      });
     }
 
     function sterneZeichnen(ctx) {
@@ -387,6 +390,17 @@
         ctx.textAlign = 'start';
       }
 
+      // Nordrichtung & Himmelspol-Orientierung
+      const nx = Z.breite / 2 + Z.offsetX;
+      const ny = Z.hoehe / 2 + Z.offsetY - 260;
+      if (ny > 10 && ny < Z.hoehe - 10) {
+        ctx.fillStyle = 'rgba(180, 215, 255, 0.65)';
+        ctx.font = '10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('N ▲ (Nordrichtung / Polarstern)', nx, ny - 12);
+        ctx.textAlign = 'start';
+      }
+
       // Offset-Anzeige unten rechts (ohne Überlappung mit #info)
       ctx.fillStyle = 'rgba(150, 160, 190, 0.55)';
       ctx.font = '11px monospace';
@@ -418,6 +432,7 @@
       });
 
       if (getroffenerStern) {
+        rums(3);
         Z.klickInfo = {
           text: `${getroffenerStern.name} (${getroffenerStern.mag} mag)`,
           bis: performance.now() / 1000 + 3
