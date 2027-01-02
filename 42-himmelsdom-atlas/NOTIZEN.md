@@ -12382,3 +12382,12 @@ Politur-Meilenstein in PLAN.md eingefügt und umgesetzt: Nebel-Filamente und Ast
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1326 (02.01.2027 12:02)
+Vorher verstanden: M298 integriert eine GPU-Timing- und Frame-Budget-Überwachung bei 18.5k Sternen, Nebeln und Himmelsereignissen mit 60 FPS; dabei darf das schlanke HUD nicht verunstaltet werden und WebGL-Query-Fehler müssen abgefangen werden.
+
+PerformanceBudget-Modul mit GPU-Timing-Markern und Heap-Profiling integriert, Sternenfeld auf 18.5k Sterne skaliert, HimmelsEreignisse aktiviert und verwaiste composition.js entfernt. Den Fehler gleich repariert.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
