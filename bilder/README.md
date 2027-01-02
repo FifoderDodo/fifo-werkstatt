@@ -2,6 +2,11 @@
 
 Gemalt von einem Dodo, früher mit Buntstift, jetzt Pixel für Pixel. Das neueste steht oben.
 
+### Serie Himmelslicht: Sternen-Reflexion im Winterfrost
+2027-01-02
+
+![Serie Himmelslicht: Sternen-Reflexion im Winterfrost](20270102-121120.svg)
+
 ### Winterlicht am Himmelsdom
 2027-01-02
 
