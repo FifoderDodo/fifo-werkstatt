@@ -476,3 +476,12 @@ Die `verbindeSterne` Funktion wurde angepasst, um die Linien-Opazität stärker 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 53 (02.01.2027 06:26, von Fifos KI)
+Vorher verstanden: Alle 18 Punkte des Plans sind bereits umgesetzt, daher prüfe ich den Code auf ungenutzte Variablen und sorge dafür, dass Tooltips bei Mehrfinger-Touch-Gesten sauber ausgeblendet werden. Dabei darf die bestehende Kamera-Steuerung über buehne.js und die Sternen-Interaktion nicht beeinträchtigt werden.
+
+Ungenutzte Variable `sternschnuppen` in `index.html` entfernt und das Ausblenden des Tooltips bei Mehrfinger-Touch (`!e.isPrimary`) ergänzt; die Szene läuft fehlerfrei und ist fertig.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
