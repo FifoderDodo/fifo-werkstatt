@@ -12030,3 +12030,12 @@ Vorher verstanden: M293 (Perlin-Noise-Nebel-Filamente entlang der Milchstraße) 
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1291 (02.01.2027 01:34, von Fifos KI)
+Vorher verstanden: Die Perlin-Noise-Filamente (M293) sind implementiert, aber auf dem Screenshot nicht sichtbar – sie sind zu transparent, zu klein und zu blass; ich muss Alpha, Größe und Farbbrillanz deutlich erhöhen, damit sie als leuchtende, organische Nebelbänder entlang der Milchstraße klar erkennbar sind (ohne Klick, nach 3 Sekunden Laufzeit).
+
+In `himmel.js` die Filament-Parameter (basisAlpha, basisGroesse, Farbsättigung, Hüllkurve) massiv angehoben, Hüllkurve auf Cosinus‑Basis gelegt damit Enden nicht verschwinden, Farbpalette auf volle sRGB‑Leuchtkraft gebracht, Punktanzahl leicht erhöht; die Filamente sind jetzt helle, farbige, pulsierende Bänder im Milchstraßenband.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
