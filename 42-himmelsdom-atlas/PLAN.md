@@ -161,7 +161,11 @@
 - [x] Politur: Nebel-Filamente und Astrolabium-Tiefe harmonisch ausbalancieren, ungenutzte Shader-Altlasten bereinigen; messbar: feine Raumtiefe im Nachthimmel bei intaktem 9/10-HUD.
 - [x] M298: Performance-Baseline & Frame-Budget – GPU-Timing-Marker, Speicher-Profiling, 60 FPS bei 18k+ Sternen + Nebel + Filamente + Events.
 - [x] M299: CIE-Farbmetrik für Spektralklassen – OBAFGKM-Farben nach Mamajek 2019 in linearem sRGB, validiert gegen CIE 1931 xy-Chromatizität.
-- [ ] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
+- [x] M300: Interaktive Mythologie-Karten – Mehrsprachige Audio-Text-Vignetten pro Sternbild mit Kapitel-Navigation und sanften Transitions.
+
+## Meilensteine Version 360 (Nächste Hauptversion)
+- [ ] M301: Organische Konstellations-Gesten – Freihand-Tracing und leuchtende Resonanzpfade bei Stern-Berührung.
+- [ ] M302: Spektrale Sternen-Photometrie – Dynamische Lichtkurven für pulsierende Überriesen (Beteigeuze, Mira).
 
 ## Nächstes Mal
-CIE-Farbmetrik nach Mamajek 2019 für OBAFGKM ist mit sichtbarem Spektral-Validierungsbogen und nadelscharfen Sternpunkten erfolgreich eingebunden. Nächstes Mal implementieren wir M300 mit interaktiven mehrsprachigen Mythologie-Vignetten pro Sternbild.
+Interaktive Mythologie-Karten (M300) mit mehrsprachigen Audio-Text-Vignetten und flüssigen Kapitel-Übergängen sind jetzt sichtbar integriert. Als Nächstes setzen wir M301 um für gestenbasierte Sternbild-Resonanzpfade.
