@@ -464,7 +464,7 @@ export function gibMagnituden() {
 export function gibPulsationsDaten() {
   return {
     typen: PULSATIONS_TYPEN,
-    ueberriesen: BEKANNTE_UEBERRIESEN
+    katalog: BEKANNTE_UEBERRIESEN
   };
 }
 
