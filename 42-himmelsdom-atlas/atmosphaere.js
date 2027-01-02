@@ -30,12 +30,13 @@ function _erzeugeDaemmerungsHorizont() {
       varying float vHoehe;
       varying vec3 vWeltPos;
       void main() {
-        float horGlaettung = smoothstep(-0.02, 0.18, vHoehe);
+        float unterFade = smoothstep(-0.05, 0.08, vHoehe);
+        float horGlaettung = (1.0 - smoothstep(0.08, 0.42, vHoehe)) * unterFade;
         float puls = 1.0 + 0.03 * sin(uZeit * 0.7 + vWeltPos.x * 0.01);
-        vec3 farbe = mix(uZenitFarbe, uHorizontFarbe, horGlaettung) * puls;
-        float staub = uSternenstaubDichte * (0.5 + 0.5 * sin(uZeit * 1.3 + vWeltPos.y * 0.02 + vWeltPos.z * 0.015)) * (1.0 - horGlaettung);
-        float alpha = uDaemmerungsIntensitaet * (0.12 + 0.35 * horGlaettung) * (1.0 + staub);
-        gl_FragColor = vec4(farbe, clamp(alpha, 0.0, 0.25));
+        vec3 farbe = mix(uZenitFarbe, uHorizontFarbe, horGlaettung * 0.55) * puls;
+        float staub = uSternenstaubDichte * (0.5 + 0.5 * sin(uZeit * 1.3 + vWeltPos.y * 0.02 + vWeltPos.z * 0.015)) * horGlaettung;
+        float alpha = uDaemmerungsIntensitaet * 0.34 * horGlaettung * (1.0 + staub);
+        gl_FragColor = vec4(farbe, clamp(alpha, 0.0, 0.14));
       }
     `,
     transparent: true,
@@ -49,6 +50,7 @@ function _erzeugeDaemmerungsHorizont() {
 }
 
 export function getDaemmerungsMesh() {
+  if (!_daemmerungsMesh) _erzeugeDaemmerungsHorizont();
   return _daemmerungsMesh;
 }
 
@@ -62,7 +64,6 @@ export function aktualisiereAtmosphaere(kamera, dt) {
     const u = _daemmerungsMesh.material.uniforms;
     if (u.uKameraPos) u.uKameraPos.value.copy(kamera.position);
     if (u.uZeit) u.uZeit.value += dt;
-    // Tote Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit) nicht mehr aktualisieren
   }
 }
 
