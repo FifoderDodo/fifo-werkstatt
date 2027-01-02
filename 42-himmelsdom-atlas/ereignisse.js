@@ -1,9 +1,11 @@
 /**
- * ereignisse.js: Prozedurale Sky-Events (Meteore, Kometen, Planetenoppositionen)
+ * ereignisse.js: Prozedurale Sky-Events & M301: Organische Gesten-Resonanz
  */
 export class HimmelsEreignisse {
-  constructor(szene) {
+  constructor(szene, kamera, renderer) {
     this.szene = szene;
+    this.kamera = kamera;
+    this.renderer = renderer;
     this.gruppe = new THREE.Group();
     this.gruppe.name = "SkyEvents";
     this.szene.add(this.gruppe);
@@ -12,9 +14,84 @@ export class HimmelsEreignisse {
     this.kometen = [];
     this.planeten = [];
     
+    // M301: Gesten-Tracking
+    this.maus = new THREE.Vector2(-1, -1);
+    this.raycaster = new THREE.Raycaster();
+    this.raycaster.params.Points.threshold = 0.45;
+    this.letzterSternIndex = -1;
+    this._initGestenPfad();
+    this._bindeEreignisse();
+
     this._auraTextur = this._erzeugeAuraTextur();
     this._erzeugePlaneten();
     this._erzeugeKomet();
+  }
+
+  _initGestenPfad() {
+    const maxPunkte = 100;
+    this.pfadGeom = new THREE.BufferGeometry();
+    this.pfadPos = new Float32Array(maxPunkte * 3);
+    this.pfadAlpha = new Float32Array(maxPunkte);
+    this.pfadGeom.setAttribute('position', new THREE.BufferAttribute(this.pfadPos, 3));
+    this.pfadGeom.setAttribute('alpha', new THREE.BufferAttribute(this.pfadAlpha, 1));
+    
+    this.pfadMat = new THREE.ShaderMaterial({
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+      uniforms: { uFarbe: { value: new THREE.Color(0x91cdff) } },
+      vertexShader: `attribute float alpha; varying float vAlpha; void main() { vAlpha = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform vec3 uFarbe; varying float vAlpha; void main() { gl_FragColor = vec4(uFarbe, vAlpha * 0.8); }`
+    });
+    this.pfadLinie = new THREE.Line(this.pfadGeom, this.pfadMat);
+    this.pfadLinie.frustumCulled = false;
+    this.szene.add(this.pfadLinie);
+    this.pfadPunkte = [];
+  }
+
+  _bindeEreignisse() {
+    const track = (e) => {
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      this.maus.x = ((e.clientX || (e.touches && e.touches[0].clientX)) - rect.left) / rect.width * 2 - 1;
+      this.maus.y = -((e.clientY || (e.touches && e.touches[0].clientY)) - rect.top) / rect.height * 2 + 1;
+    };
+    window.addEventListener("mousemove", track);
+    window.addEventListener("touchstart", track);
+    window.addEventListener("touchmove", track);
+  }
+
+  _aktualisiereGesten(dt) {
+    this.raycaster.setFromCamera(this.maus, this.kamera);
+    import("./himmel.js").then(h => {
+      const mesh = h.gibSternMeshRef();
+      if (!mesh) return;
+      const hits = this.raycaster.intersectObject(mesh);
+      if (hits.length > 0) {
+        const idx = hits[0].index;
+        if (idx !== this.letzterSternIndex) {
+          const pos = new THREE.Vector3();
+          pos.fromBufferAttribute(mesh.geometry.attributes.position, idx);
+          this.pfadPunkte.unshift({ pos, life: 1.0 });
+          this.letzterSternIndex = idx;
+          if (window.spieleSternBeruehrungKlang) window.spieleSternBeruehrungKlang("Geste", idx);
+        }
+      }
+    });
+
+    // Pfad-Animation & Zerfall
+    const positions = this.pfadGeom.attributes.position.array;
+    const alphas = this.pfadGeom.attributes.alpha.array;
+    for (let i = 0; i < 100; i++) {
+      const p = this.pfadPunkte[i];
+      if (p) {
+        p.life -= dt * 1.5;
+        positions[i*3] = p.pos.x; positions[i*3+1] = p.pos.y; positions[i*3+2] = p.pos.z;
+        alphas[i] = Math.max(0, p.life);
+        if (p.life <= 0) this.pfadPunkte.splice(i, 1);
+      } else {
+        alphas[i] = 0;
+      }
+    }
+    this.pfadGeom.attributes.position.needsUpdate = true;
+    this.pfadGeom.attributes.alpha.needsUpdate = true;
   }
 
   _erzeugeAuraTextur() {
@@ -213,6 +290,7 @@ export class HimmelsEreignisse {
   }
 
   aktualisiere(dt) {
+    this._aktualisiereGesten(dt);
     // Meteore verblassen und bewegen
     for (let i = this.meteore.length - 1; i >= 0; i--) {
       const m = this.meteore[i];
