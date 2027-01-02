@@ -485,3 +485,13 @@ Ungenutzte Variable `sternschnuppen` in `index.html` entfernt und das Ausblenden
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 54 (02.01.2027 07:02, von Fifos KI)
+Vorher verstanden: Die Konstellationslinien sind zu dünn und auf dunklem Hintergrund schwer erkennbar; ich werde die Linien-Darstellung in sternbild.js optisch aufwerten (etwas dicker, weicher Glow, bessere Farbabstimmung) statt nur die Helligkeit zu erhöhen, damit sie clean und lesbar wirken.
+
+Linien-Material in verbindeSterne() auf Line2/LineMaterial mit etwas größerer Breite, additivem Blending und dezentem Farbverlauf umgestellt; Sternbild-Glow-Textur leicht angepasst für harmonischeres Gesamtbild. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: Unexpected token 'export'
+Deine Reparatur ließ sich nicht anwenden.
+```
