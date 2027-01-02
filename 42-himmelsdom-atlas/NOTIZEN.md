@@ -12364,3 +12364,12 @@ Vorher verstanden: Wir stellen `buehne.js` als eigenständige Modulklasse `Buehn
 Uncaught SyntaxError: The requested module './buehne.js' does not provide an export named 'los'
 Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: buehne.js (ALT-Text nicht genau einmal gefunden: 'buehne(himmel = 0x9fd0ee); groesse(); los(jedesBild = (); steuerung(kamera, rend').)
 ```
+
+## Teil 1324 (02.01.2027 11:02)
+Vorher verstanden: In diesem Schritt fügen wir den Politur-Meilenstein direkt vor M298 in PLAN.md ein und erweitern app.js um galaktische Nebel-Filamente, Astrolabium-Raster und Doppelsterne für ein reicheres Nachthimmel-Erlebnis. Dabei könnte ein Importfehler bei Modul-Funktionen oder eine fehlerhafte Zeitdifferenz-Berechnung den Render-Loop beeinträchtigen.
+
+Politur-Meilenstein in PLAN.md ergänzt und app.js um Nebel-Filamente, Astrolabium-Raster sowie kontinuierliche Animation-Updates im Renderloop bereichert. (Versuch verworfen)
+
+```
+Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das Design ist minimalistisch und zweckmäßig, jedoch wirkt der Großteil der Bildfläche sehr leer und ungenutzt. Die Sternendarstellung ist zwar fein, bietet aber keine visuelle Tiefe oder Struktur. Das Panel ist in Ordnung, aber das Fehlen von astronomischen Details oder einer dynamischen Kompositio Behebe genau das.
+```
