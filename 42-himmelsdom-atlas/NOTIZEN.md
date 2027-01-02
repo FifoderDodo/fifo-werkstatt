@@ -12117,3 +12117,17 @@ Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 Deine Reparatur ließ sich nicht anwenden.
 ```
+
+## Teil 1299 (02.01.2027 04:02, von Fifos KI)
+Vorher verstanden: Dieser Schritt bereinigt tote Shader-Uniforms (uScharfstellung, uGasSchichtungen, uGasWeichheit), entfernt Proxy-Platzhalter (getPipe, initialisiereAtmosphaereUniforms) und die doppelte Shader-Registry in atmosphaere.js, eliminiert versteckte Perf-/Debug-Panels vollständig aus HTML/CSS und harmonisiert die HUD-Glastransparenz final.
+
+Entferne ungenutzte Exports und Shader-Registrierung aus atmosphaere.js, streiche perf/debug-Elemente aus index.html, straffe CSS-Regeln für HUD-Gläser. (Versuch verworfen)
+
+```
+Uncaught SyntaxError: The requested module './atmosphaere.js' does not provide an export named 'getPipe'
+Deine Reparatur ließ sich nicht anwenden. (Nicht übernommen: app.js (ALT-Text nicht genau einmal gefunden: 'import { getDaemmerungsMesh, aktualisiereAtmosphaere, getPipe, erzeugeAstrolabiu').)
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+Deine Reparatur ließ sich nicht anwenden.
+```
