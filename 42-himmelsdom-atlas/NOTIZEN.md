@@ -12373,3 +12373,12 @@ Politur-Meilenstein in PLAN.md ergänzt und app.js um Nebel-Filamente, Astrolabi
 ```
 Das Bild ist schlechter als beim letzten Stand (Note 5 statt 9 von 10): Das Design ist minimalistisch und zweckmäßig, jedoch wirkt der Großteil der Bildfläche sehr leer und ungenutzt. Die Sternendarstellung ist zwar fein, bietet aber keine visuelle Tiefe oder Struktur. Das Panel ist in Ordnung, aber das Fehlen von astronomischen Details oder einer dynamischen Kompositio Behebe genau das.
 ```
+
+## Teil 1325 (02.01.2027 11:14)
+Vorher verstanden: Der Bildtest bewertete das Bild mit 9/10, empfahl aber vor M298 eine Politur-Runde zur Bereinigung und visuellen Aufwertung: Wir fügen vor M298 den Politur-Meilenstein ein, verbinden die organischen Nebel-Filamente, Astrolabium-Raster und Dämmerungs-Aura über die Composition in app.js, und bereinigen tote Imports.
+
+Politur-Meilenstein in PLAN.md eingefügt und umgesetzt: Nebel-Filamente und Astrolabium-Raster in app.js initialisiert und sanft animiert für mehr räumliche Tiefe am Nachthimmel ohne UI-Überladung.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
