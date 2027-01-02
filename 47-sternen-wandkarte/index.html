@@ -54,16 +54,17 @@
       canvas.height = Z.hoehe;
       canvas.style.width = cssBreite + 'px';
       canvas.style.height = cssHoehe + 'px';
-      // Hintergrundsterne neu verteilen
+      // Hintergrundsterne neu verteilen: mehr, feiner
       Z.hintergrundSterne = [];
-      for (let i = 0; i < 400; i++) {
+      for (let i = 0; i < 600; i++) {
+        const r = Math.random() * 1.1 + 0.25;
         Z.hintergrundSterne.push({
           x: Math.random() * Z.breite,
           y: Math.random() * Z.hoehe,
-          r: Math.random() * 1.2 + 0.3,
-          alpha: Math.random() * 0.6 + 0.2,
+          r: r,
+          alpha: Math.random() * 0.5 + 0.15,
           flackern: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.02 + 0.005
+          speed: Math.random() * 0.03 + 0.008
         });
       }
     }
@@ -72,6 +73,20 @@
     function init() {
       groesseAnpassen();
       window.addEventListener('resize', groesseAnpassen);
+
+      // Hintergrundsterne: mehr, feiner, verschiedene Twinkling-Geschwindigkeiten
+      Z.hintergrundSterne = [];
+      for (let i = 0; i < 600; i++) {
+        const r = Math.random() * 1.1 + 0.25;
+        Z.hintergrundSterne.push({
+          x: Math.random() * Z.breite,
+          y: Math.random() * Z.hoehe,
+          r: r,
+          alpha: Math.random() * 0.5 + 0.15,
+          flackern: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.03 + 0.008
+        });
+      }
 
       // Wintersternbilder-Daten: Koordinaten relativ zu Canvas-Mitte
       // mag = scheinbare Helligkeit (kleiner = heller), wird für Radius genutzt
@@ -169,14 +184,23 @@
     function zeichnen() {
       // Mehrstufiger Dämmerungs-Farbverlauf mit Horizontschimmer
       const grad = ctx.createLinearGradient(0, 0, 0, Z.hoehe);
-      grad.addColorStop(0.00, '#020308');          // Zenit: fast schwarz
-      grad.addColorStop(0.25, '#050818');          // oberer Himmel
-      grad.addColorStop(0.50, '#0a0e2a');          // Mitte
-      grad.addColorStop(0.70, '#121038');          // unterer Himmel
-      grad.addColorStop(0.85, '#1a1240');          // Horizontnähe
-      grad.addColorStop(0.95, '#2a1a4a');          // Horizontglühen (Dämmerung)
-      grad.addColorStop(1.00, '#3a2050');          // Horizont: rötlich
+      grad.addColorStop(0.00, '#010104');          // Zenit: fast schwarz
+      grad.addColorStop(0.20, '#030510');          // oberer Himmel
+      grad.addColorStop(0.45, '#06091e');          // Mitte
+      grad.addColorStop(0.65, '#0c0b2e');          // unterer Himmel
+      grad.addColorStop(0.82, '#141038');          // Horizontnähe
+      grad.addColorStop(0.93, '#221644');          // Horizontglühen (Dämmerung)
+      grad.addColorStop(1.00, '#2e1a4a');          // Horizont: rötlich
       ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, Z.breite, Z.hoehe);
+
+      // Vignette: sanfte Randabdunklung für Tiefe
+      const vig = ctx.createRadialGradient(Z.breite/2, Z.hoehe/2, 0, Z.breite/2, Z.hoehe/2, Math.max(Z.breite, Z.hoehe)*0.7);
+      vig.addColorStop(0.0, 'rgba(0,0,0,0)');
+      vig.addColorStop(0.6, 'rgba(0,0,0,0)');
+      vig.addColorStop(0.85, 'rgba(0,0,0,0.25)');
+      vig.addColorStop(1.0, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = vig;
       ctx.fillRect(0, 0, Z.breite, Z.hoehe);
 
       // Hintergrundsterne
@@ -194,11 +218,25 @@
 
     function sterneZeichnen(ctx) {
       Z.hintergrundSterne.forEach(s => {
-        const a = s.alpha + Math.sin(s.flackern) * 0.15;
+        const a = s.alpha + Math.sin(s.flackern) * 0.25;
+        const clampedAlpha = Math.max(0.08, Math.min(0.9, a));
+        // Feiner Kern
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.05, Math.min(1, a))})`;
+        ctx.arc(s.x, s.y, Math.max(0.5, s.r * 0.6), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${clampedAlpha})`;
         ctx.fill();
+        // Ganz schwacher Glow nur bei helleren Sternen
+        if (s.r > 1.0) {
+          const glowR = s.r * 3;
+          const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowR);
+          glow.addColorStop(0.00, `rgba(255,255,255,${clampedAlpha * 0.4})`);
+          glow.addColorStop(0.50, `rgba(255,255,255,${clampedAlpha * 0.1})`);
+          glow.addColorStop(1.00, 'rgba(255,255,255,0)');
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, glowR, 0, Math.PI * 2);
+          ctx.fillStyle = glow;
+          ctx.fill();
+        }
       });
     }
 
@@ -249,32 +287,32 @@
           ctx.stroke();
         }
 
-        // Sterne zeichnen: weißer Kern, radialer Glow, 4 Beugungsspikes
+        // Sterne zeichnen: feiner weißer Kern, subtiler farbiger Glow, 4 feine Beugungsspikes
         sb.sterne.forEach((stern, idx) => {
           const x = cx + stern.x;
           const y = cy + stern.y;
-          const baseRadius = Math.max(2, 6 - stern.mag * 1.2);
+          const baseRadius = Math.max(1.5, 3.5 - stern.mag * 0.7);
           const isHoverStern = isHover && idx === hoverSternIndex;
-          const radius = isHoverStern ? baseRadius * 1.4 : baseRadius;
-          const glowRadius = radius * 5;
+          const radius = isHoverStern ? baseRadius * 1.5 : baseRadius;
+          const glowRadius = radius * 4;
 
-          // 1. Äußerer Glow (radial, weit)
+          // 1. Äußerer Glow (radial, enger, farblich)
           const glow = ctx.createRadialGradient(x, y, 0, x, y, glowRadius);
-          glow.addColorStop(0.00, stern.farbe);
-          glow.addColorStop(0.15, stern.farbe + '66');
-          glow.addColorStop(0.40, stern.farbe + '22');
+          glow.addColorStop(0.00, stern.farbe + 'cc');
+          glow.addColorStop(0.25, stern.farbe + '44');
+          glow.addColorStop(0.60, stern.farbe + '11');
           glow.addColorStop(1.00, stern.farbe + '00');
           ctx.beginPath();
           ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
           ctx.fillStyle = glow;
           ctx.fill();
 
-          // 2. Beugungsspikes (4 Strahlen: vertikal, horizontal, zwei diagonal)
+          // 2. Beugungsspikes (4 feine Strahlen)
           ctx.save();
           ctx.translate(x, y);
-          ctx.strokeStyle = stern.farbe + '88';
-          ctx.lineWidth = 1;
-          const spikeLen = glowRadius * 0.9;
+          ctx.strokeStyle = stern.farbe + '66';
+          ctx.lineWidth = 0.7;
+          const spikeLen = glowRadius * 0.85;
           for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 4) {
             ctx.beginPath();
             ctx.moveTo(0, 0);
@@ -283,23 +321,23 @@
           }
           ctx.restore();
 
-          // 3. Kern: weißer Mittelpunkt + farbiger Ring
+          // 3. Kern: winziger weißer Mittelpunkt + feiner farbiger Ring
           ctx.beginPath();
-          ctx.arc(x, y, radius * 0.6, 0, Math.PI * 2);
+          ctx.arc(x, y, radius * 0.45, 0, Math.PI * 2);
           ctx.fillStyle = '#ffffff';
           ctx.fill();
 
           ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.arc(x, y, radius * 0.85, 0, Math.PI * 2);
           ctx.fillStyle = stern.farbe;
           ctx.fill();
 
           // Namen beim Hover-Stern anzeigen
           if (isHoverStern) {
             ctx.fillStyle = '#fff';
-            ctx.font = '11px monospace';
+            ctx.font = '10px monospace';
             ctx.textAlign = 'center';
-            ctx.fillText(stern.name, x, y - radius - 8);
+            ctx.fillText(stern.name, x, y - radius - 10);
             ctx.textAlign = 'start';
           }
         });
@@ -316,23 +354,23 @@
     }
 
     function legendeZeichnen(ctx) {
-      const padding = 16;
-      const zeilenHoehe = 20;
-      const breite = 180;
+      const padding = 12;
+      const zeilenHoehe = 18;
+      const breite = 160;
       const anzahl = Z.sternbilder.length;
-      const hoehe = anzahl * zeilenHoehe + padding * 2;
-      const x = Z.breite - breite - padding;
-      const y = padding;
+      const hoehe = anzahl * zeilenHoehe + padding * 2 + 16;
+      const x = Z.breite - breite - 10;
+      const y = 10;
 
-      // Hintergrund
+      // Hintergrund: glasartig, unaufdringlich
       const bgGrad = ctx.createLinearGradient(x, y, x, y + hoehe);
-      bgGrad.addColorStop(0, 'rgba(4, 8, 24, 0.92)');
-      bgGrad.addColorStop(1, 'rgba(8, 4, 28, 0.88)');
+      bgGrad.addColorStop(0, 'rgba(2, 4, 12, 0.75)');
+      bgGrad.addColorStop(1, 'rgba(6, 2, 16, 0.65)');
       ctx.fillStyle = bgGrad;
-      ctx.strokeStyle = '#334';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(80, 80, 120, 0.35)';
+      ctx.lineWidth = 0.8;
       if (ctx.roundRect) {
-        ctx.roundRect(x, y, breite, hoehe, 8);
+        ctx.roundRect(x, y, breite, hoehe, 6);
       } else {
         ctx.rect(x, y, breite, hoehe);
       }
@@ -340,24 +378,34 @@
       ctx.stroke();
 
       // Titel
-      ctx.fillStyle = '#aaa';
-      ctx.font = '11px monospace';
+      ctx.fillStyle = 'rgba(170, 170, 170, 0.8)';
+      ctx.font = '9px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('WINTERSTERNBILDER', x + breite / 2, y + 18);
+      ctx.fillText('WINTERSTERNBILDER', x + breite / 2, y + 14);
       ctx.textAlign = 'start';
 
       // Einträge
       Z.sternbilder.forEach((sb, i) => {
-        const ey = y + padding + 18 + i * zeilenHoehe;
-        // Farbpunkt
+        const ey = y + padding + 14 + i * zeilenHoehe;
+        // Farbpunkt: kleiner, mit winzigem Glow
+        const px = x + 12;
+        const py = ey - 3;
+        const pg = ctx.createRadialGradient(px, py, 0, px, py, 5);
+        pg.addColorStop(0, sb.farbe);
+        pg.addColorStop(0.5, sb.farbe + '66');
+        pg.addColorStop(1, sb.farbe + '00');
         ctx.beginPath();
-        ctx.arc(x + 14, ey - 4, 4, 0, Math.PI * 2);
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = pg;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = sb.farbe;
         ctx.fill();
         // Name
-        ctx.fillStyle = '#ddd';
-        ctx.font = '10px monospace';
-        ctx.fillText(sb.name, x + 26, ey + 2);
+        ctx.fillStyle = 'rgba(220, 220, 220, 0.9)';
+        ctx.font = '9px monospace';
+        ctx.fillText(sb.name, x + 22, ey + 1);
       });
     }
 
