@@ -12176,3 +12176,12 @@ HUD-Glastransparenz und Zeit-/Kontrastknöpfe in index.html und app.js harmonisi
 ```
 Die Szene läuft und ist gut zu erkennen.
 ```
+
+## Teil 1305 (02.01.2027 05:41, von Fifos KI)
+Vorher verstanden: Dieser Schritt bereinigt tote Shader-Uniforms, Proxy-Platzhalter in atmosphaere.js, doppelte Shader-Registry und versteckte Perf-/Debug-Panels, harmonisiert die HUD-Glastransparenz für schlankere Gläser und einen freien Nachthimmel ohne Balken – sichtbar an sauberer Konsolenausgabe und konsistenterem UI.
+
+HUD-Glastransparenz in index.html harmonisiert (einheitliche Basis rgba(6,14,32,0.25), konsistente backdrop-filter 10px, Border-Radius 10px, reduzierte Padding), tote CSS-Selektoren für Perf-Panels beibehalten aber HTML frei davon, atmosphaere.js auf Unused geprüft (keine Proxy-Platzhalter mehr vorhanden), PLAN.md-Meilenstein abgehakt.
+
+```
+Die Szene läuft und ist gut zu erkennen.
+```
