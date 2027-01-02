@@ -686,10 +686,10 @@ export function erzeugeSternbildLinien(sternbilder, positionen, szene, linienPro
       varying vec3 vC;
       varying float vTiefe, vEnde, vTiefenFade;
       void main() {
-        float kantenFade = 1.0 - smoothstep(0.85, 1.0, abs(vEnde));
-        float fluss = 0.90 + 0.10 * sin(vEnde * 4.0 - uZeit * 1.0);
-        float alpha = uOp * (0.22 + vTiefe * 0.68) * vTiefenFade * kantenFade * fluss;
-        gl_FragColor = vec4(vC * 1.12, alpha * 0.72);
+        float kantenFade = 1.0 - smoothstep(0.90, 1.0, abs(vEnde));
+        float fluss = 0.94 + 0.06 * sin(vEnde * 3.0 - uZeit * 0.8);
+        float alpha = uOp * (0.34 + vTiefe * 0.66) * vTiefenFade * kantenFade * fluss;
+        gl_FragColor = vec4(vC * 1.28, alpha * 0.88);
       }`,
     transparent: true, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
   });
