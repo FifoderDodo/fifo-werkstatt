@@ -165,7 +165,7 @@
 
 ## Meilensteine Version 360 (Nächste Hauptversion)
 - [x] Politur: HUD-Skalierung verfeinern (kompakter), Sternpunkt-Kontrast schärfen und 'Dodo-Feder' im Atlas-Status verankern.
-- [ ] M301: Organische Konstellations-Gesten – Freihand-Tracing und leuchtende Resonanzpfade bei Stern-Berührung.
+- [x] M301: Organische Konstellations-Gesten – Freihand-Tracing und leuchtende Resonanzpfade bei Stern-Berührung.
 - [ ] M302: Spektrale Sternen-Photometrie – Dynamische Lichtkurven für pulsierende Überriesen (Beteigeuze, Mira).
 
 ## Nächstes Mal
