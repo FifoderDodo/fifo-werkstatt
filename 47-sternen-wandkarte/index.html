@@ -43,10 +43,8 @@
 
     // === RESPONSIVE CANVAS-GRÖSSE ===
     function groesseAnpassen() {
-      const maxBreite = Math.min(window.innerWidth, 1200);
-      const maxHoehe = Math.min(window.innerHeight, 900);
-      const cssBreite = maxBreite;
-      const cssHoehe = maxHoehe;
+      const cssBreite = window.innerWidth;
+      const cssHoehe = window.innerHeight;
       Z.dpr = Math.min(window.devicePixelRatio || 1, 2);
       Z.breite = Math.floor(cssBreite * Z.dpr);
       Z.hoehe = Math.floor(cssHoehe * Z.dpr);
@@ -73,20 +71,6 @@
     function init() {
       groesseAnpassen();
       window.addEventListener('resize', groesseAnpassen);
-
-      // Hintergrundsterne: mehr, feiner, verschiedene Twinkling-Geschwindigkeiten
-      Z.hintergrundSterne = [];
-      for (let i = 0; i < 600; i++) {
-        const r = Math.random() * 1.1 + 0.25;
-        Z.hintergrundSterne.push({
-          x: Math.random() * Z.breite,
-          y: Math.random() * Z.hoehe,
-          r: r,
-          alpha: Math.random() * 0.5 + 0.15,
-          flackern: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.03 + 0.008
-        });
-      }
 
       // Wintersternbilder-Daten: Koordinaten relativ zu Canvas-Mitte
       // mag = scheinbare Helligkeit (kleiner = heller), wird für Radius genutzt
@@ -174,10 +158,10 @@
 
     function handleTasten(dt) {
       const speed = 200 * dt;
-      if (tastatur['ArrowLeft']) Z.offsetX += speed;
-      if (tastatur['ArrowRight']) Z.offsetX -= speed;
-      if (tastatur['ArrowUp']) Z.offsetY += speed;
-      if (tastatur['ArrowDown']) Z.offsetY -= speed;
+      if (tastatur.gedrueckt('ArrowLeft')) Z.offsetX += speed;
+      if (tastatur.gedrueckt('ArrowRight')) Z.offsetX -= speed;
+      if (tastatur.gedrueckt('ArrowUp')) Z.offsetY += speed;
+      if (tastatur.gedrueckt('ArrowDown')) Z.offsetY -= speed;
     }
 
     // === ZEICHNEN ===
@@ -287,49 +271,52 @@
           ctx.stroke();
         }
 
-        // Sterne zeichnen: feiner weißer Kern, subtiler farbiger Glow, 4 feine Beugungsspikes
+        // Sterne zeichnen: feine Lichtpunkte mit weichem Farb-Halo
         sb.sterne.forEach((stern, idx) => {
           const x = cx + stern.x;
           const y = cy + stern.y;
-          const baseRadius = Math.max(1.5, 3.5 - stern.mag * 0.7);
+          const baseRadius = Math.max(0.8, 2.0 - stern.mag * 0.35);
           const isHoverStern = isHover && idx === hoverSternIndex;
-          const radius = isHoverStern ? baseRadius * 1.5 : baseRadius;
-          const glowRadius = radius * 4;
+          const radius = isHoverStern ? baseRadius * 1.45 : baseRadius;
+          const glowRadius = radius * 3.5;
 
-          // 1. Äußerer Glow (radial, enger, farblich)
+          // 1. Weicher, luftiger Lichtschein (ohne harte Kante)
           const glow = ctx.createRadialGradient(x, y, 0, x, y, glowRadius);
-          glow.addColorStop(0.00, stern.farbe + 'cc');
-          glow.addColorStop(0.25, stern.farbe + '44');
-          glow.addColorStop(0.60, stern.farbe + '11');
+          glow.addColorStop(0.00, '#ffffff');
+          glow.addColorStop(0.18, stern.farbe + 'aa');
+          glow.addColorStop(0.45, stern.farbe + '30');
           glow.addColorStop(1.00, stern.farbe + '00');
           ctx.beginPath();
           ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
           ctx.fillStyle = glow;
           ctx.fill();
 
-          // 2. Beugungsspikes (4 feine Strahlen)
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.strokeStyle = stern.farbe + '66';
-          ctx.lineWidth = 0.7;
-          const spikeLen = glowRadius * 0.85;
-          for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 4) {
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(Math.cos(ang) * spikeLen, Math.sin(ang) * spikeLen);
-            ctx.stroke();
+          // 2. Hauchdünne 4-Punkt-Spikes nur bei den hellsten Sternen
+          if (stern.mag < 1.3 || isHoverStern) {
+            ctx.save();
+            ctx.translate(x, y);
+            const spikeLen = glowRadius * (isHoverStern ? 1.15 : 0.85);
+            ctx.lineWidth = 0.55;
+            for (let ang = 0; ang < Math.PI; ang += Math.PI / 2) {
+              const dx = Math.cos(ang) * spikeLen;
+              const dy = Math.sin(ang) * spikeLen;
+              const sg = ctx.createLinearGradient(-dx, -dy, dx, dy);
+              sg.addColorStop(0.00, stern.farbe + '00');
+              sg.addColorStop(0.50, '#ffffff48');
+              sg.addColorStop(1.00, stern.farbe + '00');
+              ctx.strokeStyle = sg;
+              ctx.beginPath();
+              ctx.moveTo(-dx, -dy);
+              ctx.lineTo(dx, dy);
+              ctx.stroke();
+            }
+            ctx.restore();
           }
-          ctx.restore();
 
-          // 3. Kern: winziger weißer Mittelpunkt + feiner farbiger Ring
+          // 3. Winziger, gestochen scharfer Lichtkern
           ctx.beginPath();
-          ctx.arc(x, y, radius * 0.45, 0, Math.PI * 2);
+          ctx.arc(x, y, Math.max(0.6, radius * 0.42), 0, Math.PI * 2);
           ctx.fillStyle = '#ffffff';
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(x, y, radius * 0.85, 0, Math.PI * 2);
-          ctx.fillStyle = stern.farbe;
           ctx.fill();
 
           // Namen beim Hover-Stern anzeigen
@@ -354,59 +341,38 @@
     }
 
     function legendeZeichnen(ctx) {
-      const padding = 12;
+      const rechts = Z.breite - 22;
+      const startY = 24;
       const zeilenHoehe = 18;
-      const breite = 160;
-      const anzahl = Z.sternbilder.length;
-      const hoehe = anzahl * zeilenHoehe + padding * 2 + 16;
-      const x = Z.breite - breite - 10;
-      const y = 10;
 
-      // Hintergrund: glasartig, unaufdringlich
-      const bgGrad = ctx.createLinearGradient(x, y, x, y + hoehe);
-      bgGrad.addColorStop(0, 'rgba(2, 4, 12, 0.75)');
-      bgGrad.addColorStop(1, 'rgba(6, 2, 16, 0.65)');
-      ctx.fillStyle = bgGrad;
-      ctx.strokeStyle = 'rgba(80, 80, 120, 0.35)';
-      ctx.lineWidth = 0.8;
-      if (ctx.roundRect) {
-        ctx.roundRect(x, y, breite, hoehe, 6);
-      } else {
-        ctx.rect(x, y, breite, hoehe);
-      }
-      ctx.fill();
-      ctx.stroke();
+      ctx.save();
+      ctx.textAlign = 'right';
 
-      // Titel
-      ctx.fillStyle = 'rgba(170, 170, 170, 0.8)';
-      ctx.font = '9px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('WINTERSTERNBILDER', x + breite / 2, y + 14);
-      ctx.textAlign = 'start';
+      // Dezenter Titel ohne Kasten
+      ctx.fillStyle = 'rgba(170, 185, 220, 0.52)';
+      ctx.font = '10px system-ui, sans-serif';
+      ctx.fillText('WINTERSTERNBILDER', rechts, startY);
 
-      // Einträge
+      // Einträge: Name rechtsbündig, feiner Lichtpunkt links daneben
       Z.sternbilder.forEach((sb, i) => {
-        const ey = y + padding + 14 + i * zeilenHoehe;
-        // Farbpunkt: kleiner, mit winzigem Glow
-        const px = x + 12;
-        const py = ey - 3;
-        const pg = ctx.createRadialGradient(px, py, 0, px, py, 5);
-        pg.addColorStop(0, sb.farbe);
-        pg.addColorStop(0.5, sb.farbe + '66');
+        const ey = startY + 18 + i * zeilenHoehe;
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(215, 225, 245, 0.78)';
+        ctx.fillText(sb.name, rechts - 14, ey);
+
+        const px = rechts - 4;
+        const py = ey - 3.5;
+        const pg = ctx.createRadialGradient(px, py, 0, px, py, 4.5);
+        pg.addColorStop(0, '#ffffff');
+        pg.addColorStop(0.35, sb.farbe + 'aa');
         pg.addColorStop(1, sb.farbe + '00');
         ctx.beginPath();
-        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = pg;
         ctx.fill();
-        ctx.beginPath();
-        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = sb.farbe;
-        ctx.fill();
-        // Name
-        ctx.fillStyle = 'rgba(220, 220, 220, 0.9)';
-        ctx.font = '9px monospace';
-        ctx.fillText(sb.name, x + 22, ey + 1);
       });
+
+      ctx.restore();
     }
 
     function uiZeichnen(ctx) {
@@ -421,10 +387,12 @@
         ctx.textAlign = 'start';
       }
 
-      // Offset-Anzeige unten links
-      ctx.fillStyle = '#446';
-      ctx.font = '10px monospace';
-      ctx.fillText(`Offset: ${Math.round(Z.offsetX)}, ${Math.round(Z.offsetY)}`, 10, Z.hoehe - 10);
+      // Offset-Anzeige unten rechts (ohne Überlappung mit #info)
+      ctx.fillStyle = 'rgba(150, 160, 190, 0.55)';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`Offset: ${Math.round(Z.offsetX)}, ${Math.round(Z.offsetY)}`, Z.breite - 12, Z.hoehe - 12);
+      ctx.textAlign = 'start';
     }
 
     function handleKlick(x, y) {
